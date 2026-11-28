@@ -32,6 +32,9 @@ for r in rows:
         sys.exit(f"REFUSE: a tally row that is not a {key} WHT cell: {r['cell']} '{cond}'")
     a = "salt-diet" if "salt-diet" in cond else "plain"
     cells[a].append((r["cell"], float(r["wall_seconds(wa_facts.py)"]), int(r["truncated_turns"]), r["verdict"]))
+ids = [c for a in cells for c, w, t, v in cells[a]]
+if len(set(ids)) != len(ids):   # kent's LOW on ADDENDUM 3: one cell listed three times passed the count
+    sys.exit(f"REFUSE: a cell listed more than once in the tally: {sorted(i for i in set(ids) if ids.count(i) > 1)}")
 if any(len(v) != 3 for v in cells.values()):
     sys.exit(f"REFUSE: WHT {key} cells per arm {[len(v) for v in cells.values()]}, 3 each expected")
 for a in ("plain", "salt-diet"):
