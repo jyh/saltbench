@@ -70,6 +70,9 @@ run_arms() {
   fresh; col "$D/receipts.tsv" twawfp101 TESTS UNREAD; gen --summary;        expect A22-pass-tests-unread-not-full 0 'of record PASS 6 · FAIL 0 · VOID 0 · FULL PASS 5'
   fresh; (cd "$D" && python3 twa_result_gen.py > cells.tsv && python3 twa_result_gen.py --summary | sed 's/episode 0$/episode 00/' > R.md); gen --check "$D/R.md"
          expect A23-check-whole-lines 1 'MISSING: flash prediction (iii): CELL-KILLED outside a declared 503 episode 0'
+  # kent's delta read of 35252bed (two LOWs): an EMPTY done_reason is unread; an unread served model is never a VOID
+  fresh; factset twawfp301 done_reason ''; gen --summary;                    expect A24-empty-done-reason-unread 0 'CAP-TOKENS UNREAD (1 of 3 cells) · CELL-KILLED UNREAD (1 of 3 cells)'
+  fresh; col "$D/meters.tsv" twawfs301 served_models UNREAD; gen --summary;  expect A25-unread-served-not-void 0 'of record PASS 5 · FAIL 0 · VOID 0 · UNREAD 1 · FULL PASS 5'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -86,7 +89,7 @@ mutant() {   # mutant NAME ARM PY-OLD PY-NEW
 echo "== mutants"
 if [ "$base_fail" != 0 ]; then echo "mutants NOT RUN: the baseline has red arms, so a red arm under a mutant would prove nothing"; exit 1; fi
 mutant no-dup-guard A1-tally-names-a-cell-twice "            die('%s names %s twice' % (name, r[key]))" "            pass"
-mutant no-void-rule A7-served-mismatch-voids "        void = served != p['requested']" "        void = False"
+mutant no-void-rule A7-served-mismatch-voids "        void = not s_unread and served != p['requested']" "        void = False"
 mutant truncated-by-lines A8-prediction-i-fails-on-events "                 truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no')," "                 truncated='yes' if int(str(f.get('cut_turns', 0))) else 'no',"
 mutant no-cap-in-i A9-prediction-i-fails-on-cap "                        sum(r['cap_tokens'] == 'yes' for r in sd) >= sum(r['cap_tokens'] == 'yes' for r in pl)):" "                        True):"
 mutant killed-ignores-503 A11-killed-inside-503-does-not "and not (r['a503'].isdigit() and int(r['a503']) > 0)]" "]"
@@ -100,6 +103,9 @@ mutant done-reason-unread-reads-no A21-no-done-reason-not-zero "                
 mutant iii-hides-unread A21b-no-done-reason-in-iii "        ku = sum(r['cell_killed'] == 'UNREAD' for r in sc)" "        ku = 0"
 mutant full-pass-without-digits A22-pass-tests-unread-not-full "    return r['of_record'] == 'PASS' and bool(m) and m.group(1) == m.group(2)" "    return r['of_record'] == 'PASS' and (not m or m.group(1) == m.group(2))"
 mutant check-by-substring A23-check-whole-lines "        miss = [l for l in S if l not in lines]" "        miss = [l for l in S if l not in open(sys.argv[2]).read()]"
+# kent's delta read of 35252bed: each LOW's fix restored as a mutant
+mutant empty-done-reason-reads-no A24-empty-done-reason-unread "        dr = 'UNREAD' if f.get('done_reason') in (None, '', 'UNREAD') else str(f['done_reason'])" "        dr = str(f.get('done_reason', 'UNREAD'))"
+mutant unread-served-voids A25-unread-served-not-void "        void = not s_unread and served != p['requested']" "        void = served != p['requested']; s_unread = False"
 echo "mutants killed $killed/$total"
 find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
 [ "$base_fail" = 0 ] && [ "$killed" = "$total" ]

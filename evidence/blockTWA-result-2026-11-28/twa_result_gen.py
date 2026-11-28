@@ -158,14 +158,15 @@ def table():
                 die('%s: facts %s=%r, the manifest says %r' % (i, k, f.get(k), p[k]))
         served = mt['served_models']
         ev = hv['events_AGY_ERROR']
-        dr = str(f.get('done_reason', 'UNREAD'))
+        dr = 'UNREAD' if f.get('done_reason') in (None, '', 'UNREAD') else str(f['done_reason'])   # empty is unread (kent's LOW)
         sfi = sf.get(i)
         sol = sfi['files'].get('solution.rs') if sfi else None
         tdef = sorted({n for fn, v in (sfi['files'].items() if sfi else []) if fn.startswith('tests/') for n in ast.literal_eval(v[2])})
-        void = served != p['requested']
+        s_unread = served in ('', '-', 'UNREAD')   # an unread served model is never a VOID: a VOID needs a READ mismatch (kent's LOW)
+        void = not s_unread and served != p['requested']
         r.update(requested_model=f.get('requested_model', 'UNREAD'), served_models=served, client_sha256=f.get('client_sha256', 'UNREAD'),
                  export_sha=str(f.get('export_sha', 'UNREAD'))[:12], done_reason=dr, verdict=rc['verdict'], TESTS=rc['TESTS'],
-                 of_record=('VOID (served %s)' % served) if void else rc['verdict'],
+                 of_record='UNREAD (served model)' if s_unread else (('VOID (served %s)' % served) if void else rc['verdict']),
                  events=ev, print_timeout_lines=str(f.get('cut_turns', 'UNREAD')), scorer_truncated_turns=rc['scorer_truncated_turns'],
                  truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no'),
                  cap_tokens='UNREAD' if dr == 'UNREAD' else ('yes' if 'CAP' in dr.upper() else 'no'),
@@ -235,9 +236,10 @@ def summary(rows):
         rs = [r for r in rows if r['model'] == m]
         sc = [r for r in rs if r['scored'] == 'yes']
         un = [r['id'] for r in rs if r['scored'] == 'no']
-        L.append('%s: population %d · scored %d · of record PASS %d · FAIL %d · VOID %d · FULL PASS %d · UNSCORED %d%s' % (
+        ur = sum(r['of_record'].startswith('UNREAD') for r in sc)
+        L.append('%s: population %d · scored %d · of record PASS %d · FAIL %d · VOID %d%s · FULL PASS %d · UNSCORED %d%s' % (
             m, len(rs), len(sc), sum(r['of_record'] == 'PASS' for r in sc), sum(r['of_record'] == 'FAIL' for r in sc),
-            sum(r['of_record'].startswith('VOID') for r in sc), sum(full(r) for r in sc),
+            sum(r['of_record'].startswith('VOID') for r in sc), (' · UNREAD %d' % ur) if ur else '', sum(full(r) for r in sc),
             len(un), (' [' + ' '.join(un) + ']') if un and len(un) < len(rs) else ''))
         if not sc:
             continue
