@@ -8,6 +8,7 @@
 # §1 · WHAT RAN, AND ON WHAT
 ```
 population 24 · ended 7 · scored 6 · UNSCORED 18
+events instrument: classified by reason (events.tsv) 6 · the harvest's unclassified count 0
 ```
 1. **ONE EXPORT FOR ALL 24 CELLS: saltbench-systems `88b63df9`** (ADDENDUM 2), WHT's task tree `44b92115d240` and NTT's `77c641773103` there,
    built with `cell_build.py --client agy --statement`, through the wave supervisor `81792dbe`. The hand is gemini.
@@ -38,6 +39,7 @@ flash NTT salt-diet: scored 0 of 3
 flash plain categories: TEST ORACLE 2 · WEAK TRACE 1
 flash salt-diet categories: USED 3
 flash comparison n per condition, truncated and VOID cells OUT: WHT plain 3 · WHT salt-diet 0 · NTT plain 0 · NTT salt-diet 0
+flash truncation instruments: timeout events in 3 cells · the referee's TRUNCATED in 3 cells · disagree 0
 flash fence: hook denials 0 · fence denials 0 · exit 71 0 · BypassSandbox 0 · shell refused 0 · non-agy worker census UNREAD
 flash WHT sextet: 6 of 6 scored · SPENT 8241.0 s against the registered 3795 s
 flash prediction (i) holds in 1 of 1 complete problem pairs [WHT] · truncated cells plain 0, salt-diet 3 · CAP-TOKENS plain 0, salt-diet 0
@@ -45,7 +47,10 @@ flash prediction (iii): CELL-KILLED outside a declared 503 episode 0
 ```
 **THE TRUNCATION RULE.** A cell with at least one timeout EVENT is a FLOOR: its PASS stands, and its token, turn and wall figures leave every
 comparison (§TWA0 row 6, TA's rule). EVENTS are the unit; the print-timeout LINES beside them are what `wa_facts.py` and the scorer's older
-form count (3 per event), and are never quoted as turns. [AT THE CHAIN END: what the Flash sextets show, in words, with no figure that is
+form count (3 per event), and are never quoted as turns. **The instrument is each AGY_ERROR line's own `reason` field** (`events.tsv`, by
+`twa_events.sh` on the run box), because the referee's TRUNCATED keys on one wording of the timeout: `twanfs101`'s print_timeout came in
+another wording ("…while the agent was waiting on background task(s)…") and the referee read it TRUNCATED 0. The lead ruled it TRUNCATED,
+a FLOOR, on the event's own reason. Each model's block names every cell where the two instruments disagree. [AT THE CHAIN END: what the Flash sextets show, in words, with no figure that is
 not in the block above.]
 
 **THE STATEMENT LINE.** A category is the lead's READING of the subject's code in block T's categories under its 11-22 rule (an oracle or

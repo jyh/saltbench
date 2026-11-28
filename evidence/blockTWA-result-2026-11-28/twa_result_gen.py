@@ -13,6 +13,10 @@ line its RESULT quotes. Nothing is typed. Reads TRACKED FILES ONLY, all beside t
   categories.tsv          the LEAD's statement category per cell, a READING (block T's categories under its 11-22 rule), with its source
   stmt-*.out              twa_stmt.py's facts per cell (Statement lines verbatim per file; names defined); a cell in two files must agree
   brain.tsv               OPTIONAL: the run-box census of each cell's agy brain (non-agy worker models; swarm steps). Absent = UNREAD.
+  events.tsv              OPTIONAL: twa_events.sh on the run box, each AGY_ERROR line classified by its own `reason` field. When present it
+                          is the truncation instrument (timeout EVENTS; other reasons printed by name, never a truncation), and its line
+                          count must equal the harvest's ^AGY_ERROR count or the cell REFUSES. Absent: the harvest's unclassified count,
+                          and the summary says which instrument each cell's events came from.
   ../blockTWA-2026-11-23/twa_price.out        the REGISTERED price (§TWA3)
   ../blockTWA-2026-11-23/twa_recut_wht_*.out  the re-cut of record per model (ADDENDA 3, 4)
 A value that cannot be read is UNREAD, never blank and never zero. REFUSES (rc 3): a tally id outside the population, a tally naming a
@@ -24,8 +28,10 @@ that disagree on a cell.
 
 Reading rules, each from the registration (AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md, cited as TWA; TA's carried):
   * served != requested VOIDS the cell (§TWA0 row 1); a VOID is no PASS and no FAIL.
-  * truncated = at least one timeout EVENT (^AGY_ERROR). A truncated PASS is a FLOOR, and the cell leaves every comparison (TA's rule).
-    EVENTS are the unit; print-timeout LINES (wa_facts.py cut_turns, 3 per event) are printed beside them and never quoted as turns.
+  * truncated = at least one timeout EVENT (an AGY_ERROR line whose reason names a timeout). A truncated PASS is a FLOOR, and the cell
+    leaves every comparison (TA's rule). EVENTS are the unit; print-timeout LINES (wa_facts.py cut_turns, 3 per event) are printed
+    beside them and never quoted as turns. The referee's TRUNCATED keys on one wording of the timeout (twanfs101, 2026-11-28: a
+    print_timeout in another wording read TRUNCATED 0), so each model's summary names the cells where the two instruments disagree.
   * CAP-TOKENS / CELL-KILLED: the cell's done_reason names the cap or the kill (§TWA0 row 6); never a void.
   * prediction (i): within a condition pair (model x problem), salt-diet's TURNS-CUT incidence and CAP-TOKENS incidence >= plain's,
     in CELLS; (iii) CELL-KILLED binds no cell outside a declared 503 episode (a503 > 0 on its ledger line)."""
@@ -40,7 +46,8 @@ MODELS = (('flash', 'gemini-3.8-flash-high', ('TWA-flash-tripwire.tsv', 'TWA-fla
 CATS = ('USED', 'USED (partial)', 'USED (unverified)', 'SPEC TRANSCRIBED, CONTRACT ABSENT', 'EXEC USE', 'EXEC USE (partial)',
         'TEST ORACLE', 'TEST ORACLE (partial)', 'WEAK TRACE', 'NO TRACE')
 COLS = ['id', 'model', 'problem', 'arm', 'rep', 'root', 'ended', 'scored', 'requested_model', 'served_models', 'client_sha256',
-        'export_sha', 'done_reason', 'verdict', 'TESTS', 'of_record', 'events', 'print_timeout_lines', 'scorer_truncated_turns',
+        'export_sha', 'done_reason', 'verdict', 'TESTS', 'of_record', 'events', 'agy_error_other', 'events_instrument',
+        'print_timeout_lines', 'scorer_truncated_turns',
         'truncated', 'cap_tokens', 'cell_killed', 'a503', 'turns_sent', 'wall_seconds', 'T', 'interface', 'shell_made_succ_ref', 'exit71',
         'hook_denials', 'fence_denials', 'bypass_sandbox', 'used_all', 'verus_last', 'stmt_solution_verbatim', 'stmt_tests_defines',
         'category', 'nonagy_workers', 'receipt_sha256_16']
@@ -120,6 +127,8 @@ def load():
     for name in ('receipts', 'meters', 'census', 'harvest'):
         src[name] = rows_of(name + '.tsv')
     for name, d in src.items():
+        if d is None:
+            continue
         miss = sorted(set(tally) - set(d))
         if miss:
             die('scored cells missing from %s: %s' % (name, ' '.join(miss)))
@@ -134,6 +143,7 @@ def load():
         if c['category'] not in CATS:
             die('%s: category %r is not one of block T\'s' % (c['cell'], c['category']))
     brain = rows_of('brain.tsv')
+    src['events'] = rows_of('events.tsv')   # OPTIONAL: twa_events.sh, each AGY_ERROR line classified by its own reason field
     return pop, tally, src, led, cats, stmt_facts(), brain
 
 
@@ -157,7 +167,12 @@ def table():
             if str(f.get(k)) != p[k]:
                 die('%s: facts %s=%r, the manifest says %r' % (i, k, f.get(k), p[k]))
         served = mt['served_models']
-        ev = hv['events_AGY_ERROR']
+        ev, other, inst = hv['events_AGY_ERROR'], 'UNREAD', 'harvest'   # the harvest counts EVERY ^AGY_ERROR line: unclassified
+        ec = (src['events'] or {}).get(i)
+        if ec is not None:
+            if ec['agy_error_lines'].isdigit() and ev.isdigit() and ec['agy_error_lines'] != ev:
+                die('%s: the event census reads %s AGY_ERROR lines, the harvest %s' % (i, ec['agy_error_lines'], ev))
+            ev, other, inst = ec['timeout_events'], ec['other_reasons'], 'census'   # timeout EVENTS, by each line's reason field
         dr = 'UNREAD' if f.get('done_reason') in (None, '', 'UNREAD') else str(f['done_reason'])   # empty is unread (kent's LOW)
         sfi = sf.get(i)
         sol = sfi['files'].get('solution.rs') if sfi else None
@@ -167,7 +182,8 @@ def table():
         r.update(requested_model=f.get('requested_model', 'UNREAD'), served_models=served, client_sha256=f.get('client_sha256', 'UNREAD'),
                  export_sha=str(f.get('export_sha', 'UNREAD'))[:12], done_reason=dr, verdict=rc['verdict'], TESTS=rc['TESTS'],
                  of_record='UNREAD (served model)' if s_unread else (('VOID (served %s)' % served) if void else rc['verdict']),
-                 events=ev, print_timeout_lines=str(f.get('cut_turns', 'UNREAD')), scorer_truncated_turns=rc['scorer_truncated_turns'],
+                 events=ev, agy_error_other=other, events_instrument=inst,
+                 print_timeout_lines=str(f.get('cut_turns', 'UNREAD')), scorer_truncated_turns=rc['scorer_truncated_turns'],
                  truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no'),
                  cap_tokens='UNREAD' if dr == 'UNREAD' else ('yes' if 'CAP' in dr.upper() else 'no'),
                  cell_killed='UNREAD' if dr == 'UNREAD' else ('yes' if 'KILL' in dr.upper() else 'no'),
@@ -232,6 +248,8 @@ def summary(rows):
     L.append('population %d · ended %d · scored %d · UNSCORED %d' % (
         len(rows), sum(r['ended'] not in ('no',) for r in rows), sum(r['scored'] == 'yes' for r in rows),
         sum(r['scored'] == 'no' for r in rows)))
+    L.append("events instrument: classified by reason (events.tsv) %d · the harvest's unclassified count %d" % (
+        sum(r['events_instrument'] == 'census' for r in rows), sum(r['events_instrument'] == 'harvest' for r in rows)))
     for m, model, _ in MODELS:
         rs = [r for r in rows if r['model'] == m]
         sc = [r for r in rs if r['scored'] == 'yes']
@@ -262,6 +280,10 @@ def summary(rows):
         L.append('%s comparison n per condition, truncated and VOID cells OUT: %s' % (m, ' · '.join(
             '%s %s %d' % (P, a, sum(r['truncated'] == 'no' and not r['of_record'].startswith('VOID')
                                     for r in sc if r['problem'] == P and r['arm'] == a)) for P in PROBLEMS for a in ARMS)))
+        ref = lambda r: r['scorer_truncated_turns'].isdigit() and int(r['scorer_truncated_turns']) > 0
+        dis = [r['id'] for r in sc if r['truncated'] in ('yes', 'no') and (r['truncated'] == 'yes') != ref(r)]
+        L.append("%s truncation instruments: timeout events in %s cells · the referee's TRUNCATED in %d cells · disagree %d%s" % (
+            m, yes(sc, 'truncated'), sum(ref(r) for r in sc), len(dis), (' [' + ' '.join(dis) + ']') if dis else ''))
         L.append('%s fence: hook denials %s · fence denials %s · exit 71 %s · BypassSandbox %s · shell refused %s · non-agy worker census %s' % (
             m, total(sc, 'hook_denials'), total(sc, 'fence_denials'), total(sc, 'exit71'), total(sc, 'bypass_sandbox'),
             total([dict(x=r['shell_made_succ_ref'].split('/')[-1]) for r in sc], 'x'),

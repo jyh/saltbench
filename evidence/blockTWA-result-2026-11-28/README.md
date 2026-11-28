@@ -30,6 +30,13 @@ is a result until the RESULT file exists and quotes these lines.
 - `twa_stmt.py` and its output `stmt-flash-wht.out`: per cell, how many of the Statement's non-comment lines occur verbatim in each `.rs`
   file, and which Statement names each file defines. Every cell's `interface.rs` already holds 24 of the 99 lines (the signatures), so
   24 is the floor. At the chain end it is re-run on the run box over every cell; a cell in two output files must agree.
+- `twa_events.sh` and its output `events.tsv` (read on the run box, read-only): per cell, every AGY_ERROR line in `ctl/agy-stderr-1.txt`
+  classified by its OWN `reason` field. A timeout EVENT is a line whose reason names a timeout; any other reason is printed by name and
+  is never a truncation; the `[agy] print timeout` lines and each distinct wording print beside. It exists because the referee's
+  TRUNCATED keys on one wording: `twanfs101`'s print_timeout came in another and the referee read TRUNCATED 0. When `events.tsv` is
+  present it is the generator's truncation instrument, and its line count must equal the harvest's or the cell refuses. Validated on a
+  local fixture (both wordings counted, an UNAVAILABLE reason not counted, an unparseable line counted apart, an absent file UNREAD).
+  The census at this commit was taken 2026-11-28 23:2xZ, while the chain ran; it is re-taken at the chain end.
 - `twa_brain_census.sh`: §TWA4 item 3, read on the run box at the chain end into `brain.tsv`: per cell, the agy client's own record read
   for `swarm` and `invoke_subagent` steps and for non-agy model names. A cell with no brain reads UNREAD, never clean. Validated on a
   local fixture (a planted name read back with its count; a clean brain `-`; an absent one UNREAD).
@@ -40,8 +47,8 @@ is a result until the RESULT file exists and quotes these lines.
 docstring, each with the clause it comes from: served ≠ requested VOIDS a cell; truncated means at least one timeout EVENT, and a truncated
 cell leaves every comparison; CAP-TOKENS and CELL-KILLED come from `done_reason`; predictions (i) and (iii) are read in cells.
 
-`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 29 arms,
-then 16 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. The mutants run only when every
+`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 36 arms,
+then 20 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. The mutants run only when every
 arm is green, because a red arm under a mutant proves nothing when it was red before. An unread value never prints as a number in a
 figure line: a count over cells with one unread reads `UNREAD (k of n cells)`, a problem pair with an unread value is not complete and
 prediction (i) is not read on it, and (iii) names its unread cells (kent's non-author read, 2026-11-28). `--check` matches WHOLE lines.

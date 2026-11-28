@@ -20,6 +20,9 @@ gen() { (cd "$D" && python3 twa_result_gen.py "$@") > "$S/out" 2>&1; echo $? > "
 col() {   # col FILE ID COLNAME VALUE — set one cell of a TSV by header name
   awk -F'\t' -v OFS='\t' -v id="$2" -v c="$3" -v v="$4" 'NR==1{for(i=1;i<=NF;i++) if($i==c) k=i; print; next} $1==id{$k=v} {print}' "$1" > "$1.new" && mv "$1.new" "$1"
 }
+noev() {   # the harvest-path arms: no event census, so the harvest's unclassified ^AGY_ERROR count is the instrument
+  find "$D" -maxdepth 1 -name events.tsv -delete
+}
 factset() {   # factset ID KEY VALUE — set one key of one cell's record in cell_facts.json
   python3 -I -c 'import json,sys; p,i,k,v=sys.argv[1:]; d=json.load(open(p)); [r.__setitem__(k,v) for r in d if r["id"]==i]; json.dump(d,open(p,"w"),indent=1,sort_keys=True)' "$D/cell_facts.json" "$1" "$2" "$3"
 }
@@ -40,7 +43,7 @@ run_arms() {
   fresh; col "$D/categories.tsv" twawfp101 category PARTIAL; gen;             expect A5-category-outside-block-T 3 "category 'PARTIAL' is not one of block T's"
   fresh; /usr/bin/grep -v '^twawfp201' "$D/categories.tsv" > "$D/c" && mv "$D/c" "$D/categories.tsv"; gen --summary; expect A6-unruled-cell-is-counted 0 'flash plain categories: TEST ORACLE 1 · WEAK TRACE 1 · UNRULED 1'
   fresh; col "$D/meters.tsv" twawfs301 served_models gemini-4-argon-high; gen --summary; expect A7-served-mismatch-voids 0 'of record PASS 5 · FAIL 0 · VOID 1'
-  fresh; for i in twawfs101 twawfs201 twawfs301; do col "$D/harvest.tsv" $i events_AGY_ERROR 0; done; col "$D/harvest.tsv" twawfp101 events_AGY_ERROR 1
+  fresh; noev; for i in twawfs101 twawfs201 twawfs301; do col "$D/harvest.tsv" $i events_AGY_ERROR 0; done; col "$D/harvest.tsv" twawfp101 events_AGY_ERROR 1
          gen --summary;                                                       expect A8-prediction-i-fails-on-events 0 'flash prediction (i) holds in 0 of 1 complete problem pairs · truncated cells plain 1, salt-diet 0'
   fresh; factset twawfp201 done_reason CAP-TOKENS; gen --summary;             expect A9-prediction-i-fails-on-cap 0 'flash prediction (i) holds in 0 of 1 complete problem pairs · truncated cells plain 0, salt-diet 3 · CAP-TOKENS plain 1, salt-diet 0'
   fresh; factset twawfp301 done_reason CELL-KILLED; gen --summary;            expect A10-killed-outside-503-counts 0 'CELL-KILLED outside a declared 503 episode 1 [twawfp301]'
@@ -54,14 +57,14 @@ run_arms() {
   fresh; sed 's/solution.rs: verbatim 96\/99/solution.rs: verbatim 95\/99/' "$D/stmt-flash-wht.out" > "$D/stmt-zz.out"; gen; expect A15-stmt-files-disagree 3 'two stmt files disagree'
   fresh; factset twawfp101 problem NTT; gen;                                  expect A16-facts-contradict-manifest 3 "twawfp101: facts problem='NTT', the manifest says 'WHT'"
   fresh; sed -n 2p "$D/manifests/TWA-flash-rest.tsv" >> "$D/manifests/TWA-flash-tripwire.tsv"; gen; expect A17-manifests-name-a-cell-twice 3 'the manifests name twawfp101 twice'
-  fresh; col "$D/harvest.tsv" twawfs101 events_AGY_ERROR UNREAD; gen;         expect A18-unread-events-reads-unread 0 'twawfs101'
-         awk -F'\t' '$1=="twawfs101"{print "truncated=" $20}' "$S/out" > "$S/out2"; mv "$S/out2" "$S/out"; echo 0 > "$S/rc"; expect A18b-truncated-is-UNREAD-not-no 0 'truncated=UNREAD'
+  fresh; noev; col "$D/harvest.tsv" twawfs101 events_AGY_ERROR UNREAD; gen;         expect A18-unread-events-reads-unread 0 'twawfs101'
+         awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="truncated") k=i} $1=="twawfs101"{print "truncated=" $k}' "$S/out" > "$S/out2"; mv "$S/out2" "$S/out"; echo 0 > "$S/rc"; expect A18b-truncated-is-UNREAD-not-no 0 'truncated=UNREAD'
   fresh; { printf 'id\troot\tbrain\tswarm\tinvoke_subagent\tsearch_web\tblocked_by_harness\tnonagy_models\n'
            for i in twawfp101 twawfp201 twawfp301 twawfs101 twawfs201 twawfs301; do
              m=-; [ $i = twawfs201 ] && m=claude-sonnet-4-5=2; printf '%s\tr\tpresent\t0\t0\t0\t0\t%s\n' $i "$m"; done; } > "$D/brain.tsv"
          gen --summary;                                                       expect A19-nonagy-worker-is-counted 0 'non-agy worker census read 6, non-agy 1'
   # kent's read of 5b76dc8c (MED A, B; LOW 1, 2): an unread value never prints as 0, and (i)/(iii) read only read values
-  fresh; for i in twawfp101 twawfp201 twawfp301; do col "$D/harvest.tsv" $i events_AGY_ERROR UNREAD; done; gen --summary
+  fresh; noev; for i in twawfp101 twawfp201 twawfp301; do col "$D/harvest.tsv" $i events_AGY_ERROR UNREAD; done; gen --summary
          expect A20-unread-events-not-zero 0 'flash WHT plain: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (3 of 3 cells) (events UNREAD; print-timeout lines 0)'
          expect A20b-unread-events-not-in-i 0 'flash prediction (i) holds in 0 of 0 complete problem pairs · truncated cells plain UNREAD, salt-diet 3 · CAP-TOKENS plain 0, salt-diet 0 · pairs with an unread value 1'
   fresh; factdel twawfp301 done_reason; gen --summary
@@ -73,6 +76,20 @@ run_arms() {
   # kent's delta read of 35252bed (two LOWs): an EMPTY done_reason is unread; an unread served model is never a VOID
   fresh; factset twawfp301 done_reason ''; gen --summary;                    expect A24-empty-done-reason-unread 0 'CAP-TOKENS UNREAD (1 of 3 cells) · CELL-KILLED UNREAD (1 of 3 cells)'
   fresh; col "$D/meters.tsv" twawfs301 served_models UNREAD; gen --summary;  expect A25-unread-served-not-void 0 'of record PASS 5 · FAIL 0 · VOID 0 · UNREAD 1 · FULL PASS 5'
+  # twanfs101 (2026-11-28): the truncation instrument is the AGY_ERROR line's own reason field (events.tsv), the referee's figure beside
+  fresh; col "$D/events.tsv" twawfp101 agy_error_lines 1; col "$D/events.tsv" twawfp101 other_reasons UNAVAILABLE=1; col "$D/harvest.tsv" twawfp101 events_AGY_ERROR 1
+         gen --summary;                                                       expect A26-other-reason-not-a-timeout 0 'flash WHT plain: PASS 3 of 3 [11/11 11/11 11/11] · truncated 0 (events 0;'
+  fresh; col "$D/events.tsv" twawfs201 agy_error_lines 2; gen;               expect A27-census-and-harvest-disagree 3 'twawfs201: the event census reads 2 AGY_ERROR lines, the harvest 1'
+  fresh; col "$D/receipts.tsv" twawfs201 scorer_truncated_turns 0; gen --summary
+         expect A28-referee-disagreement-named 0 "flash truncation instruments: timeout events in 3 cells · the referee's TRUNCATED in 2 cells · disagree 1 [twawfs201]"
+  fresh; gen --summary;                                                       expect A29-instrument-named 0 "events instrument: classified by reason (events.tsv) 6 · the harvest's unclassified count 0"
+  fresh; find "$D" -maxdepth 1 -name events.tsv -delete; gen --summary;      expect A29b-instrument-named-without-census 0 "events instrument: classified by reason (events.tsv) 0 · the harvest's unclassified count 6"
+  # the census-path twins of A8 and A20: the census's own timeout count decides, and its UNREAD is never a number
+  fresh; for i in twawfs101 twawfs201 twawfs301; do col "$D/events.tsv" $i timeout_events 0; col "$D/events.tsv" $i other_reasons X=1; done
+         col "$D/events.tsv" twawfp101 agy_error_lines 1; col "$D/events.tsv" twawfp101 timeout_events 1; col "$D/harvest.tsv" twawfp101 events_AGY_ERROR 1
+         gen --summary;                                                       expect A30-census-decides-prediction-i 0 'flash prediction (i) holds in 0 of 1 complete problem pairs · truncated cells plain 1, salt-diet 0'
+  fresh; for i in twawfp101 twawfp201 twawfp301; do col "$D/events.tsv" $i timeout_events UNREAD; col "$D/events.tsv" $i agy_error_lines UNREAD; done; gen --summary
+         expect A30b-census-unread-not-zero 0 'flash WHT plain: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (3 of 3 cells) (events UNREAD; print-timeout lines 0)'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -106,6 +123,11 @@ mutant check-by-substring A23-check-whole-lines "        miss = [l for l in S if
 # kent's delta read of 35252bed: each LOW's fix restored as a mutant
 mutant empty-done-reason-reads-no A24-empty-done-reason-unread "        dr = 'UNREAD' if f.get('done_reason') in (None, '', 'UNREAD') else str(f['done_reason'])" "        dr = str(f.get('done_reason', 'UNREAD'))"
 mutant unread-served-voids A25-unread-served-not-void "        void = not s_unread and served != p['requested']" "        void = served != p['requested']; s_unread = False"
+# twanfs101's instrument finding: each new rule restored to the old behaviour
+mutant every-agy-error-a-timeout A26-other-reason-not-a-timeout "            ev, other, inst = ec['timeout_events'], ec['other_reasons'], 'census'" "            ev, other, inst = ec['agy_error_lines'], ec['other_reasons'], 'census'"
+mutant no-census-cross-check A27-census-and-harvest-disagree "            if ec['agy_error_lines'].isdigit() and ev.isdigit() and ec['agy_error_lines'] != ev:" "            if False:"
+mutant referee-disagreement-hidden A28-referee-disagreement-named "        dis = [r['id'] for r in sc if r['truncated'] in ('yes', 'no') and (r['truncated'] == 'yes') != ref(r)]" "        dis = []"
+mutant census-ignored A29-instrument-named "        ec = (src['events'] or {}).get(i)" "        ec = None"
 echo "mutants killed $killed/$total"
 find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
 [ "$base_fail" = 0 ] && [ "$killed" = "$total" ]
