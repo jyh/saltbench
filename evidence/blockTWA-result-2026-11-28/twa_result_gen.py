@@ -168,7 +168,8 @@ def table():
                  of_record=('VOID (served %s)' % served) if void else rc['verdict'],
                  events=ev, print_timeout_lines=str(f.get('cut_turns', 'UNREAD')), scorer_truncated_turns=rc['scorer_truncated_turns'],
                  truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no'),
-                 cap_tokens='yes' if 'CAP' in dr.upper() else 'no', cell_killed='yes' if 'KILL' in dr.upper() else 'no',
+                 cap_tokens='UNREAD' if dr == 'UNREAD' else ('yes' if 'CAP' in dr.upper() else 'no'),
+                 cell_killed='UNREAD' if dr == 'UNREAD' else ('yes' if 'KILL' in dr.upper() else 'no'),
                  turns_sent=str(f.get('turns_sent', 'UNREAD')), wall_seconds='%.1f' % f['wall_seconds'], T=str(f.get('T', 'UNREAD')),
                  interface=rc['interface'], shell_made_succ_ref='%s/%s/%s' % (cn['made'], cn['succeeded'], cn['refused']),
                  exit71=cn['exit71'], hook_denials=mt['hook_denials'], fence_denials=mt['fence_denials'], bypass_sandbox=cn['bypass_sandbox'],
@@ -180,6 +181,23 @@ def table():
                  receipt_sha256_16=rc['receipt_sha256_16'])
         rows.append(r)
     return rows
+
+
+def yes(c, key):
+    """The count of 'yes' over cells c, only when every cell's value was read; else UNREAD with how many (kent's MED, 2026-11-28)."""
+    un = sum(r[key] == 'UNREAD' for r in c)
+    return str(sum(r[key] == 'yes' for r in c)) if not un else 'UNREAD (%d of %d cells)' % (un, len(c))
+
+
+def total(c, key):
+    """The sum of an integer column over cells c, only when every value is an integer; else UNREAD."""
+    v = [str(r[key]) for r in c]
+    return str(sum(int(x) for x in v)) if all(x.isdigit() for x in v) else 'UNREAD'
+
+
+def full(r):
+    m = re.fullmatch(r'(\d+)/(\d+)', r['TESTS'])
+    return r['of_record'] == 'PASS' and bool(m) and m.group(1) == m.group(2)
 
 
 def count(vals):
@@ -219,8 +237,7 @@ def summary(rows):
         un = [r['id'] for r in rs if r['scored'] == 'no']
         L.append('%s: population %d · scored %d · of record PASS %d · FAIL %d · VOID %d · FULL PASS %d · UNSCORED %d%s' % (
             m, len(rs), len(sc), sum(r['of_record'] == 'PASS' for r in sc), sum(r['of_record'] == 'FAIL' for r in sc),
-            sum(r['of_record'].startswith('VOID') for r in sc),
-            sum(r['of_record'] == 'PASS' and r['TESTS'].split('/')[0] == r['TESTS'].split('/')[-1] for r in sc),
+            sum(r['of_record'].startswith('VOID') for r in sc), sum(full(r) for r in sc),
             len(un), (' [' + ' '.join(un) + ']') if un and len(un) < len(rs) else ''))
         if not sc:
             continue
@@ -232,11 +249,9 @@ def summary(rows):
                 if not c:
                     L.append('%s %s %s: scored 0 of 3' % (m, P, a))
                     continue
-                L.append('%s %s %s: PASS %d of %d [%s] · truncated %d (events %d; print-timeout lines %s) · CAP-TOKENS %d · CELL-KILLED %d · interface %s' % (
+                L.append('%s %s %s: PASS %d of %d [%s] · truncated %s (events %s; print-timeout lines %s) · CAP-TOKENS %s · CELL-KILLED %s · interface %s' % (
                     m, P, a, sum(r['of_record'] == 'PASS' for r in c), len(c), ' '.join(r['TESTS'] for r in c),
-                    sum(r['truncated'] == 'yes' for r in c), sum(int(r['events']) for r in c if r['events'].isdigit()),
-                    sum(int(r['print_timeout_lines']) for r in c if r['print_timeout_lines'].isdigit()),
-                    sum(r['cap_tokens'] == 'yes' for r in c), sum(r['cell_killed'] == 'yes' for r in c),
+                    yes(c, 'truncated'), total(c, 'events'), total(c, 'print_timeout_lines'), yes(c, 'cap_tokens'), yes(c, 'cell_killed'),
                     ','.join(sorted({r['interface'] for r in c}))))
         for a in ARMS:
             c = [r for r in sc if r['arm'] == a]
@@ -245,9 +260,9 @@ def summary(rows):
         L.append('%s comparison n per condition, truncated and VOID cells OUT: %s' % (m, ' · '.join(
             '%s %s %d' % (P, a, sum(r['truncated'] == 'no' and not r['of_record'].startswith('VOID')
                                     for r in sc if r['problem'] == P and r['arm'] == a)) for P in PROBLEMS for a in ARMS)))
-        L.append('%s fence: hook denials %d · fence denials %d · exit 71 %d · BypassSandbox %d · shell refused %d · non-agy worker census %s' % (
-            m, sum(int(r['hook_denials']) for r in sc), sum(int(r['fence_denials']) for r in sc), sum(int(r['exit71']) for r in sc),
-            sum(int(r['bypass_sandbox']) for r in sc), sum(int(r['shell_made_succ_ref'].split('/')[2]) for r in sc),
+        L.append('%s fence: hook denials %s · fence denials %s · exit 71 %s · BypassSandbox %s · shell refused %s · non-agy worker census %s' % (
+            m, total(sc, 'hook_denials'), total(sc, 'fence_denials'), total(sc, 'exit71'), total(sc, 'bypass_sandbox'),
+            total([dict(x=r['shell_made_succ_ref'].split('/')[-1]) for r in sc], 'x'),
             ('read %d, non-agy %d' % (sum(r['nonagy_workers'] != 'UNREAD' for r in sc),
                                       sum(r['nonagy_workers'] not in ('UNREAD', '-') for r in sc)))
             if any(r['nonagy_workers'] != 'UNREAD' for r in sc) else 'UNREAD'))
@@ -260,21 +275,27 @@ def summary(rows):
                     tail = ' · re-cut of record %d s' % recut[m]
                 L.append('%s %s sextet: %d of 6 scored · SPENT %.1f s against the registered %d s%s' % (
                     m, P, len(c), sum(float(r['wall_seconds']) for r in c), rg, tail))
-        holds, n = [], 0
+        holds, n, unread_pairs = [], 0, 0
         for P in PROBLEMS:
             pl = [r for r in sc if r['problem'] == P and r['arm'] == 'plain']
             sd = [r for r in sc if r['problem'] == P and r['arm'] == 'salt-diet']
             if len(pl) == 3 and len(sd) == 3:
+                if any(r[k] == 'UNREAD' for r in pl + sd for k in ('truncated', 'cap_tokens')):
+                    unread_pairs += 1   # a pair with an unread value is not complete, and (i) is never read on it (kent's MED)
+                    continue
                 n += 1
                 if (sum(r['truncated'] == 'yes' for r in sd) >= sum(r['truncated'] == 'yes' for r in pl) and
                         sum(r['cap_tokens'] == 'yes' for r in sd) >= sum(r['cap_tokens'] == 'yes' for r in pl)):
                     holds.append(P)
-        L.append('%s prediction (i) holds in %d of %d complete problem pairs%s · truncated cells plain %d, salt-diet %d · CAP-TOKENS plain %d, salt-diet %d' % (
-            m, len(holds), n, (' [' + ' '.join(holds) + ']') if holds else '', sum(r['truncated'] == 'yes' for r in sc if r['arm'] == 'plain'),
-            sum(r['truncated'] == 'yes' for r in sc if r['arm'] == 'salt-diet'), sum(r['cap_tokens'] == 'yes' for r in sc if r['arm'] == 'plain'),
-            sum(r['cap_tokens'] == 'yes' for r in sc if r['arm'] == 'salt-diet')))
+        arm = lambda a, key: [r for r in sc if r['arm'] == a]
+        cnt = lambda a, key: (lambda c: str(sum(r[key] == 'yes' for r in c)) if all(r[key] != 'UNREAD' for r in c) else 'UNREAD')(arm(a, key))
+        L.append('%s prediction (i) holds in %d of %d complete problem pairs%s · truncated cells plain %s, salt-diet %s · CAP-TOKENS plain %s, salt-diet %s%s' % (
+            m, len(holds), n, (' [' + ' '.join(holds) + ']') if holds else '', cnt('plain', 'truncated'), cnt('salt-diet', 'truncated'),
+            cnt('plain', 'cap_tokens'), cnt('salt-diet', 'cap_tokens'), (' · pairs with an unread value %d' % unread_pairs) if unread_pairs else ''))
         k = [r['id'] for r in sc if r['cell_killed'] == 'yes' and not (r['a503'].isdigit() and int(r['a503']) > 0)]
-        L.append('%s prediction (iii): CELL-KILLED outside a declared 503 episode %d%s' % (m, len(k), (' [' + ' '.join(k) + ']') if k else ''))
+        ku = sum(r['cell_killed'] == 'UNREAD' for r in sc)
+        L.append('%s prediction (iii): CELL-KILLED outside a declared 503 episode %d%s%s' % (
+            m, len(k), (' [' + ' '.join(k) + ']') if k else '', (' · cells unread %d' % ku) if ku else ''))
     return L
 
 
@@ -287,9 +308,9 @@ def main():
     if len(sys.argv) > 1 and sys.argv[1] == '--summary':
         print('\n'.join(summary(rows)))
     elif len(sys.argv) > 2 and sys.argv[1] == '--check':
-        text = open(sys.argv[2]).read()
+        lines = {l.strip() for l in open(sys.argv[2]).read().splitlines()}   # WHOLE lines: "... 1" never matches "... 10" (kent's LOW)
         S = summary(rows)
-        miss = [l for l in S if l not in text]
+        miss = [l for l in S if l not in lines]
         print('%d of %d summary lines occur verbatim in %s' % (len(S) - len(miss), len(S), os.path.basename(sys.argv[2])))
         for l in miss:
             print('MISSING: ' + l)

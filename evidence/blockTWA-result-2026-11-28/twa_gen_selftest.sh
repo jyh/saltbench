@@ -23,6 +23,9 @@ col() {   # col FILE ID COLNAME VALUE — set one cell of a TSV by header name
 factset() {   # factset ID KEY VALUE — set one key of one cell's record in cell_facts.json
   python3 -I -c 'import json,sys; p,i,k,v=sys.argv[1:]; d=json.load(open(p)); [r.__setitem__(k,v) for r in d if r["id"]==i]; json.dump(d,open(p,"w"),indent=1,sort_keys=True)' "$D/cell_facts.json" "$1" "$2" "$3"
 }
+factdel() {   # factdel ID KEY — remove one key from one cell's record in cell_facts.json
+  python3 -I -c 'import json,sys; p,i,k=sys.argv[1:]; d=json.load(open(p)); [r.pop(k,None) for r in d if r["id"]==i]; json.dump(d,open(p,"w"),indent=1,sort_keys=True)' "$D/cell_facts.json" "$1" "$2"
+}
 expect() {   # expect NAME RC NEEDLE — the last gen's rc must equal RC and its output must contain NEEDLE (fixed string)
   local rc; rc=$(cat "$S/rc")
   if [ "$rc" = "$2" ] && /usr/bin/grep -q -F -- "$3" "$S/out"; then pass=$((pass+1)); echo "OK    $1 (rc $rc)"
@@ -57,6 +60,16 @@ run_arms() {
            for i in twawfp101 twawfp201 twawfp301 twawfs101 twawfs201 twawfs301; do
              m=-; [ $i = twawfs201 ] && m=claude-sonnet-4-5=2; printf '%s\tr\tpresent\t0\t0\t0\t0\t%s\n' $i "$m"; done; } > "$D/brain.tsv"
          gen --summary;                                                       expect A19-nonagy-worker-is-counted 0 'non-agy worker census read 6, non-agy 1'
+  # kent's read of 5b76dc8c (MED A, B; LOW 1, 2): an unread value never prints as 0, and (i)/(iii) read only read values
+  fresh; for i in twawfp101 twawfp201 twawfp301; do col "$D/harvest.tsv" $i events_AGY_ERROR UNREAD; done; gen --summary
+         expect A20-unread-events-not-zero 0 'flash WHT plain: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (3 of 3 cells) (events UNREAD; print-timeout lines 0)'
+         expect A20b-unread-events-not-in-i 0 'flash prediction (i) holds in 0 of 0 complete problem pairs · truncated cells plain UNREAD, salt-diet 3 · CAP-TOKENS plain 0, salt-diet 0 · pairs with an unread value 1'
+  fresh; factdel twawfp301 done_reason; gen --summary
+         expect A21-no-done-reason-not-zero 0 'CAP-TOKENS UNREAD (1 of 3 cells) · CELL-KILLED UNREAD (1 of 3 cells)'
+         expect A21b-no-done-reason-in-iii 0 'flash prediction (iii): CELL-KILLED outside a declared 503 episode 0 · cells unread 1'
+  fresh; col "$D/receipts.tsv" twawfp101 TESTS UNREAD; gen --summary;        expect A22-pass-tests-unread-not-full 0 'of record PASS 6 · FAIL 0 · VOID 0 · FULL PASS 5'
+  fresh; (cd "$D" && python3 twa_result_gen.py > cells.tsv && python3 twa_result_gen.py --summary | sed 's/episode 0$/episode 00/' > R.md); gen --check "$D/R.md"
+         expect A23-check-whole-lines 1 'MISSING: flash prediction (iii): CELL-KILLED outside a declared 503 episode 0'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -80,6 +93,13 @@ mutant killed-ignores-503 A11-killed-inside-503-does-not "and not (r['a503'].isd
 mutant no-category-check A5-category-outside-block-T "        if c['category'] not in CATS:" "        if False:"
 mutant check-skips-cells A14-check-stale-cells "        stale = not os.path.isfile(cp) or open(cp).read() != render(rows)" "        stale = False"
 mutant unread-events-read-no A18b-truncated-is-UNREAD-not-no "                 truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no')," "                 truncated='yes' if ev.isdigit() and int(ev) else 'no',"
+# kent's read of 5b76dc8c: each fix restored as a mutant
+mutant yes-ignores-unread A20-unread-events-not-zero "    return str(sum(r[key] == 'yes' for r in c)) if not un else 'UNREAD (%d of %d cells)' % (un, len(c))" "    return str(sum(r[key] == 'yes' for r in c))"
+mutant i-reads-unread-pairs A20b-unread-events-not-in-i "                if any(r[k] == 'UNREAD' for r in pl + sd for k in ('truncated', 'cap_tokens')):" "                if False:"
+mutant done-reason-unread-reads-no A21-no-done-reason-not-zero "                 cap_tokens='UNREAD' if dr == 'UNREAD' else (" "                 cap_tokens='no' if dr == 'UNREAD' else ("
+mutant iii-hides-unread A21b-no-done-reason-in-iii "        ku = sum(r['cell_killed'] == 'UNREAD' for r in sc)" "        ku = 0"
+mutant full-pass-without-digits A22-pass-tests-unread-not-full "    return r['of_record'] == 'PASS' and bool(m) and m.group(1) == m.group(2)" "    return r['of_record'] == 'PASS' and (not m or m.group(1) == m.group(2))"
+mutant check-by-substring A23-check-whole-lines "        miss = [l for l in S if l not in lines]" "        miss = [l for l in S if l not in open(sys.argv[2]).read()]"
 echo "mutants killed $killed/$total"
 find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
 [ "$base_fail" = 0 ] && [ "$killed" = "$total" ]
