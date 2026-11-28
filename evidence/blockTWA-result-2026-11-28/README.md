@@ -1,0 +1,45 @@
+# Block TWA (O37, agy lane × WHT/NTT × statement): the table of record and its generator
+
+The registration is `harness/systems-v3/AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md` (cited as TWA; ADDENDUM 2 the release,
+ADDENDUM 3 the Flash price re-cut); its price files are in `../blockTWA-2026-11-23/`. §TWA6 asks for a result of record per model, the
+per-cell statement line, and the census's O37 section re-cut in the same commit. This directory holds the inputs and the generator; the
+RESULT file is written when the chain ends.
+
+⚠️ **BUILT AHEAD, 2026-11-28, on the six Flash WHT cells.** At this commit 6 of 24 cells are scored and 18 read UNSCORED. Nothing here
+is a result until the RESULT file exists and quotes these lines.
+
+**Tracked copies of the hand's record** (`twa_collect.py SCORE_DIR MANIFEST_DIR RUNS_DIR`; it computes nothing, it copies or reads fields):
+- `manifests/`: the four registered chain manifests, byte copies. Each copy's sha256/16 must equal the one ADDENDUM 2 prints, which the
+  collector reads from the amendment's text. They ARE the population (24 rows).
+- `tally.tsv`: the hand's tally, a byte copy, one row per scored cell. Its `statement` column is the hand's automatic reading and is not
+  the category of record (see `categories.tsv`).
+- `cell_facts.json`: `wa_facts.py` per scored cell (read on the run box from each cell's own `ctl/`). Its `cut_turns` counts
+  `print timeout` LINES (3 per timeout event), never turns.
+- `receipts.tsv`: per cell, from its `score_wave_v3.sh` receipt: verdict, TESTS, the scorer's truncated-turn figure, interface, and the
+  receipt's sha256/16. The receipts are not copied (their first lines name the scorer's private tool paths).
+- `meters.tsv`: `agy_meter_v3.py` per cell: requested and served models, verdicts, T, hook and fence denials.
+- `census.tsv`: the hand's shell census per cell: commands made/succeeded/refused, exit 71, BypassSandbox, the settings' agentMode.
+- `harvest.tsv`: the hand's harvest reads per cell: timeout EVENTS (`^AGY_ERROR`), the served line, the used-position read (every
+  contracted exec fn ensured inside `verus!`, by line position) and the subject's own last verus result.
+- `ledger.tsv`: each fired cell's `CONDITION-*` line from its supervisor's ledger: end token and a503 count. A cell can be ENDED and
+  not yet scored.
+
+**The lead's files:**
+- `categories.tsv`: the statement category per scored cell, a READING of the subject's code in block T's categories under block T's
+  11-22 rule, each row naming the lines read. A category is not a score. A scored cell with no row reads UNRULED and is counted.
+- `twa_stmt.py` and its output `stmt-flash-wht.out`: per cell, how many of the Statement's non-comment lines occur verbatim in each `.rs`
+  file, and which Statement names each file defines. Every cell's `interface.rs` already holds 24 of the 99 lines (the signatures), so
+  24 is the floor. At the chain end it is re-run on the run box over every cell; a cell in two output files must agree.
+- `twa_brain_census.sh`: §TWA4 item 3, read on the run box at the chain end into `brain.tsv`: per cell, the agy client's own record read
+  for `swarm` and `invoke_subagent` steps and for non-agy model names. A cell with no brain reads UNREAD, never clean. Validated on a
+  local fixture (a planted name read back with its count; a clean brain `-`; an absent one UNREAD).
+
+**The generator:** `twa_result_gen.py` reads the files above and the two price files, and nothing else.
+`python3 twa_result_gen.py > cells.tsv` writes the per-cell table (24 rows); `--summary` prints every figure line the RESULT quotes;
+`--check <result>` asserts each occurs there verbatim and that `cells.tsv` equals the table printed now. Its reading rules are in its
+docstring, each with the clause it comes from: served ≠ requested VOIDS a cell; truncated means at least one timeout EVENT, and a truncated
+cell leaves every comparison; CAP-TOKENS and CELL-KILLED come from `done_reason`; predictions (i) and (iii) are read in cells.
+
+`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 21 arms,
+then 8 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. The mutants run only when every
+arm is green, because a red arm under a mutant proves nothing when it was red before.

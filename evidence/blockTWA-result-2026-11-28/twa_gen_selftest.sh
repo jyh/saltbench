@@ -1,0 +1,85 @@
+#!/bin/bash
+# twa_gen_selftest.sh — drives every refusal and reading rule of twa_result_gen.py on COPIES of this directory's tracked inputs, in a
+# scratch tree (this directory is read, never written). Each arm states what it plants and what must happen. Then MUTANTS: each restores
+# a weaker rule in a copy of the generator and must turn its own arm RED (the suite is validated by its ability to fail).
+#   bash twa_gen_selftest.sh            -> one line per arm, then 'arms N/N' and 'mutants killed K/K'; rc 0 iff all hold
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+S=$(mktemp -d "${TMPDIR:-/tmp}/twa-selftest.XXXXXX")
+pass=0; fail=0; FAILED=""
+fresh() {   # a clean copy of the inputs at $S/t/evidence/{blockTWA-result-2026-11-28,blockTWA-2026-11-23}
+  find "$S" -mindepth 1 -maxdepth 1 -name t -exec rm -rf {} +
+  mkdir -p "$S/t/evidence"
+  cp -R "$HERE" "$S/t/evidence/blockTWA-result-2026-11-28"
+  cp -R "$HERE/../blockTWA-2026-11-23" "$S/t/evidence/blockTWA-2026-11-23"
+  D="$S/t/evidence/blockTWA-result-2026-11-28"
+  [ -n "${MUT:-}" ] && cp "$MUT" "$D/twa_result_gen.py"
+  true
+}
+gen() { (cd "$D" && python3 twa_result_gen.py "$@") > "$S/out" 2>&1; echo $? > "$S/rc"; }
+col() {   # col FILE ID COLNAME VALUE — set one cell of a TSV by header name
+  awk -F'\t' -v OFS='\t' -v id="$2" -v c="$3" -v v="$4" 'NR==1{for(i=1;i<=NF;i++) if($i==c) k=i; print; next} $1==id{$k=v} {print}' "$1" > "$1.new" && mv "$1.new" "$1"
+}
+factset() {   # factset ID KEY VALUE — set one key of one cell's record in cell_facts.json
+  python3 -I -c 'import json,sys; p,i,k,v=sys.argv[1:]; d=json.load(open(p)); [r.__setitem__(k,v) for r in d if r["id"]==i]; json.dump(d,open(p,"w"),indent=1,sort_keys=True)' "$D/cell_facts.json" "$1" "$2" "$3"
+}
+expect() {   # expect NAME RC NEEDLE — the last gen's rc must equal RC and its output must contain NEEDLE (fixed string)
+  local rc; rc=$(cat "$S/rc")
+  if [ "$rc" = "$2" ] && /usr/bin/grep -q -F -- "$3" "$S/out"; then pass=$((pass+1)); echo "OK    $1 (rc $rc)"
+  else fail=$((fail+1)); FAILED="$FAILED $1"; echo "FAIL  $1 (rc $rc, wanted rc $2 and: $3)"; sed -n '1,3p' "$S/out" | sed 's/^/      /'; fi
+}
+run_arms() {
+  fresh; gen --summary;                                                        expect A0-baseline 0 'flash: population 12 · scored 6'
+  fresh; /usr/bin/grep '^twawfp101	' "$D/tally.tsv" >> "$D/tally.tsv"; gen;   expect A1-tally-names-a-cell-twice 3 'tally.tsv names twawfp101 twice'
+  fresh; /usr/bin/grep '^twawfp101	' "$D/tally.tsv" | sed 's/^twawfp101/twaxxx101/' >> "$D/tally.tsv"; gen; expect A2-tally-id-outside-population 3 'tally ids outside the population: twaxxx101'
+  fresh; /usr/bin/grep -v '^twawfs201' "$D/meters.tsv" > "$D/m" && mv "$D/m" "$D/meters.tsv"; gen; expect A3-scored-cell-missing-from-meters 3 'scored cells missing from meters: twawfs201'
+  fresh; printf 'twanfp101\tUSED\tplanted\n' >> "$D/categories.tsv"; gen;     expect A4-category-for-unscored-cell 3 'categories for cells that are not scored: twanfp101'
+  fresh; col "$D/categories.tsv" twawfp101 category PARTIAL; gen;             expect A5-category-outside-block-T 3 "category 'PARTIAL' is not one of block T's"
+  fresh; /usr/bin/grep -v '^twawfp201' "$D/categories.tsv" > "$D/c" && mv "$D/c" "$D/categories.tsv"; gen --summary; expect A6-unruled-cell-is-counted 0 'flash plain categories: TEST ORACLE 1 · WEAK TRACE 1 · UNRULED 1'
+  fresh; col "$D/meters.tsv" twawfs301 served_models gemini-4-argon-high; gen --summary; expect A7-served-mismatch-voids 0 'of record PASS 5 · FAIL 0 · VOID 1'
+  fresh; for i in twawfs101 twawfs201 twawfs301; do col "$D/harvest.tsv" $i events_AGY_ERROR 0; done; col "$D/harvest.tsv" twawfp101 events_AGY_ERROR 1
+         gen --summary;                                                       expect A8-prediction-i-fails-on-events 0 'flash prediction (i) holds in 0 of 1 complete problem pairs · truncated cells plain 1, salt-diet 0'
+  fresh; factset twawfp201 done_reason CAP-TOKENS; gen --summary;             expect A9-prediction-i-fails-on-cap 0 'flash prediction (i) holds in 0 of 1 complete problem pairs · truncated cells plain 0, salt-diet 3 · CAP-TOKENS plain 1, salt-diet 0'
+  fresh; factset twawfp301 done_reason CELL-KILLED; gen --summary;            expect A10-killed-outside-503-counts 0 'CELL-KILLED outside a declared 503 episode 1 [twawfp301]'
+  fresh; factset twawfp301 done_reason CELL-KILLED; col "$D/ledger.tsv" twawfp301 a503 2; gen --summary; expect A11-killed-inside-503-does-not 0 'CELL-KILLED outside a declared 503 episode 0'
+  fresh; (cd "$D" && python3 twa_result_gen.py > cells.tsv && python3 twa_result_gen.py --summary > R.md); gen --check "$D/R.md"; expect A12-check-clean 0 'cells.tsv equals the table printed now'
+  fresh; (cd "$D" && python3 twa_result_gen.py > cells.tsv && python3 twa_result_gen.py --summary | sed 's/SPENT 8241.0 s/SPENT 8241.1 s/' > R.md); gen --check "$D/R.md"; expect A13-check-one-digit-missing 1 'MISSING: flash WHT sextet: 6 of 6 scored · SPENT 8241.0 s'
+  fresh; (cd "$D" && python3 twa_result_gen.py > cells.tsv && python3 twa_result_gen.py --summary > R.md); col "$D/cells.tsv" twawfp101 wall_seconds 624.7
+         /usr/bin/grep -c -F '	624.7	' "$D/cells.tsv" > "$S/plant"; gen --check "$D/R.md"
+         [ "$(cat "$S/plant")" = 1 ] || echo "PLANT ABSENT" >> "$S/out";  expect A14-check-stale-cells 1 'cells.tsv DIFFERS FROM the table printed now'
+         /usr/bin/grep -q -F 'PLANT ABSENT' "$S/out" && { fail=$((fail+1)); FAILED="$FAILED A14-plant"; echo "FAIL  A14-plant (the planted wall is not in cells.tsv: the arm tested nothing)"; }
+  fresh; sed 's/solution.rs: verbatim 96\/99/solution.rs: verbatim 95\/99/' "$D/stmt-flash-wht.out" > "$D/stmt-zz.out"; gen; expect A15-stmt-files-disagree 3 'two stmt files disagree'
+  fresh; factset twawfp101 problem NTT; gen;                                  expect A16-facts-contradict-manifest 3 "twawfp101: facts problem='NTT', the manifest says 'WHT'"
+  fresh; sed -n 2p "$D/manifests/TWA-flash-rest.tsv" >> "$D/manifests/TWA-flash-tripwire.tsv"; gen; expect A17-manifests-name-a-cell-twice 3 'the manifests name twawfp101 twice'
+  fresh; col "$D/harvest.tsv" twawfs101 events_AGY_ERROR UNREAD; gen;         expect A18-unread-events-reads-unread 0 'twawfs101'
+         awk -F'\t' '$1=="twawfs101"{print "truncated=" $20}' "$S/out" > "$S/out2"; mv "$S/out2" "$S/out"; echo 0 > "$S/rc"; expect A18b-truncated-is-UNREAD-not-no 0 'truncated=UNREAD'
+  fresh; { printf 'id\troot\tbrain\tswarm\tinvoke_subagent\tsearch_web\tblocked_by_harness\tnonagy_models\n'
+           for i in twawfp101 twawfp201 twawfp301 twawfs101 twawfs201 twawfs301; do
+             m=-; [ $i = twawfs201 ] && m=claude-sonnet-4-5=2; printf '%s\tr\tpresent\t0\t0\t0\t0\t%s\n' $i "$m"; done; } > "$D/brain.tsv"
+         gen --summary;                                                       expect A19-nonagy-worker-is-counted 0 'non-agy worker census read 6, non-agy 1'
+}
+echo "== arms on the generator as committed"
+MUT="" run_arms
+echo "arms $pass/$((pass+fail))${FAILED:+ · FAILED:$FAILED}"
+base_fail=$fail
+# MUTANTS: each weakens one rule; its arm must go RED (the arm list is re-run whole, and the named arm must be among the failures).
+G="$HERE/twa_result_gen.py"; killed=0; total=0
+mutant() {   # mutant NAME ARM PY-OLD PY-NEW
+  total=$((total+1)); local M="$S/mut-$1.py"
+  python3 -I -c 'import sys; s=open(sys.argv[1]).read(); o,n=sys.argv[3],sys.argv[4]; assert s.count(o)==1, "mutant site not unique: "+o; open(sys.argv[2],"w").write(s.replace(o,n))' "$G" "$M" "$3" "$4" || { echo "MUTANT $1: site not found"; return; }
+  pass=0; fail=0; FAILED=""; MUT="$M" run_arms > "$S/mut-$1.log" 2>&1
+  case " $FAILED " in *" $2 "*) killed=$((killed+1)); echo "KILLED   $1 (arm $2 red; red arms:$FAILED)";; *) echo "SURVIVED $1 (arm $2 stayed green; red arms:${FAILED:- none})";; esac
+}
+echo "== mutants"
+if [ "$base_fail" != 0 ]; then echo "mutants NOT RUN: the baseline has red arms, so a red arm under a mutant would prove nothing"; exit 1; fi
+mutant no-dup-guard A1-tally-names-a-cell-twice "            die('%s names %s twice' % (name, r[key]))" "            pass"
+mutant no-void-rule A7-served-mismatch-voids "        void = served != p['requested']" "        void = False"
+mutant truncated-by-lines A8-prediction-i-fails-on-events "                 truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no')," "                 truncated='yes' if int(str(f.get('cut_turns', 0))) else 'no',"
+mutant no-cap-in-i A9-prediction-i-fails-on-cap "                        sum(r['cap_tokens'] == 'yes' for r in sd) >= sum(r['cap_tokens'] == 'yes' for r in pl)):" "                        True):"
+mutant killed-ignores-503 A11-killed-inside-503-does-not "and not (r['a503'].isdigit() and int(r['a503']) > 0)]" "]"
+mutant no-category-check A5-category-outside-block-T "        if c['category'] not in CATS:" "        if False:"
+mutant check-skips-cells A14-check-stale-cells "        stale = not os.path.isfile(cp) or open(cp).read() != render(rows)" "        stale = False"
+mutant unread-events-read-no A18b-truncated-is-UNREAD-not-no "                 truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no')," "                 truncated='yes' if ev.isdigit() and int(ev) else 'no',"
+echo "mutants killed $killed/$total"
+find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
+[ "$base_fail" = 0 ] && [ "$killed" = "$total" ]

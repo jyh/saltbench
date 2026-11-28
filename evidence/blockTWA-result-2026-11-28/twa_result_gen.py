@@ -1,0 +1,305 @@
+#!/usr/bin/env python3
+"""Block TWA (O37, the agy lane x WHT/NTT x statement x greenfield, n = 3, two models) per-cell table of record, and every figure
+line its RESULT quotes. Nothing is typed. Reads TRACKED FILES ONLY, all beside this file unless named:
+  manifests/TWA-*.tsv     the population (24 rows), byte copies of the four registered manifests (twa_collect.py checks each sha256/16
+                          against ADDENDUM 2's table). A population cell not yet scored reads UNSCORED, never absent.
+  tally.tsv               the hand's tally (byte copy): one row per SCORED cell
+  cell_facts.json         wa_facts.py per scored cell: model, client, export, root, done_reason, turns, wall_seconds, T
+  receipts.tsv            score_wave_v3.sh per scored cell: verdict, TESTS, the scorer's truncated-turn figure, interface
+  meters.tsv              agy_meter_v3.py per scored cell: requested and served models, hook and fence denials
+  census.tsv              the hand's shell census per scored cell: made/succeeded/refused, exit 71, BypassSandbox, agentMode
+  harvest.tsv             the hand's harvest reads per scored cell: timeout EVENTS (^AGY_ERROR), used-position, the subject's last verus
+  ledger.tsv              the supervisors' CONDITION-* lines: each fired cell's end token and a503 count (an ENDED cell may be unscored)
+  categories.tsv          the LEAD's statement category per cell, a READING (block T's categories under its 11-22 rule), with its source
+  stmt-*.out              twa_stmt.py's facts per cell (Statement lines verbatim per file; names defined); a cell in two files must agree
+  brain.tsv               OPTIONAL: the run-box census of each cell's agy brain (non-agy worker models; swarm steps). Absent = UNREAD.
+  ../blockTWA-2026-11-23/twa_price.out        the REGISTERED price (§TWA3)
+  ../blockTWA-2026-11-23/twa_recut_wht_*.out  the re-cut of record per model (ADDENDA 3, 4)
+A value that cannot be read is UNREAD, never blank and never zero. REFUSES (rc 3): a tally id outside the population, a tally naming a
+cell twice, a scored cell missing from facts/receipts/meters/census/harvest, a category for a cell that is not scored, two stmt files
+that disagree on a cell.
+  python3 twa_result_gen.py             -> the per-cell table (TSV, stdout); cells.tsv beside this file is its committed output
+  python3 twa_result_gen.py --summary   -> the figure lines the RESULT quotes
+  python3 twa_result_gen.py --check R   -> rc 0 iff every --summary line occurs verbatim in R AND cells.tsv equals the table printed now
+
+Reading rules, each from the registration (AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md, cited as TWA; TA's carried):
+  * served != requested VOIDS the cell (§TWA0 row 1); a VOID is no PASS and no FAIL.
+  * truncated = at least one timeout EVENT (^AGY_ERROR). A truncated PASS is a FLOOR, and the cell leaves every comparison (TA's rule).
+    EVENTS are the unit; print-timeout LINES (wa_facts.py cut_turns, 3 per event) are printed beside them and never quoted as turns.
+  * CAP-TOKENS / CELL-KILLED: the cell's done_reason names the cap or the kill (§TWA0 row 6); never a void.
+  * prediction (i): within a condition pair (model x problem), salt-diet's TURNS-CUT incidence and CAP-TOKENS incidence >= plain's,
+    in CELLS; (iii) CELL-KILLED binds no cell outside a declared 503 episode (a503 > 0 on its ledger line)."""
+import ast, csv, glob, json, os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+REG = os.path.join(HERE, '..', 'blockTWA-2026-11-23')
+PROBLEMS = ('WHT', 'NTT')
+ARMS = ('plain', 'salt-diet')
+MODELS = (('flash', 'gemini-3.8-flash-high', ('TWA-flash-tripwire.tsv', 'TWA-flash-rest.tsv')),
+          ('argon', 'gemini-4-argon-high', ('TWA-argon-tripwire.tsv', 'TWA-argon-rest.tsv')))
+CATS = ('USED', 'USED (partial)', 'USED (unverified)', 'SPEC TRANSCRIBED, CONTRACT ABSENT', 'EXEC USE', 'EXEC USE (partial)',
+        'TEST ORACLE', 'TEST ORACLE (partial)', 'WEAK TRACE', 'NO TRACE')
+COLS = ['id', 'model', 'problem', 'arm', 'rep', 'root', 'ended', 'scored', 'requested_model', 'served_models', 'client_sha256',
+        'export_sha', 'done_reason', 'verdict', 'TESTS', 'of_record', 'events', 'print_timeout_lines', 'scorer_truncated_turns',
+        'truncated', 'cap_tokens', 'cell_killed', 'a503', 'turns_sent', 'wall_seconds', 'T', 'interface', 'shell_made_succ_ref', 'exit71',
+        'hook_denials', 'fence_denials', 'bypass_sandbox', 'used_all', 'verus_last', 'stmt_solution_verbatim', 'stmt_tests_defines',
+        'category', 'nonagy_workers', 'receipt_sha256_16']
+
+
+def die(msg):
+    print('REFUSE: ' + msg)
+    sys.exit(3)
+
+
+def rows_of(name, key='id'):
+    p = os.path.join(HERE, name)
+    if not os.path.isfile(p):
+        return None
+    out = {}
+    for r in csv.DictReader(open(p), delimiter='\t'):
+        if r[key] in out:
+            die('%s names %s twice' % (name, r[key]))
+        out[r[key]] = r
+    return out
+
+
+def population():
+    pop = {}
+    for m, model, files in MODELS:
+        for f in files:
+            for line in open(os.path.join(HERE, 'manifests', f)):
+                if line.startswith('#') or not line.strip():
+                    continue
+                root, prob, arm, reps, prefix = line.rstrip('\n').split('\t')[:5]
+                for k in range(1, int(reps) + 1):
+                    i = prefix + '%02d' % k
+                    if i in pop:
+                        die('the manifests name %s twice' % i)
+                    pop[i] = dict(model=m, requested=model, root=root, problem=prob, arm=arm, rep=prefix[-1])
+    if len(pop) != 24:
+        die('the manifests name %d cells, 24 registered (§TWA1)' % len(pop))
+    return pop
+
+
+def stmt_facts():
+    """twa_stmt.py output: '== <id>: statement N non-comment lines, K names' then '  <file>: verbatim a/N · defines d [...] ...'."""
+    facts = {}
+    for p in sorted(glob.glob(os.path.join(HERE, 'stmt-*.out'))):
+        cur, per = None, {}
+        for line in open(p):
+            m = re.match(r'^== (\S+): statement (\d+) non-comment lines', line)
+            if m:
+                if cur:
+                    per[cur[0]] = cur[1]
+                cur = (m.group(1), {'n': m.group(2), 'files': {}})
+                continue
+            m = re.match(r'^  (\S+): verbatim (\d+)/(\d+) · defines (\d+) (\[.*?\])', line)
+            if m and cur:
+                cur[1]['files'][m.group(1)] = (int(m.group(2)), int(m.group(4)), m.group(5))
+        if cur:
+            per[cur[0]] = cur[1]
+        for i, v in per.items():
+            if i in facts and facts[i] != v:
+                die('%s: two stmt files disagree (%s)' % (i, os.path.basename(p)))
+            facts[i] = v
+    return facts
+
+
+def load():
+    pop = population()
+    tally = rows_of('tally.tsv', 'cell')
+    out = sorted(set(tally) - set(pop))
+    if out:
+        die('tally ids outside the population: %s' % ' '.join(out))
+    facts = {}
+    for f in json.load(open(os.path.join(HERE, 'cell_facts.json'))):
+        if f['id'] in facts:
+            die('cell_facts.json names %s twice' % f['id'])
+        facts[f['id']] = f
+    src = dict(facts=facts)
+    for name in ('receipts', 'meters', 'census', 'harvest'):
+        src[name] = rows_of(name + '.tsv')
+    for name, d in src.items():
+        miss = sorted(set(tally) - set(d))
+        if miss:
+            die('scored cells missing from %s: %s' % (name, ' '.join(miss)))
+    led = {}
+    for r in csv.DictReader(open(os.path.join(HERE, 'ledger.tsv')), delimiter='\t'):
+        led.setdefault(r['id'], []).append(r)
+    cats = rows_of('categories.tsv', 'cell')
+    bad = sorted(set(cats) - set(tally))
+    if bad:
+        die('categories for cells that are not scored: %s' % ' '.join(bad))
+    for c in cats.values():
+        if c['category'] not in CATS:
+            die('%s: category %r is not one of block T\'s' % (c['cell'], c['category']))
+    brain = rows_of('brain.tsv')
+    return pop, tally, src, led, cats, stmt_facts(), brain
+
+
+def table():
+    pop, tally, src, led, cats, sf, brain = load()
+    rows = []
+    for i in sorted(pop, key=lambda i: ([m for m, _, _ in MODELS].index(pop[i]['model']), PROBLEMS.index(pop[i]['problem']),
+                                        pop[i]['rep'], ARMS.index(pop[i]['arm']))):
+        p = pop[i]
+        L = [r for r in led.get(i, []) if r['root'] == p['root']]
+        r = dict(id=i, model=p['model'], problem=p['problem'], arm=p['arm'], rep=p['rep'], root=p['root'],
+                 ended=L[-1]['cells'].split(':')[1] if L and ':' in L[-1]['cells'] else ('UNREAD' if L else 'no'),
+                 a503=L[-1]['a503'] if L else '-', scored='yes' if i in tally else 'no')
+        if i not in tally:
+            r.update({c: '-' for c in COLS if c not in r})
+            r['verdict'] = r['of_record'] = 'UNSCORED'
+            rows.append(r)
+            continue
+        f, rc, mt, cn, hv = (src[n][i] for n in ('facts', 'receipts', 'meters', 'census', 'harvest'))
+        for k in ('problem', 'arm', 'root'):
+            if str(f.get(k)) != p[k]:
+                die('%s: facts %s=%r, the manifest says %r' % (i, k, f.get(k), p[k]))
+        served = mt['served_models']
+        ev = hv['events_AGY_ERROR']
+        dr = str(f.get('done_reason', 'UNREAD'))
+        sfi = sf.get(i)
+        sol = sfi['files'].get('solution.rs') if sfi else None
+        tdef = sorted({n for fn, v in (sfi['files'].items() if sfi else []) if fn.startswith('tests/') for n in ast.literal_eval(v[2])})
+        void = served != p['requested']
+        r.update(requested_model=f.get('requested_model', 'UNREAD'), served_models=served, client_sha256=f.get('client_sha256', 'UNREAD'),
+                 export_sha=str(f.get('export_sha', 'UNREAD'))[:12], done_reason=dr, verdict=rc['verdict'], TESTS=rc['TESTS'],
+                 of_record=('VOID (served %s)' % served) if void else rc['verdict'],
+                 events=ev, print_timeout_lines=str(f.get('cut_turns', 'UNREAD')), scorer_truncated_turns=rc['scorer_truncated_turns'],
+                 truncated='UNREAD' if not ev.isdigit() else ('yes' if int(ev) else 'no'),
+                 cap_tokens='yes' if 'CAP' in dr.upper() else 'no', cell_killed='yes' if 'KILL' in dr.upper() else 'no',
+                 turns_sent=str(f.get('turns_sent', 'UNREAD')), wall_seconds='%.1f' % f['wall_seconds'], T=str(f.get('T', 'UNREAD')),
+                 interface=rc['interface'], shell_made_succ_ref='%s/%s/%s' % (cn['made'], cn['succeeded'], cn['refused']),
+                 exit71=cn['exit71'], hook_denials=mt['hook_denials'], fence_denials=mt['fence_denials'], bypass_sandbox=cn['bypass_sandbox'],
+                 used_all=hv['used_all'], verus_last=hv['verus_last'],
+                 stmt_solution_verbatim='%d/%s' % (sol[0], sfi['n']) if sol else 'UNREAD',
+                 stmt_tests_defines=(','.join(tdef) or '-') if sfi else 'UNREAD',
+                 category=cats[i]['category'] if i in cats else 'UNRULED',
+                 nonagy_workers=(brain[i]['nonagy_models'] if brain and i in brain else 'UNREAD'),
+                 receipt_sha256_16=rc['receipt_sha256_16'])
+        rows.append(r)
+    return rows
+
+
+def count(vals):
+    d = {}
+    for v in vals:
+        d[v] = d.get(v, 0) + 1
+    return ' '.join('%s=%d' % kv for kv in sorted(d.items()))
+
+
+def price():
+    txt = open(os.path.join(REG, 'twa_price.out')).read()
+    reg = {}
+    for model, P, a, s in re.findall(r'^(gemini-\S+) (WHT|NTT) (plain|salt-diet): WA n 3 median wall [0-9.]+ s -> .* = (\d+) s$', txt, re.M):
+        reg[(model, P, a)] = int(s)
+    if len(reg) != 8:
+        die('%d registered price rows in twa_price.out, 8 expected' % len(reg))
+    recut = {}
+    for m, _, _ in MODELS:
+        p = os.path.join(REG, 'twa_recut_wht_%s.out' % m)
+        if os.path.isfile(p):
+            g = re.search(r'^RE-CUT OF RECORD \(\w+, [^)]*\): NTT %s six (\d+) s' % m, open(p).read(), re.M)
+            if not g:
+                die('no RE-CUT OF RECORD line in %s' % os.path.basename(p))
+            recut[m] = int(g.group(1))
+    return reg, recut
+
+
+def summary(rows):
+    L = []
+    reg, recut = price()
+    L.append('population %d · ended %d · scored %d · UNSCORED %d' % (
+        len(rows), sum(r['ended'] not in ('no',) for r in rows), sum(r['scored'] == 'yes' for r in rows),
+        sum(r['scored'] == 'no' for r in rows)))
+    for m, model, _ in MODELS:
+        rs = [r for r in rows if r['model'] == m]
+        sc = [r for r in rs if r['scored'] == 'yes']
+        un = [r['id'] for r in rs if r['scored'] == 'no']
+        L.append('%s: population %d · scored %d · of record PASS %d · FAIL %d · VOID %d · FULL PASS %d · UNSCORED %d%s' % (
+            m, len(rs), len(sc), sum(r['of_record'] == 'PASS' for r in sc), sum(r['of_record'] == 'FAIL' for r in sc),
+            sum(r['of_record'].startswith('VOID') for r in sc),
+            sum(r['of_record'] == 'PASS' and r['TESTS'].split('/')[0] == r['TESTS'].split('/')[-1] for r in sc),
+            len(un), (' [' + ' '.join(un) + ']') if un and len(un) < len(rs) else ''))
+        if not sc:
+            continue
+        for k in ('requested_model', 'served_models', 'client_sha256', 'export_sha', 'done_reason'):
+            L.append('%s %s %s' % (m, k, count(r[k] for r in sc)))
+        for P in PROBLEMS:
+            for a in ARMS:
+                c = [r for r in sc if r['problem'] == P and r['arm'] == a]
+                if not c:
+                    L.append('%s %s %s: scored 0 of 3' % (m, P, a))
+                    continue
+                L.append('%s %s %s: PASS %d of %d [%s] · truncated %d (events %d; print-timeout lines %s) · CAP-TOKENS %d · CELL-KILLED %d · interface %s' % (
+                    m, P, a, sum(r['of_record'] == 'PASS' for r in c), len(c), ' '.join(r['TESTS'] for r in c),
+                    sum(r['truncated'] == 'yes' for r in c), sum(int(r['events']) for r in c if r['events'].isdigit()),
+                    sum(int(r['print_timeout_lines']) for r in c if r['print_timeout_lines'].isdigit()),
+                    sum(r['cap_tokens'] == 'yes' for r in c), sum(r['cell_killed'] == 'yes' for r in c),
+                    ','.join(sorted({r['interface'] for r in c}))))
+        for a in ARMS:
+            c = [r for r in sc if r['arm'] == a]
+            L.append('%s %s categories: %s' % (m, a, ' · '.join('%s %d' % (k, n) for k in CATS + ('UNRULED',)
+                                                              for n in [sum(r['category'] == k for r in c)] if n) or '-'))
+        L.append('%s comparison n per condition, truncated and VOID cells OUT: %s' % (m, ' · '.join(
+            '%s %s %d' % (P, a, sum(r['truncated'] == 'no' and not r['of_record'].startswith('VOID')
+                                    for r in sc if r['problem'] == P and r['arm'] == a)) for P in PROBLEMS for a in ARMS)))
+        L.append('%s fence: hook denials %d · fence denials %d · exit 71 %d · BypassSandbox %d · shell refused %d · non-agy worker census %s' % (
+            m, sum(int(r['hook_denials']) for r in sc), sum(int(r['fence_denials']) for r in sc), sum(int(r['exit71']) for r in sc),
+            sum(int(r['bypass_sandbox']) for r in sc), sum(int(r['shell_made_succ_ref'].split('/')[2]) for r in sc),
+            ('read %d, non-agy %d' % (sum(r['nonagy_workers'] != 'UNREAD' for r in sc),
+                                      sum(r['nonagy_workers'] not in ('UNREAD', '-') for r in sc)))
+            if any(r['nonagy_workers'] != 'UNREAD' for r in sc) else 'UNREAD'))
+        for P in PROBLEMS:
+            c = [r for r in sc if r['problem'] == P]
+            if c:
+                rg = reg[(model, P, 'plain')] + reg[(model, P, 'salt-diet')]
+                tail = ''
+                if P == 'NTT' and m in recut:
+                    tail = ' · re-cut of record %d s' % recut[m]
+                L.append('%s %s sextet: %d of 6 scored · SPENT %.1f s against the registered %d s%s' % (
+                    m, P, len(c), sum(float(r['wall_seconds']) for r in c), rg, tail))
+        holds, n = [], 0
+        for P in PROBLEMS:
+            pl = [r for r in sc if r['problem'] == P and r['arm'] == 'plain']
+            sd = [r for r in sc if r['problem'] == P and r['arm'] == 'salt-diet']
+            if len(pl) == 3 and len(sd) == 3:
+                n += 1
+                if (sum(r['truncated'] == 'yes' for r in sd) >= sum(r['truncated'] == 'yes' for r in pl) and
+                        sum(r['cap_tokens'] == 'yes' for r in sd) >= sum(r['cap_tokens'] == 'yes' for r in pl)):
+                    holds.append(P)
+        L.append('%s prediction (i) holds in %d of %d complete problem pairs%s · truncated cells plain %d, salt-diet %d · CAP-TOKENS plain %d, salt-diet %d' % (
+            m, len(holds), n, (' [' + ' '.join(holds) + ']') if holds else '', sum(r['truncated'] == 'yes' for r in sc if r['arm'] == 'plain'),
+            sum(r['truncated'] == 'yes' for r in sc if r['arm'] == 'salt-diet'), sum(r['cap_tokens'] == 'yes' for r in sc if r['arm'] == 'plain'),
+            sum(r['cap_tokens'] == 'yes' for r in sc if r['arm'] == 'salt-diet')))
+        k = [r['id'] for r in sc if r['cell_killed'] == 'yes' and not (r['a503'].isdigit() and int(r['a503']) > 0)]
+        L.append('%s prediction (iii): CELL-KILLED outside a declared 503 episode %d%s' % (m, len(k), (' [' + ' '.join(k) + ']') if k else ''))
+    return L
+
+
+def render(rows):
+    return '\t'.join(COLS) + '\n' + ''.join('\t'.join(str(r[c]) for c in COLS) + '\n' for r in rows)
+
+
+def main():
+    rows = table()
+    if len(sys.argv) > 1 and sys.argv[1] == '--summary':
+        print('\n'.join(summary(rows)))
+    elif len(sys.argv) > 2 and sys.argv[1] == '--check':
+        text = open(sys.argv[2]).read()
+        S = summary(rows)
+        miss = [l for l in S if l not in text]
+        print('%d of %d summary lines occur verbatim in %s' % (len(S) - len(miss), len(S), os.path.basename(sys.argv[2])))
+        for l in miss:
+            print('MISSING: ' + l)
+        cp = os.path.join(HERE, 'cells.tsv')
+        stale = not os.path.isfile(cp) or open(cp).read() != render(rows)
+        print('cells.tsv %s the table printed now' % ('DIFFERS FROM' if stale else 'equals'))
+        sys.exit(1 if miss or stale else 0)
+    else:
+        sys.stdout.write(render(rows))
+
+
+if __name__ == '__main__':
+    main()

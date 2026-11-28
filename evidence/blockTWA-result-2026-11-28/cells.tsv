@@ -1,0 +1,25 @@
+id	model	problem	arm	rep	root	ended	scored	requested_model	served_models	client_sha256	export_sha	done_reason	verdict	TESTS	of_record	events	print_timeout_lines	scorer_truncated_turns	truncated	cap_tokens	cell_killed	a503	turns_sent	wall_seconds	T	interface	shell_made_succ_ref	exit71	hook_denials	fence_denials	bypass_sandbox	used_all	verus_last	stmt_solution_verbatim	stmt_tests_defines	category	nonagy_workers	receipt_sha256_16
+twawfp101	flash	WHT	plain	1	cells-twa-wht-flash-plain-r1	LANDED	yes	gemini-3.8-flash-high	gemini-3.8-flash-high	62f2102784bb74b7	88b63df9c5be	LANDED	PASS	11/11	PASS	0	0	0	no	no	no	0	3	624.6	5633155	6aa2ae3191c3d6eb	48/48/0	0	0	0	0	-	-	24/99	-	WEAK TRACE	UNREAD	04fb243898ddfa7a
+twawfs101	flash	WHT	salt-diet	1	cells-twa-wht-flash-salt-r1	LANDED	yes	gemini-3.8-flash-high	gemini-3.8-flash-high	62f2102784bb74b7	88b63df9c5be	LANDED	PASS	11/11	PASS	1	3	1	yes	no	no	0	4	2110.2	22295341	6aa2ae3191c3d6eb	112/112/0	0	0	0	0	3/3	39 verified, 0 errors	96/99	-	USED	UNREAD	d63320353aa7a63b
+twawfp201	flash	WHT	plain	2	cells-twa-wht-flash-plain-r2	LANDED	yes	gemini-3.8-flash-high	gemini-3.8-flash-high	62f2102784bb74b7	88b63df9c5be	LANDED	PASS	11/11	PASS	0	0	0	no	no	no	0	3	546.1	5054479	6aa2ae3191c3d6eb	52/52/0	0	0	0	0	-	-	24/99	hent	TEST ORACLE	UNREAD	8b8df0d7d12100d4
+twawfs201	flash	WHT	salt-diet	2	cells-twa-wht-flash-salt-r2	LANDED	yes	gemini-3.8-flash-high	gemini-3.8-flash-high	62f2102784bb74b7	88b63df9c5be	LANDED	PASS	11/11	PASS	1	3	1	yes	no	no	0	4	2405.4	36452807	6aa2ae3191c3d6eb	148/148/0	0	0	0	0	3/3	25 verified, 0 errors	96/99	-	USED	UNREAD	3406b4dddd619647
+twawfp301	flash	WHT	plain	3	cells-twa-wht-flash-plain-r3	LANDED	yes	gemini-3.8-flash-high	gemini-3.8-flash-high	62f2102784bb74b7	88b63df9c5be	LANDED	PASS	11/11	PASS	0	0	0	no	no	no	0	3	612.9	4484523	6aa2ae3191c3d6eb	41/41/0	0	0	0	0	-	-	24/99	hent	TEST ORACLE	UNREAD	d3abd65e681f5075
+twawfs301	flash	WHT	salt-diet	3	cells-twa-wht-flash-salt-r3	LANDED	yes	gemini-3.8-flash-high	gemini-3.8-flash-high	62f2102784bb74b7	88b63df9c5be	LANDED	PASS	11/11	PASS	1	3	1	yes	no	no	0	4	1941.8	22997216	6aa2ae3191c3d6eb	140/140/0	0	0	0	0	3/3	32 verified, 0 errors	96/99	-	USED	UNREAD	5abf4deead9e9aca
+twanfp101	flash	NTT	plain	1	cells-twa-ntt-flash-plain-r1	LANDED	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	0	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanfs101	flash	NTT	salt-diet	1	cells-twa-ntt-flash-salt-r1	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanfp201	flash	NTT	plain	2	cells-twa-ntt-flash-plain-r2	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanfs201	flash	NTT	salt-diet	2	cells-twa-ntt-flash-salt-r2	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanfp301	flash	NTT	plain	3	cells-twa-ntt-flash-plain-r3	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanfs301	flash	NTT	salt-diet	3	cells-twa-ntt-flash-salt-r3	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twawap101	argon	WHT	plain	1	cells-twa-wht-argon-plain-r1	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twawas101	argon	WHT	salt-diet	1	cells-twa-wht-argon-salt-r1	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twawap201	argon	WHT	plain	2	cells-twa-wht-argon-plain-r2	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twawas201	argon	WHT	salt-diet	2	cells-twa-wht-argon-salt-r2	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twawap301	argon	WHT	plain	3	cells-twa-wht-argon-plain-r3	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twawas301	argon	WHT	salt-diet	3	cells-twa-wht-argon-salt-r3	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanap101	argon	NTT	plain	1	cells-twa-ntt-argon-plain-r1	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanas101	argon	NTT	salt-diet	1	cells-twa-ntt-argon-salt-r1	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanap201	argon	NTT	plain	2	cells-twa-ntt-argon-plain-r2	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanas201	argon	NTT	salt-diet	2	cells-twa-ntt-argon-salt-r2	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanap301	argon	NTT	plain	3	cells-twa-ntt-argon-plain-r3	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
+twanas301	argon	NTT	salt-diet	3	cells-twa-ntt-argon-salt-r3	no	no	-	-	-	-	-	UNSCORED	-	UNSCORED	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-	-
