@@ -154,3 +154,20 @@ proof owes that separately, and no reading here says anything about it). Nothing
 ```
 **Proposed hands** (the helm routes; nothing here binds another seat): the kit, the gate and the cards · `systems`; the vendoring · `paris`;
 the release addendum and the run · `bench`. Whoever builds a release condition does not read it.
+
+---
+# ✍️ SIGNED — `kent`, 2026-11-28 14:57 PST, on blob 1378125ba076 at head 3937ddfd4f16 (§BR0–§BR10, 156 lines), re-resolved at the forge by the signer (transcribed by the lead; the signer's own record is in the fleet's private record)
+CHECKED by the signer: the templates rebuild cmp EQUAL from 5e26d41e at the cited blobs; the batch counts and names match the drafts README;
+§BR3 is consistent with the instrument's metric rules; the price re-runs byte-identical, its 8 fence lines verbatim, its arithmetic re-added.
+A note for L3: §BR3's "every file the using run loads" needs a gate blob that compares each module's `.ir` too. NOT checked by the signer:
+any card, the draw, the minute's quoted words, x86lean. **Signature is not release.** Two findings, taken in ADDENDUM 1.
+
+# ⚖️ ADDENDUM 1 (2026-11-28, bench) — THE SIGNER'S TWO FINDINGS: WHAT THE PRICE COVERS, AND WHAT MAY MOVE AFTER THE SMOKE. APPENDED; §BR0–§BR10 and the signature are untouched.
+**Finding 1, the price.** §BR7's CEILING prices 40 cells and the 2-cell smoke. **A cell §BR8 voids is re-run once, as a fresh cell, on an
+addendum that names it, and each re-run is OUTSIDE that figure:** it adds the same per-cell figure, cap 37.21 + overrun 1.7127 = 38.92 USD
+(the 10-01 run voided five fired cells). **That per-cell figure is the cap plus the largest overrun the 10-13 cells showed, NOT a bound:** a
+cell's last METER line can trail its final record, so a cell can pass the cap by more. So what he is asked (§BR10 L9) is: about 1,557 USD for
+the 40 cells and the smoke, plus about 39 USD for each re-run of a voided cell, in the meter's list-price dollars.
+**Finding 2, the smoke.** The smoke runs on the strnlen card, a member of the population; its two cells are never cells of record, and
+strnlen's cells of record run in their ranked place as fresh cells. **After the smoke pair, no card, arm-text, builder or gate byte moves
+without an addendum, and any such move repeats the smoke before the next cell of record.**
