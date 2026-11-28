@@ -186,3 +186,26 @@ ruled at the 11-28 council): TWA's first cell fires only after the helm posts th
 HELD at its seam, never killed, for TWA's chain, and resumes after it.
 **The window, unchanged:** a TWA cell not FIRED by 2026-11-30 00:00Z is unreached, never re-cut, and its condition is reported at the n it
 reached.
+
+---
+# ⚖️ ADDENDUM 3 (2026-11-28, bench) — THE FLASH PRICE RE-CUT AFTER THE WHT SEXTET (§TWA3, TA ADDENDUM 5's form). APPENDED.
+The six Flash WHT cells (the hand gemini; T-TWA-F, then the WHT five as one chain): **6 of 6 PASS TESTS 11/11** on the withheld G suite
+(the referee at `88b63df9`), served `gemini-3.8-flash-high` on client `62f2102784bb74b7` (requested = served, read by the chain after each
+cell), exit 71 0, a503 0, CAP-TOKENS 0, CELL-KILLED 0. **Each salt-diet cell has TURNS-CUT 1** (one print timeout at 1,800 s): each PASS is a
+FLOOR and its token, turn and wall figures are not poolable as results (§TWA0 row 6); the plain cells have none.
+The re-cut is printed by `evidence/blockTWA-2026-11-23/twa_recut_wht.py flash` (output `twa_recut_wht_flash.out` beside it) from
+`twa_price.out` and the hand's tally copied as `flash-wht-tally.tsv`. Per arm, the ratio of TWA's WHT median wall to WA's WHT median wall
+(extras none) replaces the registered statement ratio (which crossed a client seam), and NTT's re-cut is 3 x WA's NTT median wall x it:
+```
+ALL plain: TWA WHT median 612.9 s over n 3 · WA WHT median 587.2 s · ratio 1.044
+ALL salt-diet: TWA WHT median 2110.2 s over n 3 · WA WHT median 1487.2 s · ratio 1.419
+ALL NTT plain: registered 1719 s · re-cut 3 x 614.1 x 1.044 = 1923 s
+ALL NTT salt-diet: registered 1828 s · re-cut 3 x 1263.0 x 1.419 = 5376 s
+ALL NTT flash six: registered 3547 s · re-cut 7299 s = 2.03 h
+POOLABLE: UNAVAILABLE — every salt-diet cell has a cut turn, so no poolable wall exists for that arm; the re-cut is ALL's
+WHT flash six spent 8241.0 s of cell wall (registered 3795 s)
+RE-CUT OF RECORD (ALL, the larger): NTT flash six 7299 s = 2.03 h
+```
+**A price is a forecast, not a result**, so the re-cut of record uses every WHT wall (ALL): the POOLABLE reading, which would leave the cut
+cells out, has no salt-diet cell to read. The ratios rest on one problem; argon is re-cut by its own WHT sextet before its NTT fires.
+**Flash NTT continues** in §TWA2's order. The edge is unchanged: every TWA cell FIRED before 2026-11-30 00:00Z.
