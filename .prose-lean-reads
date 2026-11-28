@@ -1,3 +1,6 @@
 # a claim record: id, path, claim-sha12, lean-decl (<tracked .lean path>::<name>), stmt-sha12, author, reader, date  -- see scripts/check_prose_lean.py
 o88-2026-10-26-001	README.md	a837adfa40c3	evidence/step0-b-triage-2026-09-01/probe18_unsat.lean::stageC_problem18_unsatisfiable	27c489fc2dd2	paper	math	2026-10-26
 o88-2026-10-26-002	paper/saltbench-v1.tex	70498804bc5a	evidence/step0-b-triage-2026-09-01/probe18_unsat.lean::stageC_problem18_unsatisfiable	27c489fc2dd2	paper	math	2026-10-26
+o88-2026-11-28-001	paper/saltbench-v1.tex	05c0d1c8aaf5	evidence/step0-b-triage-2026-09-01/probe18_slice.lean::probe_occurrence_at_1_is_false	86e5d360c37d	paper	kent	2026-11-28
+o88-2026-11-28-002	paper/saltbench-v1.tex	05c0d1c8aaf5	evidence/step0-b-triage-2026-09-01/probe18_unsat.lean::problem_spec_forces_zero_at_aaaa_aa	6f8eb083e5b2	paper	kent	2026-11-28
+o88-2026-11-28-003	paper/saltbench-v1.tex	05c0d1c8aaf5	evidence/step0-b-triage-2026-09-01/probe18_unsat.lean::stageC_problem18_unsatisfiable	27c489fc2dd2	paper	kent	2026-11-28
