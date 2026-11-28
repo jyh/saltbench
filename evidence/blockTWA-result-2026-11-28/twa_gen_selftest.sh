@@ -90,6 +90,12 @@ run_arms() {
          gen --summary;                                                       expect A30-census-decides-prediction-i 0 'flash prediction (i) holds in 0 of 1 complete problem pairs · truncated cells plain 1, salt-diet 0'
   fresh; for i in twawfp101 twawfp201 twawfp301; do col "$D/events.tsv" $i timeout_events UNREAD; col "$D/events.tsv" $i agy_error_lines UNREAD; done; gen --summary
          expect A30b-census-unread-not-zero 0 'flash WHT plain: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (3 of 3 cells) (events UNREAD; print-timeout lines 0)'
+  # kent's delta read of f72e4cd (MED G, H): no timeout event beside a line the census cannot classify is UNREAD, never "not truncated"
+  fresh; for i in twawfs101 twawfs201 twawfs301; do col "$D/events.tsv" $i timeout_events 0; col "$D/events.tsv" $i unparsed 1; done; gen --summary
+         expect A31-unparsed-line-unread 0 'flash WHT salt-diet: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (3 of 3 cells) (events UNREAD;'
+         expect A31c-unparsed-not-in-i 0 'flash prediction (i) holds in 0 of 0 complete problem pairs · truncated cells plain 0, salt-diet UNREAD · CAP-TOKENS plain 0, salt-diet 0 · pairs with an unread value 1'
+  fresh; col "$D/events.tsv" twawfs101 timeout_events 0; col "$D/events.tsv" twawfs101 other_reasons NO-REASON=1; gen --summary
+         expect A31b-reasonless-line-unread 0 'flash WHT salt-diet: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (1 of 3 cells)'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -128,6 +134,7 @@ mutant every-agy-error-a-timeout A26-other-reason-not-a-timeout "            ev,
 mutant no-census-cross-check A27-census-and-harvest-disagree "            if ec['agy_error_lines'].isdigit() and ev.isdigit() and ec['agy_error_lines'] != ev:" "            if False:"
 mutant referee-disagreement-hidden A28-referee-disagreement-named "        dis = [r['id'] for r in sc if r['truncated'] in ('yes', 'no') and (r['truncated'] == 'yes') != ref(r)]" "        dis = []"
 mutant census-ignored A29-instrument-named "        ec = (src['events'] or {}).get(i)" "        ec = None"
+mutant unclassifiable-reads-zero A31-unparsed-line-unread "            if ev == '0' and amb:" "            if False:"
 echo "mutants killed $killed/$total"
 find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
 [ "$base_fail" = 0 ] && [ "$killed" = "$total" ]

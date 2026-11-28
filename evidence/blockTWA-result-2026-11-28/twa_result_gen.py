@@ -173,6 +173,9 @@ def table():
             if ec['agy_error_lines'].isdigit() and ev.isdigit() and ec['agy_error_lines'] != ev:
                 die('%s: the event census reads %s AGY_ERROR lines, the harvest %s' % (i, ec['agy_error_lines'], ev))
             ev, other, inst = ec['timeout_events'], ec['other_reasons'], 'census'   # timeout EVENTS, by each line's reason field
+            amb = ec.get('unparsed', '0') not in ('0', '') or 'NO-REASON' in ec['other_reasons']
+            if ev == '0' and amb:
+                ev = 'UNREAD'   # a line the census cannot classify may be a timeout: no timeout event beside it is UNREAD (kent's MED)
         dr = 'UNREAD' if f.get('done_reason') in (None, '', 'UNREAD') else str(f['done_reason'])   # empty is unread (kent's LOW)
         sfi = sf.get(i)
         sol = sfi['files'].get('solution.rs') if sfi else None
