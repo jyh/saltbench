@@ -96,6 +96,11 @@ run_arms() {
          expect A31c-unparsed-not-in-i 0 'flash prediction (i) holds in 0 of 0 complete problem pairs · truncated cells plain 0, salt-diet UNREAD · CAP-TOKENS plain 0, salt-diet 0 · pairs with an unread value 1'
   fresh; col "$D/events.tsv" twawfs101 timeout_events 0; col "$D/events.tsv" twawfs101 other_reasons NO-REASON=1; gen --summary
          expect A31b-reasonless-line-unread 0 'flash WHT salt-diet: PASS 3 of 3 [11/11 11/11 11/11] · truncated UNREAD (1 of 3 cells)'
+  # the census lines (§TWA6: the census's O37 section is re-cut in the same commit as the RESULT)
+  fresh; gen --census; expect A32-census-line 0 'block TWA gemini-3.8-flash-high: 4 conditions, 2 at n = 3, 0 at 0 < n < 3, 2 at n = 0 · cells of record 6 · LANDED 6 · PASS 6 · VOID 0 · truncated (floors) 3'
+         expect A32b-census-total 0 'block TWA: WHT and NTT x statement, agy lane: 8 conditions, 2 at n = 3, cells of record 6'
+  fresh; (cd "$D" && python3 twa_result_gen.py --census | sed 's/cells of record 6$/cells of record 7/' > C.md); gen --check-census "$D/C.md"
+         expect A33-check-census-missing 1 'MISSING: block TWA: WHT and NTT x statement, agy lane: 8 conditions, 2 at n = 3, cells of record 6'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -135,6 +140,7 @@ mutant no-census-cross-check A27-census-and-harvest-disagree "            if ec[
 mutant referee-disagreement-hidden A28-referee-disagreement-named "        dis = [r['id'] for r in sc if r['truncated'] in ('yes', 'no') and (r['truncated'] == 'yes') != ref(r)]" "        dis = []"
 mutant census-ignored A29-instrument-named "        ec = (src['events'] or {}).get(i)" "        ec = None"
 mutant unclassifiable-reads-zero A31-unparsed-line-unread "            if ev == '0' and amb:" "            if False:"
+mutant census-counts-unscored A32-census-line "        sc = [r for r in rows if r['model'] == m and r['scored'] == 'yes']" "        sc = [r for r in rows if r['model'] == m]"
 echo "mutants killed $killed/$total"
 find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
 [ "$base_fail" = 0 ] && [ "$killed" = "$total" ]

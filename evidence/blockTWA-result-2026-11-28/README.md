@@ -47,8 +47,8 @@ is a result until the RESULT file exists and quotes these lines.
 docstring, each with the clause it comes from: served ≠ requested VOIDS a cell; truncated means at least one timeout EVENT, and a truncated
 cell leaves every comparison; CAP-TOKENS and CELL-KILLED come from `done_reason`; predictions (i) and (iii) are read in cells.
 
-`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 39 arms,
-then 21 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. The mutants run only when every
+`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 42 arms,
+then 22 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. The mutants run only when every
 arm is green, because a red arm under a mutant proves nothing when it was red before. An unread value never prints as a number in a
 figure line: a count over cells with one unread reads `UNREAD (k of n cells)`, a problem pair with an unread value is not complete and
 prediction (i) is not read on it, and (iii) names its unread cells (kent's non-author read, 2026-11-28). `--check` matches WHOLE lines.

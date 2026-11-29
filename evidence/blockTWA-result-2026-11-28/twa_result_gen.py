@@ -326,6 +326,23 @@ def summary(rows):
     return L
 
 
+def census(rows):
+    """The census's block TWA lines (§TWA6: the O37 section is re-cut in the same commit as the RESULT). A cell of record is a SCORED cell;
+    a condition's n is its scored cells. ADDENDUM 2: a cell not fired by 2026-11-30 00:00Z is unreached, and its condition is reported at
+    the n it reached, so the line counts conditions at n = 3, at 0 < n < 3 and at n = 0, never 'complete'."""
+    out, tc, tf, tn = [], 0, 0, 0
+    for m, model, _ in MODELS:
+        sc = [r for r in rows if r['model'] == m and r['scored'] == 'yes']
+        per = [sum(1 for r in sc if r['problem'] == P and r['arm'] == a) for P in PROBLEMS for a in ARMS]
+        full, zero = sum(v == 3 for v in per), sum(v == 0 for v in per)
+        out.append('block TWA %s: %d conditions, %d at n = 3, %d at 0 < n < 3, %d at n = 0 · cells of record %d · LANDED %d · PASS %d · VOID %d · truncated (floors) %s' % (
+            model, len(per), full, len(per) - full - zero, zero, len(sc), sum(r['done_reason'] == 'LANDED' for r in sc),
+            sum(r['of_record'] == 'PASS' for r in sc), sum(r['of_record'].startswith('VOID') for r in sc), yes(sc, 'truncated')))
+        tc, tf, tn = tc + len(per), tf + full, tn + len(sc)
+    out.append('block TWA: WHT and NTT x statement, agy lane: %d conditions, %d at n = 3, cells of record %d' % (tc, tf, tn))
+    return out
+
+
 def render(rows):
     return '\t'.join(COLS) + '\n' + ''.join('\t'.join(str(r[c]) for c in COLS) + '\n' for r in rows)
 
@@ -334,6 +351,18 @@ def main():
     rows = table()
     if len(sys.argv) > 1 and sys.argv[1] == '--summary':
         print('\n'.join(summary(rows)))
+    elif len(sys.argv) > 1 and sys.argv[1] == '--census':
+        print('\n'.join(census(rows)))
+    elif len(sys.argv) > 2 and sys.argv[1] == '--check-census':
+        lines = {l.strip() for l in open(sys.argv[2]).read().splitlines()}
+        C = census(rows)
+        miss = [l for l in C if l not in lines]
+        print('%d of %d census lines occur verbatim in %s' % (len(C) - len(miss), len(C), os.path.basename(sys.argv[2])))
+        for l in miss:
+            print('MISSING: ' + l)
+        sys.exit(1 if miss else 0)
+    elif len(sys.argv) > 1 and sys.argv[1] not in ('--check',):
+        die('unknown argument %r (the modes: none, --summary, --check R, --census, --check-census F)' % sys.argv[1])
     elif len(sys.argv) > 2 and sys.argv[1] == '--check':
         lines = {l.strip() for l in open(sys.argv[2]).read().splitlines()}   # WHOLE lines: "... 1" never matches "... 10" (kent's LOW)
         S = summary(rows)
