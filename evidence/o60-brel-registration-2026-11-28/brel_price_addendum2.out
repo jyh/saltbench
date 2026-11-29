@@ -1,0 +1,12 @@
+10-13 plain: n 20 · min 6.18 · median 8.97 · mean 9.50 · max 22.12 · sum 190.07 USD · CAP-COST 0 of 20
+10-13 salt-diet: n 20 · min 10.54 · median 37.30 · mean 32.24 · max 38.92 · sum 644.88 USD · CAP-COST 12 of 20
+cap C1_USD 37.21 (the 10-01 registration, row 8, unchanged) · largest overrun past it in the 10-13 cells 1.7127
+(b-rel) 40 cells, both arms priced from the 10-13 salt-diet cells:
+  CENTRAL  40 x median 37.30 = 1491.82 USD
+  MEAN     40 x mean 32.24 = 1289.76 USD
+  CEILING  40 x (cap 37.21 + overrun 1.7127) = 1556.91 USD   <- the binding number
+  + smoke  2 cells inside the same per-cell ceiling: <= 77.85 USD
+NOT REGISTERED, a judgment printed as one (O60 plan §3): a cap re-priced up to 2x for functions larger than the primitives would put the ceiling at 3045.31 USD
+Dollars are the meter's list-price model on a subscription, not invoices (10-13 §R5). Pool points are the PM's to convert.
+(b-rel) after withdrawals: 38 cells x 38.9227 = 1479.06 USD · smoke 2 x 38.9227 = 77.85 USD · cells and smoke together 1556.91 USD
+  re-runs of voided cells: at most 4 x 38.9227 = 155.69 USD · all together at most 1712.60 USD

@@ -54,6 +54,21 @@ read from a secondary record rather than the object, the row says so.
 | attribution in the record | `PRE-REGISTRATION.md` section 3, `SCOUT-STAGE0.md`, `RESULTS-stage0-2026-08-29.md` |
 | obligation | none arises from issue text, since none is redistributed; a reader who rebuilds the projection takes the source repositories' licences with it, and the `repo` field carries the attribution per row. The scorer is `swebench` 4.1.0 (MIT), used unmodified through the pinned images |
 
+### 1.4 S3-Systems (authored for this benchmark; added 2026-11-28)
+
+| field | value |
+|---|---|
+| source | authored for this benchmark, not drawn from a public set: five classic systems components in Rust, `Crc32`, `FreeList`, `LRU`, `LZW` and `Paxos`. The algorithms are classic and have public implementations; what was authored here is the cards, the references, the suites and the mutants (the paper states the recall confound this leaves). Each is four files of one shape: a task card, a greenfield reference (`G`), a base plus a change request for a maintenance card (`B`), and the referee's name list. Each of the ten cards carries a withheld test suite, and a withheld mutant set was authored against each suite |
+| pin | a dated export, frozen before any model call. Its file shape and its byte counts (9,141 · 12,917 · 14,643 · 20,861 · 16,037) are recorded in `harness/systems-v3/PRICE-campaign-matrix-opus-1-2026-09-08.md` section 1. The expansion toward fourteen problems is registered in `harness/systems-v3/AMENDMENT-O37-nine-greenfield-claude-2026-09-25.md` |
+| licence | no third-party licence applies, because the cards, references, suites and mutants were written for this benchmark and none is taken from another work |
+| redistributed here | nothing of the population itself. The cards, references, suites and mutants are withheld by design: a suite that is published is no longer withheld. What this repository holds about the population is the record of its runs (the registration, result and census files under `harness/systems-v3/`, and the `evidence/` directories), under `LICENSE-DATA` for documents and records and `LICENSE` for code, as for the rest of the repository |
+| attribution in the record | the paper's S3 section; `harness/systems-v3/PRICE-campaign-matrix-opus-1-2026-09-08.md`; `harness/systems-v3/RESULT-hidden-test-strength-v3.md` |
+| obligation | none to a third party. What an authored population gives up is independent authorship; the paper states that as a limitation |
+
+This row was missing until 2026-11-28, although the paper has said since commit 390ae3d (2026-09-09) that this file
+covers "every population in this paper, the authored one included". A read of that sentence against this file found
+the gap.
+
 ## 2. Third-party tools the harness pins (not redistributed)
 
 | tool | pin | licence |
