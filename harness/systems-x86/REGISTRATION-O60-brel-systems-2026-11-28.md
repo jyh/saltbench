@@ -185,3 +185,15 @@ bind it; L3 had named only the three gate files. Its move after the signature (t
 exact reference elaborates; the rule unchanged) is one such move.
 **3. Re-runs are capped** (the signer's LOW on ADDENDUM 1). At most 4 re-runs of voided cells in all, each on its naming addendum and each
 at the per-cell 38.92 USD outside §BR7's figure. A fifth needs his word before it runs.
+**4. The price, re-stated for 19 functions, AND A CORRECTION TO ADDENDUM 1** (the signer's read of this addendum). §BR0 row 6's cells are
+now 38. ADDENDUM 1's sentence "about 1,557 USD for the 40 cells and the smoke" was WRONG WHEN WRITTEN: §BR7's 1,556.91 USD is the 40 cells
+alone, and the 2-cell smoke was printed as a further 77.85, so the two were 1,634.75. The figures for the population as it now stands are
+printed by `brel_price.py --cells 38 --reruns 4` (output `brel_price_addendum2.out`; with no argument the script prints §BR7's lines
+byte for byte, checked by `cmp`):
+```
+(b-rel) after withdrawals: 38 cells x 38.9227 = 1479.06 USD · smoke 2 x 38.9227 = 77.85 USD · cells and smoke together 1556.91 USD
+  re-runs of voided cells: at most 4 x 38.9227 = 155.69 USD · all together at most 1712.60 USD
+```
+So what he is asked (§BR10 L9) is: about 1,557 USD for the 38 cells and the 2-cell smoke, plus about 39 USD for each re-run of a voided
+cell, at most 4 (about 156 USD) before his further word: at most about 1,713 USD in all, in the meter's list-price dollars, the per-cell
+figure being the cap plus the largest overrun observed, not a bound.
