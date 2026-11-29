@@ -200,37 +200,57 @@ figure being the cap plus the largest overrun observed, not a bound.
 
 ---
 
-# ⚖️ ADDENDUM 3 (2026-11-29, bench) — THE RELEASE, ⛔ DRAFT: NOT A RELEASE. BUILT AHEAD OF L1's LAST READ, L2, L3's RUNS, L5's RE-RUN, L7, L8 AND HIS WORD (L9). APPENDED; everything above is untouched.
+# ⚖️ ADDENDUM 3 (2026-11-29, bench) — THE RELEASE, ⛔ DRAFT: NOT A RELEASE. BUILT AHEAD OF L1's LAST READ AND THE CUT, L2, L3's RUNS AT THE CANDIDATE, L7, L8 AND HIS WORD (L9). APPENDED; everything above is untouched.
 Each §BR10 condition at this draft, with the receipt it rests on. A row reads MET only on its receipt; OPEN names what is owed. This heading
 becomes the release only when a later addendum lifts the DRAFT mark with every row MET, after a non-author read. No model call before then.
 ```
-  L1  EXPORT      OPEN  candidate saltbench-systems 419126d5: the (b-rel) kit, the 19 cards (strsep withdrawn, ADDENDUM 2), the card
+  L1  EXPORT      OPEN  candidate saltbench-systems ba22f6e2: the (b-rel) kit, the 19 cards (strsep withdrawn, ADDENDUM 2), the card
                         tools, the four family interfaces (X86RetRelInterface · X86ReadRetRelInterface · X86ReadRetPtrRelInterface ·
                         X86WriteRelInterface) on X86CallFrameRel, arm_builder_brel.py, and x86_cell_build.py --form b-rel. Non-author
                         reads so far, kent's: agree.py at 216770fc; the GAP 2 fields at 69d14d4a; the five --fields cards at 14f07c2f,
-                        whose one MED was closed at b176e71e; the delta 14f07c2f..b176e71e; and a HIGH on f43ff894 (a built view shipped
-                        the builder's stub as the routine), closed red first at 419126d5. bench read the cell builder at 673304d9, a
-                        PARTIAL read (the code and bench's own drives); its one LOW was closed at f43ff894 and re-driven by bench.
-                        OWED: a non-author delta read of b176e71e..419126d5, and the export cut on the run box.
+                        whose one MED was closed at b176e71e; the delta 14f07c2f..b176e71e; a HIGH on f43ff894 (a built view shipped
+                        the builder's stub as the routine), closed red first at 419126d5; a NOTE on 419126d5 (a /* */ comment in a .s),
+                        closed at bd7eae1a, whose builder change he read CLEAR; and the drive and mutant diffs b176e71e..bd7eae1a (no
+                        HIGH or MED; three LOWs and two INFO, closed red first at ba22f6e2 as M57-M60). bench's: the cell builder at
+                        673304d9 in part (its one LOW closed at f43ff894); then x86_cell_build.py's delta b176e71e..ba22f6e2 and
+                        cell/method/verify-rel.sh WHOLE at ba22f6e2 (no HIGH or MED; one LOW on this record, taken in L6 below; two INFO,
+                        one taken in L7). The 38 views built at bd7eae1a and at ba22f6e2 are byte-equal with each build's nonce
+                        normalised (bench; 0 files of 38 views differ).
+                        OWED: a non-author delta read of bd7eae1a..ba22f6e2; the candidate's next move, when L7's fire route and scorer
+                        land, with its own delta read; and the export cut on the run box, byte-equal to the final candidate.
   L2  x86lean     OPEN  the front end and the vendor root are named at the cut. 10-01's L2 was x86lean e5d7f36, vendored STRIPPED, built
                         at the harness Lean pin v4.27.0 (paris).
-  L3  THE GATE    OPEN  the blobs at 419126d5: rel_referee.py 518ca653915a (kent's read at 5324db1b) · env_verdict.lean 697ea3de8672 and
+  L3  THE GATE    OPEN  the blobs at ba22f6e2: rel_referee.py 518ca653915a (kent's read at 5324db1b) · env_verdict.lean 697ea3de8672 and
                         target.py e1c0342a09d4 (kent's read at b1449beb) · frame_spec.py b7be5935b0b9 (kent's read of its last move).
-                        None has moved since its read. OWED: the instrument's drive, its mutants (each killed on its named arm) and the x86
-                        selftest at FULL REACH, all run at the export.
+                        None has moved since its read. At ba22f6e2 (systems' receipts, each log ending in EXIT=0): drive_brel.py 100
+                        passed, 0 failed, 0 skipped; mutants_brel.py 60 / 60 KILLED, each on its named arms, restored to the committed
+                        bytes; x86 selftest 287 passed, 0 failed, 0 skipped (FULL REACH), tree clean. (At bd7eae1a: 100/0/0, 56 / 56,
+                        287/0/0.) OWED: the same three at the final candidate, because L7's route and scorer move the export; then the cut.
   L4  FAMILIES    MET   at 14f07c2f, systems' build: three witnesses (ret-word_bytereverse, write-cswap2, readretptr-base), each saltbuild
                         EXIT=0 on [propext, Classical.choice, Quot.sound], and each build's axiom-check control reads sorryAx. No
-                        witness file, Rel interface or X86CallFrameRel changes between 14f07c2f and 419126d5 (git diff).
-  L5  PER CARD    OPEN  MET at 14f07c2f: card_table.py over the 19 cards read CARD-TABLE 19 / 19 MET, EXIT=0, and kent read the table
-                        (blob 117bf9ce3b0d), 19 of 19. OWED: a re-run at the export, because the delta to 419126d5 touches card_table.py,
-                        five card.md files and four interface files.
+                        witness file, Rel interface or X86CallFrameRel changes between 14f07c2f and ba22f6e2 (git diff).
+  L5  PER CARD    MET   card_table.py at b176e71e over the 19 cards: CARD-TABLE 19 / 19 MET, EXIT=0, tree clean (systems; log blob
+                        844aa75c402f). No card, card tool or interface file moves b176e71e..ba22f6e2: the delta is x86_cell_build.py,
+                        cell/method/verify-rel.sh, drive_brel.py, mutants_brel.py and selftest.sh only (git diff). kent read the table at
+                        14f07c2f (blob 117bf9ce3b0d), 19 of 19, and the MED fix (b176e71e) that moved six cards: five card.md files, two
+                        Call modules, three frame.txt files and two withheld references (git diff 14f07c2f b176e71e).
   L6  ARMS        MET   the templates ARM-salt-diet-brel.md dd8760f2475f and ARM-none-brel.md 01de4b0f1114, and arm_builder_brel.py
-                        6f26b2000d3e, all equal to §BR0 row 3 at 14f07c2f, f43ff894 and 419126d5. bench's drive from a git archive (build,
-                        then a byte-equal check, for every card; 76 rows) read 24 OK, 0 FAIL at each. kent's non-author read at 14f07c2f
-                        reproduced it and re-checked by a stricter method (each arm equals its template with exactly the two literal
-                        replacements): 19 of 19.
+                        6f26b2000d3e, all equal to §BR0 row 3 at 14f07c2f, f43ff894, 419126d5, bd7eae1a and ba22f6e2. bench's drive from
+                        a git archive (build, then a byte-equal check, for every card; 76 rows) read 24 OK, 0 FAIL at each. kent's
+                        non-author read at 14f07c2f reproduced it and re-checked by a stricter method (each arm equals its template with
+                        exactly the two literal replacements): 19 of 19. THE FILE A CELL READS is one step further: x86_cell_build.py
+                        writes the render to CLAUDE.md with its one `<Task>` (line 1 of each template, which arm_builder_brel.py leaves)
+                        replaced by the card's name, in both arms (v3's convention since 2026-09-25). Measured over the 38 views at
+                        ba22f6e2: 0 of 38 are byte-equal to the render, and 38 of 38 equal the render with exactly that replacement.
+                        The card's name is no new text to a view: each ships <Card>Call.lean.
   L7  DRY CELL    OPEN  one per family, end to end at zero spend, on the run box after block TWA's chain; the first end-to-end run of
-                        verify-rel.sh.
+                        verify-rel.sh. 10-01's form: every cell built dry at the cut; the route's --check-only CLEAN on one cell per family;
+                        the gate and the metric on a stub per family, with a red. TWO PIECES THE CANDIDATE DOES NOT HOLD (bench, read at
+                        ba22f6e2): (a) a FIRE ROUTE: x86_clb.sh, the Claude row's route, has no (b-rel) path (roots, stage, fire, the
+                        arm and module arguments, needles, control); (b) a SCORER for a fired cell: rel_referee.py and the metric run
+                        only from the card tool gate_drive.sh, on a card's reference, never on a cell's own Submission. Both are harness
+                        code, so the export moves again when they land (L1). L7 also names the TREATMENT needles and control a (b-rel)
+                        cell is built with. Nothing above names them, and with no --needle the needle half of TREATMENT reads nothing.
   L8  POOL, MODEL OPEN  §BR0 row 1's model (claude-opus-5) served; the PM's day line names the pool; the account check and one
                         authenticated read on it.
   L9  HIS WORD    OPEN  on §BR7's price as ADDENDUM 2 states it: about 1,557 USD for the 38 cells and the 2-cell smoke, at most 4 re-runs
@@ -241,5 +261,14 @@ becomes the release only when a later addendum lifts the DRAFT mark with every r
 1. **Control 26 (neutrality) is SKIPPED BY NAME.** It keeps verifier words out of an arm that does not prove, and here both arms prove
    (§BR0 row 4). Two checks stand in its place. A METHOD-PATHS gate: a none view holds none of the ten method paths, and a salt-diet view
    holds all ten. A cross-arm check: the two views differ only by the arm file and those paths. TREATMENT still binds.
+   The cross-arm check is drive_brel.py's CB3, on a fixture card. On the REAL cards (bench, the 38 views at ba22f6e2, each build's
+   nonce normalised): each card's two views differ only by CLAUDE.md and the builder's ten method paths, 19 of 19 pairs.
 2. **A COMMENTS gate.** Every interface file copied into a cell, and the routine file, has its comments struck. A second scan, which is
    not the stripping lexer, refuses the build if any comment survives. A card's comment can state a withheld answer.
+   The gate's arms show it can fail. That no view carries a comment is a property of the views, so it was measured there (bench, the 38
+   views at ba22f6e2), by two readings that are not the builder's: (A) a raw-byte superset of every comment opener each file type
+   admits (.s `#` `//` `/*` `*/`; .lean and .probe `--` `/-` `-/`; frame.txt `#`; INTERFACE.md `--` `/-` `-/`) over the gate's own file
+   list plus INTERFACE.md, 380 files: 0 lines; (B) every comment body of four or more words in the card's own sources, withheld/ included
+   (344 bodies), searched in every file of every view: 0 hits. Both readings' planted controls fire first. LIMITS: (A) reads only the
+   openers listed; (B) finds a body that survives whole (case and whitespace aside), never a fragment or a paraphrase. Both read views
+   built from a git archive on the lead's box, never the run box's cut.
