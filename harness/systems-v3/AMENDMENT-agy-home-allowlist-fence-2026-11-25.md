@@ -162,6 +162,10 @@ Two refusals on the way, both correct, both declared:
   receipt token is not in `repo/AGENTS.md`. The fresh cell's `AGENTS.md` is now put back after the copy.
 - `fire_agy` then exits 6, because the copied `LANDING.md` makes the vendor check read "LANDED, vendor PENDING". The launcher
   marks the cell not a datum. A stub phase is never one; the fence plays no part in it.
+- The drive's receipts end the same way at both flags: `PHASE 1 fired (stub): rc 6 · end-1 NO-SUBJECT-RAN`, then dry_phase2's
+  `rc=10 STOP — the stub phase 1 left no FENCE-OK END read (line 1 verdict 'UNMEASURED(FENCE)')`. The drive stops before its
+  phase 2. The `bin/rt` rcs in the table are read from the stub's own client log, written during phase 1, before that stop.
+  (Named here on systems' read, 2026-11-29, so prose and receipt can be matched line for line.)
 
 **Arm 3, receipted, red first.** Three plants with fresh nonces, read by a stub from inside the cell:
 - P1, a root under `$HOME` CREATED after the render.
