@@ -101,7 +101,7 @@ Third-party material redistributed here keeps its own licence and attribution: C
 lynette (MIT, Microsoft), SWE-bench (MIT) and the source repositories of the drawn issues. See
 `PROVENANCE.md`.
 
-No issue text from SWE-bench Verified is in the current tree: its dataset card carries no licence
+No SWE-bench issue text is in the current tree: the dataset card carries no licence
 field, so the tree ships the 30 ids, the pinned revision and two checksums instead, and
 `harness/fetch_problem_statements.py` rebuilds the projection and verifies it against the pin
 (`PROVENANCE.md` section 1.3). The 30 problem statements are still in this repository's public
