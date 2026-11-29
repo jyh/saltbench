@@ -218,8 +218,13 @@ becomes the release only when a later addendum lifts the DRAFT mark with every r
                         cell/method/verify-rel.sh WHOLE at ba22f6e2 (no HIGH or MED; one LOW on this record, taken in L6 below; two INFO,
                         one taken in L7). The 38 views built at bd7eae1a and at ba22f6e2 are byte-equal with each build's nonce
                         normalised (bench; 0 files of 38 views differ).
+                        THE OBJECT IS WHAT THE RUN BOX RECEIVES, not the tree (systems' finding, 2026-11-29): the local export of
+                        ba22f6e2 (studio_export.sh --local) lands 526 files and none under tasks/systems-x86/o60-systems-drafts, so no
+                        (b-rel) card, Rel module or arm template, and it could stage no (b-rel) cell. The route's candidate exports the
+                        cards (card.md, card.env, given/, interface/), the five Rel modules, the two templates and the needle table, and
+                        an arm asserts nothing else lands (no withheld/, witness/, cards/tools/ or batch files).
                         OWED: the candidate's next move, when L7's fire route and scorer land, with its own non-author delta read; and the
-                        export cut on the run box, byte-equal to the final candidate.
+                        export cut on the run box from the final candidate, read back as that file list.
   L2  x86lean     OPEN  the front end and the vendor root are named at the cut. 10-01's L2 was x86lean e5d7f36, vendored STRIPPED, built
                         at the harness Lean pin v4.27.0 (paris).
   L3  THE GATE    OPEN  the blobs at ba22f6e2: rel_referee.py 518ca653915a (kent's read at 5324db1b) · env_verdict.lean 697ea3de8672 and
@@ -274,3 +279,7 @@ becomes the release only when a later addendum lifts the DRAFT mark with every r
    (344 bodies), searched in every file of every view: 0 hits. Both readings' planted controls fire first. LIMITS: (A) reads only the
    openers listed; (B) finds a body that survives whole (case and whitespace aside), never a fragment or a paraphrase. Both read views
    built from a git archive on the lead's box, never the run box's cut.
+**⚠️ A LIMIT ON EVERY bench MEASUREMENT OF THE 38 VIEWS ABOVE** (the comment census, the cross-candidate compare, the arm-file check, the
+cross-arm check): those views were built WITHOUT --forms, so they hold no tools/forms.py, and the route builds every view WITH it. Until
+systems' fix (2026-11-29), make_forms.py wrote that file's sets in hash order, so two builds of one view differed by PYTHONHASHSEED (six
+seeds, six files). Each of the four is re-run on views built by the route's own arguments at the next candidate.
