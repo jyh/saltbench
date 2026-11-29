@@ -72,7 +72,7 @@ describe (the scripts call it `studio`; set `STUDIO` to your own ssh host).
 cd harness && awk '!/^#/ && NF==2 && $2 ~ /^[0-9a-f]{64}$/ {print $2"  "$1}' HASHES.txt \
   | while read h f; do [ -f "$f" ] && echo "$h  $f"; done | shasum -a 256 -c
 
-# 2. rebuild the 30 projected S2/S1 problem statements (not redistributed; verifies against the pin)
+# 2. rebuild the 30 projected S2/S1 problem statements (not in the tree; verifies against the pin)
 python3 fetch_problem_statements.py --download        # or --rows <your data/verified.json>
 
 # 3. rebuild the S2-Lean views from a CLEVER checkout at the pinned commit (tracked under s2lean/views/)
@@ -101,10 +101,12 @@ Third-party material redistributed here keeps its own licence and attribution: C
 lynette (MIT, Microsoft), SWE-bench (MIT) and the source repositories of the drawn issues. See
 `PROVENANCE.md`.
 
-No issue text from SWE-bench Verified is redistributed here: its dataset card carries no licence
-field, so the repository ships the 30 ids, the pinned revision and two checksums instead, and
+No issue text from SWE-bench Verified is in the current tree: its dataset card carries no licence
+field, so the tree ships the 30 ids, the pinned revision and two checksums instead, and
 `harness/fetch_problem_statements.py` rebuilds the projection and verifies it against the pin
-(`PROVENANCE.md` section 1.3).
+(`PROVENANCE.md` section 1.3). The 30 problem statements are still in this repository's public
+history: `harness/data/problem_statements.json` was committed on 2026-08-28 (`cb8cea3`) and
+removed from the tree on 2026-09-02 (`c2a6c29`), and the history was not rewritten.
 
 ## A glossary for the record's vocabulary
 
