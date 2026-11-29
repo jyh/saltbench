@@ -14,8 +14,11 @@ Every printed figure is computed here; nothing is typed."""
 import csv, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__))
 MODEL = {"flash": "gemini-3.8-flash-high", "argon": "gemini-4-argon-high"}
-if len(sys.argv) != 2 or sys.argv[1] not in MODEL:
-    sys.exit("usage: twa_recut_wht.py flash|argon")
+EV = None   # --events FILE (twa_events.sh's output): POOLABLE decided by each cell's timeout EVENTS, not the referee's truncated_turns
+if len(sys.argv) == 4 and sys.argv[1] in MODEL and sys.argv[2] == "--events":
+    EV = sys.argv[3]
+elif len(sys.argv) != 2 or sys.argv[1] not in MODEL:
+    sys.exit("usage: twa_recut_wht.py flash|argon [--events EVENTS_TSV]")
 key = sys.argv[1]; mid = MODEL[key]
 price = open(os.path.join(H, "twa_price.out")).read()
 rx = re.compile(r"^" + re.escape(mid) + r" (WHT|NTT) (plain|salt-diet): WA n (\d+) median wall ([0-9.]+) s -> 3 x [0-9.]+ x [0-9.]+ = (\d+) s$", re.M)
@@ -40,17 +43,31 @@ if any(len(v) != 3 for v in cells.values()):
 for a in ("plain", "salt-diet"):
     for c, w, t, v in cells[a]:
         print(f"WHT {key} {a}: {c} wall {w:.1f} s · truncated_turns {t} · {v}")
+cut = {c: t > 0 for a in cells for c, w, t, v in cells[a]}   # without --events: the referee's figure, as ADDENDUM 3 read it
+if EV:
+    # twanfs101 (2026-11-28): the referee's TRUNCATED keys on one wording of the timeout, so a cut cell can read 0. With --events, a
+    # cell is cut when the census classifies at least one AGY_ERROR line as a timeout; a cell it cannot decide REFUSES the re-cut.
+    ev = {r["id"]: r for r in csv.DictReader(open(EV), delimiter="\t")}
+    for a in ("plain", "salt-diet"):
+        for c, w, t, v in cells[a]:
+            e = ev.get(c)
+            if e is None or not e["timeout_events"].isdigit():
+                sys.exit(f"REFUSE: {c} has no readable timeout_events in {os.path.basename(EV)}")
+            if e["timeout_events"] == "0" and (e.get("unparsed", "0") != "0" or "NO-REASON" in e["other_reasons"]):
+                sys.exit(f"REFUSE: {c}: no timeout event beside an AGY_ERROR line the census cannot classify")
+            cut[c] = int(e["timeout_events"]) > 0
+            print(f"EVENTS {c}: timeout events {e['timeout_events']} · the referee's truncated_turns {t} · {'AGREE' if cut[c] == (t > 0) else 'DISAGREE'}")
 recut = {}
 for reading in ("ALL", "POOLABLE"):
     ratio = {}
-    empty = [a for a in ("plain", "salt-diet") if not [w for c, w, t, v in cells[a] if reading == "ALL" or t == 0]]
+    empty = [a for a in ("plain", "salt-diet") if not [w for c, w, t, v in cells[a] if reading == "ALL" or not cut[c]]]
     if empty:
         if reading == "ALL":
             sys.exit(f"REFUSE: ALL leaves no {empty[0]} cell")
         print(f"POOLABLE: UNAVAILABLE — every {', '.join(empty)} cell has a cut turn, so no poolable wall exists for that arm; the re-cut is ALL's")
         continue
     for a in ("plain", "salt-diet"):
-        ws = [w for c, w, t, v in cells[a] if reading == "ALL" or t == 0]
+        ws = [w for c, w, t, v in cells[a] if reading == "ALL" or not cut[c]]
         ratio[a] = statistics.median(ws) / wa[("WHT", a)]
         print(f"{reading} {a}: TWA WHT median {statistics.median(ws):.1f} s over n {len(ws)} · WA WHT median {wa[('WHT', a)]:.1f} s · ratio {ratio[a]:.3f}")
     tot = 0.0
