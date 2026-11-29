@@ -200,7 +200,7 @@ figure being the cap plus the largest overrun observed, not a bound.
 
 ---
 
-# ⚖️ ADDENDUM 3 (2026-11-29, bench) — THE RELEASE, ⛔ DRAFT: NOT A RELEASE. AT THE EXPORT e99d2357: L1-L6, L9 AND L10 READ MET ON THIS DRAFT, L7 IS PART-DONE, L8 IS OPEN. APPENDED; everything above is untouched.
+# ⚖️ ADDENDUM 3 (2026-11-29, bench) — THE RELEASE, ⛔ DRAFT: NOT A RELEASE. AT THE EXPORT e99d2357: L1-L7, L9 AND L10 READ MET ON THIS DRAFT; L8 IS OPEN. APPENDED; everything above is untouched.
 Each §BR10 condition at this draft, with the receipt it rests on. A row reads MET only on its receipt; OPEN names what is owed. This heading
 becomes the release only when a later addendum lifts the DRAFT mark with every row MET, after a non-author read. No model call before then.
 **THE RELEASE EXPORT IS saltbench-systems e99d23579a1c** (the stage line). It replaces the earlier candidates ba22f6e2 and 6424deec.
@@ -265,8 +265,8 @@ NOT-SCORED(HARNESS)). Each scoring receipt records `uname -m` and the disassembl
                         moves ba22f6e2..e99d2357 except BREL-FIRE.tsv, the derived needle table. kent read the table at 14f07c2f (blob
                         117bf9ce3b0d), 19 of 19, and the MED fix (b176e71e) that moved six cards.
   L6  ARMS        MET   the templates ARM-salt-diet-brel.md dd8760f2475f and ARM-none-brel.md 01de4b0f1114, and arm_builder_brel.py
-                        6f26b2000d3e, equal to §BR0 row 3 at e99d2357, as at every earlier candidate (bench's drive, 24 OK at each; kent's
-                        non-author read at 14f07c2f, 19 of 19 by a stricter method). THE FILE A CELL READS: the 38 views built at
+                        6f26b2000d3e, equal to §BR0 row 3 at e99d2357 (blobs read at the sha): the blobs bench's drive read 24 OK at each
+                        earlier candidate, and kent's non-author read at 14f07c2f, 19 of 19 by a stricter method. THE FILE A CELL READS: the 38 views built at
                         e99d2357 by the route's own builder call (brel_view.py build, --forms in all 38): 38 of 38 CLAUDE.md files equal
                         the render with its one `<Task>` replaced by the card's name; the run box's five staged cells (L7), 5 of 5 likewise.
   L7  DRY CELL    MET   one per family plus the other arm, at e99d2357, zero spend (no probe turn, no launch, no model call), in 10-01's
@@ -285,11 +285,12 @@ NOT-SCORED(HARNESS)). Each scoring receipt records `uname -m` and the disassembl
                         (ii) THE ROUTE TO THE LAUNCH: then `x86_clb.sh fire brel <arm> 1 --task <card> --check-only` on each: CHECK CLEAN,
                         Lean on PATH (both arms prove), VIEW UNMOVED after --check, "CHECK-ONLY STOP — zero spend. NOT DRIVEN: the two
                         probe turns, the launch." The view checks on the run box's own five cells: CLAUDE.md 5 of 5 as in L6, the comment
-                        census 0 and 0, and against the 38 built for L6 only the nonce and the seven files the stage adds to ctl/ differ.
+                        census 0 and 0, and against the 38 built for L6 only the three files that carry the build's nonce and the seven
+                        files the stage adds to ctl/ differ.
                         Not part of L7 (§BR4): the smoke pair, the first cells to launch.
   L8  POOL, MODEL OPEN  §BR0 row 1's model (claude-opus-5) served; the PM's day line names the pool; the account check and one
-                        authenticated read on it. Read at the fire window (his word: the pool and window come from the global capacity
-                        plan, first clean window Tue-Wed).
+                        authenticated read on it. Read at the fire window (the sitting's routing of his yes: the pool and the window come
+                        from the global capacity plan, first clean window Tue-Wed).
   L9  HIS WORD    MET   the 2026-11-29 sitting, his words "yes to both", the first being: fund the (b-rel) run at about 1,557 USD of
                         subscription quota for the 2-cell smoke and the 38 cells, about 39 USD per re-run of a voided cell, at most 4
                         re-runs before his further word (about 1,713 USD at most), to fire on the run box once the release conditions are met.
@@ -317,10 +318,10 @@ build) for the 38, and the run box's own staged cells for the five. Over repo/ a
 6424deec in every file but the three that carry the build (ctl/nonce, ctl/view.json's commit and nonce, and REQUIREMENTS.md line 1).
 **clbrs01 IS EVIDENCE, NOT A CELL OF THE RUN.** clbrs01 (Strchr, salt-diet) was staged at the candidate 6424deec and checked there by
 `fire --check-only`, which writes ctl/launch.log. Since then the scorer refuses it as launched, and at the release export it cannot fire:
-the route requires a cell staged at the export it fires from. Because the population is n = 1 and a (b-rel) cell's id is its card's
+the route refuses a cell whose ctl/export is not the export it fires from (x86_clb.sh, read at e99d2357; not driven on clbrs01). Because the population is n = 1 and a (b-rel) cell's id is its card's
 index, clbrs01's id is taken. This draft's arm, which the release must confirm: clbrs01 moves out of the population root, every byte
 unchanged and a byte manifest taken before and after, to a directory no cell census reads. The population's Strchr salt-diet cell is
 then staged at e99d2357 under the same id. L7 uses Strrchr (clbrs02) for the ReadRetPtr family.
 **SCORING UNDER EMULATION IS SLOW, AND THE FIRST REAL CELL SETS THE PRICE IN TIME.** The guest built the x86lean root in 453.7 s, where a
-native arm64 build takes about 12 s. A stub cell scores in about 160-215 s (L7). A real submission's time is measured at the
+native arm64 build takes about 12 s. A stub cell scores in 130-214 s (L7). A real submission's time is measured at the
 first fired cell. A faster scoring host is a speed-up, not a precondition of this release.
