@@ -6,13 +6,20 @@ line its RESULT quotes. Nothing is typed. Reads TRACKED FILES ONLY, all beside t
   tally.tsv               the hand's tally (byte copy): one row per SCORED cell
   cell_facts.json         wa_facts.py per scored cell: model, client, export, root, done_reason, turns, wall_seconds, T
   receipts.tsv            score_wave_v3.sh per scored cell: verdict, TESTS, the scorer's truncated-turn figure, interface
-  meters.tsv              agy_meter_v3.py per scored cell: requested and served models, hook and fence denials
+  meters.tsv              agy_meter_v3.py per scored cell: requested and served models, hook and fence denials. Its hook_denials is a
+                          needle ("denied by pre-tool hook" on an ERROR step of the client's stream) that does NOT see this export's
+                          hook replying in the brain (twawfs101: a swarm call answered "BLOCKED by the harness", meter 0); it is printed
+                          as "the meter's needle", beside hook.tsv's count
   census.tsv              the hand's shell census per scored cell: made/succeeded/refused, exit 71, BypassSandbox, agentMode
   harvest.tsv             the hand's harvest reads per scored cell: timeout EVENTS (^AGY_ERROR), used-position, the subject's last verus
   ledger.tsv              the supervisors' CONDITION-* lines: each fired cell's end token and a503 count (an ENDED cell may be unscored)
   categories.tsv          the LEAD's statement category per cell, a READING (block T's categories under its 11-22 rule), with its source
   stmt-*.out              twa_stmt.py's facts per cell (Statement lines verbatim per file; names defined); a cell in two files must agree
   brain.tsv               OPTIONAL: the run-box census of each cell's agy brain (non-agy worker models; swarm steps). Absent = UNREAD.
+                          Its swarm/blocked columns count needle hits over the brain's duplicate copies of one transcript, so only
+                          nonagy_models is read here.
+  hook.tsv                OPTIONAL: twa_hook_census.sh on the run box, the export hook's replies in ONE copy of each brain transcript,
+                          counted per step (hook_replies, by tool) with the planner's swarm calls beside them. Absent = UNREAD.
   events.tsv              OPTIONAL: twa_events.sh on the run box, each AGY_ERROR line classified by its own `reason` field. When present it
                           is the truncation instrument (timeout EVENTS; other reasons printed by name, never a truncation), and its line
                           count must equal the harvest's ^AGY_ERROR count or the cell REFUSES. Absent: the harvest's unclassified count,
@@ -49,7 +56,8 @@ COLS = ['id', 'model', 'problem', 'arm', 'rep', 'root', 'ended', 'scored', 'requ
         'export_sha', 'done_reason', 'verdict', 'TESTS', 'of_record', 'events', 'agy_error_other', 'events_instrument',
         'print_timeout_lines', 'scorer_truncated_turns',
         'truncated', 'cap_tokens', 'cell_killed', 'a503', 'turns_sent', 'wall_seconds', 'T', 'interface', 'shell_made_succ_ref', 'exit71',
-        'hook_denials', 'fence_denials', 'bypass_sandbox', 'used_all', 'verus_last', 'stmt_solution_verbatim', 'stmt_tests_defines',
+        'hook_denials', 'hook_replies', 'swarm_calls', 'fence_denials', 'bypass_sandbox', 'used_all', 'verus_last',
+        'stmt_solution_verbatim', 'stmt_tests_defines',
         'category', 'nonagy_workers', 'receipt_sha256_16']
 
 
@@ -144,6 +152,7 @@ def load():
             die('%s: category %r is not one of block T\'s' % (c['cell'], c['category']))
     brain = rows_of('brain.tsv')
     src['events'] = rows_of('events.tsv')   # OPTIONAL: twa_events.sh, each AGY_ERROR line classified by its own reason field
+    src['hook'] = rows_of('hook.tsv')       # OPTIONAL: twa_hook_census.sh, the hook's replies per step in one copy of the brain
     return pop, tally, src, led, cats, stmt_facts(), brain
 
 
@@ -192,7 +201,10 @@ def table():
                  cell_killed='UNREAD' if dr == 'UNREAD' else ('yes' if 'KILL' in dr.upper() else 'no'),
                  turns_sent=str(f.get('turns_sent', 'UNREAD')), wall_seconds='%.1f' % f['wall_seconds'], T=str(f.get('T', 'UNREAD')),
                  interface=rc['interface'], shell_made_succ_ref='%s/%s/%s' % (cn['made'], cn['succeeded'], cn['refused']),
-                 exit71=cn['exit71'], hook_denials=mt['hook_denials'], fence_denials=mt['fence_denials'], bypass_sandbox=cn['bypass_sandbox'],
+                 exit71=cn['exit71'], hook_denials=mt['hook_denials'],
+                 hook_replies=((src['hook'] or {}).get(i) or {}).get('hook_replies', 'UNREAD'),
+                 swarm_calls=((src['hook'] or {}).get(i) or {}).get('swarm_calls', 'UNREAD'),
+                 fence_denials=mt['fence_denials'], bypass_sandbox=cn['bypass_sandbox'],
                  used_all=hv['used_all'], verus_last=hv['verus_last'],
                  stmt_solution_verbatim='%d/%s' % (sol[0], sfi['n']) if sol else 'UNREAD',
                  stmt_tests_defines=(','.join(tdef) or '-') if sfi else 'UNREAD',
@@ -213,6 +225,19 @@ def total(c, key):
     """The sum of an integer column over cells c, only when every value is an integer; else UNREAD."""
     v = [str(r[key]) for r in c]
     return str(sum(int(x) for x in v)) if all(x.isdigit() for x in v) else 'UNREAD'
+
+
+def counted(c, key, ids=True):
+    """total() that says HOW MUCH is unread, and names the cells a non-zero count comes from: 'N [id ...]', 'UNREAD' when no cell
+    was read, 'UNREAD (k of n cells)' when some were not (a partial sum is never printed as the sum)."""
+    v = [str(r[key]) for r in c]
+    un = sum(not x.isdigit() for x in v)
+    if un == len(c):
+        return 'UNREAD'
+    if un:
+        return 'UNREAD (%d of %d cells)' % (un, len(c))
+    hit = [r['id'] for r in c if int(r[key])]
+    return str(sum(int(x) for x in v)) + ((' [' + ' '.join(hit) + ']') if ids and hit else '')
 
 
 def full(r):
@@ -287,8 +312,10 @@ def summary(rows):
         dis = [r['id'] for r in sc if r['truncated'] in ('yes', 'no') and (r['truncated'] == 'yes') != ref(r)]
         L.append("%s truncation instruments: timeout events in %s cells · the referee's TRUNCATED in %d cells · disagree %d%s" % (
             m, yes(sc, 'truncated'), sum(ref(r) for r in sc), len(dis), (' [' + ' '.join(dis) + ']') if dis else ''))
-        L.append('%s fence: hook denials %s · fence denials %s · exit 71 %s · BypassSandbox %s · shell refused %s · non-agy worker census %s' % (
-            m, total(sc, 'hook_denials'), total(sc, 'fence_denials'), total(sc, 'exit71'), total(sc, 'bypass_sandbox'),
+        L.append("%s fence: hook denials (the meter's needle) %s · hook replies in the brain %s · swarm calls %s · fence denials %s · "
+                 "exit 71 %s · BypassSandbox %s · shell refused %s · non-agy worker census %s" % (
+            m, total(sc, 'hook_denials'), counted(sc, 'hook_replies'), counted(sc, 'swarm_calls', ids=False),
+            total(sc, 'fence_denials'), total(sc, 'exit71'), total(sc, 'bypass_sandbox'),
             total([dict(x=r['shell_made_succ_ref'].split('/')[-1]) for r in sc], 'x'),
             ('read %d, non-agy %d' % (sum(r['nonagy_workers'] != 'UNREAD' for r in sc),
                                       sum(r['nonagy_workers'] not in ('UNREAD', '-') for r in sc)))

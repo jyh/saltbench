@@ -17,7 +17,10 @@ is a result until the RESULT file exists and quotes these lines.
   `print timeout` LINES (3 per timeout event), never turns.
 - `receipts.tsv`: per cell, from its `score_wave_v3.sh` receipt: verdict, TESTS, the scorer's truncated-turn figure, interface, and the
   receipt's sha256/16. The receipts are not copied (their first lines name the scorer's private tool paths).
-- `meters.tsv`: `agy_meter_v3.py` per cell: requested and served models, verdicts, T, hook and fence denials.
+- `meters.tsv`: `agy_meter_v3.py` per cell: requested and served models, verdicts, T, hook and fence denials. Its hook-denial count is a
+  needle ("denied by pre-tool hook" on an ERROR step in the client's stream) that does NOT see this export's hook: the hook replies in the
+  step's own text ("BLOCKED by the harness: 'swarm' ..."), in the brain. Measured: twawfs101 and twanfs301 each hold one swarm call answered
+  that way, and the meter reads 0 for both. The summary prints it as "the meter's needle", beside `hook.tsv`'s count.
 - `census.tsv`: the hand's shell census per cell: commands made/succeeded/refused, exit 71, BypassSandbox, the settings' agentMode.
 - `harvest.tsv`: the hand's harvest reads per cell: timeout EVENTS (`^AGY_ERROR`), the served line, the used-position read (every
   contracted exec fn ensured inside `verus!`, by line position) and the subject's own last verus result.
@@ -39,7 +42,13 @@ is a result until the RESULT file exists and quotes these lines.
   The census at this commit was taken 2026-11-28 23:2xZ, while the chain ran; it is re-taken at the chain end.
 - `twa_brain_census.sh`: §TWA4 item 3, read on the run box at the chain end into `brain.tsv`: per cell, the agy client's own record read
   for `swarm` and `invoke_subagent` steps and for non-agy model names. A cell with no brain reads UNREAD, never clean. Validated on a
-  local fixture (a planted name read back with its count; a clean brain `-`; an absent one UNREAD).
+  local fixture (a planted name read back with its count; a clean brain `-`; an absent one UNREAD). Only its `nonagy_models` column is
+  read: its `swarm` and `blocked_by_harness` columns count needle hits over every file under the brain, which holds each transcript in
+  four copies (transcript, transcript_full and a chunk of each), and a denied step carries the hook's reply twice. So twawfs101's one
+  swarm call reads swarm 4 and blocked 8 there. Those columns are presence flags, never counts.
+- `twa_hook_census.sh` and its output `hook.tsv` (read on the run box, read-only): per cell, the hook's replies counted per STEP in ONE
+  copy of each brain session's record (`logs/transcript.jsonl`), by tool, with the planner's `swarm` calls and the meter's needle beside
+  them. A cell with no brain reads UNREAD. Its positives are real: the two cells above, one reply and one swarm call each.
 
 **The generator:** `twa_result_gen.py` reads the files above and the two price files, and nothing else.
 `python3 twa_result_gen.py > cells.tsv` writes the per-cell table (24 rows); `--summary` prints every figure line the RESULT quotes;
@@ -47,8 +56,11 @@ is a result until the RESULT file exists and quotes these lines.
 docstring, each with the clause it comes from: served ≠ requested VOIDS a cell; truncated means at least one timeout EVENT, and a truncated
 cell leaves every comparison; CAP-TOKENS and CELL-KILLED come from `done_reason`; predictions (i) and (iii) are read in cells.
 
-`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 42 arms,
-then 22 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. The mutants run only when every
+`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 46 arms,
+then 26 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. **The arms read
+`selftest-fixture/`, never the live inputs:** every expectation was written against the record at 2d8256e0, and the chain end's
+`twa_collect.py` re-run turned 17 of 42 arms red with no rule changed. The fixture is those inputs byte for byte, each blob checked
+equal to 2d8256e0's when it was cut; the scripts the arms run are the live ones. The mutants run only when every
 arm is green, because a red arm under a mutant proves nothing when it was red before. An unread value never prints as a number in a
 figure line: a count over cells with one unread reads `UNREAD (k of n cells)`, a problem pair with an unread value is not complete and
 prediction (i) is not read on it, and (iii) names its unread cells (kent's non-author read, 2026-11-28). `--check` matches WHOLE lines.

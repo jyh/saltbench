@@ -18,8 +18,10 @@ events instrument: classified by reason (events.tsv) 6 · the harvest's unclassi
    (T-TWA-F, Flash · WHT · salt-diet#1) and `twawas101` (T-TWA-P, argon · WHT · salt-diet#1), each read by the lead at the object before its
    model continued. [AT THE CHAIN END: any 503 re-queue or discarded attempt, from `ledger.tsv`.]
 4. **THE HOOK (§TWA4 item 3).** [AT THE CHAIN END: the fence lines of §2 and §3 and the brain census over all 24.] An early read on
-   2026-11-28, over the eight brains then present, found no non-agy model name, and the T-TWA-F cell's four `swarm` calls each answered
-   "BLOCKED by the harness": the hook denied them, as the export's design says. That early read is not the census of record.
+   2026-11-28, over the eight brains then present, found no non-agy model name. The T-TWA-F cell made ONE `swarm` call (line 60 of its
+   brain's `transcript.jsonl`), and the next step is an ERROR whose text reads "BLOCKED by the harness": the hook denied it, as the
+   export's design says. (This frame first said four calls. The brain holds each record in four copies.) The meter's hook-denial needle
+   does not see that reply; `hook.tsv` counts it. That early read is not the census of record.
 5. **THE RUN BOX WAS SHARED,** by the Captain's ruling at the 11-28 council (his own use first; the other agy cell lane HELD at its seam,
    never killed). Each other party's window on the box while a TWA cell ran is listed beside the walls it overlaps. [AT THE CHAIN END:
    the overlap table, from the lead's log.] A wall that overlaps another party's work is a wall measured on a shared box.
@@ -40,7 +42,7 @@ flash plain categories: TEST ORACLE 2 · WEAK TRACE 1
 flash salt-diet categories: USED 3
 flash comparison n per condition, truncated and VOID cells OUT: WHT plain 3 · WHT salt-diet 0 · NTT plain 0 · NTT salt-diet 0
 flash truncation instruments: timeout events in 3 cells · the referee's TRUNCATED in 3 cells · disagree 0
-flash fence: hook denials 0 · fence denials 0 · exit 71 0 · BypassSandbox 0 · shell refused 0 · non-agy worker census UNREAD
+flash fence: hook denials (the meter's needle) 0 · hook replies in the brain UNREAD · swarm calls UNREAD · fence denials 0 · exit 71 0 · BypassSandbox 0 · shell refused 0 · non-agy worker census UNREAD
 flash WHT sextet: 6 of 6 scored · SPENT 8241.0 s against the registered 3795 s
 flash prediction (i) holds in 1 of 1 complete problem pairs [WHT] · truncated cells plain 0, salt-diet 3 · CAP-TOKENS plain 0, salt-diet 0
 flash prediction (iii): CELL-KILLED outside a declared 503 episode 0

@@ -8,11 +8,19 @@ HERE=$(cd "$(dirname "$0")" && pwd)
 S=$(mktemp -d "${TMPDIR:-/tmp}/twa-selftest.XXXXXX")
 pass=0; fail=0; FAILED=""
 fresh() {   # a clean copy of the inputs at $S/t/evidence/{blockTWA-result-2026-11-28,blockTWA-2026-11-23}
+  # THE ARMS READ A FROZEN FIXTURE, never the live inputs (bench r235): every expectation below was written against the record as it
+  #   stood at 2d8256e0, and twa_collect.py refreshes the live files at the chain end, which turned 17 of 42 arms red with no rule
+  #   changed. selftest-fixture/ holds those inputs byte for byte (make_fixture.sh checks each blob against 2d8256e0); the scripts are live.
   find "$S" -mindepth 1 -maxdepth 1 -name t -exec rm -rf {} +
   mkdir -p "$S/t/evidence"
   cp -R "$HERE" "$S/t/evidence/blockTWA-result-2026-11-28"
   cp -R "$HERE/../blockTWA-2026-11-23" "$S/t/evidence/blockTWA-2026-11-23"
   D="$S/t/evidence/blockTWA-result-2026-11-28"
+  [ -d "$D/selftest-fixture" ] || { echo "REFUSE: no selftest-fixture/ beside the generator"; exit 2; }
+  find "$D" -maxdepth 1 -type f \( -name '*.tsv' -o -name '*.json' -o -name 'stmt-*.out' \) -delete
+  find "$D/manifests" -maxdepth 1 -type f -name '*.tsv' -delete
+  cp -R "$D/selftest-fixture/." "$D/"
+  find "$D" -mindepth 1 -maxdepth 1 -name selftest-fixture -exec rm -rf {} +
   [ -n "${MUT:-}" ] && cp "$MUT" "$D/twa_result_gen.py"
   true
 }
@@ -101,6 +109,20 @@ run_arms() {
          expect A32b-census-total 0 'block TWA: WHT and NTT x statement, agy lane: 8 conditions, 2 at n = 3, cells of record 6'
   fresh; (cd "$D" && python3 twa_result_gen.py --census | sed 's/cells of record 6$/cells of record 7/' > C.md); gen --check-census "$D/C.md"
          expect A33-check-census-missing 1 'MISSING: block TWA: WHT and NTT x statement, agy lane: 8 conditions, 2 at n = 3, cells of record 6'
+  # bench r235: the meter's hook_denials needle ("denied by pre-tool hook") reads 0 where the export's hook replied in the brain
+  #   (twawfs101: one swarm call, its step in ERROR with "BLOCKED by the harness"). The hook census (hook.tsv) is printed beside it.
+  hookfix() {   # hookfix [ID FIELD VALUE] — hook.tsv over the six scored fixture cells: one reply in twawfs101, then one cell edited
+    { printf 'id\tbrain\tsessions\thook_replies\tby_tool\tswarm_calls\tmeter_needle\n'
+      for i in twawfp101 twawfp201 twawfp301 twawfs101 twawfs201 twawfs301; do
+        if [ $i = twawfs101 ]; then printf '%s\tpresent\t3\t1\tswarm=1\t1\t0\n' $i; else printf '%s\tpresent\t1\t0\t-\t0\t0\n' $i; fi
+      done; } > "$D/hook.tsv"
+    [ $# = 3 ] && col "$D/hook.tsv" "$1" "$2" "$3"; true
+  }
+  fresh; hookfix; gen --summary;                                              expect A34-hook-replies-counted 0 "flash fence: hook denials (the meter's needle) 0 · hook replies in the brain 1 [twawfs101] · swarm calls 1 ·"
+  fresh; gen --summary;                                                       expect A34b-no-hook-census-unread 0 "hook replies in the brain UNREAD · swarm calls UNREAD ·"
+  fresh; hookfix twawfs201 hook_replies UNREAD; gen --summary;                expect A34c-one-unread-cell-unread 0 "hook replies in the brain UNREAD (1 of 6 cells) · swarm calls 1 ·"
+  fresh; hookfix; gen; awk -F'\t' 'NR==1{for(i=1;i<=NF;i++){if($i=="hook_replies")a=i; if($i=="swarm_calls")b=i}} $1=="twawfs101"{print "row=" $a "/" $b}' "$S/out" > "$S/out2"
+         mv "$S/out2" "$S/out"; echo 0 > "$S/rc";                             expect A34d-table-carries-hook-columns 0 'row=1/1'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -141,6 +163,12 @@ mutant referee-disagreement-hidden A28-referee-disagreement-named "        dis =
 mutant census-ignored A29-instrument-named "        ec = (src['events'] or {}).get(i)" "        ec = None"
 mutant unclassifiable-reads-zero A31-unparsed-line-unread "            if ev == '0' and amb:" "            if False:"
 mutant census-counts-unscored A32-census-line "        sc = [r for r in rows if r['model'] == m and r['scored'] == 'yes']" "        sc = [r for r in rows if r['model'] == m]"
+mutant hook-from-meter A34-hook-replies-counted "                 hook_replies=((src['hook'] or {}).get(i) or {}).get('hook_replies', 'UNREAD')," "                 hook_replies=mt['hook_denials'],"
+mutant hook-census-ignored A34d-table-carries-hook-columns "    src['hook'] = rows_of('hook.tsv')" "    src['hook'] = None"
+mutant hook-partial-sum A34c-one-unread-cell-unread "        return 'UNREAD (%d of %d cells)' % (un, len(c))" "        return str(sum(int(x) for x in v if x.isdigit()))"
+mutant hook-absent-reads-zero A34b-no-hook-census-unread "    if un == len(c):
+        return 'UNREAD'" "    if False:
+        return 'UNREAD'"
 echo "mutants killed $killed/$total"
 find "$S" -mindepth 1 -delete 2>/dev/null; rmdir "$S" 2>/dev/null
 [ "$base_fail" = 0 ] && [ "$killed" = "$total" ]
