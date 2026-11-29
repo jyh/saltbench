@@ -213,7 +213,10 @@ x86_64 code under Rosetta (installed 2026-11-29; a probe prints x86_64). Cells a
 because score_brel.sh scores a launched cell only on Linux, in lean_confined.sh. Two requirements on the scoring host were found by running
 it: it must be x86_64 (executor (a)'s Linux build refused under arm64 Linux with Rosetta, errno 22 from its seccomp filter), and
 llvm-objdump must come first (GNU objdump renders the bytes 66 90 as `xchg %ax,%ax`, outside the 40-mnemonic core, so the given voids as
-NOT-SCORED(HARNESS)). Each scoring receipt records `uname -m` and the disassembler. Every scoring run takes the fleet's heavy-job lock.
+NOT-SCORED(HARNESS)). For L7 these two facts are recorded ONCE, in the scoring guest's setup receipt (`uname -m` x86_64;
+llvm-objdump present at /usr/bin/llvm-objdump, which asm_front.py takes before objdump), not beside each cell's score: score_brel.sh at
+the export records neither (the non-author read, 2026-11-29). OWED BEFORE THE FIRST FIRED CELL IS SCORED: the population's scoring
+wrapper writes both beside each cell's score. Every scoring run takes the fleet's heavy-job lock.
 ```
   L1  EXPORT      MET   saltbench-systems e99d23579a1c, exported to the run box under its own directory by studio_export.sh: EXPORT rc 0;
                         "(b-rel) given set: 19 card(s)" (each card.md, card.env, given/ and interface/), the relational modules, the two
@@ -256,7 +259,8 @@ NOT-SCORED(HARNESS)). Each scoring receipt records `uname -m` and the disassembl
                         at ae68a1f7, drive_brel.py 100 passed, 0 failed, 0 skipped; mutants_brel.py 60 / 60 KILLED, each on its named
                         arms; the (b-rel) fire drive 54 / 0 and its mutants 42 / 42. At e58485ee, the x86 selftest 288 passed, 0
                         failed, 0 skipped (FULL REACH). Neither range to e99d2357 moves a file under harness/systems-x86 (git diff), and
-                        e58485ee..e99d2357 is one comment line in a systems-v3 test fixture.
+                        e58485ee..e99d2357 is one comment line in a systems-v3 test fixture. One file the route calls moved after the
+                        fire drive's run: cells_bin.sh gained seven links (e58485ee); L7's staging and --check-only ran it at e99d2357.
   L4  FAMILIES    MET   at 14f07c2f, systems' build: three witnesses (ret-word_bytereverse, write-cswap2, readretptr-base), each saltbuild
                         EXIT=0 on [propext, Classical.choice, Quot.sound], and each build's axiom-check control reads sorryAx. No
                         witness file, Rel interface or X86CallFrameRel changes between 14f07c2f and e99d2357 (git diff).
