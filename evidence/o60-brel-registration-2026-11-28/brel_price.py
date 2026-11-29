@@ -22,6 +22,11 @@ def die(m):
     sys.exit(3)
 
 
+EXTRA = None   # python3 brel_price.py --cells N --reruns K adds two lines (ADDENDUM 2); with no argument the output is the signed one
+if len(sys.argv) == 5 and sys.argv[1] == '--cells' and sys.argv[3] == '--reruns' and sys.argv[2].isdigit() and sys.argv[4].isdigit():
+    EXTRA = (int(sys.argv[2]), int(sys.argv[4]))
+elif len(sys.argv) != 1:
+    die('usage: brel_price.py [--cells N --reruns K]')
 cost = {}
 for line in open(os.path.join(SRC, 'meter-last.txt')):
     i, T, usd = line.split()
@@ -56,3 +61,9 @@ print('  CEILING  40 x (cap %.2f + overrun %.4f) = %.2f USD   <- the binding num
 print('  + smoke  2 cells inside the same per-cell ceiling: <= %.2f USD' % (2 * (cap + over)))
 print('NOT REGISTERED, a judgment printed as one (O60 plan §3): a cap re-priced up to 2x for functions larger than the primitives would put the ceiling at %.2f USD' % (40 * (2 * cap + over)))
 print('Dollars are the meter\'s list-price model on a subscription, not invoices (10-13 §R5). Pool points are the PM\'s to convert.')
+if EXTRA:   # ADDENDUM 2 (the population after withdrawals, and the re-run cap); the lines above are unchanged by this mode
+    n, k = EXTRA
+    per = cap + over
+    print('(b-rel) after withdrawals: %d cells x %.4f = %.2f USD · smoke 2 x %.4f = %.2f USD · cells and smoke together %.2f USD' % (
+        n, per, n * per, per, 2 * per, (n + 2) * per))
+    print('  re-runs of voided cells: at most %d x %.4f = %.2f USD · all together at most %.2f USD' % (k, per, k * per, (n + 2 + k) * per))
