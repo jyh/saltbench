@@ -71,8 +71,8 @@ UNRESOLVED-UNDERPOWERED stands for both. Prediction (i) holds in both complete p
 CAP-TOKENS (0) are at least plain's (0 and 0). Prediction (iii) holds: no cell was CELL-KILLED outside a declared 503 episode. The two
 truncation instruments disagree on one cell, `twanfs101`, named above. No Flash line was ruled post-end. The hook denied two `swarm`
 calls, one in `twawfs101` and one in `twanfs301`; the meter's needle reads neither. No Flash brain names a non-agy model. Both sextets ran
-past the registered price: WHT 8241.0 s against 3795 s, NTT 8041.8 s against 3547 s (NTT's re-cut of record, 7299 s, was made after the WHT
-sextet, ADDENDUM 3).
+past the registered price: WHT 8241.0 s against 3795 s, NTT 8041.8 s against 3547 s. The NTT sextet also ran over ADDENDUM 3's re-cut of
+record, 7299 s, made after the WHT sextet.
 
 **THE STATEMENT LINE.** A category is the lead's READING of the subject's code in block T's categories under its 11-22 rule (an oracle or
 exec form whose content the English already states, with no Statement name, quote or derivation, is not a Statement use). **USED** needs
