@@ -197,3 +197,49 @@ byte for byte, checked by `cmp`):
 So what he is asked (§BR10 L9) is: about 1,557 USD for the 38 cells and the 2-cell smoke, plus about 39 USD for each re-run of a voided
 cell, at most 4 (about 156 USD) before his further word: at most about 1,713 USD in all, in the meter's list-price dollars, the per-cell
 figure being the cap plus the largest overrun observed, not a bound.
+
+---
+
+# ⚖️ ADDENDUM 3 (2026-11-29, bench) — THE RELEASE, ⛔ DRAFT: NOT A RELEASE. BUILT AHEAD OF L1's LAST READ, L2, L3's RUNS, L5's RE-RUN, L7, L8 AND HIS WORD (L9). APPENDED; everything above is untouched.
+Each §BR10 condition at this draft, with the receipt it rests on. A row reads MET only on its receipt; OPEN names what is owed. This heading
+becomes the release only when a later addendum lifts the DRAFT mark with every row MET, after a non-author read. No model call before then.
+```
+  L1  EXPORT      OPEN  candidate saltbench-systems 419126d5: the (b-rel) kit, the 19 cards (strsep withdrawn, ADDENDUM 2), the card
+                        tools, the four family interfaces (X86RetRelInterface · X86ReadRetRelInterface · X86ReadRetPtrRelInterface ·
+                        X86WriteRelInterface) on X86CallFrameRel, arm_builder_brel.py, and x86_cell_build.py --form b-rel. Non-author
+                        reads so far, kent's: agree.py at 216770fc; the GAP 2 fields at 69d14d4a; the five --fields cards at 14f07c2f,
+                        whose one MED was closed at b176e71e; the delta 14f07c2f..b176e71e; and a HIGH on f43ff894 (a built view shipped
+                        the builder's stub as the routine), closed red first at 419126d5. bench read the cell builder at 673304d9, a
+                        PARTIAL read (the code and bench's own drives); its one LOW was closed at f43ff894 and re-driven by bench.
+                        OWED: a non-author delta read of b176e71e..419126d5, and the export cut on the run box.
+  L2  x86lean     OPEN  the front end and the vendor root are named at the cut. 10-01's L2 was x86lean e5d7f36, vendored STRIPPED, built
+                        at the harness Lean pin v4.27.0 (paris).
+  L3  THE GATE    OPEN  the blobs at 419126d5: rel_referee.py 518ca653915a (kent's read at 5324db1b) · env_verdict.lean 697ea3de8672 and
+                        target.py e1c0342a09d4 (kent's read at b1449beb) · frame_spec.py b7be5935b0b9 (kent's read of its last move).
+                        None has moved since its read. OWED: the instrument's drive, its mutants (each killed on its named arm) and the x86
+                        selftest at FULL REACH, all run at the export.
+  L4  FAMILIES    MET   at 14f07c2f, systems' build: three witnesses (ret-word_bytereverse, write-cswap2, readretptr-base), each saltbuild
+                        EXIT=0 on [propext, Classical.choice, Quot.sound], and each build's axiom-check control reads sorryAx. No
+                        witness file, Rel interface or X86CallFrameRel changes between 14f07c2f and 419126d5 (git diff).
+  L5  PER CARD    OPEN  MET at 14f07c2f: card_table.py over the 19 cards read CARD-TABLE 19 / 19 MET, EXIT=0, and kent read the table
+                        (blob 117bf9ce3b0d), 19 of 19. OWED: a re-run at the export, because the delta to 419126d5 touches card_table.py,
+                        five card.md files and four interface files.
+  L6  ARMS        MET   the templates ARM-salt-diet-brel.md dd8760f2475f and ARM-none-brel.md 01de4b0f1114, and arm_builder_brel.py
+                        6f26b2000d3e, all equal to §BR0 row 3 at 14f07c2f, f43ff894 and 419126d5. bench's drive from a git archive (build,
+                        then a byte-equal check, for every card; 76 rows) read 24 OK, 0 FAIL at each. kent's non-author read at 14f07c2f
+                        reproduced it and re-checked by a stricter method (each arm equals its template with exactly the two literal
+                        replacements): 19 of 19.
+  L7  DRY CELL    OPEN  one per family, end to end at zero spend, on the run box after block TWA's chain; the first end-to-end run of
+                        verify-rel.sh.
+  L8  POOL, MODEL OPEN  §BR0 row 1's model (claude-opus-5) served; the PM's day line names the pool; the account check and one
+                        authenticated read on it.
+  L9  HIS WORD    OPEN  on §BR7's price as ADDENDUM 2 states it: about 1,557 USD for the 38 cells and the 2-cell smoke, at most 4 re-runs
+                        of voided cells at about 39 USD each, at most about 1,713 USD in all.
+ L10  WITHDRAWALS MET   strsep (ADDENDUM 2).
+```
+**TWO HARNESS DIFFERENCES FROM 10-01, DECLARED.** Both sit in `x86_cell_build.py --form b-rel`, and each view's `view.json` records them.
+1. **Control 26 (neutrality) is SKIPPED BY NAME.** It keeps verifier words out of an arm that does not prove, and here both arms prove
+   (§BR0 row 4). Two checks stand in its place. A METHOD-PATHS gate: a none view holds none of the ten method paths, and a salt-diet view
+   holds all ten. A cross-arm check: the two views differ only by the arm file and those paths. TREATMENT still binds.
+2. **A COMMENTS gate.** Every interface file copied into a cell, and the routine file, has its comments struck. A second scan, which is
+   not the stripping lexer, refuses the build if any comment survives. A card's comment can state a withheld answer.
