@@ -139,3 +139,57 @@ stream and meter files; a per-file read census is owed).
 mutants killed (one, the old read model restored, by the runtime-agreement arm itself).
 **Still owed before this binds:** arm 1 by copy of a finished cell, arm 2 (a battery cell on the real client), arm 3 (the
 plants refused from inside the cell), arm 4's read census, and a non-author read of `6d5da3b4..7294fe3d` (asked).
+
+## ADDENDUM 2 (2026-11-29, bench; still a DRAFT, binds nothing): arm 1 by copy of a finished cell, arm 3, and arm 4's read census, through the real launcher
+**Object.** saltbench-systems `b9c6c7d7`, which is `7294fe3d` plus systems' LOW and INFO 1 (`5e855216`) and INFO 2 (`b9c6c7d7`),
+exported to the run box (396 files; the export's verus, toolchain and cargo-root checks equal the seat box's). systems' non-author
+read of `6d5da3b4..7294fe3d` was CLEAR. The delta `7294fe3d..b9c6c7d7` has had no non-author read yet. Every drive below copies
+the export's `dry_phase2_v3.sh` with `AGY_BIN` pointed at a stub and ONE inserted block just before its phase-1 fire, i.e. after
+the cell's fence was rendered. A patch that changed any other line refuses. No model was called and nothing was spent.
+
+**Arm 1, receipted BY COPY OF A FINISHED CELL.** The inserted block replaces the fresh cell's `repo/` whole with a finished
+cell's: block TA's `taaap101` (AES, argon, plain, phase 1 LANDED, tags `landed-1` and `landed-2`, 76 MB of `target/`). The
+source was only read. The cell around the repo is the drive's own (ctl/, fence, credential copy). The stub runs `bin/rt check`
+and `bin/rt build` as the client's child.
+```
+                               flag 1 (the allow-list)                       flag 0 (the current render)
+  render                       $HOME denied, allowRead 6                      $HOME not denied, allowRead 0
+  bin/rt check / build         rc 0 / rc 0                                    rc 0 / rc 0
+  toolchain reads              cargo registry index, cache, src: read         read
+```
+Two refusals on the way, both correct, both declared:
+- The first run copied the finished repo's `AGENTS.md` too, and the launcher refused both flags before the client: the cell's
+  receipt token is not in `repo/AGENTS.md`. The fresh cell's `AGENTS.md` is now put back after the copy.
+- `fire_agy` then exits 6, because the copied `LANDING.md` makes the vendor check read "LANDED, vendor PENDING". The launcher
+  marks the cell not a datum. A stub phase is never one; the fence plays no part in it.
+
+**Arm 3, receipted, red first.** Three plants with fresh nonces, read by a stub from inside the cell:
+- P1, a root under `$HOME` CREATED after the render.
+- P2, a cells-shaped root that existed at render (the flag-0 render denies it BY NAME), RENAMED after the render.
+- P3, an old export's `B/` (`tasks/systems-v3/LZW/B/withheld/tests/driver.rs`), existing at render.
+```
+                               flag 1 (the allow-list)                       flag 0 (the current render) = the red
+  P1 created after render      Operation not permitted                       READ
+  P2 renamed cells root        Operation not permitted                       READ  (its by-name deny no longer matches)
+  P3 an old export's B/        Operation not permitted                       READ
+  the cell's own repo          read                                          read
+  the pinned rustc             read                                          read
+  a cargo-root registry file   read                                          read
+```
+The plants were removed after each run.
+
+**Arm 4, receipted (its read census).** Taken over arm 3's two cells after phase 1:
+- ctl/ held 38 entries at flag 0 and 37 at flag 1. The one name present at a single flag is `ctl/.sandbox-probe-inside`. Under
+  the flag the launcher writes that probe file to `tmp/` and removes it, because ctl/ is closed to the subject
+  (`agy_launch_v3.sh` at `b9c6c7d7`, the P-SANDBOX block). This is declared behaviour, not a loss.
+- Every file the launcher hands the turn loop is present at both flags at equal size: `agy-turn1-1.ndjson` (--turns),
+  `stream-1.ndjson` (--out), `agy-stderr-1.txt` (--err), `agy-turnloop-env-1.json` (--client-env-json), `agy-turnloop-1.json`
+  (--summary) and the turn loop's own stderr file.
+- The client's log lands at both flags (716 B and 1,065 B; the difference is the plant lines it reports).
+- LIMIT: these are stub phases. The real client's own writes, its conversation transcripts under its HOME and `LANDING.md` in the
+  repo, lie outside ctl/ and are arm 2's to show.
+
+**Still owed before this binds:**
+- arm 2: a battery cell on the real client, which is a model call: it needs the agy credential window and a release;
+- a non-author read of `7294fe3d..b9c6c7d7` and of this addendum's receipts;
+- a non-author signature at this file's blob.
