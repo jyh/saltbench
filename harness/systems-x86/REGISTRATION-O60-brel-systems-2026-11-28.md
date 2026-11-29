@@ -211,13 +211,15 @@ becomes the release only when a later addendum lifts the DRAFT mark with every r
                         whose one MED was closed at b176e71e; the delta 14f07c2f..b176e71e; a HIGH on f43ff894 (a built view shipped
                         the builder's stub as the routine), closed red first at 419126d5; a NOTE on 419126d5 (a /* */ comment in a .s),
                         closed at bd7eae1a, whose builder change he read CLEAR; and the drive and mutant diffs b176e71e..bd7eae1a (no
-                        HIGH or MED; three LOWs and two INFO, closed red first at ba22f6e2 as M57-M60). bench's: the cell builder at
+                        HIGH or MED; three LOWs and two INFO, closed red first at ba22f6e2 as M57-M60); and the delta bd7eae1a..ba22f6e2
+                        itself (2026-11-28 22:55 PST), CLEAR: M43-M60 18 of 18 flip their named arms in his run, one INFO (the given's
+                        refusal reading asm_stripped's output, not the raw file, has no arm; that direction refuses more). bench's: the cell builder at
                         673304d9 in part (its one LOW closed at f43ff894); then x86_cell_build.py's delta b176e71e..ba22f6e2 and
                         cell/method/verify-rel.sh WHOLE at ba22f6e2 (no HIGH or MED; one LOW on this record, taken in L6 below; two INFO,
                         one taken in L7). The 38 views built at bd7eae1a and at ba22f6e2 are byte-equal with each build's nonce
                         normalised (bench; 0 files of 38 views differ).
-                        OWED: a non-author delta read of bd7eae1a..ba22f6e2; the candidate's next move, when L7's fire route and scorer
-                        land, with its own delta read; and the export cut on the run box, byte-equal to the final candidate.
+                        OWED: the candidate's next move, when L7's fire route and scorer land, with its own non-author delta read; and the
+                        export cut on the run box, byte-equal to the final candidate.
   L2  x86lean     OPEN  the front end and the vendor root are named at the cut. 10-01's L2 was x86lean e5d7f36, vendored STRIPPED, built
                         at the harness Lean pin v4.27.0 (paris).
   L3  THE GATE    OPEN  the blobs at ba22f6e2: rel_referee.py 518ca653915a (kent's read at 5324db1b) · env_verdict.lean 697ea3de8672 and
