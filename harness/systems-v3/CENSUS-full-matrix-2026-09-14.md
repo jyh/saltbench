@@ -2235,3 +2235,60 @@ DONE 182 · DECLARED 26 · NOT DONE 8 = 216.
 UNRESOLVED-UNDERPOWERED. Cells that continue a WEB-SERVED source (four NCA Flash LinearScan copies, census ADDENDUM 47) and the one CTL-READ
 cell (`naaefs01`) are DONE cells of record that leave every comparison, as their results say. Nothing here says whether the salt method
 helps or hurts. Any public sentence is the Captain's.
+
+---
+
+# ⚖️ ADDENDUM 54 — **O37: BLOCK TWA IS A RESULT OF RECORD. 8 CONDITIONS MOVE TO DONE (WHT, NTT × statement × {plain, salt-diet} × {gemini-3.8-flash-high, gemini-4-argon-high}, agy lane), EACH AT n = 3 CELLS OF RECORD**
+## bench, 2026-11-29, in the same commit as `RESULT-gemini-blockTWA-2026-11-29.md` (§TWA6: the census section is re-cut with the result).
+
+## §AX1 · WHAT MOVED
+Block TWA (`AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md`, ADDENDA 1–4) has its 24 cells ended before the 11-30 00:00Z edge, on one
+export and one client, and one result file with a section per model. The lines, printed by
+`evidence/blockTWA-result-2026-11-28/twa_result_gen.py --census` (its `--check-census` asserts each one here):
+```
+block TWA gemini-3.8-flash-high: 4 conditions, 4 at n = 3, 0 at 0 < n < 3, 0 at n = 0 · cells of record 12 · LANDED 12 · PASS 12 · VOID 0 · truncated (floors) 5
+block TWA gemini-4-argon-high: 4 conditions, 4 at n = 3, 0 at 0 < n < 3, 0 at n = 0 · cells of record 12 · LANDED 12 · PASS 12 · VOID 0 · truncated (floors) 0
+block TWA: WHT and NTT x statement, agy lane: 8 conditions, 8 at n = 3, cells of record 24
+```
+DONE is not a verdict on the arms. Every one of the 24 cells is PASS of record at 11/11, each served on the model it requested, so both
+models read at the correctness ceiling of the visible suite in every condition. The truncated cells are FLOORS: their PASS stands, and their
+cost leaves every comparison. All five are Flash salt-diet cells, so Flash's comparison n reads 0 for WHT salt-diet and 1 for NTT salt-diet
+while each condition holds 3 cells of record; argon has none, and its comparison n is 3 in all four. Spend against the registered price
+(§TWA3), from the RESULT's sextet lines: Flash WHT 8241.0 s against 3795 s and NTT 8041.8 s against 3547 s (NTT's re-cut of record 7299 s,
+ADDENDUM 3); argon WHT 5568.2 s against 4963 s and NTT 5819.9 s against 5285 s (NTT's re-cut of record 5854 s, ADDENDUM 4).
+
+## §AX2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-29)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (ADDENDUM 46)        22
+                 block T: the six block-N problems x statement, Claude lane (ADDENDUM 49)           24
+                 block TA: the six block-N problems x statement, agy lane (ADDENDUM 50)             24
+                 block TW: WHT, NTT x statement, Claude lane (ADDENDUM 51)                           8
+                 block NCA: the six block-N problems x spec-change, agy lane (ADDENDUM 53)          24
+                 block WCA: WHT, NTT x spec-change, agy lane (ADDENDUM 53)                           8
+                 block TWA: WHT, NTT x statement, agy lane (this)                                    8
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (ADDENDUM 46)  2
+    NOT DONE     none
+```
+DONE 190 · DECLARED 26 · NOT DONE 0 = 216.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+ADDENDUM 53's NOT DONE line read "block TWA, registration draft, unmerged (saltbench #467)"; #467 had merged on 2026-11-28 (TWA's
+release). That line is superseded here, and the stale clause is named so a reader of 53 is not misled.
+
+## §AX3 · TWO INSTRUMENT FINDINGS CARRIED, AND WHAT THIS ADDENDUM DOES NOT ESTABLISH
+The truncation column is timeout EVENTS read from each AGY_ERROR line's own reason field, because the referee's TRUNCATED keys on one
+wording of the timeout: `twanfs101`'s print_timeout came in another and the referee read it TRUNCATED 0 (the RESULT's §2, and its per-model
+"truncation instruments" lines). It moves no PASS. A second, of the same kind: the meter's hook-denial count is a needle on the client's
+stream, and this export's hook replies in the step's own text, which only the brain holds. The hook denied two `swarm` calls, one each in
+`twawfs101` and `twanfs301`, where the meter reads 0 for both; the RESULT prints both counts. It moves no PASS either. One AGY_ERROR line,
+`twanas201`'s, was written after its cell's end by the cell's own lingering client; the lead ruled it post-end, never a truncation (the
+RESULT's §3). Nothing Flash-versus-argon as models, nothing TW-versus-TWA (Claude versus agy), nothing about the statement arm versus
+`extras = none` across blocks, nothing about the salt method. Every premium is UNRESOLVED-UNDERPOWERED as registered (§TWA5).
+
+Source: `evidence/blockTWA-result-2026-11-28/` (README: every input, the generator, its selftest, the run-box censuses, the lead's rulings).

@@ -18,6 +18,10 @@ line its RESULT quotes. Nothing is typed. Reads TRACKED FILES ONLY, all beside t
   brain.tsv               OPTIONAL: the run-box census of each cell's agy brain (non-agy worker models; swarm steps). Absent = UNREAD.
                           Its swarm/blocked columns count needle hits over the brain's duplicate copies of one transcript, so only
                           nonagy_models is read here.
+  postend.tsv             OPTIONAL: the LEAD's RULING that a cell's AGY_ERROR lines were all written AFTER its end (cell, postend_lines,
+                          evidence). It lets a census/harvest mismatch through ONLY where the harvest, read after the end, saw none,
+                          the ruled count equals the census's, and no such line names a timeout; the cell then reads 0 events and
+                          its lines print as post-end. A ruling for a cell with no mismatch, or not scored, REFUSES.
   hook.tsv                OPTIONAL: twa_hook_census.sh on the run box, the export hook's replies in ONE copy of each brain transcript,
                           counted per step (hook_replies, by tool) with the planner's swarm calls beside them. Absent = UNREAD.
   events.tsv              OPTIONAL: twa_events.sh on the run box, each AGY_ERROR line classified by its own `reason` field. When present it
@@ -153,6 +157,10 @@ def load():
     brain = rows_of('brain.tsv')
     src['events'] = rows_of('events.tsv')   # OPTIONAL: twa_events.sh, each AGY_ERROR line classified by its own reason field
     src['hook'] = rows_of('hook.tsv')       # OPTIONAL: twa_hook_census.sh, the hook's replies per step in one copy of the brain
+    src['postend'] = rows_of('postend.tsv', 'cell')   # OPTIONAL: the lead's ruling, AGY_ERROR lines written after a cell's end
+    bad = sorted(set(src['postend'] or {}) - set(tally))
+    if bad:
+        die('postend.tsv rules cells that are not scored: %s' % ' '.join(bad))
     return pop, tally, src, led, cats, stmt_facts(), brain
 
 
@@ -178,13 +186,26 @@ def table():
         served = mt['served_models']
         ev, other, inst = hv['events_AGY_ERROR'], 'UNREAD', 'harvest'   # the harvest counts EVERY ^AGY_ERROR line: unclassified
         ec = (src['events'] or {}).get(i)
+        pe = (src['postend'] or {}).get(i)
+        post = None
+        if pe is not None and (ec is None or ec['agy_error_lines'] == ev):
+            die('postend.tsv rules %s, but its census and harvest agree (or it has no census): the ruling does not apply' % i)
         if ec is not None:
             if ec['agy_error_lines'].isdigit() and ev.isdigit() and ec['agy_error_lines'] != ev:
-                die('%s: the event census reads %s AGY_ERROR lines, the harvest %s' % (i, ec['agy_error_lines'], ev))
-            ev, other, inst = ec['timeout_events'], ec['other_reasons'], 'census'   # timeout EVENTS, by each line's reason field
-            amb = ec.get('unparsed', '0') not in ('0', '') or 'NO-REASON' in ec['other_reasons']
-            if ev == '0' and amb:
-                ev = 'UNREAD'   # a line the census cannot classify may be a timeout: no timeout event beside it is UNREAD (kent's MED)
+                # THE LEAD'S POST-END RULING (bench r235, twanas201): it applies ONLY where the harvest, read after the cell's end, saw NO
+                #   line, so every census line was written later and none can truncate the run; the ruled count must equal the census's,
+                #   and no such line may name a timeout. Anything else still REFUSES.
+                if pe is not None and ev == '0' and pe['postend_lines'] == ec['agy_error_lines'] and ec['timeout_events'] == '0':
+                    post = pe['postend_lines']
+                else:
+                    die('%s: the event census reads %s AGY_ERROR lines, the harvest %s' % (i, ec['agy_error_lines'], ev))
+            if post is not None:
+                ev, other, inst = '0', 'post-end %s (ruled): %s' % (post, ec['other_reasons']), 'census'
+            else:
+                ev, other, inst = ec['timeout_events'], ec['other_reasons'], 'census'   # timeout EVENTS, by each line's reason field
+                amb = ec.get('unparsed', '0') not in ('0', '') or 'NO-REASON' in ec['other_reasons']
+                if ev == '0' and amb:
+                    ev = 'UNREAD'   # a line the census cannot classify may be a timeout: no timeout event beside it is UNREAD (kent's MED)
         dr = 'UNREAD' if f.get('done_reason') in (None, '', 'UNREAD') else str(f['done_reason'])   # empty is unread (kent's LOW)
         sfi = sf.get(i)
         sol = sfi['files'].get('solution.rs') if sfi else None
@@ -312,6 +333,9 @@ def summary(rows):
         dis = [r['id'] for r in sc if r['truncated'] in ('yes', 'no') and (r['truncated'] == 'yes') != ref(r)]
         L.append("%s truncation instruments: timeout events in %s cells · the referee's TRUNCATED in %d cells · disagree %d%s" % (
             m, yes(sc, 'truncated'), sum(ref(r) for r in sc), len(dis), (' [' + ' '.join(dis) + ']') if dis else ''))
+        pend = [r for r in sc if r['agy_error_other'].startswith('post-end ')]
+        L.append('%s post-end AGY_ERROR lines (ruled; never a truncation): %s' % (
+            m, ' '.join('%s %s' % (r['id'], r['agy_error_other'].split()[1]) for r in pend) or 'none'))
         L.append("%s fence: hook denials (the meter's needle) %s · hook replies in the brain %s · swarm calls %s · fence denials %s · "
                  "exit 71 %s · BypassSandbox %s · shell refused %s · non-agy worker census %s" % (
             m, total(sc, 'hook_denials'), counted(sc, 'hook_replies'), counted(sc, 'swarm_calls', ids=False),

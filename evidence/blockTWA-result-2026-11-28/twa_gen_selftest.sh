@@ -126,6 +126,23 @@ run_arms() {
   fresh; hookfix twawfs201 hook_replies UNREAD; gen --summary;                expect A34c-one-unread-cell-unread 0 "hook replies in the brain UNREAD (1 of 6 cells) · swarm calls 1 ·"
   fresh; hookfix; gen; awk -F'\t' 'NR==1{for(i=1;i<=NF;i++){if($i=="hook_replies")a=i; if($i=="swarm_calls")b=i}} $1=="twawfs101"{print "row=" $a "/" $b}' "$S/out" > "$S/out2"
          mv "$S/out2" "$S/out"; echo 0 > "$S/rc";                             expect A34d-table-carries-hook-columns 0 'row=1/1'
+  # bench r235, the chain end: twanas201's census read 1 AGY_ERROR line and the harvest 0. The harvest read the stderr 74 s after the
+  #   cell's end; the line (a proxy refusal, no reason field) was written 97 s after that, by an orphan. postend.tsv is the lead's
+  #   RULING that a cell's census lines were all written after its end; it applies only where the harvest saw none.
+  late() {   # late [TIMEOUTS] — twawfp101's census reads one NO-REASON line (TIMEOUTS of them timeouts); its harvest still reads 0
+    col "$D/events.tsv" twawfp101 agy_error_lines 1; col "$D/events.tsv" twawfp101 other_reasons NO-REASON=1
+    col "$D/events.tsv" twawfp101 timeout_events "${1:-0}"; true
+  }
+  pend() { printf 'cell\tpostend_lines\tevidence\n%s\t%s\tfixture\n' "$1" "$2" > "$D/postend.tsv"; }
+  fresh; late; gen --summary;                                                  expect A35-late-line-unruled-refuses 3 'twawfp101: the event census reads 1 AGY_ERROR lines, the harvest 0'
+  fresh; late; pend twawfp101 1; gen --summary;                                expect A35b-ruled-late-line-counted 0 'flash post-end AGY_ERROR lines (ruled; never a truncation): twawfp101 1'
+  fresh; late; pend twawfp101 1; gen; awk -F'\t' 'NR==1{for(i=1;i<=NF;i++) if($i=="truncated") k=i} $1=="twawfp101"{print "truncated=" $k}' "$S/out" > "$S/out2"
+         mv "$S/out2" "$S/out"; echo 0 > "$S/rc";                             expect A35c-ruled-late-line-not-unread 0 'truncated=no'
+  fresh; late 1; pend twawfp101 1; gen --summary;                              expect A35d-late-timeout-still-refuses 3 'twawfp101: the event census reads 1 AGY_ERROR lines, the harvest 0'
+  fresh; pend twawfp201 1; gen --summary;                                      expect A35e-stale-ruling-refuses 3 'postend.tsv rules twawfp201'
+  fresh; col "$D/harvest.tsv" twawfp101 events_AGY_ERROR 1; col "$D/events.tsv" twawfp101 agy_error_lines 2
+         col "$D/events.tsv" twawfp101 other_reasons NO-REASON=2; pend twawfp101 2; gen --summary
+                                                                               expect A35f-ruling-needs-an-empty-harvest 3 'twawfp101: the event census reads 2 AGY_ERROR lines, the harvest 1'
 }
 echo "== arms on the generator as committed"
 MUT="" run_arms
@@ -169,6 +186,10 @@ mutant census-counts-unscored A32-census-line "        sc = [r for r in rows if 
 mutant hook-from-meter A34-hook-replies-counted "                 hook_replies=((src['hook'] or {}).get(i) or {}).get('hook_replies', 'UNREAD')," "                 hook_replies=mt['hook_denials'],"
 mutant hook-census-ignored A34d-table-carries-hook-columns "    src['hook'] = rows_of('hook.tsv')" "    src['hook'] = None"
 mutant hook-partial-sum A34c-one-unread-cell-unread "        return 'UNREAD (%d of %d cells)' % (un, len(c))" "        return str(sum(int(x) for x in v if x.isdigit()))"
+mutant postend-admits-a-timeout A35d-late-timeout-still-refuses " == ec['agy_error_lines'] and ec['timeout_events'] == '0':" " == ec['agy_error_lines']:"
+mutant postend-stale-ruling-passes A35e-stale-ruling-refuses "        if pe is not None and (ec is None or ec['agy_error_lines'] == ev):" "        if False:"
+mutant postend-reads-unread A35c-ruled-late-line-not-unread "                ev, other, inst = '0', 'post-end %s (ruled)" "                ev, other, inst = 'UNREAD', 'post-end %s (ruled)"
+mutant postend-any-harvest A35f-ruling-needs-an-empty-harvest "                if pe is not None and ev == '0' and pe['postend_lines']" "                if pe is not None and pe['postend_lines']"
 mutant hook-absent-reads-zero A34b-no-hook-census-unread "    if un == len(c):
         return 'UNREAD'" "    if False:
         return 'UNREAD'"

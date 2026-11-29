@@ -30,16 +30,22 @@ is a result until the RESULT file exists and quotes these lines.
 **The lead's files:**
 - `categories.tsv`: the statement category per scored cell, a READING of the subject's code in block T's categories under block T's
   11-22 rule, each row naming the lines read. A category is not a score. A scored cell with no row reads UNRULED and is counted.
+- `postend.tsv`: the LEAD's ruling that a cell's AGY_ERROR lines were all written after its end, with the evidence. One row:
+  `twanas201`, whose one line (a proxy refusal, no reason field) was written at 07:33:40Z by the cell's client after its end (07:31:03Z),
+  when the hand's harvest (07:32:17Z) had already read the file empty; the chain's quiet gate saw that client live at 07:31:42Z and gone at
+  07:33:42Z. The generator admits a ruling only where the harvest saw no line, the ruled count equals the census's, and no ruled line names
+  a timeout; it refuses a ruling for a cell with no mismatch or not scored.
 - `twa_stmt.py` and its output `stmt-flash-wht.out`: per cell, how many of the Statement's non-comment lines occur verbatim in each `.rs`
   file, and which Statement names each file defines. Every cell's `interface.rs` already holds 24 of the 99 lines (the signatures), so
-  24 is the floor. At the chain end it is re-run on the run box over every cell; a cell in two output files must agree.
+  24 is the floor. At the chain end it was re-run on the run box over all 24 cells (`stmt-all.out`); a cell in two output files must agree,
+  and the six Flash WHT blocks are equal in both.
 - `twa_events.sh` and its output `events.tsv` (read on the run box, read-only): per cell, every AGY_ERROR line in `ctl/agy-stderr-1.txt`
   classified by its OWN `reason` field. A timeout EVENT is a line whose reason names a timeout; any other reason is printed by name and
   is never a truncation; the `[agy] print timeout` lines and each distinct wording print beside. It exists because the referee's
   TRUNCATED keys on one wording: `twanfs101`'s print_timeout came in another and the referee read TRUNCATED 0. When `events.tsv` is
   present it is the generator's truncation instrument, and its line count must equal the harvest's or the cell refuses. Validated on a
   local fixture (both wordings counted, an UNAVAILABLE reason not counted, an unparseable line counted apart, an absent file UNREAD).
-  The census at this commit was taken 2026-11-28 23:2xZ, while the chain ran; it is re-taken at the chain end.
+  The census of record, and the brain and hook censuses beside it, were taken at the chain end, 2026-11-29 08:21Z, over all 24 cells.
 - `twa_brain_census.sh`: §TWA4 item 3, read on the run box at the chain end into `brain.tsv`: per cell, the agy client's own record read
   for `swarm` and `invoke_subagent` steps and for non-agy model names. A cell with no brain reads UNREAD, never clean. Validated on a
   local fixture (a planted name read back with its count; a clean brain `-`; an absent one UNREAD). Only its `nonagy_models` column is
@@ -59,8 +65,8 @@ is a result until the RESULT file exists and quotes these lines.
 docstring, each with the clause it comes from: served ≠ requested VOIDS a cell; truncated means at least one timeout EVENT, and a truncated
 cell leaves every comparison; CAP-TOKENS and CELL-KILLED come from `done_reason`; predictions (i) and (iii) are read in cells.
 
-`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 46 arms,
-then 26 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. **The arms read
+`twa_gen_selftest.sh` drives every refusal and reading rule on copies of these files (this directory is read, never written): 52 arms,
+then 30 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. **The arms read
 `selftest-fixture/`, never the live inputs:** every expectation was written against the record at 2d8256e0, and the chain end's
 `twa_collect.py` re-run turned 17 of 42 arms red with no rule changed. The fixture is those inputs byte for byte, each blob checked
 equal to 2d8256e0's when it was cut; the scripts the arms run are the live ones. `selftest-fixture/blockTWA-2026-11-23/` freezes
