@@ -85,7 +85,8 @@ the gap.
 
 The run records (`evidence/`, tracked; `runs/`, untracked, 61 MB; the S2-Lean and S2-Rust episode
 archives, on the Studio state roots and NOT in this repository) contain the agent's transcripts,
-its patches, proofs and specifications, and the referee's verdicts. They are this campaign's
+its patches, proofs and specifications, and the referee's verdicts. The transcripts are in the two
+untracked parts; the tracked `evidence/` holds no agent transcript (corrected 2026-11-29). They are this campaign's
 measurements. They are a separate data asset under the data licence in `LICENSE-DATA` (CC BY 4.0, chosen by the
 repository owner on 2026-09-02);
 its DOI is assigned at release (Zenodo) and recorded here on the flip day, and section 4 states what
@@ -104,7 +105,9 @@ the asset still needs before that day. Two notes travel with them:
    this campaign's own measurements, with no further provider-imposed condition on the recipient.
    Recorded in `PUBLISH-CHECKLIST.md` item (d) and section (j).
 2. Content of the transcripts. The transcripts quote task text (issue text, Lean and Rust source
-   from the populations above, under those licences) and agent-written code. They also carry
+   from the populations above, under those licences) and agent-written code. None of them is in
+   this repository's tree: they are the separate run-record asset of section 4, and no tracked
+   file carries an S1 issue text (added 2026-11-29). They also carry
    absolute paths of the machines the episodes ran on (`/Users/jyh/...`). Those paths identify a
    machine layout, not a private record; they are kept, because rewriting a transcript is an edit
    to a measurement. Zero secrets and zero fleet or seat content were found (item (d)).
