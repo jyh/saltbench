@@ -92,9 +92,24 @@ what a result MEANS in both lanes).
 **WRONG IF** a pooled comparison ships without that split, or if B changes a cell's outcome class in the first B arm's smoke
 (then the probe was doing work that must be measured, not removed). This section is re-read at that smoke.
 
-**Build:** OWED (bench), on top of `ec53194e`: `AGY_PROBE_END` required wherever the probe is sent, refused when unset or
-unknown, recorded per cell, and `continue` byte-identical to today's probe in both forms. This draft is re-pinned when the
-build lands, with its receipts.
+**Build:** saltbench-systems branch `bench/o37-probe-end-stop-2026-11-29`, `ec53194e..ccff4805`.
+- The launcher requires `AGY_PROBE_END` at `--launch`: unset is refused there, and an unknown value in every mode, before the
+  turn file or the client exists. It records the value as `probe_end` in `ctl/caps.tsv` and builds the final probe from it.
+  In file mode the B probe is derived from `FILE_ACK_FRAMING` and is refused if that framing's last line is not the sentence
+  B replaces.
+- The wave requires it before its root exists, the block driver carries it across ssh, and the battery's preflight and the
+  dry phase-2 drive name it.
+
+Receipts:
+- The launcher selftest reads 271 of 271 (257 before), with 14 new arms. 7 of the first 11 failed on the unchanged code.
+- `continue` is byte-identical to the old launcher's probe in both modes, by a differential run of both versions' builders
+  (380 B file form, 244 B turn-1 form). `stop` differs.
+- 12 of 12 code mutants are killed, each on its named arm.
+- The block driver's selftest reads 28 of 28 (its allowlist arm failed first), the battery's preflight arm failed first and
+  passes after, and the wave's two refusals were driven with no root created.
+- The turn loop's HUP arm no longer inherits its caller's signal disposition: 78 of 78 with and without nohup, mutants 18 of 18.
+
+A non-author read is OWED.
 
 ## §4 · WHEN IT BINDS
 §2 binds from the first agy cell fired on an export carrying it. §3 binds from the first arm fired on the next agy export,
