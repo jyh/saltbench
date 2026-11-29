@@ -85,7 +85,8 @@ the gap.
 
 The run records (`evidence/`, tracked; `runs/`, untracked, 61 MB; the S2-Lean and S2-Rust episode
 archives, on the Studio state roots and NOT in this repository) contain the agent's transcripts,
-its patches, proofs and specifications, and the referee's verdicts. They are this campaign's
+its patches, proofs and specifications, and the referee's verdicts. The transcripts are in the two
+untracked parts; the tracked `evidence/` holds no agent transcript (corrected 2026-11-29). They are this campaign's
 measurements. They are a separate data asset under the data licence in `LICENSE-DATA` (CC BY 4.0, chosen by the
 repository owner on 2026-09-02);
 its DOI is assigned at release (Zenodo) and recorded here on the flip day, and section 4 states what
