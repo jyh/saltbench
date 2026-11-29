@@ -48,7 +48,10 @@ is a result until the RESULT file exists and quotes these lines.
   swarm call reads swarm 4 and blocked 8 there. Those columns are presence flags, never counts.
 - `twa_hook_census.sh` and its output `hook.tsv` (read on the run box, read-only): per cell, the hook's replies counted per STEP in ONE
   copy of each brain session's record (`logs/transcript.jsonl`), by tool, with the planner's `swarm` calls and the meter's needle beside
-  them. A cell with no brain reads UNREAD. Its positives are real: the two cells above, one reply and one swarm call each.
+  them. A cell with no brain reads UNREAD. Its positives are real: the two cells above, one reply and one swarm call each. A reply
+  counts only on a step whose status is ERROR (a planner step that QUOTES the reply is DONE and does not count), and the swarm call
+  matches with or without a space after the colon (kent's INFO-1 and INFO-2). On a local fixture holding a spaced call, its denial and
+  a quoting planner step, the first version read 2 replies and 0 calls and this one reads 1 and 1.
 
 **The generator:** `twa_result_gen.py` reads the files above and the two price files, and nothing else.
 `python3 twa_result_gen.py > cells.tsv` writes the per-cell table (24 rows); `--summary` prints every figure line the RESULT quotes;
@@ -60,7 +63,10 @@ cell leaves every comparison; CAP-TOKENS and CELL-KILLED come from `done_reason`
 then 26 mutants, each restoring a weaker rule in a copy of the generator, each turning its own arm red. **The arms read
 `selftest-fixture/`, never the live inputs:** every expectation was written against the record at 2d8256e0, and the chain end's
 `twa_collect.py` re-run turned 17 of 42 arms red with no rule changed. The fixture is those inputs byte for byte, each blob checked
-equal to 2d8256e0's when it was cut; the scripts the arms run are the live ones. The mutants run only when every
+equal to 2d8256e0's when it was cut; the scripts the arms run are the live ones. `selftest-fixture/blockTWA-2026-11-23/` freezes
+the price and re-cut files the same way (kent's INFO-3). No arm reads a re-cut value today: with main's argon re-cut file planted in
+the live directory, or the Flash re-cut's 7299 changed to 7298 there, the previous selftest still read 46 / 46. So this freeze moves no
+arm; it fixes the inputs to any arm that will read one. The mutants run only when every
 arm is green, because a red arm under a mutant proves nothing when it was red before. An unread value never prints as a number in a
 figure line: a count over cells with one unread reads `UNREAD (k of n cells)`, a problem pair with an unread value is not complete and
 prediction (i) is not read on it, and (iii) names its unread cells (kent's non-author read, 2026-11-28). `--check` matches WHOLE lines.

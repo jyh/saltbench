@@ -21,11 +21,16 @@ for f in TWA-flash-tripwire.tsv TWA-flash-rest.tsv TWA-argon-tripwire.tsv TWA-ar
       if [ "$n" = 0 ]; then printf '%s\tpresent\t0\tUNREAD\t-\tUNREAD\tUNREAD\n' "$id"; continue; fi
       # RECORDS, not occurrences: one transcript line is one step, and a denied step carries the reply twice (its content and its
       #   error field), so `grep -o` counts each denial 2x (measured, twawfs101 line 61)
-      reps_=$(printf '%s\n' "$files" | while read -r t; do /usr/bin/grep -F "BLOCKED by the harness: '" "$t"; done | wc -l | tr -d ' ')
+      #   and only a step in ERROR counts (kent's INFO-1 on 14860176: a planner step QUOTING the reply read as a second denial; the
+      #   live denial is a step whose "status" is "ERROR", the planner's is "DONE")
+      reps_=$(printf '%s\n' "$files" | while read -r t; do /usr/bin/grep -F "BLOCKED by the harness: '" "$t" \
+              | /usr/bin/grep -E '"status": *"ERROR"'; done | wc -l | tr -d ' ')
       tools=$(printf '%s\n' "$files" | while read -r t; do /usr/bin/grep -F "BLOCKED by the harness: '" "$t" \
+              | /usr/bin/grep -E '"status": *"ERROR"' \
               | sed -n "s/.*BLOCKED by the harness: '\([A-Za-z_]*\)'.*/\1/p"; done \
               | sort | uniq -c | awk '{printf "%s%s=%s", (NR>1?",":""), $2, $1}')
-      sw=$(printf '%s\n' "$files" | while read -r t; do /usr/bin/grep -F '"tool_calls"' "$t" | /usr/bin/grep -o -F '"name":"swarm"'; done | wc -l | tr -d ' ')
+      # a JSON writer may space its separators (kent's INFO-2: "name": "swarm" read 0, a quiet zero); both forms count
+      sw=$(printf '%s\n' "$files" | while read -r t; do /usr/bin/grep -F '"tool_calls"' "$t" | /usr/bin/grep -o -E '"name": *"swarm"'; done | wc -l | tr -d ' ')
       mn=$(printf '%s\n' "$files" | while read -r t; do /usr/bin/grep -F "denied by pre-tool hook" "$t"; done | wc -l | tr -d ' ')
       printf '%s\tpresent\t%s\t%s\t%s\t%s\t%s\n' "$id" "$n" "$reps_" "${tools:--}" "$sw" "$mn"
     done

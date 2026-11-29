@@ -13,10 +13,13 @@ fresh() {   # a clean copy of the inputs at $S/t/evidence/{blockTWA-result-2026-
   #   changed. selftest-fixture/ holds those inputs byte for byte (make_fixture.sh checks each blob against 2d8256e0); the scripts are live.
   find "$S" -mindepth 1 -maxdepth 1 -name t -exec rm -rf {} +
   mkdir -p "$S/t/evidence"
+  #   The price and re-cut files the generator reads from ../blockTWA-2026-11-23 are frozen beside them (kent's INFO-3 on 14860176: a
+  #   re-cut file landing there, argon's when main is merged in, would otherwise reach the arms).
   cp -R "$HERE" "$S/t/evidence/blockTWA-result-2026-11-28"
-  cp -R "$HERE/../blockTWA-2026-11-23" "$S/t/evidence/blockTWA-2026-11-23"
   D="$S/t/evidence/blockTWA-result-2026-11-28"
-  [ -d "$D/selftest-fixture" ] || { echo "REFUSE: no selftest-fixture/ beside the generator"; exit 2; }
+  [ -d "$D/selftest-fixture" ] && [ -d "$D/selftest-fixture/blockTWA-2026-11-23" ] \
+    || { echo "REFUSE: no selftest-fixture/ (with blockTWA-2026-11-23/) beside the generator"; exit 2; }
+  mv "$D/selftest-fixture/blockTWA-2026-11-23" "$S/t/evidence/blockTWA-2026-11-23"
   find "$D" -maxdepth 1 -type f \( -name '*.tsv' -o -name '*.json' -o -name 'stmt-*.out' \) -delete
   find "$D/manifests" -maxdepth 1 -type f -name '*.tsv' -delete
   cp -R "$D/selftest-fixture/." "$D/"
