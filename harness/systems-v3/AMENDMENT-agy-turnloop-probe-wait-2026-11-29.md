@@ -54,3 +54,8 @@ that post-landing work is inside the measured result.
 ## §4 · WHEN IT BINDS
 From the first agy cell fired on an export carrying §2 and whichever §3 arm is decided, once a non-author signature is
 recorded at this file's blob. No result of record is changed by it.
+
+**§3 note (2026-11-29, bench, same day): the 26 Claude-lane cells, read.** Every one ended CAP-COST (about 18.60 USD) in a
+later phase with only `landed-1` in its repo, and its working tree was last written from 846 s to about 50 days after that
+landing. So its end state is that later phase's unlanded work at the cost cap. That is a different mechanism from the probe,
+and the census already classes it as a cap outcome. The probe's measured reach stays the 2 agy cells of record above.
