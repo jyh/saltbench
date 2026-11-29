@@ -1,0 +1,7 @@
+id	root	stderr	agy_error_lines	timeout_events	other_reasons	print_timeout_lines	unparsed	wordings
+twawas101	cells-twa-wht-argon-salt-r1	present	0	0	-	0	0	-
+twawap101	cells-twa-wht-argon-plain-r1	present	0	0	-	0	0	-
+twawap201	cells-twa-wht-argon-plain-r2	present	0	0	-	0	0	-
+twawas201	cells-twa-wht-argon-salt-r2	present	0	0	-	0	0	-
+twawap301	cells-twa-wht-argon-plain-r3	present	0	0	-	0	0	-
+twawas301	cells-twa-wht-argon-salt-r3	present	0	0	-	0	0	-

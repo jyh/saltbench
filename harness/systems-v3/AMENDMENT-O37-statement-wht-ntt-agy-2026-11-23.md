@@ -209,3 +209,48 @@ RE-CUT OF RECORD (ALL, the larger): NTT flash six 7299 s = 2.03 h
 **A price is a forecast, not a result**, so the re-cut of record uses every WHT wall (ALL): the POOLABLE reading, which would leave the cut
 cells out, has no salt-diet cell to read. The ratios rest on one problem; argon is re-cut by its own WHT sextet before its NTT fires.
 **Flash NTT continues** in §TWA2's order. The edge is unchanged: every TWA cell FIRED before 2026-11-30 00:00Z.
+
+# ⚖️ ADDENDUM 4 (2026-11-29, bench) — THE ARGON PRICE RE-CUT AFTER THE WHT SEXTET (§TWA3, ADDENDUM 3's form), A CUT TURN READ FROM EACH CELL'S TIMEOUT EVENTS. APPENDED.
+The six argon WHT cells (the hand gemini; T-TWA-P, then the WHT five as one chain): **6 of 6 PASS TESTS 11/11** on the withheld G suite
+(the referee at `88b63df9`), served `gemini-4-argon-high` on client `62f2102784bb74b7` (requested = served, read by the chain after each
+cell), exit 71 0 and a503 0 for each (the hand's tally and each wave's CELLS line). **No argon WHT cell has a timeout event**, so, unlike
+Flash, the POOLABLE reading has every cell and equals ALL.
+**One change since ADDENDUM 3: a cut turn is read from the cell's own timeout events, not from the referee's figure.** On the Flash NTT cell
+twanfs101 the client printed its print timeout in a new wording, and the referee's truncated_turns read 0 for a cell whose turn was cut.
+`twa_recut_wht.py` now takes `--events`: a cell is cut when `twa_events.sh` (saltbench #484, blob `bb1265ce455f`) classifies at least one of
+its AGY_ERROR lines as a timeout by that line's own `reason` field. A cell the census cannot decide (a line it cannot classify, beside no
+timeout event) REFUSES the re-cut, and every cell prints AGREE or DISAGREE against the referee. Without `--events` the script's output on
+the Flash tally is byte-identical to `twa_recut_wht_flash.out`.
+The re-cut is printed by `evidence/blockTWA-2026-11-23/twa_recut_wht.py argon --events argon-wht-events.tsv` (output
+`twa_recut_wht_argon.out` beside it) from `twa_price.out`, the hand's tally copied as `argon-wht-tally.tsv`, and the events census run on
+the run box after the sixth cell ended, its six argon WHT rows copied as `argon-wht-events.tsv`:
+```
+WHT argon plain: twawap101 wall 803.5 s · truncated_turns 0 · PASS
+WHT argon plain: twawap201 wall 754.3 s · truncated_turns 0 · PASS
+WHT argon plain: twawap301 wall 588.2 s · truncated_turns 0 · PASS
+WHT argon salt-diet: twawas101 wall 829.8 s · truncated_turns 0 · PASS
+WHT argon salt-diet: twawas201 wall 1077.9 s · truncated_turns 0 · PASS
+WHT argon salt-diet: twawas301 wall 1514.5 s · truncated_turns 0 · PASS
+EVENTS twawap101: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawap201: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawap301: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawas101: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawas201: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawas301: timeout events 0 · the referee's truncated_turns 0 · AGREE
+ALL plain: TWA WHT median 754.3 s over n 3 · WA WHT median 728.7 s · ratio 1.035
+ALL salt-diet: TWA WHT median 1077.9 s over n 3 · WA WHT median 2020.4 s · ratio 0.534
+ALL NTT plain: registered 2372 s · re-cut 3 x 847.6 x 1.035 = 2632 s
+ALL NTT salt-diet: registered 2913 s · re-cut 3 x 2013.1 x 0.534 = 3222 s
+ALL NTT argon six: registered 5285 s · re-cut 5854 s = 1.63 h
+POOLABLE plain: TWA WHT median 754.3 s over n 3 · WA WHT median 728.7 s · ratio 1.035
+POOLABLE salt-diet: TWA WHT median 1077.9 s over n 3 · WA WHT median 2020.4 s · ratio 0.534
+POOLABLE NTT plain: registered 2372 s · re-cut 3 x 847.6 x 1.035 = 2632 s
+POOLABLE NTT salt-diet: registered 2913 s · re-cut 3 x 2013.1 x 0.534 = 3222 s
+POOLABLE NTT argon six: registered 5285 s · re-cut 5854 s = 1.63 h
+WHT argon six spent 5568.2 s of cell wall (registered 4963 s)
+RE-CUT OF RECORD (ALL, the larger): NTT argon six 5854 s = 1.63 h
+```
+**All six cells AGREE**: the events census and the referee read no cut turn in any of them. A price is a forecast, not a result, so the
+re-cut of record is the larger reading (its last line above); here the two readings are equal. The ratios rest on one problem, as Flash's
+did.
+**Argon NTT continues** in §TWA2's order. The edge is unchanged: every TWA cell FIRED before 2026-11-30 00:00Z.
