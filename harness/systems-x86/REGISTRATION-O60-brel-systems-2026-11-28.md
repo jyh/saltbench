@@ -171,3 +171,17 @@ the 40 cells and the smoke, plus about 39 USD for each re-run of a voided cell, 
 **Finding 2, the smoke.** The smoke runs on the strnlen card, a member of the population; its two cells are never cells of record, and
 strnlen's cells of record run in their ranked place as fresh cells. **After the smoke pair, no card, arm-text, builder or gate byte moves
 without an addendum, and any such move repeats the smoke before the next cell of record.**
+
+# ⚖️ ADDENDUM 2 (2026-11-28, bench) — strsep IS WITHDRAWN (§BR1); L3 NAMES THE METRIC TOO; RE-RUNS ARE CAPPED. APPENDED; everything above is untouched.
+**1. strsep is WITHDRAWN BEFORE ITS FIRST CELL**, by a reason §BR1 fixed before any cell: §BR2 unmet. Its `*stringp` is a pointer STORED IN
+MEMORY that points into another region. The frame can neither initialise such a slot nor render its final value as an offset, so a post
+would read an address that depends on where the harness placed the regions (the drafts' own FRAME GAP note). Building a pointer-slot field
+(the frame, both executors, the relational core and the WRITE family) would re-open a gate already read; the lead ruled the withdrawal
+on the harness seat's recommendation. **The population is 19:** batch 1's seven, batch 2's six (strcpy · scanc · strvalid ·
+timingsafe_bcmp · memcchr · murmur3_32_hash32), batch 3's six. No cell of strsep has run, and none will under this registration.
+Batch 3 is NOT withdrawn: its wrappers fold the Option into a Bool plus an `out` pointer, so no return uses two registers.
+**2. §BR10 L3 also names the METRIC:** `frame_spec.py` by blob at the export, with a non-author read of its last move. §BR3's rules already
+bind it; L3 had named only the three gate files. Its move after the signature (the kernel confirmation's heartbeat budget, raised so an
+exact reference elaborates; the rule unchanged) is one such move.
+**3. Re-runs are capped** (the signer's LOW on ADDENDUM 1). At most 4 re-runs of voided cells in all, each on its naming addendum and each
+at the per-cell 38.92 USD outside §BR7's figure. A fifth needs his word before it runs.
