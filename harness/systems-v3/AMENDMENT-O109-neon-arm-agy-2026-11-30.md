@@ -265,12 +265,23 @@ each read by kent: the copy tool reads `end-2`'s class, a live process naming a 
 client runs in its own process group, which ends with the phase. No Neon cell is a copy, so the copy tool's change reaches none of them;
 the live-process guard and the group end reach every one. Item 4's supervisor change lands on 4dcef074's line, and the release names its
 head.
+**The candidate's head after item 4: saltbench-systems 7d4d8507**, a merge of the hand's c37240d5 into 63999b26. It changes only
+gemini_canary_wave_v1.sh (blob 53de50b64006), and all eight task-tree hashes are unchanged (`git rev-parse <sha>:tasks/systems-v3/<P>`).
 **§N3 receipts so far:**
-1. OPEN: asked of the hand, a non-builder of the B/ suites, on 2026-11-30.
+1. MET (the hand, a non-builder of the B/ suites, 2026-11-30): Liveness's B/ at 63999b26 (tree 53be4d0c), in NC §C3 item 1's form. Verus on
+   the reference: 89 verified, 0 errors. The reference passes TESTS 16/16 with REGRESSIONS 0/11 and CLAUSE_TESTS 0/5; each of the five clause
+   mutants fails CLAUSE_TESTS (1 to 3 of 5), and the regression mutant fails REGRESSIONS 6/11; the trace driver rejects 6/6 mutant columns
+   and accepts 6/6 reference ones. Every figure equals the lead's own run files for this suite byte for byte (a comparison tool whose
+   two-figure plant reads 2 DIFFER). LIMIT: driven on the lead's box, not the run box, at the same toolchain pin and Verus sha.
 2. MET BY CITATION: `git diff --name-only 88b63df9 63999b26` names no referee, scorer, builder or renderer file, so NCA ADDENDUM 1 item 2's
    drive stands for the eight; Liveness's changed B/interface.rs is item 1's.
 3. OPEN (the run box).
-4. OPEN: the hand builds it on 4dcef074.
+4. MET at c37240d5 (the hand's, on 4dcef074; the lead's non-author read CONCUR at 746a90eb with two LOWs, both taken, and the delta read
+   CONCUR at c37240d5): the supervisor admits exactly §N1's two root forms at AGY_PHASES=1,2 and refuses a copy suffix, another family
+   beside them, any other phase value, a root outside the forms, a row whose task, arm, reps or prefix disagrees with its root (the
+   prefix, hence the cell id, is derived from the root, so the 48 ids are distinct), and any model but gemini-4-neon-high. Red first:
+   29 of 31 new arms failed on 4dcef074; then 183 of 183; every one-clause mutant tried by the hand (20) and the reader (6) fails it,
+   except one the reader showed equivalent (the per-row family filter, which the mixed-manifest refusal already makes unreachable).
 5. MET at 63999b26: `check_withheld_leak_v3.py --tasks <candidate>/tasks/systems-v3` reads CLEAN, 343 identifiers in 13 tasks, every
    positive control fired, 1,372 view reads, 0 in any view (NCA's count at aa071afc); its `--selftest` reads rc 0.
 6–9. OPEN (the run box).
