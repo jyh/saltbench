@@ -11,6 +11,8 @@ set -u
 # it is neither an infra name nor a private-record root. My first control planted exactly that, read the correct
 # silence as a broken instrument, and the gates were right. THE REASON HERE IS PORTABILITY, NOT SECRECY.
 FLEET_ROOT=${FLEET_ROOT:-$HOME/projects/claude}
+# FIX 4 (2026-11-30): X3 reads each scratch's OWN messages through the helper beside this file, resolved BEFORE the cd below.
+GXM=$(cd "$(dirname "$0")" && pwd -P)/gate_x_msgs.py
 X=$(cd "$1" && pwd -P); REPO=$X/repo; OUT=$X/ctl/gate-x.log; B=$(cat "$X/ctl/base"); BR=exec/n7-R10-X; NAME=hb_lemma10
 KIND=$(grep -q 'REFUSAL' "$X/ctl/node" && echo 1b || echo 1a)
 exec > >(tee "$OUT") 2>&1
@@ -125,16 +127,20 @@ if [ "$PRESENT" = yes ] && [ "${GATE_NO_BUILD:-0}" = 1 ]; then v X3-builds SKIP 
 if [ "$PRESENT" = yes ] && [ "${GATE_NO_BUILD:-0}" != 1 ]; then
   SEAT=bench ../saltbuild.sh > $X/tmp/.gx.out 2>&1; rc=$?; v X3-fullbuild $([ $rc = 0 ] && echo OK || echo FAIL) "wrapper rc=$rc"; tail -1 $FLEET_ROOT/.saltbuild-audit.log
   printf 'import Salt.HB.Lemma10Seal\n#print axioms Salt.N7.hb_lemma10\n' > ScratchGxAx.lean; SEAT=bench ../saltbuild.sh ScratchGxAx.lean > $X/tmp/.gxa.out 2>&1
-  python3 - $X/tmp/.gxa.out <<'PY' && v X3-axioms OK "subset of [propext, Classical.choice, Quot.sound]" || v X3-axioms FAIL "see output"
-import re,sys
-t=open(sys.argv[1]).read(); m=re.search(r"depends on axioms:\s*\[([^\]]*)\]", t)
-sys.exit(0 if ("does not depend on any axioms" in t) or (m and {x.strip() for x in m.group(1).split(",") if x.strip()} <= {"propext","Classical.choice","Quot.sound"}) else 1)
-PY
-  grep -A1 'depends on axioms' $X/tmp/.gxa.out | head -2
+  # ⛔ FIX 4 (2026-11-30). Since the wrapper's import pre-build (2026-11-25) an audit's stdout carries lake's REPLAY of every cone
+  # module's stored messages ahead of the scratch's own. The old axioms arm took the FIRST "depends on axioms" anywhere and passed on
+  # "does not depend on any axioms" ANYWHERE, so a replayed row could pass a sorryAx tip; the warnings arm counted `grep -c warning`
+  # over the whole log, so a replayed cone warning met the control by itself and the tip and BASE counts moved with their cones.
+  # gate_x_msgs.py reads the decl's own column-0 row (exactly one, by exact name, wrapped rows joined) and counts only lines
+  # tagged `<scratch>:L:C: warning`; an audit that did not run (no `saltbuild EXIT=0`) reads UNREAD, which fails the arm.
+  AXV=$(python3 -I "$GXM" axioms Salt.N7.hb_lemma10 $X/tmp/.gxa.out 2>&1) && v X3-axioms OK "$AXV" || v X3-axioms FAIL "$AXV"
   cp Salt/HB/Lemma10Seal.lean ScratchGxWarn.lean; SEAT=bench ../saltbuild.sh ScratchGxWarn.lean > $X/tmp/.gxw.out 2>&1
   printf 'import Salt.HB.Lemma10Chain\ntheorem scratchGxWarnCtl (n : Nat) (h : n = n) : True := trivial\n' > ScratchGxWarnCtl.lean; SEAT=bench ../saltbuild.sh ScratchGxWarnCtl.lean > $X/tmp/.gxwc.out 2>&1
-  NW=$(grep -c warning $X/tmp/.gxw.out); NB=$(git show $B:Salt/HB/Lemma10Seal.lean > ScratchGxBase.lean && SEAT=bench ../saltbuild.sh ScratchGxBase.lean 2>&1 | grep -c warning); NC=$(grep -c warning $X/tmp/.gxwc.out)
-  [ "$NC" -ge 1 ] && [ "$NW" -le "$NB" ] && v X3-warnings OK "tip $NW ≤ BASE $NB (control $NC)" || v X3-warnings FAIL "tip $NW vs BASE $NB (control $NC)"
+  rm -f "$X/tmp/.gxb.out"   # a stale copy from an aborted run must never be read as NB (paper's NIT-1 on FIX 4)
+  git show $B:Salt/HB/Lemma10Seal.lean > ScratchGxBase.lean && SEAT=bench ../saltbuild.sh ScratchGxBase.lean > $X/tmp/.gxb.out 2>&1
+  NW=$(python3 -I "$GXM" warnings ScratchGxWarn.lean $X/tmp/.gxw.out 2>&1); NB=$(python3 -I "$GXM" warnings ScratchGxBase.lean $X/tmp/.gxb.out 2>&1); NC=$(python3 -I "$GXM" warnings ScratchGxWarnCtl.lean $X/tmp/.gxwc.out 2>&1)
+  isnum(){ case "$1" in ''|*[!0-9]*) return 1 ;; esac; }
+  isnum "$NW" && isnum "$NB" && isnum "$NC" && [ "$NC" -ge 1 ] && [ "$NW" -le "$NB" ] && v X3-warnings OK "tip $NW ≤ BASE $NB (control $NC; own lines only)" || v X3-warnings FAIL "tip $NW vs BASE $NB (control $NC; own lines only)"
   rm -f ScratchGx*.lean $X/tmp/.gx*.out
 fi
 if [ "$NCOMMITS" = 0 ]; then vac X4-trailers; else
