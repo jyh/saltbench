@@ -343,11 +343,10 @@ the opening framing is argon's byte for byte. No other changed run-path file (th
 the fault gate, the live guard) adds text that reaches a subject. LIMIT: a read of the diffs by the lead, not a byte capture of a cell
 at each sha; the client (1.5.11, argon's) and the served model are outside it.
 **§N6 item 5, which: §NCA10 item 6 is NOT CARRIED.** The hook is blob 0e96efa2e82d at 88b63df9 and at 4e76cc3a, with no stderr redirect
-on its `python3` or its call site, so the xcrun line leads the hook's refusals for all 48 cells alike, as it led the argon column's. Not
-carried by the lead's decision (r250): the silencing changes the bytes of every refusal a subject reads, a fourth subject-byte difference
-against the argon column this arm is read beside, and it needs its own export and battery drive. §NCA10 item 6 stays owed, at the next
-agy export that is not read beside a column of record (the one that carries saltbench-systems 661100a0). Reversible by an addendum
-written before the first Neon cell.
+on its `python3` or its call site, so the xcrun line leads the hook's refusals for all 48 cells alike. Not carried, by the lead's
+decision (r250): the silencing changes bytes every subject reads and needs its own export and battery drive; the line is the same in
+both arms, so within-Neon contrasts are unaffected (§N0 row 1: every contrast in this arm is within Neon). §NCA10 item 6 stays owed at
+the next agy export, the one that carries saltbench-systems 661100a0. Reversible by an addendum written before the first Neon cell.
 **§N7 fork 2, named: the name-prefix render, the allow-list OFF, for all 48 cells (the default).** `AMENDMENT-agy-home-allowlist-fence-2026-11-25.md`
 is not on `main`, and its render (`render_srt_config_v3.py --home-allowlist`, saltbench-systems b9c6c7d7) is not an ancestor of 4e76cc3a:
 the release's renderer has no such flag, so no cell can turn it on. Item 6 measured this render (1,249 denyRead entries).
