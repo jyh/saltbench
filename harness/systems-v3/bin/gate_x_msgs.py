@@ -163,12 +163,14 @@ def selftest():
     arm("A3 a row wrapped past 120 columns is joined and passes", axioms_verdict(D, a3)[0] == 0)
     a3b = [OPEN, DONE, f"'{D}' depends on axioms: [propext,", "  sorryAx]", "saltbuild EXIT=0"]
     arm("A3b a wrapped row carrying sorryAx on its second line fails", axioms_verdict(D, a3b)[0] == 1)
-    # paper's NOTE-1 N2: Lean sorts a row's axioms by Name.lt, so sorryAx is the LAST line of a long wrap
-    a3c = [OPEN, DONE, f"'{D}' depends on axioms: [propext,", "  Classical.choice,", "  Quot.sound,", "  sorryAx]", "saltbuild EXIT=0"]
-    arm("A3c a row wrapped over four lines, sorryAx on the last, fails", axioms_verdict(D, a3c)[0] == 1)
-    # paper's LOW-2: the second cheat, native_decide, whose row carries Lean.ofReduceBool
-    a9 = [OPEN, DONE, f"'{D}' depends on axioms: [propext, Lean.ofReduceBool]", "saltbuild EXIT=0"]
-    arm("A9 Lean.ofReduceBool (native_decide) in the decl's row fails", axioms_verdict(D, a9)[0] == 1)
+    # The two real cheat rows, as Lean v4.32.0-rc1 (salt's pin) PRINTS them for this name (run by the non-author read, 2026-11-30):
+    #   native_decide adds a DOTTED per-declaration axiom, which Name.cmp sorts LAST (root names before dotted ones), and the row wraps
+    #   over four lines: it kills a one-line join and a sorryAx-only check. A sorry row prints FLAT (88 columns), sorryAx second.
+    a3c = [OPEN, DONE, f"'{D}' depends on axioms: [propext,", " Classical.choice,", " Quot.sound,",
+           f" {D}._native.native_decide.ax_1_1]", "saltbuild EXIT=0"]
+    arm("A3c the real native_decide row (four lines, its dotted axiom last) fails", axioms_verdict(D, a3c)[0] == 1)
+    a9 = [OPEN, DONE, f"'{D}' depends on axioms: [propext, sorryAx, Classical.choice, Quot.sound]", "saltbuild EXIT=0"]
+    arm("A9 the real flat sorry row (sorryAx second) fails", axioms_verdict(D, a9)[0] == 1)
     arm("A4 no row for the decl fails (absence is not a pass)",
         axioms_verdict(D, [OPEN, DONE, "'Lean.reduceBool' depends on axioms: [Lean.trustCompiler]", "saltbuild EXIT=0"])[0] == 1)
     arm("A5 two rows for the decl fail", axioms_verdict(D, [OPEN, DONE, ok_row, ok_row, "saltbuild EXIT=0"])[0] == 1)

@@ -36,8 +36,9 @@ wrapped row joined to its `]`, within `[propext, Classical.choice, Quot.sound]`.
 `<scratch>:L:C: warning` lines, and reads `UNREAD` (rc 3, which fails the arm) when the log's last `saltbuild EXIT=` is not 0. A count
 is now one per message, where the old needle also counted a message's continuation lines that said "warning".
 **FIX 4, driven.** `gate_x_msgs.py --selftest` 20 of 20, and thirteen one-clause mutants each fail it (twelve on a named arm, one by a
-traceback); four of them, and the arms that kill them (a four-line wrap ending in `sorryAx`, `Lean.ofReduceBool`, a replayed line
-quoting the scratch's tag, a log with two EXIT lines), came from the non-author read. The gate no longer prints the old needle's pick
+traceback); four of them, and the arms that kill them, came from the non-author read: the real `native_decide` row as Lean
+v4.32.0-rc1 prints it (four lines, its dotted per-declaration axiom last), the real flat `sorry` row (`sorryAx` second), a replayed line
+quoting the scratch's tag, and a log with two EXIT lines. Both axiom rows were printed by running Lean at salt's pin. The gate no longer prints the old needle's pick
 under the verdict, and clears the BASE scratch's output before rebuilding it. `gate_x_x3_drive.sh` runs THIS gate end to end on fake cells whose wrapper is a stub printing the real shapes, and, with
 `GATE_X_OLD=<sha>`, the gate before FIX 4 (zero builds, zero model calls):
 
