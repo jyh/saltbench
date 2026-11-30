@@ -245,7 +245,7 @@ From a non-author signature recorded at this file's blob. No cell fires before t
 an addendum written before the first Neon cell changes one.
 
 ---
-# ⚖️ ADDENDUM 1 (2026-11-30, bench) — RELEASE, ⛔ DRAFT: NOT A RELEASE UNTIL §N3 ITEMS 3 AND 9 ARE MET. APPENDED; §N0–§N9 unchanged.
+# ⚖️ ADDENDUM 1 (2026-11-30, bench) — THE RELEASE: §N3 ITEMS 1–8 MET; ITEM 9 AT THE FIRST FIRE, AS §N3 DEFINES IT. APPENDED; §N0–§N9 unchanged.
 **Signature.** gemini's non-author read of this file, CONCUR at blob 4532aac957e2 (bus offset 116,765,430), its LOWs taken, then its delta
 read, CONCUR at blob 4f392bd86793 (bus offset 116,796,560): the blob merged to `main` (6acbe0bc). The reader is the arm's hand, and said so:
 on §N0 row 1 it matched a citation to its own test record.
@@ -334,7 +334,7 @@ differ at exactly the six files of the fourth difference, the six that `git diff
 file, the launcher, the fence renderer, the canary or a scorer. ⇒ Items 5 to 8, measured at 0c908919 and its export, stand at 4e76cc3a BY
 CITATION. The 0c908919 export stays on the run box, untouched, as the export items 6 to 8 were measured on. Two cuts are SUPERSEDED, with
 no cell fired on either: 87406716 (before MED-1 and the stub cure), and beec4b43 (404 files; item 3's 0-of-3 drive above, dry, ran on it).
-**§N3 receipts so far:**
+**§N3 receipts:**
 1. MET (the hand, a non-builder of the B/ suites, 2026-11-30): Liveness's B/ at 63999b26 (tree 53be4d0c), in NC §C3 item 1's form. Verus on
    the reference: 89 verified, 0 errors. The reference passes TESTS 16/16 with REGRESSIONS 0/11 and CLAUSE_TESTS 0/5; each of the five clause
    mutants fails CLAUSE_TESTS (1 to 3 of 5), and the regression mutant fails REGRESSIONS 6/11; the trace driver rejects 6/6 mutant columns
@@ -342,7 +342,16 @@ no cell fired on either: 87406716 (before MED-1 and the stub cure), and beec4b43
    two-figure plant reads 2 DIFFER). LIMIT: driven on the lead's box, not the run box, at the same toolchain pin and Verus sha.
 2. MET BY CITATION: `git diff --name-only 88b63df9 63999b26` names no referee, scorer, builder or renderer file, so NCA ADDENDUM 1 item 2's
    drive stands for the eight; Liveness's changed B/interface.rs is item 1's.
-3. OPEN: the hand's drive (`o109_item3_dry.sh`, from the release export, through its own cured dry drive) on the run box.
+3. MET on the run box (the hand, 2026-11-30, 21:48:37–21:56:55Z, zero spend), from the release export 4e76cc3a through its own dry
+   drive: VERDICT ITEM3-DRY 3 of 3 roots PASS, rc 0. Preflight: the reader's selftest 30 of 30 at the export's bytes, the export's real
+   aside included. Liveness (a `cells-ncn-` root) 8 of 8: CHANGE-1, WITHHELD, CAPS, PROBE-1, PROBE-2, VIEW (the build commit's tree equals
+   the base cell's), INTERFACE (P1:interface.rs is 53be4d0c's B/interface.rs, blob 88e3a88a4cdb; the task and base dirs equal the two
+   manifests) and SWEEP. NTT and WHT (`cells-wcn-` roots) 5 of 5 each. On every root PROBE-1 is read where the aside set it
+   (`_aside/<id>/phase1`, its record 1,288 bytes) and EQUALS the launcher's probe. The lead read the receipts at the object: their four
+   sha256/16 equal the hand's (summary 894c81ae485645e9 · Liveness 4098e3511f6e8852 · NTT 638a7d591f91746d · WHT d65f7f1565e9c369),
+   the reader that ran (sha256/16 cfe96aa48ba783c4) is the export's, and no item-3 root is left. LIMITS, as the wrapper prints them: a
+   stub client (no pool read, no credential warm-up, no phase-1 loop); WITHHELD's probe lines are one derived line per section; VIEW
+   compares the build commit only; INTERFACE's manifests are bound to their trees off the run box.
 4. MET at c37240d5 (the hand's, on 4dcef074; the lead's non-author read CONCUR at 746a90eb with two LOWs, both taken, and the delta read
    CONCUR at c37240d5): the supervisor admits exactly §N1's two root forms at AGY_PHASES=1,2 and refuses a copy suffix, another family
    beside them, any other phase value, a root outside the forms, a row whose task, arm, reps or prefix disagrees with its root (the
@@ -376,6 +385,16 @@ no cell fired on either: 87406716 (before MED-1 and the stub cure), and beec4b43
    state, earned on another model, was moved aside, so the Neon canary began DEGRADED 0/4. It was re-lit on gemini-4-neon-high (first
    probe OK, DEGRADED 1/4; HEALTHY needs four OKs at its 900 s interval). LIMITS, carried from its header: the served model is the
    client's account, HEALTHY is a recovery detector and not a gate (the gate is a real cell surviving), and whether the client writes
-   refusal words to stderr on a served probe is UNMEASURED.
-9. AT THE FIRST FIRE (the pool reading, the client's sha on the run box, a quiet window for the new roots).
-**Not a release.** No Neon cell, baseline, battery turn or canary turn fires on this addendum.
+   refusal words to stderr on a served probe is UNMEASURED. The Neon canary then read HEALTHY: `STATE CHANGE DEGRADED -> HEALTHY
+   (class=OK, consecutive_ok=4/4)` at 21:52:17Z, read by the lead in the canary's own log on the run box (pid 4411, still running).
+9. AT THE FIRST FIRE, as §N3 defines it: by the lead, immediately before T-NCN, each read refusing the fire if it fails. (i) The pool
+   reading (§N0 row 7). (ii) The client's sha on the run box, which must equal item 7's (1.5.11, sha256/16 62f2102784bb74b7). (iii) A
+   QUIET window for the new roots: no cell, client or heavy job on the run box. paris's D410 K1 (Lean at 4 threads, 6–9 GB at peak) holds
+   the box until its `.done`, about 16:45 PST on 2026-11-30, and T-NCN waits for it: a stop would lose that job's work, while the wait
+   costs T-NCN only time. The canary must read HEALTHY at the fire (item 8), whose gate the fire passes through. The three readings are
+   posted with T-NCN's fire and recorded with its tripwire reading (§N4).
+**THE RELEASE.** This addendum names the export (saltbench-systems 4e76cc3a, above), the client (item 7's 1.5.11, sha256/16
+62f2102784bb74b7), §N3 items 1 to 8 as MET, and the first battery fire on Neon (item 7), as the header of this file requires; item 9 is
+the fire's own condition, which by §N3's words cannot be met before a fire. It binds from a non-author read and its merge. The first cell
+it admits is T-NCN (Luby · salt-diet#1), first and alone, after item 9. No other Neon cell fires until the lead has read T-NCN at the
+object by §N4's list.
