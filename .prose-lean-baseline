@@ -2,7 +2,6 @@
 # class 'shape' = a sentence matching one of the lexicon's shapes (read off the 2026-10-19 census; matching is NOT thereby an overclaim, and each census correction, being the Captain's wording, shrinks this file); 'predates' = a claim word in a headline carrier.
 # A line whose sentence is gone is refused (STALE-BASELINE): delete it. A NEW claim is refused until a .prose-lean-reads record names its Lean statement and a non-author reader.
 c4b9ddc8b2e6	AMENDMENT-13-AW-2026-09-01.md	shape
-90dfcfcb4f17	README.md	predates
 c0e35bbcb120	README.md	predates
 4f9fddb448bc	RESULT-amend16-driver-2026-09-02.md	shape
 564781dde06d	RESULTS-stage0-2026-08-29.md	shape
@@ -26,7 +25,6 @@ dd35bb530223	paper/saltbench-v1.tex	predates
 de85af591677	paper/saltbench-v1.tex	predates
 e32282598a0a	paper/saltbench-v1.tex	predates
 e38b4adedf8b	paper/saltbench-v1.tex	predates
-f4ad0ab88677	paper/saltbench-v1.tex	predates
 # lexicon epoch 2 (R5, council 2026-10-22 item 3): sentences the epoch-1 lexicon did not see, accepted as debt by the WIDENING arm; each exists at the same path in the base tree.
 8cd4c0a81a8c	harness/systems-v3/AMENDMENT-brownfield-2026-09-13.md	lexicon-e2
 fcc2ece8c439	harness/systems-v3/PREREGISTRATION-matrix-opus-1-2026-09-08.md	lexicon-e2
