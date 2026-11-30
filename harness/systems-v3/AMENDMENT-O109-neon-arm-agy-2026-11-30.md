@@ -316,6 +316,14 @@ run-box dirs reads 0 withheld-shaped names. The stage tool and the wrapper's ref
 ⚖️ **DECLARED under §N0 row 4 (ii)(d):** these are the release's only differences from the candidate (`git diff --name-status 7d4d8507
 4e76cc3a`: eight files added, `dry_phase2_v3.sh` modified). None is on a cell's run path: the canary is the probe behind the supervisor's
 HEALTHY gate (item 8), the wrapper, reader and stage tool are item 3's instruments, and the dry drive fires no model.
+⚖️ **KNOWN AND NOT TAKEN INTO THIS RELEASE (the lead, r250):** `agy_turnloop_v3.py`, a run-path file unchanged since the candidate, writes
+the opening turns to the client's stdin with no BrokenPipeError guard, where every later write has one. A client that closes its stdin
+before reading them therefore ends the controller with a traceback and no summary file. A healthy client cannot trigger it (its stdin is
+open, so the write lands in the pipe). The dry drive's `/bin/echo` stub can, under load: that is why the launcher selftest's arm 3d failed
+1 run in 3, forced deterministically by waiting on the child before the first write. A real client that dies at startup fails its cell
+either way, so what the defect changes is the record's shape for such a cell, never a landed verdict. The cure (recorded as
+CLIENT-CLOSED-STDIN, rc 9, nothing counted delivered; red first, four mutants) is saltbench-systems 203487ba, for the next agy export,
+with its non-author read owed. It is not in 4e76cc3a.
 **THE RELEASE EXPORT: saltbench-systems 4e76cc3a**, cut to the run box by `studio_export.sh` under its own destination
 (`saltbench-systems-v3-export-4e76cc3a`): 405 files, listing sha256/16 5db6c90c225b0cf1, withheld-shaped names 0 on both sides, required
 ancestors 5 of 5 (block digest 6b3de761118f9f42, from saltbench origin/main 858e33e1, which was origin/main at the cut), Verus (sha256/16
