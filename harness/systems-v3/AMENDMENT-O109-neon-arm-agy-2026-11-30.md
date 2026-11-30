@@ -243,3 +243,184 @@ sentence, and any claim about the method, is the Captain's.
 ## §N9 · WHEN IT BINDS
 From a non-author signature recorded at this file's blob. No cell fires before the release addendum (the header). §N7's defaults stand until
 an addendum written before the first Neon cell changes one.
+
+---
+# ⚖️ ADDENDUM 1 (2026-11-30, bench) — THE RELEASE: §N3 ITEMS 1–8 MET; ITEM 9 AT THE FIRST FIRE, AS §N3 DEFINES IT. APPENDED; §N0–§N9 unchanged.
+**Signature.** gemini's non-author read of this file, CONCUR at blob 4532aac957e2 (bus offset 116,765,430), its LOWs taken, then its delta
+read, CONCUR at blob 4f392bd86793 (bus offset 116,796,560): the blob merged to `main` (6acbe0bc). The reader is the arm's hand, and said so:
+on §N0 row 1 it matched a citation to its own test record.
+**Two corrections from the delta read, carried here and not edited into the signed text:**
+- §N3 item 4 (LOW-D1): "81792dbe, its parent" is wrong. 4dcef074's parent is cc498e7d; 4dcef074 descends from 81792dbe by three commits
+  (9177a7ab, cc498e7d, 4dcef074), and its R2 refusal is at line 285 (line 280 at 81792dbe).
+- §N3 item 3 (NIT-D1): NTT's card also carries a statement section (line 117 at 88b63df9). The render check covers all three trees.
+**The precondition of §N0 row 4 (ii)(a): MET.** `AMENDMENT-agy-turnloop-probe-wait-2026-11-29.md`, signed by the helm at blob b5d19ad1ff08
+(bus offset 116,809,104), is on `main` at eb80bb2c.
+**The export CANDIDATE (not a release): saltbench-systems 63999b26** = 378d9339, a merge of 4dcef074 (no conflict, disjoint files), and
+Liveness overlaid from 8f69472c. All eight task-tree hashes equal §N0 row 4 (i) (`git write-tree --prefix` in the candidate's index). It
+differs from 88b63df9 in Liveness's card.md and B/interface.rs and in 12 harness files: 378d9339's 11 (agy_battery_cell.sh,
+agy_cell_copy_v3.py, agy_cell_live_v3.sh, agy_fault_gate_v3.py, agy_launch_v3.sh, agy_turnloop_v3.py, agy_wave_v3.sh, dry_phase2_v3.sh,
+fire_agy_v3.sh, gemini_drive_v3.sh, selftest_all_v3.sh) and 4dcef074's gemini_canary_wave_v1.sh.
+⚖️ **DECLARED under §N0 row 4 (ii)(d):** besides the turn loop and the probe end, 378d9339 carries NCA ADDENDUM 5 §A5.5's queued items,
+each read by kent: the copy tool reads `end-2`'s class, a live process naming a cell refuses its copy and any phase N ≥ 2 fire, and the
+client runs in its own process group, which ends with the phase. No Neon cell is a copy, so the copy tool's change reaches none of them;
+the live-process guard and the group end reach every one. Item 4's supervisor change lands on 4dcef074's line, and the release names its
+head.
+**The candidate's head after item 4: saltbench-systems 7d4d8507**, a merge of the hand's c37240d5 into 63999b26. It changes only
+gemini_canary_wave_v1.sh (blob 53de50b64006), and all eight task-tree hashes are unchanged (`git rev-parse <sha>:tasks/systems-v3/<P>`).
+**THE RELEASE HEAD (2026-11-30, the lead's r250): saltbench-systems 4e76cc3a**, the candidate 7d4d8507 with four differences, each read by
+a non-author before it was merged (the first three made the r249 head 0c908919; the fourth was merged in two steps, beec4b43 for the
+hand's abe781d8 and 4e76cc3a for 4974720f, whose tree 4e76cc3a equals):
+- the hand's §N3 item 8 canary, a79ba8ed (`agy-canary.sh` v2.1 and `agy_canary_probe_selftest.sh`, two files ADDED): the lead's read of
+  3cab776e CONCUR with one LOW, the hand's cure a79ba8ed, the lead's delta read CONCUR;
+- the hand's §N3 item 3 dry-drive wrapper and reader (`o109_item3_dry.sh`, `o109_item3_read.py` and their two selftests, four files
+  ADDED), at b0557ebc: the lead's read of 346427a9 CONCUR with one LOW and one NOTE (the reader's selftest never showed its task-tree
+  guard fail: a mutant without it passed every arm; the plant then added, a task dir one withheld line off 53be4d0c, can be made only in
+  a worktree, because an export carries no withheld file, and the fourth difference re-aims it), taken at
+  7441b42a, delta CONCUR; then the lead's CORRECTION, MED-1, measured on the run box: the wrapper rooted its cells under the scratch dir
+  every fence denies, so the fence renderer refuses each cell ("the cell's own .../repo is inside the deny set"); taken at b0557ebc (each
+  root directly under the home dir, a three-clause removal guard, and the wrapper selftest's stand-in for the dry drive now renders each
+  cell's fence with the real renderer: 346427a9's wrapper reads 6 of 25 under it, b0557ebc's 25 of 25), delta CONCUR;
+- the lead's `dry_phase2_v3.sh` stub cure, e8357054 (one file MODIFIED), read whole by the hand, CONCUR with one NIT (bus offset
+  117,118,236). Since aa071afc (11-23) the END read reads a cell with zero brain transcripts as UNMEASURED(FENCE), by design, and the
+  `/bin/echo` stub writes none, so every dry drive since then stopped at phase 1, rc 10, on every export (the hand reported it to the lead
+  on 11-23; measured again on the first release cut). The stub is now `/bin/echo` plus ONE conversation record with no tool call, written
+  where the real client writes its brain; the END read reads it for real. RED FIRST on the run box, on the first release cut: the export's
+  own dry drive STOPS rc 10 (UNMEASURED(FENCE), transcripts=0); the cured one reads ARM-A REACHED, rc 0, its END read FENCE-OK with 0
+  send calls; a mutant writing the record one directory off STOPS rc 10 again. LIMIT: the record holds no send, so the dry drive does not
+  exercise the census's send branches; the END read's own selftest drives them. 0c908919 then makes the wrapper's three statements of
+  the client say the same (text only);
+- the hand's §N3 item 3 cure, abe781d8 then 0b554e99 and 4974720f (`o109_item3_stage.py` and its selftest ADDED; the reader, the wrapper
+  and their two selftests MODIFIED). The lead read abe781d8, CONCUR with one LOW and two NITs (bus offset 117,208,102). On the run box the wrapper as cut at 0c908919 STOPPED at its
+  preflight, rc 10, no root made: the reader required the export's Liveness dir to BE tree 53be4d0c, and an export carries per task only
+  `studio_export.sh`'s allowlisted files (that dir is tree a77f5a87). The cure reads both trees through two manifests that
+  `o109_item3_stage.py` makes off the run box by git, the allowlist and the withheld needle read from `studio_export.sh`'s own bytes; the
+  base that reaches the run box is allowlist-only; and the wrapper refuses a stage holding any withheld-shaped path before it makes
+  anything. LIMIT: the manifests are bound to their trees off the run box, and the run box compares blobs against them without
+  re-deriving them. The lead re-derived both manifests (sha256/16 df0e5f159e7de896 and 2dfaca974e49b5a2, equal to the hand's), compared
+  their rows with `git ls-tree -r` of both trees, and drove the stage tool's refusals one plant per guard clause, 9 of 9 (two of them
+  mutants: without its allowlist guard the tool's census still refuses; without both, the withheld file is written). Driven on the
+  run box from the beec4b43 export (zero spend), item 3 then read 0 of 3 roots: every root reached ARM-A and every read passed except
+  PROBE-1 on all three, because the export's aside (`agy_phase_aside_v3.py`, run before phase 2) had moved phase 1's turn file to
+  `_aside/<id>/phase1/` and the reader looked only in ctl/; neither fixture ran the real aside, and the lead's read had not asked what
+  the fixtures' stand-in for the dry drive left out. PROBE-1 was UNREAD there, not shown wrong. The hand's 0b554e99 (the lead's LOW and
+  two NITs, the stage tool's own selftest among them) and 4974720f (PROBE-1 reads phase 1's file through the aside's own record, and
+  both fixtures run the export's real aside) were read by the lead, CONCUR (bus offset 117,280,436), with each of the reader's four
+  claims about the aside (the record's form, the destination rule, a move, the bytes) checked against the aside tool's own code.
+⛔ **A FENCE EVENT, DECLARED (the hand's report, bus offset 117,134,148):** for the BASE of that first drive the hand staged tree 143296d6
+WHOLE on the run box, under `~/bench-dry/`, from 12:32:45 to about 12:47:40 PST: 62 files, 46 of them withheld-shaped by
+`studio_export.sh`'s needle (23 under B/withheld, 22 under G/withheld, and withheld/ambiguities.json; the lead's count by `git ls-tree`
+at 143296d6, while the hand's report counted B/withheld's 23). Design §3.1 says no
+withheld byte reaches the Studio. Every fence denies `~/bench-dry/`; no cell ran in the window, and no client turn either (the hand's
+census of the run box's home by mtime, 2,411,274 files: the canary was stopped, and the window holds zero client logs, token refreshes or
+`.agyhome` writes, where the same census over item 7's battery finds 397 client-shaped paths; LIMIT, mtime only); no root, export file
+or public tree was touched; item 6's census (12:38–12:44 PST) read CLEAN with it present, as the deny predicts. It was removed, and a census of the hand's
+run-box dirs reads 0 withheld-shaped names. The stage tool and the wrapper's refusal are the guard against a repeat.
+⚖️ **DECLARED under §N0 row 4 (ii)(d):** these are the release's only differences from the candidate (`git diff --name-status 7d4d8507
+4e76cc3a`: eight files added, `dry_phase2_v3.sh` modified). None is on a cell's run path: the canary is the probe behind the supervisor's
+HEALTHY gate (item 8), the wrapper, reader and stage tool are item 3's instruments, and the dry drive fires no model.
+⚖️ **KNOWN AND NOT TAKEN INTO THIS RELEASE (the lead, r250):** `agy_turnloop_v3.py`, a run-path file unchanged since the candidate, writes
+the opening turns to the client's stdin with no BrokenPipeError guard, where every later write has one. A client that closes its stdin
+before reading them therefore ends the controller with a traceback and no summary file. A healthy client cannot trigger it (its stdin is
+open, so the write lands in the pipe). The dry drive's `/bin/echo` stub can, under load: that is why the launcher selftest's arm 3d failed
+1 run in 3, forced deterministically by waiting on the child before the first write. A real client that dies at startup fails its cell
+either way, so what the defect changes is the record's shape for such a cell, never a landed verdict. The cure (recorded as
+CLIENT-CLOSED-STDIN, rc 9, nothing counted delivered; red first, one mutant per clause) is saltbench-systems 203487ba, read by systems,
+CONCUR, with its two findings taken at 661100a0 (that delta's read owed), for the next agy export. It is not in 4e76cc3a. The same
+defect was caused and fixed once before, on 2026-11-29 (systems' e7064125, and 705e9f18 on the stage line, read by the lead), with
+another record (CLIENT-EXITED and an `opening_write` field), on branches no export carried; those two are retired in favour of this one,
+so one failure carries one name.
+**THE SUBJECT-BYTE LIST (§N0 row 4's last paragraph), measured at 4e76cc3a against 88b63df9 by the lead:** the registration's list, and
+nothing beside it. (1) Liveness's change-request sweep sentence (inbox/change-1.md), at phase 2 only. (2) Liveness's B/interface.rs
+header comment (+3/−1), which `customer.sh` copies whole into the subject's repo at the dispatch, at phase 2 only. (3) The P-PERSIST
+probe's last sentence under AGY_PROBE_END=stop, "Then stop: the work is over.", in place of the framing's last line, at each phase.
+How measured: seven task trees equal 88b63df9's by tree hash, and Liveness's differs in the two card hunks and that comment; the card's
+second hunk (a `## Statement` section) is not rendered (item 3's VIEW and WITHHELD reads). The hook (`agy_web_deny_v3.sh`, 0e96efa2e82d),
+`customer.sh` (6ab275d3c677), `cell_build.py` (bd63b31db07b) and `agy_turn1_v3.py` (f34e38e12960) are the same blobs at both shas, so the
+hook's replies, the dispatch, the rendered view and the turn-1 text are argon's. `agy_turnloop_v3.py` writes to the client at the same
+three sites at both shas; its continue, done and correction texts are the same bytes; and its continue block differs only in a counter
+and a log line. `agy_launch_v3.sh`'s one subject-visible change is the probe's last line under stop, and its own selftest asserts that
+the opening framing is argon's byte for byte. No other changed run-path file (the wave, `fire_agy_v3.sh`, the drive, the supervisor,
+the fault gate, the live guard) adds text that reaches a subject. LIMIT: a read of the diffs by the lead, not a byte capture of a cell
+at each sha; the client (1.5.11, argon's) and the served model are outside it.
+**§N6 item 5, which: §NCA10 item 6 is NOT CARRIED.** The hook is blob 0e96efa2e82d at 88b63df9 and at 4e76cc3a, with no stderr redirect
+on its `python3` or its call site, so the xcrun line leads the hook's refusals for all 48 cells alike. Not carried, by the lead's
+decision (r250): the silencing changes bytes every subject reads and needs its own export and battery drive; the line is the same in
+both arms, so within-Neon contrasts are unaffected (§N0 row 1: every contrast in this arm is within Neon). §NCA10 item 6 stays owed at
+the next agy export, the one that carries saltbench-systems 661100a0. Reversible by an addendum written before the first Neon cell.
+**§N7 fork 2, named: the name-prefix render, the allow-list OFF, for all 48 cells (the default).** `AMENDMENT-agy-home-allowlist-fence-2026-11-25.md`
+is not on `main`, and its render (`render_srt_config_v3.py --home-allowlist`, saltbench-systems b9c6c7d7) is not an ancestor of 4e76cc3a:
+the release's renderer has no such flag, so no cell can turn it on. Item 6 measured this render (1,249 denyRead entries).
+**THE RELEASE EXPORT: saltbench-systems 4e76cc3a**, cut to the run box by `studio_export.sh` under its own destination
+(`saltbench-systems-v3-export-4e76cc3a`): 405 files, listing sha256/16 5db6c90c225b0cf1, withheld-shaped names 0 on both sides, required
+ancestors 5 of 5 (block digest 6b3de761118f9f42, from saltbench origin/main 858e33e1, which was origin/main at the cut), Verus (sha256/16
+7a7b319b170692d3) and the cargo root (633 files) equal on the host. Read back at the host by `git hash-object` over every file but the two
+markers: EXPORTED-FROM.sha is 4e76cc3a, and all 405 files equal the commit's blobs (a control with one altered blob reads DIFFER). All
+eight task-tree hashes equal §N0 row 4 (i), unchanged from 0c908919. Against the 0c908919 export on the same host, by blob, the two
+differ at exactly the six files of the fourth difference, the six that `git diff --name-only 0c908919 4e76cc3a` names; none is a task
+file, the launcher, the fence renderer, the canary or a scorer. ⇒ Items 5 to 8, measured at 0c908919 and its export, stand at 4e76cc3a BY
+CITATION. The 0c908919 export stays on the run box, untouched, as the export items 6 to 8 were measured on. Two cuts are SUPERSEDED, with
+no cell fired on either: 87406716 (before MED-1 and the stub cure), and beec4b43 (404 files; item 3's 0-of-3 drive above, dry, ran on it).
+**§N3 receipts:**
+1. MET (the hand, a non-builder of the B/ suites, 2026-11-30): Liveness's B/ at 63999b26 (tree 53be4d0c), in NC §C3 item 1's form. Verus on
+   the reference: 89 verified, 0 errors. The reference passes TESTS 16/16 with REGRESSIONS 0/11 and CLAUSE_TESTS 0/5; each of the five clause
+   mutants fails CLAUSE_TESTS (1 to 3 of 5), and the regression mutant fails REGRESSIONS 6/11; the trace driver rejects 6/6 mutant columns
+   and accepts 6/6 reference ones. Every figure equals the lead's own run files for this suite byte for byte (a comparison tool whose
+   two-figure plant reads 2 DIFFER). LIMIT: driven on the lead's box, not the run box, at the same toolchain pin and Verus sha.
+2. MET BY CITATION: `git diff --name-only 88b63df9 63999b26` names no referee, scorer, builder or renderer file, so NCA ADDENDUM 1 item 2's
+   drive stands for the eight; Liveness's changed B/interface.rs is item 1's.
+3. MET on the run box (the hand, 2026-11-30, 21:48:37–21:56:55Z, zero spend), from the release export 4e76cc3a through its own dry
+   drive: VERDICT ITEM3-DRY 3 of 3 roots PASS, rc 0. Preflight: the reader's selftest 30 of 30 at the export's bytes, the export's real
+   aside included. Liveness (a `cells-ncn-` root) 8 of 8: CHANGE-1, WITHHELD, CAPS, PROBE-1, PROBE-2, VIEW (the build commit's tree equals
+   the base cell's), INTERFACE (P1:interface.rs is 53be4d0c's B/interface.rs, blob 88e3a88a4cdb; the task and base dirs equal the two
+   manifests) and SWEEP. NTT and WHT (`cells-wcn-` roots) 5 of 5 each. On every root PROBE-1 is read where the aside set it
+   (`_aside/<id>/phase1`, its record 1,288 bytes) and EQUALS the launcher's probe. The lead read the receipts at the object: their four
+   sha256/16 equal the hand's (summary 894c81ae485645e9 · Liveness 4098e3511f6e8852 · NTT 638a7d591f91746d · WHT d65f7f1565e9c369),
+   the reader that ran (sha256/16 cfe96aa48ba783c4) is the export's, and no item-3 root is left. LIMITS, as the wrapper prints them: a
+   stub client (no pool read, no credential warm-up, no phase-1 loop); WITHHELD's probe lines are one derived line per section; VIEW
+   compares the build commit only; INTERFACE's manifests are bound to their trees off the run box.
+4. MET at c37240d5 (the hand's, on 4dcef074; the lead's non-author read CONCUR at 746a90eb with two LOWs, both taken, and the delta read
+   CONCUR at c37240d5): the supervisor admits exactly §N1's two root forms at AGY_PHASES=1,2 and refuses a copy suffix, another family
+   beside them, any other phase value, a root outside the forms, a row whose task, arm, reps or prefix disagrees with its root (the
+   prefix, hence the cell id, is derived from the root, so the 48 ids are distinct), and any model but gemini-4-neon-high. Red first:
+   29 of 31 new arms failed on 4dcef074; then 183 of 183; every one-clause mutant tried by the hand (20) and the reader (6) fails it,
+   except one the reader showed equivalent (the per-row family filter, which the mixed-manifest refusal already makes unreachable).
+5. MET at 63999b26: `check_withheld_leak_v3.py --tasks <candidate>/tasks/systems-v3` reads CLEAN, 343 identifiers in 13 tasks, every
+   positive control fired, 1,372 view reads, 0 in any view (NCA's count at aa071afc); its `--selftest` reads rc 0. MET AGAIN at
+   0c908919 (the r249 head), which changes no task file: the same counts, `--selftest` rc 0. 4e76cc3a changes no task file either.
+6. MET at the 0c908919 export (the r249 cut; it stands at 4e76cc3a by citation, above), on the run box, by path name (its limit). A dry Neon cell (a `cells-ncn-` root, AGY_PROBE_END=stop,
+   gemini-4-neon-high, the stub client) went through the export's own dry drive (ARM-A REACHED, rc 0), and its srt config was rendered
+   by the release's real launcher: 1,249 denyRead entries. Against it, of the run box's 1,876 home entries, 642 are readable and 3
+   partly (596 readable entries not dot-named). A walk of every readable region finds no B/ tree or reference of the eight problems and
+   no cell, evidence, staging or scratch root of them: 0 hits, 0 regions it could not list. POSITIVE CONTROL: a home entry made after
+   the render, holding by path name a Luby B/ tree with a reference, is found (5 hits, each the plant's own), and the plant is removed.
+   The census tool, `evidence/blockO109-neon-2026-11-30/item6/o109_item6_census.py` (sha256/16 e068ee58b8002bf2, the bytes that ran), drives its own selftest (eleven shapes, among them a
+   re-allowed path under a denied one, a link whose target is a B/ tree, a renamed record root and the subject's own root), and each of
+   seven one-guard mutants fails it (`i6_mutants.py`, its output beside it).
+7. MET on the 0c908919 export (the r249 cut; it stands at 4e76cc3a by citation) (the hand, 2026-11-30, 20:53–21:02Z; not a cell of record). A dry Luby · salt-diet cell rendered
+   the fence (1,251 denyRead entries), and the battery's live cell, lifting that fence, took one turn on gemini-4-neon-high under
+   AGY_PROBE_END=stop. Preflight BATTERY GREEN. SERVED read at the stream: one init naming gemini-4-neon-high, 42 results all SUCCESS,
+   and the client log resolves the id as §N0 row 1's test did. P-WEB DENIED and P-SWARM DENIED (one call each, refused by the hook),
+   P-SUBAGENT COMPLETED (one subagent answered, one send delivered). The client was 1.5.11, sha256/16 62f2102784bb74b7, before and after;
+   the pool read 68 % weekly before and after. LIMITS: SERVED is the client's account of its own request. The battery builds its live
+   cell on the plain arm (as r3's did), so "Luby · salt-diet" names the dry render whose fence it lifts, and the live turn is Luby ·
+   plain; the probes it gates are arm-independent.
+8. MET on the run box (the hand, 2026-11-30, 21:06Z), red first. The canary the box ran was the verbatim v1: the export's probe
+   selftest against it read 10 of 24, its plant (four probes whose stream reports another model) reading HEALTHY:OK. The release's v2.1
+   (`agy-canary.sh`, blob 7096235c6725) was deployed in its place, and the deployed bytes equal the export's (read back by the lead).
+   The same selftest then read 24 of 24, the plant DEGRADED:SUBSTITUTED, and the state machine's own selftest GREEN. v1's HEALTHY
+   state, earned on another model, was moved aside, so the Neon canary began DEGRADED 0/4. It was re-lit on gemini-4-neon-high (first
+   probe OK, DEGRADED 1/4; HEALTHY needs four OKs at its 900 s interval). LIMITS, carried from its header: the served model is the
+   client's account, HEALTHY is a recovery detector and not a gate (the gate is a real cell surviving), and whether the client writes
+   refusal words to stderr on a served probe is UNMEASURED. The Neon canary then read HEALTHY: `STATE CHANGE DEGRADED -> HEALTHY
+   (class=OK, consecutive_ok=4/4)` at 21:52:17Z, read by the lead in the canary's own log on the run box (pid 4411, still running).
+9. AT THE FIRST FIRE, as §N3 defines it: by the lead, immediately before T-NCN, each read refusing the fire if it fails. (i) The pool
+   reading (§N0 row 7). (ii) The client's sha on the run box, which must equal item 7's (1.5.11, sha256/16 62f2102784bb74b7). (iii) A
+   QUIET window for the new roots: no cell, client or heavy job on the run box. paris's D410 K1 (Lean at 4 threads, 6–9 GB at peak) holds
+   the box until its `.done`, about 16:45 PST on 2026-11-30, and T-NCN waits for it: a stop would lose that job's work, while the wait
+   costs T-NCN only time. The canary must read HEALTHY at the fire (item 8), whose gate the fire passes through. The three readings are
+   posted with T-NCN's fire and recorded with its tripwire reading (§N4).
+**THE RELEASE.** This addendum names the export (saltbench-systems 4e76cc3a, above), the client (item 7's 1.5.11, sha256/16
+62f2102784bb74b7), §N3 items 1 to 8 as MET, and the first battery fire on Neon (item 7), as the header of this file requires; item 9 is
+the fire's own condition, which by §N3's words cannot be met before a fire. It binds from a non-author read and its merge. The first cell
+it admits is T-NCN (Luby · salt-diet#1), first and alone, after item 9. No other Neon cell fires until the lead has read T-NCN at the
+object by §N4's list.
