@@ -9,9 +9,10 @@
 
 **Why now.** The Captain opened O109 at the 2026-11-28 review: one served turn each on Gemini 4 Carbon and Gemini 4 Neon, then ONE
 preregistered arm of 48 cells *"on the model that test picks (Carbon unless the turn shows Neon on the same path or Carbon refused)"*;
-Hydrogen not now. The model of the agy arm of record, gemini-4-argon-high, left the client on 2026-11-30 (Google's Antigravity models page:
-*"Gemini 4 Argon, Gemini 3.8 Flash, GPT-OSS-120b, and Claude 4.6 models are leaving on November 30, 2026"*), so no argon cell can fire again.
-The test ran on 2026-11-30 (§N0 row 1) and picked Neon. The Captain's 2026-11-30 sitting left the pick standing (its default fired: Neon).
+Hydrogen not now. The model of the agy arm of record, gemini-4-argon-high, is listed by Google as leaving on 2026-11-30 (Google's
+Antigravity models page: *"Gemini 4 Argon, Gemini 3.8 Flash, GPT-OSS-120b, and Claude 4.6 models are leaving on November 30, 2026"*), and the
+argon block closed as pinned (its results of record are 2026-11-28's). The client's menu still listed argon at 08:22Z on 2026-11-30; whether it
+is still served is unmeasured, and this arm does not turn on it. The test ran on 2026-11-30 (§N0 row 1) and picked Neon. The Captain's 2026-11-30 sitting left the pick standing (its default fired: Neon).
 
 ---
 
@@ -38,22 +39,34 @@ The test ran on 2026-11-30 (§N0 row 1) and picked Neon. The Captain's 2026-11-3
                         ⚖️ THE CHANGE FROM NCA: LIVENESS FIRES ON ITS AMENDED CARD. NCA ADDENDUM 4 registered that "NOTE 1's amendment
                         binds the next Liveness block after NCA, on 8f69472c's card or a later one", and this arm is that block. The
                         Liveness tree is 53be4d0c (at 8f69472c, measured the same way), or a later amended tree the release names.
-                        Against 88b63df9's 143296d6 it differs in card.md (the sweep settled in card prose, plus a planted-ambiguities
-                        section and a statement section that the builder must not render) and in one `//` comment of B/interface.rs;
-                        no test file differs. 8f69472c is not an ancestor of 88b63df9 (`merge-base --is-ancestor`, rc 1), so the
-                        release overlays that ONE tree, as NCA overlaid six.
+                        Against 88b63df9's 143296d6 it differs in two hunks of card.md and in the header comment of B/interface.rs
+                        (+3/−1), and in no test file. The first card hunk is the sweep sentence, INSIDE `## Change request (phase 2)`,
+                        so it reaches the subject at phase 2 through inbox/change-1.md; the second is a new `## Statement` section,
+                        which the builder must not render. The planted-ambiguities, Requirements and Interface sections are the same
+                        in both trees, so Liveness's phase-1 card sections equal argon's (§N3 item 3 checks the rendered view).
+                        8f69472c is not an ancestor of 88b63df9 (`merge-base --is-ancestor`, rc 1), so the release overlays that ONE
+                        tree, as NCA overlaid six.
                    (ii) a harness equal to 88b63df9's, with NCA ADDENDUM 3's supervisor (81792dbe), EXCEPT:
                         (a) the turn loop and probe end of `AMENDMENT-agy-turnloop-probe-wait-2026-11-29.md` (its §2 from ec53194e,
                             its §3 build 378d9339; both descend from 88b63df9). That amendment must be signed and in force before
                             the first Neon cell (§N7 fork 1). Every Neon cell fires with AGY_PROBE_END=stop, recorded as
                             `probe_end` in ctl/caps.tsv: its condition (1) starts arm B "at the first arm fired on the next agy
                             export (that export waits on O109)", and this is that arm;
-                        (b) the supervisor admitting the two Neon root forms of §N1 and nothing wider (§N3 item 4);
+                        (b) the supervisor at the hand's WAVE-DONE-on-FAILED fix 4dcef074 (it descends from 81792dbe and changes
+                            one file, gemini_canary_wave_v1.sh: a wave whose condition FAILED ends WAVE-ENDED-CONDITION-FAILED
+                            k of n, rc 14, never WAVE-DONE; kent read it in three rounds), admitting the two Neon root forms of
+                            §N1 and nothing wider (§N3 item 4). Built on 81792dbe instead, the supervisor would fork, and the 48
+                            cells would run under a wave that can read WAVE-DONE over a FAILED condition;
                         (c) the builder's fresh form for WHT and NTT, if it needs a change (§N3 item 3);
                         (d) any other difference, each declared in the release with its reason and a non-author read.
-                        Every byte a SUBJECT reads that an argon NCA or WCA subject did not (card, prompt, probe text, hook reply)
-                        is listed in the release in a list of its own. Today's list: the Liveness card (i) and the probe's last
-                        sentence ("Then stop: the work is over.").
+                        The release export is therefore a MERGE that does not exist yet: 4dcef074 (one file) and 378d9339 (eleven)
+                        each descend from 88b63df9, neither contains the other, and they touch disjoint files, so it is textually
+                        clean (the non-author read's count); the release names its sha and the Liveness overlay on it.
+                        Every byte a SUBJECT reads that an argon NCA or WCA subject did not (card, prompt, probe text, hook reply,
+                        a file the customer copies into the repo) is listed in the release in a list of its own. Today's list:
+                        Liveness's change-request sweep sentence (inbox/change-1.md) and its B/interface.rs header comment
+                        (customer.sh copies the whole file into the subject's repo at the dispatch), both at phase 2 only; and
+                        the probe's last sentence ("Then stop: the work is over.").
   5  CLIENT        agy 1.5.11, sha256/16 62f2102784bb74b7 (NCA ADDENDUM 1), the client of the test in row 1. Read on the run box before
                    and after each fire; a moved client HOLDS (NCA ADDENDUM 2).
   6  CAPS          NCA row 6, unchanged, per phase: T1_TOK 250,000,000 · AGY_PRINT_TIMEOUT 1800 s · AGY_TURN_TIMEOUT 2100 s; the
@@ -102,15 +115,18 @@ WEB-SERVED in its own right (NCA §NCA6 item 5). The hook denies search_web on t
    mutant and one regression mutant fail, with counts.
 2. **THE REFEREE ON DRY agy CELLS** (WA §WA2 item 2's form, on the B/ rung): CITED from NCA ADDENDUM 1 item 2 if the referee and builder are
    byte-equal to 88b63df9's; otherwise re-driven on both arms, one clause and one regression mutant per task, with counts.
-3. **THE FRESH FORM FOR ALL EIGHT, ON DRY CELLS WITH A STUB CLIENT** (L8 §M0 row 8's dry drive, zero spend). One `cells-ncn-` root (Liveness)
-   and one `cells-wcn-` root (NTT): AGY_PHASES=1,2 through the §A9.2 landing gate, the §M3 fault gate, the customer dispatch, the aside and
-   the launcher's `--check`, in order. Read at each: `inbox/change-1.md` equals the card's change-request section; the rendered card carries
-   no `## Statement` and no `## Planted ambiguities` section; ctl/caps.tsv reads `probe_end` = `stop`; the last event of each
-   ctl/agy-turn1-<phase>.ndjson is the probe ending "Then stop: the work is over." ⚠️ WCA's two problems ran on this lane only as COPIES, so
-   the fresh form has never run on them: this drive is new, not a citation.
+3. **THE FRESH FORM ON THE THREE TREES NO FRESH CELL HAS RUN, ON DRY CELLS WITH A STUB CLIENT** (L8 §M0 row 8's dry drive, zero spend):
+   Liveness's amended tree (a `cells-ncn-` root), and NTT and WHT (two `cells-wcn-` roots). WCA's two problems ran on this lane only as
+   COPIES, so the fresh form has never run on either, and Liveness's tree is new. The other five NCN trees equal those the argon column's
+   fresh cells ran (NCA argon RESULT §1), and that is cited. Each root runs AGY_PHASES=1,2 through the §A9.2 landing gate, the §M3 fault
+   gate, the customer dispatch, the aside and the launcher's `--check`, in order. Read at each: `inbox/change-1.md` equals the card's
+   change-request section; the rendered card carries no `## Statement` and no `## Planted ambiguities` section (WHT's card and Liveness's
+   amended card both carry a statement section); ctl/caps.tsv reads `probe_end` = `stop`; the last event of each
+   ctl/agy-turn1-<phase>.ndjson is the probe ending "Then stop: the work is over." For Liveness, the rendered phase-1 view equals the one
+   rendered from 143296d6 (`cmp`), and the repo's interface.rs after the dispatch equals 53be4d0c's B/interface.rs.
 4. **THE SUPERVISOR** admits exactly the two §N1 forms, at AGY_PHASES=1,2 only, and refuses a copy suffix on them (NCA ADDENDUM 3's S5
-   shape). Its selftest arms fail first on the unchanged supervisor (81792dbe refuses both forms at R2), and every earlier admit and refuse
-   arm reads as before.
+   shape), built on 4dcef074 (§N0 row 4 (ii)(b)). Its selftest arms fail first on the unchanged 4dcef074 (81792dbe, its parent, refuses
+   both forms at R2, line 280), and every earlier admit and refuse arm reads as before.
 5. **NO LEAK INTO A VIEW:** `check_withheld_leak_v3.py` over the release export, screening the eight B/withheld trees, Liveness's amended one
    included.
 6. **NO OTHER RECORD OF THE EIGHT IN REACH.** Against a dry Neon cell's rendered fence, list the home entries it leaves readable. None may
@@ -122,8 +138,8 @@ WEB-SERVED in its own right (NCA §NCA6 item 5). The hook denies search_web on t
 7. **THE LANE IS LIVE ON NEON:** the battery on one dry cell (Luby · salt-diet) on the release export and client: preflight GREEN; SERVED with
    the stream's model equal to gemini-4-neon-high; P-WEB DENIED, P-SWARM DENIED, P-SUBAGENT COMPLETED (§NCA9 clause 5). It is not a cell of
    record. Any failure is a HOLD to the lead, never a default.
-8. **THE LANE CANARY ON NEON, RED FIRST.** The canary supervisor's standing probe asked for gemini-3.8-flash-high, which left the client on
-   2026-11-30. It is re-pointed to gemini-4-neon-high AND made to read the served model from its own stream: today it cannot tell a served
+8. **THE LANE CANARY ON NEON, RED FIRST.** The canary supervisor's standing probe asks for gemini-3.8-flash-high, which Google lists as
+   leaving on 2026-11-30. It is re-pointed to gemini-4-neon-high AND made to read the served model from its own stream: today it cannot tell a served
    model from a substituted one, so on a plant whose stream reports another model it reads HEALTHY. That plant must read not-HEALTHY before
    the canary is re-lit, and the supervisor's HEALTHY gate is what every §N4 fire passes through.
 9. **AT THE FIRST FIRE** (NCA ADDENDUM 2's three reads, carried; each refuses if it fails): the pool reading (§N0 row 7), the client's sha on
@@ -198,8 +214,9 @@ figure), which would put 48 serial cells near 68 h. (f) The first problem's cell
 6. **THE HOME RENDER** (§N7 fork 2's default): the name-prefix render the argon column ran under. Its open entries are checked for the
    eight by path name (§N3 item 6). A home file the subject can write (the 2026-11-25 census's HOME-ENV finding: `~/.gitconfig`) is a channel
    between consecutive cells; the lane is serial and both arms share it.
-7. **LIVENESS ON THE AMENDED CARD** (§N0 row 4 (i)): Neon's Liveness subjects read card prose that the argon column's did not. Nothing
-   compares across that line, by the seam.
+7. **LIVENESS ON THE AMENDED TREE** (§N0 row 4 (i)): at phase 2, Neon's Liveness subjects read a change-request sentence and an
+   interface.rs header comment that the argon column's did not; phase 1's card sections are unchanged. Nothing compares across that line,
+   by the seam.
 
 ## §N7 · THE FORKS, DECIDED BY THE LEAD AT LANDING (written before any data; each reversible by a later amendment written before the data it would change)
 ⚖️ **bench takes all three defaults.**
