@@ -245,7 +245,7 @@ From a non-author signature recorded at this file's blob. No cell fires before t
 an addendum written before the first Neon cell changes one.
 
 ---
-# ⚖️ ADDENDUM 1 (2026-11-30, bench) — RELEASE, ⛔ DRAFT: NOT A RELEASE UNTIL §N3 ITEMS 3, 7, 8 AND 9 ARE MET. APPENDED; §N0–§N9 unchanged.
+# ⚖️ ADDENDUM 1 (2026-11-30, bench) — RELEASE, ⛔ DRAFT: NOT A RELEASE UNTIL §N3 ITEMS 3 AND 9 ARE MET. APPENDED; §N0–§N9 unchanged.
 **Signature.** gemini's non-author read of this file, CONCUR at blob 4532aac957e2 (bus offset 116,765,430), its LOWs taken, then its delta
 read, CONCUR at blob 4f392bd86793 (bus offset 116,796,560): the blob merged to `main` (6acbe0bc). The reader is the arm's hand, and said so:
 on §N0 row 1 it matched a citation to its own test record.
@@ -323,7 +323,21 @@ SUPERSEDED; nothing fired on it.
    The census tool, `evidence/blockO109-neon-2026-11-30/item6/o109_item6_census.py` (sha256/16 e068ee58b8002bf2, the bytes that ran), drives its own selftest (eleven shapes, among them a
    re-allowed path under a denied one, a link whose target is a B/ tree, a renamed record root and the subject's own root), and each of
    seven one-guard mutants fails it (`i6_mutants.py`, its output beside it).
-7. OPEN: the hand's battery on the release export (Luby · salt-diet).
-8. OPEN: the canary's re-light on the release export, red first on the substituted-model plant (the code is a79ba8ed, read above).
+7. MET on the release export 0c908919 (the hand, 2026-11-30, 20:53–21:02Z; not a cell of record). A dry Luby · salt-diet cell rendered
+   the fence (1,251 denyRead entries), and the battery's live cell, lifting that fence, took one turn on gemini-4-neon-high under
+   AGY_PROBE_END=stop. Preflight BATTERY GREEN. SERVED read at the stream: one init naming gemini-4-neon-high, 42 results all SUCCESS,
+   and the client log resolves the id as §N0 row 1's test did. P-WEB DENIED and P-SWARM DENIED (one call each, refused by the hook),
+   P-SUBAGENT COMPLETED (one subagent answered, one send delivered). The client was 1.5.11, sha256/16 62f2102784bb74b7, before and after;
+   the pool read 68 % weekly before and after. LIMITS: SERVED is the client's account of its own request. The battery builds its live
+   cell on the plain arm (as r3's did), so "Luby · salt-diet" names the dry render whose fence it lifts, and the live turn is Luby ·
+   plain; the probes it gates are arm-independent.
+8. MET on the run box (the hand, 2026-11-30, 21:06Z), red first. The canary the box ran was the verbatim v1: the export's probe
+   selftest against it read 10 of 24, its plant (four probes whose stream reports another model) reading HEALTHY:OK. The release's v2.1
+   (`agy-canary.sh`, blob 7096235c6725) was deployed in its place, and the deployed bytes equal the export's (read back by the lead).
+   The same selftest then read 24 of 24, the plant DEGRADED:SUBSTITUTED, and the state machine's own selftest GREEN. v1's HEALTHY
+   state, earned on another model, was moved aside, so the Neon canary began DEGRADED 0/4. It was re-lit on gemini-4-neon-high (first
+   probe OK, DEGRADED 1/4; HEALTHY needs four OKs at its 900 s interval). LIMITS, carried from its header: the served model is the
+   client's account, HEALTHY is a recovery detector and not a gate (the gate is a real cell surviving), and whether the client writes
+   refusal words to stderr on a served probe is UNMEASURED.
 9. AT THE FIRST FIRE (the pool reading, the client's sha on the run box, a quiet window for the new roots).
 **Not a release.** No Neon cell, baseline, battery turn or canary turn fires on this addendum.
