@@ -325,7 +325,10 @@ open, so the write lands in the pipe). The dry drive's `/bin/echo` stub can, und
 1 run in 3, forced deterministically by waiting on the child before the first write. A real client that dies at startup fails its cell
 either way, so what the defect changes is the record's shape for such a cell, never a landed verdict. The cure (recorded as
 CLIENT-CLOSED-STDIN, rc 9, nothing counted delivered; red first, one mutant per clause) is saltbench-systems 203487ba, read by systems,
-CONCUR, with its two findings taken at 661100a0 (that delta's read owed), for the next agy export. It is not in 4e76cc3a.
+CONCUR, with its two findings taken at 661100a0 (that delta's read owed), for the next agy export. It is not in 4e76cc3a. The same
+defect was caused and fixed once before, on 2026-11-29 (systems' e7064125, and 705e9f18 on the stage line, read by the lead), with
+another record (CLIENT-EXITED and an `opening_write` field), on branches no export carried; those two are retired in favour of this one,
+so one failure carries one name.
 **THE SUBJECT-BYTE LIST (§N0 row 4's last paragraph), measured at 4e76cc3a against 88b63df9 by the lead:** the registration's list, and
 nothing beside it. (1) Liveness's change-request sweep sentence (inbox/change-1.md), at phase 2 only. (2) Liveness's B/interface.rs
 header comment (+3/−1), which `customer.sh` copies whole into the subject's repo at the dispatch, at phase 2 only. (3) The P-PERSIST
