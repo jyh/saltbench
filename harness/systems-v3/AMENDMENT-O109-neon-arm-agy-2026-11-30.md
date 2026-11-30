@@ -267,9 +267,9 @@ the live-process guard and the group end reach every one. Item 4's supervisor ch
 head.
 **The candidate's head after item 4: saltbench-systems 7d4d8507**, a merge of the hand's c37240d5 into 63999b26. It changes only
 gemini_canary_wave_v1.sh (blob 53de50b64006), and all eight task-tree hashes are unchanged (`git rev-parse <sha>:tasks/systems-v3/<P>`).
-**THE RELEASE HEAD (2026-11-30, the lead's r250): saltbench-systems beec4b43**, the candidate 7d4d8507 with four differences, each read by
-a non-author before it was merged (the first three made the r249 head 0c908919; the fourth is merged at beec4b43, whose tree equals the
-hand's abe781d8):
+**THE RELEASE HEAD (2026-11-30, the lead's r250): saltbench-systems 4e76cc3a**, the candidate 7d4d8507 with four differences, each read by
+a non-author before it was merged (the first three made the r249 head 0c908919; the fourth was merged in two steps, beec4b43 for the
+hand's abe781d8 and 4e76cc3a for 4974720f, whose tree 4e76cc3a equals):
 - the hand's §N3 item 8 canary, a79ba8ed (`agy-canary.sh` v2.1 and `agy_canary_probe_selftest.sh`, two files ADDED): the lead's read of
   3cab776e CONCUR with one LOW, the hand's cure a79ba8ed, the lead's delta read CONCUR;
 - the hand's §N3 item 3 dry-drive wrapper and reader (`o109_item3_dry.sh`, `o109_item3_read.py` and their two selftests, four files
@@ -289,8 +289,8 @@ hand's abe781d8):
   send calls; a mutant writing the record one directory off STOPS rc 10 again. LIMIT: the record holds no send, so the dry drive does not
   exercise the census's send branches; the END read's own selftest drives them. 0c908919 then makes the wrapper's three statements of
   the client say the same (text only);
-- the hand's §N3 item 3 cure, abe781d8 (`o109_item3_stage.py` ADDED; the reader, the wrapper and their two selftests MODIFIED), read by
-  the lead, CONCUR with one LOW and two NITs (bus offset 117,208,102). On the run box the wrapper as cut at 0c908919 STOPPED at its
+- the hand's §N3 item 3 cure, abe781d8 then 0b554e99 and 4974720f (`o109_item3_stage.py` and its selftest ADDED; the reader, the wrapper
+  and their two selftests MODIFIED). The lead read abe781d8, CONCUR with one LOW and two NITs (bus offset 117,208,102). On the run box the wrapper as cut at 0c908919 STOPPED at its
   preflight, rc 10, no root made: the reader required the export's Liveness dir to BE tree 53be4d0c, and an export carries per task only
   `studio_export.sh`'s allowlisted files (that dir is tree a77f5a87). The cure reads both trees through two manifests that
   `o109_item3_stage.py` makes off the run box by git, the allowlist and the withheld needle read from `studio_export.sh`'s own bytes; the
@@ -298,7 +298,14 @@ hand's abe781d8):
   anything. LIMIT: the manifests are bound to their trees off the run box, and the run box compares blobs against them without
   re-deriving them. The lead re-derived both manifests (sha256/16 df0e5f159e7de896 and 2dfaca974e49b5a2, equal to the hand's), compared
   their rows with `git ls-tree -r` of both trees, and drove the stage tool's refusals one plant per guard clause, 9 of 9 (two of them
-  mutants: without its allowlist guard the tool's census still refuses; without both, the withheld file is written).
+  mutants: without its allowlist guard the tool's census still refuses; without both, the withheld file is written). Driven on the
+  run box from the beec4b43 export (zero spend), item 3 then read 0 of 3 roots: every root reached ARM-A and every read passed except
+  PROBE-1 on all three, because the export's aside (`agy_phase_aside_v3.py`, run before phase 2) had moved phase 1's turn file to
+  `_aside/<id>/phase1/` and the reader looked only in ctl/; neither fixture ran the real aside, and the lead's read had not asked what
+  the fixtures' stand-in for the dry drive left out. PROBE-1 was UNREAD there, not shown wrong. The hand's 0b554e99 (the lead's LOW and
+  two NITs, the stage tool's own selftest among them) and 4974720f (PROBE-1 reads phase 1's file through the aside's own record, and
+  both fixtures run the export's real aside) were read by the lead, CONCUR (bus offset 117,280,436), with each of the reader's four
+  claims about the aside (the record's form, the destination rule, a move, the bytes) checked against the aside tool's own code.
 ⛔ **A FENCE EVENT, DECLARED (the hand's report, bus offset 117,134,148):** for the BASE of that first drive the hand staged tree 143296d6
 WHOLE on the run box, under `~/bench-dry/`, from 12:32:45 to about 12:47:40 PST: 62 files, 46 of them withheld-shaped by
 `studio_export.sh`'s needle (23 under B/withheld, 22 under G/withheld, and withheld/ambiguities.json; the lead's count by `git ls-tree`
@@ -307,18 +314,18 @@ withheld byte reaches the Studio. Every fence denies `~/bench-dry/`; no cell ran
 touched; item 6's census (12:38–12:44 PST) read CLEAN with it present, as the deny predicts. It was removed, and a census of the hand's
 run-box dirs reads 0 withheld-shaped names. The stage tool and the wrapper's refusal are the guard against a repeat.
 ⚖️ **DECLARED under §N0 row 4 (ii)(d):** these are the release's only differences from the candidate (`git diff --name-status 7d4d8507
-beec4b43`: seven files added, `dry_phase2_v3.sh` modified). None is on a cell's run path: the canary is the probe behind the supervisor's
+4e76cc3a`: eight files added, `dry_phase2_v3.sh` modified). None is on a cell's run path: the canary is the probe behind the supervisor's
 HEALTHY gate (item 8), the wrapper, reader and stage tool are item 3's instruments, and the dry drive fires no model.
-**THE RELEASE EXPORT: saltbench-systems beec4b43**, cut to the run box by `studio_export.sh` under its own destination
-(`saltbench-systems-v3-export-beec4b43`): 404 files, listing sha256/16 c422935ba3158e0d, withheld-shaped names 0 on both sides, required
+**THE RELEASE EXPORT: saltbench-systems 4e76cc3a**, cut to the run box by `studio_export.sh` under its own destination
+(`saltbench-systems-v3-export-4e76cc3a`): 405 files, listing sha256/16 5db6c90c225b0cf1, withheld-shaped names 0 on both sides, required
 ancestors 5 of 5 (block digest 6b3de761118f9f42, from saltbench origin/main 858e33e1, which was origin/main at the cut), Verus (sha256/16
 7a7b319b170692d3) and the cargo root (633 files) equal on the host. Read back at the host by `git hash-object` over every file but the two
-markers: EXPORTED-FROM.sha is beec4b43, and all 404 files equal the commit's blobs (a control with one altered blob reads DIFFER). All
+markers: EXPORTED-FROM.sha is 4e76cc3a, and all 405 files equal the commit's blobs (a control with one altered blob reads DIFFER). All
 eight task-tree hashes equal §N0 row 4 (i), unchanged from 0c908919. Against the 0c908919 export on the same host, by blob, the two
-differ at exactly the five files of the fourth difference, the five that `git diff --name-only 0c908919 beec4b43` names; none is a task
-file, the launcher, the fence renderer, the canary or a scorer. ⇒ Items 5 to 8, measured at 0c908919 and its export, stand at beec4b43 BY
-CITATION. The 0c908919 export stays on the run box, untouched, as the export items 6 to 8 were measured on. A first cut, 87406716 (before
-MED-1 and the stub cure), is SUPERSEDED; nothing fired on it.
+differ at exactly the six files of the fourth difference, the six that `git diff --name-only 0c908919 4e76cc3a` names; none is a task
+file, the launcher, the fence renderer, the canary or a scorer. ⇒ Items 5 to 8, measured at 0c908919 and its export, stand at 4e76cc3a BY
+CITATION. The 0c908919 export stays on the run box, untouched, as the export items 6 to 8 were measured on. Two cuts are SUPERSEDED, with
+no cell fired on either: 87406716 (before MED-1 and the stub cure), and beec4b43 (404 files; item 3's 0-of-3 drive above, dry, ran on it).
 **§N3 receipts so far:**
 1. MET (the hand, a non-builder of the B/ suites, 2026-11-30): Liveness's B/ at 63999b26 (tree 53be4d0c), in NC §C3 item 1's form. Verus on
    the reference: 89 verified, 0 errors. The reference passes TESTS 16/16 with REGRESSIONS 0/11 and CLAUSE_TESTS 0/5; each of the five clause
