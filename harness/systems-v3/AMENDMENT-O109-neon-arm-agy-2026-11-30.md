@@ -243,3 +243,35 @@ sentence, and any claim about the method, is the Captain's.
 ## §N9 · WHEN IT BINDS
 From a non-author signature recorded at this file's blob. No cell fires before the release addendum (the header). §N7's defaults stand until
 an addendum written before the first Neon cell changes one.
+
+---
+# ⚖️ ADDENDUM 1 (2026-11-30, bench) — RELEASE, ⛔ DRAFT: NOT A RELEASE UNTIL §N3 ITEMS 1, 3, 4 AND 6–9 ARE MET. APPENDED; §N0–§N9 unchanged.
+**Signature.** gemini's non-author read of this file, CONCUR at blob 4532aac957e2 (bus offset 116,765,430), its LOWs taken, then its delta
+read, CONCUR at blob 4f392bd86793 (bus offset 116,796,560): the blob merged to `main` (6acbe0bc). The reader is the arm's hand, and said so:
+on §N0 row 1 it matched a citation to its own test record.
+**Two corrections from the delta read, carried here and not edited into the signed text:**
+- §N3 item 4 (LOW-D1): "81792dbe, its parent" is wrong. 4dcef074's parent is cc498e7d; 4dcef074 descends from 81792dbe by three commits
+  (9177a7ab, cc498e7d, 4dcef074), and its R2 refusal is at line 285 (line 280 at 81792dbe).
+- §N3 item 3 (NIT-D1): NTT's card also carries a statement section (line 117 at 88b63df9). The render check covers all three trees.
+**The precondition of §N0 row 4 (ii)(a): MET.** `AMENDMENT-agy-turnloop-probe-wait-2026-11-29.md`, signed by the helm at blob b5d19ad1ff08
+(bus offset 116,809,104), is on `main` at eb80bb2c.
+**The export CANDIDATE (not a release): saltbench-systems 63999b26** = 378d9339, a merge of 4dcef074 (no conflict, disjoint files), and
+Liveness overlaid from 8f69472c. All eight task-tree hashes equal §N0 row 4 (i) (`git write-tree --prefix` in the candidate's index). It
+differs from 88b63df9 in Liveness's card.md and B/interface.rs and in 12 harness files: 378d9339's 11 (agy_battery_cell.sh,
+agy_cell_copy_v3.py, agy_cell_live_v3.sh, agy_fault_gate_v3.py, agy_launch_v3.sh, agy_turnloop_v3.py, agy_wave_v3.sh, dry_phase2_v3.sh,
+fire_agy_v3.sh, gemini_drive_v3.sh, selftest_all_v3.sh) and 4dcef074's gemini_canary_wave_v1.sh.
+⚖️ **DECLARED under §N0 row 4 (ii)(d):** besides the turn loop and the probe end, 378d9339 carries NCA ADDENDUM 5 §A5.5's queued items,
+each read by kent: the copy tool reads `end-2`'s class, a live process naming a cell refuses its copy and any phase N ≥ 2 fire, and the
+client runs in its own process group, which ends with the phase. No Neon cell is a copy, so the copy tool's change reaches none of them;
+the live-process guard and the group end reach every one. Item 4's supervisor change lands on 4dcef074's line, and the release names its
+head.
+**§N3 receipts so far:**
+1. OPEN: asked of the hand, a non-builder of the B/ suites, on 2026-11-30.
+2. MET BY CITATION: `git diff --name-only 88b63df9 63999b26` names no referee, scorer, builder or renderer file, so NCA ADDENDUM 1 item 2's
+   drive stands for the eight; Liveness's changed B/interface.rs is item 1's.
+3. OPEN (the run box).
+4. OPEN: the hand builds it on 4dcef074.
+5. MET at 63999b26: `check_withheld_leak_v3.py --tasks <candidate>/tasks/systems-v3` reads CLEAN, 343 identifiers in 13 tasks, every
+   positive control fired, 1,372 view reads, 0 in any view (NCA's count at aa071afc); its `--selftest` reads rc 0.
+6–9. OPEN (the run box).
+**Not a release.** No Neon cell, baseline, battery turn or canary turn fires on this addendum.
