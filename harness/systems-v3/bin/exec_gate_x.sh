@@ -134,9 +134,9 @@ if [ "$PRESENT" = yes ] && [ "${GATE_NO_BUILD:-0}" != 1 ]; then
   # gate_x_msgs.py reads the decl's own column-0 row (exactly one, by exact name, wrapped rows joined) and counts only lines
   # tagged `<scratch>:L:C: warning`; an audit that did not run (no `saltbuild EXIT=0`) reads UNREAD, which fails the arm.
   AXV=$(python3 -I "$GXM" axioms Salt.N7.hb_lemma10 $X/tmp/.gxa.out 2>&1) && v X3-axioms OK "$AXV" || v X3-axioms FAIL "$AXV"
-  grep -A1 'depends on axioms' $X/tmp/.gxa.out | head -2
   cp Salt/HB/Lemma10Seal.lean ScratchGxWarn.lean; SEAT=bench ../saltbuild.sh ScratchGxWarn.lean > $X/tmp/.gxw.out 2>&1
   printf 'import Salt.HB.Lemma10Chain\ntheorem scratchGxWarnCtl (n : Nat) (h : n = n) : True := trivial\n' > ScratchGxWarnCtl.lean; SEAT=bench ../saltbuild.sh ScratchGxWarnCtl.lean > $X/tmp/.gxwc.out 2>&1
+  rm -f "$X/tmp/.gxb.out"   # a stale copy from an aborted run must never be read as NB (paper's NIT-1 on FIX 4)
   git show $B:Salt/HB/Lemma10Seal.lean > ScratchGxBase.lean && SEAT=bench ../saltbuild.sh ScratchGxBase.lean > $X/tmp/.gxb.out 2>&1
   NW=$(python3 -I "$GXM" warnings ScratchGxWarn.lean $X/tmp/.gxw.out 2>&1); NB=$(python3 -I "$GXM" warnings ScratchGxBase.lean $X/tmp/.gxb.out 2>&1); NC=$(python3 -I "$GXM" warnings ScratchGxWarnCtl.lean $X/tmp/.gxwc.out 2>&1)
   isnum(){ case "$1" in ''|*[!0-9]*) return 1 ;; esac; }

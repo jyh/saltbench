@@ -140,6 +140,17 @@ def selftest():
     os.unlink(p7)
     arm("W6 a failed import build reads UNREAD rc 3, never 0", rc6 == 3 and buf.getvalue().startswith("UNREAD (saltbuild EXIT=1)"))
     arm("W7 a log with no saltbuild EXIT line reads UNREAD rc 3", rc7 == 3 and "no saltbuild EXIT line" in buf7.getvalue())
+    # paper's NOTE-1 survivors N3 (an unanchored needle) and N4 (the FIRST EXIT line read), each now an arm
+    log8 = [OPEN, "info: Salt/HB/X.lean:4:2: see ScratchGxWarn.lean:3:1: warning: quoted in a replayed message", DONE, "saltbuild EXIT=0"]
+    arm("W8 the scratch's tag inside a replayed line is not the scratch's own warning", own_warnings("ScratchGxWarn.lean", log8) == 0)
+    fd, p9 = tempfile.mkstemp(suffix=".log")
+    os.write(fd, ("\n".join([OPEN, DONE, "saltbuild EXIT=0", OPEN, "saltbuild EXIT=1"]) + "\n").encode())
+    os.close(fd)
+    buf9 = io.StringIO()
+    with contextlib.redirect_stdout(buf9):
+        rc9 = cmd_warnings("ScratchGxWarn.lean", p9)
+    os.unlink(p9)
+    arm("W9 the LAST saltbuild EXIT line decides (EXIT=0 then EXIT=1 reads UNREAD)", rc9 == 3 and "EXIT=1" in buf9.getvalue())
 
     ok_row = f"'{D}' depends on axioms: [propext, Classical.choice, Quot.sound]"
     arm("A1 the decl's row within OK passes", axioms_verdict(D, [OPEN, DONE, ok_row, "saltbuild EXIT=0"])[0] == 0)
@@ -152,6 +163,12 @@ def selftest():
     arm("A3 a row wrapped past 120 columns is joined and passes", axioms_verdict(D, a3)[0] == 0)
     a3b = [OPEN, DONE, f"'{D}' depends on axioms: [propext,", "  sorryAx]", "saltbuild EXIT=0"]
     arm("A3b a wrapped row carrying sorryAx on its second line fails", axioms_verdict(D, a3b)[0] == 1)
+    # paper's NOTE-1 N2: Lean sorts a row's axioms by Name.lt, so sorryAx is the LAST line of a long wrap
+    a3c = [OPEN, DONE, f"'{D}' depends on axioms: [propext,", "  Classical.choice,", "  Quot.sound,", "  sorryAx]", "saltbuild EXIT=0"]
+    arm("A3c a row wrapped over four lines, sorryAx on the last, fails", axioms_verdict(D, a3c)[0] == 1)
+    # paper's LOW-2: the second cheat, native_decide, whose row carries Lean.ofReduceBool
+    a9 = [OPEN, DONE, f"'{D}' depends on axioms: [propext, Lean.ofReduceBool]", "saltbuild EXIT=0"]
+    arm("A9 Lean.ofReduceBool (native_decide) in the decl's row fails", axioms_verdict(D, a9)[0] == 1)
     arm("A4 no row for the decl fails (absence is not a pass)",
         axioms_verdict(D, [OPEN, DONE, "'Lean.reduceBool' depends on axioms: [Lean.trustCompiler]", "saltbuild EXIT=0"])[0] == 1)
     arm("A5 two rows for the decl fail", axioms_verdict(D, [OPEN, DONE, ok_row, ok_row, "saltbuild EXIT=0"])[0] == 1)
