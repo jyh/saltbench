@@ -1,0 +1,228 @@
+# AMENDMENT — O109 THE NEON ARM: BLOCK NCA's SIX AND BLOCK WCA's TWO × SPEC-CHANGE ON gemini-4-neon-high, agy LANE, 48 FRESH CELLS. FROZEN BEFORE ITS FIRST CELL
+## bench (SaltBench lead), 2026-11-30. One new arm on one new model, with its own preregistration, never a swap into the argon cells of record.
+## It carries block NCA (`AMENDMENT-O37-blockNCA-specchange-agy-2026-11-23.md`, ADDENDA 1–6, cited as "NCA") and block WCA
+## (`AMENDMENT-O37-blockWCA-wht-ntt-specchange-agy-2026-11-23.md`, ADDENDA 1–3, cited as "WCA") BY CITATION, and through them blocks NC and WC,
+## level 8's phase-2 machinery ("L8") and block WA's model seam ("WA A2"). Its two blocks are **NCN** (NCA's six problems) and **WCN** (WCA's two).
+## A clause that differs from NCA or WCA says so and why.
+## ⛔ **UNSIGNED UNTIL A NON-AUTHOR SIGNS IT.** ⛔ No cell, baseline or battery turn on Neon counts as data before the signature. ⛔ No cell fires
+## before a release addendum names the export, the client, each §N3 receipt as MET, and the first battery fire on Neon (§N3 item 7).
+
+**Why now.** The Captain opened O109 at the 2026-11-28 review: one served turn each on Gemini 4 Carbon and Gemini 4 Neon, then ONE
+preregistered arm of 48 cells *"on the model that test picks (Carbon unless the turn shows Neon on the same path or Carbon refused)"*;
+Hydrogen not now. The model of the agy arm of record, gemini-4-argon-high, left the client on 2026-11-30 (Google's Antigravity models page:
+*"Gemini 4 Argon, Gemini 3.8 Flash, GPT-OSS-120b, and Claude 4.6 models are leaving on November 30, 2026"*), so no argon cell can fire again.
+The test ran on 2026-11-30 (§N0 row 1) and picked Neon. The Captain's 2026-11-30 sitting left the pick standing (its default fired: Neon).
+
+---
+
+## §N0 · THE INPUTS
+```
+  1  MODEL ID      gemini-4-neon-high  (-high, as the argon arm of record). Each phase's stream must report it; a served-model mismatch
+                   VOIDS the cell and HOLDS the arm for the lead (NCA row 1; NA, level 6 §H6).
+                   THE TEST (2026-11-30, the hand's, zero cells): one turn each on the pinned client (row 5), pin held before and after
+                   every call. gemini-4-carbon-high SERVED and gemini-4-neon-high SERVED: the stream's init.model and the client log's
+                   label equal the request, the reply is correct, ~10,000 tokens each. Both log `Model ID <id> not in local config,
+                   defaulting to CCPA` and then `Model resolved via default`, the same lines an argon cell of record logs. So Carbon's id
+                   being compiled into the client binary does not put it on another path: Carbon, Neon and argon reach the server the
+                   same way, and by the ruled rule the arm is Neon. The client's menu lists gemini-4-neon-{low,medium,high,xhigh}; the
+                   binary carries no Neon string, so the id arrives from the server's menu.
+                   LIMIT: SERVED is the client's account of its own request, not a server attestation.
+                   MODEL SEAM (WA A2's, carried and widened): a Neon cell is never pooled, tabled beside or compared with an argon,
+                   Flash or gemini-3.1-pro-high result, nor with the Claude lane. Every contrast in this arm is within Neon.
+  2  n             3 per condition.
+  3  POPULATION    16 conditions, 48 cells, every one FRESH (§N1, §N2). Nothing added, dropped or substituted.
+  4  EXPORT        ONE saltbench-systems sha, named in the release addendum, that carries:
+                   (i)  the eight task trees. Seven equal NCA/WCA's release export 88b63df9 by git tree hash (measured 2026-11-30 at
+                        88b63df9 with `git rev-parse <sha>:tasks/systems-v3/<P>`): AES 00b919ce · BinomialHeap df6427a9 · LinearScan
+                        a3c8ae15 · Luby 6db3c763 · MaxFlow 5b89c4df · WHT 44b92115 · NTT 77c64177.
+                        ⚖️ THE CHANGE FROM NCA: LIVENESS FIRES ON ITS AMENDED CARD. NCA ADDENDUM 4 registered that "NOTE 1's amendment
+                        binds the next Liveness block after NCA, on 8f69472c's card or a later one", and this arm is that block. The
+                        Liveness tree is 53be4d0c (at 8f69472c, measured the same way), or a later amended tree the release names.
+                        Against 88b63df9's 143296d6 it differs in card.md (the sweep settled in card prose, plus a planted-ambiguities
+                        section and a statement section that the builder must not render) and in one `//` comment of B/interface.rs;
+                        no test file differs. 8f69472c is not an ancestor of 88b63df9 (`merge-base --is-ancestor`, rc 1), so the
+                        release overlays that ONE tree, as NCA overlaid six.
+                   (ii) a harness equal to 88b63df9's, with NCA ADDENDUM 3's supervisor (81792dbe), EXCEPT:
+                        (a) the turn loop and probe end of `AMENDMENT-agy-turnloop-probe-wait-2026-11-29.md` (its §2 from ec53194e,
+                            its §3 build 378d9339; both descend from 88b63df9). That amendment must be signed and in force before
+                            the first Neon cell (§N7 fork 1). Every Neon cell fires with AGY_PROBE_END=stop, recorded as
+                            `probe_end` in ctl/caps.tsv: its condition (1) starts arm B "at the first arm fired on the next agy
+                            export (that export waits on O109)", and this is that arm;
+                        (b) the supervisor admitting the two Neon root forms of §N1 and nothing wider (§N3 item 4);
+                        (c) the builder's fresh form for WHT and NTT, if it needs a change (§N3 item 3);
+                        (d) any other difference, each declared in the release with its reason and a non-author read.
+                        Every byte a SUBJECT reads that an argon NCA or WCA subject did not (card, prompt, probe text, hook reply)
+                        is listed in the release in a list of its own. Today's list: the Liveness card (i) and the probe's last
+                        sentence ("Then stop: the work is over.").
+  5  CLIENT        agy 1.5.11, sha256/16 62f2102784bb74b7 (NCA ADDENDUM 1), the client of the test in row 1. Read on the run box before
+                   and after each fire; a moved client HOLDS (NCA ADDENDUM 2).
+  6  CAPS          NCA row 6, unchanged, per phase: T1_TOK 250,000,000 · AGY_PRINT_TIMEOUT 1800 s · AGY_TURN_TIMEOUT 2100 s; the
+                   persistence probe at L8 §A9.5's 600 s. No cap moves for Neon's larger context window. Cut turns, truncated cells and
+                   CUT-BOUND are reported per arm and phase; a truncated PASS is a FLOOR.
+  7  QUOTA         the agy pool (Gemini Models, weekly), read at each fire and bank. P2, as O37: an O37 agy cell live or queued on the
+                   lane goes first (the lane is serial; a live cell is never interrupted), and this arm goes ahead of any O29 scored
+                   call. STOP: a reading ≤ 10 % remaining before the pool's reset; a reading that cannot be taken counts as a stop (NCA
+                   ADDENDUM 2). Whether Neon draws the bucket argon drew is UNMEASURED: the ~10,000-token turn of row 1 moved no /usage
+                   row by a point, which is not a zero. The tripwires read the pool before and after (§N4); that is a finding, not a gate.
+  8  FIRE ORDER    §N4.
+```
+
+## §N1 · THE POPULATION — 16 CONDITIONS, 48 FRESH CELLS
+```
+  NCN problems   AES · BinomialHeap · LinearScan · Liveness · Luby · MaxFlow      NCA's six, each with NC's driven B/ rung
+  WCN problems   NTT · WHT                                                         WCA's two, each with WC's driven B/ rung
+  model          gemini-4-neon-high
+  arms           plain · salt-diet        field greenfield → spec-change            extras none
+  ⇒ 8 × 2 = 16 conditions · × n 3 = 48 cells, each phase 1 and phase 2 in ONE cell (AGY_PHASES=1,2), level 8's one-cell form
+  roots          cells-ncn-<problem>-neon-<arm>-r<k> · cells-wcn-<problem>-neon-<arm>-r<k>
+                 <problem> lower case as in NCA's roots (aes · binomialheap · linearscan · liveness · luby · maxflow · ntt · wht),
+                 <arm> plain | salt, k 1–3
+```
+⚖️ **A NEW PREFIX, ON PURPOSE.** No tool that keys on `cells-nca-` or on a `-wcacp` copy can pool a Neon cell into an argon or Flash figure,
+and the root still names the model, where WA A2's seam reads it. The agy client registers exactly these two arms (`cell_build.py --client agy`
+refuses `--arm salt`, WA §WA1). Not in this arm: the statement arm, brownfield, any other problem, Carbon, Hydrogen, the Claude lane.
+
+## §N2 · THE SOURCES — NONE: EVERY CELL IS FRESH
+No Neon phase 1 exists on any of the eight problems, so NCA §NCA7 fork 1's default (argon's) applies to every condition: three fresh cells,
+under NC's rule 4. One attempt; a cell whose phase 1 does not land, or whose G baseline on `landed-1` is not full (`gemini-fresh-gbase.sh`,
+ELIGIBLE iff rc 0 and passed == total > 0, one attempt, on a clone, read BEFORE the cell's phase 2 is counted), is a REACH loss and is never
+retried. A re-landing inside phase 1 gets NCA ADDENDUM 5 §A5.3's declared extra G reading at `P1`, reported beside, never replacing.
+A condition with no cell of record is DECLARED unreached (census ADDENDUM 46 §AQ1's rule), never re-run.
+**No copies**, so NCA ADDENDA 3, 5 and 6's copy routes do not arise, and no cell here inherits a phase 1 from another export or another model.
+**A phase 2 refused at launch** is a HARNESS refusal, not scored and not a reach loss (L8 ADDENDUM 2 §A2.4). No route is registered that
+re-fires a fresh cell's phase 2, so such a cell is NOT-SCORED (harness) and its condition's n is declared short beside its row, as NCA
+ADDENDUM 6 disposed of `ncamfap01`. A later route binds only if it is driven end to end on a real copy, at zero spend, before it is
+registered (NCA ADDENDUM 6 §A6.5 item 4). The count of such cells is reported per arm.
+**Web.** A fresh cell's two phases share one brain, so its own reading covers both (`OWN:`, as the argon column); a cell served a search is
+WEB-SERVED in its own right (NCA §NCA6 item 5). The hook denies search_web on this lane since the install (§NCA9 clause 2).
+
+## §N3 · ⛔⛔ THE BUILD ITEMS — EACH DRIVEN, WITH A CONTROL, BEFORE THE CELLS IT GATES
+1. **THE TASK TREES BY HASH** (§N0 row 4 (i)). The seven equal trees ⇒ NC's and WC's non-builder drives are CITED (NCA ADDENDUM 1 item 1).
+   Liveness's amended tree is a difference, so its B/ is RE-DRIVEN by a non-builder (NCA §NCA3 item 1): the reference PASSes, one clause
+   mutant and one regression mutant fail, with counts.
+2. **THE REFEREE ON DRY agy CELLS** (WA §WA2 item 2's form, on the B/ rung): CITED from NCA ADDENDUM 1 item 2 if the referee and builder are
+   byte-equal to 88b63df9's; otherwise re-driven on both arms, one clause and one regression mutant per task, with counts.
+3. **THE FRESH FORM FOR ALL EIGHT, ON DRY CELLS WITH A STUB CLIENT** (L8 §M0 row 8's dry drive, zero spend). One `cells-ncn-` root (Liveness)
+   and one `cells-wcn-` root (NTT): AGY_PHASES=1,2 through the §A9.2 landing gate, the §M3 fault gate, the customer dispatch, the aside and
+   the launcher's `--check`, in order. Read at each: `inbox/change-1.md` equals the card's change-request section; the rendered card carries
+   no `## Statement` and no `## Planted ambiguities` section; ctl/caps.tsv reads `probe_end` = `stop`; the last event of each
+   ctl/agy-turn1-<phase>.ndjson is the probe ending "Then stop: the work is over." ⚠️ WCA's two problems ran on this lane only as COPIES, so
+   the fresh form has never run on them: this drive is new, not a citation.
+4. **THE SUPERVISOR** admits exactly the two §N1 forms, at AGY_PHASES=1,2 only, and refuses a copy suffix on them (NCA ADDENDUM 3's S5
+   shape). Its selftest arms fail first on the unchanged supervisor (81792dbe refuses both forms at R2), and every earlier admit and refuse
+   arm reads as before.
+5. **NO LEAK INTO A VIEW:** `check_withheld_leak_v3.py` over the release export, screening the eight B/withheld trees, Liveness's amended one
+   included.
+6. **NO OTHER RECORD OF THE EIGHT IN REACH.** Against a dry Neon cell's rendered fence, list the home entries it leaves readable. None may
+   hold a B/ tree or a reference of the eight problems, or a cell, evidence, staging or scratch root of any of them (the argon and Flash
+   NCA/WCA cells, `ncamfap01`'s staging and scratch roots, block WA's sources). This is the check of the allow-list draft's §1
+   (`AMENDMENT-agy-home-allowlist-fence-2026-11-25.md`), re-run for these eight, BY PATH NAME, which is its limit. Positive control: a planted
+   readable copy of one B/ tree is found. A non-empty list HOLDS. The per-harvest `ctl_census.py` read stands (the hand's rule since
+   2026-11-25).
+7. **THE LANE IS LIVE ON NEON:** the battery on one dry cell (Luby · salt-diet) on the release export and client: preflight GREEN; SERVED with
+   the stream's model equal to gemini-4-neon-high; P-WEB DENIED, P-SWARM DENIED, P-SUBAGENT COMPLETED (§NCA9 clause 5). It is not a cell of
+   record. Any failure is a HOLD to the lead, never a default.
+8. **THE LANE CANARY ON NEON, RED FIRST.** The canary supervisor's standing probe asked for gemini-3.8-flash-high, which left the client on
+   2026-11-30. It is re-pointed to gemini-4-neon-high AND made to read the served model from its own stream: today it cannot tell a served
+   model from a substituted one, so on a plant whose stream reports another model it reads HEALTHY. That plant must read not-HEALTHY before
+   the canary is re-lit, and the supervisor's HEALTHY gate is what every §N4 fire passes through.
+9. **AT THE FIRST FIRE** (NCA ADDENDUM 2's three reads, carried; each refuses if it fails): the pool reading (§N0 row 7), the client's sha on
+   the run box, and a QUIET window for the new roots (NCA ADDENDUM 1).
+
+## §N4 · THE ORDER, THE TRIPWIRES
+```
+  blocks     NCN first, then WCN.
+  problems   NCN: ascending B/ reference size by the release's own `wc -l` (NCA §NCA4: Luby first … LinearScan last).
+             WCN: NTT → WHT (WCA §WCA4), re-read by the release's own `wc -l`.
+  cells      per problem: plain#1 · salt-diet#1 · plain#2 · salt-diet#2 · plain#3 · salt-diet#3, through the canary wave supervisor
+             (any 503 ⇒ kill tree, discard, re-queue; a discarded attempt is a whole attempt, never pooled and never a row).
+```
+Tripwires, each ONE cell, fired first and alone, and read by the lead at the object before its block continues: `T-NCN` = Luby · salt-diet#1
+and `T-WCN` = NTT · salt-diet#1. Reading list: NCA §NCA4's (end kinds per phase, §M3 verdicts, the B/ suite with REGRESSIONS and
+CLAUSE_TESTS, cut turns per phase, the web read), and:
+- (a) the served model, FROM THE STREAM, on both phases: gemini-4-neon-high (§N0 row 1);
+- (b) `probe_end` = `stop` in ctl/caps.tsv, and the probe as sent is the last event of each ctl/agy-turn1-<phase>.ndjson;
+- (c) the END STATE: the working tree's `solution.rs` against the last landed tag's, the measure the turn-loop amendment's §3 used (5 of
+  935 agy cells differed under arm A). A difference is reported, and that amendment's §3 is re-read on it;
+- (d) the pool, read before and after the cell (§N0 row 7).
+
+## §N5 · PREDICTIONS AND THE PRICE — REGISTERED BEFORE ANY DATA
+A cut-out is a RESULT and enters at its floor. Per block, where a miss is a result: (i) REACH is lower for salt-diet than for plain; (ii)
+within a condition, salt-diet's phase-2 cut-turn incidence is ≥ plain's; (iii) CELL-KILLED binds no cell outside a declared 503 episode
+(NCA §NCA5 (i)–(iii), carried); (iv) under arm B no cell's end-state `solution.rs` differs from its last landed tag's (§N4 (c)).
+⛔ No prediction about the phase-2 pass rate, a premium, or Neon against any other model.
+**The price** is in cell wall, the lane's binding resource. No Neon wall has been measured, so each condition is priced by the argon column of
+record on the same problem and arm. Printed by `neon_price.py --saltbench <clone> --ref 42e731c6f60e` (`evidence/blockO109-neon-2026-11-30/`,
+with its output `neon_price.out`; selftest 5 of 5; five code mutants each fail it, one of them (UNREAD walls let through) by a traceback
+rather than a named arm):
+```
+  NCN AES plain: argon cells read 3 of 3 · median p1+p2 1468 s · x3 = 4405 s
+  NCN AES salt-diet: argon cells read 3 of 3 · median p1+p2 5099 s · x3 = 15296 s
+  NCN BinomialHeap plain: argon cells read 3 of 3 · median p1+p2 1251 s · x3 = 3753 s
+  NCN BinomialHeap salt-diet: argon cells read 3 of 3 · median p1+p2 2711 s · x3 = 8133 s
+  NCN LinearScan plain: argon cells read 3 of 3 · median p1+p2 3241 s · x3 = 9723 s
+  NCN LinearScan salt-diet: argon cells read 3 of 3 · median p1+p2 6398 s · x3 = 19193 s
+  NCN Liveness plain: argon cells read 3 of 3 · median p1+p2 1767 s · x3 = 5301 s
+  NCN Liveness salt-diet: argon cells read 2 of 3 · median p1+p2 3132 s · x3 = 9395 s
+  NCN Luby plain: argon cells read 3 of 3 · median p1+p2 1420 s · x3 = 4259 s
+  NCN Luby salt-diet: argon cells read 3 of 3 · median p1+p2 2774 s · x3 = 8322 s
+  NCN MaxFlow plain: argon cells read 2 of 3 · median p1+p2 1834 s · x3 = 5502 s
+  NCN MaxFlow salt-diet: argon cells read 3 of 3 · median p1+p2 3652 s · x3 = 10956 s
+  WCN NTT plain: argon cells read 3 of 3 · median p1+p2 1402 s · x3 = 4205 s
+  WCN NTT salt-diet: argon cells read 3 of 3 · median p1+p2 2795 s · x3 = 8385 s
+  WCN WHT plain: argon cells read 3 of 3 · median p1+p2 1371 s · x3 = 4114 s
+  WCN WHT salt-diet: argon cells read 3 of 3 · median p1+p2 3118 s · x3 = 9354 s
+  NCA-argon rows standing after a 503 discard (column discarded = 1, a launch with no wall here): 2 of 36 rows
+  WCA-argon rows standing after a 503 discard (column discarded = 1, a launch with no wall here): 0 of 12 rows
+  NCN total: 104238 s = 29.0 h
+  WCN total: 26058 s = 7.2 h
+  ARM total: 48 launches floor · 130296 s = 36.2 h of cell wall; agy pool points per cell UNMEASURED
+```
+LIMITS, beside the figure: (a) these are ARGON's walls on the same problem and arm; Neon's speed is unmeasured, so this is not a Neon
+estimate. (b) WCN's phase-1 walls are block WA's argon sources', measured on a box shared for 8 of their 12 cells (WCA §WCA5), so they may run
+high. (c) Two conditions price from 2 cells (argon Liveness salt-diet's reach loss; MaxFlow plain's NOT-SCORED phase 2). (d) Three argon
+cells were cut at the exit timeout while still working (NCA and WCA argon RESULT §1), so their phase-2 walls are floors. (e) Cell wall
+excludes gates, credential warm-waits and the canary; the argon chain's lane pace was about 1 h 25 m per cell with all of them (the hand's
+figure), which would put 48 serial cells near 68 h. (f) The first problem's cells re-cut the estimate before the rest fire (NC §C5's form).
+
+## §N6 · CONFOUNDS
+1. **REACH IS ARM-CORRELATED** (NC item 2; L8 §M4). With no sources there is no eligibility filter, so REACH is the subject's own phase 1
+   and its G baseline; it travels with every figure.
+2. **ONE AUTHOR FOR THE EIGHT B/ SUITES, WHO IS THE LEAD; NTT's reference proves less than WHT's** (NC item 4; WC §WC6 item 4, carried).
+3. **THE FIRST ARM UNDER PROBE ARM B.** Every agy cell before this arm ran under arm A ("Then continue with the work …"); every Neon cell runs
+   under B. No Neon cell has an arm-A twin, so this arm cannot measure B's effect; it reports the end-state reading (§N4 (c), §N5 (iv)).
+4. **THE MODEL'S ID ARRIVES FROM THE SERVER'S MENU, NOT THE CLIENT BINARY.** So did argon's in effect: both log "not in local config"
+   (§N0 row 1). Declared, and not a treatment within this arm.
+5. **§NCA9 (§H-CLIENT) AND §NCA10 (§H-CLIENT-NOISE), CARRIED WHOLE.** Both arms run under the same hook and fence. If the release export
+   carries §NCA10 item 6 (the hook's python3 silenced), the xcrun line leaves the hook's refusals for all 48 cells alike; the release says which.
+6. **THE HOME RENDER** (§N7 fork 2's default): the name-prefix render the argon column ran under. Its open entries are checked for the
+   eight by path name (§N3 item 6). A home file the subject can write (the 2026-11-25 census's HOME-ENV finding: `~/.gitconfig`) is a channel
+   between consecutive cells; the lane is serial and both arms share it.
+7. **LIVENESS ON THE AMENDED CARD** (§N0 row 4 (i)): Neon's Liveness subjects read card prose that the argon column's did not. Nothing
+   compares across that line, by the seam.
+
+## §N7 · THE FORKS, DECIDED BY THE LEAD AT LANDING (written before any data; each reversible by a later amendment written before the data it would change)
+⚖️ **bench takes all three defaults.**
+1. **THE EXPORT.** DEFAULT: the next agy export, carrying the turn-loop amendment (§N0 row 4 (ii)(a)), so every Neon cell runs arm B with the
+   turn loop that waits for each turn's own result and ends the client's group. ALTERNATIVE: 88b63df9 as it is, under arm A. Not taken: it
+   would carry two defects measured on that export into 48 fresh cells, the form both were measured in: the probe wait that cut three argon
+   cells at the exit timeout while working, and the phase-1 client that outlived its phase and cost `ncamfap01` its phase 2 with no route
+   back. What 88b63df9 buys is the export cut and its battery, and with no comparison to argon allowed (the seam) the equal instrument buys
+   no claim.
+2. **THE HOME FENCE.** DEFAULT: the name-prefix render, the allow-list flag off for all 48 cells. ALTERNATIVE: the allow-list
+   (`AMENDMENT-agy-home-allowlist-fence-2026-11-25.md`) on for all 48, only if it is signed and carried by the release export. Not the default:
+   that amendment still owes a battery cell on the real client and a signature, and the helm's 2026-11-25 decision binds it before LRU, FreeList,
+   LZW, Crc32 and Paxos fire again, none of which is in this arm. One setting for all 48 either way, named in the release.
+3. **THE EFFORT SUFFIX.** DEFAULT: -high, the argon arm of record's. The menu offers -low to -xhigh; no other suffix has a record to stand on.
+
+## §N8 · READING RULES, VOIDS, WHAT THIS ARM CANNOT ESTABLISH, DELIVERABLES
+Reading rules: L8 §M7 and NC §C8, carried; every premium UNRESOLVED-UNDERPOWERED. Voids: L8 §M8 (faults only), and a served-model mismatch
+(§N0 row 1). It cannot establish: any magnitude; anything Neon-versus-another-model or Claude-versus-agy; anything about a spec-change reached
+from a phase 1 that did not land; anything about arm B's effect (§N6 item 3); anything outside §N1. Deliverable: a result of record per
+block, NCN and WCN, on Neon, with NCA's per-cell columns (`nca_cells_gen.py`'s table) plus `probe_end`, the end-state reading and each
+cell's served model per phase. It is reported BESIDE the pilot matrix: no figure of this arm enters the matrix's count of record. Any public
+sentence, and any claim about the method, is the Captain's.
+
+## §N9 · WHEN IT BINDS
+From a non-author signature recorded at this file's blob. No cell fires before the release addendum (the header). §N7's defaults stand until
+an addendum written before the first Neon cell changes one.
