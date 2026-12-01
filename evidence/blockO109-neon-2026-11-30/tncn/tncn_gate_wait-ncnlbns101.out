@@ -1,0 +1,11 @@
+== cells-ncn-luby-neon-salt-r1/ncnlbns101/ctl/fault-gate-1
+ncnlbns101	PASS	shell-ok+fence-ok
+phase	1
+row8	ncnlbns101	phase=1	made=28	succeeded=28	refused=0	sandbox_refused=0	failed_start=0	other_err=0	open=0	bad_lines=0	row=SHELL-OK
+fence_record	/Users/jyh/cells-ncn-luby-neon-salt-r1/_receipts/ncnlbns101.fence-1 sha256 6969b25eda9d5a258118e7b8a3704767b88fc22ef11e837862b268f522b7dd0b
+read_at	2026-12-01T01:06:05Z
+gate_sha256	e97debec078541c78aa8d66b026aa33a4657596294f584166e16e57d04805ae6
+fault-gate files found: 1
+== agy-widen-Luby.log: lines 3012..3020 (the change-request DISPATCH after phase 1 to the phase-2 FIRE), the wait line only (the log's token-fingerprint lines are not printed)
+4:2026-12-01T01:06:13Z widen-Luby the client does not consider a refresh due yet; waiting 1939s for its refresh window rather than launching into the last minutes of a token
+read at 2026-12-01T02:17:22Z

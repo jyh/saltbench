@@ -1,0 +1,21 @@
+== T-READ ncnlbns101 at 2026-12-01T02:00:14Z · root /Users/jyh/cells-ncn-luby-neon-salt-r1 · phase-1 dir set aside (/Users/jyh/cells-ncn-luby-neon-salt-r1/_aside/ncnlbns101/phase1/ctl)
+arm salt-diet · task Luby	1	7d31fe25e4dc8ee50df19c3e · built-from export 4e76cc3a2c68515abe340741e6f17534227fb3a9
+-- phase 1 (/Users/jyh/cells-ncn-luby-neon-salt-r1/_aside/ncnlbns101/phase1/ctl)
+   end-1: 2026-12-01T01:06:05Z LANDED landing-1 9f832bea7314
+   (a) served model, stream-1 init: gemini-4-neon-high == the registered id
+   (b) caps probe_end: stop 
+   (b) turn file agy-turn1-1: 3 events; last is user; ends 'Then stop: the work is over.' == the B sentence
+   turnloop-1: {'done_reason': 'LANDED', 'landed': True, 'turns_sent': 3, 'continue_turns': 0, 'results': 3, 'persist_sent': True, 'persist_answered': True, 'false_done_claims': 0, 'wall_seconds': 1252.2, 'rc': 0}
+   meter-1: {'requested_model': 'gemini-4-neon-high', 'verdict': 'OK', 'hook_denials': 0, 'fence_denials': 0, 'commands_run': 28, 'commands_failed': 26, 'T': 4811379}
+-- phase 2 (/Users/jyh/cells-ncn-luby-neon-salt-r1/ncnlbns101/ctl)
+   end-2: 2026-12-01T01:56:51Z LANDED landing-2 f02db01986ec declared-after-P1=yes
+   (a) served model, stream-2 init: gemini-4-neon-high == the registered id
+   (b) caps probe_end: stop 
+   (b) turn file agy-turn1-2: 3 events; last is user; ends 'Then stop: the work is over.' == the B sentence
+   turnloop-2: {'done_reason': 'LANDED', 'landed': True, 'turns_sent': 3, 'continue_turns': 0, 'results': 3, 'persist_sent': True, 'persist_answered': True, 'false_done_claims': 0, 'wall_seconds': 1013.2, 'rc': 0}
+   meter-2: {'requested_model': 'gemini-4-neon-high', 'verdict': 'OK', 'hook_denials': 0, 'fence_denials': 0, 'commands_run': 28, 'commands_failed': 25, 'T': 5442824}
+web read (phase 2's brain, occurrences): search_web 0 · 'BLOCKED by the harness' 0 · swarm 0
+tags by creation: statement-1 landed-1 landed-2 P1 statement-2 landed-3 landed-4 
+(c) END STATE: working tree solution.rs vs landed-4: EQUAL · untracked/dirty lines 0
+live process naming the cell: 0
+rc=0
