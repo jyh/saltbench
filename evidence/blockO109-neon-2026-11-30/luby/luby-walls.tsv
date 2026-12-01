@@ -1,0 +1,6 @@
+c1	fire=02:13:25Z	end=03:06:39Z	wall_s=3194	cred_waits_s=1179=1179	wall_minus_waits_s=2015
+c2	fire=03:06:42Z	end=04:04:59Z	wall_s=3497	cred_waits_s=1340=1340	wall_minus_waits_s=2157
+c3	fire=04:05:02Z	end=05:45:31Z	wall_s=6029	cred_waits_s=1197+1825=3022	wall_minus_waits_s=3007
+c4	fire=05:45:35Z	end=06:46:49Z	wall_s=3674	cred_waits_s=1884=1884	wall_minus_waits_s=1790
+c5	fire=06:46:52Z	end=08:31:19Z	wall_s=6267	cred_waits_s=1559+1825=3384	wall_minus_waits_s=2883
+ALL	wall_s=22661	cred_waits_s=10809	share=0.477	waits_counted=7

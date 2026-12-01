@@ -26,7 +26,8 @@ directory. Each input, how it is made, and what it does not see:
 - **phase-1 web census (2026-12-01)** — `p1-web-2026-12-01/`: `p1web.sh` runs the same census, unchanged, twice on the run box, over
   the table's own farm (its transcript counts EQUAL `web_transcripts.tsv`) and over one link per cell to its set-aside phase-1 dir;
   `p1web_convs.sh` lists each farm's conversation ids. `p1_vs_table.py` joins them to `cells.tsv` by standing root and checks the
-  counts and that no phase-1 conversation is a phase-2 one (rc 0; `p1_vs_table.out`); `--plants` drives five planted inputs, each of
+  counts and that no phase-1 conversation is a phase-2 one, except in a cell whose phase 2 was refused at launch (DECLARED, one:
+  `ncamfap01`) (rc 0; `p1_vs_table.out`); `--plants` drives five planted inputs, each of
   which fails it (`p1_vs_table-plants.out`). Its inputs `cells96.txt` and `published_web_transcripts.tsv` (= `web_transcripts.tsv`) sit beside it.
 - **`cells.tsv`** — the per-cell table of record, `nca_result_gen.py --write`; `--check` asserts it equals the table printed now, and that
   each RESULT file and this README carry every figure line of their own.

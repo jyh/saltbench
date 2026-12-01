@@ -116,3 +116,10 @@ own brain is phase 1's and the table's census read it; and `ncamfap01` (r1), who
 its phase-1 client's, which outlived its phase (ADDENDUM 6; one conversation appears in both reads, DECLARED). So "Every cell read CLEAN"
 holds on every phase each cell ran. Found by the lead reading the Neon arm's tripwire (O109 ADDENDUM 2, which corrects the same sentence in
 that arm's registration), with kent's read of saltbench #500.
+
+### ERRATUM 2 (2026-12-01, bench) — one cell's phase-1 conversation IS among its phase-2 ones. No figure line, no state and no verdict changes.
+The erratum above says the phase-1 controls "show no cell's phase-1 conversation among its phase-2 ones", unqualified. `ncamfap01` (r1)
+shares one conversation id across the two reads: its phase 2 was refused at launch, so the brain left in it is its phase-1 client's, as
+that erratum's later sentence says. `p1_vs_table.py` excepts exactly a cell whose `end2` reads LAUNCH-REFUSED and prints it as DECLARED
+(`p1_vs_table.out`: "cells sharing an id across the phases 1 (DECLARED 1)"), and its PLANT 5 fails a shared id in a cell that ran phase
+2. So the sentence holds for every cell that ran phase 2. Found by kent's read of saltbench #500 (a LOW).

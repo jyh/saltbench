@@ -1,0 +1,6 @@
+R1 UNREAD reads as 0               rc=1 KILLED · FAIL arms 3
+R2 mean for median (walls)         rc=1 KILLED · FAIL arms 2
+R3 gap left out of the pace        rc=1 KILLED · FAIL arms 2
+R4 pool per cell over all cells    rc=1 KILLED · FAIL arms 1
+R5 a gap across chains counted     rc=1 KILLED · FAIL arms 2
+R6 WCN left out of projection A    rc=1 KILLED · FAIL arms 1

@@ -43,3 +43,20 @@ byte for byte, and each equals the figure posted with it. LIMIT: a reader can ch
 - The hand's: `ncn-harvest.sh` → `tncn-harvest.out` (the score from the release tree, the G baseline on landed-1, the at-P1 reading,
   the ctl census) and the score file `cells-ncn-luby-neon-salt-r1.p2.score.txt`; the pool before and after (`pool-before-tncn.out`,
   `pool-after-tncn.out`, percent REMAINING by the instrument's own header); the chain's `chain.log` and the supervisor's `ledger.tsv`.
+
+## `luby/` — Luby's other five Neon cells, the pause, and §N5 (f)'s re-cut (ADDENDUM 3, 2026-12-01)
+Every file is copied from where it was written; `SHA256-16.txt` lists each tracked file's sha256/16. Twelve receipts carry a path into
+the private harness tree or the release export, and each was derived ONCE through ADDENDUM 2's seven rules (the same rule file, stated
+in words above); `SUBSTITUTED.tsv` lists each one's sha256/16 as written beside the tracked copy's. The rest are byte for byte.
+- The hand's (copied from its receipt set, whose own hash list read 21 of 21 EQUAL when recomputed by the lead): the five score files
+  `cells-ncn-luby-neon-{plain-r1,plain-r2,plain-r3,salt-r2,salt-r3}.p2.score.txt`; `ncnluby-harvest-run.sh` → `ncnluby-harvest.out`
+  (score from the release tree, the G baseline on landed-1, the at-P1 reading, web per phase on both brains, the ctl census) and its
+  `ncnluby-harvest.rc`; the chain (`chain.log`, `CHAIN-END`, `NCN-luby.tsv`) and each cell's supervisor output (`c1.sup.out`..`c5.sup.out`);
+  `luby-walls.tsv` and `luby-credwait-lines.txt` (lane walls and credential-window waits); the pool before and after
+  (`pool-before-luby.out`, `pool-after-luby.out`) and `usage-at-dispatch-per-cell.txt`.
+- The six chain supervisors' ledgers, `ledgers/tncn-c1/ledger.tsv` and `ledgers/ncnluby-c1/ledger.tsv`..`ledgers/ncnluby-c5/ledger.tsv`:
+  the re-cut's lane input, kept in their chain directories because `neon_recut.py` keys each chain by its ledger's directory name
+  (kent's read of #502: flattened, the tool counted the gap between the two chains).
+- The lead's: `neon_luby_walls.sh` (read-only, run as a file on the run box) → `neon_luby_walls.tsv` (each cell's phase-1 and phase-2
+  turn-loop walls, phase 1 read where the aside set it); `../recut/neon_recut.py` over those → `neon_recut.out`, run as `recut.sh` from the
+  repo root (its output equals `neon_recut.out` byte for byte).
