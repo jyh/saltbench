@@ -54,6 +54,9 @@ in words above); `SUBSTITUTED.tsv` lists each one's sha256/16 as written beside 
   `ncnluby-harvest.rc`; the chain (`chain.log`, `CHAIN-END`, `NCN-luby.tsv`) and each cell's supervisor output (`c1.sup.out`..`c5.sup.out`);
   `luby-walls.tsv` and `luby-credwait-lines.txt` (lane walls and credential-window waits); the pool before and after
   (`pool-before-luby.out`, `pool-after-luby.out`) and `usage-at-dispatch-per-cell.txt`.
-- The six chain supervisors' ledgers (`ledger-tncn-c1.tsv`, `ledger-ncnluby-c1.tsv`..`ledger-ncnluby-c5.tsv`), the re-cut's lane input.
+- The six chain supervisors' ledgers, `ledgers/tncn-c1/ledger.tsv` and `ledgers/ncnluby-c1/ledger.tsv`..`ledgers/ncnluby-c5/ledger.tsv`:
+  the re-cut's lane input, kept in their chain directories because `neon_recut.py` keys each chain by its ledger's directory name
+  (kent's read of #502: flattened, the tool counted the gap between the two chains).
 - The lead's: `neon_luby_walls.sh` (read-only, run as a file on the run box) → `neon_luby_walls.tsv` (each cell's phase-1 and phase-2
-  turn-loop walls, phase 1 read where the aside set it); `../recut/neon_recut.py` over those → `neon_recut.out`.
+  turn-loop walls, phase 1 read where the aside set it); `../recut/neon_recut.py` over those → `neon_recut.out`, run as `recut.sh` from the
+  repo root (its output equals `neon_recut.out` byte for byte).

@@ -499,7 +499,8 @@ seven rules, listed in `SUBSTITUTED.tsv`).
 - The ctl census: 5 of 5 NONE-NAMED, ctl_named 0. The HOLD rule (NCA, bench) is not met.
 - With T-NCN (ADDENDUM 2): Luby is 6 of 6 LANDED PASS, G ELIGIBLE, web 0. ⛔ This is a reading of cells, not of the arms (§N8).
 **§N5 (f)'s RE-CUT**, printed by `recut/neon_recut.py` (written before the pause it serves; selftest 7 arms, six mutants each fail it) from
-the lead's walls (`neon_luby_walls.tsv`), the six supervisors' ledgers, the argon price (`neon_price.out`) and the pool:
+the lead's walls (`neon_luby_walls.tsv`), the six supervisors' ledgers (`ledgers/<chain>-c<N>/`; `recut.sh` is the invocation, and its
+output equals the block below byte for byte), the argon price (`neon_price.out`) and the pool:
 ```
 == the first problem (Luby), Neon, read from its own cells
   plain     Neon cells entering 3 of 3 (both walls numeric) · median p1+p2 1726 s · argon median 1420 s (3 of 3) · ratio 1.22
@@ -520,7 +521,8 @@ the lead's walls (`neon_luby_walls.tsv`), the six supervisors' ledgers, the argo
 - ⛔ **THE POOL RESET MID-CHAIN.** The weekly pool read 67 % remaining (reset 2026-12-03T07:03:46Z) before Luby and 100 % (reset
   2026-12-08T06:11:11Z) at c5's dispatch (`pool-before-luby.out`, `usage-at-dispatch-per-cell.txt`), so a difference across the reset is
   no price. The tool is given the only clean pair, c5's 100 → 99 (`pool-after-luby.out`): one cell, integer ends. The hand's per-cell
-  weekly rows sit beside it: c1 1, c2 0, c3 0, c5 1, c4 UNMEASURABLE (the five-hour window reset during it).
+  weekly rows sit beside it: c1 1, c2 0, c3 0, c5 1, c4 UNMEASURABLE (the weekly window itself reset during it: 66 % to 12-03 at
+  c4's dispatch, 100 % to 12-08 at c5's).
 - LIMITS, beside the figures: three cells per arm; A multiplies each remaining condition's argon price by its arm's Luby ratio, which is a Neon
   measurement of Luby only; B includes credential-window waits (0.477 of the Luby chain by the hand's figure, 7 waits) and the gates;
   the pool's per-cell figure carries ± 1 point. §N5's registered price (36.2 h of argon cell wall) stands as registered.
