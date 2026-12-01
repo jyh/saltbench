@@ -194,7 +194,8 @@ def table():
         cell = '%s/%s' % (sr, r['id'])
         r['p2_web_served'] = OWN_WEB.get(cell, 'UNREAD') if r['id'] not in ('UNREAD', 'NO-CELL', 'TWO-CELLS', 'NO-ROOT', 'TWO-ATTEMPTS') else r['id']
         sp = str(r['source'])
-        if sp == 'FRESH':   # a fresh cell's phase 1 is in its own brain, beside phase 2: its own reading covers both phases
+        if sp == 'FRESH':   # OWN: is the brain left in the cell, PHASE 2's: the aside moves phase 1's .agyhome to _aside/<id>/phase1/
+                            # (corrected 2026-12-01; phase 1's brains are read in p1-web-2026-12-01/, all CLEAN)
             r['lineage'], r['source_web_served'] = 'FRESH', 'OWN:' + r['p2_web_served']
         elif sp.startswith('/'):
             sroot, sid = sp.rstrip('/').split('/')[-2:]
@@ -432,7 +433,8 @@ sed "s|$F/||" web_census.raw > web_census.tsv"""
 
 
 def fetch_web(host):
-    """Phase-2 (copies) and both-phase (fresh) web reads: the TRACKED web_brain_census.py (block O37's 11-20 census, beside this dir)
+    """Phase-2 web reads, copies and fresh cells alike (corrected 2026-12-01: this said both-phase for fresh cells; the aside moves phase
+    1's .agyhome to _aside/<id>/phase1/, read in p1-web-2026-12-01/): the TRACKED web_brain_census.py (block O37's 11-20 census, beside this dir)
     run on HOST over a farm of symlinks to the standing roots in cell_facts.json; web_census.tsv (its output, paths root/id) and
     web_transcripts.tsv (brain transcripts per cell: a cell with none is UNMEASURED, never CLEAN) are written beside this file."""
     facts = json.load(open(os.path.join(HERE, 'cell_facts.json')))

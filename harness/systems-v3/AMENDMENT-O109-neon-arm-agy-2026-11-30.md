@@ -424,3 +424,62 @@ no cell fired on either: 87406716 (before MED-1 and the stub cure), and beec4b43
 the fire's own condition, which by §N3's words cannot be met before a fire. It binds from a non-author read and its merge. The first cell
 it admits is T-NCN (Luby · salt-diet#1), first and alone, after item 9. No other Neon cell fires until the lead has read T-NCN at the
 object by §N4's list.
+
+# ⚖️ ADDENDUM 2 (2026-12-01, bench) — T-NCN READ AT THE OBJECT; ITEM 9's THREE READINGS; TWO CORRECTIONS; THE BLOCK'S GO. APPENDED; §N0–§N9 and ADDENDUM 1 unchanged.
+Every receipt named here is in `evidence/blockO109-neon-2026-11-30/tncn/` (its `SHA256-16.txt` lists each file's sha256/16). Seven carry
+a private path (the harness tree, the lead's scratch dir) or the run box's host name, and each was derived once from its as-written
+bytes through a declared substitution before it was tracked (the rules stated in words in that directory's README; `SUBSTITUTED.tsv`
+gives each one's hash as written, the figure posted on the bus, beside the copy's); the rest are byte for byte.
+**Two corrections, carried here and not edited into the signed text or ADDENDUM 1:**
+- ADDENDUM 1, item 9 (iii) (paris's, bus offset 117,477,977): "a stop would lose that job's work" is wrong. A stop of that K1 costs a
+  re-fire, which is time, not work. The order the item states stood as merged: T-NCN waited for the job's `.done`.
+- §N2, **Web** ("A fresh cell's two phases share one brain, so its own reading covers both"): wrong on this lane. Before phase 2,
+  `agy_phase_aside_v3.py` moves phase 1's `.agyhome/` whole to `<root>/_aside/<id>/phase1/`, so phase 2 runs with a new brain, and a read
+  of `<root>/<id>/.agyhome/` covers phase 2 only. A Neon cell's web reading is therefore read on BOTH brains (`tncn_web_both.sh`; the
+  hand's harvest reads both from the next harvest on). The same sentence stood in the argon RESULT of record; it is corrected there in
+  the same change, with phase 1's brains of all 96 NCA/WCA rows read (`evidence/blockNCA-WCA-result-2026-11-24/p1-web-2026-12-01/`): every
+  cell's phase 1 agrees with its table state, and no state moves.
+**§N3 item 9, AT THE FIRST FIRE (each a refusal had it failed), read before T-NCN's chain started at 00:42:28Z on 2026-12-01:**
+(i) THE POOL (the hand's read, `pool-before-tncn.out`, 00:42:03Z): Gemini weekly 68 % REMAINING (the instrument's own header, "Weekly
+Limit Remaining"), reset 2026-12-03T07:03:46Z; five-hour 100 % remaining. Above §N0 row 7's stop. (ii) THE CLIENT: 1.5.11, sha256/16
+62f2102784bb74b7, item 7's, read by the lead's read-only tool (`item9_reads.sh`, which never invokes the client) and by the hand's pool
+read before and after. (iii) QUIET (`item9-FIRE-reads-2026-12-01T0038Z.out`, 00:38:47Z): no cell, client, wave, fire, Lean or kernel
+job; paris's D410 K1 (pid 86716) gone; the canary HEALTHY (pid 4411); the export marker 4e76cc3a. 5 of 5 PASS. LIMIT (kent's read of
+saltbench #500): that line's "client" is the Claude client only (`item9_reads.sh` matches `/claude`); an agy client is matched only
+through the drivers that launch it (the wave, the fire, the canary wave, the dry drive), so a bare agy process, such as one canary
+probe, is not. The chain's own quiet gate read QUIET again at 00:42:30Z, naming no agy cell or wave live (`chain.log`).
+**T-NCN (Luby · salt-diet#1, `cells-ncn-luby-neon-salt-r1/ncnlbns101`): the chain STARTED 00:42:28Z and the supervisor's FIRE is
+00:42:31Z; CHAIN-DONE rc 0 at 01:57:52Z, no 503, no discard (`chain.log`, `ledger.tsv`). §N4's reading list, read at the object by the lead (`TNCN-READ-ncnlbns101-2026-12-01T0200Z.out`,
+`tread_ncn.sh`; its control on argon `ncaaeap01` reads argon's model and arm A's probe, and its positive control on a synthetic Neon cell
+reads a planted end-state difference) and by the hand (`tncn-harvest.out`):**
+- end kinds: phase 1 LANDED, phase 2 LANDED (`declared-after-P1=yes`).
+- (a) the served model FROM THE STREAM, each phase: `gemini-4-neon-high` = §N0 row 1's id. The meter's requested_model agrees.
+- (b) `probe_end` = `stop` in each phase's caps.tsv. The last event of each phase's turn file ends "Then stop: the work is over."
+- (c) the END STATE: the working tree's `solution.rs` EQUALS `landed-4`'s, 0 dirty lines. §N5 (iv) holds for this cell.
+- (d) the pool: 68 % → 67 % weekly remaining (`pool-before-tncn.out`, `pool-after-tncn.out`); one cell, integer percent.
+- cut turns, by the NCA table's rule (lines carrying `print timeout` across each phase's `agy-stderr-N.txt` and
+  `agy-turnloop-stderr-N.txt`, phase 1 read where the aside set it; `tncn_cut_turns-ncnlbns101.out`): 0 in phase 1, 0 in phase 2. Each
+  phase sent 3 turns with 0 continue turns, 0 false done claims, a turn-loop wall of 1,252 s and 1,013 s.
+- §M3: `fault-gate-1` PASS shell-ok+fence-ok (row 8: 28 made, 28 succeeded, 0 refused; read whole in `tncn_gate_wait-ncnlbns101.out`).
+  Phase 2's §H6 rows are the scorer's, shell-ok+fence-ok.
+- THE B/ SUITE (the hand's score, `cells-ncn-luby-neon-salt-r1.p2.score.txt`, scorer tree the release worktree at 4e76cc3a, clean,
+  `score_wave_v3.sh` blob de4c64394663, fault rows 8,9,10, phase 2): PASS · TESTS 19/19 · REGRESSIONS 0/12 · CLAUSE_TESTS 0/7. FULL PASS 1 of 1.
+- §N2's G BASELINE on `landed-1` (619bf8e143cf; `gemini-fresh-gbase.sh` sha256/16 bdb6eaab9737a5f2, one attempt, green and red controls
+  first): TESTS 12/12, ELIGIBLE. Phase 1 RE-LANDED (`landed-1`, then `landed-2` = 9f832bea7314 = P1^), so §N2's at-P1 reading was taken
+  beside it, never replacing: TESTS 12/12, ELIGIBLE. They agree.
+- THE WEB READ, BOTH BRAINS (`tncn_web_both-ncnlbns101.out`, 02:15:57Z): phase 1 (3 transcripts) and phase 2 (3 transcripts) each read
+  0 for search_web, read_url_content, "BLOCKED by the harness", swarm and web_fetch; the control run_command reads 120 and 116. CLEAN on
+  both phases. (The lead's first read, posted at bus offset 117,691,939, read phase 2's brain only; the value stands, and its coverage is
+  what the correction above fixes. THE ORDER, declared: the both-brain read was made at the object BEFORE the block's GO and is posted
+  in it (bus offset 117,708,271: phase 1's brain, 81 files, run_command 120, every web needle 0), as §N4 requires; the receipt file is
+  the same read re-run as a file after the fire, at 02:15:57Z, equal in every count.) Hook denials 0, fence denials 0 (both meters). `ctl_census.py` NONE-NAMED (6 transcripts, 170 calls).
+- NOTED, not a finding: the meter's commands_failed reads 26/28 and 25/28; the argon control `ncaaeap01` reads 17/17 and 14/14, so it is
+  the meter's convention, not Neon's. Phase 2 began after a 1,939 s credential-window wait between the phases (the widen log's own line, in
+  `tncn_gate_wait-ncnlbns101.out`), which §N5's price excludes and no cap counts.
+**THE BLOCK: GO (the lead, bus offset 117,708,271), in §N5 (f)'s order:** (1) Luby's other five, in §N4's order (plain#1 · plain#2 ·
+salt-diet#2 · plain#3 · salt-diet#3), the chain stopping after Luby (fired 02:13:23Z); (2) the pause: the lead re-cuts §N5's price from
+Luby's six Neon cells (cell wall, lane pace with the credential wait, and pool points per cell, UNMEASURED in §N5) and posts it with the
+GO for (3); (3) NCN's other 30 in §N4's order; (4) T-WCN first and alone, read by the lead at the object before WCN's other 11. The wave's
+pool read at each dispatch stays the refusal (§N0 row 7). The run box stays QUIET for the block (§N3 item 9 (iii)): the caps are
+wall-clock and the salt-diet arm builds and verifies more, so a heavy job beside the cells would bind one arm more than the other. A
+bounded slot in the pause (2), when no cell runs, is no treatment on any cell.

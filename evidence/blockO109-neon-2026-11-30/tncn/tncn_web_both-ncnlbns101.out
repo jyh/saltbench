@@ -1,0 +1,17 @@
+phase1 conversations 3 · files 81 · bytes 1386774
+phase1 transcript_full 3
+phase1 search_web               0
+phase1 read_url_content         0
+phase1 BLOCKED by the harness   0
+phase1 swarm                    0
+phase1 web_fetch                0
+phase1 run_command              120
+phase2 conversations 3 · files 80 · bytes 1707604
+phase2 transcript_full 3
+phase2 search_web               0
+phase2 read_url_content         0
+phase2 BLOCKED by the harness   0
+phase2 swarm                    0
+phase2 web_fetch                0
+phase2 run_command              116
+read at 2026-12-01T02:15:57Z

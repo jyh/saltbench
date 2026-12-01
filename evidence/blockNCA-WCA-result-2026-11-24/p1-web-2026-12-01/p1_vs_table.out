@@ -1,0 +1,8 @@
+COPY  table CLEAN           phase-1 read CLEAN           AGREE  x54
+COPY  table WEB-SERVED      phase-1 read WEB-SERVED      AGREE  x4
+FRESH table OWN:CLEAN       phase-1 read CLEAN           AGREE  x37
+FRESH table OWN:CLEAN       phase-1 read OWN-BRAIN:CLEAN AGREE  x1
+rows 96 · disagree 0
+conversations: phase 1 191 in 95 cells · phase 2 180 in 96 cells · cells sharing an id across the phases 1 (DECLARED 1)
+  DECLARED shared id(s) 1: cells-nca-maxflow-argon-plain-r1/ncamfap01 (end2 LAUNCH-REFUSED: no phase 2 ran; its phase-1 client re-created brain/ after the aside)
+p1_vs_table: OK
