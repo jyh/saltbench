@@ -110,3 +110,11 @@ NCA-flash prediction verdicts: (i) ELIGIBLE salt-diet lower: HOLDS · REACHED sa
 phase 1 that did not land; nothing about a gemini-3.1-pro-high condition; nothing outside §NCA1. NC's reading rules (L8 §M7, NC §C8) are
 carried, so every premium is UNRESOLVED-UNDERPOWERED. §NCA6 item 4 (one author for the six B/ suites, who is the lead) is carried. Nothing
 here says whether the salt method helps or hurts. Any public sentence, and any claim about the method, is the Captain's.
+
+---
+### ERRATUM (2026-12-01, bench) — §1's web census read phase 2's brains only. No figure line and no state in the table changes.
+§1 says the census "read every brain transcript of every standing cell". It read the brain left in each cell, which is phase 2's: before
+phase 2, `agy_phase_aside_v3.py` moves phase 1's `.agyhome/` to `<root>/_aside/<id>/phase1/`, beyond the census's glob. So the two fresh
+cells' `OWN:` readings are their phase-2 brains'. Phase 1's brains, read by the same census over the set-aside dirs
+(`evidence/blockNCA-WCA-result-2026-11-24/p1-web-2026-12-01/`, rc 0): the fresh cells read CLEAN, and every copy's phase 1 agrees with its
+SOURCE column, the four WEB-SERVED LinearScan copies included (`p1_vs_table.out`). See the argon file's erratum for the mechanism.

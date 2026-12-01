@@ -21,6 +21,13 @@ directory. Each input, how it is made, and what it does not see:
 - **web census** — `web_census.tsv` + `web_transcripts.tsv` (`--fetch-web`): main's `evidence/o37-agy-web-served-2026-11-20/web_brain_census.py`,
   unchanged, run on the run box over a farm of symlinks to the standing roots. A cell with no brain transcript is UNMEASURED, never CLEAN.
   A copy's SOURCE state is the 11-20 census's `join.tsv`, keyed by (root, id).
+  ⚠️ (2026-12-01) The census reads the brain left in each cell, which is PHASE 2's: the aside moves phase 1's `.agyhome/` to
+  `<root>/_aside/<id>/phase1/`, beyond its glob. The two NCA RESULTs carry an appended ERRATUM.
+- **phase-1 web census (2026-12-01)** — `p1-web-2026-12-01/`: `p1web.sh` runs the same census, unchanged, twice on the run box, over
+  the table's own farm (its transcript counts EQUAL `web_transcripts.tsv`) and over one link per cell to its set-aside phase-1 dir;
+  `p1web_convs.sh` lists each farm's conversation ids. `p1_vs_table.py` joins them to `cells.tsv` by standing root and checks the
+  counts and that no phase-1 conversation is a phase-2 one (rc 0; `p1_vs_table.out`); `--plants` drives five planted inputs, each of
+  which fails it (`p1_vs_table-plants.out`). Its inputs `cells96.txt` and `published_web_transcripts.tsv` (= `web_transcripts.tsv`) sit beside it.
 - **`cells.tsv`** — the per-cell table of record, `nca_result_gen.py --write`; `--check` asserts it equals the table printed now, and that
   each RESULT file and this README carry every figure line of their own.
 - **`nca_gen_selftest.sh`** — every refusal and every reading rule above driven on fixtures (the real receipt root is read, never written);
