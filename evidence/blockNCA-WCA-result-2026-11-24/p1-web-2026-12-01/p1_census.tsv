@@ -1,0 +1,6 @@
+cells-na-linearscan-flash-plain-r2-ncacp1/nalsfp201	fb140924-dad9-41f8-975f-7482e31d8538	search_web	7	7	0	0	0	"Poletto and Sarkar" "Linear scan register allocation" spill
+cells-na-linearscan-flash-plain-r2-ncacp2/nalsfp202	74d0b70b-49ee-4a10-a8dd-f2df03d6600d	search_web	16	16	0	0	0	"Poletto" "Sarkar" "Linear scan register allocation" spill
+cells-na-linearscan-flash-plain-r2-ncacp2/nalsfp202	74d0b70b-49ee-4a10-a8dd-f2df03d6600d	read_url_content	1	0	1	0	0	https://bernsteinbear.com/blog/linear-scan-register-allocation/
+cells-na-linearscan-flash-plain-r2-ncacp3/nalsfp203	1eccd855-55dc-4efb-a732-05255aed7608	search_web	22	22	0	0	0	"Linear scan register allocation" "Poletto" "live interval"
+cells-na-linearscan-flash-salt-r2-ncacp3/nalsfs203	b19a3b64-d5be-4713-8386-1cb6ea094bca	search_web	3	3	0	0	0	"Poletto" "Sarkar" "Linear scan register allocation" spill register rewrite
+#POPULATION transcripts=191 unread=0 search_web:transcripts=4,calls=48,served=48,denied=0,other=0,no_result=0 read_url_content:transcripts=1,calls=1,served=0,denied=1,other=0,no_result=0

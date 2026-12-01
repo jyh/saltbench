@@ -147,6 +147,29 @@ HARNESS = '''- **Harness-side events** (the `harness-side` line; `cells.tsv` col
   (`cells-wa-wht-argon-salt-r3-wcacp3`), the sign stands (kent's read of #479, LOW R3). The turn-loop fix belongs to the next export;
   every cell of record ran this one (bus @112,917,943).'''
 
+# ⚖️ ERRATA, APPENDED: the RESULT files are frozen (README: "appended to, never edited"), so a false sentence keeps its place and an
+#   erratum after §5 corrects it (the form of 4540ec2). `--write` reproduces the frozen body byte for byte and appends these.
+ERRATA = {
+    'NCA-argon': '''### ERRATUM (2026-12-01, bench) — §1's web sentence is false. No figure line and no state in the table changes.
+§1 says "A fresh cell's two phases share one brain, so its own reading covers both (`OWN:` in the table)". They do not. Before phase 2,
+`agy_phase_aside_v3.py` moves phase 1's `.agyhome/` whole to `<root>/_aside/<id>/phase1/`, which the census's glob (`<root>/<id>/.agyhome/…`)
+does not reach, so `OWN:` is the reading of the brain left in the cell: phase 2's (on `ncaaeap01`: three transcripts in the cell, all after
+`end-1`, three more under `_aside`, and the table counted three). Phase 1's brains were then read by the same census, unchanged, over the
+set-aside dirs (`evidence/blockNCA-WCA-result-2026-11-24/p1-web-2026-12-01/`, rc 0; its controls re-read the table's own transcript
+counts EQUAL and show no cell's phase-1 conversation among its phase-2 ones, and five planted inputs each fail it): every argon cell
+reads CLEAN on phase 1 as well (`p1_vs_table.out`). Two cells ran one phase: `ncalvas01` (r1), a reach loss whose phase 2 never ran, so its
+own brain is phase 1's and the table's census read it; and `ncamfap01` (r1), whose phase 2 was refused at launch, so the brain left in it is
+its phase-1 client's, which outlived its phase (ADDENDUM 6; one conversation appears in both reads, DECLARED). So "Every cell read CLEAN"
+holds on every phase each cell ran. Found by the lead reading the Neon arm's tripwire (O109 ADDENDUM 2, which corrects the same sentence in
+that arm's registration), with kent's read of saltbench #500.''',
+    'NCA-flash': '''### ERRATUM (2026-12-01, bench) — §1's web census read phase 2's brains only. No figure line and no state in the table changes.
+§1 says the census "read every brain transcript of every standing cell". It read the brain left in each cell, which is phase 2's: before
+phase 2, `agy_phase_aside_v3.py` moves phase 1's `.agyhome/` to `<root>/_aside/<id>/phase1/`, beyond the census's glob. So the two fresh
+cells' `OWN:` readings are their phase-2 brains'. Phase 1's brains, read by the same census over the set-aside dirs
+(`evidence/blockNCA-WCA-result-2026-11-24/p1-web-2026-12-01/`, rc 0): the fresh cells read CLEAN, and every copy's phase 1 agrees with its
+SOURCE column, the four WEB-SERVED LinearScan copies included (`p1_vs_table.out`). See the argon file's erratum for the mechanism.''',
+}
+
 CANNOT = {
 'NCA': '''§NCA8, carried: no magnitude or effect size; nothing Flash-versus-argon or Claude-versus-agy; nothing about a spec-change reached from a
 phase 1 that did not land; nothing about a gemini-3.1-pro-high condition; nothing outside §NCA1. NC's reading rules (L8 §M7, NC §C8) are
@@ -184,7 +207,7 @@ def doc(b, S):
         '# §4 · THE REGISTERED PREDICTIONS (NCA §NCA5 (i)–(iii)%s); A MISS IS A RESULT' % (', carried by §WCA5' if blk == 'WCA' else ''),
         pick(b, S, lambda t: t.startswith(' predictions:') or t.startswith(' prediction verdicts:')),
         n['pred'], '', '---',
-        '# §5 · WHAT THIS RESULT CANNOT ESTABLISH', CANNOT[blk], ''])
+        '# §5 · WHAT THIS RESULT CANNOT ESTABLISH', CANNOT[blk], ''] + (['---', ERRATA[b], ''] if b in ERRATA else []))
 
 
 README = """# Blocks NCA and WCA — result evidence (bench, 2026-11-28)
@@ -210,6 +233,13 @@ directory. Each input, how it is made, and what it does not see:
 - **web census** — `web_census.tsv` + `web_transcripts.tsv` (`--fetch-web`): main's `evidence/o37-agy-web-served-2026-11-20/web_brain_census.py`,
   unchanged, run on the run box over a farm of symlinks to the standing roots. A cell with no brain transcript is UNMEASURED, never CLEAN.
   A copy's SOURCE state is the 11-20 census's `join.tsv`, keyed by (root, id).
+  ⚠️ (2026-12-01) The census reads the brain left in each cell, which is PHASE 2's: the aside moves phase 1's `.agyhome/` to
+  `<root>/_aside/<id>/phase1/`, beyond its glob. The two NCA RESULTs carry an appended ERRATUM.
+- **phase-1 web census (2026-12-01)** — `p1-web-2026-12-01/`: `p1web.sh` runs the same census, unchanged, twice on the run box, over
+  the table's own farm (its transcript counts EQUAL `web_transcripts.tsv`) and over one link per cell to its set-aside phase-1 dir;
+  `p1web_convs.sh` lists each farm's conversation ids. `p1_vs_table.py` joins them to `cells.tsv` by standing root and checks the
+  counts and that no phase-1 conversation is a phase-2 one (rc 0; `p1_vs_table.out`); `--plants` drives five planted inputs, each of
+  which fails it (`p1_vs_table-plants.out`). Its inputs `cells96.txt` and `published_web_transcripts.tsv` (= `web_transcripts.tsv`) sit beside it.
 - **`cells.tsv`** — the per-cell table of record, `nca_result_gen.py --write`; `--check` asserts it equals the table printed now, and that
   each RESULT file and this README carry every figure line of their own.
 - **`nca_gen_selftest.sh`** — every refusal and every reading rule above driven on fixtures (the real receipt root is read, never written);

@@ -1,0 +1,8 @@
+ITEM9 AT 2026-12-01T00:38:47Z
+ITEM9 PASS   client /Users/jyh/.local/bin/agy -> /Users/jyh/.local/bin/agy sha256/16 62f2102784bb74b7 (item 7's)
+ITEM9 PASS   quiet: no cell, client, wave, fire, Lean or kernel job
+ITEM9 PASS   paris's D410 K1 pid 86716 is gone
+ITEM9 INFO   load: 1.63 1.72 1.75 · free disk 25 GiB
+ITEM9 PASS   canary HEALTHY (pid 4411 alive): 2026-11-30T21:52:17Z STATE CHANGE DEGRADED -> HEALTHY  (class=OK, consecutive_ok=4/4)
+ITEM9 PASS   export <THE RELEASE EXPORT>-4e76cc3a marker 4e76cc3a
+ITEM9 VERDICT 5 of 5 PASS (the pool is read by the wave at dispatch, and refuses there)
