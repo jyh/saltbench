@@ -371,6 +371,21 @@ _END_ROOT = (rf"(?:(?:~|\.\.?|{_PSEG}:~?)(?:{_SEP}{_PSEG})*|{_PSEG}{_SEP}{_PSEG}
              rf"{_SEP}(?:{_ROOT_ALT}){_END_NAME}(?!{_SEP}[A-Za-z0-9_.-])"
              rf"|(?<=[A-Za-z0-9>_-]):(?:{_ROOT_ALT}){_END_NAME}")
 
+# CUT NAMES (2026-11-30, saltbench #500): a receipt line cut by a column limit ended INSIDE a private tree's name, under a
+#   worktree directory, so no whole-name rule matched and this gate read it clean. Refused now: a LINE THAT ENDS in a PROPER
+#   PREFIX of a private tree's name under the fleet parent (any directories between, or the dashed per-project slug form),
+#   and a line that ends inside a runtime config directory's name. A prefix that a PUBLIC name also begins with passes: it
+#   names nothing private. LIMITS: a name cut in the MIDDLE of a line (cut, then joined to later text) is not seen; a cut
+#   shorter than two characters is not seen; the public list is a hand copy of the fleet map's.
+_PUBLIC_NAMES = ["salt", "saltworks", "saltbench", "x86lean", "jas", "jas-spec", "vir", "libmojave", "metaprl", "omake",
+                 "mandelbrot", "jacobian-gist", "dinitz-gist", "jacobian-verify", "dinitz-verify", "fleet-guide", "seats",
+                 "tt-neural-dataflow-fabric", "tt-verified-banyan-switch"]
+_CUT_PREFIXES = sorted({n[:k] for n in _ROOTS + _LOCALONLY + _BAREONLY + _FAMILY for k in range(2, len(n))
+                        if not any(p.startswith(n[:k]) for p in _PUBLIC_NAMES)}, key=lambda s: (-len(s), s))
+_CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*|-claude-(?:[A-Za-z0-9_]+-)*?)"
+             rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})[ \t\r]*$")
+_CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?[ \t\r]*$"
+
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
@@ -397,6 +412,10 @@ FORBIDDEN = [
     (re.compile(_ROOTLESS_INTO),
      "a rootless path into the private record ("
      + _ROOTLESS[0] + "-/" + _ROOTLESS[1] + "-shape)"),
+    (re.compile(_CUT_NAME, re.M),
+     "a line that ends inside a private tree's name (a cut path)"),
+    (re.compile(_CUT_CFG, re.M),
+     "a line that ends inside a runtime config directory's name (a cut path)"),
 ]
 
 # Named so a future reader does not "tidy" these into the forbidden list.
@@ -821,6 +840,17 @@ def self_test() -> int:
         ("r-rl-bs", "see " + _ROOTLESS[1] + chr(92) + "DESK.tsv"),
         # desk AHE: one planted path PER MEMBER, generated, so a member added later is armed by construction.
         *[(f"r-rl-each-{i}", "see " + w + "/x-1.md for the run") for i, w in enumerate(_ROOTLESS)],
+        # CUT NAMES (2026-11-30, saltbench #500): a receipt line cut by a column limit ended INSIDE a private tree's name,
+        #   under a worktree directory, and every whole-name rule read it clean. Plants are synthetic and split differently.
+        ("cut-wt", "ran tasks from /Users/x/projects/clau" + "de/wt/" + "saltbench-s" + "ys"),
+        ("cut-direct", "ran tasks from /Users/x/projects/clau" + "de/" + "saltbench-sy" + "st"),
+        ("cut-direct-nl", "head\ntasks from /Users/x/projects/clau" + "de/" + "saltbench-sy" + "ste\ntail line"),
+        ("cut-crlf", "tasks from /Users/x/projects/clau" + "de/" + "saltbench-" + chr(13)),
+        ("cut-slug", "in /Users/x/.cfg/projects/-Users-x-projects-clau" + "de-" + "saltbench-sy" + "ste"),
+        ("cut-bs", "at C:" + chr(92) + "u" + chr(92) + "projects" + chr(92) + "clau" + "de" + chr(92) + "saltbench-sy" + "s"),
+        ("cut-employer", "see /Users/x/projects/clau" + "de/" + "pcc-" + "bi"),
+        ("cut-cfg", "config in ~/.claude-" + "acco" + "u"),
+        ("cut-cfg-dash", "config in /Users/x/.claude-" + "ac" + "ct-"),
     ]
     if len(_ROOTLESS) != 7:
         failures.append(f"the rootless list has {len(_ROOTLESS)} members, expected 7 (desk AHE): a change to it is a change to this arm")
@@ -899,6 +929,17 @@ def self_test() -> int:
         #   proving the dot is EXCLUDED is worthless without the arm proving the SLASH is not.
         ("c-dot-scratch", "the cell wrote repo/." + _SEAT + "/rt.log"),
         ("c-dot-abs", "planted at /Users/x/cells/0b/repo/." + _SEAT + "/gitprobe-91920"),
+        # CUT NAMES, the controls: a PUBLIC name or its prefix at a line end passes, and so does a private prefix that is
+        #   not at a line end (the declared limit) or not under the fleet parent.
+        ("cut-c-salt", "the clone at /Users/x/projects/claude/salt"),
+        ("cut-c-saltb", "the clone at /Users/x/projects/claude/saltbench"),
+        ("cut-c-saltpre", "cut at /Users/x/projects/claude/saltb"),
+        ("cut-c-seats", "under /Users/x/projects/claude/se"),
+        ("cut-c-child", "see /Users/x/projects/claude/saltbench/evidence/x.md"),
+        ("cut-c-midline", "/Users/x/projects/clau" + "de/" + "saltbench-sy" + " then more words"),
+        ("cut-c-noparent", "the ratio is " + "saltbench-" + "s"),
+        ("cut-c-cfgdir", "settings live in ~/.claude"),
+        ("cut-c-cfgfile", "see ~/.claude-code"),
     ]
     for ident, text in clean:
         got = scan([(ident, text)])
