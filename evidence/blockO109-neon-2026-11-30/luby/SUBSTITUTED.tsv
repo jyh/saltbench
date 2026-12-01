@@ -1,0 +1,13 @@
+# as-written sha256/16	tracked-copy sha256/16	file   (substitution: ADDENDUM 2's seven sed -E rules, stated in words in ../README.md, applied once to the as-written bytes)
+80a05ca60153168e	4fa2725ccc0445b1	ncnluby-harvest.out
+f7fbecc0f5e272f0	e39ebff3a4bca548	chain.log
+71bcc03a8b6c80e8	ea9928e4f4e332e7	c1.sup.out
+4c061664776ad5a1	e63fe46817faa2bf	c2.sup.out
+a015bd5ce1bdf33f	e2db02ea3dd2fc42	c3.sup.out
+9667d03bf53fd90b	ced87e16f9825928	c4.sup.out
+a8ffe51cb4c4c5ee	7cf11629feee21f4	c5.sup.out
+89d6ea570d99fc0f	593ad59c77e7298e	cells-ncn-luby-neon-plain-r1.p2.score.txt
+10740fb93384f6aa	38c23e56cfd88aa9	cells-ncn-luby-neon-plain-r2.p2.score.txt
+b8d3e93e1f3d5e12	ea9873aa874dd98d	cells-ncn-luby-neon-plain-r3.p2.score.txt
+01be4d1915b8d3c7	38f4164a8691a4d5	cells-ncn-luby-neon-salt-r2.p2.score.txt
+18a21b461c152456	a56d44c0ad0c7e63	cells-ncn-luby-neon-salt-r3.p2.score.txt

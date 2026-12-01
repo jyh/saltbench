@@ -483,3 +483,48 @@ GO for (3); (3) NCN's other 30 in §N4's order; (4) T-WCN first and alone, read 
 pool read at each dispatch stays the refusal (§N0 row 7). The run box stays QUIET for the block (§N3 item 9 (iii)): the caps are
 wall-clock and the salt-diet arm builds and verifies more, so a heavy job beside the cells would bind one arm more than the other. A
 bounded slot in the pause (2), when no cell runs, is no treatment on any cell.
+
+# ⚖️ ADDENDUM 3 (2026-12-01, bench) — LUBY'S FIVE READ AT THE OBJECT; §N5 (f)'s RE-CUT; THE POOL RESET; THE GO FOR NCN'S OTHER 30 AND T-WCN. APPENDED; §N0–§N9, ADDENDA 1 and 2 unchanged.
+Every receipt named here is in `evidence/blockO109-neon-2026-11-30/luby/` (its `SHA256-16.txt`; twelve were derived through ADDENDUM 2's
+seven rules, listed in `SUBSTITUTED.tsv`).
+**LUBY'S OTHER FIVE (§N4's order, the chain fired 02:13:23Z, CHAIN-DONE 08:31:20Z, fired 5 of 5), read by the lead at the object:**
+- Every cell LANDED on both phases, a503 0 (the supervisors' ledgers and `chain.log`). The score from the release tree (`score_wave` from
+  4e76cc3a, PHASE 2, suite B/): `ncnlbnp101`, `ncnlbnp201`, `ncnlbns201`, `ncnlbnp301` and `ncnlbns301` each read SCORED LANDED PASS
+  TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7 (CLAUSE_TESTS counts failures at P=2, the score file's own line 3).
+- G baseline (§N2): each cell's own row on landed-1 reads rc 0 TESTS 12/12 ELIGIBLE, with the GREEN control (`naaefp01` AES 8/8
+  ELIGIBLE) and the RED control (LinearScan rc 3 NOT-ELIGIBLE) in every line. At-P1, beside and never replacing: the four cells whose
+  P1^ differs from landed-1 each read 12/12 ELIGIBLE; `ncnlbns201` has P1^ = landed-1.
+- Web, on BOTH brains (phase 1 from `_aside/<id>/phase1/`): 10 of 10 phases read search_web 0, blocked 0, swarm 0, read_url 0,
+  web_fetch 0, each with a non-zero run_command control.
+- The ctl census: 5 of 5 NONE-NAMED, ctl_named 0. The HOLD rule (NCA, bench) is not met.
+- With T-NCN (ADDENDUM 2): Luby is 6 of 6 LANDED PASS, G ELIGIBLE, web 0. ⛔ This is a reading of cells, not of the arms (§N8).
+**§N5 (f)'s RE-CUT**, printed by `recut/neon_recut.py` (written before the pause it serves; selftest 7 arms, six mutants each fail it) from
+the lead's walls (`neon_luby_walls.tsv`), the six supervisors' ledgers, the argon price (`neon_price.out`) and the pool:
+```
+== the first problem (Luby), Neon, read from its own cells
+  plain     Neon cells entering 3 of 3 (both walls numeric) · median p1+p2 1726 s · argon median 1420 s (3 of 3) · ratio 1.22
+  salt-diet Neon cells entering 3 of 3 (both walls numeric) · median p1+p2 2566 s · argon median 2774 s (3 of 3) · ratio 0.93
+  lane cells-ncn-luby-neon-salt-r1          FIRE 00:42:31Z · FIRE -> CLEAN  4520 s
+  lane cells-ncn-luby-neon-plain-r1         FIRE 02:13:25Z · FIRE -> CLEAN  3194 s
+  lane cells-ncn-luby-neon-plain-r2         FIRE 03:06:42Z · FIRE -> CLEAN  3497 s
+  lane cells-ncn-luby-neon-salt-r2          FIRE 04:05:02Z · FIRE -> CLEAN  6029 s
+  lane cells-ncn-luby-neon-plain-r3         FIRE 05:45:35Z · FIRE -> CLEAN  3674 s
+  lane cells-ncn-luby-neon-salt-r3          FIRE 06:46:52Z · FIRE -> CLEAN  6267 s
+  lane pace = median FIRE -> CLEAN 4097 s + median gap 3 s = 4100 s per cell (6 cells, 4 gaps)
+== projection for the 42 remaining cells (NOT a Neon measurement of the other problems)
+  A (cell wall: argon price x the Luby ratio of its arm, NCN and WCN): 33.2 h
+  B (lane: pace x cells): 47.8 h
+  pool: 100 % -> 99 % remaining over 1 cells = 1.00 points per cell (+/- 1.00, integer ends)
+  cells before the reset 2026-12-08T06:11Z at the lane pace: 42 of 42 · projected remaining AT the reset 57.0 % (stop: <= 10 %) -> ABOVE the stop
+```
+- ⛔ **THE POOL RESET MID-CHAIN.** The weekly pool read 67 % remaining (reset 2026-12-03T07:03:46Z) before Luby and 100 % (reset
+  2026-12-08T06:11:11Z) at c5's dispatch (`pool-before-luby.out`, `usage-at-dispatch-per-cell.txt`), so a difference across the reset is
+  no price. The tool is given the only clean pair, c5's 100 → 99 (`pool-after-luby.out`): one cell, integer ends. The hand's per-cell
+  weekly rows sit beside it: c1 1, c2 0, c3 0, c5 1, c4 UNMEASURABLE (the five-hour window reset during it).
+- LIMITS, beside the figures: three cells per arm; A multiplies each remaining condition's argon price by its arm's Luby ratio, which is a Neon
+  measurement of Luby only; B includes credential-window waits (0.477 of the Luby chain by the hand's figure, 7 waits) and the gates;
+  the pool's per-cell figure carries ± 1 point. §N5's registered price (36.2 h of argon cell wall) stands as registered.
+**THE GO (the lead, bus offset 118,095,540):** (3) NCN's other 30 in §N4's order, then (4) T-WCN first and alone, the chain stopping after
+it; the lead reads T-WCN at the object before WCN's other 11. The wave's pool read at each dispatch stays the refusal (§N0 row 7) and the
+run box stays QUIET for the block. The pause's bounded slot (ADDENDUM 2) was taken by one app read, opened after the last Luby cell
+ended and closed by its own "done" before this GO; no cell ran in it.
