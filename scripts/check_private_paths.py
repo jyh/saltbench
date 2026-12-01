@@ -382,9 +382,12 @@ _PUBLIC_NAMES = ["salt", "saltworks", "saltbench", "x86lean", "jas", "jas-spec",
                  "tt-neural-dataflow-fabric", "tt-verified-banyan-switch"]
 _CUT_PREFIXES = sorted({n[:k] for n in _ROOTS + _LOCALONLY + _BAREONLY + _FAMILY for k in range(2, len(n))
                         if not any(p.startswith(n[:k]) for p in _PUBLIC_NAMES)}, key=lambda s: (-len(s), s))
+# bench's read of #501: a cut is usually WRITTEN with a mark (an ellipsis, two or more dots) or inside delimiters, so any run
+#   of those may stand between the cut and the line end. A dot run is taken whole (the lookahead), so it cannot be split.
+_CUT_TAIL = "(?:[ \t]*(?:" + chr(0x2026) + r"|\.\.+(?!\.)|[\"'`)\]}>*|]))*[ \t\r]*$"
 _CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*|-claude-(?:[A-Za-z0-9_]+-)*?)"
-             rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})[ \t\r]*$")
-_CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?[ \t\r]*$"
+             rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
+_CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
 
 FORBIDDEN = [
     (re.compile(_INTO),
@@ -851,6 +854,11 @@ def self_test() -> int:
         ("cut-employer", "see /Users/x/projects/clau" + "de/" + "pcc-" + "bi"),
         ("cut-cfg", "config in ~/.claude-" + "acco" + "u"),
         ("cut-cfg-dash", "config in /Users/x/.claude-" + "ac" + "ct-"),
+        # bench's read of #501 (2026-11-30): a cut is usually WRITTEN with a mark or inside delimiters (MED-1); the 2-character bound (LOW-1).
+        *[(f"cut-mark-{i}", "see /Users/x/projects/clau" + "de/wt/" + "saltbench-sy" + "s" + m)
+          for i, m in enumerate([chr(0x2026), "...", "..", "`", '"', "'", ")", "]", "}", ">", "**", " |", "`)", chr(0x2026) + "`", "...  "])],
+        ("cut-mark-cfg", "config in ~/.claude-" + "acco" + "u" + chr(0x2026)),
+        ("cut-two", "see /Users/x/projects/clau" + "de/" + "l" + "o"),
     ]
     if len(_ROOTLESS) != 7:
         failures.append(f"the rootless list has {len(_ROOTLESS)} members, expected 7 (desk AHE): a change to it is a change to this arm")
@@ -940,6 +948,10 @@ def self_test() -> int:
         ("cut-c-noparent", "the ratio is " + "saltbench-" + "s"),
         ("cut-c-cfgdir", "settings live in ~/.claude"),
         ("cut-c-cfgfile", "see ~/.claude-code"),
+        ("cut-c-mark-public", "the clone at /Users/x/projects/claude/salt" + chr(0x2026)),
+        ("cut-c-mark-ticks", "see `/Users/x/projects/claude/saltbench`"),
+        ("cut-c-mark-paren", "(the dirs are under projects/claude/seats)"),
+        ("cut-c-sentence", "the tree is not projects/claude/saltworks."),
     ]
     for ident, text in clean:
         got = scan([(ident, text)])
