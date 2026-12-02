@@ -538,9 +538,9 @@ README. `rerun_on_committed.sh` re-runs the check and its mutants on the committ
 T-WCN's read, cell `ncnlvns301`'s ruling (bus offset 118,674,081) and the T-WCN tools, which earlier posts placed in this addendum, move
 to ADDENDUM 5, written at T-WCN.
 **THE PAUSE (the lead's CONCUR, bus offset 119,088,187, on the hand's proposal; it set four conditions).** The box the chain supervisor
-runs on (the driver box) took an OS update with its restart. The cells run on the run box, which neither restarted nor installed
-anything across the pause: its `kern.boottime` is 2026-10-30T02:57:15Z and its install history has no row after 2026-11-29
-(`env_receipts.out`). The hand wrote STOP at 20:15:37Z on 2026-12-01 while block cell 10 (AES salt-diet#2) ran. The chain tests STOP at
+runs on (the driver box) took an OS update with its restart. The cells run on the run box, which did not restart and installed no
+Apple-package update across the pause: its `kern.boottime` is 2026-10-30T02:57:15Z and its install history (Apple packages only) has no
+row after 2026-11-29 (`env_receipts.out`). The hand wrote STOP at 20:15:37Z on 2026-12-01 while block cell 10 (AES salt-diet#2) ran. The chain tests STOP at
 the top of its loop, before the client pin, the quiet gate and the root check, so §N0 row 7's "a live cell is never interrupted" held.
 Cell 10 ran to WAVE-DONE (end-1 LANDED 21:18:02Z, end-2 LANDED 21:39:22Z, both on client 62f2102784bb74b7), and the chain ended
 `rc=30 … STOPPED before cell 11 … fired=10 expected=31` at 21:39:51Z (`ncnblk-CHAIN-END`, `ncnblk-STOP`, `ncnblk-chain.log`). The
@@ -565,25 +565,27 @@ their own guard's text.
 - Lane pace: the RESULT excludes the gap from lane pace and states it beside. `evidence/blockO109-neon-2026-11-30/recut/neon_recut.py`
   keys each chain by its ledger's directory (kent's read of #502), so with `ncnblk-c<N>` and `ncnblkb-c<N>` ledgers in their own chain
   directories the gap is not taken as a between-cell gap. The RESULT's re-cut measures it.
-**THE OS UPDATE, DECLARED, NOT HELD (condition 4).** The subject and its client run on the run box, which did not restart or install
-anything across the pause, so §N0 row 4's list of subject bytes is unchanged by it. ⛔ But the update is a SCORER input. The release
-scorer (`score_wave_v3.sh` at 4e76cc3a) copies each cell's `solution.rs` from the run box and runs the withheld suite (`B/run_tests.sh`)
-ON THE DRIVER BOX, with the pinned toolchain (rustc and cargo 1.88.0) and Xcode's compiler and linker (`xcode-select -p`; Xcode 27.2,
-`ld-27106.1`). Luby's six cells (T-NCN and ADDENDUM 3) are the only Neon cells scored before the update. No cell of this block had been
+**THE OS UPDATE, DECLARED, NOT HELD (condition 4).** The subject and its client run on the run box, which did not restart and installed
+no Apple-package update across the pause, so §N0 row 4's list of subject bytes is unchanged by it. ⛔ But the update is a SCORER input.
+The release scorer (`score_wave_v3.sh` at 4e76cc3a) copies each cell's `solution.rs` from the run box and runs the withheld suite
+(`B/run_tests.sh`) ON THE DRIVER BOX, with rustc and cargo 1.88.0 and Xcode's compiler and linker (Xcode 27.2, `ld-27106.1`), as seen
+from the driver box's shell (`xcode-select -p`, `xcrun -f`; the scorer's own PATH and DEVELOPER_DIR were not read). Luby's six cells (T-NCN and ADDENDUM 3) are the only Neon cells scored before the update. No cell of this block had been
 scored when the lead read it: its supervisor directories held no score file, and the per-problem light reads score nothing.
 - The lead re-scored those six after the update with the same scorer tree and the same invocation as the hand's harvest, into a scratch
-  directory (`rescore_luby_after_reboot.sh` → `.out`). Three runs give 18 of 18 score files BYTE-EQUAL to the ones written before it; each
-  file's sha256/16 is printed beside the pre-update file's. Its red control (`TESTS 19/19` → `18/19` in a scratch copy) reads DIFFERENT
+  directory (`rescore_luby_after_reboot.sh` → `.out`). Three runs give 18 of 18 score files BYTE-EQUAL to the ones written before it.
+  Run 3 prints each file's sha256/16 beside the pre-update file's; runs 1 and 2 give the `cmp` verdict, and run 3 hashes their files. Its red control (`TESTS 19/19` → `18/19` in a scratch copy) reads DIFFERENT
   under both comparators. On the run box the replay made only the scorer's own reads (no build, client or G baseline; the run box stays
   QUIET for the block, §N3 item 9 (iii)).
 - The linker: no pre-update hash of it exists. Its receipts are its mtime (2026-10-20T02:11:13Z, before the update) and the driver box's
   install history: the update installed `macOS 27.2.1` and `RosettaUpdateAuto`, and no Xcode or Command Line Tools row
-  (`env_receipts.out`).
+  (`env_receipts.out`). No pre-update receipt of rustc, cargo or `toolchain.env` exists either.
 - LIMIT: six passing cells of ONE problem, every one at the suite's ceiling (TESTS 19/19, REGRESSIONS 0/12, CLAUSE_TESTS 0/7). They cannot
   show an update's effect on a failing or borderline cell. The block's own cells will be scored after the update. So, if the driver box
   does not update again before scoring ends, the scorer runs on one OS for every Neon cell except Luby's six, and those six read the
   same on both. A Neon score is never compared with an argon one (§N0 row 1's seam), so the update draws no line across a comparison
-  this arm makes. The block's scoring records the driver box's `sw_vers`, `kern.boottime` and `ld -v` beside its score files, and the
-  RESULT reads them.
+  this arm makes. Nothing records the driver box's environment at scoring yet: `score_wave_v3.sh` and the harvest do not. The lead
+  WILL run `pause/env_receipts.sh` on the driver box before the block's first score and after its last, and commit both outputs (their
+  `sw_vers`, `kern.boottime` and `ld -v` lines among them) beside the score files. The RESULT reads them against `PAUSE-REBOOT.txt`'s
+  after-readings; that record is what lets the WRONG IF's second arm fire.
 - WRONG IF a block cell's score is taken on a box other than the driver box, the driver box updates again before the block's scoring
   ends, or a post-update re-score of any cell scored before the update differs from its first score.
