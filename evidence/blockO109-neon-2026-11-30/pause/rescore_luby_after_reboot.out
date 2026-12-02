@@ -1,23 +1,30 @@
-READ AT 2026-12-02T00:22:48Z
+READ AT 2026-12-02T01:41:00Z
 driver box: 27.2.1 26B131 · boottime 1796169583
 scorer tree at 4e76cc3a2c68 clean; score_wave_v3.sh blob de4c64394663
 toolchain.env sha256/16 ea5b484c26cd5738
 rustc (pin 1.88.0-aarch64-apple-darwin): rustc 1.88.0 (6b00bc388 2025-06-23)
 cargo (pin): cargo 1.88.0 (873a06493 2025-05-10)
-cc: Apple clang version 21.0.0 (clang-2100.4.1.1)
-ld: @(#)PROGRAM:ld PROJECT:ld-27106.1
-sdk: 27.2
-CLT pkg: package-id: com.apple.pkg.CLTools_Executables version: 27.0.0.0.1788430756 volume: / location: / install-time: 1788995065 
-SAME  cells-ncn-luby-neon-salt-r1 (ncnlbns101) rc=0 :: score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
-      whole file: BYTE-EQUAL
-SAME  cells-ncn-luby-neon-plain-r1 (ncnlbnp101) rc=0 :: score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
-      whole file: BYTE-EQUAL
-SAME  cells-ncn-luby-neon-plain-r2 (ncnlbnp201) rc=0 :: score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
-      whole file: BYTE-EQUAL
-SAME  cells-ncn-luby-neon-salt-r2 (ncnlbns201) rc=0 :: score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
-      whole file: BYTE-EQUAL
-SAME  cells-ncn-luby-neon-plain-r3 (ncnlbnp301) rc=0 :: score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
-      whole file: BYTE-EQUAL
-SAME  cells-ncn-luby-neon-salt-r3 (ncnlbns301) rc=0 :: score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
-      whole file: BYTE-EQUAL
-VERDICT same=6 diff=0 missing=0 of 6
+cc: Apple clang version 21.0.0 (clang-2100.4.1.1) · ld: @(#)PROGRAM:ld PROJECT:ld-27106.1 · sdk 27.2 · xcode-select -p /Applications/Xcode.app/Contents/Developer
+THIS RUN: cell · pre sha256/16 (as written) · post sha256/16 · cmp · row comparator · the post row
+  ncnlbns101 pre 8bdbafb9b0290da2 post 8bdbafb9b0290da2 rc=0 cmp BYTE-EQUAL · row SAME :: ncnlbns101 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+  ncnlbnp101 pre 89d6ea570d99fc0f post 89d6ea570d99fc0f rc=0 cmp BYTE-EQUAL · row SAME :: ncnlbnp101 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+  ncnlbnp201 pre 10740fb93384f6aa post 10740fb93384f6aa rc=0 cmp BYTE-EQUAL · row SAME :: ncnlbnp201 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+  ncnlbns201 pre 01be4d1915b8d3c7 post 01be4d1915b8d3c7 rc=0 cmp BYTE-EQUAL · row SAME :: ncnlbns201 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+  ncnlbnp301 pre b8d3e93e1f3d5e12 post b8d3e93e1f3d5e12 rc=0 cmp BYTE-EQUAL · row SAME :: ncnlbnp301 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+  ncnlbns301 pre 18a21b461c152456 post 18a21b461c152456 rc=0 cmp BYTE-EQUAL · row SAME :: ncnlbns301 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+RED CONTROL (ncnlbns101, TESTS 19/19 -> 18/19 in a scratch copy): cmp DIFFERENT · row DIFFERENT :: ncnlbns101 SCORED shell-ok+fence-ok LANDED PASS TESTS 18/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7
+  prior rescore.run1 ncnlbns101 post 8bdbafb9b0290da2 BYTE-EQUAL
+  prior rescore.run1 ncnlbnp101 post 89d6ea570d99fc0f BYTE-EQUAL
+  prior rescore.run1 ncnlbnp201 post 10740fb93384f6aa BYTE-EQUAL
+  prior rescore.run1 ncnlbns201 post 01be4d1915b8d3c7 BYTE-EQUAL
+  prior rescore.run1 ncnlbnp301 post b8d3e93e1f3d5e12 BYTE-EQUAL
+  prior rescore.run1 ncnlbns301 post 18a21b461c152456 BYTE-EQUAL
+PRIOR RUN rescore.run1: byte-equal 6 of 6, other 0 (dir mtime 2026-12-02T00:22:22Z)
+  prior rescore ncnlbns101 post 8bdbafb9b0290da2 BYTE-EQUAL
+  prior rescore ncnlbnp101 post 89d6ea570d99fc0f BYTE-EQUAL
+  prior rescore ncnlbnp201 post 10740fb93384f6aa BYTE-EQUAL
+  prior rescore ncnlbns201 post 01be4d1915b8d3c7 BYTE-EQUAL
+  prior rescore ncnlbnp301 post b8d3e93e1f3d5e12 BYTE-EQUAL
+  prior rescore ncnlbns301 post 18a21b461c152456 BYTE-EQUAL
+PRIOR RUN rescore: byte-equal 6 of 6, other 0 (dir mtime 2026-12-02T00:23:33Z)
+VERDICT same=6 diff=0 missing=0 of 6 · red control reads DIFFERENT under both comparators
