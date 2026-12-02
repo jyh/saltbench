@@ -60,3 +60,80 @@ in words above); `SUBSTITUTED.tsv` lists each one's sha256/16 as written beside 
 - The lead's: `neon_luby_walls.sh` (read-only, run as a file on the run box) → `neon_luby_walls.tsv` (each cell's phase-1 and phase-2
   turn-loop walls, phase 1 read where the aside set it); `../recut/neon_recut.py` over those → `neon_recut.out`, run as `recut.sh` from the
   repo root (its output equals `neon_recut.out` byte for byte).
+
+## `pause/` — the driver box's reboot between block cells 10 and 11 (ADDENDUM 4)
+The block's chain `ncnblk` was stopped at its cell boundary for an operating-system update of the box the chain supervisor runs on (the
+driver box). The cells themselves run on the run box, which did not restart and installed no Apple-package update across the pause
+(`env_receipts.out`, below). The block's remaining 21 cells were relaunched as chain `ncnblkb`. Every file is copied from where it was written, and
+`SHA256-16.txt` lists each tracked file's sha256/16. Four receipts carry the driver box's host name (`ncnblk-chain.log` also carries
+the release export's path), and `ncnblkb-chain.log` carries the export's path only. Each of the five was derived ONCE through
+ADDENDUM 2's seven rules plus an eighth, stated in words like the others: `<the driver box's host name>` → `<the driver box>`. `SUBSTITUTED.tsv` lists each one's
+sha256/16 as written beside the tracked copy's; the rest are byte for byte. The substitution is mechanical, which is why
+`PAUSE-REBOOT.txt` reads "the `<the driver box>`-reboot" on line 1 and keys one row `<the driver box>_lane_processes_after`. The
+`/Users/jyh/.fleet/…` paths in `ncnblk-chain.log` and `ncnblk-CHAIN-END` are RETAINED: the seven rules do not cover them, and the
+same prefix is already on main (e.g. `luby/c1.sup.out`). The `uname` rows in `PAUSE-REBOOT.txt` keep the kernel's build string,
+`RELEASE_ARM64_T6041` included, on purpose: it is the OS reading, and it names a chip family, not a machine.
+- The hand's: `ncnblk-STOP` (the stop file, written 20:15:37Z while cell 10 ran), `ncnblk-CHAIN-END` (`rc=30 … STOPPED before cell 11 …
+  fired=10 expected=31`), `ncnblk-chain.log` (block cells 1–10, final), `PAUSE-REBOOT.txt` (the gap's start and end stamps, its length,
+  and the driver box's `sw_vers`, `uname` and `kern.boottime` before and after), and the three manifests: `NCN-block.tsv` (31 cells),
+  `NCN-block-c11on.tsv` (the relaunch's 21) and `NCN-block-c11on.MAP.tsv` (`ncnblkb-c<k>` → block cell `<k+10>`). Also
+  `ncnblkb-chain.log`, the relaunch chain's log as the check first read it at 00:19:03Z: its first 4 lines. As written they are 658
+  bytes (`815ac5e922838b65`, the INPUT hash `pause_slice_check.out` records). The tracked copy is 624 bytes (`9e1e1075ad5e3aea`), its
+  export path substituted (`SUBSTITUTED.tsv`). v2 (01:42:58Z) read that same 658-byte prefix copy, not the live log, which is why its
+  INPUT hash equals the first read's. The chain appends to the live log.
+- The lead's: `pause_slice_check.sh` (read-only, run as a file on the driver box) → `pause_slice_check.out`. It reads the lead's CONCUR
+  (bus offset 119,088,187, the post's first byte; 119,088,186 is the pre-append offset its anchor prints). That CONCUR set four
+  conditions. C1 covers condition 1: the stopped chain ended rc=30, STOPPED before cell 11, with 10 of 31 fired; no cell 11 fired, so
+  the condition's "runs to its end" was never exercised. C2 and C3 cover condition 2. C2: the relaunch manifest equals the block
+  manifest's header plus lines 12–32 byte for byte, and a red control (line 12 dropped) must compare unequal; it holds 21 rows and its
+  MAP 21, and the last MAP row is T-WCN. C3: model, release export, client pin, persistence probe and probe end are each equal across
+  the two START lines, the lines are equal once stamp and manifest name are removed, and both chains log the same supervisor blob. C4
+  covers condition 3 and the record condition 4 asks for. The gap's start equals the CHAIN-END stamp, its end equals the relaunch's
+  START, and its seconds equal end − start. The record carries both OS readings and they DIFFER. The boot after falls inside the gap and
+  the boot before precedes it. Every guard prints its own FAIL line. One FAIL line, C3's absent-START line
+  (`pause_slice_check.sh:50`), quotes whichever START line is present, whole, and on as-written inputs that line carries the export path: the
+  header's "never a path" holds for every PASS line and every other FAIL line. The checker is not edited for it, because its blob is
+  what the mutant and re-run receipts hash.
+  `pause_slice_check_mutants.sh` → `pause_slice_check_mutants.out`: 29 mutants, 28 of one input on a scratch copy and one of the checker's
+  red-control branch. Each exits 1 AND prints its own guard's FAIL text: 29 of 29. `rerun_on_committed.sh` → `rerun_on_committed.out`
+  runs both on the COMMITTED copies here. Every PASS/FAIL line equals the as-written run's; the INPUT hashes differ only for the
+  substituted files, as `SUBSTITUTED.tsv` maps them.
+  This is v2. v1 (commit 36f2c2c) judged two guards (a short MAP, a missing OS reading) only by the closing VERDICT. It asserted no OS
+  CHANGE: a record with the same OS before and after read VERDICT PASS under v1 (rc 0), and v2 refuses it (rc 1). It also needed the
+  uncommitted relaunch log.
+- The lead's, on the OS update itself: the withheld suite is run ON THE DRIVER BOX (the release scorer, `score_wave_v3.sh`, copies each
+  cell's `solution.rs` from the run box and runs `B/run_tests.sh` locally), so the driver box's OS is an input to every block score. Luby's
+  six cells (T-NCN and ADDENDUM 3) are the only Neon cells scored before the update. No cell of the block had been scored when the lead
+  read it (its supervisor directories held no score file, and the per-problem light reads do no scoring).
+  `rescore_luby_after_reboot.sh` → `rescore_luby_after_reboot.out` re-scores those six with the same release scorer tree and the same
+  invocation as the hand's harvest, into a scratch directory. For each cell it prints the pre-update file's sha256/16 AS WRITTEN (the
+  `luby/` and `tncn/` `SUBSTITUTED.tsv` map it to the tracked copy) beside the post-update file's, the `cmp` verdict and the cell's own
+  score row. Three runs on 2026-12-02 give 18 of 18 files BYTE-EQUAL to the files written before the update. Run 1 (00:21:36Z) kept its
+  six files and no stdout. Run 2 (00:22:48Z) is v1's `.out`, committed at 36f2c2c in this PR's history; run 3's PRIOR RUN rows
+  carry its six files' hashes. Run 3 (01:41:00Z, this `.out`) hashes runs 1 and 2 in its
+  PRIOR RUN rows. Its red control is an arm of the script: `TESTS 19/19` → `18/19` in a scratch copy reads DIFFERENT under both
+  comparators. v1's row comparator also matched the table header, so its SAME lines echoed the header and no count. v1 also did not
+  parse as committed: its two placeholders sat in shell assignments. v2 takes those inputs from the environment and parses as written.
+- The scorer's compiler and linker, `env_receipts.sh` → `env_receipts.out` (both boxes, read-only). As seen from the driver box's shell
+  (`xcode-select -p`, `xcrun -f ld`; the scorer's own PATH and DEVELOPER_DIR were not read), they come from Xcode.app, not from the
+  Command Line Tools package: Xcode 27.2 (27B52), `ld-27106.1`, ld sha256/16 `7f7041b1bb30e5e6`, mtime
+  2026-10-20T02:11:13Z, SDK 27.2 from Xcode (`SDKSettings.json` mtime 2026-10-03). v1 rested "the linker did not move" on the CLT
+  package's install-time, which is the wrong package. No pre-update hash of the linker exists. Its receipts are its mtime, which
+  predates the update, and the driver box's install history: the update installed `macOS 27.2.1` (00:09:50Z) and `RosettaUpdateAuto`
+  (00:10:01Z), and no Xcode or CLT row. On the run box, `kern.boottime` 1793329035 (2026-10-30T02:57:15Z) predates the pause,
+  `sw_vers` reads 27.2 (26B123), and its install history has no row after 2026-11-29.
+- LIMIT: six passing cells of ONE problem, every one at the suite's ceiling (TESTS 19/19, REGRESSIONS 0/12, CLAUSE_TESTS 0/7). They cannot
+  show an update's effect on a failing or borderline cell. The block's own cells will be scored after the update. So, if the driver box
+  does not update again before scoring ends, the scorer runs on one OS for every Neon cell except Luby's six, and those six read the
+  same on both. WRONG IF a block cell is scored on a box other than the driver box, the driver box updates again before scoring ends,
+  or a post-update re-score of any cell scored before the update differs from its first score. Nothing records the driver box's
+  environment at scoring yet: `score_wave_v3.sh` and the harvest do not. The lead WILL run `pause/env_receipts.sh` on the driver box
+  before the block's first score and after its last, and commit both outputs (their `sw_vers`, `kern.boottime` and `ld -v` lines among
+  them) beside the score files. The RESULT reads them against `PAUSE-REBOOT.txt`'s after-readings; that record is what lets the WRONG
+  IF's second arm fire.
+- How the gap stays out of lane pace: `recut/neon_recut.py` (in this evidence directory) keys each chain by its ledger's directory name
+  (kent's read of #502, `neon_recut.py:52`), so a re-cut over `ncnblk-c<N>` and `ncnblkb-c<N>` ledgers in their own chain directories
+  does not take the gap as a between-cell gap. The block's own ledgers are not in this PR; the RESULT's re-cut is where that is
+  measured.
+- Two pointers this section supersedes: commit 0accbb0's message says the ADDENDUM text lands with T-WCN's read (it landed in 36f2c2c,
+  before it). `ncnblk-chain.log`'s cell 6 "phase2 NONE … NOTED" waits on ADDENDUM 5, which is written at T-WCN and does not exist yet.

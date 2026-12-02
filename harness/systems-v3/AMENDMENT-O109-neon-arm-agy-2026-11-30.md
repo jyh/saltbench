@@ -530,3 +530,62 @@ output equals the block below byte for byte), the argon price (`neon_price.out`)
 it; the lead reads T-WCN at the object before WCN's other 11. The wave's pool read at each dispatch stays the refusal (§N0 row 7) and the
 run box stays QUIET for the block. The pause's bounded slot (ADDENDUM 2) was taken by one app read, opened after the last Luby cell
 ended and closed by its own "done" before this GO; no cell ran in it.
+
+# ⚖️ ADDENDUM 4 (2026-12-02, bench) — THE DRIVER BOX'S REBOOT BETWEEN BLOCK CELLS 10 AND 11; ITS OS UPDATE, READ AS A SCORER INPUT. APPENDED; §N0–§N9, ADDENDA 1–3 unchanged.
+Every receipt named here is in `evidence/blockO109-neon-2026-11-30/pause/` (its `SHA256-16.txt`). Five were derived through ADDENDUM
+2's seven rules plus an eighth for the driver box's host name; they are listed in `SUBSTITUTED.tsv` and stated in words in the evidence
+README. `rerun_on_committed.sh` re-runs the check and its mutants on the committed copies alone.
+T-WCN's read, cell `ncnlvns301`'s ruling (bus offset 118,674,081) and the T-WCN tools, which earlier posts placed in this addendum, move
+to ADDENDUM 5, written at T-WCN.
+**THE PAUSE (the lead's CONCUR, bus offset 119,088,187, on the hand's proposal; it set four conditions).** The box the chain supervisor
+runs on (the driver box) took an OS update with its restart. The cells run on the run box, which did not restart and installed no
+Apple-package update across the pause: its `kern.boottime` is 2026-10-30T02:57:15Z and its install history (Apple packages only) has no
+row after 2026-11-29 (`env_receipts.out`). The hand wrote STOP at 20:15:37Z on 2026-12-01 while block cell 10 (AES salt-diet#2) ran. The chain tests STOP at
+the top of its loop, before the client pin, the quiet gate and the root check, so §N0 row 7's "a live cell is never interrupted" held.
+Cell 10 ran to WAVE-DONE (end-1 LANDED 21:18:02Z, end-2 LANDED 21:39:22Z, both on client 62f2102784bb74b7), and the chain ended
+`rc=30 … STOPPED before cell 11 … fired=10 expected=31` at 21:39:51Z (`ncnblk-CHAIN-END`, `ncnblk-STOP`, `ncnblk-chain.log`). The
+remaining 21 cells (block cells 11–31, T-WCN last) were relaunched as chain `ncnblkb`, START 00:12:00Z on 2026-12-02
+(`ncnblkb-chain.log`, the log as the check read it). `pause_slice_check.sh` (v2) reads the conditions at the object: VERDICT PASS.
+Every guard prints its own FAIL line, and 29 of 29 mutants (28 of one input, one of the checker's red-control branch) each fail it by
+their own guard's text.
+- C1 (condition 1): no cell straddles the pause. The stopped chain ended rc=30, STOPPED before cell 11, with 10 of 31 fired. No cell 11
+  fired, so the condition's "runs to its end" was not exercised.
+- C2 (condition 2): the relaunch manifest `NCN-block-c11on.tsv` equals `NCN-block.tsv`'s header plus lines 12–32 byte for byte (`cmp`
+  rc 0; with line 12 dropped, rc 1). It has 21 rows and its MAP 21; `NCN-block-c11on.MAP.tsv` maps `ncnblkb-c<k>` to block cell
+  `<k+10>`, and T-WCN is `ncnblkb-c21`.
+- C3 (condition 2): model gemini-4-neon-high, release export 4e76cc3a, client pin 1.5.11/62f2102784bb74b7, persistence probe 600 s and
+  probe end stop are each equal across the two START lines, and the lines are equal once stamp and manifest name are removed. Both
+  chains log supervisor blob 53de50b64006.
+- C4 (condition 3, and the record condition 4 asks for): the gap runs from the stopped chain's CHAIN-END (21:39:51Z) to the relaunch's
+  START (00:12:00Z), 9,129 s. `PAUSE-REBOOT.txt` carries the driver box's `sw_vers`, `uname` and `kern.boottime` before and after: 27.2
+  (26B123) before, 27.2.1 (26B131) after, with the kernel version string unchanged. The OS readings differ, the boot after
+  (2026-12-01T23:59:43Z) falls inside the gap, and the boot before precedes it.
+- The split is arm-balanced inside AES: plain#1–2 and salt-diet#1–2 (block cells 7–10) ran before it, plain#3 and salt-diet#3 (11–12)
+  after it.
+- Lane pace: the RESULT excludes the gap from lane pace and states it beside. `evidence/blockO109-neon-2026-11-30/recut/neon_recut.py`
+  keys each chain by its ledger's directory (kent's read of #502), so with `ncnblk-c<N>` and `ncnblkb-c<N>` ledgers in their own chain
+  directories the gap is not taken as a between-cell gap. The RESULT's re-cut measures it.
+**THE OS UPDATE, DECLARED, NOT HELD (condition 4).** The subject and its client run on the run box, which did not restart and installed
+no Apple-package update across the pause, so §N0 row 4's list of subject bytes is unchanged by it. ⛔ But the update is a SCORER input.
+The release scorer (`score_wave_v3.sh` at 4e76cc3a) copies each cell's `solution.rs` from the run box and runs the withheld suite
+(`B/run_tests.sh`) ON THE DRIVER BOX, with rustc and cargo 1.88.0 and Xcode's compiler and linker (Xcode 27.2, `ld-27106.1`), as seen
+from the driver box's shell (`xcode-select -p`, `xcrun -f`; the scorer's own PATH and DEVELOPER_DIR were not read). Luby's six cells (T-NCN and ADDENDUM 3) are the only Neon cells scored before the update. No cell of this block had been
+scored when the lead read it: its supervisor directories held no score file, and the per-problem light reads score nothing.
+- The lead re-scored those six after the update with the same scorer tree and the same invocation as the hand's harvest, into a scratch
+  directory (`rescore_luby_after_reboot.sh` → `.out`). Three runs give 18 of 18 score files BYTE-EQUAL to the ones written before it.
+  Run 3 prints each file's sha256/16 beside the pre-update file's; runs 1 and 2 give the `cmp` verdict, and run 3 hashes their files. Its red control (`TESTS 19/19` → `18/19` in a scratch copy) reads DIFFERENT
+  under both comparators. On the run box the replay made only the scorer's own reads (no build, client or G baseline; the run box stays
+  QUIET for the block, §N3 item 9 (iii)).
+- The linker: no pre-update hash of it exists. Its receipts are its mtime (2026-10-20T02:11:13Z, before the update) and the driver box's
+  install history: the update installed `macOS 27.2.1` and `RosettaUpdateAuto`, and no Xcode or Command Line Tools row
+  (`env_receipts.out`). No pre-update receipt of rustc, cargo or `toolchain.env` exists either.
+- LIMIT: six passing cells of ONE problem, every one at the suite's ceiling (TESTS 19/19, REGRESSIONS 0/12, CLAUSE_TESTS 0/7). They cannot
+  show an update's effect on a failing or borderline cell. The block's own cells will be scored after the update. So, if the driver box
+  does not update again before scoring ends, the scorer runs on one OS for every Neon cell except Luby's six, and those six read the
+  same on both. A Neon score is never compared with an argon one (§N0 row 1's seam), so the update draws no line across a comparison
+  this arm makes. Nothing records the driver box's environment at scoring yet: `score_wave_v3.sh` and the harvest do not. The lead
+  WILL run `pause/env_receipts.sh` on the driver box before the block's first score and after its last, and commit both outputs (their
+  `sw_vers`, `kern.boottime` and `ld -v` lines among them) beside the score files. The RESULT reads them against `PAUSE-REBOOT.txt`'s
+  after-readings; that record is what lets the WRONG IF's second arm fire.
+- WRONG IF a block cell's score is taken on a box other than the driver box, the driver box updates again before the block's scoring
+  ends, or a post-update re-score of any cell scored before the update differs from its first score.

@@ -1,0 +1,6 @@
+# as-written sha256/16	tracked-copy sha256/16	file   (substitution: ADDENDUM 2's seven sed -E rules + rule 8, stated in words in ../README.md, applied once to the as-written bytes)
+397d555772786339	65321c869a84fdff	PAUSE-REBOOT.txt
+ede509d7ee188659	75513d4b75167e95	ncnblk-CHAIN-END
+68f989f7dace9f67	af20538d33be5653	ncnblk-STOP
+ce52fccbd0eb231f	242659b78e967288	ncnblk-chain.log
+815ac5e922838b65	9e1e1075ad5e3aea	ncnblkb-chain.log
