@@ -1,0 +1,64 @@
+2026-12-01T09:07:46Z ncn-chain supervisor blob 53de50b64006 == the export's
+2026-12-01T09:07:46Z ncn-chain START manifest NCN-block.tsv (31 cell(s)) model gemini-4-neon-high export <THE RELEASE EXPORT>-4e76cc3a (4e76cc3a2c68515abe340741e6f17534227fb3a9) pin 1.5.11/62f2102784bb74b7 persist 600s probe_end stop
+2026-12-01T09:07:47Z ncn-chain cell 1: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (776 processes listed)
+2026-12-01T09:07:47Z ncn-chain cell 1: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-liveness-neon-plain-r1 (Liveness plain) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c1
+2026-12-01T10:22:10Z ncn-chain cell 1: supervisor rc=0 END-MARKER: rc=0 2026-12-01T10:22:10Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c1/ledger.tsv
+2026-12-01T10:22:10Z ncn-chain cell 1: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T10:22:11Z ncn-chain cell 1: probe_end per caps.tsv:  1 stop
+2026-12-01T10:22:12Z ncn-chain cell 2: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (788 processes listed)
+2026-12-01T10:22:12Z ncn-chain cell 2: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-liveness-neon-salt-r1 (Liveness salt-diet) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c2
+2026-12-01T11:32:31Z ncn-chain cell 2: supervisor rc=0 END-MARKER: rc=0 2026-12-01T11:32:31Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c2/ledger.tsv
+2026-12-01T11:32:31Z ncn-chain cell 2: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T11:32:31Z ncn-chain cell 2: probe_end per caps.tsv:  1 stop
+2026-12-01T11:32:32Z ncn-chain cell 3: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (778 processes listed)
+2026-12-01T11:32:32Z ncn-chain cell 3: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-liveness-neon-plain-r2 (Liveness plain) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c3
+2026-12-01T12:29:48Z ncn-chain cell 3: supervisor rc=0 END-MARKER: rc=0 2026-12-01T12:29:48Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c3/ledger.tsv
+2026-12-01T12:29:48Z ncn-chain cell 3: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T12:29:48Z ncn-chain cell 3: probe_end per caps.tsv:  1 stop
+2026-12-01T12:29:50Z ncn-chain cell 4: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (778 processes listed)
+2026-12-01T12:29:50Z ncn-chain cell 4: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-liveness-neon-salt-r2 (Liveness salt-diet) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c4
+2026-12-01T14:18:22Z ncn-chain cell 4: supervisor rc=0 END-MARKER: rc=0 2026-12-01T14:18:22Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c4/ledger.tsv
+2026-12-01T14:18:22Z ncn-chain cell 4: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T14:18:22Z ncn-chain cell 4: probe_end per caps.tsv:  1 stop
+2026-12-01T14:18:24Z ncn-chain cell 5: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (775 processes listed)
+2026-12-01T14:18:24Z ncn-chain cell 5: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-liveness-neon-plain-r3 (Liveness plain) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c5
+2026-12-01T15:17:43Z ncn-chain cell 5: supervisor rc=0 END-MARKER: rc=0 2026-12-01T15:17:43Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c5/ledger.tsv
+2026-12-01T15:17:43Z ncn-chain cell 5: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T15:17:43Z ncn-chain cell 5: probe_end per caps.tsv:  1 stop
+2026-12-01T15:17:45Z ncn-chain cell 6: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (784 processes listed)
+2026-12-01T15:17:45Z ncn-chain cell 6: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-liveness-neon-salt-r3 (Liveness salt-diet) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c6
+2026-12-01T16:05:59Z ncn-chain cell 6: supervisor rc=0 END-MARKER: rc=0 2026-12-01T16:05:59Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c6/ledger.tsv
+2026-12-01T16:06:00Z ncn-chain cell 6: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 NONE
+2026-12-01T16:06:00Z ncn-chain cell 6: NOTED a phase with no build record (it never launched: a reach result, not a hold)
+2026-12-01T16:06:00Z ncn-chain cell 6: probe_end per caps.tsv:  1 stop
+2026-12-01T16:06:01Z ncn-chain cell 7: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (784 processes listed)
+2026-12-01T16:06:01Z ncn-chain cell 7: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-aes-neon-plain-r1 (AES plain) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c7
+2026-12-01T17:13:21Z ncn-chain cell 7: supervisor rc=0 END-MARKER: rc=0 2026-12-01T17:13:21Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c7/ledger.tsv
+2026-12-01T17:13:21Z ncn-chain cell 7: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T17:13:21Z ncn-chain cell 7: probe_end per caps.tsv:  1 stop
+2026-12-01T17:13:23Z ncn-chain cell 8: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (773 processes listed)
+2026-12-01T17:13:23Z ncn-chain cell 8: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-aes-neon-salt-r1 (AES salt-diet) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c8
+2026-12-01T18:59:56Z ncn-chain cell 8: supervisor rc=0 END-MARKER: rc=0 2026-12-01T18:59:56Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c8/ledger.tsv
+2026-12-01T18:59:57Z ncn-chain cell 8: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T18:59:57Z ncn-chain cell 8: probe_end per caps.tsv:  1 stop
+2026-12-01T18:59:58Z ncn-chain cell 9: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (781 processes listed)
+2026-12-01T18:59:58Z ncn-chain cell 9: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-aes-neon-plain-r2 (AES plain) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c9
+2026-12-01T19:58:17Z ncn-chain cell 9: supervisor rc=0 END-MARKER: rc=0 2026-12-01T19:58:17Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c9/ledger.tsv
+2026-12-01T19:58:18Z ncn-chain cell 9: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T19:58:18Z ncn-chain cell 9: probe_end per caps.tsv:  1 stop
+2026-12-01T19:58:19Z ncn-chain cell 10: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (775 processes listed)
+2026-12-01T19:58:19Z ncn-chain cell 10: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-aes-neon-salt-r2 (AES salt-diet) AGY_PHASES=1,2 fresh probe_end stop as ncnblk-c10
+2026-12-01T21:39:51Z ncn-chain cell 10: supervisor rc=0 END-MARKER: rc=0 2026-12-01T21:39:51Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnblk-c10/ledger.tsv
+2026-12-01T21:39:51Z ncn-chain cell 10: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T21:39:51Z ncn-chain cell 10: probe_end per caps.tsv:  1 stop
+2026-12-01T21:39:51Z ncn-chain END rc=30 STOPPED before cell 11 by /Users/jyh/.fleet/executors/gemini.runs/ncnblk-chain/STOP (gemini 2026-12-01T20:15:37Z: <the driver box> reboot (his word 12:0x PST, 'Reboot today with 27.2.1'); the helm's order @119,073,83) (fired 10 of 31)

@@ -1,0 +1,28 @@
+READ AT 2026-12-02T00:19:03Z (the relaunch chain's chain.log grows while its chain runs; its INPUT hash is of this moment)
+INPUT ncn-o109-2026-11-30/NCN-block.tsv e37488c1bb5b8f3f
+INPUT ncn-o109-2026-11-30/NCN-block-c11on.tsv 2c7a020c138eb942
+INPUT ncn-o109-2026-11-30/NCN-block-c11on.MAP.tsv 198aa9064c6434e9
+INPUT ncnblk-chain/CHAIN-END ede509d7ee188659
+INPUT ncnblk-chain/chain.log ce52fccbd0eb231f
+INPUT ncnblk-chain/PAUSE-REBOOT.txt 397d555772786339
+INPUT ncnblkb-chain/chain.log 815ac5e922838b65
+C1 PASS: CHAIN-END rc=30, STOPPED before cell 11, fired=10 expected=31
+C2 PASS: NCN-block-c11on.tsv == NCN-block.tsv line 1 + lines 12-32 (cmp rc 0)
+C2 RED-CONTROL PASS: line 12 dropped compares UNEQUAL (cmp rc 1)
+C2 counts: relaunch manifest data rows 21 · MAP rows 21 (registered: 21 and 21)
+C2 last MAP row: ncnblkb-c21	block cell 31	cells-wcn-ntt-neon-salt-r1
+C3 PASS: the two START lines are equal after stamp and manifest are removed
+C3 the common START: ncn-chain START model gemini-4-neon-high export <THE RELEASE EXPORT>-4e76cc3a (4e76cc3a2c68515abe340741e6f17534227fb3a9) pin 1.5.11/62f2102784bb74b7 persist 600s probe_end stop
+C3 PASS: both chains log supervisor blob 53de50b64006
+C4 PASS: gap 2026-12-01T21:39:51Z to 2026-12-02T00:12:00Z = 9129 s, the record says 9129
+C4 PASS: the gap's end equals the relaunch chain's START stamp (2026-12-02T00:12:00Z)
+C4 PASS: the gap's start equals the stopped chain's CHAIN-END stamp (2026-12-01T21:39:51Z)
+C4 record rows sw_vers_before: 3
+C4 record rows sw_vers_after: 3
+C4 record rows kern_boottime_before: 1
+C4 record rows kern_boottime_after: 1
+C4   sw_vers_before: ProductVersion: 27.2
+C4   sw_vers_before: BuildVersion: 26B123
+C4   sw_vers_after: ProductVersion: 27.2.1
+C4   sw_vers_after: BuildVersion: 26B131
+VERDICT PASS (C1-C4, red control fails)

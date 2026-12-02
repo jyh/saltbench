@@ -1,0 +1,16 @@
+# check under test: pause_slice_check.sh sha256/16 ebbe370f4d353482
+BASELINE on the copy: rc 0
+MUTANT C1 fired=11: KILLED (rc 1, 'C1 FAIL')
+MUTANT C1 before cell 12: KILLED (rc 1, 'C1 FAIL')
+MUTANT C2 extra row: KILLED (rc 1, 'C2 FAIL')
+MUTANT C2 arm swapped in row 1: KILLED (rc 1, 'C2 FAIL')
+MUTANT C2 MAP short: KILLED (rc 1, 'VERDICT FAIL')
+MUTANT C3 pin moved: KILLED (rc 1, 'C3 FAIL')
+MUTANT C3 persist moved: KILLED (rc 1, 'C3 FAIL')
+MUTANT C3 supervisor blob: KILLED (rc 1, 'C3 FAIL')
+MUTANT C4 gap off by one: KILLED (rc 1, 'C4 FAIL')
+MUTANT C4 end not START: KILLED (rc 1, 'C4 FAIL')
+MUTANT C4 no AFTER reading: KILLED (rc 1, 'VERDICT FAIL')
+MUTANT input absent: KILLED (rc 1, 'ABSENT')
+MUTANT C4 start not CHAIN-END (sum kept true): KILLED (rc 1, 'C4 FAIL')
+MUTANT C3 START absent in both: KILLED (rc 1, 'C3 FAIL')

@@ -60,3 +60,37 @@ in words above); `SUBSTITUTED.tsv` lists each one's sha256/16 as written beside 
 - The lead's: `neon_luby_walls.sh` (read-only, run as a file on the run box) → `neon_luby_walls.tsv` (each cell's phase-1 and phase-2
   turn-loop walls, phase 1 read where the aside set it); `../recut/neon_recut.py` over those → `neon_recut.out`, run as `recut.sh` from the
   repo root (its output equals `neon_recut.out` byte for byte).
+
+## `pause/` — the driver box's reboot between block cells 10 and 11 (ADDENDUM 4)
+The block's chain `ncnblk` was stopped at its cell boundary for an operating-system update of the box the chain supervisor runs on (the
+driver box; the cells themselves run on the run box, which did not restart), and the block's remaining 21 cells were relaunched as
+chain `ncnblkb`. Every file is copied from where it was written; `SHA256-16.txt` lists each tracked file's sha256/16. Four receipts carry
+the driver box's host name (and one of them, `ncnblk-chain.log`, the release export's path too), and the lead's replay script carries the
+run box's host name and the release worktree's path, so each of the five was derived ONCE through ADDENDUM 2's seven rules plus an eighth,
+stated in words like the others: `<the driver box's host name>` → `<the driver box>`. `SUBSTITUTED.tsv` lists each
+one's sha256/16 as written beside the tracked copy's; the rest are byte for byte.
+- The hand's: `ncnblk-STOP` (the stop file, written 20:15:37Z while cell 10 ran), `ncnblk-CHAIN-END` (`rc=30 … STOPPED before cell 11 …
+  fired=10 expected=31`), `ncnblk-chain.log` (block cells 1–10, final), `PAUSE-REBOOT.txt` (the gap's start and end stamps, its length,
+  and the driver box's `sw_vers`, `uname` and `kern.boottime` before and after), and the three manifests: `NCN-block.tsv` (31 cells),
+  `NCN-block-c11on.tsv` (the relaunch's 21) and `NCN-block-c11on.MAP.tsv` (`ncnblkb-c<k>` → block cell `<k+10>`).
+- The lead's: `pause_slice_check.sh` (read-only, run as a file on the driver box over the hand's run directory) → `pause_slice_check.out`.
+  It checks the lead's four conditions as four arms: C1 the stopped chain ended before cell 11 with 10 of 31 fired; C2 the relaunch
+  manifest equals the block manifest's header plus lines 12–32 byte for byte, with a red control (line 12 dropped) that must compare
+  unequal; C3 the two chains' START lines are equal once stamp and manifest name are removed (model, release export, client pin,
+  persistence probe, probe end) and both log the same supervisor blob; C4 the gap's start equals the CHAIN-END stamp, its end equals the
+  relaunch's START stamp, its seconds equal end − start, and the record carries both OS readings. `pause_slice_check_mutants.sh` →
+  `pause_slice_check_mutants.out`: fourteen one-change mutants of the real inputs, each on a scratch copy, each must exit 1 on its own arm;
+  14 of 14 do. The relaunch chain's `chain.log` is still growing when the check runs, so its INPUT hash is of the `READ AT` moment only.
+- The lead's, on the OS update itself: the withheld suite is run ON THE DRIVER BOX (the release scorer, `score_wave_v3.sh`, copies each
+  cell's `solution.rs` from the run box and runs `B/run_tests.sh` locally), so the driver box's OS is an input to every block score. Luby's
+  six cells are the only block cells scored before the update (T-NCN and ADDENDUM 3; the per-problem light reads do no scoring).
+  `rescore_luby_after_reboot.sh` → `rescore_luby_after_reboot.out` re-scores those six after the update with the same release scorer tree
+  and the same invocation as the hand's harvest, into a scratch directory: 6 of 6 score files are BYTE-EQUAL to the files written before
+  the update (two runs, 00:21:36Z and 00:22:48Z on 2026-12-02; the first run's boottime line printed the microsecond field, a slip in
+  the script, fixed before the second). It records the pinned rustc and cargo (1.88.0), the system `cc` and `ld`, the SDK, and the
+  Command Line Tools package, whose install-time (1788995065, 2026-09-09) predates the update: the linker did not move. Its comparator
+  was red-controlled on a copy (`TESTS 19/19` → `18/19` reads unequal). On the run box it made only the scorer's own reads (`ssh test -e`,
+  `git rev-parse`, `scp` from the cell), no build, client or G baseline. LIMIT: one problem's suite; every other block score is taken
+  after the update, so within the block the scorer's host is one OS for all cells but Luby's six, and those six read the same on both.
+- How the gap stays out of lane pace: `../recut/neon_recut.py` keys each chain by its ledger's directory name (kent's read of #502), so a
+  re-cut over `ncnblk-c<N>` and `ncnblkb-c<N>` ledgers in their own chain directories never takes the gap as a between-cell gap.
