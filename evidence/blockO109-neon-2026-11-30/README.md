@@ -83,14 +83,15 @@ one's sha256/16 as written beside the tracked copy's; the rest are byte for byte
   14 of 14 do. The relaunch chain's `chain.log` is still growing when the check runs, so its INPUT hash is of the `READ AT` moment only.
 - The lead's, on the OS update itself: the withheld suite is run ON THE DRIVER BOX (the release scorer, `score_wave_v3.sh`, copies each
   cell's `solution.rs` from the run box and runs `B/run_tests.sh` locally), so the driver box's OS is an input to every block score. Luby's
-  six cells are the only block cells scored before the update (T-NCN and ADDENDUM 3; the per-problem light reads do no scoring).
+  six cells (T-NCN and ADDENDUM 3) are the only Neon cells scored before the update; no cell of the block has been scored (its supervisor
+  directories hold no score file, and the per-problem light reads do no scoring).
   `rescore_luby_after_reboot.sh` → `rescore_luby_after_reboot.out` re-scores those six after the update with the same release scorer tree
   and the same invocation as the hand's harvest, into a scratch directory: 6 of 6 score files are BYTE-EQUAL to the files written before
   the update (two runs, 00:21:36Z and 00:22:48Z on 2026-12-02; the first run's boottime line printed the microsecond field, a slip in
   the script, fixed before the second). It records the pinned rustc and cargo (1.88.0), the system `cc` and `ld`, the SDK, and the
   Command Line Tools package, whose install-time (1788995065, 2026-09-09) predates the update: the linker did not move. Its comparator
   was red-controlled on a copy (`TESTS 19/19` → `18/19` reads unequal). On the run box it made only the scorer's own reads (`ssh test -e`,
-  `git rev-parse`, `scp` from the cell), no build, client or G baseline. LIMIT: one problem's suite; every other block score is taken
-  after the update, so within the block the scorer's host is one OS for all cells but Luby's six, and those six read the same on both.
+  `git rev-parse`, `scp` from the cell), no build, client or G baseline. LIMIT: one problem's suite; every score in this block is taken
+  after the update, so across the arm the scorer's host is one OS for all cells but Luby's six, and those six read the same on both.
 - How the gap stays out of lane pace: `../recut/neon_recut.py` keys each chain by its ledger's directory name (kent's read of #502), so a
   re-cut over `ncnblk-c<N>` and `ncnblkb-c<N>` ledgers in their own chain directories never takes the gap as a between-cell gap.

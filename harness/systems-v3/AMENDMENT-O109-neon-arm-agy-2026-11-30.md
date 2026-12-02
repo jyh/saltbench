@@ -530,3 +530,44 @@ output equals the block below byte for byte), the argon price (`neon_price.out`)
 it; the lead reads T-WCN at the object before WCN's other 11. The wave's pool read at each dispatch stays the refusal (§N0 row 7) and the
 run box stays QUIET for the block. The pause's bounded slot (ADDENDUM 2) was taken by one app read, opened after the last Luby cell
 ended and closed by its own "done" before this GO; no cell ran in it.
+
+# ⚖️ ADDENDUM 4 (2026-12-02, bench) — THE DRIVER BOX'S REBOOT BETWEEN BLOCK CELLS 10 AND 11; ITS OS UPDATE, READ AS A SCORER INPUT. APPENDED; §N0–§N9, ADDENDA 1–3 unchanged.
+Every receipt named here is in `evidence/blockO109-neon-2026-11-30/pause/` (its `SHA256-16.txt`; five were derived through ADDENDUM 2's
+seven rules plus an eighth for the driver box's host name, listed in `SUBSTITUTED.tsv` and stated in words in the evidence README).
+T-WCN's read, cell `ncnlvns301`'s ruling (bus offset 118,674,081) and the T-WCN tools, which earlier posts placed in this addendum, move
+to ADDENDUM 5, written at T-WCN.
+**THE PAUSE (the lead's CONCUR, bus offset 119,088,186, on the hand's proposal).** The box the chain supervisor runs on (the driver box;
+the cells run on the run box, which did not restart) took an OS update with its restart. The hand wrote STOP at 20:15:37Z on 2026-12-01
+while block cell 10 (AES salt-diet#2) ran. The chain tests STOP at the top of its loop, before the client pin, the quiet gate and the
+root check, so §N0 row 7's "a live cell is never interrupted" held: cell 10 ran to WAVE-DONE (end-1 LANDED 21:18:02Z, end-2 LANDED
+21:39:22Z, both on client 62f2102784bb74b7), and the chain ended `rc=30 … STOPPED before cell 11 … fired=10 expected=31` at 21:39:51Z
+(`ncnblk-CHAIN-END`, `ncnblk-STOP`, `ncnblk-chain.log`). The remaining 21 cells (block cells 11–31, T-WCN last) were relaunched as chain
+`ncnblkb`, START 00:12:00Z on 2026-12-02. The lead's four conditions, read at the object by `pause_slice_check.sh` (VERDICT PASS; 14 of
+14 one-change mutants each fail it on their own arm):
+- C1: no cell straddles the pause. The stopped chain fired 10 of 31 and stopped before cell 11; the run box did not restart.
+- C2: the relaunch manifest `NCN-block-c11on.tsv` equals `NCN-block.tsv`'s header plus lines 12–32 byte for byte (`cmp` rc 0; with line
+  12 dropped, rc 1). `NCN-block-c11on.MAP.tsv` maps `ncnblkb-c<k>` to block cell `<k+10>`; T-WCN is `ncnblkb-c21`.
+- C3: the two chains' START lines are equal once stamp and manifest name are removed: model gemini-4-neon-high, release export
+  4e76cc3a, client pin 1.5.11/62f2102784bb74b7, persistence probe 600 s, probe end stop. Both log supervisor blob 53de50b64006.
+- C4: the gap runs from the stopped chain's CHAIN-END (21:39:51Z) to the relaunch's START (00:12:00Z), 9,129 s. `PAUSE-REBOOT.txt`
+  carries both stamps and the driver box's `sw_vers`, `uname` and `kern.boottime` before and after: 27.2 (26B123) before, 27.2.1 (26B131)
+  after, the kernel version string unchanged.
+- The split is arm-balanced inside AES: plain#1–2 and salt-diet#1–2 (block cells 7–10) ran before it, plain#3 and salt-diet#3 (11–12)
+  after it.
+- Lane pace: the RESULT excludes the gap from lane pace and states it beside. `../recut/neon_recut.py` keys each chain by its ledger
+  directory (kent's read of #502), so with `ncnblk-c<N>` and `ncnblkb-c<N>` ledgers in their own chain directories the gap is never
+  taken as a between-cell gap.
+**THE OS UPDATE, DECLARED, NOT HELD.** No byte a subject reads moved: the subject and its client run on the run box, so §N0 row 4's list
+of subject bytes is unchanged. ⛔ But the update is a SCORER input. The release scorer (`score_wave_v3.sh` at 4e76cc3a) copies each cell's
+`solution.rs` from the run box and runs the withheld suite (`B/run_tests.sh`) ON THE DRIVER BOX, with the driver box's pinned toolchain
+(rustc and cargo 1.88.0) and the system linker. Luby's six cells (T-NCN and ADDENDUM 3) are the only Neon cells scored before the update;
+no cell of this block has been scored (its supervisor directories hold no score file, and the per-problem light reads score nothing). The lead re-scored those six after the update with the same scorer tree and the same
+invocation as the hand's harvest, into a scratch directory (`rescore_luby_after_reboot.sh` → `.out`): 6 of 6 score files are BYTE-EQUAL
+to the ones written before it, in two runs. The Command Line Tools package's install-time (2026-09-09) predates the update, so the linker
+did not move. The comparator reads `TESTS 19/19` → `18/19` on a copy as unequal. On the run box the replay made only the scorer's own
+reads (no build, client or G baseline; the run box stays QUIET for the block, §N3 item 9 (iii)).
+- LIMIT: one problem's suite. Every score in this block is taken after the update, so across the arm the scorer runs on one OS for every
+  cell except Luby's six, and those six read the same on both. A Neon score is never compared with an argon one (§N0 row 1's seam), so
+  the update draws no line across a comparison this arm makes.
+- WRONG IF a block cell's score is found to have been taken on a box other than the driver box, or a re-score after the update of any
+  cell scored before it differs from its first score.
