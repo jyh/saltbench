@@ -77,7 +77,7 @@ NCN MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 
   CTL-READ, no search served in either phase). **A sign, never a size**: nothing here estimates a premium.
 - ⚠️ **Five cells' phase-2 TOKEN, TURN and WALL figures are NOT POOLABLE across arms**, by the scorer's own flag ("TRUNCATED n turn(s) cut
   by the per-turn deadline — the PASS/FAIL below stands"): `ncnlsnp101`, `ncnlsns101`, `ncnlsns201`, `ncnlsns301`, `ncnmfns201` (their score
-  receipts under `receipts/`). Plain 1, salt-diet 4: the deadline cut the salt-diet arm more often, a direction that cannot make salt-diet look better. Their values stand in the
+  receipts under `receipts/`). Plain 1, salt-diet 4. Their values stand in the
   lines above as printed; a reader pooling T or wall_s must leave them out.
 - §N5's PRICE, registered before any data from ARGON's walls on the same problem and arm (`../neon_price.out`): `NCN total: 104238 s =
   29.0 h` of cell wall. It is not a Neon estimate (§N5 LIMIT (a)), and no ratio between it and Neon's walls is printed.
