@@ -1,0 +1,8 @@
+score_wave: tools from <THE HAND'S CLEAN RELEASE WORKTREE>-4e76cc3a/harness/systems-v3 (4e76cc3a2c68) · tasks from <THE HAND'S CLEAN RELEASE WORKTREE>-4e76cc3a/tasks/systems-v3
+score_wave: §H6 fault rows applied: 8,9,10 (declared by WAVE_FAULT_ROWS) · phase=2 (declared by WAVE_PHASE)
+score_wave: PHASE 2 (declared by WAVE_PHASE) · END read from ctl/end-2 · receipt and fault rows at phase 2 · suite B/ · at P=2 the row carries TESTS (PASSES) REGRESSIONS CLAUSE_TESTS (FAILURES, referee_v3.py:85)
+CELL      BRIEFING           FAULT                    END(p2)    VERDICT   TESTS
+ncnlvnp101 SCORED             shell-ok+fence-ok        LANDED     PASS      TESTS 16/16 REGRESSIONS 0/11 CLAUSE_TESTS 0/5
+
+  ✅ POOLABLE: all 1 cells share interface 1d1703449d450009 (normalised over the per-cell work order line)
+  ENDED 1/1 · LANDED 1 · SCORABLE 1 · EXCLUDED 0 · FAULT-VOID 0 · UNFETCHED 0 · POST-ASIDE 0 · TRUNCATED 0 · NOT-LANDED 0 · FULL PASS 1 of 1 scored - PHASE 2

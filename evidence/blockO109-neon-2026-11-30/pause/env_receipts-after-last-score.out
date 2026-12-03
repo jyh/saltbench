@@ -1,0 +1,27 @@
+READ AT 2026-12-03T09:58:54Z
+== DRIVER BOX (the scorer's host)
+sw_vers: 27.2.1 26B131 · kern.boottime 1796169583 = 2026-12-01T23:59:43Z
+xcode-select -p: /Applications/Xcode.app/Contents/Developer
+xcrun -f ld: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld
+xcrun -f cc: /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/cc
+ld -v: @(#)PROGRAM:ld PROJECT:ld-27106.1
+cc --version: Apple clang version 21.0.0 (clang-2100.4.1.1)
+ld sha256/16 7f7041b1bb30e5e6 · mtime 2026-10-20T02:11:13Z
+xcodebuild -version: Xcode 27.2 Build version 27B52 
+Xcode.app Info.plist mtime 2026-10-23T00:56:35Z
+sdk: 27.2 at /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk · SDKSettings.json mtime 2026-10-03T20:20:38Z
+pkg com.apple.pkg.CLTools_Executables: version: 27.0.0.0.1788430756 install-time: 1788995065 
+pkg com.apple.pkg.CLTools_SDK_macOS_LMOS: version: 27.0.0.0.1788430673 install-time: 1788995072 
+pkg com.apple.pkg.CLTools_SDK_macOS_NMOS: version: 27.0.0.0.1788430688 install-time: 1788995066 
+pkg com.apple.pkg.CLTools_SwiftBackDeploy: version: 27.0.0.0.1788430643 install-time: 1788995076 
+pkg com.apple.pkg.CLTools_macOS_SDK: version: 27.0.0.0.1788430631 install-time: 1788995076 
+install history since 2026-11-25:
+  install 2026-12-02T00:09:50Z | macOS 27.2.1 | 27.2.1 | softwareupdated
+  install 2026-12-02T00:10:01Z | RosettaUpdateAuto | - | bootinstalld
+== RUN BOX (where the subjects run)
+sw_vers: 27.2 26B123 · kern.boottime 1793329035
+install history since 2026-11-25:
+  install 2026-11-26T14:40:10Z | XProtectPayloads | 171 | softwareupdated
+  install 2026-11-26T14:40:14Z | XProtectPlistConfigData | 5377 | softwareupdated
+  install 2026-11-29T19:59:00Z | RosettaUpdateAuto | - | softwareupdate
+rc of the run-box read: 0
