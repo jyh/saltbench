@@ -50,9 +50,24 @@ read from a secondary record rather than the object, the row says so.
 | pin | dataset repo revision `c104f840cc67f8b6eec6f759ebc8b2693d585d4a`; sha256 over the canonicalised rows recorded in `TASKLIST.json` (`rows_sha256_canonical`) |
 | licence | the SWE-bench code repository (`SWE-bench/SWE-bench`) is MIT (read at the object 2026-09-02). The dataset card carries NO licence field (read 2026-09-02). The problem statements are GitHub issue text authored by the issue reporters of the source repositories; the gold patches and tests are code of the source repositories under their licences (next row). This repository treats the issue text as redistributable under the source repository's licence plus the SWE-bench release, and states that this is a reading, not a ruling |
 | source repositories of the 30 drawn statements | astropy/astropy BSD-3-Clause · django/django BSD-3-Clause · matplotlib/matplotlib "License agreement for matplotlib versions 1.3.0 and later" (PSF-style, BSD-compatible) · psf/requests Apache-2.0 · pydata/xarray Apache-2.0 · pytest-dev/pytest MIT · scikit-learn/scikit-learn BSD-3-Clause · sphinx-doc/sphinx BSD-2-Clause (GitHub reports NOASSERTION; the file is the two-clause BSD text) · sympy/sympy BSD-3-Clause with derived-code notices. All read at the repositories' current default branch on 2026-09-02, not at the task base commits |
-| redistributed here | **No issue text.** `TASKLIST.json` (the 30 ids, the pinned revision `dataset_repo_sha`, and `rows_sha256_canonical` over the 500 canonicalised rows the draw was made from), `IMAGE-DIGESTS.json` (public `swebench/sweb.eval.x86_64.*` image names and digests), and the projection's own sha256 in `harness/HASHES.txt` (key `problem_statements.json`) together with the 30 `prompt-canonical <id> <sha>` pins. `harness/data/problem_statements.json` (30 rows of `instance_id`, `repo`, `base_commit`, `version`, `problem_statement`) was dropped from the public tree on the owner's ruling of 2026-09-02 and is re-derived by `harness/fetch_problem_statements.py`, which verifies its output against both pins; the rebuild was measured byte-identical to the file the episodes read before the file was removed. `data/verified.json` is the local copy of the dataset and is NOT tracked |
+| redistributed here | **No issue text in the current tree; the 30 statements remain in public history before 2026-09-02** (corrected 2026-11-29: this cell read "No issue text", which held for the tree and not for the history). `TASKLIST.json` (the 30 ids, the pinned revision `dataset_repo_sha`, and `rows_sha256_canonical` over the 500 canonicalised rows the draw was made from), `IMAGE-DIGESTS.json` (public `swebench/sweb.eval.x86_64.*` image names and digests), and the projection's own sha256 in `harness/HASHES.txt` (key `problem_statements.json`) together with the 30 `prompt-canonical <id> <sha>` pins. `harness/data/problem_statements.json` (30 rows of `instance_id`, `repo`, `base_commit`, `version`, `problem_statement`) was committed on 2026-08-28 (`cb8cea3`, 87,110 bytes) and dropped from the public tree on the owner's ruling of 2026-09-02 (`c2a6c29`); the commits before that one still carry it, and on the owner's ruling of 2026-11-29 the history is not rewritten. It is re-derived by `harness/fetch_problem_statements.py`, which verifies its output against both pins; the rebuild was measured byte-identical to the file the episodes read before the file was removed. `data/verified.json` is the local copy of the dataset and is NOT tracked |
 | attribution in the record | `PRE-REGISTRATION.md` section 3, `SCOUT-STAGE0.md`, `RESULTS-stage0-2026-08-29.md` |
-| obligation | none arises from issue text, since none is redistributed; a reader who rebuilds the projection takes the source repositories' licences with it, and the `repo` field carries the attribution per row. The scorer is `swebench` 4.1.0 (MIT), used unmodified through the pinned images |
+| obligation | none arises from the current tree, which carries no issue text. The history before 2026-09-02 carries the 30 statements, under the reading stated in the licence row above (the source repositories' licences plus the SWE-bench release). A reader who rebuilds the projection takes the source repositories' licences with it, and the `repo` field carries the attribution per row. The scorer is `swebench` 4.1.0 (MIT), used unmodified through the pinned images |
+
+### 1.4 S3-Systems (authored for this benchmark; added 2026-11-28)
+
+| field | value |
+|---|---|
+| source | authored for this benchmark, not drawn from a public set: five classic systems components in Rust, `Crc32`, `FreeList`, `LRU`, `LZW` and `Paxos`. The algorithms are classic and have public implementations; what was authored here is the cards, the references, the suites and the mutants (the paper states the recall confound this leaves). Each is four files of one shape: a task card, a greenfield reference (`G`), a base plus a change request for a maintenance card (`B`), and the referee's name list. Each of the ten cards carries a withheld test suite, and a withheld mutant set was authored against each suite |
+| pin | a dated export, frozen before any model call. Its file shape and its byte counts (9,141 · 12,917 · 14,643 · 20,861 · 16,037) are recorded in `harness/systems-v3/PRICE-campaign-matrix-opus-1-2026-09-08.md` section 1. The expansion toward fourteen problems is registered in `harness/systems-v3/AMENDMENT-O37-nine-greenfield-claude-2026-09-25.md` |
+| licence | no third-party licence applies, because the cards, references, suites and mutants were written for this benchmark and none is taken from another work |
+| redistributed here | nothing of the population itself. The cards, references, suites and mutants are withheld by design: a suite that is published is no longer withheld. What this repository holds about the population is the record of its runs (the registration, result and census files under `harness/systems-v3/`, and the `evidence/` directories), under `LICENSE-DATA` for documents and records and `LICENSE` for code, as for the rest of the repository |
+| attribution in the record | the paper's S3 section; `harness/systems-v3/PRICE-campaign-matrix-opus-1-2026-09-08.md`; `harness/systems-v3/RESULT-hidden-test-strength-v3.md` |
+| obligation | none to a third party. What an authored population gives up is independent authorship; the paper states that as a limitation |
+
+This row was missing until 2026-11-28, although the paper has said since commit 390ae3d (2026-09-09) that this file
+covers "every population in this paper, the authored one included". A read of that sentence against this file found
+the gap.
 
 ## 2. Third-party tools the harness pins (not redistributed)
 
@@ -70,7 +85,8 @@ read from a secondary record rather than the object, the row says so.
 
 The run records (`evidence/`, tracked; `runs/`, untracked, 61 MB; the S2-Lean and S2-Rust episode
 archives, on the Studio state roots and NOT in this repository) contain the agent's transcripts,
-its patches, proofs and specifications, and the referee's verdicts. They are this campaign's
+its patches, proofs and specifications, and the referee's verdicts. The transcripts are in the two
+untracked parts; the tracked `evidence/` holds no agent transcript (corrected 2026-11-29). They are this campaign's
 measurements. They are a separate data asset under the data licence in `LICENSE-DATA` (CC BY 4.0, chosen by the
 repository owner on 2026-09-02);
 its DOI is assigned at release (Zenodo) and recorded here on the flip day, and section 4 states what
@@ -89,7 +105,9 @@ the asset still needs before that day. Two notes travel with them:
    this campaign's own measurements, with no further provider-imposed condition on the recipient.
    Recorded in `PUBLISH-CHECKLIST.md` item (d) and section (j).
 2. Content of the transcripts. The transcripts quote task text (issue text, Lean and Rust source
-   from the populations above, under those licences) and agent-written code. They also carry
+   from the populations above, under those licences) and agent-written code. None of them is in
+   this repository's tree: they are the separate run-record asset of section 4, and no tracked
+   file carries an S1 issue text (added 2026-11-29). They also carry
    absolute paths of the machines the episodes ran on (`/Users/jyh/...`). Those paths identify a
    machine layout, not a private record; they are kept, because rewriting a transcript is an edit
    to a measurement. Zero secrets and zero fleet or seat content were found (item (d)).

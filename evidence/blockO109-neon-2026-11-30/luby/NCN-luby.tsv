@@ -1,0 +1,6 @@
+# root	task	arm	reps	prefix	extra	phases	copy_from   (NCN Luby rest, release 4e76cc3a; bench's GO @117,708,271 item 1: plain#1 · plain#2 · salt-diet#2 · plain#3 · salt-diet#3)
+cells-ncn-luby-neon-plain-r1	Luby	plain	1	ncnlbnp1		1,2	-
+cells-ncn-luby-neon-plain-r2	Luby	plain	1	ncnlbnp2		1,2	-
+cells-ncn-luby-neon-salt-r2	Luby	salt-diet	1	ncnlbns2		1,2	-
+cells-ncn-luby-neon-plain-r3	Luby	plain	1	ncnlbnp3		1,2	-
+cells-ncn-luby-neon-salt-r3	Luby	salt-diet	1	ncnlbns3		1,2	-

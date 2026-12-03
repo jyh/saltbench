@@ -1,0 +1,25 @@
+== cells-ncn-luby-neon-plain-r1
+Gemini Models	Weekly Limit Remaining	67%	2026-12-03T07:03:46Z
+Gemini Models	Five Hour Limit Remaining	100%	2026-12-01T06:56:59Z
+Claude and GPT models	Weekly Limit Remaining	100%	1970-01-01T00:00:00Z
+Claude and GPT models	Five Hour Limit Remaining	100%	1970-01-01T00:00:00Z
+== cells-ncn-luby-neon-plain-r2
+Gemini Models	Weekly Limit Remaining	66%	2026-12-03T07:03:46Z
+Gemini Models	Five Hour Limit Remaining	99%	2026-12-01T06:56:59Z
+Claude and GPT models	Weekly Limit Remaining	100%	1970-01-01T00:00:00Z
+Claude and GPT models	Five Hour Limit Remaining	100%	1970-01-01T00:00:00Z
+== cells-ncn-luby-neon-salt-r2
+Gemini Models	Weekly Limit Remaining	66%	2026-12-03T07:03:46Z
+Gemini Models	Five Hour Limit Remaining	98%	2026-12-01T06:56:59Z
+Claude and GPT models	Weekly Limit Remaining	100%	1970-01-01T00:00:00Z
+Claude and GPT models	Five Hour Limit Remaining	100%	1970-01-01T00:00:00Z
+== cells-ncn-luby-neon-plain-r3
+Gemini Models	Weekly Limit Remaining	66%	2026-12-03T07:03:46Z
+Gemini Models	Five Hour Limit Remaining	96%	2026-12-01T06:56:59Z
+Claude and GPT models	Weekly Limit Remaining	100%	1970-01-01T00:00:00Z
+Claude and GPT models	Five Hour Limit Remaining	100%	1970-01-01T00:00:00Z
+== cells-ncn-luby-neon-salt-r3
+Gemini Models	Weekly Limit Remaining	100%	2026-12-08T06:11:11Z
+Gemini Models	Five Hour Limit Remaining	99%	2026-12-01T11:11:11Z
+Claude and GPT models	Weekly Limit Remaining	100%	1970-01-01T00:00:00Z
+Claude and GPT models	Five Hour Limit Remaining	100%	1970-01-01T00:00:00Z

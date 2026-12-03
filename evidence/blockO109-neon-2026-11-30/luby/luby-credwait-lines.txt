@@ -1,0 +1,17 @@
+2026-12-01T02:14:52Z widen-Luby the client does not consider a refresh due yet; waiting 1179s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T02:34:39Z widen-Luby CREDENTIAL WINDOW now 3591s - launching
+2026-12-01T02:52:06Z widen-Luby CREDENTIAL WINDOW 2544s remaining (need 2400s) - launching
+2026-12-01T03:08:10Z widen-Luby the client does not consider a refresh due yet; waiting 1340s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T03:30:38Z widen-Luby CREDENTIAL WINDOW now 3591s - launching
+2026-12-01T03:47:57Z widen-Luby CREDENTIAL WINDOW 2552s remaining (need 2400s) - launching
+2026-12-01T04:06:32Z widen-Luby the client does not consider a refresh due yet; waiting 1197s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T04:26:44Z widen-Luby CREDENTIAL WINDOW now 3584s - launching
+2026-12-01T04:52:03Z widen-Luby the client does not consider a refresh due yet; waiting 1825s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T05:22:36Z widen-Luby CREDENTIAL WINDOW now 3591s - launching
+2026-12-01T05:47:03Z widen-Luby the client does not consider a refresh due yet; waiting 1884s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T06:18:34Z widen-Luby CREDENTIAL WINDOW now 3592s - launching
+2026-12-01T06:33:55Z widen-Luby CREDENTIAL WINDOW 2671s remaining (need 2400s) - launching
+2026-12-01T06:48:26Z widen-Luby the client does not consider a refresh due yet; waiting 1559s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T07:14:38Z widen-Luby CREDENTIAL WINDOW now 3586s - launching
+2026-12-01T07:40:00Z widen-Luby the client does not consider a refresh due yet; waiting 1825s for its refresh window rather than launching into the last minutes of a token
+2026-12-01T08:10:33Z widen-Luby CREDENTIAL WINDOW now 3591s - launching

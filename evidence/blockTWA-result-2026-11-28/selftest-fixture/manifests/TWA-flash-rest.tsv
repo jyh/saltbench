@@ -1,0 +1,12 @@
+# DRAFT (not released until bench's ADDENDUM 2): TWA flash (gemini-3.8-flash-high) rest, 11 cells in §TWA2 order (WHT then NTT; plain#1 salt-diet#1 ... salt-diet#3, T-TWA-F removed). Export 88b63df9, supervisor 81792dbe, one-phase (AGY_PHASES unset), pin 1.5.11/62f2102784bb74b7. saltbench #467 §TWA2.
+cells-twa-wht-flash-plain-r1	WHT	plain	1	twawfp1	--field greenfield --statement
+cells-twa-wht-flash-plain-r2	WHT	plain	1	twawfp2	--field greenfield --statement
+cells-twa-wht-flash-salt-r2	WHT	salt-diet	1	twawfs2	--field greenfield --statement
+cells-twa-wht-flash-plain-r3	WHT	plain	1	twawfp3	--field greenfield --statement
+cells-twa-wht-flash-salt-r3	WHT	salt-diet	1	twawfs3	--field greenfield --statement
+cells-twa-ntt-flash-plain-r1	NTT	plain	1	twanfp1	--field greenfield --statement
+cells-twa-ntt-flash-salt-r1	NTT	salt-diet	1	twanfs1	--field greenfield --statement
+cells-twa-ntt-flash-plain-r2	NTT	plain	1	twanfp2	--field greenfield --statement
+cells-twa-ntt-flash-salt-r2	NTT	salt-diet	1	twanfs2	--field greenfield --statement
+cells-twa-ntt-flash-plain-r3	NTT	plain	1	twanfp3	--field greenfield --statement
+cells-twa-ntt-flash-salt-r3	NTT	salt-diet	1	twanfs3	--field greenfield --statement

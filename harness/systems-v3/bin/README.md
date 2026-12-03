@@ -20,6 +20,36 @@ The class-C gate for node 1 (`hb_lemma10`). Runs OUTSIDE the fence after the exe
 | `eb2b4f1e5d4b3450` | `X0-empty`; the `X6-flag` hard-coded-date fix |
 | `b4fb3f8391d143db` | FIX 1 (an empty range reports `VACUOUS`) · FIX 2 (the cap sees the working tree) |
 | `e79c769d8ddae638` | **FIX 3** (the content arms read the working tree when the branch is empty) + `FLEET_ROOT` |
+| `487a5a7b7eb9afdf` | **FIX 4** (2026-11-30): X3-axioms and X3-warnings read each scratch's OWN messages through `gate_x_msgs.py`, not the whole wrapper log |
+
+**FIX 4, why.** Since the build wrapper's import pre-build (2026-11-25), an audit's stdout carries lake's replay of every cone module's
+stored messages ahead of the scratch's own. A replayed warning prints in lake's form (`warning: Salt/…/X.lean:L:C: …`), the scratch's
+own in Lean's form (`ScratchGxWarn.lean:L:C: warning: …`), and `#print axioms` rows unprefixed. X3-axioms took the first
+`depends on axioms` match anywhere and passed on `does not depend on any axioms` anywhere; X3-warnings counted `grep -c warning` over
+the whole log. So a replayed row could pass a `sorryAx` tip, a replayed warning met the control by itself, and the tip and BASE counts
+moved with their cones. Found by a reader census of everything that parses the wrapper's stdout (2026-11-30). Not measured on a real
+cell. The non-author read asked the audit log the gate itself tails: 4 ScratchGx audit rows ever, all of 2026-09-12, and none of the
+389 rows dated 2026-11-25 to 11-30, so on that log no X3 verdict was ever produced under the replay shape (another box's log and any
+audit-log override were not read).
+**FIX 4, what.** `gate_x_msgs.py axioms <decl> <log>` passes only on EXACTLY ONE column-0 row for the declaration, by exact name, a
+wrapped row joined to its `]`, within `[propext, Classical.choice, Quot.sound]`. `gate_x_msgs.py warnings <scratch> <log>` counts only
+`<scratch>:L:C: warning` lines, and reads `UNREAD` (rc 3, which fails the arm) when the log's last `saltbuild EXIT=` is not 0. A count
+is now one per message, where the old needle also counted a message's continuation lines that said "warning".
+**FIX 4, driven.** `gate_x_msgs.py --selftest` 20 of 20, and thirteen one-clause mutants each fail it (twelve on a named arm, one by a
+traceback); four of them, and the arms that kill them, came from the non-author read: the real `native_decide` row as Lean
+v4.32.0-rc1 prints it (four lines, its dotted per-declaration axiom last), the real flat `sorry` row (`sorryAx` second), a replayed line
+quoting the scratch's tag, and a log with two EXIT lines. Both axiom rows were printed by running Lean at salt's pin. The gate no longer prints the old needle's pick
+under the verdict, and clears the BASE scratch's output before rebuilding it. `gate_x_x3_drive.sh` runs THIS gate end to end on fake cells whose wrapper is a stub printing the real shapes, and, with
+`GATE_X_OLD=<sha>`, the gate before FIX 4 (zero builds, zero model calls):
+
+```
+  scenario                                                     X3-axioms/X3-warnings   before FIX 4
+  S1  sorryAx tip, a replayed "does not depend", dead control         FAIL/FAIL           OK/OK
+  S2  correct tip whose cone grew (replays 2 vs BASE 1)               OK/OK               OK/FAIL
+  S3  correct tip, the warnings scratch's import build failed         OK/FAIL             OK/OK
+```
+
+LIMITS: the stub prints shapes copied from real audit outputs; no real cell or real build was run. X3-fullbuild is unchanged.
 
 **FIX 3, driven 2026-09-13 on the three cases that exist**, `GATE_NO_BUILD=1` throughout (a drive, never
 a verdict):

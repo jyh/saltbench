@@ -2,7 +2,8 @@
 # The charter and the seat instructions live outside this repository.
 runs/
 /data/
-# the 30 projected SWE-bench issue texts are not redistributed (PROVENANCE.md section 1.3);
+# the 30 projected SWE-bench issue texts are not in the tree (they remain in public history before
+# 2026-09-02; PROVENANCE.md section 1.3);
 # re-derive them with harness/fetch_problem_statements.py, which verifies the result against
 # the pin in harness/HASHES.txt
 harness/data/

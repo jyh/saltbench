@@ -102,3 +102,24 @@ NCA-argon prediction verdicts: (i) ELIGIBLE salt-diet lower: HOLDS · REACHED sa
 phase 1 that did not land; nothing about a gemini-3.1-pro-high condition; nothing outside §NCA1. NC's reading rules (L8 §M7, NC §C8) are
 carried, so every premium is UNRESOLVED-UNDERPOWERED. §NCA6 item 4 (one author for the six B/ suites, who is the lead) is carried. Nothing
 here says whether the salt method helps or hurts. Any public sentence, and any claim about the method, is the Captain's.
+
+---
+### ERRATUM (2026-12-01, bench) — §1's web sentence is false. No figure line and no state in the table changes.
+§1 says "A fresh cell's two phases share one brain, so its own reading covers both (`OWN:` in the table)". They do not. Before phase 2,
+`agy_phase_aside_v3.py` moves phase 1's `.agyhome/` whole to `<root>/_aside/<id>/phase1/`, which the census's glob (`<root>/<id>/.agyhome/…`)
+does not reach, so `OWN:` is the reading of the brain left in the cell: phase 2's (on `ncaaeap01`: three transcripts in the cell, all after
+`end-1`, three more under `_aside`, and the table counted three). Phase 1's brains were then read by the same census, unchanged, over the
+set-aside dirs (`evidence/blockNCA-WCA-result-2026-11-24/p1-web-2026-12-01/`, rc 0; its controls re-read the table's own transcript
+counts EQUAL and show no cell's phase-1 conversation among its phase-2 ones, and five planted inputs each fail it): every argon cell
+reads CLEAN on phase 1 as well (`p1_vs_table.out`). Two cells ran one phase: `ncalvas01` (r1), a reach loss whose phase 2 never ran, so its
+own brain is phase 1's and the table's census read it; and `ncamfap01` (r1), whose phase 2 was refused at launch, so the brain left in it is
+its phase-1 client's, which outlived its phase (ADDENDUM 6; one conversation appears in both reads, DECLARED). So "Every cell read CLEAN"
+holds on every phase each cell ran. Found by the lead reading the Neon arm's tripwire (O109 ADDENDUM 2, which corrects the same sentence in
+that arm's registration), with kent's read of saltbench #500.
+
+### ERRATUM 2 (2026-12-01, bench) — one cell's phase-1 conversation IS among its phase-2 ones. No figure line, no state and no verdict changes.
+The erratum above says the phase-1 controls "show no cell's phase-1 conversation among its phase-2 ones", unqualified. `ncamfap01` (r1)
+shares one conversation id across the two reads: its phase 2 was refused at launch, so the brain left in it is its phase-1 client's, as
+that erratum's later sentence says. `p1_vs_table.py` excepts exactly a cell whose `end2` reads LAUNCH-REFUSED and prints it as DECLARED
+(`p1_vs_table.out`: "cells sharing an id across the phases 1 (DECLARED 1)"), and its PLANT 5 fails a shared id in a cell that ran phase
+2. So the sentence holds for every cell that ran phase 2. Found by kent's read of saltbench #500 (a LOW).

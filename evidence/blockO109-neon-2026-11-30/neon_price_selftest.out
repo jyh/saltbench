@@ -1,0 +1,6 @@
+arm 1 median x3 per block: PASS
+arm 2 UNREAD excluded: PASS
+arm 3 no argon row refuses: PASS
+arm 4 unreadable condition refuses: PASS
+arm 5 discard counted: PASS
+SELFTEST PASS 5/5

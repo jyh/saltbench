@@ -1,0 +1,4 @@
+2026-12-02T00:12:00Z ncn-chain supervisor blob 53de50b64006 == the export's
+2026-12-02T00:12:00Z ncn-chain START manifest NCN-block-c11on.tsv (21 cell(s)) model gemini-4-neon-high export <THE RELEASE EXPORT>-4e76cc3a (4e76cc3a2c68515abe340741e6f17534227fb3a9) pin 1.5.11/62f2102784bb74b7 persist 600s probe_end stop
+2026-12-02T00:12:01Z ncn-chain cell 1: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (774 processes listed)
+2026-12-02T00:12:02Z ncn-chain cell 1: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-aes-neon-plain-r3 (AES plain) AGY_PHASES=1,2 fresh probe_end stop as ncnblkb-c1

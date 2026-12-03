@@ -54,8 +54,13 @@ on:
 permissions:
   contents: read
 
+# The event name is part of the key: a pull_request event on an already-merged
+# PR (an `edited` body) runs with github.ref = the BASE branch, so keyed on
+# github.ref alone it joined the base branch's group and cancelled that
+# branch's push run (jyh/salt run 46160140085, cancelled 15 s after run
+# 46160603800 on merged #853 checked out refs/remotes/origin/main).
 concurrency:
-  group: scrub-${{ github.ref }}
+  group: scrub-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -167,6 +172,13 @@ jobs:
       # subject is history, so its miss is permanent, unlike a PR body, which is
       # editable. It proves it can fail before it is allowed to pass.
       - run: python scripts/check_pr_descriptions.py --self-test
+      # The pre-push hook's own prover, here so that a regression in the hook goes red at the forge. Until this step,
+      # CI ran the checkers the hook calls and never the prover that drives the hook itself, so the hook was proven only
+      # by local runs. It pushes into a scratch bare remote it creates (no network), drives every refusal arm with the
+      # ref unmoved, and lands the same commit with the hook bypassed (the mutation control). Measured before this
+      # step: rc 0 in a clean worktree with an empty HOME (no git identity), as on a runner.
+      - name: prove the pre-push hook (red arms before green, on a scratch bare remote)
+        run: sh .githooks/prove_pre_push.sh
       - name: scan the pushed delta
         env:
           BEFORE: ${{ github.event.before }}

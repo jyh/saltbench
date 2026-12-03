@@ -1,0 +1,7 @@
+  ok   CONTROL: the unplanted inputs PASS
+  ok   PLANT 1: no phase-1 data for any fresh row FAILS
+  ok   PLANT 2: keyed by manifest root FAILS
+  ok   PLANT 3: a phase-1 read of the phase-2 brain FAILS
+  ok   PLANT 5: a shared id in a cell that RAN phase 2 FAILS (the exception is LAUNCH-REFUSED only)
+  ok   PLANT 4: a served phase 1 read CLEAN FAILS
+p1_vs_table --plants: 6 of 6
