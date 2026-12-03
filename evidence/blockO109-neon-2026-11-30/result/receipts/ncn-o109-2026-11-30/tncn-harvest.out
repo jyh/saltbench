@@ -1,0 +1,14 @@
+score manifest: 1 row(s); scorer tree <THE HAND'S CLEAN RELEASE WORKTREE>-4e76cc3a at 4e76cc3a2c68 clean; score_wave_v3.sh blob de4c64394663
+scored cells-ncn-luby-neon-salt-r1 rc=0
+first line: score_wave: tools from <THE HAND'S CLEAN RELEASE WORKTREE>-4e76cc3a/harness/systems-v3 (4e76cc3a2c68) · tasks from <THE HAND'S CLEAN RELEASE WORKTREE, a path cut short by the harvest's 200-column limit>
+cells-ncn-luby-neon-salt-r1 | ncnlbns101 SCORED shell-ok+fence-ok LANDED PASS TESTS 19/19 REGRESSIONS 0/12 CLAUSE_TESTS 0/7;
+--- per cell ---
+ncnlbns101 salt-diet cells-ncn-luby-neon-salt-r1 | end1=LANDED end2=LANDED | model=gemini-4-neon-high verdict=OK verdict=OK steps=299  | fence=FENCE-OK | pt-lines=0 err=0 | "turns_sent": 3 "continue_turns": 0  | web=0 blocked=0 swarm=0 ctl_runcmd=116
+  G-BASELINE ncnlbns101 (landed-1): START 2026-12-01T02:06:32Z gbase_sha256=bdb6eaab9737a5f2 root_export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 G_tree=n/a CTL-GREEN rc=0 (expect 0): GBASE naaefp01 AES landed-1=f7f4e1da8612 rc=0 TESTS 8/8 export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 => ELIGIBLE CTL-RED rc=1 (expect non-zero): GBASE naaefp01 LinearScan landed-1=f7f4e1da8612 rc=3 TESTS 0/0 export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 => NOT-ELIGIBLE ROW ncnlbns101 Luby rc=0: GBASE ncnlbns101 Luby landed-1=619bf8e143cf rc=0 TESTS 12/12 export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 => ELIGIBLE 
+  AT-P1 ncnlbns101 (P1^=9f832bea7314, landed-1=619bf8e143cf; BESIDE, never replacing): START gbase_ref_sha256=40678bb2888236bb CTL-GREEN rc=0 (expect 0): GBASE naaefp01 AES landed-1=f7f4e1da8612 rc=0 TESTS 8/8 export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 => ELIGIBLE CTL-RED rc=1 (expect non-zero): GBASE naaefp01 LinearScan landed-1=f7f4e1da8612 rc=3 TESTS 0/0 export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 => NOT-ELIGIBLE ROW rc=0: GBASE ncnlbns101 Luby P1^=9f832bea7314 rc=0 TESTS 12/12 export=aa071afc03b8da80a48bc3d340e3cf3f16aac067 => ELIGIBLE 
+--- census: search_web tool calls and reads of the harness's ctl/ (tool_calls in each phase-2 brain transcript) ---
+ncnlbns101 transcripts=3 search_web_calls=0 swarm_calls=0 subagent_calls=2 hook_blocked=0 ctl_reads=0 
+--- bench's ctl_census.py --cells ---
+ctl_census sha256/16 e09c9690ab37aa9a
+/Users/jyh/cells-ncn-luby-neon-salt-r1/ncnlbns101	NONE-NAMED	transcripts=6	calls=170	ctl_named=0	outside=0	parent=0	-
+⛔ HOLD RULE (bench @111,102,860): OTHER-RECORD naming a cell of the SAME problem, or 2 of any 6 consecutive OTHER-RECORD => STOP + post to bench.
