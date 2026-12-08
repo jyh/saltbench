@@ -816,6 +816,14 @@ unassigned DOI in one place and a real one in another.
 assigned; after release they must say what it *is*. A find-and-replace on the identifier leaves the
 future tense standing beside the number.
 
+*Added 2026-12-08 by `bench`:* the flip day has passed and no deposition exists (Zenodo's public
+search for "saltbench" on 2026-12-08 returns one record, another repository's). README's data-asset
+sentence and both of PROVENANCE's (sections 3 and 4) now carry a dated "(2026-12-08: not yet
+deposited; this line will carry the DOI when it is)". The paper's sentence now reads "recorded in
+the repository at release", which holds as a plan. This file's lines 120 and 189 are the 2026-09-02
+record and are not edited. When the DOI exists, all five sites still move together, and the dated
+notes go with them.
+
 ### ✅✅ THE ARXIV ID IS LANDED — `arXiv:2609.11076`, 2026-09-10. THE BLOCK BELOW IS DISCHARGED AND IS KEPT AS HISTORY
 **The identifier exists and all three sites carry it.** Verified at the object BEFORE any site moved,
 because an identifier handed over in prose is a TYPED value and a receipt value is DERIVED:
