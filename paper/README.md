@@ -53,7 +53,7 @@ order and caps and the triage's population, inputs and witnesses, no longer call
 10.4), the statement that the repository redistributes no SWE-bench task text (Section 10.1: the public history still
 holds the 30 problem statements), what the hard band's count of 9 bounds (Appendix C), and what is not yet public
 (Section 12). The task-form table of Section 2.1 drops a row that no record carries. It changes one test result that
-version 5 printed, the S2-Rust cap example of Sections 9 and 10.5: version 5 reported one episode that read zero at a
-40-call cap and passed 39 calls later, and the record holds two episodes, the second a fresh
-run that passed at call 79 under a cap of 120. It changes no other count, price or test result, and the tables the
+version 5 printed, the S2-Rust cap example of Sections 9 and 10.5: that prose reported one episode that read zero at a
+40-call cap and passed 39 calls later, while version 5's table in Section 11 printed both of the record's two episodes,
+the second a fresh run that passed at call 79 under a cap of 120. It changes no other count, price or test result, and the tables the
 scripts above copy are unchanged.
