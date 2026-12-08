@@ -128,7 +128,7 @@ that a reader meeting a word in a frozen document knows what it meant.
 | the Studio | the run host on which the episodes executed. `STUDIO` is an environment variable naming it; a rerun sets it to its own host |
 | a morning line | an instrument that recomputes every published rate from the run manifests, so no rate in the paper is typed by hand |
 | the fleet | the set of projects this one sits beside. It appears only in provenance and hygiene notes, never in a result |
-| saltbench-systems | the private harness tree that ran the pilot recorded under `harness/systems-v3/`. Its commits, and the exports a cell names by sha, are cited here and cannot be fetched from this repository |
+| saltbench-systems | the private harness tree that ran the pilot recorded under `harness/systems-v3/`. Its own commits, and the exports a cell names by sha, are cited here and cannot be fetched from this repository |
 | a cell's repo | the working repository the agent commits into during one cell (one run). It is created on the host that ran the cell and is not in this tree, so its landing and end commits, cited by sha, cannot be fetched from here |
 
 ## Citing
