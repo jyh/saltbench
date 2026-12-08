@@ -98,6 +98,10 @@ if [ "$STAGE" = "A" ]; then
   # -L. Under -L a `.lake` link would walk the shared mathlib build once per episode tree (344 such links in the run box's ~/bench,
   # 12-08), so that pass prunes `.lake`; the first pass is the scan as it was, unchanged, so a file inside a REAL .lake dir is still
   # seen. Not seen: ground truth inside a .lake reached THROUGH a link (the build's own shape). selftest_gt_refusal.sh drives both.
+  # The price of -L (kent's read of #509, LOW 2): it follows EVERY directory link under BENCH not named .lake, an episode's kept copy
+  # ($BENCH/state/<ep>/eptree, finish()) included, so one stray link there to ground truth refuses every later stage-A episode (the
+  # safe direction: it never turns a refusal into a pass), and a link to a large tree is walked with no time bound, before section 7's
+  # watchdog exists. Neither find's exit code nor its stderr is read, at base and here alike, so a scan error fails open.
   gt=$( { find "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \)
           find -L "$BENCH" "$VIEWS" -name .lake -prune -o \( -name frozen.json -o -name C.lean \) -print; } 2>/dev/null | head -3 | tr '\n' ' ')
   [ -z "$gt" ] || refuse "ground truth on the host during stage A: $gt"
