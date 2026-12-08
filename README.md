@@ -43,7 +43,7 @@ on the flip day.
 1. A referee decides every outcome (the Lean kernel by replay with an axiom allowlist, the Verus
    verifier behind three integrity layers, or a hidden test suite), outside the agent's own
    toolchain invocation.
-2. A fence denies the agent the network, the ground truth and the harness state, and the fence
+2. A fence denies the agent the network and the ground truth, and the fence
    is measured by probes before the run. The v1 probes spoke only the sandbox's language, and the
    layer above it (the agent's own file tool) was unfenced for every v1 episode; amendment 17
    records the finding, the repair and its canary, and the paper states it. Its section 11 adds
