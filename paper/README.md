@@ -47,8 +47,13 @@ cells (`evidence/o37-agy-web-served-2026-11-20/recut/`) is stated in prose besid
 Version 5 also carries the two temp-directory limits of census ADDENDA 41 and 42, which move no count.
 
 Version 6 adds three sentences to the related work (Section 1, on a research post of 2026-10-22) and corrects sentences
-that said more than their records: two of the abstract, the fence's read denials and its account of how ground truth was
-kept from each arm (Section 3.2), the systems population's own limits (Section 4), the S2-Lean runs' order and caps and
-the triage's inputs and witness count (Sections 10.3 and 10.4), and what is not yet public (Section 12). The task-form
-table of Section 2.1 drops a row that no record carries. It changes no count, price or test result, and the tables the
+that said more than their records, among them: two of the abstract, the fence's read denials and its account of how
+ground truth was kept from each arm (Section 3.2), the systems population's own limits (Section 4), the S2-Lean runs'
+order and caps and the triage's population, inputs and witnesses, no longer called kernel-checked (Sections 10.3 and
+10.4), the statement that the repository redistributes no SWE-bench task text (Section 10.1: the public history still
+holds the 30 problem statements), what the hard band's count of 9 bounds (Appendix C), and what is not yet public
+(Section 12). The task-form table of Section 2.1 drops a row that no record carries. It changes one test result that
+version 5 printed, the S2-Rust cap example of Sections 9 and 10.5: version 5 reported one episode that read zero at a
+40-call cap and passed 39 calls later, and the record holds two episodes, the second a fresh
+run that passed at call 79 under a cap of 120. It changes no other count, price or test result, and the tables the
 scripts above copy are unchanged.

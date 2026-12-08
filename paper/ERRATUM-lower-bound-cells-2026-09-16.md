@@ -7,8 +7,8 @@ before it merges**, because it is a public statement under his name.
 
 **Status, 2026-12-08 (paper, appended; nothing above is changed):** carried. Version 2 of the report (arXiv
 2609.11076v2, source commit 3248c9a) and every later version print this erratum's flag on the nineteen prices in
-the per-cell appendix, and the tex's source marker there names this file; the first line above described the version
-then posted (version 1, source aee2fa5).
+the per-cell appendix, and the tex's source marker there names this file; the status above and sections 1 and 2 below
+describe the version then posted (version 1, source aee2fa5).
 
 Every number below is printed by one receipt, and none is typed from memory or from a message:
 `harness/systems-v3/RECEIPT-ol-lower-bound-cells-2026-09-16.txt`, produced by
