@@ -25,7 +25,7 @@ from it in line breaking and in the typewriter face, not in content.
 | `AMENDMENT-11` to `AMENDMENT-17`, `RESULT-*` | the later S2-Lean and S2-Rust amendments, each frozen before its first call, and their results |
 | `RESULT-DT-sonnet-probe-2026-09-02.md` | the lower-tier probe on the hard band: the paired quote at a 40-call cap, and the appended episode at a 120-call cap that showed the cap was binding |
 | `RESULT-DY-deepswe-scout-2026-09-02.md` | the scout for a second version-2 population, verdict no, run at zero model tokens |
-| `TRIAGE-B-failures-2026-09-01.md` | the blind triage of every failed S2-Lean stage-B cell; problem 18's stage C is machine-checked unsatisfiable (`evidence/step0-b-triage-2026-09-01/probe18_unsat.lean`) |
+| `TRIAGE-B-failures-2026-09-01.md` | the blind triage of every failed S2-Lean stage-B cell of the Sonnet run's three arms and the Opus run's plain and treatment arms (the Opus placebo is not in it); problem 18's stage C is machine-checked unsatisfiable (`evidence/step0-b-triage-2026-09-01/probe18_unsat.lean`) |
 | `AUDIT-FINDING-s2lean-2026-08-29.md` | the audit of the benchmark's reference checker |
 | `harness/` | the harness: episode drivers, fences, checkers, morning-line instruments, self-tests; `harness/HASHES.txt` pins everything |
 | `harness/s2lean/views/` | the CLEVER problems re-cut into stage views (MIT, see `PROVENANCE.md`) |
