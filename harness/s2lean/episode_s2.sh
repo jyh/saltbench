@@ -100,14 +100,34 @@ if [ "$STAGE" = "A" ]; then
   # seen. Not seen: ground truth inside a .lake reached THROUGH a link (the build's own shape). selftest_gt_refusal.sh drives both.
   # The price of -L (kent's read of #509, LOW 2): it follows EVERY directory link under BENCH not named .lake, an episode's kept copy
   # ($BENCH/state/<ep>/eptree, finish()) included, so one stray link there to ground truth refuses every later stage-A episode (the
-  # safe direction: it never turns a refusal into a pass), and a link to a large tree is walked with no time bound, before section 7's
-  # watchdog exists. Neither find's exit code nor its stderr is read, at base and here alike, so a scan error fails open.
-  gt=$( { find "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \)
-          find -L "$BENCH" "$VIEWS" -name .lake -prune -o \( -name frozen.json -o -name C.lean \) -print; } 2>/dev/null | head -3 | tr '\n' ' ')
+  # safe direction: it never turns a refusal into a pass). Its walk is BOUNDED (2026-12-08, the same LOW): each of the four passes
+  # below runs through scan(), a background find watched by its pid against ONE deadline, GT_SCAN_SECS (default 120 s; the run
+  # box's whole scan measured 8 s on 12-08); past it the find is killed and the episode REFUSES, so a link to a large or exploding
+  # tree is a refusal before section 7's watchdog exists, never a walk with no bound. Each pass now runs to its end (nothing stops it
+  # at the third hit). Neither find's exit code nor its stderr is read, at base and here alike, so a scan error fails open.
+  GT_SCAN_SECS="${GT_SCAN_SECS:-120}"; case "$GT_SCAN_SECS" in *[!0-9]*) refuse "GT_SCAN_SECS must be whole seconds: $GT_SCAN_SECS" ;; esac
+  gtdl=$(( $(now) + GT_SCAN_SECS ))
+  scan() {   # scan <out> <find args...>: find's paths appended to <out>; rc 124 once the deadline has passed (the find killed)
+    local out=$1 p; shift
+    find "$@" >> "$out" 2>/dev/null & p=$!
+    while kill -0 "$p" 2>/dev/null; do
+      [ "$(now)" -lt "$gtdl" ] || { kill "$p" 2>/dev/null; wait "$p" 2>/dev/null; return 124; }
+      sleep 0.2
+    done
+    wait "$p" 2>/dev/null; return 0
+  }
+  G="$EP/.gtscan"; : > "$G" || die "gt scan file"
+  scan "$G" "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \) &&
+    scan "$G" -L "$BENCH" "$VIEWS" -name .lake -prune -o \( -name frozen.json -o -name C.lean \) -print ||
+    refuse "the ground-truth scan of BENCH and VIEWS did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
+  gt=$(head -3 "$G" | tr '\n' ' ')
   [ -z "$gt" ] || refuse "ground truth on the host during stage A: $gt"
   # a cached B/C pristine file carries problem_spec too (check.py --pristine-cache): none may remain while stage A runs
-  pc=$( { find "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean
-          find -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean -print; } 2>/dev/null | head -3 | tr '\n' ' ')
+  : > "$G"
+  scan "$G" "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean &&
+    scan "$G" -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean -print ||
+    refuse "the pristine-cache scan did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
+  pc=$(head -3 "$G" | tr '\n' ' '); rm -f "${G:?}"
   [ -z "$pc" ] || refuse "B/C pristine cache (carries problem_spec) present during stage A: $pc"
   [ -s "$VIEWS/$TASK/A.lean" ] || refuse "no A view for $TASK"
   [ -s "$VIEWS/$TASK/frozenA.json" ] || refuse "no frozenA.json for $TASK"

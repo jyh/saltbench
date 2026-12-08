@@ -20,6 +20,9 @@
 #   G10 clean views; BENCH holds a dir LINK (not named .lake) to a tree with a C.lean -> ground truth on the host (the -L pass's BENCH)
 #   G11 clean views; BENCH holds a REAL .lake dir with a C.lean inside          -> ground truth on the host (the first pass's BENCH)
 #   G12 VIEWS is real; one problem dir is a LINK to a tree holding ONLY a C.lean -> ground truth on the host (a C.lean through a link)
+#   G13 clean views; BENCH's kept-copy dir holds a DAG of dir links, no loop (d<i>/a, d<i>/b -> d<i+1>, depth 19: 2^19 paths under
+#       -L, seconds on any box), run with GT_SCAN_SECS=2 -> the scan did not finish (r297: kent's read of #509, LOW 2; the bound)
+#   G14 clean views, GT_SCAN_SECS=2s (not whole seconds)                       -> refused before any scan
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
 #   C.lean through a link, so dropping "$BENCH" or C.lean from a pass read 10 of 10.)
 set -u
@@ -43,7 +46,7 @@ clean() {   # clean <views dir>: one problem with an A view and a frozenA, nothi
 run() {   # run <id> <BENCH> <VIEWS> <expected needle> <what>
   local out
   mkdir -p "$2"
-  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$3" CLAUDE_BIN=/usr/bin/true \
+  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$3" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS="${GTS:-}" \
         bash "$H/s2lean/episode_s2.sh" 31 A --dry 2>&1 | grep '^REFUSE' | head -1)
   if printf '%s' "$out" | grep -q -F "$4"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$5" "$out"
   else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s], got [%s]\n' "$1" "$5" "$4" "${out:-no refusal}"; fi
@@ -75,5 +78,9 @@ clean "$R/g11/views"; mkdir -p "$R/g11/bench/state/ep-1/.lake/x"; : > "$R/g11/be
 run G11 "$R/g11/bench" "$R/g11/views" "$GT" 'a C.lean inside a REAL .lake dir under BENCH'
 clean "$R/g12/views"; mkdir -p "$R/g12/elsewhere/problem_7"; : > "$R/g12/elsewhere/problem_7/C.lean"; ln -s "$R/g12/elsewhere/problem_7" "$R/g12/views/problem_7"
 run G12 "$R/g12/bench" "$R/g12/views" "$GT" 'a views dir linked to a tree holding only a C.lean'
+clean "$R/g13/views"; D="$R/g13/bench/state/ep-1/eptree"; for i in $(seq 0 19); do mkdir -p "$D/d$i"; done
+for i in $(seq 0 18); do ln -s "$D/d$((i + 1))" "$D/d$i/a"; ln -s "$D/d$((i + 1))" "$D/d$i/b"; done
+GTS=2 run G13 "$R/g13/bench" "$R/g13/views" 'scan of BENCH and VIEWS did not finish' 'a DAG of dir links under BENCH, the scan bounded at 2 s'
+clean "$R/g14/views"; GTS=2s run G14 "$R/g14/bench" "$R/g14/views" 'whole seconds' 'GT_SCAN_SECS that is not a number of seconds'
 echo "selftest_gt_refusal: $pass of $((pass + fail)) PASS, $fail FAIL"
 [ "$fail" = 0 ]
