@@ -16,10 +16,7 @@ ad34d6254e1c	paper/V3-RESTRUCTURE-PLAN.md	shape
 2417dc91ea18	paper/saltbench-v1.tex	predates
 517686f54a40	paper/saltbench-v1.tex	shape
 7bd6cc607416	paper/saltbench-v1.tex	predates
-7fecfaf7d864	paper/saltbench-v1.tex	predates
 d11dc237747b	paper/saltbench-v1.tex	predates
-dd35bb530223	paper/saltbench-v1.tex	predates
-de85af591677	paper/saltbench-v1.tex	predates
 e32282598a0a	paper/saltbench-v1.tex	predates
 e38b4adedf8b	paper/saltbench-v1.tex	predates
 # lexicon epoch 2 (R5, council 2026-10-22 item 3): sentences the epoch-1 lexicon did not see, accepted as debt by the WIDENING arm; each exists at the same path in the base tree.
@@ -32,7 +29,6 @@ fcc2ece8c439	harness/systems-v3/PREREGISTRATION-matrix-opus-1-2026-09-08.md	lexi
 4669d5f58624	paper/saltbench-v1.tex	lexicon-e2
 899a9433677f	paper/saltbench-v1.tex	lexicon-e2
 a8b6cf907d75	paper/saltbench-v1.tex	lexicon-e2
-dff0c97be4a4	paper/saltbench-v1.tex	lexicon-e2
 e4408ef0c2af	paper/saltbench-v1.tex	lexicon-e2
 # lexicon epoch 3 (R2, council 2026-10-22 item 3): Lean docstring claim sentences, gated from epoch 3 and accepted as debt by the WIDENING arm; class docstring-cited marks a declaration a public carrier names (read those first).
 1506ee4f7381	harness/s2lean/views/problem_81/A.lean	docstring
