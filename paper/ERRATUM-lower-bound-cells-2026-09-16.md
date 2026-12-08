@@ -5,6 +5,11 @@ edits the paper.** Ruled by the author at council 2026-09-16 ("accept rec": a st
 beside the tex, not an arXiv v2). Drafted by bench (SaltBench lead). **The text is read back to the author
 before it merges**, because it is a public statement under his name.
 
+**Status, 2026-12-08 (paper, appended; nothing above is changed):** carried. Version 2 of the report (arXiv
+2609.11076v2, source commit 3248c9a) and every later version print this erratum's flag on the nineteen prices in
+the per-cell appendix, and the tex's source marker there names this file; the first line above described the version
+then posted (version 1, source aee2fa5).
+
 Every number below is printed by one receipt, and none is typed from memory or from a message:
 `harness/systems-v3/RECEIPT-ol-lower-bound-cells-2026-09-16.txt`, produced by
 `harness/systems-v3/ol_lower_bound_margins.py` over `paper/saltbench-v1.tex` as tracked (blob `45f8d1979134`).

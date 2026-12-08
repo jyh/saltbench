@@ -22,7 +22,7 @@ from `harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md`, prints the
 requires the refusal).
 
 Version 3 adds the same matrix in modelled list-price dollars and in wall time (Section 5.3), and the
-Opus head-versus-subagent split (Appendix S1). Those eleven blocks are copied the same way:
+Opus head-versus-subagent split (Table S1, in the appendix on where an Opus cell's tokens and dollars go). Those eleven blocks are copied the same way:
 `cost_tables.py` parses them from `harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md`, and
 `--check` refuses on any difference (`--self-test` perturbs one dollar, one wall and one share digit).
 
