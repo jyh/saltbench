@@ -45,7 +45,7 @@ on the flip day.
    toolchain invocation.
 2. On the Claude lane a fence denies the agent the network and the ground truth, and the fence is
    measured by probes before the run (on the Gemini lane the fence does not claim web isolation, and
-   the paper declares the cells that were served a web search). The v1 probes spoke only the
+   the paper declares the served cells among those it reports). The v1 probes spoke only the
    sandbox's language, and the layer above it (the agent's own file tool) was unfenced for every v1
    episode; amendment 17 records the finding, the repair and its canary, and the paper states it. Its
    section 11 adds the campaign-wide audit: across 278 landed Lean episodes no agent ever directed a
