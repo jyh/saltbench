@@ -93,10 +93,21 @@ LP_LF=$(sha "$LEANPROJ/lakefile.lean"); LP_MF=$(sha "$LEANPROJ/lake-manifest.jso
 [ "$LP_TC" = "$(pin2 leanproj-toolchain)" ] || refuse "lean-toolchain sha $LP_TC != pinned '$(pin2 leanproj-toolchain)'"
 # ── 2. THE VIEWS (D3, F10, M8, GT-7): stage A with NO ground truth ANYWHERE on the host; every frozen file pinned ──
 if [ "$STAGE" = "A" ]; then
-  gt=$(find "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \) 2>/dev/null | head -3 | tr '\n' ' ')
+  # Each scan below looks THROUGH symlinks (2026-12-08, kent's MED 2 on the v6 read): find's default (-P) neither follows a root
+  # that is a link (VIEWS was one in amendment 8's and amendment 11's runs) nor a link inside the tree, so a second pass runs under
+  # -L. Under -L a `.lake` link would walk the shared mathlib build once per episode tree (344 such links in the run box's ~/bench,
+  # 12-08), so that pass prunes `.lake`; the first pass is the scan as it was, unchanged, so a file inside a REAL .lake dir is still
+  # seen. Not seen: ground truth inside a .lake reached THROUGH a link (the build's own shape). selftest_gt_refusal.sh drives both.
+  # The price of -L (kent's read of #509, LOW 2): it follows EVERY directory link under BENCH not named .lake, an episode's kept copy
+  # ($BENCH/state/<ep>/eptree, finish()) included, so one stray link there to ground truth refuses every later stage-A episode (the
+  # safe direction: it never turns a refusal into a pass), and a link to a large tree is walked with no time bound, before section 7's
+  # watchdog exists. Neither find's exit code nor its stderr is read, at base and here alike, so a scan error fails open.
+  gt=$( { find "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \)
+          find -L "$BENCH" "$VIEWS" -name .lake -prune -o \( -name frozen.json -o -name C.lean \) -print; } 2>/dev/null | head -3 | tr '\n' ' ')
   [ -z "$gt" ] || refuse "ground truth on the host during stage A: $gt"
   # a cached B/C pristine file carries problem_spec too (check.py --pristine-cache): none may remain while stage A runs
-  pc=$(find "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean 2>/dev/null | head -3 | tr '\n' ' ')
+  pc=$( { find "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean
+          find -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean -print; } 2>/dev/null | head -3 | tr '\n' ' ')
   [ -z "$pc" ] || refuse "B/C pristine cache (carries problem_spec) present during stage A: $pc"
   [ -s "$VIEWS/$TASK/A.lean" ] || refuse "no A view for $TASK"
   [ -s "$VIEWS/$TASK/frozenA.json" ] || refuse "no frozenA.json for $TASK"
