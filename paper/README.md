@@ -45,3 +45,10 @@ the client served web search results to 3 matrix cells of record and 2 of Sectio
 comparison. The tables stay the tables of record, still copied by the three scripts above. The re-cut without the five
 cells (`evidence/o37-agy-web-served-2026-11-20/recut/`) is stated in prose beside them in Section 5.1, entry by entry.
 Version 5 also carries the two temp-directory limits of census ADDENDA 41 and 42, which move no count.
+
+Version 6 adds three sentences to the related work (Section 1, on a research post of 2026-10-22) and corrects sentences
+that said more than their records: two of the abstract, the fence's read denials and its account of how ground truth was
+kept from each arm (Section 3.2), the systems population's own limits (Section 4), the S2-Lean runs' order and caps and
+the triage's inputs and witness count (Sections 10.3 and 10.4), and what is not yet public (Section 12). The task-form
+table of Section 2.1 drops a row that no record carries. It changes no count, price or test result, and the tables the
+scripts above copy are unchanged.
