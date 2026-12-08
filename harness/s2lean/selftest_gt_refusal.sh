@@ -1,0 +1,79 @@
+#!/bin/bash
+# selftest_gt_refusal.sh — stage A's two ground-truth refusals in episode_s2.sh, DRIVEN FOR REAL: the episode itself runs (--dry,
+# no client) in a scratch root, against a copy of the harness under test with its own pins, a fake shared Lean project (its three
+# files pinned in the scratch HASHES only), and a planted layout per arm. No Lean, no network, any box. (bench r288, row 185;
+# kent's MED 2 on the v6 read, routed by the helm: `find "$BENCH" "$VIEWS"` with no -H or -L did not look through a
+# symlinked views root, 0 hits where -H gives 1.)
+#   usage: bash selftest_gt_refusal.sh <harness dir to test>     one PASS/FAIL line per arm, then a summary; rc 0 iff all PASS.
+# Each arm names the refusal it must reach. A refusal LATER than the gt= and pc= scans ("frozenA.json sha ... != pinned") proves both ran
+# and found nothing; reaching it is the expectation for the clean arms.
+#   G0 clean views (A.lean + frozenA.json only)                                -> passes both scans (the later frozenA refusal)
+#   G1 VIEWS is a SYMLINK to a tree holding a frozen.json                       -> ground truth on the host
+#   G2 VIEWS is real; one problem dir is a symlink to a tree holding frozen.json -> ground truth on the host
+#   G3 clean views; BENCH holds a `.lake` DIRECTORY LINK to a tree with a C.lean (the shared build's shape) -> passes (pruned)
+#   G4 VIEWS is real and holds a C.lean (control)                               -> ground truth on the host
+#   G5 clean views; VIEWS/.pristine-cache is a SYMLINK to a tree with B/canonical.lean -> B/C pristine cache
+#   G6 clean views; .pristine-cache is real and one entry links to a tree with C/canonical.lean -> B/C pristine cache
+#   G7 VIEWS is real and holds a REAL .lake dir with a frozen.json inside      -> ground truth on the host (today's scan sees it)
+#   G8 clean views; a REAL .lake dir inside the pristine cache holds B/canonical.lean -> B/C pristine cache (today's scan sees it)
+#   G9 clean views; the pristine cache holds a `.lake` LINK to a tree with B/canonical.lean (the build's shape) -> passes (pruned)
+#   G10 clean views; BENCH holds a dir LINK (not named .lake) to a tree with a C.lean -> ground truth on the host (the -L pass's BENCH)
+#   G11 clean views; BENCH holds a REAL .lake dir with a C.lean inside          -> ground truth on the host (the first pass's BENCH)
+#   G12 VIEWS is real; one problem dir is a LINK to a tree holding ONLY a C.lean -> ground truth on the host (a C.lean through a link)
+#   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
+#   C.lean through a link, so dropping "$BENCH" or C.lean from a pass read 10 of 10.)
+set -u
+SRC="${1:?harness dir to test}"
+[ -f "$SRC/s2lean/episode_s2.sh" ] || { echo "FATAL: $SRC/s2lean/episode_s2.sh missing"; exit 2; }
+R=$(mktemp -d "${TMPDIR:-/tmp}/s2gt.XXXXXX") || exit 2   # an explicit template: this box's mktemp -d ignores TMPDIR without one
+trap 'rm -rf "${R:?}"' EXIT
+rsync -a --exclude='s2lean/views/' --exclude='__pycache__/' "$SRC/" "$R/harness/" || exit 2
+H="$R/harness"; LP="$R/lean-shared/clever"
+mkdir -p "$LP/.lake/build/lib/lean/Imports" "$R/cfg" "$R/work" || exit 2
+printf '%s\n' '-- the selftest fake' > "$LP/lakefile.lean"; printf '{}\n' > "$LP/lake-manifest.json"
+printf 'leanprover/lean4:v4.27.0\n' > "$LP/lean-toolchain"; : > "$LP/.lake/build/lib/lean/Imports/AllImports.olean"
+for pair in lakefile:lakefile.lean manifest:lake-manifest.json toolchain:lean-toolchain; do
+  k=${pair%%:*}; f=${pair#*:}; s=$(shasum -a 256 "$LP/$f" | cut -d' ' -f1)
+  grep -q "^leanproj-$k " "$H/HASHES.txt" || { echo "FATAL: the harness under test pins no leanproj-$k"; exit 2; }
+  sed -i '' "s|^leanproj-$k .*|leanproj-$k $s|" "$H/HASHES.txt" || exit 2
+done
+cp "$H/settings.s2.json" "$R/cfg/settings.json" || exit 2
+clean() {   # clean <views dir>: one problem with an A view and a frozenA, nothing else
+  mkdir -p "$1/problem_31"; printf 'theorem t : True := trivial\n' > "$1/problem_31/A.lean"; printf '{"t": 1}\n' > "$1/problem_31/frozenA.json"; }
+run() {   # run <id> <BENCH> <VIEWS> <expected needle> <what>
+  local out
+  mkdir -p "$2"
+  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$3" CLAUDE_BIN=/usr/bin/true \
+        bash "$H/s2lean/episode_s2.sh" 31 A --dry 2>&1 | grep '^REFUSE' | head -1)
+  if printf '%s' "$out" | grep -q -F "$4"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$5" "$out"
+  else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s], got [%s]\n' "$1" "$5" "$4" "${out:-no refusal}"; fi
+}
+pass=0; fail=0
+GT='ground truth on the host during stage A'; PC='B/C pristine cache'; LATER='frozenA.json sha'
+clean "$R/g0/views"; run G0 "$R/g0/bench" "$R/g0/views" "$LATER" 'clean views'
+clean "$R/g1/real"; mkdir -p "$R/g1/real/problem_7"; : > "$R/g1/real/problem_7/frozen.json"; ln -s "$R/g1/real" "$R/g1/views"
+run G1 "$R/g1/bench" "$R/g1/views" "$GT" 'a symlinked views root'
+clean "$R/g2/views"; mkdir -p "$R/g2/elsewhere/problem_7"; : > "$R/g2/elsewhere/problem_7/frozen.json"; ln -s "$R/g2/elsewhere/problem_7" "$R/g2/views/problem_7"
+run G2 "$R/g2/bench" "$R/g2/views" "$GT" 'a symlink inside the views root'
+clean "$R/g3/views"; mkdir -p "$R/g3/mathlib/Foo" "$R/g3/bench/state/ep-0"; : > "$R/g3/mathlib/Foo/C.lean"; ln -s "$R/g3/mathlib" "$R/g3/bench/state/ep-0/.lake"
+run G3 "$R/g3/bench" "$R/g3/views" "$LATER" 'a .lake link to a build tree holding a C.lean'
+clean "$R/g4/views"; mkdir -p "$R/g4/views/problem_7"; : > "$R/g4/views/problem_7/C.lean"
+run G4 "$R/g4/bench" "$R/g4/views" "$GT" 'a C.lean in a real views dir (control)'
+clean "$R/g5/views"; mkdir -p "$R/g5/cache/problem_7/B"; : > "$R/g5/cache/problem_7/B/canonical.lean"; ln -s "$R/g5/cache" "$R/g5/views/.pristine-cache"
+run G5 "$R/g5/bench" "$R/g5/views" "$PC" 'a symlinked pristine cache'
+clean "$R/g6/views"; mkdir -p "$R/g6/views/.pristine-cache" "$R/g6/far/C"; : > "$R/g6/far/C/canonical.lean"; ln -s "$R/g6/far" "$R/g6/views/.pristine-cache/problem_7"
+run G6 "$R/g6/bench" "$R/g6/views" "$PC" 'a link inside the pristine cache'
+clean "$R/g7/views"; mkdir -p "$R/g7/views/problem_31/.lake/x"; : > "$R/g7/views/problem_31/.lake/x/frozen.json"
+run G7 "$R/g7/bench" "$R/g7/views" "$GT" 'a frozen.json inside a REAL .lake dir'
+clean "$R/g8/views"; mkdir -p "$R/g8/views/.pristine-cache/problem_7/.lake/B"; : > "$R/g8/views/.pristine-cache/problem_7/.lake/B/canonical.lean"
+run G8 "$R/g8/bench" "$R/g8/views" "$PC" 'a B/canonical.lean inside a REAL .lake in the pristine cache'
+clean "$R/g9/views"; mkdir -p "$R/g9/views/.pristine-cache/problem_7" "$R/g9/build/B"; : > "$R/g9/build/B/canonical.lean"; ln -s "$R/g9/build" "$R/g9/views/.pristine-cache/problem_7/.lake"
+run G9 "$R/g9/bench" "$R/g9/views" "$LATER" 'a .lake link in the pristine cache'
+clean "$R/g10/views"; mkdir -p "$R/g10/bench/state/ep-1/eptree" "$R/g10/outside/lib"; : > "$R/g10/outside/lib/C.lean"; ln -s "$R/g10/outside" "$R/g10/bench/state/ep-1/eptree/lib"
+run G10 "$R/g10/bench" "$R/g10/views" "$GT" 'a dir link under BENCH to a tree with a C.lean'
+clean "$R/g11/views"; mkdir -p "$R/g11/bench/state/ep-1/.lake/x"; : > "$R/g11/bench/state/ep-1/.lake/x/C.lean"
+run G11 "$R/g11/bench" "$R/g11/views" "$GT" 'a C.lean inside a REAL .lake dir under BENCH'
+clean "$R/g12/views"; mkdir -p "$R/g12/elsewhere/problem_7"; : > "$R/g12/elsewhere/problem_7/C.lean"; ln -s "$R/g12/elsewhere/problem_7" "$R/g12/views/problem_7"
+run G12 "$R/g12/bench" "$R/g12/views" "$GT" 'a views dir linked to a tree holding only a C.lean'
+echo "selftest_gt_refusal: $pass of $((pass + fail)) PASS, $fail FAIL"
+[ "$fail" = 0 ]
