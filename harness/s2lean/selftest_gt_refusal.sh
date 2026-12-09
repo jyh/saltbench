@@ -70,6 +70,8 @@
 #       unescaped pattern matches pz's packages and prunes them)               -> a symlink under
 #   G48 a real human_eval/ dir under LS_ROOT · G49 a real sample_examples/ (NOTE 2's M1) -> solution-bearing file
 #   G50 G36's link in the project's .lake/packages_old, a sibling of the pruned dir (NOTE 2's M2) -> a symlink under
+#   (G51, r303: kent's read of #512 round 5, NOTE 2: sed without g escaped only the first glob character, and no arm's name held two.)
+#   G51 a project named p** beside p*qz, whose .lake/packages holds G36's link   -> a symlink under
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -243,10 +245,12 @@ clean "$R/g41/views"; LPX="$R/ls41/clever" run G41 "$R/g41/bench" "$R/g41/views"
 locked G42 "$R/g42/bench/state/ep-1/.lake/locked" 'scan of BENCH and VIEWS did not finish: find failed' 'an unreadable dir inside a REAL .lake under BENCH (pass 1 alone; NOTE 1)'
 mkdir -p "$R/far43/human_eval" "$R/ls43"; : > "$R/far43/problem_3.lean"; cp -R "$LP" "$R/ls43/clever"; ln -s "$R/far43" "$R/ls43/clever/.lake/packages"
 clean "$R/g43/views"; LPX="$R/ls43/clever" run G43 "$R/g43/bench" "$R/g43/views" 'a symlink under' 'the project'"'"'s .lake/packages is itself a link (LOW)'
-gl() {   # gl <id> <project dir name>: a project whose path holds a glob character, beside pz, whose .lake/packages holds G36's link
-  local n=${1#G}; mkdir -p "$R/ls$n/pz/.lake/packages"; cp -R "$LP" "$R/ls$n/$2"; ln -s "$R/far36/problem_3.lean" "$R/ls$n/pz/.lake/packages/notes.lean"
-  clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" 'a symlink under' "a project named $2 beside pz, whose .lake/packages holds a link (NOTE 1)"; }
+gl() {   # gl <id> <project dir name> [sibling, default pz] [note]: a project whose path holds a glob character, beside a sibling
+         # whose .lake/packages holds G36's link
+  local n=${1#G} s=${3:-pz}; mkdir -p "$R/ls$n/$s/.lake/packages"; cp -R "$LP" "$R/ls$n/$2"; ln -s "$R/far36/problem_3.lean" "$R/ls$n/$s/.lake/packages/notes.lean"
+  clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" 'a symlink under' "a project named $2 beside $s, whose .lake/packages holds a link (${4:-NOTE 1})"; }
 gl G44 'p*'; gl G45 'p?'; gl G46 'p[z]'; gl G47 'p\z'
+gl G51 'p**' 'p*qz' 'sed without g escapes the first * only'
 mkdir -p "$R/ls48/human_eval"; cp -R "$LP" "$R/ls48/clever"
 clean "$R/g48/views"; LPX="$R/ls48/clever" run G48 "$R/g48/bench" "$R/g48/views" 'solution-bearing file under' 'a real human_eval/ dir under LS_ROOT (M1)'
 mkdir -p "$R/ls49/sample_examples"; cp -R "$LP" "$R/ls49/clever"
