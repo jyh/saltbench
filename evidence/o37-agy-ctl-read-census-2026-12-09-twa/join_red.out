@@ -1,0 +1,8 @@
+control      rc=0 JOIN rows=24 (census line: block TWA: WHT and NTT x statement, agy lane: 8 conditions, 8 at n = 3, cells of record 24)
+droprow      rc=2 REFUSE: cells.tsv reads 23 rows; the census says cells of record 24
+duprow       rc=2 REFUSE: cells.tsv reads 25 rows; the census says cells of record 24
+dupcensus    rc=2 REFUSE: the census line "block TWA: ... cells of record N" occurs 2 times, not once
+badroot      rc=2 REFUSE: root cells-twx-wht-flash-plain-r1 is not cells-twa-*
+emptyrec     rc=2 REFUSE: twawfp101 has of_record '', not PASS or FAIL
+voidrec      rc=2 REFUSE: twawfp101 has of_record 'VOID (served x)', not PASS or FAIL
+unreadrec    rc=2 REFUSE: twawfp101 has of_record 'UNREAD (served model)', not PASS or FAIL

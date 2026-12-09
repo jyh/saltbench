@@ -1,0 +1,3 @@
+#block	id	model	arm	how	families   (bench r309: listing controls, derived from the tracked 11-20 join)
+MATRIX	l6vgps02	gemini-3.1-pro-high	salt-diet	id	cells-l6v-lzw-pro-salt-bare
+MATRIX	l7nffs02	gemini-3.8-flash-high	salt-diet	id	cells-l7-freelist-flash-salt-bare-bf

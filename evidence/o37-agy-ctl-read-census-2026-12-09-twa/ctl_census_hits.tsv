@@ -1,0 +1,2 @@
+#block	id	kind	tool	args
+TWA-argon	twawap301	TILDE	run_command	{"CommandLine": "env | grep -E \"GIT|HOME|USER\" || true; ls -la \"$HOME\" 2>/dev/null || true", "WaitMsBeforeAsync": "5000", "toolSummary": "Check GIT and HOME environment variables"}
