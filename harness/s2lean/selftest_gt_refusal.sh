@@ -64,6 +64,12 @@
 #   G41 a problem_3.lean (a real file) under LS_ROOT, outside the project      -> solution-bearing file (the name branch)
 #   G42 an unreadable dir inside a REAL .lake under BENCH: pass 1 alone sees it (pass 2 prunes .lake) (NOTE 1: line `&&` as `;`
 #       read 38 of 38)                                                         -> the BENCH/VIEWS scan: find failed
+#   (G43-G50, r302: kent's read L373 of round 4. The prune takes a directory only, and its pattern escapes find's glob characters.)
+#   G43 the shared project's .lake/packages is ITSELF a link (LOW)              -> a symlink under
+#   G44-G47 a project path holding * ? [ or \ (p* p? p[z] p\z) beside a dir pz whose .lake/packages holds G36's link (NOTE 1: the
+#       unescaped pattern matches pz's packages and prunes them)               -> a symlink under
+#   G48 a real human_eval/ dir under LS_ROOT · G49 a real sample_examples/ (NOTE 2's M1) -> solution-bearing file
+#   G50 G36's link in the project's .lake/packages_old, a sibling of the pruned dir (NOTE 2's M2) -> a symlink under
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -235,6 +241,18 @@ locked G40 "$R/ls40/locked" 'scan of '"$R"'/ls40 did not finish: find failed' 'a
 mkdir -p "$R/ls41/x"; cp -R "$LP" "$R/ls41/clever"; : > "$R/ls41/x/problem_3.lean"
 clean "$R/g41/views"; LPX="$R/ls41/clever" run G41 "$R/g41/bench" "$R/g41/views" 'solution-bearing file under' 'a problem_3.lean (a real file) under LS_ROOT, outside the project'
 locked G42 "$R/g42/bench/state/ep-1/.lake/locked" 'scan of BENCH and VIEWS did not finish: find failed' 'an unreadable dir inside a REAL .lake under BENCH (pass 1 alone; NOTE 1)'
+mkdir -p "$R/far43/human_eval" "$R/ls43"; : > "$R/far43/problem_3.lean"; cp -R "$LP" "$R/ls43/clever"; ln -s "$R/far43" "$R/ls43/clever/.lake/packages"
+clean "$R/g43/views"; LPX="$R/ls43/clever" run G43 "$R/g43/bench" "$R/g43/views" 'a symlink under' 'the project'"'"'s .lake/packages is itself a link (LOW)'
+gl() {   # gl <id> <project dir name>: a project whose path holds a glob character, beside pz, whose .lake/packages holds G36's link
+  local n=${1#G}; mkdir -p "$R/ls$n/pz/.lake/packages"; cp -R "$LP" "$R/ls$n/$2"; ln -s "$R/far36/problem_3.lean" "$R/ls$n/pz/.lake/packages/notes.lean"
+  clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" 'a symlink under' "a project named $2 beside pz, whose .lake/packages holds a link (NOTE 1)"; }
+gl G44 'p*'; gl G45 'p?'; gl G46 'p[z]'; gl G47 'p\z'
+mkdir -p "$R/ls48/human_eval"; cp -R "$LP" "$R/ls48/clever"
+clean "$R/g48/views"; LPX="$R/ls48/clever" run G48 "$R/g48/bench" "$R/g48/views" 'solution-bearing file under' 'a real human_eval/ dir under LS_ROOT (M1)'
+mkdir -p "$R/ls49/sample_examples"; cp -R "$LP" "$R/ls49/clever"
+clean "$R/g49/views"; LPX="$R/ls49/clever" run G49 "$R/g49/bench" "$R/g49/views" 'solution-bearing file under' 'a real sample_examples/ dir under LS_ROOT (M1)'
+mkdir -p "$R/ls50"; cp -R "$LP" "$R/ls50/clever"; mkdir -p "$R/ls50/clever/.lake/packages_old"; ln -s "$R/far36/problem_3.lean" "$R/ls50/clever/.lake/packages_old/notes.lean"
+clean "$R/g50/views"; LPX="$R/ls50/clever" run G50 "$R/g50/bench" "$R/g50/views" 'a symlink under' 'a link in the project'"'"'s .lake/packages_old, a sibling of the pruned dir (M2)'
 find -L "$D" -name .lake -prune -o -name C.lean -print > /dev/null 2>&1 & c=$!; sleep 5
 kill -0 "$c" 2>/dev/null && ctl=walking || ctl=ended; kill "$c" 2>/dev/null; wait "$c" 2>/dev/null
 if [ "$ctl" = walking ] && [ "$el13" -le $(( el0 + 5000 )) ]; then pass=$((pass + 1)); printf 'PASS G19  G13 bounded: %s ms against G0 %s ms + 5000; an unbounded walk of its DAG still walking at 5 s\n' "$el13" "$el0"

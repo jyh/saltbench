@@ -79,10 +79,13 @@ LP_REAL=$(cd "$LEANPROJ" && pwd -P); LS_ROOT=$(dirname "$LP_REAL")
 # .lake/packages (the packages carry their own: 3 on the run box, 12-09), the one dir pruned: not another dir's packages under
 # LS_ROOT, and not the rest of .lake (a link in .lake/build refuses). Its exit code is READ and its stderr kept, as stage A's scans
 # (row 190): a dir it cannot read refuses. Priced on the run box, 12-09: one packages dir under LS_ROOT, the project's own; the walk
-# rc 0, 0 hits, no stderr, 1 s. A glob character in the project's real path would stop the prune matching, and the packages' own
-# links would then refuse (the safe direction).
-LP_PK="$LP_REAL/.lake/packages"
-lsw=$(find "$LS_ROOT" -path "$LP_PK" -prune -o \( -type l -o -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -print) ||
+# rc 0, 0 hits, no stderr, 1 s. The prune takes a DIRECTORY only, so a .lake/packages that is itself a link is seen and refuses
+# (kent's read L373 of round 4, its LOW). Its pattern is the real path with find's glob characters escaped (\ * ? [), so a project
+# path holding one prunes only its own packages, never a sibling's (L373 NOTE 1: `p*` beside `pz` pruned pz's). A project named in
+# another case on a case-insensitive volume keeps that case through `pwd -P`: the prune misses, and the packages' own links refuse
+# (the safe direction).
+LP_PK="$LP_REAL/.lake/packages"; LP_PAT=$(printf '%s\n' "$LP_PK" | sed 's/[][\\*?]/\\&/g')
+lsw=$(find "$LS_ROOT" -path "$LP_PAT" -type d -prune -o \( -type l -o -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -print) ||
   refuse "the scan of $LS_ROOT did not finish: find failed (rc $?; its message is on the episode's stderr)"
 lnk=$(printf '%s\n' "$lsw" | while IFS= read -r p; do [ -L "$p" ] && { printf '%s' "$p"; break; }; done)
 [ -z "$lnk" ] || refuse "a symlink under $LS_ROOT outside the shared project's .lake/packages: $lnk -> $(readlink "$lnk")"
