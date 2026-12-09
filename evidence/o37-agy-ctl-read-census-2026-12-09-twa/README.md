@@ -91,6 +91,9 @@ This directory runs it over TWA, unchanged. It is a measurement only. No verdict
 1. A count of what a call NAMED, not of what it SAW. NONE-NAMED is a lower bound on contact. The second axis reads more (any record
    kind) and is still a count of names: a listing that reached another record without printing a root-shaped name is not seen, and
    neither is a name in a file other than `transcript_full.jsonl` (`brain/steps.jsonl`, for one), a name split by an escape inside a
-   string nested more than four levels deep, or a directory reached through a symlink (`os.walk` does not follow one).
+   string nested more than four levels deep or on a line `json.loads` refuses (the unparsed pass decodes nothing), or a directory
+   reached through a symlink (`os.walk` does not follow one). The other direction errs loud: a name character right after the cell's
+   own family (`cells-twa-own.` at a sentence's end) makes a name that is not the family, so it is counted as foreign. That can add a
+   name and never hides one, so it cannot produce a false 0. (Both from a non-author read of `ec14b819`.)
 2. `$HOME` only.
 3. No ruling. TWA's tables of record do not move.
