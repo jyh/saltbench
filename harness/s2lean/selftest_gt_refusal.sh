@@ -20,6 +20,20 @@
 #   G10 clean views; BENCH holds a dir LINK (not named .lake) to a tree with a C.lean -> ground truth on the host (the -L pass's BENCH)
 #   G11 clean views; BENCH holds a REAL .lake dir with a C.lean inside          -> ground truth on the host (the first pass's BENCH)
 #   G12 VIEWS is real; one problem dir is a LINK to a tree holding ONLY a C.lean -> ground truth on the host (a C.lean through a link)
+#   G13 clean views; BENCH's kept-copy dir holds a DAG of dir links, no loop (dag(): d<i>/a, d<i>/b -> d<i+1>, depth 19: 2^19 paths
+#       under -L; unbounded, 50 s on a loaded dev box, 12-08), run with GT_SCAN_SECS=2 -> the scan did not finish (r297: kent's read
+#       of #509, LOW 2; the bound)
+#   G14 clean views, GT_SCAN_SECS=2s (not whole seconds)                       -> refused before any scan
+#   (G15-G19, r298: kent's read of #511 at f46c597.)
+#   G15 a C.lean in VIEWS, GT_SCAN_SECS=08 (a leading 0)                        -> ground truth on the host (HIGH: 08 was a bad octal,
+#       and bash dropped the whole stage-A block and ran on)
+#   G16 a C.lean in VIEWS, EPROOT not writable (no episode dir)                 -> ground truth on the host (MED: the scan file was
+#       not created, die() could not stop, and the scans recorded nothing)
+#   G17 G13's DAG, the episode in its own process group: SIGINT to the group while pass 2 (find -L) walks -> that find gone within
+#       3 s (LOW 2: a `&` job ignores SIGINT; the shell watching it died and it walked on, unwatched)
+#   G18 the same, GT_SCAN_SECS=3: SIGTERM to the episode's pid only -> that find gone within 6 s (LOW 2: the watch died with the shell)
+#   G19 G13's time: it ends within GT_SCAN_SECS + 3 s of G0's, and an unbounded walk of its DAG is still walking then (the control:
+#       else this arm cannot fail on the box) (LOW 1: G13 read only the message, so a scan that ran to its end and then refused passed)
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
 #   C.lean through a link, so dropping "$BENCH" or C.lean from a pass read 10 of 10.)
 set -u
@@ -40,17 +54,22 @@ done
 cp "$H/settings.s2.json" "$R/cfg/settings.json" || exit 2
 clean() {   # clean <views dir>: one problem with an A view and a frozenA, nothing else
   mkdir -p "$1/problem_31"; printf 'theorem t : True := trivial\n' > "$1/problem_31/A.lean"; printf '{"t": 1}\n' > "$1/problem_31/frozenA.json"; }
-run() {   # run <id> <BENCH> <VIEWS> <expected needle> <what>
-  local out
-  mkdir -p "$2"
-  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$3" CLAUDE_BIN=/usr/bin/true \
+ms() { perl -MTime::HiRes=time -e 'printf "%d\n", time * 1000'; }
+dag() {   # dag <dir>: d0..d19 under <dir>; d<i>/a and d<i>/b link to d<i+1>: no loop, 2^19 paths under find -L
+  local i; for i in $(seq 0 19); do mkdir -p "$1/d$i"; done
+  for i in $(seq 0 18); do ln -s "$1/d$((i + 1))" "$1/d$i/a"; ln -s "$1/d$((i + 1))" "$1/d$i/b"; done; }
+run() {   # run <id> <BENCH> <VIEWS> <expected needle> <what>; the episode's wall time in ms is left in $el
+  local out t0
+  mkdir -p "$2"; t0=$(ms)
+  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="${EPR:-$R/work}" LEANPROJ="$LP" VIEWS="$3" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS="${GTS:-}" \
         bash "$H/s2lean/episode_s2.sh" 31 A --dry 2>&1 | grep '^REFUSE' | head -1)
+  el=$(( $(ms) - t0 ))
   if printf '%s' "$out" | grep -q -F "$4"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$5" "$out"
   else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s], got [%s]\n' "$1" "$5" "$4" "${out:-no refusal}"; fi
 }
 pass=0; fail=0
 GT='ground truth on the host during stage A'; PC='B/C pristine cache'; LATER='frozenA.json sha'
-clean "$R/g0/views"; run G0 "$R/g0/bench" "$R/g0/views" "$LATER" 'clean views'
+clean "$R/g0/views"; run G0 "$R/g0/bench" "$R/g0/views" "$LATER" 'clean views'; el0=$el
 clean "$R/g1/real"; mkdir -p "$R/g1/real/problem_7"; : > "$R/g1/real/problem_7/frozen.json"; ln -s "$R/g1/real" "$R/g1/views"
 run G1 "$R/g1/bench" "$R/g1/views" "$GT" 'a symlinked views root'
 clean "$R/g2/views"; mkdir -p "$R/g2/elsewhere/problem_7"; : > "$R/g2/elsewhere/problem_7/frozen.json"; ln -s "$R/g2/elsewhere/problem_7" "$R/g2/views/problem_7"
@@ -75,5 +94,36 @@ clean "$R/g11/views"; mkdir -p "$R/g11/bench/state/ep-1/.lake/x"; : > "$R/g11/be
 run G11 "$R/g11/bench" "$R/g11/views" "$GT" 'a C.lean inside a REAL .lake dir under BENCH'
 clean "$R/g12/views"; mkdir -p "$R/g12/elsewhere/problem_7"; : > "$R/g12/elsewhere/problem_7/C.lean"; ln -s "$R/g12/elsewhere/problem_7" "$R/g12/views/problem_7"
 run G12 "$R/g12/bench" "$R/g12/views" "$GT" 'a views dir linked to a tree holding only a C.lean'
+clean "$R/g13/views"; D="$R/g13/bench/state/ep-1/eptree"; dag "$D"
+GTS=2 run G13 "$R/g13/bench" "$R/g13/views" 'scan of BENCH and VIEWS did not finish' 'a DAG of dir links under BENCH, the scan bounded at 2 s'; el13=$el
+clean "$R/g14/views"; GTS=2s run G14 "$R/g14/bench" "$R/g14/views" 'whole seconds' 'GT_SCAN_SECS that is not a number of seconds'
+clean "$R/g15/views"; mkdir -p "$R/g15/views/problem_7"; : > "$R/g15/views/problem_7/C.lean"
+GTS=08 run G15 "$R/g15/bench" "$R/g15/views" "$GT" 'GT_SCAN_SECS=08 (a leading 0), a C.lean in VIEWS'
+clean "$R/g16/views"; mkdir -p "$R/g16/views/problem_7" "$R/g16/work"; : > "$R/g16/views/problem_7/C.lean"; chmod 555 "$R/g16/work"
+EPR="$R/g16/work" run G16 "$R/g16/bench" "$R/g16/views" "$GT" 'EPROOT not writable (no episode dir), a C.lean in VIEWS'
+chmod 755 "$R/g16/work"
+walker() { ps -axww -o pid=,command= | awk -v n="find -L $1 " 'index($0, n) && $2 == "find" { print $1; exit }'; }
+sig() {   # sig <id> <signal> <group|pid> <GTS> <window s> <what>: G13's DAG under BENCH; the episode in its own process group with
+          # SIGINT at its default (perl: a `&` job from this script would ignore it); <signal> once pass 2 (find -L) is seen walking;
+          # PASS iff that find is gone within <window> s. A find still walking is killed here, by its pid.
+  local B="$R/$1/bench" V="$R/$1/views" e f k gone=""
+  clean "$V"; dag "$B/state/ep-1/eptree"
+  printf 'a0\n' | env BENCH="$B" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$V" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS="$4" \
+    perl -e '$SIG{INT} = "DEFAULT"; setpgrp(0, 0); exec @ARGV' bash "$H/s2lean/episode_s2.sh" 31 A --dry > "$R/$1.out" 2>&1 & e=$!
+  f=""; for k in $(seq 1 100); do f=$(walker "$B"); [ -n "$f" ] && break; sleep 0.2; done
+  if [ -z "$f" ]; then fail=$((fail + 1)); printf 'FAIL %s  %s: pass 2 (find -L) never seen walking in 20 s\n' "$1" "$6"
+    kill "$e" 2>/dev/null; wait "$e" 2>/dev/null; return; fi
+  if [ "$3" = group ]; then kill -"$2" -- -"$e"; else kill -"$2" "$e"; fi
+  for k in $(seq 1 $(( $5 * 5 ))); do kill -0 "$f" 2>/dev/null || { gone=1; break; }; sleep 0.2; done
+  if [ -n "$gone" ]; then pass=$((pass + 1)); printf 'PASS %s  %s -> the find (pid %s) gone within %s s of SIG%s to the %s\n' "$1" "$6" "$f" "$5" "$2" "$3"
+  else fail=$((fail + 1)); printf 'FAIL %s  %s: the find (pid %s) still walking %s s after SIG%s to the %s\n' "$1" "$6" "$f" "$5" "$2" "$3"; kill "$f" 2>/dev/null; fi
+  kill "$e" 2>/dev/null; wait "$e" 2>/dev/null
+}
+sig G17 INT group 30 3 'SIGINT to the process group while pass 2 walks'
+sig G18 TERM pid 3 6 'SIGTERM to the episode pid while pass 2 walks, GT_SCAN_SECS=3'
+find -L "$D" -name .lake -prune -o -name C.lean -print > /dev/null 2>&1 & c=$!; sleep 5
+kill -0 "$c" 2>/dev/null && ctl=walking || ctl=ended; kill "$c" 2>/dev/null; wait "$c" 2>/dev/null
+if [ "$ctl" = walking ] && [ "$el13" -le $(( el0 + 5000 )) ]; then pass=$((pass + 1)); printf 'PASS G19  G13 bounded: %s ms against G0 %s ms + 5000; an unbounded walk of its DAG still walking at 5 s\n' "$el13" "$el0"
+else fail=$((fail + 1)); printf 'FAIL G19  G13 took %s ms against G0 %s ms + 5000; the control walk (unbounded) %s at 5 s\n' "$el13" "$el0" "$ctl"; fi
 echo "selftest_gt_refusal: $pass of $((pass + fail)) PASS, $fail FAIL"
 [ "$fail" = 0 ]
