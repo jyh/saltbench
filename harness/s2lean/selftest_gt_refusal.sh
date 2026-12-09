@@ -39,15 +39,30 @@
 #   G20 G13's DAG + G10's linked C.lean under BENCH: SIGINT to the $( ) subshell running scan() while pass 2 walks -> the scan did not
 #       finish, stopped by a signal (LOW: with the trap's exit 130 as exit 0 the planted C.lean passed, 20 of 20 arms green)
 #   G21 the same with SIGTERM
-#   G22 G6's linked C/canonical.lean + a depth-17 DAG in the pristine cache: SIGTERM to the pristine-cache group's subshell while its
+#   G22 G6's linked C/canonical.lean + a depth-16 DAG in the pristine cache: SIGTERM to the pristine-cache group's subshell while its
 #       pass 2 walks -> the pristine-cache scan did not finish (NOTE 1: that group's refusal replaced by `:` was 20 of 20)
+#   (G23-G35, r300: row 190, kent's read of #511 NOTE 2 and the names. Each find's rc is read and its stderr kept; the names match
+#   without case and with exact-base decorations. Each name arm reaches one pass where the two passes differ.)
+#   G23 G20's plant: SIGTERM to the walking find ALONE (pass 2)                -> the scan stopped by a signal (NOTE 2: base passed it)
+#   G24 clean views; an unreadable (mode 000) dir under BENCH                  -> find failed (rc 1), and find's own message is output
+#   G25 c.lean · G26 Frozen.Json · G28 C.lean.orig · G29 frozen.json.bak · G30 .frozen.json.x1Y2z3 in VIEWS, G27 .C.lean.Ab12Cd
+#       (an rsync temp) under BENCH                                            -> ground truth on the host
+#   G31 B/Canonical.lean in a REAL .lake in the pristine cache (pass 1 only) · G33 C/Canonical.lean through a link there (pass 2
+#       only)                                                                  -> B/C pristine cache
+#   G32 near-misses in VIEWS and BENCH (Basic.lean ABC.lean C.olean C.ilean Clean.lean frozen.jsonl myfrozen.json frozenA.json.bak)
+#                                                                              -> passes both scans (never `*c.lean*`)
+#   G34 c.lean in a REAL .lake dir in VIEWS (pass 1 only) · G35 c.lean through a dir link under BENCH (pass 2 only) -> ground truth
+#   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
+#   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
 #   C.lean through a link, so dropping "$BENCH" or C.lean from a pass read 10 of 10.)
 set -u
 SRC="${1:?harness dir to test}"
 [ -f "$SRC/s2lean/episode_s2.sh" ] || { echo "FATAL: $SRC/s2lean/episode_s2.sh missing"; exit 2; }
 R=$(mktemp -d "${TMPDIR:-/tmp}/s2gt.XXXXXX") || exit 2   # an explicit template: this box's mktemp -d ignores TMPDIR without one
-trap 'rm -rf "${R:?}"' EXIT
+R=$(cd "$R" && pwd -P) || exit 2   # its PHYSICAL path: under /var (a link) each absolute hop of dag() costs two link resolutions, and
+                                   # find -L stops at 32 with ELOOP and rc 1 (measured, r300), which the episode now reads as a failure
+trap 'chmod -R u+rwx "${R:?}" 2>/dev/null; rm -rf "${R:?}"' EXIT   # G24 leaves a mode-000 dir if this dies inside it
 rsync -a --exclude='s2lean/views/' --exclude='__pycache__/' "$SRC/" "$R/harness/" || exit 2
 H="$R/harness"; LP="$R/lean-shared/clever"
 mkdir -p "$LP/.lake/build/lib/lean/Imports" "$R/cfg" "$R/work" || exit 2
@@ -128,36 +143,63 @@ sig() {   # sig <id> <signal> <group|pid> <GTS> <window s> <what>: G13's DAG und
 }
 sig G17 INT group 30 3 'SIGINT to the process group while pass 2 walks'
 sig G18 TERM pid 3 6 'SIGTERM to the episode pid while pass 2 walks, GT_SCAN_SECS=3'
-sub() {   # sub <id> <signal> <bench|pc> <needle> <what>: the episode in its own process group (SIGINT at its default), GT_SCAN_SECS=60 so
+sub() {   # sub <id> <signal> <bench|pc> <parent|find> <needle> <what>: the episode in its own process group (SIGINT at its default),
+          # GT_SCAN_SECS=60 so
           # no deadline can refuse in the window. bench: G13's DAG and G10's linked C.lean under BENCH. pc: G6's linked C/canonical.lean
-          # and a depth-17 DAG in the pristine cache, which the BENCH/VIEWS group walks first and must finish (one deadline covers both
+          # and a depth-16 DAG in the pristine cache, which the BENCH/VIEWS group walks first and must finish (one deadline covers both
           # groups, so a DAG there with GT_SCAN_SECS=2 refuses in the FIRST group). Once the group's pass 2 (find -L) is seen walking,
-          # <signal> goes to the find's PARENT, which must be a child of the episode (the $( ) subshell that runs scan(), not the
-          # episode); PASS iff the episode then refuses with <needle> within 15 s. Under the trap's `exit 130` as `exit 0` (kent's read
+          # <signal> goes to the find's PARENT (parent), which must be a child of the episode (the $( ) subshell that runs scan(),
+          # not the episode), or to the walking find itself (find); PASS iff the episode then refuses with <needle> within 15 s. Under the trap's `exit 130` as `exit 0` (kent's read
           # of #511, LOW), the killed find's buffered hit is lost and the planted file passes to the later frozenA refusal.
   local B="$R/$1/bench" V="$R/$1/views" e f s k n out
   clean "$V"; mkdir -p "$B" "$R/$1/far/C"
   if [ "$3" = bench ]; then mkdir -p "$B/state/ep-1/eptree" "$R/$1/outside/lib"; : > "$R/$1/outside/lib/C.lean"
     ln -s "$R/$1/outside" "$B/state/ep-1/eptree/lib"; dag "$B/state/ep-1/eptree"; n="find -L $B "
-  else : > "$R/$1/far/C/canonical.lean"; dag "$V/.pristine-cache" 17; ln -s "$R/$1/far" "$V/.pristine-cache/problem_7"; n="find -L $V/.pristine-cache "; fi
+  else : > "$R/$1/far/C/canonical.lean"; dag "$V/.pristine-cache" 16; ln -s "$R/$1/far" "$V/.pristine-cache/problem_7"; n="find -L $V/.pristine-cache "; fi
   printf 'a0\n' | env BENCH="$B" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$V" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS=60 \
     perl -e '$SIG{INT} = "DEFAULT"; setpgrp(0, 0); exec @ARGV' bash "$H/s2lean/episode_s2.sh" 31 A --dry > "$R/$1.out" 2>&1 & e=$!
   f=""; for k in $(seq 1 300); do f=$(walker "$n"); [ -n "$f" ] && break; kill -0 "$e" 2>/dev/null || break; sleep 0.2; done
   s=$( [ -n "$f" ] && ps -o ppid= -p "$f" | tr -d ' ')
   if [ -z "$f" ] || [ -z "$s" ] || [ "$(ps -o ppid= -p "$s" | tr -d ' ')" != "$e" ]; then fail=$((fail + 1))
-    printf 'FAIL %s  %s: no walking [%s...] whose parent is a child of the episode (find %s, parent %s, episode %s)\n' "$1" "$5" "$n" "${f:-none}" "${s:-none}" "$e"
+    printf 'FAIL %s  %s: no walking [%s...] whose parent is a child of the episode (find %s, parent %s, episode %s)\n' "$1" "$6" "$n" "${f:-none}" "${s:-none}" "$e"
     [ -n "$f" ] && kill "$f" 2>/dev/null; kill -- -"$e" 2>/dev/null; wait "$e" 2>/dev/null; return; fi
-  kill -"$2" "$s"
+  if [ "$4" = find ]; then kill -"$2" "$f"; else kill -"$2" "$s"; fi
   for k in $(seq 1 75); do kill -0 "$e" 2>/dev/null || break; sleep 0.2; done
   kill -0 "$f" 2>/dev/null && kill "$f" 2>/dev/null; kill -- -"$e" 2>/dev/null; wait "$e" 2>/dev/null
   out=$(grep '^REFUSE' "$R/$1.out" | head -1)
-  if printf '%s' "$out" | grep -q -F "$4"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$5" "$out"
-  else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s], got [%s]\n' "$1" "$5" "$4" "${out:-no refusal}"; fi
+  if printf '%s' "$out" | grep -q -F "$5"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$6" "$out"
+  else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s], got [%s]\n' "$1" "$6" "$5" "${out:-no refusal}"; fi
 }
 SIGNALLED='scan of BENCH and VIEWS did not finish: stopped by a signal'
-sub G20 INT bench "$SIGNALLED" 'SIGINT to the $( ) subshell of the BENCH/VIEWS scan while pass 2 walks, a linked C.lean under BENCH'
-sub G21 TERM bench "$SIGNALLED" 'SIGTERM to the $( ) subshell of the BENCH/VIEWS scan while pass 2 walks, a linked C.lean under BENCH'
-sub G22 TERM pc 'pristine-cache scan did not finish: stopped by a signal' 'SIGTERM to the $( ) subshell of the pristine-cache scan while its pass 2 walks'
+sub G20 INT bench parent "$SIGNALLED" 'SIGINT to the $( ) subshell of the BENCH/VIEWS scan while pass 2 walks, a linked C.lean under BENCH'
+sub G21 TERM bench parent "$SIGNALLED" 'SIGTERM to the $( ) subshell of the BENCH/VIEWS scan while pass 2 walks, a linked C.lean under BENCH'
+sub G22 TERM pc parent 'pristine-cache scan did not finish: stopped by a signal' 'SIGTERM to the $( ) subshell of the pristine-cache scan while its pass 2 walks'
+sub G23 TERM bench find "$SIGNALLED" 'SIGTERM to the walking find alone (pass 2), a linked C.lean under BENCH'
+clean "$R/g24/views"; mkdir -p "$R/g24/bench/state/ep-1/locked"; chmod 000 "$R/g24/bench/state/ep-1/locked"
+all=$(printf 'a0\n' | env BENCH="$R/g24/bench" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$R/g24/views" CLAUDE_BIN=/usr/bin/true \
+      bash "$H/s2lean/episode_s2.sh" 31 A --dry 2>&1); out=$(printf '%s\n' "$all" | grep '^REFUSE' | head -1)
+chmod 755 "$R/g24/bench/state/ep-1/locked"
+if printf '%s' "$out" | grep -q -F 'scan of BENCH and VIEWS did not finish: find failed' && printf '%s' "$all" | grep -q -F 'locked: Permission denied'
+then pass=$((pass + 1)); printf 'PASS G24  an unreadable dir under BENCH -> %s, and find'"'"'s own message reached the output\n' "$out"
+else fail=$((fail + 1)); printf 'FAIL G24  an unreadable dir under BENCH: wanted a find-failed refusal and find'"'"'s Permission denied, got [%s], stderr %s\n' \
+  "${out:-no refusal}" "$(printf '%s' "$all" | grep -c -F 'Permission denied')"; fi
+named() {   # named <id> <path under the arm's root: views/... or bench/...> <needle> <what>: one planted file beside clean views
+  clean "$R/$1/views"; mkdir -p "$(dirname "$R/$1/$2")"; : > "$R/$1/$2"; run "$1" "$R/$1/bench" "$R/$1/views" "$3" "$4"; }
+named G25 views/problem_7/c.lean "$GT" 'a c.lean (lower case) in VIEWS'
+named G26 views/problem_7/Frozen.Json "$GT" 'a Frozen.Json in VIEWS'
+named G27 bench/state/ep-1/eptree/.C.lean.Ab12Cd "$GT" 'an rsync temp .C.lean.Ab12Cd under BENCH'
+named G28 views/problem_7/C.lean.orig "$GT" 'a C.lean.orig in VIEWS'
+named G29 views/problem_7/frozen.json.bak "$GT" 'a frozen.json.bak in VIEWS'
+named G30 views/problem_7/.frozen.json.x1Y2z3 "$GT" 'an rsync temp .frozen.json.x1Y2z3 in VIEWS'
+named G31 views/.pristine-cache/problem_7/.lake/B/Canonical.lean "$PC" 'a B/Canonical.lean in a REAL .lake in the pristine cache (pass 1 only)'
+clean "$R/g32/views"; mkdir -p "$R/g32/bench/state/ep-1/eptree"
+for n in Basic.lean ABC.lean C.olean C.ilean Clean.lean frozen.jsonl myfrozen.json frozenA.json.bak; do : > "$R/g32/views/problem_31/$n"; : > "$R/g32/bench/state/ep-1/eptree/$n"; done
+run G32 "$R/g32/bench" "$R/g32/views" "$LATER" 'near-miss names (Basic.lean ABC.lean C.olean C.ilean Clean.lean frozen.jsonl myfrozen.json frozenA.json.bak)'
+clean "$R/g33/views"; mkdir -p "$R/g33/views/.pristine-cache" "$R/g33/far/C"; : > "$R/g33/far/C/Canonical.lean"; ln -s "$R/g33/far" "$R/g33/views/.pristine-cache/problem_7"
+run G33 "$R/g33/bench" "$R/g33/views" "$PC" 'a C/Canonical.lean through a link in the pristine cache (pass 2 only)'
+named G34 views/problem_31/.lake/x/c.lean "$GT" 'a c.lean in a REAL .lake dir in VIEWS (pass 1 only)'
+clean "$R/g35/views"; mkdir -p "$R/g35/bench/state/ep-1/eptree" "$R/g35/outside/lib"; : > "$R/g35/outside/lib/c.lean"; ln -s "$R/g35/outside" "$R/g35/bench/state/ep-1/eptree/lib"
+run G35 "$R/g35/bench" "$R/g35/views" "$GT" 'a c.lean through a dir link under BENCH (pass 2 only)'
 find -L "$D" -name .lake -prune -o -name C.lean -print > /dev/null 2>&1 & c=$!; sleep 5
 kill -0 "$c" 2>/dev/null && ctl=walking || ctl=ended; kill "$c" 2>/dev/null; wait "$c" 2>/dev/null
 if [ "$ctl" = walking ] && [ "$el13" -le $(( el0 + 5000 )) ]; then pass=$((pass + 1)); printf 'PASS G19  G13 bounded: %s ms against G0 %s ms + 5000; an unbounded walk of its DAG still walking at 5 s\n' "$el13" "$el0"

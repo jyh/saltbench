@@ -104,7 +104,13 @@ if [ "$STAGE" = "A" ]; then
   # below runs through scan(), a background find watched by its pid against ONE deadline, GT_SCAN_SECS (default 120 s; the run
   # box's whole scan measured 8 s on 12-08); past it the find is killed and the episode REFUSES, so a link to a large or exploding
   # tree is a refusal before section 7's watchdog exists, never a walk with no bound. Each pass now runs to its end (nothing stops it
-  # at the third hit). Neither find's exit code nor its stderr is read, at base and here alike, so a scan error fails open.
+  # at the third hit). Each find's exit code is READ (row 190, kent's read of #511, NOTE 2): a find that fails (an unreadable dir, a
+  # missing root; macOS find -L skips a link loop with rc 0, measured) or is signalled from outside the watch refuses, and its
+  # stderr is no longer discarded (it reaches this episode's stderr). Priced first on the run box, 12-09: all four passes over ~/bench and ~/bench/s2views exit 0 with no stderr,
+  # so the read refuses no episode there today. The pristine-cache group runs only when that cache exists (pass 1 of a missing
+  # root is a find error). The NAMES are matched without case (the run box's volume is case-insensitive APFS) and with exact-base
+  # decorations (an rsync temp `.C.lean.XXXXXX`, `C.lean.bak`): never `*c.lean*`, which is Basic.lean in every episode tree. The same
+  # census found 0 such names on the run box, so they too refuse nothing there today.
   # (kent's read of #511) The value is read in base 10: `08` is otherwise a bad octal, an ARITHMETIC error, on which bash drops this
   # whole if-block, every refusal in it, and runs on. Each group of passes runs inside $( ), as the base collected through a pipe:
   # no scan file to fail to write; the watch lives in that subshell, so the find keeps its deadline if this shell dies; and scan()
@@ -113,27 +119,32 @@ if [ "$STAGE" = "A" ]; then
   # with no deadline on it, and then refuses (kent's read of #511, NOTE 3; not closed here).
   GT_SCAN_SECS="${GT_SCAN_SECS:-120}"; case "$GT_SCAN_SECS" in *[!0-9]*) refuse "GT_SCAN_SECS must be whole seconds: $GT_SCAN_SECS" ;; esac
   GT_SCAN_SECS=$((10#$GT_SCAN_SECS)); gtdl=$(( $(now) + GT_SCAN_SECS ))
-  scan() {   # inside $( ) only: scan <find args...>: find's paths on stdout; rc 124 once the deadline has passed (the find killed)
-    local p; find "$@" 2>/dev/null & p=$!
+  scan() {   # inside $( ) only: scan <find args...>: find's paths on stdout; rc 124 once the deadline has passed (the find killed),
+             # else find's own rc (0 or 1; 128+ if a signal ended it)
+    local p; find "$@" & p=$!
     trap '[ -n "${p:-}" ] && kill "$p" 2>/dev/null; exit 130' INT TERM HUP
     while kill -0 "$p" 2>/dev/null; do
       [ "$(now)" -lt "$gtdl" ] || { kill "$p" 2>/dev/null; wait "$p" 2>/dev/null; return 124; }
       sleep 0.2
     done
-    wait "$p" 2>/dev/null; return 0
+    wait "$p" 2>/dev/null
   }
-  unfinished() {   # unfinished <scan> <rc of its $( )>: 124 is the deadline (scan() killed its find); anything else stopped the scan early
+  unfinished() {   # unfinished <scan> <rc of its $( )>: 124 is the deadline (scan() killed its find); 128 and up a signal, to the find or
+                   # to the subshell (its trap exits 130); else find failed (rc 1), its message on this episode's stderr
     [ "$2" = 124 ] && refuse "the $1 did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
-    refuse "the $1 did not finish: stopped by a signal or an error (rc $2), not by GT_SCAN_SECS"
+    [ "$2" -ge 128 ] && refuse "the $1 did not finish: stopped by a signal (rc $2), not by GT_SCAN_SECS"
+    refuse "the $1 did not finish: find failed (rc $2; its message is on the episode's stderr)"
   }
-  gt=$(scan "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \) &&
-       scan -L "$BENCH" "$VIEWS" -name .lake -prune -o \( -name frozen.json -o -name C.lean \) -print) ||
+  GTN=( \( -iname frozen.json -o -iname C.lean -o -iname 'frozen.json.*' -o -iname '.frozen.json.*' -o -iname 'C.lean.*' -o -iname '.C.lean.*' \) )
+  gt=$(scan "$BENCH" "$VIEWS" "${GTN[@]}" &&
+       scan -L "$BENCH" "$VIEWS" -name .lake -prune -o "${GTN[@]}" -print) ||
     unfinished "ground-truth scan of BENCH and VIEWS" $?
   [ -z "$gt" ] || refuse "ground truth on the host during stage A: $(printf '%s\n' "$gt" | head -3 | tr '\n' ' ')"
   # a cached B/C pristine file carries problem_spec too (check.py --pristine-cache): none may remain while stage A runs
-  pc=$(scan "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean &&
-       scan -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean -print) ||
-    unfinished "pristine-cache scan" $?
+  pc=""; [ -e "$VIEWS/.pristine-cache" ] && {
+    pc=$(scan "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -iname canonical.lean &&
+         scan -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -iname canonical.lean -print) ||
+      unfinished "pristine-cache scan" $?; }
   [ -z "$pc" ] || refuse "B/C pristine cache (carries problem_spec) present during stage A: $(printf '%s\n' "$pc" | head -3 | tr '\n' ' ')"
   [ -s "$VIEWS/$TASK/A.lean" ] || refuse "no A view for $TASK"
   [ -s "$VIEWS/$TASK/frozenA.json" ] || refuse "no frozenA.json for $TASK"
