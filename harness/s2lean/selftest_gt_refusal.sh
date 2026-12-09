@@ -34,6 +34,13 @@
 #   G18 the same, GT_SCAN_SECS=3: SIGTERM to the episode's pid only -> that find gone within 6 s (LOW 2: the watch died with the shell)
 #   G19 G13's time: it ends within GT_SCAN_SECS + 3 s of G0's, and an unbounded walk of its DAG is still walking then (the control:
 #       else this arm cannot fail on the box) (LOW 1: G13 read only the message, so a scan that ran to its end and then refused passed)
+#   (G20-G22, r300: kent's read of #511 at 765c3cc, its LOW and NOTES 1 and 4. G13's needle now names the deadline ("in 2 s"), so a
+#   refusal that names one cause for both is caught by G13 or by G20-G22.)
+#   G20 G13's DAG + G10's linked C.lean under BENCH: SIGINT to the $( ) subshell running scan() while pass 2 walks -> the scan did not
+#       finish, stopped by a signal (LOW: with the trap's exit 130 as exit 0 the planted C.lean passed, 20 of 20 arms green)
+#   G21 the same with SIGTERM
+#   G22 G6's linked C/canonical.lean + a depth-17 DAG in the pristine cache: SIGTERM to the pristine-cache group's subshell while its
+#       pass 2 walks -> the pristine-cache scan did not finish (NOTE 1: that group's refusal replaced by `:` was 20 of 20)
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
 #   C.lean through a link, so dropping "$BENCH" or C.lean from a pass read 10 of 10.)
 set -u
@@ -55,9 +62,9 @@ cp "$H/settings.s2.json" "$R/cfg/settings.json" || exit 2
 clean() {   # clean <views dir>: one problem with an A view and a frozenA, nothing else
   mkdir -p "$1/problem_31"; printf 'theorem t : True := trivial\n' > "$1/problem_31/A.lean"; printf '{"t": 1}\n' > "$1/problem_31/frozenA.json"; }
 ms() { perl -MTime::HiRes=time -e 'printf "%d\n", time * 1000'; }
-dag() {   # dag <dir>: d0..d19 under <dir>; d<i>/a and d<i>/b link to d<i+1>: no loop, 2^19 paths under find -L
-  local i; for i in $(seq 0 19); do mkdir -p "$1/d$i"; done
-  for i in $(seq 0 18); do ln -s "$1/d$((i + 1))" "$1/d$i/a"; ln -s "$1/d$((i + 1))" "$1/d$i/b"; done; }
+dag() {   # dag <dir> [depth, 19]: d0..d<depth> under <dir>; d<i>/a and d<i>/b link to d<i+1>: no loop, 2^depth paths under find -L
+  local i d="${2:-19}"; for i in $(seq 0 "$d"); do mkdir -p "$1/d$i"; done
+  for i in $(seq 0 $((d - 1))); do ln -s "$1/d$((i + 1))" "$1/d$i/a"; ln -s "$1/d$((i + 1))" "$1/d$i/b"; done; }
 run() {   # run <id> <BENCH> <VIEWS> <expected needle> <what>; the episode's wall time in ms is left in $el
   local out t0
   mkdir -p "$2"; t0=$(ms)
@@ -95,14 +102,14 @@ run G11 "$R/g11/bench" "$R/g11/views" "$GT" 'a C.lean inside a REAL .lake dir un
 clean "$R/g12/views"; mkdir -p "$R/g12/elsewhere/problem_7"; : > "$R/g12/elsewhere/problem_7/C.lean"; ln -s "$R/g12/elsewhere/problem_7" "$R/g12/views/problem_7"
 run G12 "$R/g12/bench" "$R/g12/views" "$GT" 'a views dir linked to a tree holding only a C.lean'
 clean "$R/g13/views"; D="$R/g13/bench/state/ep-1/eptree"; dag "$D"
-GTS=2 run G13 "$R/g13/bench" "$R/g13/views" 'scan of BENCH and VIEWS did not finish' 'a DAG of dir links under BENCH, the scan bounded at 2 s'; el13=$el
+GTS=2 run G13 "$R/g13/bench" "$R/g13/views" 'scan of BENCH and VIEWS did not finish in 2 s' 'a DAG of dir links under BENCH, the scan bounded at 2 s'; el13=$el
 clean "$R/g14/views"; GTS=2s run G14 "$R/g14/bench" "$R/g14/views" 'whole seconds' 'GT_SCAN_SECS that is not a number of seconds'
 clean "$R/g15/views"; mkdir -p "$R/g15/views/problem_7"; : > "$R/g15/views/problem_7/C.lean"
 GTS=08 run G15 "$R/g15/bench" "$R/g15/views" "$GT" 'GT_SCAN_SECS=08 (a leading 0), a C.lean in VIEWS'
 clean "$R/g16/views"; mkdir -p "$R/g16/views/problem_7" "$R/g16/work"; : > "$R/g16/views/problem_7/C.lean"; chmod 555 "$R/g16/work"
 EPR="$R/g16/work" run G16 "$R/g16/bench" "$R/g16/views" "$GT" 'EPROOT not writable (no episode dir), a C.lean in VIEWS'
 chmod 755 "$R/g16/work"
-walker() { ps -axww -o pid=,command= | awk -v n="find -L $1 " 'index($0, n) && $2 == "find" { print $1; exit }'; }
+walker() { ps -axww -o pid=,command= | awk -v n="$1" 'index($0, n) && $2 == "find" { print $1; exit }'; }   # walker <command prefix>
 sig() {   # sig <id> <signal> <group|pid> <GTS> <window s> <what>: G13's DAG under BENCH; the episode in its own process group with
           # SIGINT at its default (perl: a `&` job from this script would ignore it); <signal> once pass 2 (find -L) is seen walking;
           # PASS iff that find is gone within <window> s. A find still walking is killed here, by its pid.
@@ -110,7 +117,7 @@ sig() {   # sig <id> <signal> <group|pid> <GTS> <window s> <what>: G13's DAG und
   clean "$V"; dag "$B/state/ep-1/eptree"
   printf 'a0\n' | env BENCH="$B" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$V" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS="$4" \
     perl -e '$SIG{INT} = "DEFAULT"; setpgrp(0, 0); exec @ARGV' bash "$H/s2lean/episode_s2.sh" 31 A --dry > "$R/$1.out" 2>&1 & e=$!
-  f=""; for k in $(seq 1 100); do f=$(walker "$B"); [ -n "$f" ] && break; sleep 0.2; done
+  f=""; for k in $(seq 1 100); do f=$(walker "find -L $B "); [ -n "$f" ] && break; sleep 0.2; done
   if [ -z "$f" ]; then fail=$((fail + 1)); printf 'FAIL %s  %s: pass 2 (find -L) never seen walking in 20 s\n' "$1" "$6"
     kill "$e" 2>/dev/null; wait "$e" 2>/dev/null; return; fi
   if [ "$3" = group ]; then kill -"$2" -- -"$e"; else kill -"$2" "$e"; fi
@@ -121,6 +128,36 @@ sig() {   # sig <id> <signal> <group|pid> <GTS> <window s> <what>: G13's DAG und
 }
 sig G17 INT group 30 3 'SIGINT to the process group while pass 2 walks'
 sig G18 TERM pid 3 6 'SIGTERM to the episode pid while pass 2 walks, GT_SCAN_SECS=3'
+sub() {   # sub <id> <signal> <bench|pc> <needle> <what>: the episode in its own process group (SIGINT at its default), GT_SCAN_SECS=60 so
+          # no deadline can refuse in the window. bench: G13's DAG and G10's linked C.lean under BENCH. pc: G6's linked C/canonical.lean
+          # and a depth-17 DAG in the pristine cache, which the BENCH/VIEWS group walks first and must finish (one deadline covers both
+          # groups, so a DAG there with GT_SCAN_SECS=2 refuses in the FIRST group). Once the group's pass 2 (find -L) is seen walking,
+          # <signal> goes to the find's PARENT, which must be a child of the episode (the $( ) subshell that runs scan(), not the
+          # episode); PASS iff the episode then refuses with <needle> within 15 s. Under the trap's `exit 130` as `exit 0` (kent's read
+          # of #511, LOW), the killed find's buffered hit is lost and the planted file passes to the later frozenA refusal.
+  local B="$R/$1/bench" V="$R/$1/views" e f s k n out
+  clean "$V"; mkdir -p "$B" "$R/$1/far/C"
+  if [ "$3" = bench ]; then mkdir -p "$B/state/ep-1/eptree" "$R/$1/outside/lib"; : > "$R/$1/outside/lib/C.lean"
+    ln -s "$R/$1/outside" "$B/state/ep-1/eptree/lib"; dag "$B/state/ep-1/eptree"; n="find -L $B "
+  else : > "$R/$1/far/C/canonical.lean"; dag "$V/.pristine-cache" 17; ln -s "$R/$1/far" "$V/.pristine-cache/problem_7"; n="find -L $V/.pristine-cache "; fi
+  printf 'a0\n' | env BENCH="$B" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="$LP" VIEWS="$V" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS=60 \
+    perl -e '$SIG{INT} = "DEFAULT"; setpgrp(0, 0); exec @ARGV' bash "$H/s2lean/episode_s2.sh" 31 A --dry > "$R/$1.out" 2>&1 & e=$!
+  f=""; for k in $(seq 1 300); do f=$(walker "$n"); [ -n "$f" ] && break; kill -0 "$e" 2>/dev/null || break; sleep 0.2; done
+  s=$( [ -n "$f" ] && ps -o ppid= -p "$f" | tr -d ' ')
+  if [ -z "$f" ] || [ -z "$s" ] || [ "$(ps -o ppid= -p "$s" | tr -d ' ')" != "$e" ]; then fail=$((fail + 1))
+    printf 'FAIL %s  %s: no walking [%s...] whose parent is a child of the episode (find %s, parent %s, episode %s)\n' "$1" "$5" "$n" "${f:-none}" "${s:-none}" "$e"
+    [ -n "$f" ] && kill "$f" 2>/dev/null; kill -- -"$e" 2>/dev/null; wait "$e" 2>/dev/null; return; fi
+  kill -"$2" "$s"
+  for k in $(seq 1 75); do kill -0 "$e" 2>/dev/null || break; sleep 0.2; done
+  kill -0 "$f" 2>/dev/null && kill "$f" 2>/dev/null; kill -- -"$e" 2>/dev/null; wait "$e" 2>/dev/null
+  out=$(grep '^REFUSE' "$R/$1.out" | head -1)
+  if printf '%s' "$out" | grep -q -F "$4"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$5" "$out"
+  else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s], got [%s]\n' "$1" "$5" "$4" "${out:-no refusal}"; fi
+}
+SIGNALLED='scan of BENCH and VIEWS did not finish: stopped by a signal'
+sub G20 INT bench "$SIGNALLED" 'SIGINT to the $( ) subshell of the BENCH/VIEWS scan while pass 2 walks, a linked C.lean under BENCH'
+sub G21 TERM bench "$SIGNALLED" 'SIGTERM to the $( ) subshell of the BENCH/VIEWS scan while pass 2 walks, a linked C.lean under BENCH'
+sub G22 TERM pc 'pristine-cache scan did not finish: stopped by a signal' 'SIGTERM to the $( ) subshell of the pristine-cache scan while its pass 2 walks'
 find -L "$D" -name .lake -prune -o -name C.lean -print > /dev/null 2>&1 & c=$!; sleep 5
 kill -0 "$c" 2>/dev/null && ctl=walking || ctl=ended; kill "$c" 2>/dev/null; wait "$c" 2>/dev/null
 if [ "$ctl" = walking ] && [ "$el13" -le $(( el0 + 5000 )) ]; then pass=$((pass + 1)); printf 'PASS G19  G13 bounded: %s ms against G0 %s ms + 5000; an unbounded walk of its DAG still walking at 5 s\n' "$el13" "$el0"

@@ -108,7 +108,9 @@ if [ "$STAGE" = "A" ]; then
   # (kent's read of #511) The value is read in base 10: `08` is otherwise a bad octal, an ARITHMETIC error, on which bash drops this
   # whole if-block, every refusal in it, and runs on. Each group of passes runs inside $( ), as the base collected through a pipe:
   # no scan file to fail to write; the watch lives in that subshell, so the find keeps its deadline if this shell dies; and scan()
-  # traps INT TERM HUP there and kills the find, which as a `&` job ignores SIGINT and would walk on, unwatched.
+  # traps INT TERM HUP there and kills the find, which as a `&` job ignores SIGINT and would walk on, unwatched. A SIGKILL to that
+  # subshell cannot be trapped: the find it started is orphaned still holding the $( ) pipe, so this shell waits for that find to end,
+  # with no deadline on it, and then refuses (kent's read of #511, NOTE 3; not closed here).
   GT_SCAN_SECS="${GT_SCAN_SECS:-120}"; case "$GT_SCAN_SECS" in *[!0-9]*) refuse "GT_SCAN_SECS must be whole seconds: $GT_SCAN_SECS" ;; esac
   GT_SCAN_SECS=$((10#$GT_SCAN_SECS)); gtdl=$(( $(now) + GT_SCAN_SECS ))
   scan() {   # inside $( ) only: scan <find args...>: find's paths on stdout; rc 124 once the deadline has passed (the find killed)
@@ -120,14 +122,18 @@ if [ "$STAGE" = "A" ]; then
     done
     wait "$p" 2>/dev/null; return 0
   }
+  unfinished() {   # unfinished <scan> <rc of its $( )>: 124 is the deadline (scan() killed its find); anything else stopped the scan early
+    [ "$2" = 124 ] && refuse "the $1 did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
+    refuse "the $1 did not finish: stopped by a signal or an error (rc $2), not by GT_SCAN_SECS"
+  }
   gt=$(scan "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \) &&
        scan -L "$BENCH" "$VIEWS" -name .lake -prune -o \( -name frozen.json -o -name C.lean \) -print) ||
-    refuse "the ground-truth scan of BENCH and VIEWS did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
+    unfinished "ground-truth scan of BENCH and VIEWS" $?
   [ -z "$gt" ] || refuse "ground truth on the host during stage A: $(printf '%s\n' "$gt" | head -3 | tr '\n' ' ')"
   # a cached B/C pristine file carries problem_spec too (check.py --pristine-cache): none may remain while stage A runs
   pc=$(scan "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean &&
        scan -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean -print) ||
-    refuse "the pristine-cache scan did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
+    unfinished "pristine-cache scan" $?
   [ -z "$pc" ] || refuse "B/C pristine cache (carries problem_spec) present during stage A: $(printf '%s\n' "$pc" | head -3 | tr '\n' ' ')"
   [ -s "$VIEWS/$TASK/A.lean" ] || refuse "no A view for $TASK"
   [ -s "$VIEWS/$TASK/frozenA.json" ] || refuse "no frozenA.json for $TASK"
