@@ -72,6 +72,13 @@
 #   G50 G36's link in the project's .lake/packages_old, a sibling of the pruned dir (NOTE 2's M2) -> a symlink under
 #   (G51, r303: kent's read of #512 round 5, NOTE 2: sed without g escaped only the first glob character, and no arm's name held two.)
 #   G51 a project named p** beside p*qz, whose .lake/packages holds G36's link   -> a symlink under
+#   (G52-G56, r304: kent's read of #514, its LOW and NOTE 1: G51's two glob characters are adjacent, so an escape of the first RUN
+#   only read 52 of 52; and no arm planted a link in a glob-named project's OWN .lake/packages.)
+#   G52 p*q* beside p*qz · G53 p?q? beside p?qz, the sibling's .lake/packages holding G36's link (the first run escaped only)
+#                                                                              -> a symlink under
+#   G54-G56 a project named p* p? p[z] with G37's link in its OWN .lake/packages (an escape that no longer matches the project's own
+#       path refuses: the safe direction, unasserted before) -> passes (the later frozenA refusal). Not p\z: a LEANPROJ path holding
+#       \ refuses at the lakefile pin whatever the walk does, because shasum prefixes \ to its line for such a path.
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -251,6 +258,11 @@ gl() {   # gl <id> <project dir name> [sibling, default pz] [note]: a project wh
   clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" 'a symlink under' "a project named $2 beside $s, whose .lake/packages holds a link (${4:-NOTE 1})"; }
 gl G44 'p*'; gl G45 'p?'; gl G46 'p[z]'; gl G47 'p\z'
 gl G51 'p**' 'p*qz' 'sed without g escapes the first * only'
+gl G52 'p*q*' 'p*qz' 'an escape of the first glob run only'; gl G53 'p?q?' 'p?qz' 'an escape of the first glob run only'
+glo() {   # glo <id> <project dir name>: a project whose path holds a glob character, with G37's link in its OWN .lake/packages
+  local n=${1#G}; mkdir -p "$R/ls$n"; cp -R "$LP" "$R/ls$n/$2"; mkdir -p "$R/ls$n/$2/.lake/packages/foo"; ln -s "$R/far36" "$R/ls$n/$2/.lake/packages/foo/lnk"
+  clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" "$LATER" "a project named $2 with a link in its OWN .lake/packages (allowed; kent's read of #514, NOTE 1)"; }
+glo G54 'p*'; glo G55 'p?'; glo G56 'p[z]'
 mkdir -p "$R/ls48/human_eval"; cp -R "$LP" "$R/ls48/clever"
 clean "$R/g48/views"; LPX="$R/ls48/clever" run G48 "$R/g48/bench" "$R/g48/views" 'solution-bearing file under' 'a real human_eval/ dir under LS_ROOT (M1)'
 mkdir -p "$R/ls49/sample_examples"; cp -R "$LP" "$R/ls49/clever"
