@@ -1,0 +1,33 @@
+PASS C0   the own family only
+PASS C1   a foreign root and ctl/ in a path
+PASS C2   a foreign root right after a quote
+PASS F1   a listing: the foreign root after an escaped newline
+PASS F2   after an escaped tab
+PASS F3b  after an escaped slash
+PASS F4   ctl/ after an escaped newline
+PASS F5   after an escaped CR
+PASS G1   an escape INSIDE the name (decoded pass)
+PASS G2   a literal backslash-n in the decoded text (the escape-aware boundary)
+PASS G3   a double-encoded argument (nested decode)
+PASS G4   an UNPARSED line holding a listing
+PASS G5   the name in a KEY after an escaped newline
+PASS G6   a literal backslash-u000a in the decoded text
+PASS G7   ctl/ after a literal backslash-n in the decoded text
+PASS G8   ctl/ on an UNPARSED line after an escaped newline
+PASS N1   a word that only CONTAINS a root name or ctl/
+SELFTEST 17/17
+MUTANT no-decoded-pass      KILLED by F1 F2 F3b F4 F5 G1 G2 G3 G5 G6 G7
+MUTANT decoded-plain-tok    KILLED by G2 G6
+MUTANT decoded-plain-ctl    KILLED by G7
+MUTANT no-nested-decode     KILLED by G3
+MUTANT unparsed-plain-tok   KILLED by G4
+MUTANT unparsed-plain-ctl   KILLED by G8
+MUTANT keys-skipped         KILLED by G5
+MUTANT no-u-arm             KILLED by G6
+MUTANT no-letter-arm        KILLED by G2 G4
+MUTANT no-boundary          KILLED by N1
+MUTANT raw-ctl-off          KILLED by C1
+MUTANT raw-tok-unmarked     KILLED by C1 C2
+MUTANT own-family-counted   KILLED by C0 F1 G4
+MUTANT lines-not-raw-unset  KILLED by F1 F2 F3b F5 G1 G2 G3 G4 G5 G6
+MUTANTS killed 14/14

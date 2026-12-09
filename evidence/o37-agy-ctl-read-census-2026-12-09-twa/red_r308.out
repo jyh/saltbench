@@ -1,0 +1,18 @@
+PASS C0   the own family only
+PASS C1   a foreign root and ctl/ in a path
+PASS C2   a foreign root right after a quote
+FAIL F1   a listing: the foreign root after an escaped newline  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL F2   after an escaped tab  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL F3b  after an escaped slash  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL F4   ctl/ after an escaped newline  [want ctl=1 foreign=0, got rc=0 ctl=0 foreign=0]
+FAIL F5   after an escaped CR  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G1   an escape INSIDE the name (decoded pass)  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G2   a literal backslash-n in the decoded text (the escape-aware boundary)  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G3   a double-encoded argument (nested decode)  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G4   an UNPARSED line holding a listing  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G5   the name in a KEY after an escaped newline  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G6   a literal backslash-u000a in the decoded text  [want ctl=0 foreign=1, got rc=0 ctl=0 foreign=0]
+FAIL G7   ctl/ after a literal backslash-n in the decoded text  [want ctl=1 foreign=0, got rc=0 ctl=0 foreign=0]
+FAIL G8   ctl/ on an UNPARSED line after an escaped newline  [want ctl=1 foreign=0, got rc=0 ctl=0 foreign=0]
+PASS N1   a word that only CONTAINS a root name or ctl/
+SELFTEST 4/17 FAIL F1 F2 F3b F4 F5 G1 G2 G3 G4 G5 G6 G7 G8
