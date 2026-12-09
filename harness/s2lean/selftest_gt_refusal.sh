@@ -1,7 +1,8 @@
 #!/bin/bash
-# selftest_gt_refusal.sh — stage A's two ground-truth refusals in episode_s2.sh, DRIVEN FOR REAL: the episode itself runs (--dry,
-# no client) in a scratch root, against a copy of the harness under test with its own pins, a fake shared Lean project (its three
-# files pinned in the scratch HASHES only), and a planted layout per arm. No Lean, no network, any box. (bench r288, row 185;
+# selftest_gt_refusal.sh — stage A's two ground-truth refusals in episode_s2.sh (and, since r300, section 1's link refusal under the
+# shared project's root), DRIVEN FOR REAL: the episode itself runs (--dry, no client) in a scratch root, against a copy of the
+# harness under test with its own pins, a fake shared Lean project (its three files pinned in the scratch HASHES only), and a
+# planted layout per arm. No Lean, no network, any box. (bench r288, row 185;
 # kent's MED 2 on the v6 read, routed by the helm: `find "$BENCH" "$VIEWS"` with no -H or -L did not look through a
 # symlinked views root, 0 hits where -H gives 1.)
 #   usage: bash selftest_gt_refusal.sh <harness dir to test>     one PASS/FAIL line per arm, then a summary; rc 0 iff all PASS.
@@ -52,6 +53,9 @@
 #   G32 near-misses in VIEWS and BENCH (Basic.lean ABC.lean C.olean C.ilean Clean.lean frozen.jsonl myfrozen.json frozenA.json.bak)
 #                                                                              -> passes both scans (never `*c.lean*`)
 #   G34 c.lean in a REAL .lake dir in VIEWS (pass 1 only) · G35 c.lean through a dir link under BENCH (pass 2 only) -> ground truth
+#   G36 a link under LS_ROOT (the shared project's parent), named notes.lean, to a problem_3.lean elsewhere -> a symlink under LS_ROOT
+#       (row 191: section 1's solution scan is find -P, which does not look through it)
+#   G37 a link inside the shared project's .lake/packages                    -> passes (the later frozenA refusal)
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -83,7 +87,7 @@ dag() {   # dag <dir> [depth, 19]: d0..d<depth> under <dir>; d<i>/a and d<i>/b l
 run() {   # run <id> <BENCH> <VIEWS> <expected needle> <what>; the episode's wall time in ms is left in $el
   local out t0
   mkdir -p "$2"; t0=$(ms)
-  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="${EPR:-$R/work}" LEANPROJ="$LP" VIEWS="$3" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS="${GTS:-}" \
+  out=$(printf 'a0\n' | env BENCH="$2" H="$H" CFG="$R/cfg" EPROOT="${EPR:-$R/work}" LEANPROJ="${LPX:-$LP}" VIEWS="$3" CLAUDE_BIN=/usr/bin/true GT_SCAN_SECS="${GTS:-}" \
         bash "$H/s2lean/episode_s2.sh" 31 A --dry 2>&1 | grep '^REFUSE' | head -1)
   el=$(( $(ms) - t0 ))
   if printf '%s' "$out" | grep -q -F "$4"; then pass=$((pass + 1)); printf 'PASS %s  %s -> %s\n' "$1" "$5" "$out"
@@ -200,6 +204,10 @@ run G33 "$R/g33/bench" "$R/g33/views" "$PC" 'a C/Canonical.lean through a link i
 named G34 views/problem_31/.lake/x/c.lean "$GT" 'a c.lean in a REAL .lake dir in VIEWS (pass 1 only)'
 clean "$R/g35/views"; mkdir -p "$R/g35/bench/state/ep-1/eptree" "$R/g35/outside/lib"; : > "$R/g35/outside/lib/c.lean"; ln -s "$R/g35/outside" "$R/g35/bench/state/ep-1/eptree/lib"
 run G35 "$R/g35/bench" "$R/g35/views" "$GT" 'a c.lean through a dir link under BENCH (pass 2 only)'
+mkdir -p "$R/ls36" "$R/far36"; cp -R "$LP" "$R/ls36/clever"; : > "$R/far36/problem_3.lean"; ln -s "$R/far36/problem_3.lean" "$R/ls36/notes.lean"
+clean "$R/g36/views"; LPX="$R/ls36/clever" run G36 "$R/g36/bench" "$R/g36/views" 'a symlink under' 'a link under LS_ROOT (named notes.lean) to a problem_3.lean (row 191)'
+mkdir -p "$R/ls37"; cp -R "$LP" "$R/ls37/clever"; mkdir -p "$R/ls37/clever/.lake/packages/foo"; ln -s "$R/far36" "$R/ls37/clever/.lake/packages/foo/lnk"
+clean "$R/g37/views"; LPX="$R/ls37/clever" run G37 "$R/g37/bench" "$R/g37/views" "$LATER" 'a link inside .lake/packages (allowed: the packages carry their own)'
 find -L "$D" -name .lake -prune -o -name C.lean -print > /dev/null 2>&1 & c=$!; sleep 5
 kill -0 "$c" 2>/dev/null && ctl=walking || ctl=ended; kill "$c" 2>/dev/null; wait "$c" 2>/dev/null
 if [ "$ctl" = walking ] && [ "$el13" -le $(( el0 + 5000 )) ]; then pass=$((pass + 1)); printf 'PASS G19  G13 bounded: %s ms against G0 %s ms + 5000; an unbounded walk of its DAG still walking at 5 s\n' "$el13" "$el0"

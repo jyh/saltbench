@@ -75,6 +75,10 @@ LP_REAL=$(cd "$LEANPROJ" && pwd -P); LS_ROOT=$(dirname "$LP_REAL")
 [ -f "$LEANPROJ/.lake/build/lib/lean/Imports/AllImports.olean" ] || refuse "shared project is not built (Imports/AllImports.olean missing)"
 [ -z "$(ls "$LEANPROJ/.lake/build/lib/lean/human_eval" "$LEANPROJ/.lake/build/lib/lean/sample_examples" 2>/dev/null)" ] || refuse "human_eval/sample_examples oleans present in the shared build"
 [ -z "$(find "$LS_ROOT" \( -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -not -path '*/.lake/packages/*' 2>/dev/null | head -1)" ] || refuse "solution-bearing file under $LS_ROOT"
+# The scan above does not look through a link (find -P), so a link to a problem_*.lean, or to a dir holding one, passes it. Nothing
+# outside .lake/packages needs a link (0 on the run box under its LS_ROOT, 3 inside packages, 12-09), so any link there refuses.
+lnk=$(find "$LS_ROOT" -type l -not -path '*/.lake/packages/*' 2>/dev/null | head -1)
+[ -z "$lnk" ] || refuse "a symlink under $LS_ROOT outside .lake/packages: $lnk -> $(readlink "$lnk")"
 if [ "$GITCHK" = "skip" ]; then
   [ -n "$STUB" ] || [ "$DRY" = "--dry" ] || refuse "REFUSE_GIT_CHECK=skip is honoured only with CLAUDE_BIN_STUB or --dry"
   log "WARNING REFUSE_GIT_CHECK=skip: the .git-ancestry assertions on $LEANPROJ are SKIPPED (seat dry only)"
