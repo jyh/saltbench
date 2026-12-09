@@ -74,11 +74,19 @@ LP_REAL=$(cd "$LEANPROJ" && pwd -P); LS_ROOT=$(dirname "$LP_REAL")
 [ -e "$LEANPROJ/human_eval" ] || [ -e "$LEANPROJ/sample_examples" ] && refuse "$LEANPROJ carries human_eval/ or sample_examples/ (full solutions)"
 [ -f "$LEANPROJ/.lake/build/lib/lean/Imports/AllImports.olean" ] || refuse "shared project is not built (Imports/AllImports.olean missing)"
 [ -z "$(ls "$LEANPROJ/.lake/build/lib/lean/human_eval" "$LEANPROJ/.lake/build/lib/lean/sample_examples" 2>/dev/null)" ] || refuse "human_eval/sample_examples oleans present in the shared build"
-[ -z "$(find "$LS_ROOT" \( -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -not -path '*/.lake/packages/*' 2>/dev/null | head -1)" ] || refuse "solution-bearing file under $LS_ROOT"
-# The scan above does not look through a link (find -P), so a link to a problem_*.lean, or to a dir holding one, passes it. Nothing
-# outside .lake/packages needs a link (0 on the run box under its LS_ROOT, 3 inside packages, 12-09), so any link there refuses.
-lnk=$(find "$LS_ROOT" -type l -not -path '*/.lake/packages/*' 2>/dev/null | head -1)
-[ -z "$lnk" ] || refuse "a symlink under $LS_ROOT outside .lake/packages: $lnk -> $(readlink "$lnk")"
+# ONE walk of LS_ROOT (rows 191 and 213, kent's read of #512: its LOW and NOTES), find -P: a link is SEEN, never followed, so the
+# solution names do not look through one, and any link refuses. Nothing under LS_ROOT needs a link but the shared project's OWN
+# .lake/packages (the packages carry their own: 3 on the run box, 12-09), the one dir pruned: not another dir's packages under
+# LS_ROOT, and not the rest of .lake (a link in .lake/build refuses). Its exit code is READ and its stderr kept, as stage A's scans
+# (row 190): a dir it cannot read refuses. Priced on the run box, 12-09: one packages dir under LS_ROOT, the project's own; the walk
+# rc 0, 0 hits, no stderr, 1 s. A glob character in the project's real path would stop the prune matching, and the packages' own
+# links would then refuse (the safe direction).
+LP_PK="$LP_REAL/.lake/packages"
+lsw=$(find "$LS_ROOT" -path "$LP_PK" -prune -o \( -type l -o -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -print) ||
+  refuse "the scan of $LS_ROOT did not finish: find failed (rc $?; its message is on the episode's stderr)"
+lnk=$(printf '%s\n' "$lsw" | while IFS= read -r p; do [ -L "$p" ] && { printf '%s' "$p"; break; }; done)
+[ -z "$lnk" ] || refuse "a symlink under $LS_ROOT outside the shared project's .lake/packages: $lnk -> $(readlink "$lnk")"
+[ -z "$lsw" ] || refuse "solution-bearing file under $LS_ROOT: $(printf '%s\n' "$lsw" | head -1)"
 if [ "$GITCHK" = "skip" ]; then
   [ -n "$STUB" ] || [ "$DRY" = "--dry" ] || refuse "REFUSE_GIT_CHECK=skip is honoured only with CLAUDE_BIN_STUB or --dry"
   log "WARNING REFUSE_GIT_CHECK=skip: the .git-ancestry assertions on $LEANPROJ are SKIPPED (seat dry only)"

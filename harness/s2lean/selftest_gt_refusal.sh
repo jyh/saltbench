@@ -56,6 +56,14 @@
 #   G36 a link under LS_ROOT (the shared project's parent), named notes.lean, to a problem_3.lean elsewhere -> a symlink under LS_ROOT
 #       (row 191: section 1's solution scan is find -P, which does not look through it)
 #   G37 a link inside the shared project's .lake/packages                    -> passes (the later frozenA refusal)
+#   (G38-G42, r301: kent's read of #512. Section 1's two LS_ROOT scans are one walk, its rc read, pruning only the project's own
+#   .lake/packages.)
+#   G38 G36's link in the shared project's .lake/build (LOW: an exemption widened to all of .lake read 38 of 38) -> a symlink under
+#   G39 G36's link in ANOTHER dir's .lake/packages under LS_ROOT (NOTE 2)       -> a symlink under
+#   G40 an unreadable (mode 000) dir under LS_ROOT (NOTE 2)                     -> the scan of LS_ROOT: find failed, find's message out
+#   G41 a problem_3.lean (a real file) under LS_ROOT, outside the project      -> solution-bearing file (the name branch)
+#   G42 an unreadable dir inside a REAL .lake under BENCH: pass 1 alone sees it (pass 2 prunes .lake) (NOTE 1: line `&&` as `;`
+#       read 38 of 38)                                                         -> the BENCH/VIEWS scan: find failed
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -208,6 +216,25 @@ mkdir -p "$R/ls36" "$R/far36"; cp -R "$LP" "$R/ls36/clever"; : > "$R/far36/probl
 clean "$R/g36/views"; LPX="$R/ls36/clever" run G36 "$R/g36/bench" "$R/g36/views" 'a symlink under' 'a link under LS_ROOT (named notes.lean) to a problem_3.lean (row 191)'
 mkdir -p "$R/ls37"; cp -R "$LP" "$R/ls37/clever"; mkdir -p "$R/ls37/clever/.lake/packages/foo"; ln -s "$R/far36" "$R/ls37/clever/.lake/packages/foo/lnk"
 clean "$R/g37/views"; LPX="$R/ls37/clever" run G37 "$R/g37/bench" "$R/g37/views" "$LATER" 'a link inside .lake/packages (allowed: the packages carry their own)'
+locked() {   # locked <id> <dir to make mode 000> <needle> <what> [LEANPROJ]: PASS iff the episode refuses with <needle> and find's
+             # own "Permission denied" naming that dir reaches the output (G24's shape); BENCH and VIEWS under $R/<id, lower case>
+  local all out d; d=$(printf '%s' "$1" | tr 'A-Z' 'a-z'); mkdir -p "$2" "$R/$d/bench"; clean "$R/$d/views"; chmod 000 "$2"
+  all=$(printf 'a0\n' | env BENCH="$R/$d/bench" H="$H" CFG="$R/cfg" EPROOT="$R/work" LEANPROJ="${5:-$LP}" VIEWS="$R/$d/views" CLAUDE_BIN=/usr/bin/true \
+        bash "$H/s2lean/episode_s2.sh" 31 A --dry 2>&1); out=$(printf '%s\n' "$all" | grep '^REFUSE' | head -1)
+  chmod 755 "$2"
+  if printf '%s' "$out" | grep -q -F "$3" && printf '%s' "$all" | grep -q -F "$(basename "$2"): Permission denied"
+  then pass=$((pass + 1)); printf 'PASS %s  %s -> %s, and find'"'"'s own message reached the output\n' "$1" "$4" "$out"
+  else fail=$((fail + 1)); printf 'FAIL %s  %s: wanted a refusal containing [%s] and find'"'"'s Permission denied, got [%s]\n' "$1" "$4" "$3" "${out:-no refusal}"; fi
+}
+mkdir -p "$R/ls38"; cp -R "$LP" "$R/ls38/clever"; ln -s "$R/far36/problem_3.lean" "$R/ls38/clever/.lake/build/notes.lean"
+clean "$R/g38/views"; LPX="$R/ls38/clever" run G38 "$R/g38/bench" "$R/g38/views" 'a symlink under' 'a link in the shared project'"'"'s .lake/build to a problem_3.lean (LOW)'
+mkdir -p "$R/ls39/x/.lake/packages"; cp -R "$LP" "$R/ls39/clever"; ln -s "$R/far36/problem_3.lean" "$R/ls39/x/.lake/packages/notes.lean"
+clean "$R/g39/views"; LPX="$R/ls39/clever" run G39 "$R/g39/bench" "$R/g39/views" 'a symlink under' 'a link in ANOTHER dir'"'"'s .lake/packages under LS_ROOT (NOTE 2)'
+mkdir -p "$R/ls40"; cp -R "$LP" "$R/ls40/clever"
+locked G40 "$R/ls40/locked" 'scan of '"$R"'/ls40 did not finish: find failed' 'an unreadable dir under LS_ROOT (NOTE 2)' "$R/ls40/clever"
+mkdir -p "$R/ls41/x"; cp -R "$LP" "$R/ls41/clever"; : > "$R/ls41/x/problem_3.lean"
+clean "$R/g41/views"; LPX="$R/ls41/clever" run G41 "$R/g41/bench" "$R/g41/views" 'solution-bearing file under' 'a problem_3.lean (a real file) under LS_ROOT, outside the project'
+locked G42 "$R/g42/bench/state/ep-1/.lake/locked" 'scan of BENCH and VIEWS did not finish: find failed' 'an unreadable dir inside a REAL .lake under BENCH (pass 1 alone; NOTE 1)'
 find -L "$D" -name .lake -prune -o -name C.lean -print > /dev/null 2>&1 & c=$!; sleep 5
 kill -0 "$c" 2>/dev/null && ctl=walking || ctl=ended; kill "$c" 2>/dev/null; wait "$c" 2>/dev/null
 if [ "$ctl" = walking ] && [ "$el13" -le $(( el0 + 5000 )) ]; then pass=$((pass + 1)); printf 'PASS G19  G13 bounded: %s ms against G0 %s ms + 5000; an unbounded walk of its DAG still walking at 5 s\n' "$el13" "$el0"
