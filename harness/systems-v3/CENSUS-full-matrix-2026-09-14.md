@@ -2347,4 +2347,4 @@ an estimate. Each of the 13 RESULT files that reports an affected block carries 
 
 ## §BD3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
 What the subjects did when `cat` or python3 printed nothing, other than after a landing, or whether any outcome moved through it, or its sign. The
-method's own scripts that print through python3. Anything about the agy lane, which runs another client under another fence.
+method's own scripts that print through python3. (The agy lane, which runs another client, was read in its own records and does not have it: from 2026-10-17, 0 cat errors in 23,449 command results, `agycensus.out`.)

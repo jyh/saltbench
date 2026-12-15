@@ -44,6 +44,13 @@ cell's record: a `landed-N` tag whose commit time lies inside the call's window,
 - **The mechanism, in the cells:** a declare whose output went straight to the client was silent 62 of 63 times from 2026-10-17 (3 of 117 before, by redirect);
   piped or redirected, it was shown 189 of 202 times.
 
+## The agy lane (`agycensus.py`, `agycensus.out`)
+The same census in the agy client's own records (each cell's brain transcripts; that client reports a command's exit code and output itself, and
+its output carries a terminal's `\r\n` line ends). From 2026-10-17, over 23,449 command results: `cat: stdout: Operation not permitted` 0 times, and 0 in any of the 52,900 results paired
+or not; python3 exit 0 with nothing printed, 0 of 770; `bin/declare` exit 0 with nothing printed, 0 of 883. Of 198 cat calls that exited 0, 3 printed
+nothing, all three `bin/bus --help || cat bin/bus`, where the first command succeeded and cat did not run. 257 results carry no exit line (218 of them a
+background task's notice). Before 2026-10-17 its older records do not pair call to result reliably, so nothing is claimed for that era.
+
 ## Controls, each shown able to fail
 - The join against every receipt the subject could see: SHOWN landed → RECORD LANDED 459 of 459 (to 2026-10-06) and 157 of 157 (from 2026-10-17); SHOWN
   REFUSED → REFUSED 97 of 97 and 33 of 33; `done` 5 of 5. `mutants.sh`, `mutants.out`: declare.log's local time read as UTC, 130 visible receipts disagree,
