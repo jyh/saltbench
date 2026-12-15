@@ -2292,3 +2292,28 @@ RESULT's §3). Nothing Flash-versus-argon as models, nothing TW-versus-TWA (Clau
 `extras = none` across blocks, nothing about the salt method. Every premium is UNRESOLVED-UNDERPOWERED as registered (§TWA5).
 
 Source: `evidence/blockTWA-result-2026-11-28/` (README: every input, the generator, its selftest, the run-box censuses, the lead's rulings).
+
+# ⚖️ ADDENDUM 55 — **A LIMIT ON EVERY CLAUDE-LANE CELL OF RECORD: MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. NO COUNT MOVES.**
+## bench, 2026-12-15. Source: `evidence/o37-claude-exitcode-2026-12-15/` (README: the cause driven with no model, the census, the limits; one row per condition-row in `exitcode-join.tsv`).
+
+## §BC1 · WHAT WAS FOUND
+After a Bash command succeeds, Claude Code's wrapper writes the shell's directory under `/tmp/claude-<uid>/`. The Claude cells' fence denies
+`/tmp`, and the refused write becomes the call's exit status. The subject sees `Exit code 1`, flagged as an error, with the command's real
+output and one line naming the refused write. A real failure shows its own exit code and no such line. The line itself was on record as a
+declared cost; that the exit status is lost was not. Over the matrix's Claude DONE rows, all 259 of 259 (the cell map of 2026-09-27, the five pilot
+problems; one row per condition and cell, usually three to a condition, so 259 is not a count of the pilot's 200 conditions):
+```
+  claude-opus-5    plain      6,380 of  7,239 successful commands read as failed (88.1%)      salt-diet  7,377 of 8,158 (90.4%)
+  claude-sonnet-5  plain      2,638 of  2,878 successful commands read as failed (91.7%)      salt-diet  6,410 of 8,127 (78.9%)
+```
+The Claude blocks registered after that map ran under the same fence and show the same (`census-exitcode.tsv`, by project name).
+
+## §BC2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Both arms ran under the
+same fence. In 66 of the 108 Opus cells a note the subject wrote names the line, and in 2 of the 128 Sonnet cells; no file the harness gives a
+cell does. Each RESULT file that names or holds an affected cell carries this limit, appended (`result-files-map.tsv`; two agy-lane files that
+only mention a Claude cell do not).
+
+## §BC3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That any outcome, cost or landing moved, or its sign. That the two models, or the two arms, were affected alike in what they did next. Anything
+about the agy lane, which runs another client under another fence.

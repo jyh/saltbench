@@ -86,3 +86,8 @@ salt-diet cells whose solution REDEFINES a provided spec fn (specdefs DIFFERENT 
    blocks (block W ran on another export and pool); nothing about block T's six problems, or about LU. Every premium is
    UNRESOLVED-UNDERPOWERED as registered (§TW6), and a 6-of-6 pass in each arm is UNRESOLVED-BY-CEILING. Any public sentence, and any claim
    about the method, is the Captain's (§TW9).
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 12 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

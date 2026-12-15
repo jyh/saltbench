@@ -115,3 +115,8 @@ The cost section says the capped cells' metered figures are "used in no median, 
 the cap, and false of T: the "total T" on each total line sums `final_T` over every cell, capped cells included (this file's verifier sums
 the final_T column over all rows of the arm). So read the total T as a metered figure over every cell. Found by kent's read of block WC's result
 (saltbench #448), which carried the same sentence; corrected there and annotated here in the same act.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 12 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

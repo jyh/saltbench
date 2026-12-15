@@ -146,3 +146,8 @@ UNCLASSIFIED. (Opus `clbvys02` is in block TO's note.)
 
 **Not read:** 47 cells outside both samples; the Verus proofs' soundness; the withheld G suite. Block TA's categories (gemini's reads, the
 same words) were not re-read under the rule. `categories.tsv` stays as first read; the corrected table is `categories-audited-2026-11-22.tsv`.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 38 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

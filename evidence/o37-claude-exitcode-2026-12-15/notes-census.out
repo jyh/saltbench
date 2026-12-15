@@ -1,0 +1,7 @@
+model	arm	cells	with_repo	names_it	and_the_exit_status
+claude-opus-5	plain	54	54	41	39
+claude-opus-5	salt-diet	54	54	25	22
+claude-sonnet-5	plain	68	68	2	2
+claude-sonnet-5	salt-diet	60	60	0	0
+files {'memory/*': 78, 'BANK.md': 13}
+who {'added after it (the subject)': 91}

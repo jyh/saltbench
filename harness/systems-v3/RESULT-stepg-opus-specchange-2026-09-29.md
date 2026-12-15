@@ -105,3 +105,8 @@ rows of `evidence/stepg-2026-09-29/cells.tsv` (final_COST, final_T), and it repr
   clbkfs02  FreeList  salt-diet  $  9.69 · 10,736,717 T
   total      7 cells   $105.64 · 111,726,141 T      (clbkpp01 is CAP-COST: its T is a floor, as its dollars are)
 ```
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 25 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

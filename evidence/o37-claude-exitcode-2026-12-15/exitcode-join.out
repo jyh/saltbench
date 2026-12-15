@@ -1,0 +1,11 @@
+model	arm	rows	no_transcript	rows_with	bash	D	D_and_exit1	D_not_error	no_D_error	D_exit1_with_zero_receipt	rerun_after_D_exit1	rerun_after_other	D_and_exit1/D	D_and_exit1/bash	rerun/D_and_exit1	rerun/other
+claude-opus-5	plain	65	0	65	7994	7239	6380	859	453	70	17	10	0.8813	0.7981	0.0027	0.0062
+claude-opus-5	salt-diet	66	0	66	8712	8158	7377	781	418	179	178	6	0.9043	0.8468	0.0241	0.0045
+claude-sonnet-5	plain	68	0	68	3192	2878	2638	240	270	152	63	14	0.9166	0.8264	0.0239	0.0253
+claude-sonnet-5	salt-diet	60	0	60	8811	8127	6410	1717	535	186	362	95	0.7887	0.7275	0.0565	0.0396
+each cell once (259 rows, 236 cells)
+model	arm	cells	bash	D	D_and_exit1	D_and_exit1/D
+claude-opus-5	plain	54	6036	5443	4823	0.8861
+claude-opus-5	salt-diet	54	6503	6094	5522	0.9061
+claude-sonnet-5	plain	68	3192	2878	2638	0.9166
+claude-sonnet-5	salt-diet	60	8811	8127	6410	0.7887

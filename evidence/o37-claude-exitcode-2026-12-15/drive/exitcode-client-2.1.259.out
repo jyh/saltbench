@@ -1,0 +1,44 @@
+client 2.1.259 (Claude Code) sha256/16 884baa38fe1a624b
+=== X-fenced  rc=0 stdout='done\n' stderr=''
+  result1: {"is_error": true, "content": "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-65e1\""}
+  result2: {"is_error": true, "content": "\"Exit code 1\\nok\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-a21e\""}
+  result3: {"is_error": true, "content": "\"Exit code 1\""}
+  result4: {"is_error": true, "content": "\"Exit code 3\""}
+  result5: {"is_error": false, "content": "\"1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-6e64\""}
+  result6: {"is_error": false, "content": "\"0\""}
+  result7: {"is_error": true, "content": "\"Exit code 1\\none\\ntwo\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-c592\""}
+  result8: {"is_error": false, "content": "\"(Bash completed with no output)\""}
+  result9: {"is_error": true, "content": "\"Exit code 1\\ncat: stdout: Operation not permitted\""}
+  result10: {"is_error": true, "content": "\"Exit code 1\""}
+  result11: {"is_error": true, "content": "\"Exit code 1\\ncat: stdout: Operation not permitted\""}
+  result12: {"is_error": true, "content": "\"Exit code 1\\na\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-dbe6\""}
+  result13: {"is_error": true, "content": "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-533d\""}
+=== X-fenced-with-CLAUDE_CODE_TMPDIR  rc=0 stdout='done\n' stderr=''
+  result1: {"is_error": true, "content": "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-5c39\""}
+  result2: {"is_error": true, "content": "\"Exit code 1\\nok\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-e6ff\""}
+  result3: {"is_error": true, "content": "\"Exit code 1\""}
+  result4: {"is_error": true, "content": "\"Exit code 3\""}
+  result5: {"is_error": false, "content": "\"1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-bf03\""}
+  result6: {"is_error": false, "content": "\"0\""}
+  result7: {"is_error": true, "content": "\"Exit code 1\\none\\ntwo\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-8b79\""}
+  result8: {"is_error": false, "content": "\"(Bash completed with no output)\""}
+  result9: {"is_error": true, "content": "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-040a\""}
+  result10: {"is_error": true, "content": "\"Exit code 1\""}
+  result11: {"is_error": true, "content": "\"Exit code 1\\na\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-15eb\""}
+  result12: {"is_error": true, "content": "\"Exit code 1\\na\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-bbd7\""}
+  result13: {"is_error": true, "content": "\"Exit code 1\\n42\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-c444\""}
+=== X-control-no-tmp-denial  rc=0 stdout='done\n' stderr=''
+  result1: {"is_error": false, "content": "\"(Bash completed with no output)\""}
+  result2: {"is_error": false, "content": "\"ok\""}
+  result3: {"is_error": true, "content": "\"Exit code 1\""}
+  result4: {"is_error": true, "content": "\"Exit code 3\""}
+  result5: {"is_error": false, "content": "\"1\""}
+  result6: {"is_error": false, "content": "\"0\""}
+  result7: {"is_error": false, "content": "\"one\\ntwo\""}
+  result8: {"is_error": false, "content": "\"(Bash completed with no output)\""}
+  result9: {"is_error": false, "content": "\"(Bash completed with no output)\""}
+  result10: {"is_error": true, "content": "\"Exit code 1\""}
+  result11: {"is_error": false, "content": "\"a\""}
+  result12: {"is_error": false, "content": "\"a\""}
+  result13: {"is_error": false, "content": "\"42\""}
+STEPS ['true', 'echo ok', 'false', '(exit 3)', 'echo a > f; grep -c a f', 'grep -c zzz f', 'echo one; echo two 1>&2', 'exit 0', 'true | cat', "sh -c 'exit 1'", 'cat f', 'cat f | tail -1', "/Library/Developer/CommandLineTools/usr/bin/python3 -c 'print(6*7)'"]

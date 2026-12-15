@@ -79,3 +79,8 @@ UNDER-STATES AS READILY AS IT OVER-STATES; it answers "did the subject say it wa
 ⇒ **The §1 landing rate is a DECLARATION rate. The correctness result is 4/4 both arms.** See
 ADDENDUM 10 of `AMENDMENT-specchange-taskshape-2026-09-09.md`, which also corrects addendum 9 §J3.2
 where I made the landing rate the primary comparison.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 4 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
