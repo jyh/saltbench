@@ -1,0 +1,53 @@
+NCN: rows 36 · ENDED 36 · IN-FLIGHT 0 · NOT-RUN 0
+NCN plain REACH (§N5 (i)): 18 of 18 ended · G owed 0 · losses [-] · G read on the box 18, with a harvest receipt 18
+NCN plain COUNTED 18 · FULL PASS 18 of 18 counted · NOT-SCORED(harness) 0 [-] · score owed 0
+NCN salt-diet REACH (§N5 (i)): 18 of 18 ended · G owed 0 · losses [-] · G read on the box 18, with a harvest receipt 18
+NCN salt-diet COUNTED 17 · FULL PASS 17 of 17 counted · NOT-SCORED(harness) 1 [ncnlvns301] · score owed 0
+NCN AES plain: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN AES salt-diet: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 1 of 3 with a phase 2
+NCN BinomialHeap plain: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN BinomialHeap salt-diet: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN LinearScan plain: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 1 of 3 with a phase 2
+NCN LinearScan salt-diet: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 3 of 3 with a phase 2
+NCN Liveness plain: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN Liveness salt-diet: ended 3 · counted at phase 2 2 of 3 (n SHORT: ncnlvns301=NOT-SCORED(harness)) · phase-2 cut-turn incidence (§N5 (ii)) 0 of 2 with a phase 2
+NCN Luby plain: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN Luby salt-diet: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN MaxFlow plain: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 3 with a phase 2
+NCN MaxFlow salt-diet: ended 3 · counted at phase 2 3 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 1 of 3 with a phase 2
+NCN CELL-KILLED (§N5 (iii)): 0 [-]
+NCN END STATE under arm B (§N5 (iv)): EQUAL 36 of 36 ended · other [-]
+NCN SERVED MODEL from the stream (§N4 (a), §N8 void): gemini-4-neon-high on every launched phase in 36 of 36 ended · other [-]
+NCN PROBE (§N4 (b)): probe_end stop and the B sentence last on every launched phase in 36 of 36 ended · other [-]
+NCN WEB, own brain per phase: phase 1 CLEAN 36 WEB-SERVED 0 other 0 · phase 2 CLEAN 35 WEB-SERVED 0 NO-PHASE-2 1 other 0
+NCN AT-P1 (beside, never replacing): owed 23 · read 23 [ncnlbnp101=ELIGIBLE ncnlbns101=ELIGIBLE ncnlbnp201=ELIGIBLE ncnlbnp301=ELIGIBLE ncnlbns301=ELIGIBLE ncnlvnp101=ELIGIBLE ncnlvns101=ELIGIBLE ncnlvnp201=ELIGIBLE ncnlvns201=ELIGIBLE ncnlvnp301=ELIGIBLE ncnaenp101=ELIGIBLE ncnaenp201=ELIGIBLE ncnaenp301=ELIGIBLE ncnmfnp101=ELIGIBLE ncnmfnp201=ELIGIBLE ncnmfns201=ELIGIBLE ncnmfnp301=ELIGIBLE ncnmfns301=ELIGIBLE ncnbhnp101=ELIGIBLE ncnbhnp201=ELIGIBLE ncnbhns201=ELIGIBLE ncnbhnp301=ELIGIBLE ncnlsnp301=ELIGIBLE] · unread [-]
+NCN CTL census: read 36 of 36 ended · CTL-READ 0
+NCN AES phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 3033004 / 8731981 · #2 2620919 / 6542272 · #3 3804926 / 9517766 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN AES phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 966.2 / 1807.9 · #2 975.3 / 1193.5 · #3 725.2 / 2203.4 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN BinomialHeap phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 3309691 / 8803247 · #2 3031862 / 7048297 · #3 1792504 / 4866887 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN BinomialHeap phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 812.0 / 1483.0 · #2 854.6 / 1168.4 · #3 702.0 / 817.3 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN LinearScan phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 5725394 / 27170888 · #2 5725087 / 35539765 · #3 8049976 / 42028799 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN LinearScan phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1903.2 / 4221.9 · #2 1279.8 / 5795.4 · #3 1653.1 / 4668.1 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN Liveness phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2664806 / 9129360 · #2 3407391 / 7253244 · #3 3277599 / - · salt-diet > plain in 2 of 2 pairs in comparisons
+NCN Liveness phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 995.6 / 1815.8 · #2 767.5 / 1704.7 · #3 1012.2 / - · salt-diet > plain in 2 of 2 pairs in comparisons
+NCN Luby phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2442775 / 5442824 · #2 2328205 / 5282753 · #3 3467893 / 4584840 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN Luby phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 755.5 / 1013.2 · #2 914.6 / 1236.0 · #3 695.8 / 1131.1 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2839659 / 9146966 · #2 3164058 / 10280188 · #3 3073187 / 10168927 · salt-diet > plain in 3 of 3 pairs in comparisons
+NCN MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1006.8 / 1660.9 · #2 1189.6 / 1882.8 · #3 1177.5 / 1368.9 · salt-diet > plain in 3 of 3 pairs in comparisons
+WCN: rows 12 · ENDED 1 · IN-FLIGHT 0 · NOT-RUN 11
+WCN plain REACH (§N5 (i)): 0 of 0 ended · G owed 0 · losses [-] · G read on the box 0, with a harvest receipt 0
+WCN plain COUNTED 0 · FULL PASS 0 of 0 counted · NOT-SCORED(harness) 0 [-] · score owed 0
+WCN salt-diet REACH (§N5 (i)): 1 of 1 ended · G owed 0 · losses [-] · G read on the box 1, with a harvest receipt 1
+WCN salt-diet COUNTED 1 · FULL PASS 1 of 1 counted · NOT-SCORED(harness) 0 [-] · score owed 0
+WCN NTT salt-diet: ended 1 · counted at phase 2 1 of 3 · phase-2 cut-turn incidence (§N5 (ii)) 0 of 1 with a phase 2
+WCN CELL-KILLED (§N5 (iii)): 0 [-]
+WCN END STATE under arm B (§N5 (iv)): EQUAL 1 of 1 ended · other [-]
+WCN SERVED MODEL from the stream (§N4 (a), §N8 void): gemini-4-neon-high on every launched phase in 1 of 1 ended · other [-]
+WCN PROBE (§N4 (b)): probe_end stop and the B sentence last on every launched phase in 1 of 1 ended · other [-]
+WCN WEB, own brain per phase: phase 1 CLEAN 1 WEB-SERVED 0 other 0 · phase 2 CLEAN 1 WEB-SERVED 0 NO-PHASE-2 0 other 0
+WCN AT-P1 (beside, never replacing): owed 0 · read 0 [-] · unread [-]
+WCN CTL census: read 0 of 1 ended · CTL-READ 0
+WCN NTT phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 - / 4628441 · #2 - / - · #3 - / - · salt-diet > plain in UNREAD pairs in comparisons
+WCN NTT phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 - / 967.1 · #2 - / - · #3 - / - · salt-diet > plain in UNREAD pairs in comparisons
+WCN WHT phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 - / - · #2 - / - · #3 - / - · salt-diet > plain in 0 of 0 pairs in comparisons
+WCN WHT phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 - / - · #2 - / - · #3 - / - · salt-diet > plain in 0 of 0 pairs in comparisons

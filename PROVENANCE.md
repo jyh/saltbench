@@ -89,7 +89,8 @@ its patches, proofs and specifications, and the referee's verdicts. The transcri
 untracked parts; the tracked `evidence/` holds no agent transcript (corrected 2026-11-29). They are this campaign's
 measurements. They are a separate data asset under the data licence in `LICENSE-DATA` (CC BY 4.0, chosen by the
 repository owner on 2026-09-02);
-its DOI is assigned at release (Zenodo) and recorded here on the flip day, and section 4 states what
+its DOI is assigned at release (Zenodo) and recorded here on the flip day (2026-12-08: not yet
+deposited; this line will carry the DOI when it is), and section 4 states what
 the asset still needs before that day. Two notes travel with them:
 
 1. Provider terms. The agent is Claude Code on a consumer subscription. The reading below was
@@ -122,7 +123,8 @@ the asset still needs before that day. Two notes travel with them:
   verifies the result against `harness/HASHES.txt`; a green run means you hold the bytes the
   episodes read.
 - The run records and the S2 episode archives are a separate data asset; its DOI is assigned at
-  release (Zenodo) and recorded here on the flip day. Status on 2026-09-02: **OWED, INVENTORIED,
+  release (Zenodo) and recorded here on the flip day (2026-12-08: not yet deposited; this line will
+  carry the DOI when it is). Status on 2026-09-02: **OWED, INVENTORIED,
   NOT YET SCRUBBED, AND NOT A REPO ARTIFACT.** The inventory, as measured by the bench seat at the
   state roots on 2026-09-02:
 

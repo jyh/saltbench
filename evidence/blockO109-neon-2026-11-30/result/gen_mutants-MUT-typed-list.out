@@ -1,0 +1,2 @@
+REAL: table rc=0 · summary rc=0
+BROKEN-STAGE: the staged real run differs from the generator run in place (table DIFFERS, summary DIFFERS); no mutant is read

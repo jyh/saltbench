@@ -164,8 +164,8 @@ def meter(recs, ep=None, escape_re=None, url_re=None, truncated=0, neutral=None)
                     else:
                         raw_abs = raw
                     resolved = os.path.normpath(raw_abs if os.path.isabs(raw_abs) else os.path.join(cwd or "", raw_abs)) if ep else raw_abs
-                    # `bool(ep) and …` SHORT-CIRCUITS: with no --ep (the WATCHDOG's call, episode_s2.sh:248 /
-                    # episode.sh:206) `ep + "/"` raised TypeError, the caller swallowed it and read 0 usage, and the
+                    # `bool(ep) and …` SHORT-CIRCUITS: with no --ep (the WATCHDOG's `--live` call in episode_s2.sh
+                    # and episode.sh) `ep + "/"` raised TypeError, the caller swallowed it and read 0 usage, and the
                     # TOKEN_CEILING never fired in any episode of the campaign. `inside` is consumed only under
                     # `if ep and not inside`, so this is a no-op whenever ep is set. (amendment 4, 2026-08-30)
                     inside = bool(ep) and (resolved == ep or resolved.startswith(ep + "/") or resolved.startswith(("/tmp/", "/private/tmp/"))

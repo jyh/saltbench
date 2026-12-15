@@ -1,0 +1,25 @@
+#block	id	model	arm	how	families   (bench r308: TWA, derived by twa_join.py from origin/main; every cell fresh)
+TWA-flash	twawfp101	gemini-3.8-flash-high	plain	fresh	cells-twa-wht-flash-plain-r1
+TWA-flash	twawfs101	gemini-3.8-flash-high	salt-diet	fresh	cells-twa-wht-flash-salt-r1
+TWA-flash	twawfp201	gemini-3.8-flash-high	plain	fresh	cells-twa-wht-flash-plain-r2
+TWA-flash	twawfs201	gemini-3.8-flash-high	salt-diet	fresh	cells-twa-wht-flash-salt-r2
+TWA-flash	twawfp301	gemini-3.8-flash-high	plain	fresh	cells-twa-wht-flash-plain-r3
+TWA-flash	twawfs301	gemini-3.8-flash-high	salt-diet	fresh	cells-twa-wht-flash-salt-r3
+TWA-flash	twanfp101	gemini-3.8-flash-high	plain	fresh	cells-twa-ntt-flash-plain-r1
+TWA-flash	twanfs101	gemini-3.8-flash-high	salt-diet	fresh	cells-twa-ntt-flash-salt-r1
+TWA-flash	twanfp201	gemini-3.8-flash-high	plain	fresh	cells-twa-ntt-flash-plain-r2
+TWA-flash	twanfs201	gemini-3.8-flash-high	salt-diet	fresh	cells-twa-ntt-flash-salt-r2
+TWA-flash	twanfp301	gemini-3.8-flash-high	plain	fresh	cells-twa-ntt-flash-plain-r3
+TWA-flash	twanfs301	gemini-3.8-flash-high	salt-diet	fresh	cells-twa-ntt-flash-salt-r3
+TWA-argon	twawap101	gemini-4-argon-high	plain	fresh	cells-twa-wht-argon-plain-r1
+TWA-argon	twawas101	gemini-4-argon-high	salt-diet	fresh	cells-twa-wht-argon-salt-r1
+TWA-argon	twawap201	gemini-4-argon-high	plain	fresh	cells-twa-wht-argon-plain-r2
+TWA-argon	twawas201	gemini-4-argon-high	salt-diet	fresh	cells-twa-wht-argon-salt-r2
+TWA-argon	twawap301	gemini-4-argon-high	plain	fresh	cells-twa-wht-argon-plain-r3
+TWA-argon	twawas301	gemini-4-argon-high	salt-diet	fresh	cells-twa-wht-argon-salt-r3
+TWA-argon	twanap101	gemini-4-argon-high	plain	fresh	cells-twa-ntt-argon-plain-r1
+TWA-argon	twanas101	gemini-4-argon-high	salt-diet	fresh	cells-twa-ntt-argon-salt-r1
+TWA-argon	twanap201	gemini-4-argon-high	plain	fresh	cells-twa-ntt-argon-plain-r2
+TWA-argon	twanas201	gemini-4-argon-high	salt-diet	fresh	cells-twa-ntt-argon-salt-r2
+TWA-argon	twanap301	gemini-4-argon-high	plain	fresh	cells-twa-ntt-argon-plain-r3
+TWA-argon	twanas301	gemini-4-argon-high	salt-diet	fresh	cells-twa-ntt-argon-salt-r3

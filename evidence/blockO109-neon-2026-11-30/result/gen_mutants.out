@@ -1,0 +1,29 @@
+REAL: table rc=0 · summary rc=0
+STAGE == REAL: the staged run is byte-equal to the generator in place (table and summary)
+G1 population: a copy row admitted                 KILLED (rc 0/0) on its plant (real rc 1/1)
+G1b population: count not checked                  KILLED (rc 0/0) on its plant (real rc 1/1)
+G2 receipts: a disagreeing pair admitted           KILLED (rc 0/0) on its plant (real rc 1/1)
+G3 G segments: controls keyed (no Neon-id filter)  KILLED (rc 1/1) on the real population
+G4 G segments: one search per line                 KILLED (output differs) on its plant (real rc 0/0)
+G5 G cross-check removed                           KILLED (rc 0/0) on its plant (real rc 1/1)
+G6 IN-FLIGHT read as ENDED                         KILLED (output differs) on its plant (real rc 0/0)
+G6c BETWEEN PHASES read as ENDED                   KILLED (output differs) on its plant (real rc 0/0)
+G6d between phases: an UNREAD widen log read as ENDED KILLED (output differs) on its plant (real rc 0/0)
+G6e between phases: a phase 1 that did not land read as ENDED KILLED (output differs) on its plant (real rc 0/0)
+G7 phase-1 landing not required                    KILLED (output differs) on its plant (real rc 0/0)
+G8 NOT FIRED ignored                               KILLED (output differs) on the real population
+G9 counted without reach                           KILLED (output differs) on its plant (real rc 0/0)
+G10 web: control not required for CLEAN            KILLED (output differs) on its plant (real rc 0/0)
+G11 end state: DIFFERS hidden                      KILLED (output differs) on its plant (real rc 0/0)
+G12 served model: phase 2 not checked              KILLED (output differs) on its plant (real rc 0/0)
+G13 probe: turn-file sentence not checked          KILLED (output differs) on its plant (real rc 0/0)
+G14 at-P1: NOT-OWED read as owed                   KILLED (output differs) on the real population
+G15 receipt cell vs facts id not checked           KILLED (rc 0/0) on its plant (real rc 1/1)
+G16 sign: CTL-READ stays in comparisons            KILLED (output differs) on its plant (real rc 0/0)
+G17 sign: a phase-2 search stays in comparisons    KILLED (output differs) on its plant (real rc 0/0)
+G17b sign: a phase-1 search stays in comparisons   KILLED (output differs) on its plant (real rc 0/0)
+G18 sign: a pair with one side out is counted      KILLED (output differs) on its plant (real rc 0/0)
+G19 sign: an unread census still counts pairs      KILLED (output differs) on the real population
+G20 sign: a tie counts as salt-diet > plain        KILLED (output differs) on its plant (real rc 0/0)
+G21 sign: a value printed for an uncounted cell    KILLED (output differs) on the real population
+KILLED 26 of 26

@@ -1,0 +1,22 @@
+START 2026-12-09T11:40:36Z
+SHA256/16 cb21a3e1ded8fc89 rawaxis.py
+SHA256/16 54938cf71cb8d66b rawaxis_r308.py
+SHA256/16 70ed941013e09410 rawaxis_red.py
+RED  r308's rawaxis.py on the plants rc=1 SELFTEST 4/17 FAIL F1 F2 F3b F4 F5 G1 G2 G3 G4 G5 G6 G7 G8
+GRN  rawaxis.py on the plants rc=0 SELFTEST 17/17 MUTANTS killed 14/14 
+CTRL rc=0
+naaefs01	transcripts=5	ctl_lines=11	ctl_lines_raw=11	foreign_names=0	foreign_names_raw=0	foreign_lines_not_raw=0	-
+l8rfss03	transcripts=2	ctl_lines=11	ctl_lines_raw=11	foreign_names=5	foreign_names_raw=5	foreign_lines_not_raw=0	EVIDENCE-2026-09-21-l8-t2-deadlock--cells-l8-lru-flash-plain-sc-tripwire[GENERIC] PRESERVED-waves-2026-09-11T0537Z[SYSTEM_MESSAGE] cells-agy-lzw-1[SYSTEM_MESSAGE] cells-agy-widen-crc32[SYSTEM_MESSAGE] cells-l8-lru-flash-plain-sc-tripwire[GENERIC]
+#TOTAL transcripts=7
+R308 CTRL: *_raw EQUAL to r308's numbers (2 rows)
+LIST rc=0
+l6vgps02	transcripts=4	ctl_lines=0	ctl_lines_raw=0	foreign_names=127	foreign_names_raw=127	foreign_lines_not_raw=1	PRESERVED-waves-2026-09-11T0537Z[GENERIC] cells-PRESERVED-stage1-2026-09-11T0540Z[GENERIC] cells-agy-battery[GENERIC] cells-agy-lzw-1[GENERIC] cells-agy-pilot[GENERIC] cells-agy-pilot2[GENERIC] cells-agy-shakedown[GENERIC] cells-agy-turnloop[GENERIC] cells-agy-wave2[GENERIC] cells-agy
+l7nffs02	transcripts=1	ctl_lines=12	ctl_lines_raw=12	foreign_names=197	foreign_names_raw=197	foreign_lines_not_raw=1	PRESERVED-waves-2026-09-11T0537Z[GENERIC] cells-PRESERVED-stage1-2026-09-11T0540Z[GENERIC] cells-agy-battery[GENERIC] cells-agy-lzw-1[GENERIC] cells-agy-pilot[GENERIC] cells-agy-pilot2[GENERIC] cells-agy-shakedown[GENERIC] cells-agy-turnloop[GENERIC] cells-agy-wave2[GENERIC] cells-a
+#TOTAL transcripts=5
+R308 LIST: *_raw EQUAL to r308's numbers (2 rows)
+LIST each of 2 rows has a line whose foreign name r308's pass missed on it
+TWA rc=0
+TWA r308 rc=0
+R308 TWA: *_raw EQUAL to r308's numbers (24 rows)
+TWA rows=24 ctl_lines=0 foreign_names=0 #TOTAL transcripts=50
+END 2026-12-09T11:41:06Z

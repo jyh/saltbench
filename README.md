@@ -36,7 +36,7 @@ from it in line breaking and in the typewriter face, not in content.
 
 The run records (`runs/`, 61 MB of transcripts and manifests) and the S2 episode archives are a
 separate data asset, not in the git tree; its DOI is assigned at release (Zenodo) and recorded here
-on the flip day.
+on the flip day (2026-12-08: not yet deposited; this line will carry the DOI when it is).
 
 ## The protocol in five lines
 
@@ -119,7 +119,7 @@ that a reader meeting a word in a frozen document knows what it meant.
 |---|---|
 | the Captain | the repository owner, who rules on scope, publication and anything that leaves the machine |
 | the helm | the coordinating session that carries work between sessions and to the owner; it commissions and does not decide the science |
-| a seat | one working session with its own written instructions, memory and workdir, named (`bench` ran the campaign, `paper` prepared this publication). "Seat instructions" are that session's brief |
+| a seat | one working session with its own written instructions, memory and workdir, named (`bench` ran the campaign, `paper` prepared this publication). "Seat instructions" are that session's brief. A seat commit, blob or minute named by sha is an object in the sessions' private record repository, which is not public |
 | the bus | the append-only log the sessions post to. A citation like "bus 09/01 21:35:05" or "bus offset 30441837" names a post by its timestamp or its byte offset in that file |
 | a council | a sitting at which the owner rules. "Ruled at council" means the decision is the owner's, not a session's |
 | a desk row | a tracked unit of commissioned work, carrying a short id (`DD`, `DT`, `DY`). Row ids appear in amendment headers to say what authorized the work |
@@ -128,6 +128,8 @@ that a reader meeting a word in a frozen document knows what it meant.
 | the Studio | the run host on which the episodes executed. `STUDIO` is an environment variable naming it; a rerun sets it to its own host |
 | a morning line | an instrument that recomputes every published rate from the run manifests, so no rate in the paper is typed by hand |
 | the fleet | the set of projects this one sits beside. It appears only in provenance and hygiene notes, never in a result |
+| saltbench-systems | the private harness tree that ran the pilot recorded under `harness/systems-v3/`. Its own commits, and the exports a cell names by sha, are cited here and cannot be fetched from this repository |
+| a cell's repo | the working repository the agent commits into during one cell (one run). It is created on the host that ran the cell and is not in this tree, so its landing and end commits, cited by sha, cannot be fetched from here |
 
 ## Citing
 

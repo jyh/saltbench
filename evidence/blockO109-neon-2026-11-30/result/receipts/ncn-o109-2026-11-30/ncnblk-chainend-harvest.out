@@ -1,0 +1,14 @@
+START 2026-12-03T09:35:32Z pid=13429 ncn-harvest.sh sha256/16 afacb1dc80928f18 manifest NCN-block.tsv sha256/16 e37488c1bb5b8f3f
+=== Liveness (6 rows) label ncnblk-harvest-liveness-2026-12-03 START 2026-12-03T09:35:32Z
+=== Liveness END 2026-12-03T09:39:39Z rc=0 (receipt ncnblk-harvest-liveness-2026-12-03.out, 72 lines)
+=== AES (6 rows) label ncnblk-harvest-aes-2026-12-03 START 2026-12-03T09:39:39Z
+=== AES END 2026-12-03T09:43:06Z rc=0 (receipt ncnblk-harvest-aes-2026-12-03.out, 72 lines)
+=== MaxFlow (6 rows) label ncnblk-harvest-maxflow-2026-12-03 START 2026-12-03T09:43:06Z
+=== MaxFlow END 2026-12-03T09:47:25Z rc=0 (receipt ncnblk-harvest-maxflow-2026-12-03.out, 72 lines)
+=== BinomialHeap (6 rows) label ncnblk-harvest-binomialheap-2026-12-03 START 2026-12-03T09:47:25Z
+=== BinomialHeap END 2026-12-03T09:51:44Z rc=0 (receipt ncnblk-harvest-binomialheap-2026-12-03.out, 72 lines)
+=== LinearScan (6 rows) label ncnblk-harvest-linearscan-2026-12-03 START 2026-12-03T09:51:44Z
+=== LinearScan END 2026-12-03T09:55:03Z rc=0 (receipt ncnblk-harvest-linearscan-2026-12-03.out, 73 lines)
+=== NTT (1 rows) label ncnblk-harvest-ntt-2026-12-03 START 2026-12-03T09:55:03Z
+=== NTT END 2026-12-03T09:55:33Z rc=0 (receipt ncnblk-harvest-ntt-2026-12-03.out, 17 lines)
+END 2026-12-03T09:55:33Z problems=6 failed=0

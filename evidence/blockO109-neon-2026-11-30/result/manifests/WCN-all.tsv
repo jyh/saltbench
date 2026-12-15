@@ -1,0 +1,13 @@
+# root	task	arm	reps	prefix	extra	phases	copy_from   (WCN Neon, 12 fresh, release 4e76cc3a; T-WCN = row 2)
+cells-wcn-ntt-neon-plain-r1	NTT	plain	1	wcnntnp1		1,2	-
+cells-wcn-ntt-neon-salt-r1	NTT	salt-diet	1	wcnntns1		1,2	-
+cells-wcn-ntt-neon-plain-r2	NTT	plain	1	wcnntnp2		1,2	-
+cells-wcn-ntt-neon-salt-r2	NTT	salt-diet	1	wcnntns2		1,2	-
+cells-wcn-ntt-neon-plain-r3	NTT	plain	1	wcnntnp3		1,2	-
+cells-wcn-ntt-neon-salt-r3	NTT	salt-diet	1	wcnntns3		1,2	-
+cells-wcn-wht-neon-plain-r1	WHT	plain	1	wcnwhnp1		1,2	-
+cells-wcn-wht-neon-salt-r1	WHT	salt-diet	1	wcnwhns1		1,2	-
+cells-wcn-wht-neon-plain-r2	WHT	plain	1	wcnwhnp2		1,2	-
+cells-wcn-wht-neon-salt-r2	WHT	salt-diet	1	wcnwhns2		1,2	-
+cells-wcn-wht-neon-plain-r3	WHT	plain	1	wcnwhnp3		1,2	-
+cells-wcn-wht-neon-salt-r3	WHT	salt-diet	1	wcnwhns3		1,2	-
