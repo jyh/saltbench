@@ -92,6 +92,7 @@ path, and a CI log is public): rerun the named git command locally to read it.
 from __future__ import annotations
 
 import argparse
+import collections
 import hashlib
 import os
 import pathlib
@@ -1208,11 +1209,12 @@ _TREE_HEADER = ("# infra_names_baseline.tsv -- ACCEPTED residue for the tree rat
 
 
 def load_tree_baseline(path=None):
-    """set of accepted (file, line-sha16) LINE rows and (path-digest, PATH) PATH rows, or None when no baseline
-    file exists. None != empty. The file field may be a clear path or its digest (file_keys reads both)."""
+    """The accepted (file, line-sha16) LINE rows and (path-digest, PATH) PATH rows, COUNTED (a Counter: two rows for one
+    line accept two copies of it, kent's L-1 2026-12-15), or None when no baseline file exists. None != empty. The file
+    field may be a clear path or its digest (file_keys reads both)."""
     try:
         with open(path or TREE_BASELINE, encoding="utf-8") as fh:
-            return {tuple(l.rstrip("\n").split("\t")[:2]) for l in fh if l.strip() and not l.startswith("#")}
+            return collections.Counter(tuple(l.rstrip("\n").split("\t")[:2]) for l in fh if l.strip() and not l.startswith("#"))
     except FileNotFoundError:
         return None
 
@@ -1230,27 +1232,29 @@ def scan_with_lines(rows: list) -> list:
 
 def tree_verdict(found: list, baseline, path_found=()) -> tuple:
     """PURE: (new, paid, unarmed_fatal). `found` is scan_with_lines output; `path_found` the tracked paths that
-    carry a name; baseline is a set or None. A NEW path finding is reported as (path, 0, None)."""
+    carry a name; baseline is a set (one row per key) or a Counter (load_tree_baseline's: its rows counted), or None.
+    A NEW path finding is reported as (path, 0, None). ONE ROW ACCEPTS ONE FINDING (kent's L-1, 2026-12-15): it was set
+    membership, so a byte-identical copy of a baselined line in its own file passed. `paid` is the set of keys with a
+    row no finding claimed."""
     if baseline is None and (found or path_found):
         return (list(found) + [(p, 0, None) for p in path_found], set(), True)
-    base = baseline or set()
-    matched, new = set(), []
+    left, new = collections.Counter(baseline or ()), []
     for f in found:
-        k = _line_row_accepts(base, f[0], line_sha(f[2]))
+        k = _line_row_accepts(+left, f[0], line_sha(f[2]))
         if k is None:
             new.append(f)
         else:
-            matched.add(k)
+            left[k] -= 1
     for p in path_found:
-        k = _path_row_accepts(base, p)
+        k = _path_row_accepts(+left, p)
         if k is None:
             new.append((p, 0, None))
         else:
-            matched.add(k)
-    return (new, base - matched, False)
+            left[k] -= 1
+    return (new, {k for k, c in left.items() if c > 0}, False)
 
 
-def merge_write_baseline(path: str, header: str, key_of, rows: list, shrink: bool) -> tuple:
+def merge_write_baseline(path: str, header: str, key_of, rows: list, shrink: bool, multiplicity: bool = False) -> tuple:
     """Write a baseline WITHOUT erasing what a reader wrote in it (systems, 2026-10-17, O83 item 13; the same writer as
     check_private_paths' item 12, saltbench #356, kept standalone because each gate ships as one file).
 
@@ -1261,10 +1265,16 @@ def merge_write_baseline(path: str, header: str, key_of, rows: list, shrink: boo
     an existing row no finding claims is dropped and returned, so the caller NAMES it. Unclaimed findings are appended
     in the order given. A missing file gets `header`. Returns (kept, added, dropped_lines).
     ⛔ Until 2026-10-17 both writers REGENERATED the file from the scan, so a write erased every annotation.
+    multiplicity=True (the tree's, kent's L-1 2026-12-15): each finding claims ONE row, so identical findings keep as many
+    rows as there are copies; an existing row beyond the copies is dropped (shrink) and a missing one appended.
     """
     live = set()
     for keys, _line in rows:
         live.update(keys)
+    need = {}   # multiplicity: frozenset(keys) -> [copies still unclaimed, the row to append for one]
+    if multiplicity:
+        for keys, line in rows:
+            need.setdefault(frozenset(keys), [0, line])[0] += 1
     out, seen, dropped = [], set(), []
     kept = 0
     if os.path.exists(path):
@@ -1278,7 +1288,14 @@ def merge_write_baseline(path: str, header: str, key_of, rows: list, shrink: boo
                 out.append(line)
                 continue
             k = key_of(body)
-            if shrink and k not in live:
+            if multiplicity:
+                g = next((v for ks, v in need.items() if k in ks and v[0] > 0), None)
+                if g is not None:
+                    g[0] -= 1
+                elif shrink:
+                    dropped.append(body)
+                    continue
+            elif shrink and k not in live:
                 dropped.append(body)
                 continue
             out.append(line)
@@ -1287,7 +1304,11 @@ def merge_write_baseline(path: str, header: str, key_of, rows: list, shrink: boo
     else:
         out.append(header)
     added = 0
-    for keys, line in rows:
+    if multiplicity:
+        for n, line in need.values():
+            out.extend([line + "\n"] * n)
+            added += n
+    for keys, line in rows if not multiplicity else ():
         if not seen.intersection(keys):
             out.append(line + "\n")
             seen.update(keys)
@@ -1322,7 +1343,7 @@ def tree_mode(write: bool, root=None, baseline=None) -> int:
                  for d in sorted(path_digest(p) for p in path_found)]
         # a tree PATH row's key is (digest, PATH): two fields, the same shape load_tree_baseline reads
         kept, added, dropped = merge_write_baseline(baseline, _TREE_HEADER, lambda l: tuple(l.split("\t")[:2]),
-                                                    rows, shrink=True)
+                                                    rows, shrink=True, multiplicity=True)
         for d in dropped:
             print(f"  dropped (paid): {d}")
         print(f"check_infra_names --tree --write-baseline: {len(found)} accepted residue line(s) in "
