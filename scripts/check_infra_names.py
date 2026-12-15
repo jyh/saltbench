@@ -1017,6 +1017,29 @@ def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
                             f"write rc {rc}, then the verdict rc {rc2})")
         if step == "once" and "dropped (paid)" not in buf.getvalue():
             failures.append("--tree --write-baseline must NAME the row it drops when a copy goes")
+    # ...and the DELTA's half (kent's LOW on #521): --range's one allowance is a verbatim MOVE or RE-ADD of a baselined line; a COPY
+    #   beside the kept original is neither. The pre-push hook runs --range, so with no count there a copy reached the forge before
+    #   CI's tree arm refused it. The baseline (bm) holds ONE a.md row here.
+    (repo / "a.md").write_bytes(b"no name here\n")
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "c4")
+    c4 = git("rev-parse", "HEAD")
+    (repo / "a.md").write_bytes(f"first {nm} line\n".encode("utf-8"))
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "c5")
+    c5 = git("rev-parse", "HEAD")
+    (repo / "a.md").write_bytes(f"first {nm} line\nfirst {nm} line\n".encode("utf-8"))
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "c6")
+    c6 = git("rev-parse", "HEAD")
+    for rng, want, what in ((f"{c4}..{c5}", 0, "a RE-ADD of a baselined line (one copy over one row) passes --range"),
+                            (f"{c5}..{c6}", 1, "a COPY of a baselined line beside the kept original is NEW under --range"),
+                            (f"{c4}..{c6}", 1, "...and so are two copies added over one row")):
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = range_mode(rng, cwd=str(repo), baseline=str(bm))
+        if rc != want:
+            failures.append(f"{what} (rc {rc}, want {want})")
 
 
 def _self_test_git_rc(failures, tmp, contextlib, io) -> None:
