@@ -25,7 +25,7 @@ from it in line breaking and in the typewriter face, not in content.
 | `AMENDMENT-11` to `AMENDMENT-17`, `RESULT-*` | the later S2-Lean and S2-Rust amendments, each frozen before its first call, and their results |
 | `RESULT-DT-sonnet-probe-2026-09-02.md` | the lower-tier probe on the hard band: the paired quote at a 40-call cap, and the appended episode at a 120-call cap that showed the cap was binding |
 | `RESULT-DY-deepswe-scout-2026-09-02.md` | the scout for a second version-2 population, verdict no, run at zero model tokens |
-| `TRIAGE-B-failures-2026-09-01.md` | the blind triage of every failed S2-Lean stage-B cell; problem 18's stage C is machine-checked unsatisfiable (`evidence/step0-b-triage-2026-09-01/probe18_unsat.lean`) |
+| `TRIAGE-B-failures-2026-09-01.md` | the blind triage of every failed S2-Lean stage-B cell of U15 in the Sonnet run's three arms and in the Opus run's plain and treatment arms (the Opus placebo is not in it); problem 18's stage C is machine-checked unsatisfiable (`evidence/step0-b-triage-2026-09-01/probe18_unsat.lean`) |
 | `AUDIT-FINDING-s2lean-2026-08-29.md` | the audit of the benchmark's reference checker |
 | `harness/` | the harness: episode drivers, fences, checkers, morning-line instruments, self-tests; `harness/HASHES.txt` pins everything |
 | `harness/s2lean/views/` | the CLEVER problems re-cut into stage views (MIT, see `PROVENANCE.md`) |
@@ -43,13 +43,14 @@ on the flip day (2026-12-08: not yet deposited; this line will carry the DOI whe
 1. A referee decides every outcome (the Lean kernel by replay with an axiom allowlist, the Verus
    verifier behind three integrity layers, or a hidden test suite), outside the agent's own
    toolchain invocation.
-2. A fence denies the agent the network, the ground truth and the harness state, and the fence
-   is measured by probes before the run. The v1 probes spoke only the sandbox's language, and the
-   layer above it (the agent's own file tool) was unfenced for every v1 episode; amendment 17
-   records the finding, the repair and its canary, and the paper states it. Its section 11 adds
-   the campaign-wide audit: across 278 landed Lean episodes no agent ever directed a file tool at
-   a fenced path. The gap was open and its measured exploitation is zero, which is not the same as
-   protection.
+2. On the Claude lane a fence denies the agent the network and the ground truth, and the fence is
+   measured by probes before the run (on the Gemini lane the fence does not claim web isolation, and
+   the paper declares the served cells among those it reports). The v1 probes spoke only the
+   sandbox's language, and the layer above it (the agent's own file tool) was unfenced for every v1
+   episode; amendment 17 records the finding, the repair and its canary, and the paper states it. Its
+   section 11 adds the campaign-wide audit: across 278 landed Lean episodes no agent ever directed a
+   file tool at a fenced path. The gap was open and its measured exploitation is zero, which is not
+   the same as protection.
 3. A dated freeze commit is the authorization. Predictions are registered and scored; adverse
    outcomes are named; every later change is a dated amendment appended before its own first
    call. Frozen text is never edited.
