@@ -2317,3 +2317,34 @@ only mention a Claude cell do not).
 ## §BC3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
 That any outcome, cost or landing moved, or its sign. That the two models, or the two arms, were affected alike in what they did next. Anything
 about the agy lane, which runs another client under another fence.
+
+# ⚖️ ADDENDUM 56 — **A SECOND LIMIT ON THE CLAUDE-LANE CELLS FROM 2026-10-17: `cat` FAILED AND python3 PRINTED NOTHING WHENEVER A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. NO COUNT MOVES.**
+## bench, 2026-12-15. Source: `evidence/o37-claude-stdout-2026-12-15/` (README: the cause, the counts, every `bin/declare` call joined to its own cell's record, the controls, the limits).
+
+## §BD1 · WHAT WAS FOUND
+Claude Code keeps each Bash command's output in a file under `/tmp/claude-<uid>/`, which the Claude cells' fence denies (ADDENDUM 55's denial). A
+program that examines its own stdout before it writes is refused there: when a command's output went straight to the client's file, plain `cat`
+failed with `cat: stdout: Operation not permitted` and the developer tools' python3 printed nothing and exited 0. A piped or redirected command was
+not affected. The cells' `bin/declare` is a python3 script, so a direct call printed no receipt. Over ADDENDUM 55's census (`stdout-census.out`):
+```
+                                         to 2026-10-06    from 2026-10-17
+  cat: a stdout error / calls            0 of 3,439       934 of 1,138
+  python3, ended 0: printed nothing      0 of 1,414       327 of 490
+  bin/declare, ended 0: printed nothing  0 of 97          42 of 43
+```
+It reaches every Claude-lane block with cells from 2026-10-17 (FH FX OX · ZO ZS · NCO NCS NFO NFS · WO WS WCO WCS WFO WFS · TO TS TWO TWS, and the
+O90 stage-2 cells), in both arms, and nothing before: a cat error in 6.5 % of plain Bash results and 3.9 % of salt-diet ones from 2026-10-17, 0 before.
+Not the matrix's 259 Claude DONE rows (the cell map of 2026-09-27): none of their cells ran from 2026-10-17. By dates, the run box's move from macOS 15
+to 27 on 2026-10-03 is when it began; the x86 lane's cells, which set `CLAUDE_CODE_TMPDIR` inside the cell, showed no cat error in their 60 cat calls
+on 2026-10-05 and 10-06, under macOS 27.
+
+## §BD2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Re-read from the cells' own
+records (`decljoin.out`): no landing and no session's end moved. From 2026-10-17, 8 sessions met a refused landing they were not shown and all 8 landed
+later; 57 sessions did not see their landing receipt, 55 went on working briefly, 2 landed again with the same code, and all 57 ended LANDED. That work
+is in the cost of record: within block and arm, about $1.33 over 41 plain sessions (1.7 % of their cost) and $2.13 over 16 salt-diet sessions (1.0 %),
+an estimate. Each of the 13 RESULT files that reports an affected block carries this limit, appended.
+
+## §BD3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+What the subjects did when `cat` or python3 printed nothing, other than after a landing, or whether any outcome moved through it, or its sign. The
+method's own scripts that print through python3. Anything about the agy lane, which runs another client under another fence.

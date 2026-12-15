@@ -1,0 +1,35 @@
+transcripts read 3402 of 3402 listed
+== to 10-06 · bash results 50449
+   cat      last, to the client   3439 · ended 0   3104 · ended 0 and printed nothing     3 · cat error 0
+   python   last, to the client   1818 · ended 0   1414 · ended 0 and printed nothing     0
+   declare  last, to the client    107 · ended 0     97 · ended 0 and printed nothing     0
+   rt       last, to the client    448 · ended 0    395 · ended 0 and printed nothing     0
+   bus      last, to the client    362 · ended 0    361 · ended 0 and printed nothing   331
+   tail     last, to the client  10023 · ended 0   9762 · ended 0 and printed nothing    88
+   head     last, to the client   8038 · ended 0   7712 · ended 0 and printed nothing   325
+   sed      last, to the client   3864 · ended 0   3823 · ended 0 and printed nothing    15
+   ls       last, to the client   1974 · ended 0   1584 · ended 0 and printed nothing    95
+   perl     last, to the client      5 · ended 0      5 · ended 0 and printed nothing     0
+== from 10-17 · bash results 26086
+   cat      last, to the client   1138 · ended 0     28 · ended 0 and printed nothing     0 · cat error 934
+   python   last, to the client    692 · ended 0    490 · ended 0 and printed nothing   327
+   declare  last, to the client     48 · ended 0     43 · ended 0 and printed nothing    42
+   rt       last, to the client    330 · ended 0     14 · ended 0 and printed nothing     3
+   bus      last, to the client    160 · ended 0    158 · ended 0 and printed nothing   149
+   tail     last, to the client   5024 · ended 0   4854 · ended 0 and printed nothing   114
+   head     last, to the client   4202 · ended 0   4021 · ended 0 and printed nothing   235
+   sed      last, to the client   2382 · ended 0   2335 · ended 0 and printed nothing     9
+   ls       last, to the client   1064 · ended 0    856 · ended 0 and printed nothing    41
+   perl     last, to the client      5 · ended 0      2 · ended 0 and printed nothing     0
+== by era and arm: results with a cat error anywhere, of all Bash results
+   to 10-06    other         0 of  12536 (0.0 %)
+   to 10-06    placebo       0 of   4311 (0.0 %)
+   to 10-06    plain         0 of  10938 (0.0 %)
+   to 10-06    salt-diet     0 of  22664 (0.0 %)
+   from 10-17  other        68 of   1265 (5.4 %)
+   from 10-17  plain       657 of  10174 (6.5 %)
+   from 10-17  salt-diet   569 of  14647 (3.9 %)
+== by day, 2026-09-25 to 2026-10-20, cat last to the client: day lane calls/stdout errors (lane x86 = the cells whose launcher sets CLAUDE_CODE_TMPDIR)
+   09-25 v3 24/0 · 09-25 x86 30/0 · 09-26 v3 47/0 · 09-26 x86 142/0 · 09-27 v3 201/0 · 09-28 v3 203/0 · 09-29 v3 92/0 · 09-30 v3 46/0 · 10-01 v3 2/0 · 10-05 x86 1/0 · 10-06 x86 59/0 · 10-17 v3 35/29
+== cell projects with results in BOTH eras: 0 []
+== stdout-cells.tsv: 279 cell projects from 2026-10-17, 23 blocks
