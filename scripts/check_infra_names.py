@@ -1670,8 +1670,22 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
     # the ratchet's one allowance at the delta: an added line byte-identical to a baselined line of the SAME
     # file (a verbatim move or re-add). An edited line hashes anew and is NEW. The path arm's twin: an added
     # path whose digest row is in the tree baseline (a verbatim re-add); any other name-bearing path is NEW.
-    base = load_tree_baseline(baseline) or set()
-    found = [f for f in found if _line_row_accepts(base, f[0], line_sha(f[2])) is None]
+    # ...and only as many copies of it, in that file at the range's END, as the baseline has ROWS for it (kent's LOW on #521): a copy
+    #   beside the kept original is neither a move nor a re-add, and the pre-push hook runs this arm, so the tree arm's refusal in CI
+    #   came after the copy was public. The count reads the file at `hi`, once per (file, line).
+    base = load_tree_baseline(baseline) or collections.Counter()
+    copies, kept = {}, []
+    for f in found:
+        sha = line_sha(f[2])
+        k = _line_row_accepts(base, f[0], sha)
+        if k is not None:
+            if (f[0], sha) not in copies:
+                at_hi = _git(["show", "--end-of-options", hi + ":" + f[0]], cwd)
+                copies[(f[0], sha)] = sum(1 for l in at_hi.splitlines() if line_sha(l) == sha)
+            if copies[(f[0], sha)] <= base[k]:
+                continue
+        kept.append(f)
+    found = kept
     path_found = [p for p in path_hits(paths) if _path_row_accepts(base, p) is None]
     for rel, i, _line in found:
         print(finding_line(rel, i))
