@@ -495,6 +495,23 @@ def _self_test_inner() -> int:
         new, _paid, _u = tree_verdict(moved, key)
         if len(new) != 1:
             failures.append("a baselined line MOVED to another file must be NEW (keyed by file)")
+        # MULTIPLICITY (kent's L-1, 2026-12-15): ONE row accepts ONE line. A byte-identical copy of a baselined line in its own
+        #   file was accepted because the ratchet was a SET (45 -> 46 -> 48 accepted residue lines, the baseline unchanged).
+        twice = scan_with_lines([("d.md", base_line + "\n" + base_line + "\n")])
+        new, _paid, _u = tree_verdict(twice, key)
+        if len(new) != 1:
+            failures.append("a byte-identical COPY of a baselined line in its own file must be NEW (one row accepts one line)")
+        import tempfile as _tf
+        with _tf.TemporaryDirectory() as _td:
+            _bp = os.path.join(_td, "b.tsv")
+            with open(_bp, "w", encoding="utf-8") as fh:
+                fh.write(("d.md\t%s\tx\n" % line_sha(base_line)) * 2)
+            new, paid, _u = tree_verdict(twice, load_tree_baseline(_bp))
+            if new or paid:
+                failures.append("two baseline ROWS for one line accept two copies of it (the loader counts rows)")
+            new, _paid, _u = tree_verdict(scan_with_lines([("d.md", (base_line + "\n") * 3)]), load_tree_baseline(_bp))
+            if len(new) != 1:
+                failures.append("...and no more: a third copy over two rows is NEW")
         if line_sha(base_line) in finding_line("d.md", 1) or nm in finding_line("d.md", 1):
             failures.append("the finding line must carry neither the digest nor the name")
     path_receipt = _self_test_paths(failures)
@@ -977,6 +994,28 @@ def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
                             "of the new one (this list does not shrink)")
         if nm in after.lower():
             failures.append(f"--{kind} --write-baseline must never write the name in clear")
+    # MULTIPLICITY, the writer's half (kent's L-1, 2026-12-15): a tree with a line TWICE gets TWO rows, reads clean against them,
+    #   and a write after one copy is gone keeps one and NAMES the dropped one. A writer that keeps one row per KEY would write a
+    #   baseline its own verdict refuses.
+    (repo / "a.md").write_bytes(f"first {nm} line\nfirst {nm} line\n".encode("utf-8"))
+    git("add", "-A")
+    git("commit", "-q", "--no-verify", "-m", "c2")
+    bm = tmp / "wm-multi.tsv"
+    for step, want in (("twice", 2), ("again", 2), ("once", 1)):
+        if step == "once":
+            (repo / "a.md").write_bytes(f"first {nm} line\n".encode("utf-8"))
+            git("add", "-A")
+            git("commit", "-q", "--no-verify", "-m", "c3")
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = tree_mode(True, baseline=str(bm), root=str(repo))
+            rc2 = tree_mode(False, baseline=str(bm), root=str(repo))
+        a_rows = [l for l in bm.read_text(encoding="utf-8").splitlines() if l.startswith("a.md\t")]
+        if rc != 0 or rc2 != 0 or len(a_rows) != want:
+            failures.append(f"--tree --write-baseline must keep ONE ROW PER COPY ({step}: {len(a_rows)} a.md row(s), want {want}; "
+                            f"write rc {rc}, then the verdict rc {rc2})")
+        if step == "once" and "dropped (paid)" not in buf.getvalue():
+            failures.append("--tree --write-baseline must NAME the row it drops when a copy goes")
 
 
 def _self_test_git_rc(failures, tmp, contextlib, io) -> None:
