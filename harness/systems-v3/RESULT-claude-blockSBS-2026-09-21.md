@@ -91,3 +91,8 @@ Three defects in this file were found by a non-author refuter pass (Argon, objec
    ratio **4.70x** (printed 4.71x), total COST ratio **9.59x** (printed 9.58x); total T 17.17x is right. The header's "every figure below
    is derived from that table by `RESULT-claude-blockSBS-2026-09-21-verify.py`" was not true of the ratio row: that verifier derives no
    ratio. The bounds argument is unchanged.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

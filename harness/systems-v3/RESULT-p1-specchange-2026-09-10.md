@@ -94,3 +94,8 @@ level on every task except FreeList and Paxos" now reads: Paxos plain 1/2, salt-
 they do not move. **Nothing here licenses an arm comparison, for §5's reasons**, and nothing is a claim about the salt method.
 **Downstream:** the step-g RESULT's Paxos × salt-diet row reads 2 of 3 on this verdict (its own ADDENDUM A). arXiv v2 tex :314 counts this
 wave "16 passed". That is paper's ERRATUM candidate, and a posting is the Captain's word, through the helm.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 4 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

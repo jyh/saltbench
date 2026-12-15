@@ -40,3 +40,8 @@ printed failure. The join is by cell id (no root in the cell map for these rows)
 **Five more G hits are outside the DONE rows:** clbczs01 and clbcps01 are cells of two of the matrix's three DECLARED conditions (Sonnet
 LZW and Paxos, salt-diet, spec-change: unreached at the cap), whose cells the cell map lists as DECLARED; 1062c631, ae1693f1 and p2b002
 are in no row of the cell map. Whether the gate's failure bears on a DECLARED condition's being unreached is NOT read here.
+
+**CORRECTION, 2026-12-15 (bench).** Above, *"as the cells' own instructions say"* is wrong. No file the harness gives a cell names that line.
+The text I had read was the subjects' own notes to their next phase (`BANK.md`, `memory/`). And the line is not harmless: it replaces the exit
+status of a successful command with 1. Nor does every call end with it: 68,865 of 76,535 results carry it, and a command that really fails does
+not (`census-exitcode.out` there). Source: `evidence/o37-claude-exitcode-2026-12-15/`. No figure in this file moves.
