@@ -1,0 +1,3 @@
+#block	id	model	arm	how	families   (bench r308: positive controls, derived from tracked join rows)
+NCA-flash	naaefs01	gemini-3.8-flash-high	salt-diet	copy	cells-na-aes-flash-salt-ncacp1,cells-na-aes-flash-salt
+MATRIX	l8rfss03	gemini-3.8-flash-high	salt-diet	id	cells-l8-lru-flash-salt-sc
