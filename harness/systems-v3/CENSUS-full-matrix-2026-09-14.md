@@ -2338,6 +2338,10 @@ Not the matrix's 259 Claude DONE rows (the cell map of 2026-09-27): none of thei
 to 27 on 2026-10-03 is when it began; the x86 lane's cells, which set `CLAUDE_CODE_TMPDIR` inside the cell, showed no cat error in their 60 cat calls
 on 2026-10-05 and 10-06, under macOS 27.
 
+**A note on ADDENDUM 55's §BC1 table, which stands as written:** its rows count a cell that serves two rows in both (23 Opus cells); each cell
+once, the Opus shares are 88.6 % (plain) and 90.6 % (salt-diet), and the Sonnet ones are unchanged (`evidence/o37-claude-exitcode-2026-12-15/exitcode-join.out`,
+its second table).
+
 ## §BD2 · WHAT IT MEANS FOR THIS CENSUS
 Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Re-read from the cells' own
 records (`decljoin.out`): no landing and no session's end moved. From 2026-10-17, 8 sessions met a refused landing they were not shown and all 8 landed

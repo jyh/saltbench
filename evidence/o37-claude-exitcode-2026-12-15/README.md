@@ -19,7 +19,8 @@ exit 1 from `grep` as "no match", but the line is there. The control, the same w
 `cat: stdout: Operation not permitted` and no teardown line, and the developer tools' `python3` prints nothing at all and exits 0. The client
 keeps each command's output file under `/tmp/claude-<uid>/`, and these programs examine their own stdout before they write. With
 `CLAUDE_CODE_TMPDIR` set to an allowed directory both print (the drive's second setting); the exit status is lost all the same. In the cells it
-appears only from 2026-10-17 on, so in none of the 259 rows below. It has its own count, to follow in its own directory.
+appears only from 2026-10-17 on, so in none of the 259 rows below. Its count, by date, block and arm, is census ADDENDUM 56
+(`evidence/o37-claude-stdout-2026-12-15/`).
 
 **How often** (`census_exitcode.py`, read-only on the run box, over every Claude-lane session transcript of a cell, sub-agent transcripts
 included: 3,402 at 02:44 PST on 2026-12-15, when other cells were still starting on the box; results of Bash calls only). D = the line is there, so the command succeeded; D and exit1 = it succeeded and read as failed:
@@ -62,4 +63,4 @@ byte. (`census-exitcode.out` says 56 "config dirs read": the old form counted ma
 Files: `census_exitcode.py` → `census-exitcode.tsv` (one row per transcript), `.out` · `join_exitcode.py` → `exitcode-join.tsv`, `.out` ·
 `lastword.py` → `lastword.out` · `notes_census.py` → `notes-census.out` · `result_files_map.py` → `result-files-map.tsv` · `drive/`.
 Re-run of the drive: in a directory holding `bin/` (the client binary) and `src/` (the four files of `drive/`),
-`R315_BIN=<client> python3 -I src/exitcode.py`. The two `.out` files are its result lines, that directory's path written as `W`.
+`R315_BIN=<client> python3 -I src/exitcode.py`. The two `.out` files are its result lines.
