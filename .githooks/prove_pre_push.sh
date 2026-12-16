@@ -83,9 +83,9 @@ TRAILER_KEY=$(read_const "$TRAILER_GATE" '_SESSION_KEY') || TRAILER_KEY=
 [ -f "$INFRA_GATE" ] || { note "FAIL: no $INFRA_GATE"; exit 2; }
 # The infra fixture is READ OUT OF THE GATE (it assembles its names and never spells them; so does this
 # prover), and its own scan must find exactly ONE occurrence on the planted line or the arm proves nothing.
-INFRA_NAME=$(read_const "$INFRA_GATE" 'sorted(FORBIDDEN, key=len)[0]') || INFRA_NAME=
+INFRA_NAME=$(read_const "$INFRA_GATE" 'FORBIDDEN[1]') || INFRA_NAME=
 [ -n "$INFRA_NAME" ] || { note "FAIL: could not read an infrastructure name out of the infra gate"; exit 2; }
-n=$(read_const "$INFRA_GATE" 'len(scan([("f", "the run box for tonight is " + sorted(FORBIDDEN, key=len)[0] + ", per the roster")]))') || n=
+n=$(read_const "$INFRA_GATE" 'len(scan([("f", "the run box for tonight is " + FORBIDDEN[1] + ", per the roster")]))') || n=
 [ "$n" = "1" ] || { note "FAIL: the infra-gate fixture is not exactly one finding (got '${n}') -- its arm would prove nothing"; exit 2; }
 LANE_WORD=$(read_const "$SUBJECT_GATE" 'sorted(lane_words(), key=len)[-1]') || LANE_WORD=
 KIN_WORD=$(read_const "$SUBJECT_GATE" '_KIN[0]') || KIN_WORD=
