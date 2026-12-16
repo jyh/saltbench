@@ -98,8 +98,11 @@ six-boot bound and the fire time at the object; its one note (the export is a pr
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 12 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
 
-## ⚖️ ADDENDUM — O37, 2026-12-15 (census ADDENDUM 56): FROM 2026-10-17, `cat` FAILED AND python3 PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. APPENDED; everything above is unchanged.
-*bench.* In the cells this file reports, from 2026-10-17, `cat FILE` failed and the developer tools' python3 printed nothing whenever the
-command's output went straight to the agent, in both arms, because the fence denied the directory where the client keeps that output. Re-read
-from the cells' own records (census ADDENDUM 56), it changed no landing and no session's end; a subject that did not see its landing receipt went
-on working briefly, about 1 to 2 % of those sessions' cost. Its effect on anything else is not measured. Source: `evidence/o37-claude-stdout-2026-12-15/`.
+## ⚖️ ADDENDUM — O37, 2026-12-15 (census ADDENDUM 56): FROM 2026-10-17, MOST `cat` CALLS FAILED AND python3 MOSTLY PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. APPENDED; everything above is unchanged.
+*bench.* This reached every Lean cell of this file (6 cell projects, blocks ZO and ZS). When a command's output went straight to the agent, most `cat
+FILE` calls failed with an error, and the developer tools' python3 mostly ended 0 and printed nothing, because the fence denied the directory where
+the client keeps that output. Bash results with a cat error: Opus 9 of 382 (2.4 %) · Sonnet 19 of 711 (2.7 %). python3 calls that ended 0 and printed
+nothing: 19 of 29. **Both comparisons in this file are one-sided on it:** the Verus cells of §R2 and the CRC-32 pilot of 2026-09-30 ran before it, so
+no difference between them and the Lean cells can be separated from it. From the cells' own records, for the sessions that could be joined to them, it
+moved no landing and no session's end; all 2 joined sessions that landed were shown their landing receipt. Its effect on anything else is not
+measured. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables).

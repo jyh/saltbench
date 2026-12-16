@@ -121,8 +121,12 @@ the final_T column over all rows of the arm). So read the total T as a metered f
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 12 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
 
-## ⚖️ ADDENDUM — O37, 2026-12-15 (census ADDENDUM 56): FROM 2026-10-17, `cat` FAILED AND python3 PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. APPENDED; everything above is unchanged.
-*bench.* In the cells this file reports, from 2026-10-17, `cat FILE` failed and the developer tools' python3 printed nothing whenever the
-command's output went straight to the agent, in both arms, because the fence denied the directory where the client keeps that output. Re-read
-from the cells' own records (census ADDENDUM 56), it changed no landing and no session's end; a subject that did not see its landing receipt went
-on working briefly, about 1 to 2 % of those sessions' cost. Its effect on anything else is not measured. Source: `evidence/o37-claude-stdout-2026-12-15/`.
+## ⚖️ ADDENDUM — O37, 2026-12-15 (census ADDENDUM 56): FROM 2026-10-17, MOST `cat` CALLS FAILED AND python3 MOSTLY PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. APPENDED; everything above is unchanged.
+*bench.* This reached every cell that ran for this file (12 cell projects, block WS). When a command's output went straight to the agent, most `cat
+FILE` calls failed with an error, and the developer tools' python3 mostly ended 0 and printed nothing, because the fence denied the directory where
+the client keeps that output. **Both arms ran under it.** Bash results with a cat error: plain 21 of 258 (8.1 %) · salt-diet 37 of 1,231 (3.0 %);
+whether a difference of rate moved a comparison is not measured. python3 calls that ended 0 and printed nothing: 13 of 19. From the cells' own
+records, for the sessions that could be joined to them, it moved no landing and no session's end; of the 9 joined sessions that landed, 6 were not
+shown the landing receipt. Over all 57 such sessions in the census, the work after the landing is an estimated extra of 1.7 % (plain) and 1.0 %
+(salt-diet) of their cost. Its effect on anything else is not measured. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this
+paragraph from its tables).
