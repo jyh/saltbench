@@ -59,6 +59,9 @@ matched by words within 300 characters, not read one by one.
 **The two census scripts take the config dirs to read as arguments** and refuse if none is named. The run of record listed the home directory
 instead; re-run on the run box in the present form, both give the same: all 3,402 rows of `census-exitcode.tsv`, and `lastword.out` byte for
 byte. (`census-exitcode.out` says 56 "config dirs read": the old form counted matching file names too. There are 27.)
+Receipt of that re-run, read 2026-12-16 from its kept outputs: `lastword.out` sha256/16 `b4b642361595e2f6` on both sides; the census re-run
+(sha256/16 `180947d4307add7a`, 3,421 rows) holds all 3,402 committed rows unchanged, none missing, and 19 transcripts the committed table does
+not have; the dirs, counted again: 27 of 56 matching names are directories the re-run reads.
 
 Files: `census_exitcode.py` → `census-exitcode.tsv` (one row per transcript), `.out` · `join_exitcode.py` → `exitcode-join.tsv`, `.out` ·
 `lastword.py` → `lastword.out` · `notes_census.py` → `notes-census.out` · `result_files_map.py` → `result-files-map.tsv` · `drive/`.
