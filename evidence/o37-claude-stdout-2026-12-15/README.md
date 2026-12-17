@@ -32,9 +32,9 @@ printed is not recorded), and 163 of the 490 python3 calls printed.
 
 ## Did it move a landing, an end or a cost? (`decljoin.py`, `decljoin.out`)
 The REAL `bin/declare landing|done` calls, 830 of them (the command word parsed, so a `grep` or `echo` that mentions it is not a call), each joined to its own
-cell's record unless its session has no readable cell repo (2 sessions): a `landed-N` tag whose commit time lies inside the call's window, or a `.seat/declare.log` refusal there; then the session's `ctl/end-<p>`.
+cell's record (the calls of 2 more sessions, whose cell repo could not be read, are not among the 830, and their number was not kept): a `landed-N` tag whose commit time lies inside the call's window, or a `.seat/declare.log` refusal there; then the session's `ctl/end-<p>`.
 - **No landing and no end moved, in the sessions joined.** A session that never called `bin/declare` is not among them (Limits). From 2026-10-17, 8 sessions met a refused landing they were not shown; all 8 landed by a later call and ended LANDED.
-  The one session from 2026-10-17 that ended unlanded after a refusal (CAP-COST) was shown it, as were the two of before 2026-10-06 (one CAP-COST, one DONE). Every session with a real call
+  The one session from 2026-10-17 that ended unlanded after a refusal (CAP-COST) was shown it, as were the two of before 2026-10-06 (one CAP-COST, one DONE). Every joined session with a real call
   from 2026-10-17 ended LANDED (211), CAP-COST (1) or EXIT-FORCED (2, both after a landing they were shown).
 - **Work after a landing.** After a silent landing, 55 of 57 sessions went on working (median one more tool call, at most six); after a shown landing, 0 of
   156 (and 0 of 459 before 2026-10-06). Two declared again and landed again; each second landing differs from the first only by declare's own BUS.md line,
