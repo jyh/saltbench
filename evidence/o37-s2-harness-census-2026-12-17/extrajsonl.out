@@ -1,0 +1,16 @@
+== ~/bench/state: episodes with extra jsonl 176; files by class {'copy-of-session': 176}
+   copy-of-session: bash_results=2038 D=0 CAT=0 unparsed_lines=0
+== ~/bench-a8/state: episodes with extra jsonl 60; files by class {'copy-of-session': 60}
+   copy-of-session: bash_results=808 D=0 CAT=0 unparsed_lines=0
+== ~/bench-aw/state: episodes with extra jsonl 30; files by class {'copy-of-session': 30}
+   copy-of-session: bash_results=375 D=0 CAT=0 unparsed_lines=0
+== ~/bench-c/state: episodes with extra jsonl 12; files by class {'copy-of-session': 12}
+   copy-of-session: bash_results=149 D=0 CAT=0 unparsed_lines=0
+== ~/bench-rust/state: episodes with extra jsonl 20; files by class {'copy-of-session': 20}
+   copy-of-session: bash_results=524 D=0 CAT=0 unparsed_lines=0
+== ~/bench/o90/state: episodes with extra jsonl 199; files by class {'copy-of-session': 199}
+   copy-of-session: bash_results=2468 D=0 CAT=0 unparsed_lines=0
+== ~/bench-systems/state: episodes with extra jsonl 112; files by class {'copy-of-session': 112}
+   copy-of-session: bash_results=3436 D=3 CAT=0 unparsed_lines=0
+== ~/bench-rust/specimen-unauditable: episodes with extra jsonl 2; files by class {'copy-of-session': 2}
+   copy-of-session: bash_results=29 D=0 CAT=0 unparsed_lines=0
