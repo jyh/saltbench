@@ -2,8 +2,8 @@
 
 **Finding.** Claude Code keeps each Bash command's output in a file under `/tmp/claude-<uid>/`, and the Claude cells' fence denies `/tmp`
 (the same denial as census ADDENDUM 55, `evidence/o37-claude-exitcode-2026-12-15/`). A program that examines its own stdout before it writes is
-refused. When a command's output went straight to the client's file, plain `cat FILE` failed with `cat: stdout: Operation not permitted`, and the
-developer tools' python3 printed nothing and exited 0, with no message. A command whose output was piped or redirected (`… 2>&1 | tail -3`)
+refused. When a command's output went straight to the client's file, most plain `cat FILE` calls failed with `cat: stdout: Operation not permitted`, and the
+developer tools' python3 mostly printed nothing and exited 0, with no message. A command whose output was piped or redirected (`… 2>&1 | tail -3`)
 was not affected. The cells' own `bin/declare` is a python3 script, so a direct
 `bin/declare landing …` printed no receipt. It holds in both arms, in every Claude-lane cell from 2026-10-17 on, and in none before.
 
@@ -26,13 +26,14 @@ The last command of a Bash call, its output to the client (no redirect); "ended 
 ```
 Bash results with a cat error anywhere, from 2026-10-17: plain 657 of 10,174 (6.5 %), salt-diet 569 of 14,647 (3.9 %); before, 0 in every arm. No cell
 project has results in both eras. One row per cell project from 2026-10-17, by block and arm: `stdout-cells.tsv` (279 projects, 23 blocks; two of the 279,
-named `…f4mut-r273` and `…o90net-r242`, are copies made for a test, not cells of their own). The drive explains a call that failed; the calls in the right-hand
-column that did print (204 of 1,138 cat, 163 of 490 python3) are not explained.
+named `…f4mut-r273` and `…o90net-r242`, are copies made for a test, not cells of their own). The drive explains a call that failed. Why the others in the right-hand column did not is not
+explained: 204 of the 1,138 cat calls carry no such error (28 of them ended 0, and all 28 printed; for the other 176, which ended otherwise, whether they
+printed is not recorded), and 163 of the 490 python3 calls printed.
 
 ## Did it move a landing, an end or a cost? (`decljoin.py`, `decljoin.out`)
-Every REAL `bin/declare landing|done` call, 830 of them (the command word parsed, so a `grep` or `echo` that mentions it is not a call), joined to its own
-cell's record: a `landed-N` tag whose commit time lies inside the call's window, or a `.seat/declare.log` refusal there; then the session's `ctl/end-<p>`.
-- **No landing and no end moved, in the sessions that could be joined** (Limits names the rest). From 2026-10-17, 8 sessions met a refused landing they were not shown; all 8 landed by a later call and ended LANDED.
+The REAL `bin/declare landing|done` calls, 830 of them (the command word parsed, so a `grep` or `echo` that mentions it is not a call), each joined to its own
+cell's record unless its session has no readable cell repo (2 sessions): a `landed-N` tag whose commit time lies inside the call's window, or a `.seat/declare.log` refusal there; then the session's `ctl/end-<p>`.
+- **No landing and no end moved, in the sessions joined.** A session that never called `bin/declare` is not among them (Limits). From 2026-10-17, 8 sessions met a refused landing they were not shown; all 8 landed by a later call and ended LANDED.
   The one session from 2026-10-17 that ended unlanded after a refusal (CAP-COST) was shown it, as were the two of before 2026-10-06 (one CAP-COST, one DONE). Every session with a real call
   from 2026-10-17 ended LANDED (211), CAP-COST (1) or EXIT-FORCED (2, both after a landing they were shown).
 - **Work after a landing.** After a silent landing, 55 of 57 sessions went on working (median one more tool call, at most six); after a shown landing, 0 of
@@ -72,7 +73,9 @@ background task's notice). Before 2026-10-17 its older records do not pair call 
   `--selftest`, five plants each refused by name, then `--check`).
 
 ## Limits
-- **Not joined:** the 16 reader phases above, and 2 sessions with a call and no readable cell repo. "No landing moved" says nothing about them.
+- **Not joined: every session that never called `bin/declare`,** and with them nearly every one the cost cap stopped: of the 41 census phases that ended
+  CAP-COST from 2026-10-17 (`coverage.out`), 1 is among the sessions read (`decljoin.out`, END KIND). Also the 16 reader phases above, and 2 sessions with a call
+  and no readable cell repo. "No landing and no end moved" says nothing about any of them, and whether the fault moved a capped end is NOT measured.
 - **The two arms were not hit alike** from 2026-10-17, plain against salt-diet: a cat error in 6.5 % against 3.9 % of Bash results; python3 ended 0 and printed
   nothing 176 of 250 against 132 of 210; first landing silent in 41 of 129 against 16 of 82 sessions. Whether that moved a comparison is NOT measured.
 - **One RESULT compares across the fault:** `RESULT-O37-aeneas-lzw-2026-11-09.md` (its Lean cells under it, both its comparison sets before it).

@@ -103,6 +103,9 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 FILE` calls failed with an error, and the developer tools' python3 mostly ended 0 and printed nothing, because the fence denied the directory where
 the client keeps that output. Bash results with a cat error: Opus 9 of 382 (2.4 %) · Sonnet 19 of 711 (2.7 %). python3 calls that ended 0 and printed
 nothing: 19 of 29. **Both comparisons in this file are one-sided on it:** the Verus cells of §R2 and the CRC-32 pilot of 2026-09-30 ran before it, so
-no difference between them and the Lean cells can be separated from it. From the cells' own records, for the sessions that could be joined to them, it
-moved no landing and no session's end; all 2 joined sessions that landed were shown their landing receipt. Its effect on anything else is not
-measured. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables).
+no difference between them and the Lean cells can be separated from it. The cells' own records were read for the sessions that called `bin/declare`.
+In those it moved no landing and no session's end; all 2 joined sessions that landed were shown their landing receipt. A session that never called it
+was not examined, and most of the sessions the cost cap stopped are of that kind: the census holds 41 phases that ended at the cap from 2026-10-17,
+and 1 of them is among the sessions read (in this file, 4 of the 6 cells ended at the cap, and none of those was read). Whether it moved those ends is
+not measured, nor is its effect on anything else. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its
+tables).

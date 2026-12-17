@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # limits.py --write | --check | --print | --selftest: the limit each of the 13 RESULT files carries about the fault of 2026-10-17 (census ADDENDUM 56).
 # Every figure is read from two files beside this one, never typed: stdout-cells.tsv (per cell project) and decljoin.out's table (b'') (per
-# block and arm, the sessions whose first landing printed nothing). Which cells a comparison reaches is read too: a cell project that is in
+# block and arm, the sessions whose first landing printed nothing). The join reads only sessions that called bin/declare, so each limit says what it did not
+# read: the phases that ended at the cost cap, from coverage.out and decljoin.out's END KIND line. Which cells a comparison reaches is read too: a cell project that is in
 # ../o37-claude-exitcode-2026-12-15/census-exitcode.tsv and not in stdout-cells.tsv ran before the fault (no project has results in both eras).
 # --check: each file holds its own paragraph once, at its end, and no other file's.
 import collections, os, re, sys
@@ -18,6 +19,7 @@ F = {"RESULT-claude-blockNCO-2026-11-17.md": (("NCO", "NFO"), "nc"), "RESULT-cla
      "RESULT-O37-aeneas-lzw-2026-11-09.md": (("ZO", "ZS"), "aeneas")}
 VERUS_LZW = ("6d58f1ec", "9aca67c5", "f5f66c47", "clbszs01", "clbszs02", "clbszs03")   # the Verus cells the aeneas file's §R2 sets beside its Lean cells
 
+CAPS = {}
 def rows(p): return [l.split("\t") for l in open(p, encoding="utf-8").read().split("\n") if l and not l.startswith("#")]
 def load():
     cells = collections.defaultdict(lambda: [0, 0, 0, 0, 0]); proj = set()
@@ -38,7 +40,9 @@ def load():
     for m in re.finditer(r"^  (plain|saltdiet) +silent (\d+) · excess ([\d.]+) USD · their sessions' COST ([\d.]+) USD", open(os.path.join(H, "decljoin.out"), encoding="utf-8").read(), re.M):
         ex[m.group(1)] = (int(m.group(2)), 100 * float(m.group(3)) / float(m.group(4)))
     assert set(ex) == {"plain", "saltdiet"} and sum(v[0] for v in ex.values()) == sum(v[0] for v in sil.values()), ex
-    return cells, sil, proj, old, ex
+    cap = re.findall(r"'CAP-COST': (\d+)", open(os.path.join(H, "coverage.out"), encoding="utf-8").read()); dj = open(os.path.join(H, "decljoin.out"), encoding="utf-8").read()
+    read = re.findall(r"^END KIND of every session with a real call, by era: \{'from 10-17': \{[^}]*'CAP-COST': (\d+)", dj, re.M); assert len(cap) == len(read) == 1, (cap, read)
+    CAPS.update(all=int(cap[0]), read=int(read[0]), ids=re.findall(r"'(clb\w+) \w+ CAP-COST'", dj)); return cells, sil, proj, old, ex
 def base(rel):   # the baseline cells a p1-baselines.tsv names: how many ran before the fault, how many under it
     cells, sil, proj, old, ex = DATA; n = [0, 0]
     for r in rows(os.path.join(H, "..", rel))[1:]:
@@ -70,11 +74,15 @@ def para(f):
         b = base("blockNC-2026-11-13/p1-baselines.tsv"); assert b[1] == 0; a += " The phase-1 baselines that prediction (i) counts (block N's cells) all ran before it."
     elif kind == "wc":
         b = base("blockWC-2026-11-15/p1-baselines.tsv"); assert b[0] == 0; a += " The phase-1 baselines that prediction (i) counts (block W's cells) all ran under it too."
-    a += " From the cells' own records, for the sessions that could be joined to them, it moved no landing and no session's end; "
+    a += " The cells' own records were read for the sessions that called `bin/declare`. In those it moved no landing and no session's end; "
     if s == 0: a += "all %d joined sessions that landed were shown their landing receipt." % t
     else: a += ("of the %d joined sessions that landed, %s not shown the landing receipt. Over all %d such sessions in the census, the work after the landing is an "
                 "estimated extra of %.1f %% (plain) and %.1f %% (salt-diet) of their cost." % (t, "1 was" if s == 1 else "%d were" % s, sum(v[0] for v in ex.values()), ex["plain"][1], ex["saltdiet"][1]))
-    a += " Its effect on anything else is not measured. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables)."
+    a += " A session that never called it was not examined, and most of the sessions the cost cap stopped are of that kind: the census holds %d phases that ended at the cap from 2026-10-17, and %d of them is among the sessions read" % (CAPS["all"], CAPS["read"])
+    if kind == "aeneas":   # this file's own table names its capped cells; none may be the one the join read
+        capped = re.findall(r"^  (clb\w+) +claude-\S+ +CAP-COST ", CUT.split(rd(f))[0], re.M); assert capped and not set(capped) & set(CAPS["ids"]), capped
+        a += " (in this file, %d of the %d cells ended at the cap, and none of those was read)" % (len(capped), n)
+    a += ". Whether it moved those ends is not measured, nor is its effect on anything else. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables)."
     return HEAD + "\n" + wrap(a) + "\n"
 def wrap(s, w=150):
     out, l = [], ""
@@ -97,7 +105,8 @@ if __name__ == "__main__":
     if a == ["--print"]: print("\n".join("=== %s\n%s" % (f, para(f)) for f in F))
     elif a == ["--write"]:
         for f in F:
-            t = rd(f); m = CUT.search(t); t = t[:m.start() + 1] if m else t.rstrip("\n") + "\n\n"; open(os.path.join(V, f), "w", encoding="utf-8").write(t + para(f))
+            t = rd(f); m = CUT.search(t); t = (t[:m.start() + 1] if m else t.rstrip("\n") + "\n\n") + para(f)   # composed before the file is opened: para() reads it
+            open(os.path.join(V, f), "w", encoding="utf-8").write(t)
     elif a == ["--check"]:
         b = check(rd); print("\n".join(b) if b else "limits: 13 of 13 files end with their own paragraph"); sys.exit(1 if b else 0)
     elif a == ["--selftest"]:

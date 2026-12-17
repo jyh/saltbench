@@ -2323,10 +2323,10 @@ about the agy lane, which runs another client under another fence.
 
 ## §BD1 · WHAT WAS FOUND
 Claude Code keeps each Bash command's output in a file under `/tmp/claude-<uid>/`, which the Claude cells' fence denies (ADDENDUM 55's denial). A
-program that examines its own stdout before it writes is refused there: when a command's output went straight to the client's file, plain `cat`
-failed with `cat: stdout: Operation not permitted` and the developer tools' python3 printed nothing and exited 0. A piped or redirected command was
-not affected. The cells' `bin/declare` is a python3 script, so a direct call printed no receipt. Over ADDENDUM 55's census (`stdout-census.out`; the
-calls of the right-hand column that did print are not explained):
+program that examines its own stdout before it writes is refused there: when a command's output went straight to the client's file, most plain `cat`
+calls failed with `cat: stdout: Operation not permitted` and the developer tools' python3 mostly printed nothing and exited 0. A piped or redirected command was
+not affected. The cells' `bin/declare` is a python3 script, so a direct call printed no receipt. Over ADDENDUM 55's census (`stdout-census.out`; why
+the other calls of the right-hand column did not fail is not explained):
 ```
                                          to 2026-10-06    from 2026-10-17
   cat: a stdout error / calls            0 of 3,439       934 of 1,138
@@ -2346,14 +2346,16 @@ its second table).
 
 ## §BD2 · WHAT IT MEANS FOR THIS CENSUS
 Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Re-read from the cells' own
-records (`decljoin.out`), in every session that could be joined to them, no landing and no session's end moved. Not joined: 2 sessions with a declare call
+records (`decljoin.out`), in the sessions that called `bin/declare`, no landing and no session's end moved. ⚠️ A session that never called it was not
+examined, and nearly every session the cost cap stopped is of that kind: of the 41 census phases that ended CAP-COST from 2026-10-17, 1 was read, and
+whether the fault moved the others' ends is not measured. Also not joined: 2 sessions with a declare call
 and no readable cell repo, and 16 phases of one root's reader cells, which ended after the census was taken. From 2026-10-17, 8
 sessions met a refused landing they were not shown and all 8 landed later; 57 sessions did not see their landing receipt, 55 went on working briefly, 2 landed again with the same code, and all 57 ended LANDED. That work
 is in the cost of record. Its extra over the sessions of the same block and arm that did see their receipt is estimated at $1.33 over 41 plain sessions
 (1.7 % of their cost) and $2.13 over 16 salt-diet sessions (1.0 %).
 
-Each of the 13 RESULT files that reports an affected block carries this limit, appended, with that file's own counts (`limits.py` writes each from the
-tables and checks it). **In one of them the fault is one-sided:** `RESULT-O37-aeneas-lzw-2026-11-09.md` sets six Lean cells that ran under it beside Verus
+Each of the 13 RESULT files that reports an affected block carries this limit, appended, with the counts of that file's blocks (`limits.py` writes each from the
+tables and checks it; the two OD files report the same three blocks, so both carry one pooled count). **In one of them the fault is one-sided:** `RESULT-O37-aeneas-lzw-2026-11-09.md` sets six Lean cells that ran under it beside Verus
 cells and a CRC-32 pilot that ran before it, so no difference there can be separated from it. The NCO and NCS files count phase-1 baselines that ran
 before it (block N's); every other comparison in the 13 is between cells that all ran under it.
 

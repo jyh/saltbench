@@ -129,7 +129,9 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 most `cat FILE` calls failed with an error, and the developer tools' python3 mostly ended 0 and printed nothing, because the fence denied the
 directory where the client keeps that output. **Both arms ran under it.** Bash results with a cat error: plain 72 of 1,433 (5.0 %) · salt-diet 84 of
 2,866 (2.9 %); whether a difference of rate moved a comparison is not measured. python3 calls that ended 0 and printed nothing: 43 of 49. The phase-1
-baselines that prediction (i) counts (block N's cells) all ran before it. From the cells' own records, for the sessions that could be joined to them,
-it moved no landing and no session's end; of the 31 joined sessions that landed, 14 were not shown the landing receipt. Over all 57 such sessions in
-the census, the work after the landing is an estimated extra of 1.7 % (plain) and 1.0 % (salt-diet) of their cost. Its effect on anything else is not
-measured. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables).
+baselines that prediction (i) counts (block N's cells) all ran before it. The cells' own records were read for the sessions that called `bin/declare`.
+In those it moved no landing and no session's end; of the 31 joined sessions that landed, 14 were not shown the landing receipt. Over all 57 such
+sessions in the census, the work after the landing is an estimated extra of 1.7 % (plain) and 1.0 % (salt-diet) of their cost. A session that never
+called it was not examined, and most of the sessions the cost cap stopped are of that kind: the census holds 41 phases that ended at the cap from
+2026-10-17, and 1 of them is among the sessions read. Whether it moved those ends is not measured, nor is its effect on anything else. Source:
+`evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables).
