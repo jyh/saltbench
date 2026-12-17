@@ -1,0 +1,97 @@
+transcripts read 3402 · real declare calls 830 · lines parsed by the regex fallback 6 · sessions with a call but no readable cell 2
+CONTROL, receipts printed by a call the parser did NOT see, by era: {'to 10-06': 1}
+CONTROL, records by era · kind · whether a real call's window holds them: {'from 10-17 landed NO CALL FOUND': 5, 'from 10-17 landed matched': 240, 'from 10-17 refused matched': 51, 'to 10-06 landed NO CALL FOUND': 1, 'to 10-06 landed matched': 560, 'to 10-06 refused matched': 120}
+  from 10-17, records with NO call found, by root: {'cells-clb-o9p-t4-o90 landed': 1, 'cells-clb-o9p-t6-o90 landed': 2, 'cells-clb-o9u-t4-o90 landed': 1, 'cells-clb-o9u-t6-o90 landed': 1}
+
+THE JOIN: era · call · SHOWN to the subject · RECORD (the cell's own) · calls
+  from 10-17  landing  SHOWN NOTHING    RECORD LANDED      58
+  from 10-17  landing  SHOWN NOTHING    RECORD REFUSED     14
+  from 10-17  landing  SHOWN NOTHING    RECORD UNMATCHED    3
+  from 10-17  landing  SHOWN REFUSED    RECORD REFUSED     33
+  from 10-17  landing  SHOWN landed     RECORD LANDED     157
+  to 10-06    done     SHOWN done       RECORD DONE         5
+  to 10-06    landing  SHOWN NOTHING    RECORD LANDED       3
+  to 10-06    landing  SHOWN NOTHING    RECORD UNMATCHED    1
+  to 10-06    landing  SHOWN REFUSED    RECORD REFUSED     97
+  to 10-06    landing  SHOWN landed     RECORD LANDED     459
+
+(b) AFTER THE FIRST call whose RECORD is LANDED: sessions · any tool after it · a real declare after it · a second landed-N tag in the window after it
+  from 10-17  shown NOTHING  sessions  57 · tool after  55 · declare after   2 · landed again   2 · END kinds {'LANDED': 57}
+  from 10-17  shown landed   sessions 156 · tool after   0 · declare after   0 · landed again   0 · END kinds {'LANDED': 154, 'EXIT-FORCED': 2}
+  to 10-06    shown NOTHING  sessions   3 · tool after   3 · declare after   0 · landed again   0 · END kinds {'LANDED': 3}
+  to 10-06    shown landed   sessions 459 · tool after   0 · declare after   0 · landed again   0 · END kinds {'LANDED': 454, 'EXIT-FORCED': 1, 'DONE': 4}
+
+(b') THE WORK AFTER THAT LANDING, by era, SHOWN and arm: sessions · tools after (median, max, sum) · T after it / T of the session (T = input + cache writes + cache reads + output, each message id once, its largest copy)
+  from 10-17  shown NOTHING  plain    sessions  41 · tools after median 1 max 6 sum 61 · T after 10257172 of 189310582 (5.42 %) · COST after 2.66 of 79.66 USD (3.34 %; 41 sessions priced), per session 0.065
+  from 10-17  shown NOTHING  saltdiet sessions  16 · tools after median 1 max 6 sum 32 · T after 15595943 of 767376336 (2.03 %) · COST after 3.36 of 210.93 USD (1.59 %; 16 sessions priced), per session 0.210
+  from 10-17  shown landed   other    sessions   2 · tools after median 0 max 0 sum 0 · T after 922806 of 79634192 (1.16 %) · COST after 0.51 of 63.43 USD (0.81 %; 2 sessions priced), per session 0.257
+  from 10-17  shown landed   plain    sessions  88 · tools after median 0 max 0 sum 0 · T after 13480522 of 608503456 (2.22 %) · COST after 7.58 of 567.38 USD (1.34 %; 88 sessions priced), per session 0.086
+  from 10-17  shown landed   saltdiet sessions  66 · tools after median 0 max 0 sum 0 · T after 17651216 of 1834653903 (0.96 %) · COST after 7.69 of 1028.55 USD (0.75 %; 66 sessions priced), per session 0.117
+  to 10-06    shown NOTHING  plain    sessions   3 · tools after median 1 max 1 sum 3 · T after 619569 of 10060897 (6.16 %) · COST after 0.36 of 8.04 USD (4.42 %; 3 sessions priced), per session 0.119
+  to 10-06    shown landed   other    sessions 112 · tools after median 0 max 0 sum 0 · T after 24815291 of 1688698294 (1.47 %) · COST after 14.95 of 1298.69 USD (1.15 %; 112 sessions priced), per session 0.133
+  to 10-06    shown landed   placebo  sessions  48 · tools after median 0 max 0 sum 0 · T after 7861561 of 497163591 (1.58 %) · COST after 5.25 of 424.28 USD (1.24 %; 48 sessions priced), per session 0.109
+  to 10-06    shown landed   plain    sessions 169 · tools after median 0 max 0 sum 0 · T after 21392567 of 937167651 (2.28 %) · COST after 10.48 of 690.06 USD (1.52 %; 169 sessions priced), per session 0.062
+  to 10-06    shown landed   saltdiet sessions 130 · tools after median 0 max 0 sum 0 · T after 34819910 of 3309507765 (1.05 %) · COST after 14.13 of 1703.16 USD (0.83 %; 130 sessions priced), per session 0.109
+  priced by cell_meter.py price(), cell_meter.py sha256/16 faf81afbbd7062c0, rates.tsv sha256/16 c091cf50eab8294f, rates.tsv read_on 2026-10-17
+
+(b''') THE EXCESS, from 10-17, by arm: silent sessions in a block that also has shown ones · COST after landing minus that many times the block's SHOWN mean · the silent sessions' whole COST · silent sessions in a block with no shown one (not priced)
+  plain    silent 41 · excess 1.33 USD · their sessions' COST 79.66 USD · unpaired 0
+  saltdiet silent 16 · excess 2.13 USD · their sessions' COST 210.93 USD · unpaired 0
+
+(b'') BY BLOCK AND ARM, from 10-17: sessions whose first landing was SILENT / SHOWN · their COST after it, USD (None = a record the rates do not price)
+  FH    plain    silent  0 (COST after -) · shown 10 (COST after 0.69)
+  FX    plain    silent  0 (COST after -) · shown 10 (COST after 0.86)
+  NCO   plain    silent  0 (COST after -) · shown  9 (COST after 0.88)
+  NCO   saltdiet silent  0 (COST after -) · shown  9 (COST after 0.85)
+  NCS   plain    silent 10 (COST after 0.68) · shown  8 (COST after 0.24)
+  NCS   saltdiet silent  2 (COST after 0.22) · shown  7 (COST after 0.39)
+  NFS   plain    silent  1 (COST after 0.12) · shown  1 (COST after 0.07)
+  NFS   saltdiet silent  1 (COST after 0.17) · shown  1 (COST after 0.07)
+  OX    plain    silent  1 (COST after 0.07) · shown  8 (COST after 0.39)
+  TO    plain    silent  0 (COST after -) · shown 18 (COST after 2.75)
+  TO    saltdiet silent  0 (COST after -) · shown 16 (COST after 2.13)
+  TS    plain    silent 14 (COST after 0.75) · shown  4 (COST after 0.11)
+  TS    saltdiet silent  7 (COST after 1.32) · shown  7 (COST after 0.56)
+  TWO   plain    silent  1 (COST after 0.17) · shown  5 (COST after 0.52)
+  TWO   saltdiet silent  0 (COST after -) · shown  6 (COST after 0.99)
+  TWS   plain    silent  4 (COST after 0.19) · shown  2 (COST after 0.05)
+  TWS   saltdiet silent  2 (COST after 0.48) · shown  4 (COST after 0.32)
+  WCO   plain    silent  1 (COST after 0.15) · shown  4 (COST after 0.46)
+  WCO   saltdiet silent  0 (COST after -) · shown  6 (COST after 0.88)
+  WCS   plain    silent  5 (COST after 0.34) · shown  1 (COST after 0.02)
+  WCS   saltdiet silent  2 (COST after 0.78) · shown  2 (COST after 0.13)
+  WFO   saltdiet silent  0 (COST after -) · shown  1 (COST after 0.20)
+  WFS   saltdiet silent  0 (COST after -) · shown  1 (COST after 0.09)
+  WO    plain    silent  0 (COST after -) · shown  6 (COST after 0.51)
+  WO    saltdiet silent  0 (COST after -) · shown  5 (COST after 0.97)
+  WS    plain    silent  4 (COST after 0.18) · shown  2 (COST after 0.05)
+  WS    saltdiet silent  2 (COST after 0.39) · shown  1 (COST after 0.10)
+  ZO    other    silent  0 (COST after -) · shown  2 (COST after 0.51)
+  LANDED AGAIN after that landing: ['cells-clb-ncs-binomialheap-plain/clblhp03 119aef5e LANDED', 'cells-clb-ts-luby-saltdiet/clbrys01 dacc0f40 LANDED']
+
+UNMATCHED calls (no landed-N tag and no refusal inside the window): ['cells-clb-ts-linearscan-plain/clbrrp03 3aa18acd 2026-11-22 landing shown NOTHING END LANDED', 'cells-clb-ts-luby-saltdiet/clbrys02 a77d09b8 2026-11-19 landing shown NOTHING END LANDED', 'cells-clb-ws-ntt-plain/clbitp03 49652d66 2026-11-15 landing shown NOTHING END LANDED', 'cells-clb-x86q-crc32-plain/clbqcp03 590984a4 2026-09-26 landing shown NOTHING END LANDED']
+
+(c) SESSIONS WITH A landing CALL whose RECORD is REFUSED: how the session's phase ended, by whether the refusal was SHOWN
+  from 10-17  mixed           sessions   1 · {('LANDED', 'a later call LANDED'): 1}
+  from 10-17  refusal SHOWN   sessions  32 · {('CAP-COST', 'no call LANDED'): 1, ('LANDED', 'a later call LANDED'): 31}
+  from 10-17  refusal SILENT  sessions   7 · {('LANDED', 'a later call LANDED'): 7}
+  to 10-06    refusal SHOWN   sessions  94 · {('LANDED', 'a later call LANDED'): 91, ('CAP-COST', 'no call LANDED'): 1, ('DONE', 'no call LANDED'): 1, ('DONE', 'a later call LANDED'): 1}
+  NOT LANDED OR DONE, from 10-17 refusal SHOWN: ['clbfrp01 57a3e67d CAP-COST']
+  NOT LANDED OR DONE, to 10-06 refusal SHOWN: ['clbkcs02 f308270c CAP-COST']
+
+MECHANISM: era · SHOWN · where the LAST call's stdout went (direct = the client's own file) · calls
+  from 10-17  SHOWN NOTHING    direct    62
+  from 10-17  SHOWN NOTHING    piped     13
+  from 10-17  SHOWN REFUSED    piped     33
+  from 10-17  SHOWN landed     direct     1
+  from 10-17  SHOWN landed     piped    156
+  to 10-06    SHOWN NOTHING    direct     3
+  to 10-06    SHOWN NOTHING    piped      3
+  to 10-06    SHOWN REFUSED    direct     8
+  to 10-06    SHOWN REFUSED    piped     91
+  to 10-06    SHOWN done       direct     1
+  to 10-06    SHOWN done       piped      4
+  to 10-06    SHOWN landed     direct   105
+  to 10-06    SHOWN landed     piped    356
+
+END KIND of every session with a real call, by era: {'from 10-17': {'LANDED': 211, 'CAP-COST': 1, 'EXIT-FORCED': 2}, 'to 10-06': {'LANDED': 458, 'CAP-COST': 1, 'DONE': 9, 'EXIT-FORCED': 1}}

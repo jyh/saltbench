@@ -2317,3 +2317,51 @@ only mention a Claude cell do not).
 ## §BC3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
 That any outcome, cost or landing moved, or its sign. That the two models, or the two arms, were affected alike in what they did next. Anything
 about the agy lane, which runs another client under another fence.
+
+# ⚖️ ADDENDUM 56 — **A SECOND LIMIT ON THE CLAUDE-LANE CELLS FROM 2026-10-17: MOST `cat` CALLS FAILED AND python3 MOSTLY PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. NO COUNT MOVES.**
+## bench, 2026-12-15. Source: `evidence/o37-claude-stdout-2026-12-15/` (README: the cause, the counts, every `bin/declare` call joined to its own cell's record, the controls, the limits).
+
+## §BD1 · WHAT WAS FOUND
+Claude Code keeps each Bash command's output in a file under `/tmp/claude-<uid>/`, which the Claude cells' fence denies (ADDENDUM 55's denial). A
+program that examines its own stdout before it writes is refused there: when a command's output went straight to the client's file, most plain `cat`
+calls failed with `cat: stdout: Operation not permitted` and the developer tools' python3 mostly printed nothing and exited 0. A piped or redirected command was
+not affected. The cells' `bin/declare` is a python3 script, so a direct call printed no receipt. Over ADDENDUM 55's census (`stdout-census.out`; why
+the other calls of the right-hand column did not fail is not explained):
+```
+                                         to 2026-10-06    from 2026-10-17
+  cat: a stdout error / calls            0 of 3,439       934 of 1,138
+  python3, ended 0: printed nothing      0 of 1,414       327 of 490
+  bin/declare, ended 0: printed nothing  0 of 97          42 of 43
+```
+It reaches every Claude-lane block with cells from 2026-10-17 (FH FX OX · ZO ZS · NCO NCS NFO NFS · WO WS WCO WCS WFO WFS · TO TS TWO TWS, and the
+O90 stage-2 cells), in both arms, and nothing before: a cat error in 6.5 % of plain Bash results and 3.9 % of salt-diet ones from 2026-10-17, 0 before.
+Not the matrix's 259 Claude DONE rows (the cell map of 2026-09-27): none of their cells ran from 2026-10-17. The records date its start only to between
+2026-10-01 and 10-17: no `cat` call by a cell without the setting below falls between them. The run box moved from macOS 15 to 27 on 2026-10-03, inside that window; that this
+started it is an inference, and no macOS 15 box was driven. The x86 lane's cells, which set `CLAUDE_CODE_TMPDIR` inside the cell, showed no cat error in
+their 60 cat calls on 2026-10-05 and 10-06, under macOS 27.
+
+**A note on ADDENDUM 55's §BC1 table, which stands as written:** its rows count a cell that serves two rows in both (23 Opus cells); each cell
+once, the Opus shares are 88.6 % (plain) and 90.6 % (salt-diet), and the Sonnet ones are unchanged (`evidence/o37-claude-exitcode-2026-12-15/exitcode-join.out`,
+its second table).
+
+## §BD2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Re-read from the cells' own
+records (`decljoin.out`), in the sessions that called `bin/declare`, no landing and no session's end moved. ⚠️ A session that never called it was not
+examined, and nearly every session the cost cap stopped is of that kind: of the 41 census phases that ended CAP-COST from 2026-10-17, 1 was read, and
+whether the fault moved the others' ends is not measured. Also not joined: 2 sessions with a declare call
+and no readable cell repo, and 16 phases of one root's reader cells, which ended after the census was taken. From 2026-10-17, 8
+sessions met a refused landing they were not shown and all 8 landed later; 57 sessions did not see their landing receipt, 55 went on working briefly, 2 landed again with the same code, and all 57 ended LANDED. That work
+is in the cost of record. Its extra over the sessions of the same block and arm that did see their receipt is estimated at $1.33 over 41 plain sessions
+(1.7 % of their cost) and $2.13 over 16 salt-diet sessions (1.0 %).
+
+Each of the 13 RESULT files that reports an affected block carries this limit, appended, with the counts of that file's blocks (`limits.py` writes each from the
+tables and checks it; the two OD files report the same three blocks, so both carry one pooled count). **In one of them the fault is one-sided:** `RESULT-O37-aeneas-lzw-2026-11-09.md` sets six Lean cells that ran under it beside Verus
+cells and a CRC-32 pilot that ran before it, so no difference there can be separated from it. The NCO and NCS files count phase-1 baselines that ran
+before it (block N's); every other comparison in the 13 is between cells that all ran under it.
+
+## §BD3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That the two arms were hit alike. They were not: from 2026-10-17, plain against salt-diet, a cat error in 6.5 % against 3.9 % of Bash results, python3
+silent in 176 of 250 against 132 of 210 calls that ended 0, the first landing silent in 41 of 129 against 16 of 82 sessions. Whether that moved any
+comparison between them is not measured.
+What the subjects did when `cat` or python3 printed nothing, other than after a landing, or whether any outcome moved through it, or its sign. The
+method's own scripts that print through python3. (The agy lane, which runs another client, was read in its own records and does not have it: from 2026-10-17, 0 cat errors in 23,449 command results, `agycensus.out`.)

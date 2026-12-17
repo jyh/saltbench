@@ -111,3 +111,14 @@ Any public sentence, and any claim about the method, is the Captain's.
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 5 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15 (census ADDENDUM 56): FROM 2026-10-17, MOST `cat` CALLS FAILED AND python3 MOSTLY PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. APPENDED; everything above is unchanged.
+*bench.* This reached every cell of the two OD results (29 cell projects, blocks FH, FX and OX). When a command's output went straight to the agent,
+most `cat FILE` calls failed with an error, and the developer tools' python3 mostly ended 0 and printed nothing, because the fence denied the
+directory where the client keeps that output. **Every configuration ran under it.** Bash results with a cat error: FH 50 of 542 (9.2 %) · FX 46 of 574
+(8.0 %) · OX 58 of 593 (9.8 %). python3 calls that ended 0 and printed nothing: 36 of 67. The cells' own records were read for the sessions that
+called `bin/declare`. In those it moved no landing and no session's end; of the 29 joined sessions that landed, 1 was not shown the landing receipt.
+Over all 57 such sessions in the census, the work after the landing is an estimated extra of 1.7 % (plain) and 1.0 % (salt-diet) of their cost. A
+session that never called it was not examined, and most of the sessions the cost cap stopped are of that kind: the census holds 41 phases that ended
+at the cap from 2026-10-17, and 1 of them is among the sessions read. Whether it moved those ends is not measured, nor is its effect on anything else.
+Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables).

@@ -1,0 +1,34 @@
+ok   'bin/declare landing "x y"'                                  want ['landing']  got ['landing']
+ok   "cd /c/repo && bin/declare landing 'it works'"               want ['landing']  got ['landing']
+ok   "./bin/declare done 'stuck'"                                 want ['done']     got ['done']
+ok   'python3 bin/declare landing s'                              want ['landing']  got ['landing']
+ok   'GIT_BIN=/usr/bin/git bin/declare landing s'                 want ['landing']  got ['landing']
+ok   'git add -A; git commit -m m\nbin/declare landing s 2>&1 | tai' want ['landing']  got ['landing']
+ok   '/Users/u/cells/c/repo/bin/declare landing s'                want ['landing']  got ['landing']
+ok   "grep -n 'bin/declare landing' README.md"                    want []           got []
+ok   'echo bin/declare landing s'                                 want []           got []
+ok   'cat bin/declare'                                            want []           got []
+ok   'declare -a arr=(1 2)'                                       want []           got []
+ok   'sed -n 1,20p bin/declare && bin/declare --help'             want []           got []
+ok   'cat <<EOF\nnote: run bin/declare landing x\nEOF'            want []           got []
+ok   'bin/declare landing "unclosed'                              want ['landing']  got ['landing'] (fallback)
+ok   '(cd repo; bin/declare landing s)'                           want ['landing']  got ['landing']
+ok   "cat > NOTES.md <<'EOF'\nbin/declare landing when done\nEOF\nbin" want ['done']     got ['done']
+ok   'git commit -m "fix\nbin/declare landing next"'              want []           got []
+ok   'cat <<-X\n\tbin/declare landing y\n\tX'                     want []           got []
+ok   'timeout 580 bin/declare landing "x" 2>&1 | tail -3'         want ['landing']  got ['landing']
+ok   'timeout -k 5 300 bin/declare done r'                        want ['done']     got ['done']
+ok   'nice -n 5 bin/declare landing s'                            want ['landing']  got ['landing']
+ok   'env -i PATH=/x bin/declare landing s'                       want ['landing']  got ['landing']
+ok   'timeout 60 cat bin/declare'                                 want []           got []
+parse_check: 23 of 23
+ok   'bin/declare landing s'                       want direct got direct
+ok   'bin/declare landing s 2>&1'                  want direct got direct
+ok   'bin/declare landing s 2>&1 | tail -3'        want piped  got piped
+ok   'bin/declare landing s > out.txt'             want piped  got piped
+ok   'bin/declare landing s >> o 2>&1'             want piped  got piped
+ok   'bin/declare landing s &> o'                  want piped  got piped
+ok   'bin/declare landing s 2>/dev/null'           want direct got direct
+ok   'timeout 9 bin/declare landing s; echo rc=$?' want direct got direct
+ok   'bin/declare landing s && git log -1'         want direct got direct
+outs_check: 9 of 9
