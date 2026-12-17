@@ -53,9 +53,13 @@ fence denies `/tmp`.
 **Not in the four populations, said so they are not found later.** `~/bench-systems/state`, an earlier SaltBench-Systems harness (2026-09-02
 and 09-03, before the systems-v3 cells), 112 transcripts and 3,436 Bash results: 3 results carry ADDENDUM 55's line, all of them `Exit code
 1`; none carries the cat line (167 direct `cat` calls). The paper cites no record of that harness. And `~/bench-rust/specimen-unauditable/`,
-amendment 16's kept specimens (9 episodes, which the paper does not report; `RESULT-amend16-driver-2026-09-02.md` names `ep-b5e58301` and
-`ep-3fba0475` among them): 2 transcripts (`ep-3fba0475`, `ep-0b402f50`), 29 Bash results, neither line; the other 7 kept none
-(`s2census.out` lists them: `ep-b5e58301` and one more end at `CLAUDE started`, five at a HARNESS_ERROR before the client ran).
+amendment 16's kept specimens, counted in no rate (`PROVENANCE.md:151-154`, which describes three episodes; the directory holds 9): 2
+transcripts (`ep-3fba0475`, `ep-0b402f50`), 29 Bash results, neither line; the other 7 kept none (`s2census.out` lists them:
+`ep-b5e58301` and one more end at `CLAUDE started`, five at a HARNESS_ERROR before the client ran). The paper's blind-pass item
+(`paper/saltbench-v1.tex:1056`, from `RESULT-amend16-driver-2026-09-02.md` §2b) reports two of them, `ep-3fba0475` and `ep-b5e58301`: the
+first is read here (neither line), the second has no transcript, so this census cannot speak for it. `populations.out` files the
+specimens as non-smoke by default (their arm is `?`). For the Systems pilot's 20 no-transcript episodes, `landing: none` in `s2census.out`
+means no line in the S2-Rust format, not that the episode never landed.
 
 **Limits.**
 - Main transcripts only, and there is no other: each episode directory also keeps `configdir-projects/`, a copy of the config directory's

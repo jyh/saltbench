@@ -4,7 +4,8 @@
 # S2-Rust's arm and termination come from its driver's landings logs, s2census.py's header).
 # The root-to-population mapping: S1 = ~/bench/state rows of kind S1; S2-Lean = ~/bench/state rows of kind S2, ~/bench-a8, ~/bench-aw and
 # ~/bench-c; S2-Rust = ~/bench-rust; O90 stage 1 = ~/bench/o90/state. Printed apart, outside the four: ~/bench-systems (an earlier
-# Systems harness) and ~/bench-rust/specimen-unauditable (amendment 16's kept specimens, which the paper does not report).
+# Systems harness) and ~/bench-rust/specimen-unauditable (amendment 16's kept specimens, counted in no rate; the paper's blind-pass item
+# reports two of them, PROVENANCE.md:151-154 and paper/saltbench-v1.tex:1056).
 import csv, collections, sys
 rows = list(csv.DictReader(open(sys.argv[1]), delimiter="\t"))
 POP = {"~/bench-a8/state": "S2-Lean", "~/bench-aw/state": "S2-Lean", "~/bench-c/state": "S2-Lean", "~/bench-rust/state": "S2-Rust",
