@@ -1,0 +1,37 @@
+== orig rc=0: 0 visible receipts disagree with the record: BASELINE (0 disagreeing)
+THE JOIN: era · call · SHOWN to the subject · RECORD (the cell's own) · calls
+  from 10-17  landing  SHOWN NOTHING    RECORD LANDED      58
+  from 10-17  landing  SHOWN NOTHING    RECORD REFUSED     14
+  from 10-17  landing  SHOWN NOTHING    RECORD UNMATCHED    3
+  from 10-17  landing  SHOWN REFUSED    RECORD REFUSED     33
+  from 10-17  landing  SHOWN landed     RECORD LANDED     157
+  to 10-06    done     SHOWN done       RECORD DONE         5
+  to 10-06    landing  SHOWN NOTHING    RECORD LANDED       3
+  to 10-06    landing  SHOWN NOTHING    RECORD UNMATCHED    1
+  to 10-06    landing  SHOWN REFUSED    RECORD REFUSED     97
+  to 10-06    landing  SHOWN landed     RECORD LANDED     459
+
+== mutA rc=0: 130 visible receipts disagree with the record: KILLED
+THE JOIN: era · call · SHOWN to the subject · RECORD (the cell's own) · calls
+  from 10-17  landing  SHOWN NOTHING    RECORD LANDED      58
+  from 10-17  landing  SHOWN NOTHING    RECORD UNMATCHED   17
+  from 10-17  landing  SHOWN REFUSED    RECORD UNMATCHED   33
+  from 10-17  landing  SHOWN landed     RECORD LANDED     157
+  to 10-06    done     SHOWN done       RECORD DONE         5
+  to 10-06    landing  SHOWN NOTHING    RECORD LANDED       3
+  to 10-06    landing  SHOWN NOTHING    RECORD UNMATCHED    1
+  to 10-06    landing  SHOWN REFUSED    RECORD UNMATCHED   97
+  to 10-06    landing  SHOWN landed     RECORD LANDED     459
+
+== mutB rc=0: 744 visible receipts disagree with the record: KILLED
+THE JOIN: era · call · SHOWN to the subject · RECORD (the cell's own) · calls
+  from 10-17  landing  SHOWN NOTHING    RECORD UNMATCHED   75
+  from 10-17  landing  SHOWN REFUSED    RECORD UNMATCHED   33
+  from 10-17  landing  SHOWN landed     RECORD UNMATCHED  157
+  to 10-06    done     SHOWN done       RECORD DONE         5
+  to 10-06    landing  SHOWN NOTHING    RECORD UNMATCHED    4
+  to 10-06    landing  SHOWN REFUSED    RECORD REFUSED      2
+  to 10-06    landing  SHOWN REFUSED    RECORD UNMATCHED   95
+  to 10-06    landing  SHOWN landed     RECORD REFUSED      1
+  to 10-06    landing  SHOWN landed     RECORD UNMATCHED  458
+

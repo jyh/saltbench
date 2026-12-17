@@ -1,0 +1,4 @@
+EQUAL  cells-hc1-crc32-placebo-hc1cb01-repo decljoin COST 7.816096 T 8570507 | cell_meter COST_head 7.816096 T_head 8570507 heads 1
+EQUAL  cells-hc1-crc32-placebo-hc1cb02-repo decljoin COST 3.584073 T 3399609 | cell_meter COST_head 3.584073 T_head 3399609 heads 1
+EQUAL  cells-hc1-crc32-placebo-hc1cb03-repo decljoin COST 9.983458 T 12629138 | cell_meter COST_head 9.983458 T_head 12629138 heads 1
+EQUAL  cells-hc1-crc32-plain-hc1cp01-repo decljoin COST 7.095518 T 8043360 | cell_meter COST_head 7.095518 T_head 8043360 heads 1

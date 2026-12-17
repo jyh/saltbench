@@ -1,0 +1,7 @@
+ok    a sibling's paragraph: ['RESULT-claude-blockNCO-2026-11-17.md: its limit is not the one its tables give']
+ok    one figure moved: ['RESULT-claude-blockNCO-2026-11-17.md: its limit is not the one its tables give']
+ok    no limit: ['RESULT-claude-blockNCO-2026-11-17.md: 0 limits, want 1']
+ok    two limits: ['RESULT-claude-blockNCO-2026-11-17.md: 2 limits, want 1']
+ok    a line after it: ['RESULT-claude-blockNCO-2026-11-17.md: its limit is not the one its tables give']
+ok    the files as they are
+limits: 13 of 13 files end with their own paragraph

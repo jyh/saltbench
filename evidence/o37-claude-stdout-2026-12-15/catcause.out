@@ -1,0 +1,26 @@
+ProductName:		macOS
+ProductVersion:		27.2
+BuildVersion:		26B123
+--- OS installs
+      Install Date: 8/28/26, 12:33 PM |    macOS 15.7.9:      Version: 15.7.9
+      Install Date: 8/28/26, 1:08 PM |    Command Line Tools for Xcode:      Version: 16.4
+      Install Date: 10/3/26, 3:57 PM |    macOS 15.8.1:      Version: 15.8.1
+      Install Date: 10/3/26, 5:58 PM |    macOS 27.0.1:      Version: 27.0.1
+      Install Date: 10/29/26, 7:58 PM |    macOS 27.2:      Version: 27.2
+      Install Date: 11/6/26, 2:52 PM |    Command Line Tools for Xcode 27.2:      Version: 27.2
+--- /bin/cat
+-rwxr-xr-x  1 root  wheel  184336 Oct 22 16:10:43 2026 /bin/cat
+2d839ffe60c9119a
+--- fences: root, cell, does denyRead / denyWrite name the shared tmp
+cells-clb-no-luby-plain clbmyp01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 609
+cells-clb-ao-crc32-lean-aeneas clbeca01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 623
+cells-clb-x86p-o60-plain clbpp01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 650
+cells-clb-x86v-o60-plain clbvp01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 630
+cells-clb-fh-crc32-plain clbhcp01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 716
+cells-clb-fx-lzw-plain clbxzp01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 879
+cells-clb-zo-lzw-lean-aeneas clbqza01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 909
+cells-clb-nco-luby-plain clbfyp01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 957
+cells-clb-o9p-t4-o90 clba4o01 denyRead ['/private/tmp', '/tmp', '/var/tmp'] denyWrite ['/private/tmp', '/tmp', '/var/tmp'] allowRead [] n 1313
+--- launch env of one cell on each side
+
+
