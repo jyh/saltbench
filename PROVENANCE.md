@@ -79,7 +79,7 @@ the gap.
 | z3 | 4.12.5 as bundled in the Verus release (`HASHES.txt` key `z3-version`) | MIT |
 | lynette | from `microsoft/verus-proof-synthesis` at the pin above | MIT |
 | swebench | 4.1.0 | MIT |
-| Claude Code | 2.1.251 headless, the agent under test; models `claude-sonnet-5`, `claude-opus-5` | proprietary; not redistributed. Transcripts of its runs are the campaign's data (section 3) |
+| Claude Code | headless, the agent under test: 2.1.251 for the S1 and S2 episodes, 2.1.259 for the systems pilot's cells (the version `harness/systems-v3/PREREGISTRATION-matrix-opus-1-2026-09-08.md` section 11 pins), 2.1.259 or 2.1.280 for the later systems blocks (per transcript: the client column of `evidence/o37-claude-exitcode-2026-12-15/census-exitcode.tsv`), 2.1.278 for O90's first stage (`AMENDMENT-O90-stage1-2026-10-23.md` section 8; `HASHES.txt` `claude-version`); models `claude-sonnet-5`, `claude-opus-5` | proprietary; not redistributed. Transcripts of its runs are the campaign's data (section 3) |
 
 ## 3. Model outputs and run records
 
