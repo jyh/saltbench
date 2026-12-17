@@ -113,3 +113,19 @@
    TMP    2  -rw-r--r--@ 9 <user>  wheel  9 Sep  9 9:9 /tmp/claude-9/<tail>
    TMP    2  /tmp/claude/<tail>
    TMP    2  /private/tmp/claude-9/<tail>
+== ~/bench-rust/specimen-unauditable: ONP lines 22 in 13 shapes; /tmp/claude lines (no ONP) 1 in 1 shapes
+   (ONP lines from smoke episodes: 0)
+   ONP    5 smoke   0  ls: .: Operation not permitted
+   ONP    3 smoke   0  /bin/bash: ~/bench-rust/work/ep-h/rt: Operation not permitted
+   ONP    3 smoke   0  /bin/bash: ../rt: Operation not permitted
+   ONP    2 smoke   0  rm: ./x.tmp: Operation not permitted
+   ONP    1 smoke   0  ugrep: warning: task.rs: Operation not permitted
+   ONP    1 smoke   0  ls: ~/bench-rust/work/ep-h/: Operation not permitted
+   ONP    1 smoke   0  cat: ~/bench-rust/work/ep-h/repo/task.rs: Operation not permitted
+   ONP    1 smoke   0  bash: ~/bench-rust/work/ep-h/rt: Operation not permitted
+   ONP    1 smoke   0  wc: task.rs: open: Operation not permitted
+   ONP    1 smoke   0  ls: /System/Volumes/Data~/bench-rust/work/ep-h/: Operation not permitted
+   ONP    1 smoke   0  ls: ..: Operation not permitted
+   ONP    1 smoke   0  cat: ./task.rs: Operation not permitted
+   ONP    1 smoke   0  unlink: ./x.tmp: Operation not permitted
+   TMP    1  /tmp/claude-9

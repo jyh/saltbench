@@ -13,7 +13,8 @@
 # CATCALL = Bash calls whose LAST command is `cat` with no stdout redirect, so its output went straight to the client (ADDENDUM 56's
 #   denominator; last(), word() and Q copied from evidence/o37-claude-stdout-2026-12-15/stdout_census.py); CATCALL_ERR = those holding CAT.
 # S2-Rust's driver writes no LANDED line in episode.log: its landings are positional lines in <STATEDIR>/../logs/*landings*.log
-#   (`ep-<id> <task> <arm> <term> <verdict> <metered>`), read for an episode whose episode.log has none.
+#   (`ep-<id> <task> <arm> <term> <verdict> <metered>`), read for an episode whose episode.log has none. A line is taken only if its third
+#   field is an arm id (`a<n>` or `s<n>`, episode_s2.sh's grammar): the Systems pilot's landings put the stage there and are not read.
 # An episode with no session.jsonl is listed with its episode.log's last line and its landing line, if any.
 # --control JSONL: a systems-cell transcript read by the SAME function first and printed as CONTROL (it must show D and/or CAT, or the
 # needles are not reaching anything). A transcript that cannot be parsed is counted and named, never read as zero.
@@ -69,7 +70,7 @@ def landings(sd):
     for lf in sorted(glob.glob(os.path.join(os.path.dirname(sd.rstrip("/")), "logs", "*landings*.log"))):
         for ln in open(lf, encoding="utf-8", errors="replace"):
             f = ln.split()
-            if len(f) >= 4 and f[0].startswith("ep-"): LAND[f[0]] = (f[1], f[2], f[3], ln.strip())
+            if len(f) >= 4 and f[0].startswith("ep-") and re.fullmatch(r"[as][0-9]{1,2}", f[2]): LAND[f[0]] = (f[1], f[2], f[3], ln.strip())
 def ident(epdir):
     p = os.path.join(epdir, "episode.log"); s = ""
     try: s = open(p, encoding="utf-8", errors="replace").read()

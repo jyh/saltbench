@@ -12,4 +12,7 @@ O90-stage1	non-smoke	183	2434	0	0	0	0	359	0
 O90-stage1	smoke	16	34	0	0	0	0	0	0
 outside:systems-pilot	all	112	3436	3	3	0	0	167	0
 outside:systems-pilot	non-smoke	112	3436	3	3	0	0	167	0
+outside:amend16-specimens	all	2	29	0	0	0	0	0	0
+outside:amend16-specimens	non-smoke	2	29	0	0	0	0	0	0
 FOUR POPULATIONS	all	484	6349	0	0	0	0	548	0
+FOUR POPULATIONS	non-smoke	446	6281	0	0	0	0	548	0

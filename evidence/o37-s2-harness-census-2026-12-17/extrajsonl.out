@@ -12,3 +12,5 @@
    copy-of-session: bash_results=2468 D=0 CAT=0 unparsed_lines=0
 == ~/bench-systems/state: episodes with extra jsonl 112; files by class {'copy-of-session': 112}
    copy-of-session: bash_results=3436 D=3 CAT=0 unparsed_lines=0
+== ~/bench-rust/specimen-unauditable: episodes with extra jsonl 2; files by class {'copy-of-session': 2}
+   copy-of-session: bash_results=29 D=0 CAT=0 unparsed_lines=0
