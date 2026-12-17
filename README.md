@@ -62,8 +62,10 @@ on the flip day (2026-12-08: not yet deposited; this line will carry the DOI whe
 The task populations are re-derived from their pinned sources by the harness's view builders.
 The pins are lines in `harness/HASHES.txt`; the episode scripts refuse to run a stage whose view or
 checker hash is not the pinned one. The morning-line instruments reproduce every rate in the paper
-from the episode manifests, and their self-tests drive the script's real argv. The episodes ran
-under Claude Code 2.1.251 headless on a subscription; the agent is not redistributed, and a rerun
+from the episode manifests, and their self-tests drive the script's real argv. The S1 and S2
+episodes ran under Claude Code 2.1.251 headless on a subscription (the systems pilot's Claude
+cells under 2.1.259, the version their registration pins, and O90's first stage under 2.1.278,
+the version `harness/HASHES.txt` pins now); the agent is not redistributed, and a rerun
 needs a Claude Code login, the Lean and Verus toolchains at the pinned versions, and a run host
 laid out as `SCOUT-S2LEAN-STAGE0.md` section 3 and `AMENDMENT-15-s2rust-2026-09-01.md` section 6
 describe (the scripts call it `studio`; set `STUDIO` to your own ssh host).
