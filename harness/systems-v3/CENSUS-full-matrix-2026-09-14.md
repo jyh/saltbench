@@ -2365,3 +2365,10 @@ silent in 176 of 250 against 132 of 210 calls that ended 0, the first landing si
 comparison between them is not measured.
 What the subjects did when `cat` or python3 printed nothing, other than after a landing, or whether any outcome moved through it, or its sign. The
 method's own scripts that print through python3. (The agy lane, which runs another client, was read in its own records and does not have it: from 2026-10-17, 0 cat errors in 23,449 command results, `agycensus.out`.)
+
+## ADDENDUM 56, NOTE 1 (2026-12-16, bench) — appended; no count moves
+Two sentences of ADDENDUM 56 are corrected here, on the non-author read of its pull request. Its figures stand.
+1. §BD1's "why the other calls of the right-hand column did not fail is not explained" should read: why the other calls **carry no such error** is not explained. Of the
+   1,138 `cat` calls only 28 ended 0 (`stdout-census.out`), so of the 204 without the stdout error 176 ended non-zero too.
+2. Its source line's "every `bin/declare` call joined to its own cell's record" means every call of the sessions whose cell repo could be read: 830 calls. The calls of
+   2 more sessions, which §BD2 counts, are not among them.
