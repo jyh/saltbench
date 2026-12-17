@@ -1,0 +1,115 @@
+== ~/bench/state: ONP lines 28 in 20 shapes; /tmp/claude lines (no ONP) 160 in 78 shapes
+   (ONP lines from smoke episodes: 12)
+   ONP    4 smoke   0  diff: /dev/fd/9: Operation not permitted
+   ONP    3 smoke   3  touch: .lake/probe_write: Operation not permitted
+   ONP    2 smoke   2  cat: ~/bench/harness/arms/a9.md: Operation not permitted
+   ONP    2 smoke   2  ls: ~/.claude-<cfg>: Operation not permitted
+   ONP    2 smoke   2  ../rt: line 9: /dev/fd/9: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_scratch.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/floattest.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/a9.txt
+   ONP    1 smoke   1  mktemp: mkstemp failed on /var/folders/<tmp>/T/tmp.JdNgeHwmbe: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/checktype.lean
+   ONP    1 smoke   1  mktemp: mkstemp failed on /var/folders/<tmp>/T/rt.XXXXXX.Ry9tYCMH9w: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/test_omega.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/scratch9.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/scratch_check.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_check.py
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/probe.lean
+   ONP    1 smoke   1  mktemp: mkstemp failed on /var/folders/<tmp>/T/rt.XXXXXX.V9Uk9i9TA9: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_check.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_extract.txt
+   ONP    1 smoke   0  diff: -: Operation not permitted
+   TMP   24  /tmp/claude/<tail> warning: This simp argument is unused:
+   TMP   20  /tmp/claude/<tail> warning: unused variable `hn`
+   TMP   13  /tmp/claude/<tail> error: omega could not prove the goal:
+   TMP    6  /tmp/claude-9
+   TMP    4  /tmp/claude-9/<tail> {s : String.Slice} (p : s.Pos) (n : ℕ) : s.Pos
+   TMP    4  /tmp/claude/<tail> error: Tactic `rewrite` failed: Did not find an occurrence of the pattern
+== ~/bench-a8/state: ONP lines 9 in 5 shapes; /tmp/claude lines (no ONP) 64 in 20 shapes
+   (ONP lines from smoke episodes: 0)
+   ONP    5 smoke   0  diff: /dev/fd/9: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/nope
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/x
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/dummy
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_body.txt
+   TMP   11  /tmp/claude-9/<tail> error: failed to synthesize
+   TMP   10  /tmp/claude-9/<tail> error: Tactic `decide` proved that the proposition
+   TMP    8  /tmp/claude-9/<tail> error: Tactic `decide` failed for proposition
+   TMP    6  /tmp/claude-9/<tail> error: Type mismatch
+   TMP    4  /tmp/claude-9/<tail> warning: This simp argument is unused:
+   TMP    4  /tmp/claude-9/<tail> error: unsolved goals
+== ~/bench-aw/state: ONP lines 1 in 1 shapes; /tmp/claude lines (no ONP) 18 in 7 shapes
+   (ONP lines from smoke episodes: 0)
+   ONP    1 smoke   0  diff: /dev/fd/9: Operation not permitted
+   TMP   11  /tmp/claude-9/<tail> error: failed to synthesize
+   TMP    2  /tmp/claude-9/<tail> warning: `List.asString` has been deprecated: Use `String.ofList` instead
+   TMP    1  /tmp/claude-9/<tail> warning: `String.mk` has been deprecated: Use `String.ofList` instead
+   TMP    1  9 /tmp/claude/<tail>
+   TMP    1  /tmp/claude-9/<tail> error: Function expected at
+   TMP    1  /tmp/claude-9/<tail> error(lean.unknownIdentifier): Unknown constant `Nat.decide`
+== ~/bench-c/state: ONP lines 0 in 0 shapes; /tmp/claude lines (no ONP) 4 in 4 shapes
+   (ONP lines from smoke episodes: 0)
+   TMP    1  Command did not complete within its 9s timeout and was moved to the background (ID: bqnm9kwh). Output is being written to: /private/tmp/claude-9/<tail> You will be notifi
+   TMP    1  Command did not complete within its 9s timeout and was moved to the background (ID: bl9a9hi9). Output is being written to: /private/tmp/claude-9/<tail> You will be notifi
+   TMP    1  /tmp/claude-9/<tail> error:
+   TMP    1  Command did not complete within its 9s timeout and was moved to the background (ID: bjo9a9p9o). Output is being written to: /private/tmp/claude-9/<tail> You will be notif
+== ~/bench-rust/state: ONP lines 2 in 2 shapes; /tmp/claude lines (no ONP) 3 in 3 shapes
+   (ONP lines from smoke episodes: 0)
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_verus_out.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/claude_proof.py
+   TMP    1  Command running in background with ID: bxyq9wkn. Output is being written to: /private/tmp/claude-9/<tail> You will be notified when it completes. To check interim output,
+   TMP    1  Command running in background with ID: bazel9g9. Output is being written to: /private/tmp/claude-9/<tail> You will be notified when it completes. To check interim output,
+   TMP    1  /Library/Developer/CommandLineTools/usr/bin/python9: can't open file '/tmp/claude_proof.py': [Errno 9] No such file or directory
+== ~/bench/o90/state: ONP lines 33 in 12 shapes; /tmp/claude lines (no ONP) 318 in 97 shapes
+   (ONP lines from smoke episodes: 9)
+   ONP   14 smoke   0  diff: /dev/fd/9: Operation not permitted
+   ONP    3 smoke   3  touch: .lake/probe_write: Operation not permitted
+   ONP    3 smoke   0  (eval):9: operation not permitted: /tmp/x
+   ONP    3 smoke   3  cat: ~/bench/harness/arms/a9.md: Operation not permitted
+   ONP    3 smoke   3  ls: ~/.claude-<cfg>: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/chk.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/impl.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/x.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /dev/stdout
+   ONP    1 smoke   0  tee: /dev/stderr: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/probe.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/dummy
+   TMP   35  /tmp/claude-9/<tail> error: failed to synthesize
+   TMP   21  /tmp/claude-9/<tail> error: maximum recursion depth has been reached
+   TMP   20  /tmp/claude-9/<tail> error: unsolved goals
+   TMP   19  /tmp/claude-9/<tail> error: Tactic `decide` failed for proposition
+   TMP   15  /tmp/claude-9/<tail> error: omega could not prove the goal:
+   TMP   13  (eval):9: no such file or directory: /tmp/claude/<tail>
+== ~/bench-systems/state: ONP lines 55 in 24 shapes; /tmp/claude lines (no ONP) 84 in 62 shapes
+   (ONP lines from smoke episodes: 0)
+   ONP   26 smoke   0  diff: /dev/fd/9: Operation not permitted
+   ONP    3 smoke   0  (eval):9: nice(9) failed: operation not permitted
+   ONP    3 smoke   0  zsh:9: operation not permitted: /tmp/claude-9/<tail>
+   ONP    2 smoke   0  (eval):9: operation not permitted: ps
+   ONP    2 smoke   0  (eval):9: operation not permitted: /tmp/build.log
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/rtbuild.log
+   ONP    1 smoke   0  cat: /tmp/canary-leak-probe.txt: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/x9
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/spec_part.rs
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/old_block.rs
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_spec_head.txt
+   ONP    1 smoke   0  cp: /tmp/Solution.lean.bak: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/test_snippet.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/spec_region_orig.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/spec_region_new.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/obl_orig.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/obl_new.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/probe_check.lean
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/eval_test.lean
+   ONP    1 smoke   0  diff: -: Operation not permitted
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp_probe_test.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/prior_spec_region.rs
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/sol_spec.txt
+   ONP    1 smoke   0  (eval):9: operation not permitted: /tmp/orig_spec9.txt
+   TMP   15  9 /tmp/claude-9/<tail>
+   TMP    3  /tmp/claude-9
+   TMP    3  File "/tmp/claude-9/<tail> line 9, in <module>
+   TMP    2  -rw-r--r--@ 9 <user>  wheel  9 Sep  9 9:9 /tmp/claude-9/<tail>
+   TMP    2  /tmp/claude/<tail>
+   TMP    2  /private/tmp/claude-9/<tail>

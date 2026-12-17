@@ -1,0 +1,15 @@
+population	part	episodes	bash_results	D(ADD.55 line)	D_exit1	CAT(ADD.56 line)	sub-agent calls	cat last, to the client	of those, CAT
+S1	all	35	367	0	0	0	0	4	0
+S1	non-smoke	30	362	0	0	0	0	4	0
+S1	smoke	5	5	0	0	0	0	0	0
+S2-Lean	all	230	2990	0	0	0	0	180	0
+S2-Lean	non-smoke	213	2961	0	0	0	0	180	0
+S2-Lean	smoke	17	29	0	0	0	0	0	0
+S2-Rust	all	20	524	0	0	0	0	5	0
+S2-Rust	non-smoke	20	524	0	0	0	0	5	0
+O90-stage1	all	199	2468	0	0	0	0	359	0
+O90-stage1	non-smoke	183	2434	0	0	0	0	359	0
+O90-stage1	smoke	16	34	0	0	0	0	0	0
+outside:systems-pilot	all	112	3436	3	3	0	0	167	0
+outside:systems-pilot	non-smoke	112	3436	3	3	0	0	167	0
+FOUR POPULATIONS	all	484	6349	0	0	0	0	548	0

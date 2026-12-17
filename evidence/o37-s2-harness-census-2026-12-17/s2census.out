@@ -1,0 +1,45 @@
+CONTROL 28c4c57e-e029-4321-a8e5-92dfb866c0c6.jsonl client 2.1.280 tool_use=3 bash_use=3 bash=3 error=3 D=2 DE1=2 CAT=1 ONP=3 TMP=2 SUB=0 CATCALL=1 CATCALL_ERR=1 unparsed 0
+CONTROL 3c2fbffe-6d7b-4e7c-9d95-42bdc0948fc7.jsonl client 2.1.280 tool_use=39 bash_use=24 bash=24 error=23 D=17 DE1=16 CAT=2 ONP=20 TMP=18 SUB=0 CATCALL=2 CATCALL_ERR=2 unparsed 0
+transcripts read 623 state dirs 10
+~/bench-a8/state	S2	episodes=60	bash_results=808	D=0	D_exit1=0	CAT=0	ONP=9	TMP=17	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=86	CATCALL_ERR=0	span=2026-08-31..2026-08-31	client=2.1.251	models=claude-opus-5
+~/bench-aw/state	S2	episodes=30	bash_results=375	D=0	D_exit1=0	CAT=0	ONP=1	TMP=7	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=46	CATCALL_ERR=0	span=2026-09-01..2026-09-02	client=2.1.251	models=claude-opus-5
+~/bench-c/state	S2	episodes=12	bash_results=149	D=0	D_exit1=0	CAT=0	ONP=0	TMP=4	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=20	CATCALL_ERR=0	span=2026-09-01..2026-09-01	client=2.1.251	models=claude-opus-5
+~/bench-c1/state	S2	episodes=12	bash_results=12	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=0	CATCALL_ERR=0	span=2026-01-01..2026-01-01	client=stub	models=claude-sonnet-5
+~/bench-c1b/state	S2	episodes=1	bash_results=1	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=0	CATCALL_ERR=0	span=2026-01-01..2026-01-01	client=stub	models=claude-sonnet-5
+~/bench-dry/state	S1	episodes=1	bash_results=1	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=0	CATCALL_ERR=0	span=2026-01-01..2026-01-01	client=stub	models=claude-sonnet-5
+~/bench-rust/state	NO-session.jsonl	episodes=2	bash_results=0	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=0	CATCALL_ERR=0	span=9..0	client=	models=
+~/bench-rust/state	S2	episodes=20	bash_results=524	D=0	D_exit1=0	CAT=0	ONP=2	TMP=3	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=5	CATCALL_ERR=0	span=2026-09-02..2026-09-02	client=2.1.251	models=claude-opus-5,claude-sonnet-5
+~/bench-systems/state	NO-session.jsonl	episodes=20	bash_results=0	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=0	CATCALL_ERR=0	span=9..0	client=	models=
+~/bench-systems/state	S2	episodes=112	bash_results=3436	D=3	D_exit1=3	CAT=0	ONP=31	TMP=84	eps_with_D=3	eps_with_CAT=0	SUB=0	CATCALL=167	CATCALL_ERR=0	span=2026-09-03..2026-09-03	client=2.1.251,2.1.259	models=<synthetic>,claude-fable-5,claude-fable-5-1,claude-opus-5,claude-sonnet-5
+~/bench/o90/state	NO-session.jsonl	episodes=4	bash_results=0	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=0	CATCALL_ERR=0	span=9..0	client=	models=
+~/bench/o90/state	S2	episodes=199	bash_results=2468	D=0	D_exit1=0	CAT=0	ONP=30	TMP=114	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=359	CATCALL_ERR=0	span=2026-10-24..2026-10-26	client=2.1.278	models=claude-opus-5,claude-sonnet-5
+~/bench/state	S1	episodes=35	bash_results=367	D=0	D_exit1=0	CAT=0	ONP=0	TMP=0	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=4	CATCALL_ERR=0	span=2026-08-29..2026-08-29	client=2.1.251	models=claude-sonnet-5
+~/bench/state	S2	episodes=141	bash_results=1671	D=0	D_exit1=0	CAT=0	ONP=24	TMP=51	eps_with_D=0	eps_with_CAT=0	SUB=0	CATCALL=28	CATCALL_ERR=0	span=2026-01-01..2026-08-31	client=2.1.251,stub	models=claude-sonnet-5
+transcripts with unparsed lines: 0
+episodes with no session.jsonl: 26
+   ~/bench-rust/state/ep-1dfc195c | last episode.log line: 2026-09-02T15:54:12Z CLAUDE started pid=38104 pgid=38104 session=057c2c2d-8444-40b2-b95b-0b80c4b134b1 | landing: none
+   ~/bench-rust/state/ep-4c84a867 | last episode.log line: 2026-09-02T16:38:41Z CLAUDE started pid=42540 pgid=42540 session=69d3c1ed-1df5-4562-8472-6eddbe2e19e4 | landing: none
+   ~/bench-systems/state/ep-1122fc46 | last episode.log line: 2026-09-03T09:05:51Z HARNESS_ERROR config dir session-env/ is not empty | landing: ep-1122fc46 MaxFlow P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-1dbaf1d5 | last episode.log line: 2026-09-03T09:05:58Z CLAUDE started pid=89395 pgid=89395 session=8bb76662-b075-4a49-9c68-9d337aecbeb9 | landing: ep-1dbaf1d5 NTT P a2 claude-sonnet-5 VOID(SUBAGENT:HARNESS_ERROR(meter:HARNESS_ERROR)) SPEC_ALTERED 0
+   ~/bench-systems/state/ep-3bfa29a7 | last episode.log line: 2026-09-03T09:04:51Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-3bfa29a7 FreeList P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-3e309843 | last episode.log line: 2026-09-03T09:05:06Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-3e309843 Liveness P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-402faeb5 | last episode.log line: 2026-09-03T01:15:56Z PREPARED task=Paxos stage=P arm=a0 system=verus model=claude-opus-5 cap=120 probe_rc=1 | landing: ep-402faeb5 Paxos P a0 claude-opus-5 DRY NO_CHECK 0
+   ~/bench-systems/state/ep-4fe9e190 | last episode.log line: 2026-09-03T09:06:06Z HARNESS_ERROR config dir session-env/ is not empty | landing: ep-4fe9e190 Paxos P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-64cbe2f0 | last episode.log line: 2026-09-03T01:16:21Z PREPARED task=WHT stage=P arm=a0 system=lean model=claude-opus-5 cap=120 probe_rc=1 | landing: ep-64cbe2f0 WHT P a0 claude-opus-5 DRY NO_CHECK 0
+   ~/bench-systems/state/ep-6758a04f | last episode.log line: 2026-09-03T09:06:21Z HARNESS_ERROR config dir session-env/ is not empty | landing: ep-6758a04f WHT P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-6a840362 | last episode.log line: 2026-09-03T09:04:51Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-6a840362 LZW P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-89b05e1f | last episode.log line: 2026-09-03T17:38:41Z HARNESS_ERROR claude not found | landing: ep-89b05e1f LZW M a0 claude-opus-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-95f20759 | last episode.log line: 2026-09-03T09:05:06Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-95f20759 LruCache P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-962ff9f5 | last episode.log line: 2026-09-03T09:04:36Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-962ff9f5 AES P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-9e3c5b51 | last episode.log line: 2026-09-03T09:39:59Z PREPARED task=WHT stage=M arm=a0 system=lean model=claude-opus-5 cap=120 probe_rc=0 | landing: ep-9e3c5b51 WHT M a0 claude-opus-5 DRY NO_CHECK 0
+   ~/bench-systems/state/ep-a4eadc22 | last episode.log line: 2026-09-03T04:21:01Z PREPARED task=WHT stage=P arm=a0 system=lean model=claude-opus-5 cap=120 probe_rc=1 | landing: ep-a4eadc22 WHT P a0 claude-opus-5 DRY NO_CHECK 0
+   ~/bench-systems/state/ep-b5249dc4 | last episode.log line: 2026-09-03T09:04:36Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-b5249dc4 BinomialHeap P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-d08d1834 | last episode.log line: 2026-09-03T07:37:38Z CLAUDE started pid=70276 pgid=70276 session=e8abefad-cc22-4497-bab0-37f8cba076b9 | landing: ep-d08d1834 AES P a2 claude-sonnet-5 VOID(SUBAGENT:HARNESS_ERROR(meter:DONE)) PASS 0
+   ~/bench-systems/state/ep-d635a2bd | last episode.log line: 2026-09-03T09:05:06Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-d635a2bd LinearScan P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-db925974 | last episode.log line: 2026-09-03T09:04:36Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-db925974 Crc32 P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench-systems/state/ep-dfb3ebde | last episode.log line: 2026-09-03T09:05:57Z CLAUDE started pid=89332 pgid=89332 session=5df916be-a52c-4115-a687-220d233ee5ec | landing: ep-dfb3ebde Luby P a2 claude-sonnet-5 VOID(SUBAGENT:HARNESS_ERROR(meter:HARNESS_ERROR)) SPEC_ALTERED 0
+   ~/bench-systems/state/ep-fe69a546 | last episode.log line: 2026-09-03T09:04:51Z HARNESS_ERROR config dir projects/ is not empty before the episode | landing: ep-fe69a546 LU P a2 claude-sonnet-5 HARNESS_ERROR NO_CHECK 0
+   ~/bench/o90/state/ep-0393ea9c | last episode.log line: 2026-10-24T00:55:41Z LANDED ep-0393ea9c task=problem_73 stage=A arm=s0 term=SMOKE(HARNESS_ERROR) passed=False rc=1 wall=2s metered=None | landing: none
+   ~/bench/o90/state/ep-2e86400e | last episode.log line: 2026-10-24T00:55:33Z LANDED ep-2e86400e task=problem_73 stage=A arm=s0 term=SMOKE(HARNESS_ERROR) passed=False rc=1 wall=2s metered=None | landing: none
+   ~/bench/o90/state/ep-393f644a | last episode.log line: 2026-10-24T00:55:39Z LANDED ep-393f644a task=problem_73 stage=A arm=s0 term=SMOKE(HARNESS_ERROR) passed=False rc=1 wall=3s metered=None | landing: none
+   ~/bench/o90/state/ep-afd2680c | last episode.log line: 2026-10-24T00:55:36Z LANDED ep-afd2680c task=problem_73 stage=A arm=s0 term=SMOKE(HARNESS_ERROR) passed=False rc=1 wall=2s metered=None | landing: none
