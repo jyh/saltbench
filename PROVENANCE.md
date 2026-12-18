@@ -80,7 +80,7 @@ the gap.
 | lynette | from `microsoft/verus-proof-synthesis` at the pin above | MIT |
 | swebench | 4.1.0 | MIT |
 | Claude Code | headless, the agent under test: 2.1.251 for the S1 and S2 episodes (models `claude-sonnet-5`, `claude-opus-5`), 2.1.259 for the systems pilot's Claude cells (the version `harness/systems-v3/PREREGISTRATION-matrix-opus-1-2026-09-08.md` section 11 pins; the same two models, the model column of `evidence/o37-claude-exitcode-2026-12-15/exitcode-join.tsv`), 2.1.259 or 2.1.280 for the later systems blocks (per transcript: the client column of `evidence/o37-claude-exitcode-2026-12-15/census-exitcode.tsv`; the effort-matrix cells' head models are `claude-fable-5-1` and `claude-opus-5-5`, `harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md`), 2.1.278 for O90's first stage (`AMENDMENT-O90-stage1-2026-10-23.md` section 8; `HASHES.txt` `claude-version`; model `claude-opus-5`, the same amendment's `M_AMEND`) | proprietary; not redistributed. Transcripts of its runs are the campaign's data (section 3) |
-| Antigravity CLI (`agy`) | headless, the Gemini lane's agent under test (row added 2026-12-18). The client updates itself, so its version moved between blocks and inside some. The records name it for these blocks: 1.3.5 to 1.4.5 for ZF when its versions were read (`harness/systems-v3/AMENDMENT-ZF-gemini4-argon-2026-10-13.md` section A8.6, with a sha per version; section G4 of the same file says the earlier levels ran on older ones); 1.5.9 for WA (`harness/systems-v3/AMENDMENT-O37-wht-ntt-greenfield-agy-2026-11-13.md`); 1.5.10, then 1.5.11, for TA (`harness/systems-v3/AMENDMENT-O37-statement-six-agy-2026-11-17.md` addendum 6); 1.5.11 for NCA (`harness/systems-v3/AMENDMENT-O37-blockNCA-specchange-agy-2026-11-23.md`), TWA (`harness/systems-v3/AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md`) and NCN (`harness/systems-v3/AMENDMENT-O109-neon-arm-agy-2026-11-30.md`). Models requested: `gemini-3.1-pro-high`, `gemini-3.8-flash-high`, `gemini-4-argon-high`, `gemini-4-neon-high` | proprietary; not redistributed. Terms: section 3, item 1 |
+| Antigravity CLI (`agy`) | headless, the Gemini lane's agent under test (row added 2026-12-18). The client updates itself, so there is no one version: cells of record ran on several, and a block's result file or amendment names them. ZF: 1.3.5 to 1.4.5 for the legs before Z240; by that leg the installed client was 1.4.6 (`harness/systems-v3/AMENDMENT-ZF-gemini4-argon-2026-10-13.md` section A8.6, with a sha per version; section G4 of the same file says the earlier levels ran on older ones). WA: 1.5.9 (`harness/systems-v3/AMENDMENT-O37-wht-ntt-greenfield-agy-2026-11-13.md`). TA: 1.5.10, then 1.5.11, with 1.5.12 for one Flash cell (`harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md` section 1, item 2). TWA and NCN: 1.5.11 (`harness/systems-v3/AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md`; `harness/systems-v3/AMENDMENT-O109-neon-arm-agy-2026-11-30.md`). NCA and WCA: 1.5.11 for the second phase (two NCA argon cells unread). Their first phase ran on an older client in 34 of NCA's 36 Flash cells and in all 24 of WCA's, given by hash on the `clients` line of each block's result file (`harness/systems-v3/RESULT-gemini-blockNCA-flash-2026-11-28.md` and its three siblings). Models requested: `gemini-3.1-pro-high`, `gemini-3.8-flash-high`, `gemini-4-argon-high`, `gemini-4-neon-high` | proprietary; not redistributed. Terms: section 3, item 1 |
 
 ## 3. Model outputs and run records
 
@@ -109,10 +109,13 @@ the asset still needs before that day. Two notes travel with them:
    section (j)).
 
    **The Gemini lane** (added 2026-12-18). Its agent is Google's Antigravity CLI. On 2026-12-17 the repository owner
-   confirmed two things: that the pilot's Gemini cells ran on the owner's own Google AI Ultra account, a consumer
-   subscription; and the reading below, which was checked against the published documents on 2026-12-14. The
-   Antigravity terms carry no date and are revised in place, so the copies nearest the lane's runs are cited from
-   the Internet Archive.
+   confirmed that the pilot's Gemini cells ran on the owner's own Google AI Ultra account, a consumer subscription,
+   and confirmed this reading of Google's terms in three points: Google does not claim ownership of what the service
+   generates; nothing in the terms forbids publishing it; and the rule against developing models with it covers any
+   model. The rest of this paragraph is this campaign's reading of the documents as published on 2026-12-14. The
+   confirmation names the pilot's cells; this file states no account for the lane's later blocks. The Antigravity
+   terms carry no date and are revised in place, so the copies nearest the lane's runs are cited from the Internet
+   Archive.
    - Google's **Terms of Service, effective 2026-07-30**, in force for the whole lane (its RESULT files are dated
      2026-09-10 to 2026-12-03): "Some of our services allow you to generate original content. Google won't claim
      ownership over that content." Nothing in the document forbids publishing it. Two of its conduct rules bear on
@@ -124,11 +127,13 @@ the asset still needs before that day. Two notes travel with them:
      and 2026-11-20, and the live page on 2026-12-14) list the Terms of Service first among the documents that govern
      use, and say nothing of who owns an output or whether it may be published. One of their clauses reaches a model's
      output by way of another document: a third-party model selected "as your main agent model" brings its own terms. Every `.tsv` table in this repository that
-     names the model a Gemini-lane cell requested names a Gemini model. In four cells of block TA the client itself added
-     sub-agent workers on Claude models (`harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md`, the "swarm workers
-     added" line); Anthropic's **Commercial Terms of Service, effective 2025-06-17**, which the Antigravity terms name
-     for Claude models, assign Outputs to the customer, and their restriction on training competing models binds the
-     customer, not a recipient.
+     names the model a Gemini-lane cell requested names a Gemini model. In four cells of block TA the Gemini
+     subject used the client's `swarm` tool to add sub-agent workers on Claude models
+     (`harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md` section 1, item 4). The clause speaks of a *main* agent
+     model, and no document read here states terms for such workers. For Anthropic models the clause names Anthropic's
+     **Commercial Terms of Service, effective 2025-06-17**, so they were read in case they apply: subject to the
+     customer's compliance, they assign to the customer Anthropic's interest, if any, in the Outputs, and their use
+     restrictions bind the customer, not a recipient. They also say that services under them are not for consumer use.
    Consequence for the licence: the Gemini lane's records carry `LICENSE-DATA` (CC BY 4.0) as this campaign's own
    measurements when the asset is deposited, with no further provider-imposed condition on the recipient. Google
    disclaims ownership and does not assign it, so the licence grants the rights this campaign holds, whatever they
@@ -139,7 +144,8 @@ the asset still needs before that day. Two notes travel with them:
    file carries an S1 issue text (added 2026-11-29). They also carry
    absolute paths of the machines the episodes ran on (`/Users/jyh/...`). Those paths identify a
    machine layout, not a private record; they are kept, because rewriting a transcript is an edit
-   to a measurement. Zero secrets and zero fleet or seat content were found (item (d)).
+   to a measurement. Zero secrets and zero fleet or seat content were found
+   in S1's `runs/` (item (d)); the other records have not been scanned (section 4; scope added 2026-12-18).
 
 ## 4. What is NOT in this repository, and where it is
 
