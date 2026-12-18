@@ -180,6 +180,13 @@ the asset still needs before that day. Two notes travel with them:
   `~/bench-rust/specimen-unauditable/` holds the two S2-Rust episodes that passed blind and the one
   that could not be audited; they are kept deliberately as specimens, are counted in no rate, and
   ship LABELLED if the asset ships.
+
+  **What the inventory does not cover** (added 2026-12-18). It is dated 2026-09-02 and predates the systems pilot. The
+  conversation records of the pilot's two lanes, Claude and Gemini, are not in it and not in this repository. They
+  join the asset only after an inventory of their own and the scrub above. That scrub has one more duty than paths
+  and identifiers: a client can write its own text into a record (a system prompt, tool definitions, fixed
+  messages). That text is the provider's and not a model output, so the terms readings of section 3 do not cover
+  publishing it, and the scrub must remove it.
 - The refuter reports and the commissions this record cites by role ("the fleet's wave commission",
   "the refuter report of 2026-08-29", "the bench seat's boot brief") live in the private record and
   are not published. They were cited by path until 2026-09-02; PUBLISH-CHECKLIST.md section (f)
