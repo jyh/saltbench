@@ -93,7 +93,7 @@ its DOI is assigned at release (Zenodo) and recorded here on the flip day (2026-
 deposited; this line will carry the DOI when it is), and section 4 states what
 the asset still needs before that day. Two notes travel with them:
 
-1. Provider terms. The agent is Claude Code on a consumer subscription. The reading below was
+1. Provider terms. The Claude cells' agent is Claude Code on a consumer subscription. The reading below was
    checked against the published documents on 2026-09-02 and CONFIRMED by the repository owner the
    same day; both documents are cited at the version read, because both are revised in place.
    - Anthropic's **Consumer Terms of Service, effective 2025-10-08**, section 4 ("Inputs and
@@ -104,7 +104,34 @@ the asset still needs before that day. Two notes travel with them:
      published bytes, so it is not a condition this repository can or does impose on a downloader.
    Consequence for the licence: the transcripts are released under `LICENSE-DATA` (CC BY 4.0) as
    this campaign's own measurements, with no further provider-imposed condition on the recipient.
-   Recorded in `PUBLISH-CHECKLIST.md` item (d) and section (j).
+   Recorded in `PUBLISH-CHECKLIST.md` item (d) and section (k), ruling 2 (corrected 2026-12-18: this line said
+   section (j)).
+
+   **The Gemini lane** (added 2026-12-18). Its agent is Google's Antigravity CLI. On 2026-12-17 the repository owner
+   confirmed two things: that the pilot's Gemini cells ran on the owner's own Google AI Ultra account, a consumer
+   subscription; and the reading below, which was checked against the published documents on 2026-12-14. The
+   Antigravity terms carry no date and are revised in place, so the copies nearest the lane's runs are cited from
+   the Internet Archive.
+   - Google's **Terms of Service, effective 2026-07-30**, in force for the whole lane (its RESULT files are dated
+     2026-09-10 to 2026-12-03): "Some of our services allow you to generate original content. Google won't claim
+     ownership over that content." Nothing in the document forbids publishing it. Two of its conduct rules bear on
+     model output, and both bind *the user*, that is this campaign: not "using AI-generated content from our services
+     to develop machine learning models or related AI technology" (any model, where Anthropic's rule names competing
+     ones), and not "misleading others into thinking that generative AI content was created by a human". Neither
+     travels with the published bytes.
+   - The **Google Antigravity Additional Terms of Service** (the Internet Archive's captures of 2026-09-11, 2026-10-15
+     and 2026-11-20, and the live page on 2026-12-14) list the Terms of Service first among the documents that govern
+     use, and say nothing of who owns an output or whether it may be published. One of their clauses reaches a model's
+     output by way of another document: a third-party model selected "as your main agent model" brings its own terms. Every `.tsv` table in this repository that
+     names the model a Gemini-lane cell requested names a Gemini model. In four cells of block TA the client itself added
+     sub-agent workers on Claude models (`harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md`, the "swarm workers
+     added" line); Anthropic's **Commercial Terms of Service, effective 2025-06-17**, which the Antigravity terms name
+     for Claude models, assign Outputs to the customer, and their restriction on training competing models binds the
+     customer, not a recipient.
+   Consequence for the licence: the Gemini lane's records carry `LICENSE-DATA` (CC BY 4.0) as this campaign's own
+   measurements when the asset is deposited, with no further provider-imposed condition on the recipient. Google
+   disclaims ownership and does not assign it, so the licence grants the rights this campaign holds, whatever they
+   are. This is a reading of the documents' words, not legal advice.
 2. Content of the transcripts. The transcripts quote task text (issue text, Lean and Rust source
    from the populations above, under those licences) and agent-written code. None of them is in
    this repository's tree: they are the separate run-record asset of section 4, and no tracked
