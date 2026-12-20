@@ -112,7 +112,9 @@ jobs:
             #   own commits, scanned when they landed, and this delta gate re-flagged lines the mainline's ratchets accept (1,132
             #   commits, three accepted October lines). When the merge-base with origin/$DEF is NOT under the before-sha, this push
             #   brought the mainline in, and what is new is what the branch adds over it. Driven: scripts/push_range_test.py.
-            if MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+            #   row 289 (kent's read of #532): the REMOTE-TRACKING ref by its full name. "origin/$DEF" is outranked by a tag or local head
+            #   of that name, and a tag on the push's first new commit then hid it from this gate (push_range_test.py).
+            if MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ] \
                && ! git merge-base --is-ancestor "$MB" "$BEFORE" 2>/dev/null; then
               RANGE="$MB..HEAD"
@@ -228,7 +230,9 @@ jobs:
             #   own commits, scanned when they landed, and this delta gate re-flagged lines the mainline's ratchets accept (1,132
             #   commits, three accepted October lines). When the merge-base with origin/$DEF is NOT under the before-sha, this push
             #   brought the mainline in, and what is new is what the branch adds over it. Driven: scripts/push_range_test.py.
-            if MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+            #   row 289 (kent's read of #532): the REMOTE-TRACKING ref by its full name. "origin/$DEF" is outranked by a tag or local head
+            #   of that name, and a tag on the push's first new commit then hid it from this gate (push_range_test.py).
+            if MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ] \
                && ! git merge-base --is-ancestor "$MB" "$BEFORE" 2>/dev/null; then
               RANGE="$MB..HEAD"
