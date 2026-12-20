@@ -122,7 +122,9 @@ jobs:
             else
               echo "push delta: $RANGE"
             fi
-          elif MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+          # row 289 F1 (kent's read of #533): this arm (a before-sha that is zeros, unreachable, or empty on a pull_request run) names
+          #   the remote-tracking ref in full too; "origin/$DEF" let a tag or local head of that name choose the merge-base here.
+          elif MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ]; then
             RANGE="$MB..HEAD"
             echo "before-sha absent or unreachable: merge-base with origin/$DEF -> $RANGE"
@@ -193,7 +195,8 @@ jobs:
       - name: prove the pre-push hook (red arms before green, on a scratch bare remote)
         run: sh .githooks/prove_pre_push.sh
       # The range the two "scan the pushed delta" steps compute, driven on scratch repos from those steps' own bytes (row 280):
-      #   nine push shapes, among them an old branch that merges the default branch in, and the two steps must agree.
+      #   every push shape in its case list, among them an old branch that merges the default branch in and a ref NAMED origin/main
+      #   that must not choose the range, and the two steps must agree.
       - name: drive the pushed-delta range (scripts/push_range_test.py)
         run: python scripts/push_range_test.py
       - name: scan the pushed delta
@@ -240,7 +243,9 @@ jobs:
             else
               echo "push delta: $RANGE"
             fi
-          elif MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+          # row 289 F1 (kent's read of #533): this arm (a before-sha that is zeros, unreachable, or empty on a pull_request run) names
+          #   the remote-tracking ref in full too; "origin/$DEF" let a tag or local head of that name choose the merge-base here.
+          elif MB=$(git merge-base "refs/remotes/origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ]; then
             RANGE="$MB..HEAD"
             echo "new branch: merge-base with origin/$DEF -> $RANGE"

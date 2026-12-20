@@ -25,6 +25,8 @@ no merge-base, no parent), so `exit 1` made `true` survived; the root-commit cas
 survived because this clone's reflog of refs/remotes/origin/main held every commit it ever pointed at; a runner's checkout fetches that
 ref once, so its reflog holds the tip only (inferred from actions/checkout's init-then-fetch, not read on a runner), and there
 --fork-point finds no fork point for a branch cut before the tip. The fixture now re-fetches that ref to the same state and checks it.
+On the FIRST arm --fork-point still passed every case, because each merge-in case merged main's current tip; the last phase moves main on
+after the merge (m1 <- m2 before the run), where the merge-base is m1, not the tip, and only that case tells the two apart.
 
 Not driven, declared: a push that merges main in AND adds a branch commit in the same push; a merge of a sibling branch that had merged
 main (his note 3 on #532); a branch fast-forwarded to the main tip, which re-scans mainline commits; refs/remotes/origin/<default>
@@ -136,7 +138,8 @@ def main():
             ("⭐ F2 a root commit with no common history (the fail-closed arm)", R0, Z, "-", None),
         ]
         fails = 0
-        for label, head, before, want, decoy in cases:
+
+        def run(label, head, before, want, decoy):
             git(w, "checkout", "-q", "--detach", head)
             if decoy: git(w, decoy[0], "origin/main", decoy[1])
             got = []
@@ -151,22 +154,42 @@ def main():
             if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", "origin/main")
             want_s = "rc1:-" if want == "-" else f"rc0:{want}"
             ok = all(g == want_s for g in got)
-            fails += not ok
             print(f"  {'PASS' if ok else 'FAIL'} {label}: want [{want_s}] got {got}")
-        # row 289: the fixture's own control, so the "no local main" premise cannot silently lapse
-        heads = git(w, "for-each-ref", "--format=%(refname)", "refs/heads/main"); rmain = git(w, "for-each-ref", "--format=%(refname)", "refs/remotes/origin/main")
-        rlog = git(w, "reflog", "show", "--format=%H", "refs/remotes/origin/main").split()
-        decoys = git(w, "for-each-ref", "--format=%(refname)", "refs/tags/origin", "refs/heads/origin")
-        fx = heads == "" and rmain == "refs/remotes/origin/main" and rlog == [m1] and decoys == ""
-        print(f"  {'PASS' if fx else 'FAIL'} the clone holds no local main, holds refs/remotes/origin/main with one reflog entry (its tip), "
-              f"and no decoy is left ([{heads}] [{rmain}] reflog {len(rlog)} {'tip' if rlog == [m1] else rlog} decoys [{decoys}])")
-        fails += not fx
+            return not ok
+
+        def fixture(tip, phase):
+            """The premise every case above stands on, checked, so it cannot silently lapse (row 289)."""
+            heads = git(w, "for-each-ref", "--format=%(refname)", "refs/heads/main"); rmain = git(w, "for-each-ref", "--format=%(refname)", "refs/remotes/origin/main")
+            rlog = git(w, "reflog", "show", "--format=%H", "refs/remotes/origin/main").split()
+            decoys = git(w, "for-each-ref", "--format=%(refname)", "refs/tags/origin", "refs/heads/origin")
+            fx = heads == "" and rmain == "refs/remotes/origin/main" and rlog == [tip] and decoys == ""
+            print(f"  {'PASS' if fx else 'FAIL'} ({phase}) the clone holds no local main, holds refs/remotes/origin/main with one reflog entry "
+                  f"(its tip), and no decoy is left ([{heads}] [{rmain}] reflog {len(rlog)} {'tip' if rlog == [tip] else rlog} decoys [{decoys}])")
+            return not fx
+
+        for c in cases:
+            fails += run(*c)
+        fails += fixture(m1, "main at m1")
+        # row 289: MAIN MOVES ON after the branch merged it (m1 <- m2 lands before the push's run), so the merged commit is no longer
+        # the tip. The first arm's merge-base is still m1; `merge-base --fork-point` finds none there (m1 is not in a one-fetch
+        # reflog) and the range fell back to BEFORE..HEAD, the mainline again: the shape that tells the two apart on the first arm.
+        git(w, "checkout", "-q", "--detach", m1); m2 = commit(w, "m2", "main.txt", "mainline moves on")
+        git(w, "push", "-q", "origin", f"{m2}:refs/heads/main")
+        git(w, "update-ref", "-d", "refs/remotes/origin/main"); git(w, "fetch", "-q", "origin")
+        moved = [
+            ("⭐ a push that merges the mainline in, main moved on before the run (row 289)", M, f2, f"{m1}..HEAD", None),
+            ("the push after that merge, main moved on (control)", f3, M, f"{M}..HEAD", None),
+            ("a new branch, main moved on (control)", f2, Z, f"{c1}..HEAD", None),
+        ]
+        for c in moved:
+            fails += run(*c)
+        fails += fixture(m2, "main moved to m2")
         # positive control of the extraction: the blocks are the workflow's bytes, and they call the scanners
         needle = '--range "$RANGE"'
         passes_range = all(needle in b for b in bs)
         print(f"  {'PASS' if passes_range else 'FAIL'} the extracted blocks pass $RANGE to a scanner ({len(bs)} blocks)")
         fails += not passes_range
-        print(f"push_range_test: {len(cases) + 2 - fails} passed, {fails} failed")
+        print(f"push_range_test: {len(cases) + len(moved) + 3 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
