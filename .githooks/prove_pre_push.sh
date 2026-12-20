@@ -736,6 +736,49 @@ expect_out red-23d-decoy "private-record path"
 git -C "$W" tag -d origin/main >/dev/null
 git -C "$W" checkout -q main
 
+# ── ARM 24 ── row 300 (kent's LOW on #534): the fallback loop's SECOND name, refs/remotes/origin/master, which no arm drove
+#   (dropping it left every arm green). A remote whose default branch is master: the clone has no origin/HEAD and no
+#   refs/remotes/origin/main, so default_remote_branch must reach refs/remotes/origin/master. Without it a new branch takes the
+#   parent-of-oldest arm (24-new's log line) and a merge-in push scans the mainline's residue (24-merge-in refused).
+#   ⛔ git 2.48's fetch CREATES refs/remotes/origin/HEAD once the remote's HEAD resolves (remote.<name>.followRemoteHEAD, default
+#   "create"; this sandbox's bare remote's HEAD is master), and the hook then takes master by its symref arm and never reaches the loop:
+#   the first build of this arm passed with master dropped from the loop (measured). So origin/HEAD is removed after every fetch
+#   here and its absence asserted before each push, then put back as it was.
+nohead24() {
+  git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD 2>/dev/null
+  git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD >/dev/null 2>&1 && bad "ARM 24 fixture: origin/HEAD is still set, so the loop is not reached"
+  return 0
+}
+note "ARM 24  a master-default remote: a new branch, then a merge-in  expect 0"
+SAVEDHEADMM=$(git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null) || SAVEDHEADMM=
+SAVEDMM=$(git -C "$W" rev-parse refs/remotes/origin/main)
+git -C "$W" push -q --no-verify origin main:master 2>/dev/null || bad "ARM 24 fixture: master did not reach the remote"
+git -C "$W" fetch -q origin master:refs/remotes/origin/master
+git -C "$W" update-ref -d refs/remotes/origin/main
+git -C "$W" checkout -q -b oldmm refs/remotes/origin/master
+commit_file featmm.txt "nothing wrong with this line" "oldmm: the branch's first commit"
+nohead24
+run_push 0 green-24-new origin oldmm
+expect_out green-24-new "merge-base with refs/remotes/origin/master"
+git -C "$W" checkout -q -b mastermm refs/remotes/origin/master
+commit_file residuemm.txt "the record is at $PRIVATE_PATH" "master: a line the mainline carries as residue"
+git -C "$W" push -q --no-verify origin mastermm:master 2>/dev/null || bad "ARM 24 fixture: master's residue commit did not reach the remote"
+git -C "$W" fetch -q origin master:refs/remotes/origin/master
+git -C "$W" checkout -q oldmm
+git -C "$W" merge -q --no-edit refs/remotes/origin/master
+nohead24
+run_push 0 green-24-merge-in origin oldmm
+expect_out green-24-merge-in "brought refs/remotes/origin/master in"
+git -C "$W" checkout -q main
+git -C "$W" branch -q -D oldmm mastermm
+git -C "$W" push -q --no-verify origin :master :oldmm 2>/dev/null
+git -C "$W" update-ref -d refs/remotes/origin/master
+git -C "$W" update-ref refs/remotes/origin/main "$SAVEDMM"
+nohead24
+[ -n "$SAVEDHEADMM" ] && git -C "$W" symbolic-ref refs/remotes/origin/HEAD "$SAVEDHEADMM"
+[ -z "$(git -C "$W" for-each-ref refs/remotes/origin/master)" ] && [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$SAVEDMM" ] \
+  || bad "ARM 24: the sandbox was not restored (refs/remotes/origin/main back, master gone)"
+
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
   || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
