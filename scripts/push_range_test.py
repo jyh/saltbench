@@ -31,7 +31,8 @@ after the merge (m1 <- m2 before the run), where the merge-base is m1, not the t
 Not driven, declared: a push that merges main in AND adds a branch commit in the same push; a merge of a sibling branch that had merged
 main (his note 3 on #532); a branch fast-forwarded to the main tip, which re-scans mainline commits; refs/remotes/origin/<default>
 absent on the runner, where the step takes BEFORE..HEAD with its ordinary log line (his note 4; the real actions/checkout ref state is
-not driven by anyone); the prose-lean job's `--base origin/<base_ref>` (scrub.yml, the same name shape, outside these two steps).
+not driven by anyone). ROW 292 (kent's F4): the prose-lean job's `--base`, the same name shape, is now driven below on the PR-shaped
+merge with each decoy, and passes refs/remotes/origin/<base_ref>.
 
 usage: python3 scripts/push_range_test.py [workflow]   (rc 0 all pass, 1 a case failed, 2 the blocks could not be found)
 """
@@ -40,12 +41,12 @@ import os, re, shutil, subprocess, sys, tempfile
 WF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "scrub.yml")
 
 
-def blocks(path):
-    """The literal run blocks of the steps named 'scan the pushed delta', dedented, in file order."""
+def blocks(path, step="scan the pushed delta"):
+    """The literal run blocks of the steps named STEP, dedented, in file order."""
     lines = open(path, encoding="utf-8").read().split("\n")
     out = []
     for i, l in enumerate(lines):
-        if l.strip() == "- name: scan the pushed delta":
+        if l.strip() == f"- name: {step}":
             ind = len(l) - len(l.lstrip())
             j = i + 1
             while j < len(lines) and not lines[j].strip().startswith("run: |"):
@@ -56,8 +57,12 @@ def blocks(path):
                 body.append(lines[k]); k += 1
             bi = min(len(b) - len(b.lstrip()) for b in body if b.strip())
             text = "\n".join(b[bi:] if b.strip() else "" for b in body)
-            out.append(text.replace("${{ github.event.repository.default_branch }}", "main"))
+            out.append(text.replace("${{ github.event.repository.default_branch }}", "main")
+                       .replace("${{ github.event_name }}", "pull_request").replace("${{ github.base_ref }}", "main"))
     return out
+
+
+PROSE_STEP = "every prose claim about a machine-checked result is read against its Lean statement"
 
 
 def git(cwd, *a, env=None, inp=None):
@@ -83,9 +88,10 @@ def main():
                GIT_CEILING_DIRECTORIES=td)
     os.environ.update({k: v for k, v in env.items() if k.startswith("GIT_")})
     stub = os.path.join(td, "bin"); os.makedirs(stub)
-    with open(os.path.join(stub, "python"), "w") as f:
-        f.write('#!/bin/bash\nprintf "%s\\n" "$*" >> "$PYLOG"\nexit 0\n')
-    os.chmod(os.path.join(stub, "python"), 0o755)
+    for py in ("python", "python3"):
+        with open(os.path.join(stub, py), "w") as f:
+            f.write('#!/bin/bash\nprintf "%s\\n" "$*" >> "$PYLOG"\nexit 0\n')
+        os.chmod(os.path.join(stub, py), 0o755)
     try:
         bare = os.path.join(td, "origin.git"); w = os.path.join(td, "w")
         git(td, "init", "-q", "--bare", "-b", "main", bare)
@@ -148,6 +154,9 @@ def main():
                 if os.path.exists(log): os.remove(log)
                 e = dict(os.environ, BEFORE=before, PYLOG=log, PATH=stub + ":" + os.environ["PATH"], GITHUB_REF_NAME="feat")
                 e.pop("GITHUB_HEAD_REF", None)
+                # row 292: a child bash sources $BASH_ENV (on this box ~/.bashrc, which puts /opt/homebrew/bin ahead of the stub), so a
+                #   scanner that exists there ran FOR REAL; `python` passed only because Homebrew has none. The runner's shell has neither.
+                e.pop("BASH_ENV", None); e.pop("ENV", None)
                 r = subprocess.run(["bash", "-e", "-c", b], cwd=w, env=e, capture_output=True, text=True)
                 rs = sorted(set(re.findall(r"--range (\S+)", open(log).read()))) if os.path.exists(log) else []
                 got.append(f"rc{r.returncode}:{','.join(rs) or '-'}")
@@ -170,6 +179,31 @@ def main():
         for c in cases:
             fails += run(*c)
         fails += fixture(m1, "main at m1")
+        # row 292 (kent's F4 on #533): the prose-lean job's ratchet base, `--base origin/<base_ref>` on a pull_request, is the same name
+        #   shape: a decoy tag or head NAMED origin/main chose the commit the baseline may only shrink against. Its run block is cut from the
+        #   workflow as the delta steps' are, run on the PR-shaped merge PM, and the --base it passes must resolve to refs/remotes/origin/main.
+        pb = blocks(WF, PROSE_STEP)
+        want_mb = git(w, "rev-parse", "refs/remotes/origin/main")
+        for label, decoy in (("the prose-lean --base, no decoy (control)", None),
+                             ("⭐ F4 the prose-lean --base, a tag named origin/main on the PR head", (T, f2)),
+                             ("⭐ F4 the prose-lean --base, a local head named origin/main at the PR head", (B, f2))):
+            git(w, "checkout", "-q", "--detach", PM)
+            if decoy: git(w, decoy[0], "origin/main", decoy[1])
+            log = os.path.join(td, "py-prose.log")
+            if os.path.exists(log): os.remove(log)
+            got = "-"
+            if len(pb) == 1:
+                e = dict(os.environ, PYLOG=log, PATH=stub + ":" + os.environ["PATH"])
+                e.pop("BASH_ENV", None); e.pop("ENV", None)
+                r = subprocess.run(["bash", "-e", "-c", pb[0]], cwd=w, env=e, capture_output=True, text=True)
+                bases = re.findall(r"--base (\S+)", open(log).read()) if os.path.exists(log) else []
+                res = subprocess.run(["git", "rev-parse", "--verify", "--quiet", bases[0] + "^{commit}"], cwd=w,
+                                     capture_output=True, text=True).stdout.strip() if len(bases) == 1 else ""
+                got = f"rc{r.returncode}:{'refs/remotes/origin/main' if res == want_mb else (res[:12] or 'unresolved')}"
+            if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", "origin/main")
+            ok = got == "rc0:refs/remotes/origin/main"
+            fails += not ok
+            print(f"  {'PASS' if ok else 'FAIL'} {label}: want [rc0:refs/remotes/origin/main] got [{got}] ({len(pb)} block)")
         # row 289: MAIN MOVES ON after the branch merged it (m1 <- m2 lands before the push's run), so the merged commit is no longer
         # the tip. The first arm's merge-base is still m1; `merge-base --fork-point` finds none there (m1 is not in a one-fetch
         # reflog) and the range fell back to BEFORE..HEAD, the mainline again: the shape that tells the two apart on the first arm.
@@ -189,7 +223,7 @@ def main():
         passes_range = all(needle in b for b in bs)
         print(f"  {'PASS' if passes_range else 'FAIL'} the extracted blocks pass $RANGE to a scanner ({len(bs)} blocks)")
         fails += not passes_range
-        print(f"push_range_test: {len(cases) + len(moved) + 3 - fails} passed, {fails} failed")
+        print(f"push_range_test: {len(cases) + len(moved) + 3 + 3 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
         shutil.rmtree(td, ignore_errors=True)
