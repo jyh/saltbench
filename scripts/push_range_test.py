@@ -16,10 +16,20 @@ No network: the "origin" is a bare repo under a temp dir.
 ROW 289 (kent's read of saltbench #532, @145,127,383): (2) the clone keeps NO local default branch, as a runner's checkout of a feature
 branch holds none, so a block that names the bare "$DEF" instead of a remote-tracking ref cannot pass on a local main the runner lacks;
 (1) a TAG named origin/<default> on the push's first new commit outranks refs/remotes/origin/<default> in `git merge-base`, and the
-range then starts at that commit, which no delta gate reads. Not driven, declared: a push that merges main in AND adds a branch commit in
-the same push; a merge of a sibling branch that had merged main (his note 3); a branch fast-forwarded to the main tip, which re-scans
-mainline commits; refs/remotes/origin/<default> absent on the runner, where the step takes BEFORE..HEAD with its ordinary log line
-(his note 4; the real actions/checkout ref state is not driven by anyone).
+range then starts at that commit, which no delta gate reads.
+
+ROW 289, kent's read of #533 (@145,165,583, and his worker's report): F1, the SECOND arm (`elif`:
+a before-sha that is zeros, unreachable, or EMPTY as on a pull_request event) named "origin/$DEF" too, so a tag or a local head of that
+name still decided its range: his K2 K3 K4 K5 K8 are the cases marked F1 below. F2: no case reached the last arm (no reachable before-sha,
+no merge-base, no parent), so `exit 1` made `true` survived; the root-commit case below reaches it. And `merge-base --fork-point`
+survived because this clone's reflog of refs/remotes/origin/main held every commit it ever pointed at; a runner's checkout fetches that
+ref once, so its reflog holds the tip only (inferred from actions/checkout's init-then-fetch, not read on a runner), and there
+--fork-point finds no fork point for a branch cut before the tip. The fixture now re-fetches that ref to the same state and checks it.
+
+Not driven, declared: a push that merges main in AND adds a branch commit in the same push; a merge of a sibling branch that had merged
+main (his note 3 on #532); a branch fast-forwarded to the main tip, which re-scans mainline commits; refs/remotes/origin/<default>
+absent on the runner, where the step takes BEFORE..HEAD with its ordinary log line (his note 4; the real actions/checkout ref state is
+not driven by anyone); the prose-lean job's `--base origin/<base_ref>` (scrub.yml, the same name shape, outside these two steps).
 
 usage: python3 scripts/push_range_test.py [workflow]   (rc 0 all pass, 1 a case failed, 2 the blocks could not be found)
 """
@@ -48,8 +58,8 @@ def blocks(path):
     return out
 
 
-def git(cwd, *a, env=None):
-    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True, env=env).stdout.strip()
+def git(cwd, *a, env=None, inp=None):
+    return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, check=True, env=env, input=inp).stdout.strip()
 
 
 def commit(cwd, msg, fname, text):
@@ -92,26 +102,43 @@ def main():
         git(w, "fetch", "-q", "origin")
         # row 289 (2): no local default branch, as on a runner that checked out a feature branch; only refs/remotes/origin/main remains.
         git(w, "checkout", "-q", "--detach", f3); git(w, "branch", "-q", "-D", "main")
+        # row 289 F2: the remote-tracking ref as ONE fetch leaves it (a runner's checkout): deleting a ref deletes its reflog, and the
+        # fetch writes one entry, the tip. The clone's own pushes had logged c1 and m1, which let `merge-base --fork-point` pass.
+        git(w, "update-ref", "-d", "refs/remotes/origin/main"); git(w, "fetch", "-q", "origin")
+        # row 289 F1 (K8): a pull_request run checks out a merge of the PR head into the base tip, first parent the base.
+        git(w, "checkout", "-q", "--detach", m1); git(w, "merge", "-q", "--no-ff", "--no-edit", f2); PM = git(w, "rev-parse", "HEAD")
+        # row 289 F2 (K13): a root commit with no common history: no reachable before-sha, no merge-base, no parent.
+        R0 = git(w, "commit-tree", git(w, "hash-object", "-t", "tree", "-w", "--stdin", inp=""), "-m", "r0")
         Z = "0" * 40
+        T, B = "tag", "branch"
         cases = [
-            # (label, HEAD to check out, BEFORE, the range every check_* call must receive)
-            ("ordinary push on a branch", f2, f1, f"{f1}..HEAD"),
-            ("a new branch (before-sha zeros)", f2, Z, f"{c1}..HEAD"),
-            ("a before-sha that is not in the repo", f2, "1" * 40, f"{c1}..HEAD"),
-            ("a rewind (before is not under HEAD)", f1, f2, f"{c1}..HEAD"),
-            ("a no-op push (before == HEAD)", f2, f2, f"{c1}..HEAD"),
-            ("⭐ a push that MERGES the mainline in (row 280)", M, f2, f"{m1}..HEAD"),
-            ("the push after that merge (control: the before-sha again)", f3, M, f"{M}..HEAD"),
-            ("an ordinary push to the default branch (control)", m1, c1, f"{c1}..HEAD"),
-            ("a rewritten default branch (the declared tip-only fallback)", m1, "1" * 40, "HEAD~1..HEAD"),
+            # (label, HEAD to check out, BEFORE, the range every check_* call must receive ("-": none, and the step exits 1),
+            #  a decoy ref NAMED origin/main: None, or (tag|branch, the commit it names))
+            ("ordinary push on a branch", f2, f1, f"{f1}..HEAD", None),
+            ("a new branch (before-sha zeros)", f2, Z, f"{c1}..HEAD", None),
+            ("a before-sha that is not in the repo", f2, "1" * 40, f"{c1}..HEAD", None),
+            ("a rewind (before is not under HEAD)", f1, f2, f"{c1}..HEAD", None),
+            ("a no-op push (before == HEAD)", f2, f2, f"{c1}..HEAD", None),
+            ("⭐ a push that MERGES the mainline in (row 280)", M, f2, f"{m1}..HEAD", None),
+            ("the push after that merge (control: the before-sha again)", f3, M, f"{M}..HEAD", None),
+            ("an ordinary push to the default branch (control)", m1, c1, f"{c1}..HEAD", None),
+            ("a rewritten default branch (the declared tip-only fallback)", m1, "1" * 40, "HEAD~1..HEAD", None),
+            # row 289 (1): a tag NAMED origin/main on f1, the first commit of a push that adds f1 and f2 over c1. Want BEFORE..HEAD.
+            ("⭐ a tag named origin/main on the push's first new commit (row 289)", f2, c1, f"{c1}..HEAD", (T, f1)),
+            # row 289 F1: the second arm, reached by a before-sha that is zeros or empty, with the same decoys (kent's K2 K3 K4 K5 K8).
+            ("⭐ F1 a new branch, a tag named origin/main on its first commit", f2, Z, f"{c1}..HEAD", (T, f1)),
+            ("⭐ F1 a pull_request-shaped run (empty before-sha), the same tag", f2, "", f"{c1}..HEAD", (T, f1)),
+            ("⭐ F1 a new branch, a tag named origin/main on its head", f2, Z, f"{c1}..HEAD", (T, f2)),
+            ("⭐ F1 a new branch, a local head named origin/main at its head", f2, Z, f"{c1}..HEAD", (B, f2)),
+            ("⭐ F1 a pull_request merge commit (empty before-sha), a tag named origin/main on the PR head", PM, "", f"{m1}..HEAD", (T, f2)),
+            ("a pull_request merge commit, no decoy (control)", PM, "", f"{m1}..HEAD", None),
+            # row 289 F2: the last arm, fail-closed: no reachable before-sha, no merge-base, no parent. Want exit 1 and no scan.
+            ("⭐ F2 a root commit with no common history (the fail-closed arm)", R0, Z, "-", None),
         ]
-        # row 289 (1): a tag NAMED origin/main on f1, the first commit of a push that adds f1 and f2 over c1. Want BEFORE..HEAD.
-        TAG_CASE = "⭐ a tag named origin/main on the push's first new commit (row 289)"
-        cases.append((TAG_CASE, f2, c1, f"{c1}..HEAD"))
         fails = 0
-        for label, head, before, want in cases:
+        for label, head, before, want, decoy in cases:
             git(w, "checkout", "-q", "--detach", head)
-            if label == TAG_CASE: git(w, "tag", "origin/main", f1)
+            if decoy: git(w, decoy[0], "origin/main", decoy[1])
             got = []
             for n, b in enumerate(bs):
                 log = os.path.join(td, f"py-{n}.log")
@@ -121,15 +148,18 @@ def main():
                 r = subprocess.run(["bash", "-e", "-c", b], cwd=w, env=e, capture_output=True, text=True)
                 rs = sorted(set(re.findall(r"--range (\S+)", open(log).read()))) if os.path.exists(log) else []
                 got.append(f"rc{r.returncode}:{','.join(rs) or '-'}")
-            if label == TAG_CASE: git(w, "tag", "-d", "origin/main")
-            want_s = f"rc0:{want}"
+            if decoy: git(w, decoy[0], "-d" if decoy[0] == T else "-D", "origin/main")
+            want_s = "rc1:-" if want == "-" else f"rc0:{want}"
             ok = all(g == want_s for g in got)
             fails += not ok
             print(f"  {'PASS' if ok else 'FAIL'} {label}: want [{want_s}] got {got}")
         # row 289: the fixture's own control, so the "no local main" premise cannot silently lapse
         heads = git(w, "for-each-ref", "--format=%(refname)", "refs/heads/main"); rmain = git(w, "for-each-ref", "--format=%(refname)", "refs/remotes/origin/main")
-        fx = heads == "" and rmain == "refs/remotes/origin/main"
-        print(f"  {'PASS' if fx else 'FAIL'} the clone holds no local main and does hold refs/remotes/origin/main ([{heads}] [{rmain}])")
+        rlog = git(w, "reflog", "show", "--format=%H", "refs/remotes/origin/main").split()
+        decoys = git(w, "for-each-ref", "--format=%(refname)", "refs/tags/origin", "refs/heads/origin")
+        fx = heads == "" and rmain == "refs/remotes/origin/main" and rlog == [m1] and decoys == ""
+        print(f"  {'PASS' if fx else 'FAIL'} the clone holds no local main, holds refs/remotes/origin/main with one reflog entry (its tip), "
+              f"and no decoy is left ([{heads}] [{rmain}] reflog {len(rlog)} {'tip' if rlog == [m1] else rlog} decoys [{decoys}])")
         fails += not fx
         # positive control of the extraction: the blocks are the workflow's bytes, and they call the scanners
         needle = '--range "$RANGE"'
