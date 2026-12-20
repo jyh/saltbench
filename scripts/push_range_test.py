@@ -31,7 +31,8 @@ after the merge (m1 <- m2 before the run), where the merge-base is m1, not the t
 Not driven, declared: a push that merges main in AND adds a branch commit in the same push; a merge of a sibling branch that had merged
 main (his note 3 on #532); a branch fast-forwarded to the main tip, which re-scans mainline commits; refs/remotes/origin/<default>
 absent on the runner, where the step takes BEFORE..HEAD with its ordinary log line (his note 4; the real actions/checkout ref state is
-not driven by anyone); the prose-lean job's `--base origin/<base_ref>` (scrub.yml, the same name shape, outside these two steps).
+not driven by anyone). ROW 292 (kent's F4): the prose-lean job's `--base`, the same name shape, is now driven below on the PR-shaped
+merge with each decoy, and passes refs/remotes/origin/<base_ref>.
 
 usage: python3 scripts/push_range_test.py [workflow]   (rc 0 all pass, 1 a case failed, 2 the blocks could not be found)
 """
