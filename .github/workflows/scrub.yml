@@ -108,7 +108,18 @@ jobs:
              && git merge-base --is-ancestor "$BEFORE" HEAD 2>/dev/null \
              && [ "$BEFORE" != "$(git rev-parse HEAD)" ]; then
             RANGE="$BEFORE..HEAD"
-            echo "push delta: $RANGE"
+            # ⛔ A PUSH THAT MERGES THE DEFAULT BRANCH IN (row 280, saltbench #270 2026-12-20): BEFORE..HEAD then holds the mainline's
+            #   own commits, scanned when they landed, and this delta gate re-flagged lines the mainline's ratchets accept (1,132
+            #   commits, three accepted October lines). When the merge-base with origin/$DEF is NOT under the before-sha, this push
+            #   brought the mainline in, and what is new is what the branch adds over it. Driven: scripts/push_range_test.py.
+            if MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+               && [ "$MB" != "$(git rev-parse HEAD)" ] \
+               && ! git merge-base --is-ancestor "$MB" "$BEFORE" 2>/dev/null; then
+              RANGE="$MB..HEAD"
+              echo "push delta brought origin/$DEF in ($MB is not under the before-sha): what this branch adds over it -> $RANGE"
+            else
+              echo "push delta: $RANGE"
+            fi
           elif MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ]; then
             RANGE="$MB..HEAD"
@@ -179,6 +190,10 @@ jobs:
       # step: rc 0 in a clean worktree with an empty HOME (no git identity), as on a runner.
       - name: prove the pre-push hook (red arms before green, on a scratch bare remote)
         run: sh .githooks/prove_pre_push.sh
+      # The range the two "scan the pushed delta" steps compute, driven on scratch repos from those steps' own bytes (row 280):
+      #   nine push shapes, among them an old branch that merges the default branch in, and the two steps must agree.
+      - name: drive the pushed-delta range (scripts/push_range_test.py)
+        run: python scripts/push_range_test.py
       - name: scan the pushed delta
         env:
           BEFORE: ${{ github.event.before }}
@@ -209,7 +224,18 @@ jobs:
              && git merge-base --is-ancestor "$BEFORE" HEAD 2>/dev/null \
              && [ "$BEFORE" != "$(git rev-parse HEAD)" ]; then
             RANGE="$BEFORE..HEAD"
-            echo "push delta: $RANGE"
+            # ⛔ A PUSH THAT MERGES THE DEFAULT BRANCH IN (row 280, saltbench #270 2026-12-20): BEFORE..HEAD then holds the mainline's
+            #   own commits, scanned when they landed, and this delta gate re-flagged lines the mainline's ratchets accept (1,132
+            #   commits, three accepted October lines). When the merge-base with origin/$DEF is NOT under the before-sha, this push
+            #   brought the mainline in, and what is new is what the branch adds over it. Driven: scripts/push_range_test.py.
+            if MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
+               && [ "$MB" != "$(git rev-parse HEAD)" ] \
+               && ! git merge-base --is-ancestor "$MB" "$BEFORE" 2>/dev/null; then
+              RANGE="$MB..HEAD"
+              echo "push delta brought origin/$DEF in ($MB is not under the before-sha): what this branch adds over it -> $RANGE"
+            else
+              echo "push delta: $RANGE"
+            fi
           elif MB=$(git merge-base "origin/$DEF" HEAD 2>/dev/null) && [ -n "$MB" ] \
                && [ "$MB" != "$(git rev-parse HEAD)" ]; then
             RANGE="$MB..HEAD"

@@ -112,8 +112,10 @@ def main():
             fails += not ok
             print(f"  {'PASS' if ok else 'FAIL'} {label}: want [{want_s}] got {got}")
         # positive control of the extraction: the blocks are the workflow's bytes, and they call the scanners
-        print(f"  {'PASS' if all('--range \"$RANGE\"' in b for b in bs) else 'FAIL'} the extracted blocks pass $RANGE to a scanner ({len(bs)} blocks)")
-        fails += not all('--range "$RANGE"' in b for b in bs)
+        needle = '--range "$RANGE"'
+        passes_range = all(needle in b for b in bs)
+        print(f"  {'PASS' if passes_range else 'FAIL'} the extracted blocks pass $RANGE to a scanner ({len(bs)} blocks)")
+        fails += not passes_range
         print(f"push_range_test: {len(cases) + 1 - fails} passed, {fails} failed")
         return 1 if fails else 0
     finally:
