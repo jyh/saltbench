@@ -111,3 +111,18 @@ figure, and B is 37 conditions / 104 cells.
 
 **Nothing here says the method helps or hurts.** The registration said these reads claim neither, and with the limits beside them they
 still do not.
+
+---
+
+## ⚖️ ADDENDUM 2 — WHERE A1.3's 461 AND 365 COME FROM. APPENDED; §1–§5 and ADDENDUM 1 untouched.
+bench, 2026-12-20, on kent's non-author read of ADDENDUM 1 (CONCUR, with this one NOTE: a reader meets four denominators for two arms,
+§1's 477 and 377 and A1.3's 461 and 365, with no bridge between them). No figure changes.
+A1.3's 461 and 365 are the verdict's C4 figures (saltbench-systems e953fc5). Each is §1's denominator minus the cells whose B2 inputs
+come from chainD's record rather than from the cell's own, the three cells the verdict's C3 row names:
+```
+  plain      477 − 16 = 461     l8rfwra201  0/16   (evidence/hg-ab-2026-09-26/READING.md, its row for that cell: "0/16 chainD md:206")
+  salt-diet  377 − 12 = 365     l8cpss01    0/6    (its row: "0/6 chainD md:223")
+                                l8cpss03    0/6    (its row: "0/6 chainD md:224")
+```
+None of the three failed a regression, so the numerators 5 and 19 are the same on both denominators. The verdict does not say why its
+literal reading leaves those cells out. The subtraction is exact, and that is the only claim made here.
