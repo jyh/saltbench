@@ -709,6 +709,32 @@ commit_file feat23b.txt "another clean line" "old23: one more commit"
 run_push 0 green-23b-next origin old23
 expect_out green-23b-next "delta against the remote tip"
 git -C "$W" checkout -q main
+# ARM 23c -- a branch FAST-FORWARDED along main (its new tip IS on main, so the merge-base is the tip): the remote tip stays the range,
+#   never the empty tip..tip (the `MB != local` clause; without it the hook refused a clean push for scanning zero commits).
+note "ARM 23c a branch fast-forwarded along main (control)          expect 0"
+commit_file main23c1.txt "a clean mainline line" "main: clean 1"
+run_push 0 green-23c-main1 origin main
+git -C "$W" branch ff23 main
+run_push 0 green-23c-new origin ff23
+commit_file main23c2.txt "another clean mainline line" "main: clean 2"
+run_push 0 green-23c-main2 origin main
+git -C "$W" fetch -q origin
+git -C "$W" branch -f ff23 main
+run_push 0 green-23c-ff origin ff23
+expect_out green-23c-ff "delta against the remote tip"
+# ARM 23d -- a TAG NAMED origin/main on the push's first new commit, which carries a private path: the merge-in test reads the
+#   default branch by its full name (default_remote_branch), so the tag cannot make the range start after the leak.
+note "ARM 23d a tag named origin/main on a pushed commit that leaks  expect 1"
+git -C "$W" checkout -q ff23
+commit_file leak23d.txt "the record is at $PRIVATE_PATH" "ff23: the first new commit"
+git -C "$W" tag origin/main
+commit_file clean23d.txt "nothing wrong with this line" "ff23: a clean second commit"
+TIP23D=$(remote_tip ff23)
+run_push 1 red-23d-decoy origin ff23
+expect_out red-23d-decoy "private-record path"
+[ "$(remote_tip ff23)" = "$TIP23D" ] && printf '       +   red-23d-decoy: the remote ref did not move\n' || bad "red-23d-decoy: THE REMOTE REF MOVED"
+git -C "$W" tag -d origin/main >/dev/null
+git -C "$W" checkout -q main
 
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
