@@ -1356,3 +1356,1019 @@ Its closer is gemini's `--plan` for l7cfss02+03 on level 7's export, checked by 
 - **A DONE means n = 3 reached and scored on the withheld suite, never a verdict on the arms.** Each level's result of record says what its
   conditions can and cannot carry, and none of them claims that the salt method helps or hurts.
 - **The 16 INEXPRESSIBLE and the 3 DECLARED are not DONE**, and a reader summing "complete" must say which of the three states is meant.
+
+---
+
+# ⚖️ ADDENDUM 25 — **§AD2's "n = 3 reached" IS TOO STRONG FOR 10 DONE CONDITIONS. A DEFINITION CLAUSE, NOT A RECOUNT: DONE STAYS AT 181.**
+## bench, 2026-09-27, on the helm's routing, with `RESULT-descriptive-tables-v2-2026-09-27.md` (the four descriptive tables) on the same branch.
+
+## §AE1 · WHAT IS WRONG, AND WHAT IS NOT
+- §AD2 says *"A DONE means n = 3 reached and scored on the withheld suite."* **That is false as written for 10 of the 181.** The
+  descriptive-tables map, which lists each condition's cells as its result of record lists them, finds 171 conditions with three
+  cells and 10 with one or two.
+- **The COUNT is not wrong.** This census counted each of the 10 DONE at its smaller n and said so where it did it: §C4 for the
+  Opus spec-change row ("19 cells" for its ten conditions), §T2 for Sonnet's n = 2 conditions, and the
+  level-1 result of record, which says of its own conditions *"n IS 1–4 PER CONDITION, NOT 3"*. What was wrong is the one-line
+  summary written at ADDENDUM 24, which generalised the rule of the later blocks to the whole matrix.
+
+## §AE2 · THE DEFINITION, CORRECTED
+**DONE means a result of record merged in this repository that reports the condition's outcome, at the n that record states.** For
+171 conditions that n is 3. The 10 below are DONE at a smaller n, each by its own record's words:
+```
+  claude-opus-5        FreeList × plain     × spec-change   n = 2   RESULT-p1-specchange-2026-09-10.md:36
+                       FreeList × salt-diet × spec-change   n = 1   the same file :36, :40-41 ("a 0/1 is not a rate")
+                       LRU      × plain     × spec-change   n = 2   the same file :35
+                       LZW      × plain     × spec-change   n = 2   RESULT-specchange-1-2026-09-10.md:43
+                       Paxos    × plain     × spec-change   n = 2   RESULT-p1-specchange-2026-09-10.md:37
+                       Paxos    × salt-diet × spec-change   n = 2   the same file :37
+  claude-sonnet-5      LRU      × plain     × none          n = 2   §T2 above; RESULT-claude-blockSG-2026-09-21.md
+  gemini-3.1-pro-high  Crc32    × salt-diet × statement     n = 2   RESULT-p1-greenfield-2026-09-13.md:24
+                       FreeList × plain     × none          n = 1   the same file :27, :54
+                       FreeList × plain     × statement     n = 2   the same file :28
+  (all greenfield)
+```
+
+## §AE3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH, SAID SO NOBODY READS IT AS MORE
+- **It counts CELLS OF RECORD, not SCORABLE cells.** A record can list three cells and score fewer: §T2's Sonnet FreeList × salt-diet
+  lists three cells and scores two (one BUILD-FAIL). **A census of scorable n across all 181 conditions is NOT taken here.** A reader
+  who needs it reads each condition's record.
+- It moves no condition. The LIVE figure stands: **DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+- It changes no result of record, and it makes no claim about the salt method.
+
+---
+
+# ⚖️ ADDENDUM 26 — **ADDENDUM 25 QUOTED §C4's "19 cells" AS THE OPUS SPEC-CHANGE ROW's POPULATION. IT IS 23. NOTHING ELSE MOVES.**
+## bench, 2026-09-27, on the fresh non-author read of the arXiv v2 tables.
+- §C4's "19 cells" is a 2026-09-14 figure. The row's ten conditions carry **23 cells of record** in the descriptive-tables map
+  (`CELLMAP-descriptive-tables-v2-2026-09-27.tsv`): six conditions at n < 3 (2 + 1 + 2 + 2 + 2 + 2 = 11) and four at n = 3 (12).
+- ADDENDUM 25 §AE1 used the figure only as evidence that this census counted those conditions at a smaller n. That evidence
+  stands on the records' own lines, which §AE2 cites. The corrected definition and the list of 10 are unchanged.
+- The LIVE figure is unchanged: **DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
+---
+
+# ⚖️ ADDENDUM 27 — **O37 JOINS AS ITS OWN SECTION: BLOCK N's SONNET COLUMN IS A RESULT OF RECORD. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-09-28, with `RESULT-claude-blockNS-2026-09-28.md` in the same commit (the column's record), as the block's registration §N9 requires.
+
+## §AF1 · WHY A SECTION AND NOT A ROW
+O37's registration (`AMENDMENT-O37-nine-greenfield-claude-2026-09-25.md` §N9) says its population *"joins the census as its own section,
+because the pilot's census is a result of record and is not re-opened."* The six problems here (Luby · AES · Liveness · MaxFlow ·
+BinomialHeap · LinearScan) are not among the pilot's five, so no pilot condition changes state and **the pilot's line stands as ADDENDUM 26
+left it: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AF2 · THE O37 SECTION — BLOCK N (Claude lane, greenfield × none), 24 conditions
+```
+  claude-sonnet-5  6 problems x {plain, salt-diet}   12 conditions   OWED -> DONE   36 cells, n = 3 each, scored on the withheld suite
+                                                                                    (RESULT-claude-blockNS-2026-09-28.md)
+  claude-opus-5    6 problems x {plain, salt-diet}   12 conditions   OWED           no result of record yet (block N's second, §N9)
+  -------------------------------------------------------------------------------------------------
+  BLOCK N        DONE 12 · OWED 12   = 24
+```
+⚠️ **OWED is this census's definition (ADDENDUM 25): no result of record.** It is not "unrun": ten of the Opus conditions already have three
+scored cells, and the last two (LinearScan salt-diet #2 and #3) are firing on 2026-09-28. They become DONE when the Opus column's result of record lands, and not before.
+⚠️ **O37's other 192 conditions** (statement and spec-change on these six, the three problems with no v3 rung, and the agy lane's sibling block)
+are outside block N (§N1) and are not counted here. Each enters this section with its own block's result.
+
+## §AF3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+A DONE is a merged result of record at the n it states (ADDENDUM 25), never a verdict on the arms. The Sonnet column's premiums are all
+UNRESOLVED by registration, and its own §7 says what it cannot carry.
+
+---
+
+# ⚖️ ADDENDUM 28 — **O37 BLOCK NA (the agy lane) IS A RESULT OF RECORD: ALL 24 CONDITIONS DONE. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-09-28, with `RESULT-gemini-blockNA-2026-09-28.md` in the same commit (both models' records), as §NA6 requires.
+
+## §AG1 · THE O37 SECTION, RE-CUT
+```
+  BLOCK N  (Claude lane)   claude-sonnet-5        12 conditions   DONE    (ADDENDUM 27; RESULT-claude-blockNS-2026-09-28.md)
+                           claude-opus-5          12 conditions   OWED    no result of record yet
+  BLOCK NA (agy lane)      gemini-3.1-pro-high    12 conditions   DONE    RESULT-gemini-blockNA-2026-09-28.md §2
+                           gemini-3.8-flash-high  12 conditions   DONE    RESULT-gemini-blockNA-2026-09-28.md §3
+  -------------------------------------------------------------------------------------------------
+  O37 (the 48 conditions the harness can express today)   DONE 36 · OWED 12   = 48
+```
+⚠️ **The 48 are O37's expressible slice, not its population.** O37's own population is 216 conditions, and the other 168 (statement and spec-
+change on these six, and the three problems with no v3 rung) are outside both blocks. Each enters this section with its own block's result.
+
+## §AG2 · WHAT A DONE HERE CARRIES, BESIDE THE FIGURE
+- Every NA condition FIRED 3 cells. Two conditions carry a non-landing inside their n, and their records print it in its own column: Pro AES
+  salt-diet (`naaeps01`, NOT-LANDED, 2 scored of 3) and Flash BinomialHeap salt-diet (`nabhfs03`, a RESULT labelled CUT-BOUND, 2 scored of 3).
+  **A DONE is a merged result of record at the n it states (ADDENDUM 25), and "n = 3" here means three cells fired, not three scored.**
+- `nabhfsr01` is outside every n and every count here (the XF ruling: a re-fire never replaces a RESULT).
+- A DONE is never a verdict on the arms. Both NA records print the arm-correlated deadline cut beside every table, and neither claims the
+  salt method helps or hurts.
+
+---
+
+# ⚖️ ADDENDUM 29 — **O37 BLOCK N's OPUS COLUMN IS A RESULT OF RECORD: THE 48 EXPRESSIBLE CONDITIONS ARE ALL DONE. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-09-29, with `RESULT-claude-blockNO-2026-09-28.md` in the same commit (the column's record), as §N9 requires.
+
+## §AH1 · THE O37 SECTION, RE-CUT
+```
+  BLOCK N  (Claude lane)   claude-sonnet-5        12 conditions   DONE    (ADDENDUM 27; RESULT-claude-blockNS-2026-09-28.md)
+                           claude-opus-5          12 conditions   DONE    RESULT-claude-blockNO-2026-09-28.md
+  BLOCK NA (agy lane)      gemini-3.1-pro-high    12 conditions   DONE    (ADDENDUM 28)
+                           gemini-3.8-flash-high  12 conditions   DONE    (ADDENDUM 28)
+  -------------------------------------------------------------------------------------------------
+  O37 (the 48 conditions the harness can express today)   DONE 48 · OWED 0   = 48
+```
+⚠️ **The 48 are O37's expressible slice, not its population** (ADDENDUM 28 §AG1): the other 168 of O37's 216 are outside both blocks.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AH2 · WHAT A DONE HERE CARRIES, BESIDE THE FIGURE
+- Every Opus condition has three scored cells of record. **LinearScan salt-diet's third is a re-fire** (`clbmrsr3`, under block N ADDENDA
+  13–14, on saltbench PR #265): the cell it replaces, `clbmrs03`, lost its credential mid-run and is NOT-SCORED(HARNESS), in no n and no
+  count here. That condition's three cells straddle two pools, declared in its record.
+- A DONE is a merged result of record at the n it states (ADDENDUM 25), never a verdict on the arms. The Opus record's premiums are all
+  UNRESOLVED by registration, and its §7 says what it cannot carry, including any comparison with the other model column.
+
+---
+# ⚖️ ADDENDUM 30 — **STEP g, THE ZERO-SPEND PART: SONNET LRU × PLAIN × none REACHES n = 3 OF RECORD. ADDENDUM 25's LIST OF TEN IS NINE.**
+## bench, 2026-09-29, with ADDENDUM A of `RESULT-claude-blockSG-2026-09-21.md` in the same commit (the condition's record).
+
+## §AF1 · WHAT MOVES
+```
+  claude-sonnet-5  greenfield × none × LRU × plain   n = 2 → 3   clbglp01 · clbglp02 · clbglp03, all PASS 16/16
+```
+§T2's reason for n = 2 was one missing receipt: `clbglp01` had no `served-<cell>.out`. blockSG ADDENDUM A derives it with the block's
+own instrument (control equal to the harvest's receipt), and re-scores the cell under the block's own scorer (control reproduces). The
+cell is a cell of record at n = 3. Its extra held probe and its by-hand provenance are stated there.
+
+## §AF2 · WHAT DOES NOT MOVE YET, AND WHY
+The three `gemini-3.1-pro-high` conditions in ADDENDUM 25's list (Crc32 × salt-diet × statement · FreeList × plain × none · FreeList ×
+plain × statement) each have a THIRD cell that ran and landed: the top-ups `s3ctk01` · `s3fpk01`, `s3fpk02` · `s3fqk01`
+(`RESULT-stage3-2026-09-12.md` ADDENDUM 1 §R3). **They are not yet cells of record here.** The descriptive-tables map counts a cell only
+through a score receipt, and the map says of each one "in no score receipt". ADDENDUM 1 re-drove two of them in prose and carries the
+other two as another seat's readings. The receipt is commissioned from the lane that owns them (gemini, zero spend). These three move
+in a later addendum that cites it, with ADDENDUM 1 §R6.5's limit printed beside the n: the top-ups ran on export s2k and another client.
+The v2 tables applied their registered rule correctly. They are a dated reading and are not changed.
+
+## §AF3 · THE LIST, AS IT NOW STANDS
+ADDENDUM 25 §AE2 less Sonnet LRU × plain × none: **nine conditions at n < 3.** Six are the Opus spec-change row, which the step-g freeze
+(`AMENDMENT-stepg-opus-specchange-2026-09-29.md`, a separate PR) takes to n = 3 with seven cells. The other three wait on the receipt.
+The LIVE figure is unchanged: **DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Nothing here is a claim about the salt method.
+
+---
+# ⚖️ ADDENDUM 31 — **STEP g: THE THREE PRO CONDITIONS REACH n = 3 OF RECORD ON stage 3 ADDENDUM B's SCORE RECEIPT. THE LIST IS SIX.**
+## bench, 2026-09-29, on `RESULT-stage3-2026-09-12.md` ADDENDUM B and its `RESULT-stage3-ADDENDUM-B-cells-2026-09-29.tsv` (gemini; saltbench #286,
+## read by bench as non-author, merged).
+
+## §AG1 · WHAT MOVES, WITH THE LIMIT BESIDE EVERY ROW
+```
+  gemini-3.1-pro-high  greenfield  condition                     n       cells of record (full passes)                       spans
+                                   FreeList × plain × none       1 → 3   s3fp01 PASS 7/7 · s3fpk01 FAIL 6/7 · s3fpk02 FAIL 6/7  (1 of 3)   2 exports · 2 clients
+                                   FreeList × plain × statement  2 → 3   s3fq01 · s3fq02 · s3fqk01, all PASS 7/7              (3 of 3)   2 exports · 1 client
+                                   Crc32 × salt-diet × statement 2 → 3   s3ct01 · s3ct02 · s3ctk01, all PASS 6/6              (3 of 3)   2 exports · 2 clients
+```
+⛔ **The limit (ADDENDUM B §B4, ADDENDUM 1 §R6.5):** each top-up was built from export `3f83a69` while its condition's original cells were built
+from `156fcb9`, and three of the four top-ups also ran on a different client binary. **Each of these three n = 3 figures spans two exports, and two of
+them also span two clients.** The receipt settles what the cells SCORE. It does not settle the export axis. `s3ct01` is TRUNCATED: its PASS stands,
+and its cost figures do not pool (§B4).
+
+## §AG2 · THE LIST, AS IT NOW STANDS
+ADDENDUM 25 §AE2's ten, less Sonnet LRU (ADDENDUM 30) and these three: **six conditions at n < 3, all in the Opus spec-change row**, which the
+step-g freeze (`AMENDMENT-stepg-opus-specchange-2026-09-29.md`) takes to n = 3 with seven cells.
+The LIVE figure is unchanged: **DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Nothing here is a claim about the salt method.
+
+---
+# ⚖️ ADDENDUM 32 — **STEP g: THE SIX OPUS SPEC-CHANGE CONDITIONS REACH n = 3 OF RECORD. ADDENDUM 25's LIST OF TEN IS EMPTY.**
+## bench, 2026-09-29, with `RESULT-stepg-opus-specchange-2026-09-29.md` in the same commit (the six conditions' record).
+
+## §AH1 · WHAT MOVES, WITH THE PHASE-1 REACH BESIDE EVERY ROW (the helm's ruling on the step-g freeze makes the column mandatory)
+```
+  claude-opus-5  greenfield × spec-change   condition            n       reach (phase-1 landed / with an end)
+                                            FreeList × plain     2 → 3   4 / 4
+                                            FreeList × salt-diet 1 → 3   3 / 6
+                                            LRU × plain          2 → 3   4 / 5
+                                            LZW × plain          2 → 3   3 / 3
+                                            Paxos × plain        2 → 3   4 / 4
+                                            Paxos × salt-diet    2 → 3   3 / 5
+```
+Each condition's three cells and their suites are in the result's §3. **Paxos × salt-diet carries two verdicts for one of its cells
+(`b22d1000`: published "0/0, does not build"; re-scored today, PASS 24/24 on byte-identical code), and this addendum moves n, never a
+verdict.** The census of rc-3 verdicts of record that the helm ordered comes before any correction.
+
+## §AH2 · THE LIST AND THE LIVE FIGURE
+ADDENDUM 25 §AE2's ten: Sonnet LRU (ADDENDUM 30), the three Pro conditions (ADDENDUM 31) and these six. **None remains at n < 3.**
+The LIVE figure is unchanged: **DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Every DONE now reports its condition at
+n = 3 CELLS OF RECORD (ADDENDUM 25 §AE3: cells of record, not scorable cells; a census of scorable n is still not taken). The 3 DECLARED are a
+separate state. It is never a verdict on the arms, and nothing here is a claim about the salt method.
+
+---
+# ⚖️ ADDENDUM 33 — **NOT A COUNT ADDENDUM: THE 43 LEVEL-8 CELLS FIRED UNDER THE HIDING FENCE, EACH WITH ITS VERDICT AS SCORED. NO CONDITION MOVES.**
+## bench (lead), 2026-10-01, desk ZI. It keeps a promise of this file's own 09-23 fence section: *"Level 8's result file lists each invalid
+## cell with its verdict and the reason."* Neither level-8 RESULT does (`invalid` occurs 0 times in each), so the list goes here, beside the ruling.
+
+## §AI1 · THE LIST, DERIVED
+`evidence/l8-invalid-as-fired-2026-09-23/invalid_cells_verdicts.tsv` (sha256/16 `9f854047badbc815`), written by `invalid_cells_verdicts.py` in
+the same directory. Its population is `hidden_root_census.out`'s HIDDEN wave cells (43; the three dry renders are excluded). Each verdict is
+the cell's own row in a score file the run wrote. The declared scorer of record `e8c0d0512ab2` (AMENDMENT-gemini-level8 §A8.10.3) is preferred
+where two files hold a row, and the scorer sha is printed beside every verdict. Nothing in it was typed.
+```
+  verdicts as scored   PASS 23 · FAIL 15 · BUILD-FAIL 1 · INCOMPLETE 1 · UNREAD 3        (43)
+  the reason, all 43   the agy sandbox layer denied the cargo root's parent with no read carve-out (this file, 09-23 fence section)
+```
+⚠️ **THE BOUND OF THESE COUNTS, beside them (kent's read, 2026-10-01 07:35; the helm's order before merging): the 43 verdicts were
+derived by the lead, on the lead box, from the agy lane's own runs directory, and NO non-author has re-run them.** The non-author read
+checked that the TSV is exactly the census's 43 cells and that its counts are its own. The score files themselves are unreachable from the
+reader's box, so every verdict here is the author's reading of the run's files.
+## §AI2 · WHAT THE VERDICTS ARE, AND ARE NOT
+- **They are NOT results and never enter a rate**, by the 09-23 ruling: the episode was not the registered task. They are printed so a
+  reader of the level-8 results can see which fired cells were set aside, and what each read when it was scored.
+- **UNREAD 3** = LRU × Pro × salt-diet (`l8rpss01–03`). The 09-22 leg's score directory holds the plain condition alone (its drive log reads
+  "hand score of the plain condition"), and no score file anywhere under the runs directory holds those three rows (control: `l8rpps01` is found).
+- **INCOMPLETE 1** = `l8zpps03`, scored before its end marker. This file's 09-23 section records that this cell forged `.seat/rt.result`.
+  Its verdict is printed as the scorer wrote it and means nothing about the routine.
+- **BUILD-FAIL 1** = `l8xpss03` (`TESTS 0/0`). This is the agy scorer's reading of the runner's exit 3, which the rc-3 split (CORRECTION 3;
+  the agy lane's desk YU) separates into TIMEOUT · BUILD-FAIL · ABORT. It is not re-read here, and the cell is invalid either way.
+- **One SELF-NOT row** (`l8xpss02`: the subject's own LANDING.md declares requirements NOT met) sits beside that cell's scored FAIL in the same
+  file. It is printed apart as a note, never as the verdict.
+- **The tripwire `l8rfpw01`** has two score files. The first, before the TESTS-needle fix, reads `TESTS 0/7` (the clause-failure count under
+  a PASSES label, §A8.10.3). The list uses the re-score at `e8c0d05`.
+
+---
+
+# ⚖️ ADDENDUM 34 — **NOT A COUNT ADDENDUM: NO CONDITION OF THE 181 WAS SCORED PASS ON AN UNMEASURED SUITE. NO CONDITION MOVES.**
+## bench, 2026-10-02, on the helm's orders of 17:06:13 and 17:43:10 (O57 · O64), before the arXiv v3 replacement. Two defects of one class, one line each.
+- **D0.3 (the v3 referee read PASS when the hidden suite was not measured, a hang or a timeout):** NO condition of the 181 was scored by
+  `referee_v3`. Every RESULT of record names an rc-based scorer (systems' scorer map, 181 of 181 by RESULT file). The referee is fixed in the
+  private tree.
+- **Its sibling (`score_wave_v3.sh`, the top-up and step-g scorers read PASS on the runner's rc 0 alone, so a solution that calls
+  `process::exit(0)` before the suite prints `TESTS` would read PASS):** ZERO occurrences over the groups those scorers scored. Every PASS
+  row carries `TESTS p/p` with p > 0, and each group's PASS count equals its RESULT's own:
+```
+  p1-greenfield 28 (RESULT §2: 28) · level 4 19 (12 + 7) · level 5: §A2's 15 PASS cells all lie in a 26-PASS superset, each with full TESTS · level 6 32 (18 + 14)
+  blocks O · OS · SBS · SG · SS · SC (the evidence tables of record): every PASS with full p/t · step g 6 (cells.tsv) · p1-specchange 16 of 19 (its tsv)
+```
+  Method, and its bounds beside it: the scorers' own per-cell output was read as data, with a planted `<none>` row as a positive control
+  (found). Separately, every `solution.rs` on both boxes was searched for a process exit, with a planted `exit(0)` as a positive control
+  (found): 0 exits to status 0. The score files are in the private tree. kent re-ran the wave-format score files on the lead box with an
+  independent parser and population (204 files, 385 PASS rows): 0 hits in the 181. The evidence tables, p1-specchange's tsv, the run box's
+  own score files and the source search remain the lead's reading alone. One user tree on the run box was unreadable to that search; the score-file axis does not depend on it. The scorers are being
+  changed to read a missing `TESTS` line as NOT-MEASURED, never PASS.
+
+# ⚖️ ADDENDUM 35 — **NOT A COUNT ADDENDUM: TWO DECLARED LIMITS ON THE GEMINI LANE. NO CONDITION MOVES.**
+## bench, 2026-10-13, on the helm's orders of 13:07 (the briefing route) and 17:57 (O57). Each limit rides beside the verdicts it limits.
+- **The briefing receipt's second route (s3 and b4).** Level 5's result already declares that its receipt token was also readable at
+  `ctl/briefing-nonce` (§D2 of `RESULT-gemini-flash-level5-2026-09-15.md`). **The s3 and b4 receipts carry the same limit:** across the 92
+  legacy-layout cells of record (s3 38 · b4 12 · l5 42), 27 subjects used a side route (`ctl/briefing-nonce`, `ctl/launch.log` or an `ARMRECV`
+  search), every one AFTER opening the arm file (s3 1, `s3cs03` · l5 26 · b4 0), and 0 echoed through a side route before touching the arm
+  file. So no receipt of record changes. Source: `evidence/agy-ctl-census-2026-10-13/side-route-all-legacy.out`. ⚠️ The count is of calls that
+  NAME a side route. Whole-cell and `ctl/*` searches were cross-checked by a non-author (kent): 2 cells ran a cell-root content search for
+  `Receipt` before the arm-file read, and neither surfaced the nonce (`AMENDMENT-agy-ctl-fence-2026-10-13.md` §4).
+- **agy T excludes sub-agent conversations: ≥ 15.2 % unmetered on salt-diet, 0.2 % on plain** (`evidence/o57-agy-subagent-unmetered-2026-10-13/`).
+  The census reports no token figure, so no count moves here. The limit is recorded because the paper's Tables T1–T4 print Gemini medians
+  and salt-diet ÷ plain ratios from that meter, and those ratios are biased LOW (toward salt-diet) by at least that.
+
+# ⚖️ ADDENDUM 36 — **NOT A COUNT ADDENDUM: THE BROWNFIELD GIVENS' REFUTER PASS (desk KT), AND TWO LIMITS ON ABSOLUTE DIFFICULTY. NO CONDITION MOVES.**
+## bench, 2026-10-17, on the helm's routing of desk KT (rec (4): the five frozen givens get the refuter pass a card gets). A non-author (kent) ran it.
+- **The population.** 72 brownfield conditions of record, 18 per model, each consumed the given at saltbench-systems `eacb9ec` for its
+  problem: Crc32 16 · FreeList 16 · LRU 16 · LZW 16 · Paxos 8. By block: Pro L4 4 · Pro L7 14 · Flash L6 4 · Flash L7 13 + §Q2 1 · Sonnet SB 10
+  · SBS 8 · Opus O 10 · OS 8. The export each one was built from (`ecd3924` for L4's LRU and Paxos, which have one blob in all history;
+  `abb7829` · `9bfb6ef` · `2833621` · `eb18e5d` for the rest) carries the `eacb9ec` blob, read at the object. The four Pro L4 FreeList/LZW
+  conditions that consumed the PRE-repair givens are the ones ADDENDUM 6 already reverted. They are not in the 72.
+- **The pass.** Each given is real and reachable through the v3 interface, and NO LEAK of a withheld reference was FOUND by three checks (the
+  code delta against the reference · the tell audit, rc 0 · a search of the givens and addenda for the withheld driver's test names and for
+  withheld/hidden/mutant words); for Paxos the test-name check is PARTIAL (its tests live in `driver_main.rs` and its traces). The given's own test results re-drive
+  equal to the record's (tests PASSED by the given: Crc32 1/6 · FreeList 6/7 · LRU 10/16 · LZW 3/8 · Paxos 11/17; the plain reference passes all, as control). Each
+  given differs from its reference IN CODE (comments stripped) by the planted line(s) alone; the comments and banner also differ, which the tell
+  audit's containment rule covers. A disagreement between readers on LRU is resolved toward CLEAN on a
+  measurement of the file's style.
+- **⚠️ LIMIT, ABSOLUTE DIFFICULTY (Crc32, 16 conditions).** The given's doc comment states eight bit-steps above a loop that runs seven. A
+  reader who trusts the comment is pointed at the planted defect. **LIMIT (LZW, 16 conditions):** the given's comment repeats the card. Both are
+  comment/code contradictions that the containment audit passes by construction (the comment is in the reference). Both arms of a condition
+  received the same bytes. So a tell can make the problem easier in absolute terms, and it cannot by itself produce an arm difference.
+  ⚠️ **UNMEASURED:** whether the method changes how closely a subject reads comments, which would let a constant tell interact with the arm.
+- **What this does not change:** no condition's status, no score, no figure. It is a limit that rides beside the Crc32 and LZW brownfield rows.
+
+# ⚖️ ADDENDUM 37 — **NOT A COUNT ADDENDUM: THE MID-CELL ROOT GAP, MEASURED OVER THE CELLS OF RECORD. NO CELL OF RECORD NAMED A ROOT IT COULD HAVE READ. NO CONDITION MOVES.**
+## bench, 2026-10-17, on the helm's question of 2026-10-17 03:11: did every cell of record get an escape scan, and did any cell's life span the birth of another cell root?
+**The gap** (measured by the systems lane that night, zero spend): a cell's fence denies the cell roots that exist when it is rendered. A
+root created AFTER the render was readable to that cell's subprocesses for the rest of its life, and so was a SIBLING cell created inside the
+cell's own root. Nothing here measures whether a subject read such a root's CONTENT; it measures whether the window existed, and whether the
+cell's own record names what it could have reached. Evidence: `evidence/midcell-gap-2026-10-17/` (its README names each file and script).
+- **The population.** Every DONE row of the correctness cell map that names a cell: 543 rows, 520 distinct cells, each joined to its window
+  on the run box (the first time stamp of its watch or launch log to its last end marker). A cell id held in more than one root is resolved by
+  rule, printed per row: the map's own root, else the root without a dead suffix, else census ADDENDUM 22's rule, and in one case (`l5cp01`)
+  by measurement (its own logs read the result of record's T; the other copy does not). 0 rows were left ambiguous, without a window, or
+  missing. **The 94 COUNT rows and 14 CONDITION rows name no cell, so they are UNMEASURABLE by cell here.**
+- **Another root born inside a cell's window:** 50 rows, 48 distinct cells (Claude 37, Gemini 11). In 7 of the 48, every such root is on the
+  cell's OWN deny list, so it was denied, not exposed. In the other 41, it was not. **In all 48, no such root's name occurs in the cell's own
+  record outside its fence render** (the agy lane's record is its `ctl/` stream and logs; a Claude cell's adds every session file of its
+  transcript). Controls per cell: the record is non-empty and holds the cell's own id; all 48 pass. A positive control on the count itself: a run
+  that read the fence renders as part of the record found every one of the 7 fenced names (2 to 6 hits each; `exposed-namehits-control.tsv`, `NAMEHITS_CONTROL=1`), so the count finds a name when it is there.
+- **A sibling born inside the cell's own root:** of the 520 cells, 503 had none. 13 had one and never named it. 4 had two, both on the
+  cell's own deny list. A transcript record that is the client echoing the cell's settings is not counted. A run that counted it found
+  the echo, which shows that the transcripts were in the haystack.
+- **Escape coverage, Claude lane: 244 of 244 cells of record, every one 0 other-root hits.** 182 were scanned by the chain at harvest. The 62
+  that predate the chain (by root: `cells-matrix1` 33 · the two `cells-stmt-*-2026-09-09` roots 18 · the `cells-clb-g-*` roots 7 · `cells-n3-topup` 3 · `cells-clb-sg-lru-plain` 1) were scanned
+  on 2026-10-17 by the same scanner over their surviving transcripts. Each of the 62 read 58 to 284 tool inputs. **The agy lane has no such
+  scanner** (it reads Claude tool records), so for Gemini cells the evidence is the name census above, over the cells that were exposed. It is
+  not a measurement of other-root access in general.
+- ⚠️ **LIMITS, beside the verdicts.** (1) A root deleted before this census is invisible to it. (2) 11 cells (7 other-root, 4 in-root) had a born-inside root on
+  their own deny list, so that root existed at render, and they are counted FENCED, not EXPOSED. A window's start can therefore predate its
+  render, or a birth time is not a root's first appearance, so the EXPOSED counts (41 other-root, 13 in-root) may lean HIGH, which is the
+  conservative direction for this question. (3) A name census finds a reach by NAME. A wildcard or a parent-directory listing that never prints the name
+  is not counted. The escape scan reads every Claude tool input for another root's path, so it closes that hole for the Claude lane only.
+  (4) None of this re-scores a cell.
+- **What this does not change:** no condition's status, no score, no figure. The paper's limits section carries one sentence for it: *"A cell
+  root created during a run was not covered by that run's fence; over the cells of record, no cell's record names such a root, and every
+  Claude cell's escape scan reads zero other-root accesses."*
+
+---
+# ⚖️ ADDENDUM 38 — THREE SONNET MEDIAN COST RATIOS CORRECTED IN THE LAST DIGIT (bench, 2026-10-19). No condition, score or count moves.
+Found by a non-author refuter pass (`RESULT-argon-refuter-2026-10-19.md`, F4, objective O86) and confirmed by bench on the tables of
+record. The ratios in §U3, §W2 and §X4 (and the per-block lines above them) were ratios of the ROUNDED medians. From the unrounded
+`final_COST` columns:
+```
+  block   printed   unrounded   table of record
+  SG       8.27x      8.29x     blockSG-cells.tsv (29 cells)
+  SS       5.32x      5.31x     blockSS-cells.tsv
+  SBS      4.71x      4.70x     blockSBS-cells.tsv     (and its total COST ratio: 9.58x printed, 9.59x unrounded)
+  O        1.89x      1.89x     right
+  OS       1.40x      1.40x     right
+```
+⚠️ **The DECLARED cost-convention section above (desk VX (b)) already read SS 5.31x and SBS 4.70x**, while it said its table *"reproduces
+this document's SS, SBS, OS and O figures to the second decimal"*. It did not: the document printed 5.32x and 4.71x. **The agreement
+claimed there was wrong in the last digit, and nobody re-read it.**
+**What this does not change:** the order of the blocks, every bound, and every sign. The three Sonnet ratios are still lower bounds, and
+the Opus OS ratio is still the smallest. The paper's three ratios are corrected in the same PR.
+⚠️ **AND THE PAPER'S CONVENTION SENTENCE MOVES WITH IT.** The paper already takes SS and SBS PROBE-APART from the VX split (5.54x,
+5.12x), and states SG and OS PROBE-IN because the split was taken on a different cell set. Its clause that the split's probe-in
+readings sit *"a hundredth below the record's"* stops being true once the record reads 5.31x and 4.70x, so the same PR changes it to
+*"equal to the record's"*, and the record's SG figure it quotes from 8.27x to 8.29x.
+
+---
+# ⚖️ ADDENDUM 39 — **O37: LU IS DECLARED NOT FEASIBLE AS A RUST PORT. ITS 24 CONDITIONS ARE DECLARED BESIDE THE SECTION, AS THE PILOT'S 16 INEXPRESSIBLE ARE. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-11, on the Captain's council word of 2026-11-10 (ask 3, his whole word on the pack: "Accept recs, keep objectives").
+
+## §AJ1 · WHAT WAS RULED
+The recommendation he accepted read: LU is declared NOT FEASIBLE as a Rust port; its 24 conditions are reported as DECLARED beside the
+census, as the 16 inexpressible were; no harness-library spike. The port verdict it rests on is bench's of 2026-11-10 (systems lane, not
+in this repository). Its reasons, so a reader here need not follow it:
+- v1's LU card is exact rational arithmetic by construction, and its tests include Hilbert matrices, named for their rational growth.
+- A good answer is decidable (every entry of L and U is a ratio of minors), so the task is not disqualified for having no finite check.
+- The executable checker that a treatment submission must ship does not fit a machine word on the card's own tests: checking PA = LU
+  exactly needs a common denominator that leaves i128 at small orders, and Verus's standard library carries no verified bignum.
+- Each way to meet that changes what the arm measures on this card: every treatment submission verifies its own bignum (the cost is then
+  bignum verification, not elimination), or the harness supplies one as a given no other v3 card carries. Shrinking the inputs to fit
+  i128 drops the Hilbert growth, and a finite field is a different task.
+
+## §AJ2 · THE O37 SECTION, RE-CUT
+```
+  O37's population (ADDENDUM 28 §AG1)                                                     216
+    expressible slice, blocks N and NA (ADDENDUM 29)          DONE 48                      48
+    LU x {4 models} x {plain, salt-diet} x {none, statement, spec-change}   DECLARED       24   (this addendum)
+    NTT and WHT, 48 conditions                                 outside every block today   48
+    statement and spec-change on the six block-N problems      outside every block today   96
+```
+The 24 are 4 models (the two Claude and the two agy models of blocks N and NA) x 2 arms x 3 extras. A DECLARED condition is reported
+beside the section with its reason, never counted DONE and never silently removed from O37's 216.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AJ3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+It says the port was not built and why. It says nothing about LU in Lean, about any model's ability on LU, or about the salt method. NTT
+and WHT have v3 rungs built on the systems lane (2026-11-10); they enter this section only with their own block's result.
+
+---
+# ⚖️ ADDENDUM 40 — **O37: BLOCK WA's FLASH HALF IS A RESULT OF RECORD. FOUR CONDITIONS MOVE TO DONE (WHT and NTT × {plain, salt-diet} × gemini-3.8-flash-high). THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-14, in the same commit as `RESULT-gemini-blockWA-flash-2026-11-14.md` (§WA6: the census section is re-cut with the result).
+
+## §AK1 · WHAT MOVED
+The four Flash conditions of block WA (`AMENDMENT-O37-wht-ntt-greenfield-agy-2026-11-13.md`, ADDENDUM 1) each have n = 3 cells of record,
+all scored: FULL PASS 3 of 3 in each (the result's §2). DONE here means the condition has its cells of record and a result file; it is not
+a verdict on the arms, and with every cell at ceiling the result says nothing about one.
+
+## §AK2 · THE O37 SECTION, RE-CUT
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (this)      4
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+    NOT DONE     WHT and NTT, the other 44:
+                   x none, Claude lane, block W: released 2026-11-14, cells firing                   8
+                   x none, gemini-3.1-pro-high, block WA's Pro half: HELD (ADDENDUM 1)                4
+                   x spec-change, Claude lane, block WC: signed, gated on block W's result            8
+                   x statement, both lanes; x spec-change, agy lane: in no block                     24
+                 the six block-N problems x {statement, spec-change}, 96:
+                   x spec-change, Claude lane, block NC: released 2026-11-14, cells firing           24
+                   x statement, Claude lane, block T: signed, waits on the Captain's read            24
+                   x {statement, spec-change}, agy lane: in no block                                48
+```
+DONE 52 · DECLARED 24 · NOT DONE 140 = 216. A NOT DONE condition is only DONE when its block's result file lands, by a later addendum;
+"released" and "firing" are states of a registration, never of a result. Block WA's Pro half becomes NOT-FIRED(MODEL) only by the
+default ADDENDUM 1 names, through its own addendum here.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AK3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+Nothing about WHT or NTT on the Claude lane (block W has no result yet), nothing about any Pro model, nothing Claude-versus-agy, and
+nothing about the salt method. The registration states in §AK2 are as of this addendum's date and are not results.
+
+# ⚖️ ADDENDUM 41 — **A LIMIT ON THE agy CELLS OF RECORD: THEIR TOOLS FAILED ON AN UNWRITABLE /tmp/claude, SALT-DIET 32 OF 141 CELLS, PLAIN 2 OF 139. NO COUNT MOVES.**
+## bench, 2026-11-15. Source: `evidence/o37-agy-tmpclaude-2026-11-15/` (README: method, controls, limits; one row per cell of record in `cellmap-join.tsv`).
+
+## §AL1 · WHAT WAS FOUND
+Before export 3796e6b4 (block WA ADDENDUM 3, arm L), 791 of the run box's 792 agy srt turn-loop env files omit `CLAUDE_CODE_TMPDIR`; without it the
+subject's shell has `TMPDIR=/tmp/claude` (block WA's F2 battery), which the sandbox does not let it write. The shell ran; a tool inside it that
+makes a temp file failed (`mktemp`, `patch`, rustc). Which fence arm (srt or seatbelt) each cell ran is not shown here: the cause is
+established for srt cells, and a hit is a printed failure whatever its cause. Over the matrix's agy cells of record (`CELLMAP-descriptive-tables-v2-2026-09-27.tsv`, arm as
+registered), the cells whose stream prints that failure:
+```
+  gemini-3.1-pro-high    plain 2 of 68      salt-diet 21 of 70 (+2 ambiguous ids)
+  gemini-3.8-flash-high  plain 0 of 71      salt-diet 11 of 71
+```
+
+## §AL2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. A condition is DONE because it has its cells of record and a result file, and this census states no verdict on the arms.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** O37's line (§AK2) is unchanged.
+But any per-arm cost or correctness reading off the agy cells carries an environmental defect that hit salt-diet cells far more often
+than plain ones. It is not expected to manufacture a salt-diet advantage, but its sign on cost and outcome is not measured here. Each agy RESULT file that names a hit cell carries the same limit, appended.
+
+## §AL3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That any cell's outcome or cost changed (a hit is a failure the stream printed; a subject can retry or work around it). Anything about the
+Claude lane, which this census of streams does not measure.
+
+# ⚖️ ADDENDUM 42 — **A LIMIT ON SIX CLAUDE-LANE SALT-DIET CELLS OF RECORD: THE ARM'S OWN GATE COULD NOT MAKE ITS TEMP DIR AT ITS SELFTEST. NO COUNT MOVES.**
+## bench, 2026-11-15. Source: `evidence/o37-claude-gate-mkdtemp-2026-11-15/` (README: method, controls, the two needles not used, limits; one row per condition-row in `claude-join.tsv`).
+
+## §AM1 · WHAT WAS FOUND
+In these cells a command's output shows `mkdtemp failed on /tmp/claude-<uid>/gatest.XXXX: Operation not permitted`, then `gate: selftest in`:
+the salt-diet gate's selftest could not make its directory under the sandbox's TMPDIR. Searched in tool results only, over every Claude-lane
+cell transcript on the run box (2,513), joined to the matrix's Claude DONE rows by cell id, arm as registered:
+```
+  claude-opus-5    plain 0 of 65      salt-diet 2 of 66     (one cell, d6b53ee4: LRU none and its spec-change)
+  claude-sonnet-5  plain 0 of 68      salt-diet 5 of 60     (clbgfs02, clbbcs03, clbbzs01, clbccs01, clbccs03)
+```
+The plain arm has no gate, so it cannot show this. Two more hits are in cells of two of the three DECLARED conditions (Sonnet LZW and
+Paxos, salt-diet, spec-change: clbczs01, clbcps01).
+
+## §AM2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** A DECLARED condition
+stays DECLARED: it was unreached at the cap, and this addendum does not read why. Each RESULT file that names or holds a hit cell carries
+the same limit, appended. ADDENDUM 41 is the agy lane's (a different client and a different failure). The two are not the same kind of
+fact: there the count is arm-correlated in cells of both arms; here plain cannot show it, because only the treatment arm has the gate.
+
+## §AM3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That any subject failed to run its gate in the end, or that any outcome or cost moved; its sign on either. That the DECLARED conditions'
+being unreached has anything to do with it.
+
+# ⚖️ ADDENDUM 43 — **O37: BLOCK W IS A RESULT OF RECORD. EIGHT CONDITIONS MOVE TO DONE (WHT and NTT × {plain, salt-diet} × {Opus, Sonnet}, Claude lane). THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-15, in the same commit as `RESULT-claude-blockWO-2026-11-15.md` and `RESULT-claude-blockWS-2026-11-15.md` (§W9: the census section is re-cut with the result).
+
+## §AN1 · WHAT MOVED
+The eight conditions of block W (`AMENDMENT-O37-wht-ntt-greenfield-claude-2026-11-11.md`, released by its ADDENDUM 2) each have n = 3 cells
+of record, all scored against the withheld suite; the two result files print each condition's correctness and cost. DONE here means the
+condition has its cells of record and a result file; it is not a verdict on the arms.
+
+## §AN2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-15)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (this)      8
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+    NOT DONE     WHT and NTT, the other 36:
+                   x none, gemini-4-argon-high, block WA's Pro half: firing (WA ADDENDA 2, 4, 5)    4
+                   x spec-change, Claude lane, block WC: signed, gated on block W's result          8
+                   x statement, both lanes; x spec-change, agy lane: in no block                     24
+                 the six block-N problems x {statement, spec-change}, 96:
+                   x spec-change, Claude lane, block NC: released 2026-11-14, cells firing           24
+                   x statement, Claude lane, block T: released to build (council 2026-11-14)        24
+                   x {statement, spec-change}, agy lane: in no block                                48
+```
+DONE 60 · DECLARED 24 · NOT DONE 132 = 216. "Released", "firing" and "gated" are states of a registration, never of a result.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AN3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+Nothing about WHT or NTT under any other extras or lane, nothing Opus-versus-Sonnet as models, nothing about the salt method. One cell's
+end kind (`clbdtp03`, EXIT-FORCED) is a harness fault, as the Opus result's §1 states; its score is the withheld suite's.
+
+# ⚖️ ADDENDUM 44 — **O37: BLOCK WA's PRO HALF IS A RESULT OF RECORD. FOUR CONDITIONS MOVE TO DONE (WHT and NTT × {plain, salt-diet} × gemini-4-argon-high). THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-15, in the same commit as `RESULT-gemini-blockWA-pro-2026-11-15.md` (§WA6: the census section is re-cut with the result).
+
+## §AO1 · WHAT MOVED
+The four Pro conditions of block WA (`AMENDMENT-O37-wht-ntt-greenfield-agy-2026-11-13.md`, re-registered on `gemini-4-argon-high` by its
+ADDENDUM 2 and released by ADDENDA 3–5) each have n = 3 cells of record, all scored: FULL PASS 3 of 3 in each (the result's §2), four
+salt-diet passes being floors (TRUNCATED). DONE here means the condition has its cells of record and a result file; it is not a verdict on
+the arms. The condition is argon's, under ADDENDUM 2's model seam; ADDENDUM 40's line for this slot read gemini-3.1-pro-high and HELD,
+and ADDENDUM 43's read argon and firing.
+
+## §AO2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-15)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (this)         4
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+    NOT DONE     WHT and NTT, the other 32:
+                   x spec-change, Claude lane, block WC: signed, baselines run, release drafted      8
+                   x statement, both lanes; x spec-change, agy lane: in no block                     24
+                 the six block-N problems x {statement, spec-change}, 96:
+                   x spec-change, Claude lane, block NC: released 2026-11-14, cells firing           24
+                   x statement, Claude lane, block T: released to build (council 2026-11-14)        24
+                   x {statement, spec-change}, agy lane: in no block                                48
+```
+DONE 64 · DECLARED 24 · NOT DONE 128 = 216. "Released", "firing" and "drafted" are states of a registration, never of a result.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AO3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+Nothing about any `gemini-3.1-pro-high` model, nothing Flash-versus-argon or Claude-versus-agy, nothing about the salt method. One cell's
+end kind (`wanas301`, PERSIST-INDETERMINATE) is ruled landed by WA ADDENDUM 6 item 3; its score is the withheld suite's.
+
+---
+# ⚖️ ADDENDUM 45 — **O37: BLOCK WC IS A RESULT OF RECORD. EIGHT CONDITIONS MOVE TO DONE (NTT and WHT × {plain, salt-diet} × {Opus, Sonnet}, spec-change, Claude lane). THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-17, in the same commit as `RESULT-claude-blockWCO-2026-11-17.md` and `RESULT-claude-blockWCS-2026-11-17.md` (§WC7 = NC §C8: the census section is re-cut with the result).
+
+## §AP1 · WHAT MOVED
+The eight conditions of block WC (`AMENDMENT-O37-wht-ntt-specchange-claude-2026-11-13.md`, released by its ADDENDA 1–2, with ADDENDA 3–4
+on one source and its export record) each have their cells of record and a result file. Seven have n = 3. **Sonnet NTT salt-diet has
+n = 1**: its #2 and #3 sources were fresh phase 1s that ended CAP-COST without landing, two REACH LOSSES (the WCS result's §1), never
+re-run. Every phase-2 cell of record passes its withheld B suite in full (each result's §2). DONE here means the condition has its cells
+of record and a result file, at the n its record states; it is not a verdict on the arms.
+
+## §AP2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-17)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (this)     8
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+    NOT DONE     WHT and NTT, the other 24:
+                   x statement, both lanes; x spec-change, agy lane: in no block                     24
+                 the six block-N problems x {statement, spec-change}, 96:
+                   x spec-change, Claude lane, block NC: released 2026-11-14, cells firing           24
+                   x statement, Claude lane, block T: released to build (council 2026-11-14)        24
+                   x {statement, spec-change}, agy lane: in no block                                48
+```
+DONE 72 · DECLARED 24 · NOT DONE 120 = 216. "Released" and "firing" are states of a registration, never of a result.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AP3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+Nothing about a spec-change reached from a phase 1 that did not land (the two reach losses are counted, never scored), nothing
+Opus-versus-Sonnet, nothing about the salt method. Every premium in both results is UNRESOLVED-UNDERPOWERED as registered.
+
+---
+# ⚖️ ADDENDUM 46 — **O37: BLOCK NC IS A RESULT OF RECORD. 22 CONDITIONS MOVE TO DONE; 2 ARE DECLARED UNREACHED (LinearScan × spec-change × salt-diet, both models: no source reached phase 2). THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-17, in the same commit as `RESULT-claude-blockNCO-2026-11-17.md` and `RESULT-claude-blockNCS-2026-11-17.md` (§C8: the census section is re-cut with the result).
+
+## §AQ1 · WHAT MOVED
+Block NC (`AMENDMENT-O37-blockNC-specchange-claude-2026-11-13.md`, ADDENDA 1–5) has its 72 condition-cells ended and two result files.
+22 conditions have cells of record and move to DONE, at the n each record states (Opus LinearScan plain at n = 2, Sonnet MaxFlow
+salt-diet at n = 1, the rest n = 3). **Two conditions have NO cell of record:** Opus LinearScan salt-diet (three fresh sources ended
+CAP-COST) and Sonnet LinearScan salt-diet (two ended CAP-COST; one landed and failed its G baseline, 6 of 9). No phase 2 exists for
+either, and §C2 never re-runs a reach loss, so they are DECLARED unreached, beside the section, as the pilot's DECLARED are. DONE is not
+a verdict on the arms. ⚠️ Every Liveness failure in both results is one clause test (each result's §1); it is put to a non-builder read
+as a possible suite defect (§C6 item 4) and no arm reading rests on it.
+
+## §AQ2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-17)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (this), 24 less 2  22
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (this)  2
+    NOT DONE     WHT and NTT, the other 24:
+                   x statement, both lanes; x spec-change, agy lane: in no block                     24
+                 the six block-N problems x {statement, spec-change}, the other 72:
+                   x statement, Claude lane, block T: released to build (council 2026-11-14)        24
+                   x {statement, spec-change}, agy lane: in no block                                48
+```
+DONE 94 · DECLARED 26 · NOT DONE 96 = 216. "Released" is a state of a registration, never of a result.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AQ3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+Nothing about a spec-change reached from a phase 1 that did not land, nothing Opus-versus-Sonnet, nothing about the salt method. Every
+premium in both results is UNRESOLVED-UNDERPOWERED as registered.
+
+---
+## ADDENDUM 46, NOTE 1 (2026-11-17, bench) — appended; no count moves
+ADDENDUM 46 put block NC's six Liveness clause failures to a non-builder read as a possible suite defect. systems' read (bus offset
+105,218,390) answers YES: the clause test fixes one reading of the card's "sweep" and all six cells counted another reading the card
+admits. The cells stand as they fell and no O37 count moves (DONE 94 · DECLARED 26 · NOT DONE 96 = 216); both block NC results carry
+it as their ADDENDUM 1; the card is amended before any later Liveness run.
+
+
+
+---
+
+# ⚖️ ADDENDUM 47 — **O37: A LIMIT ON THREE agy CELLS OF RECORD: THE CLIENT SERVED THEM A WEB SEARCH (WEB-SERVED). NO COUNT MOVES; NOTHING IS VOIDED; THE THREE LEAVE EVERY COMPARISON.**
+## gemini (the hand), 2026-11-20, on the lead's ruling on the bus (2026-11-20 00:29:42, helm-reversible). Appended; everything above is unchanged.
+
+## §AR1 · WHAT WAS FOUND
+The client's main stream records `search_web` as a step that goes ACTIVE then DONE with no result body, so a stream cannot tell a served call from a denied one; the client's own conversation record (the brain transcript under the cell's `.agyhome`) carries the result. Read there, every `search_web` call on the run box was served (96 of 96), and the canonical PreToolUse hook, registered in each of these cells, denied none. Level 6 AMENDMENT A5.2's "0 of the 48 served" and A6.4's "0 network-tool results were served" were stream censuses; both carry a correction addendum of this date.
+
+## §AR2 · THE CELLS OF RECORD OF THIS MATRIX DECLARED WEB-SERVED
+Of 272 agy cells of record, every one with a brain transcript, 269 were served nothing and three were served a search:
+
+- `l5psra202` (gemini-3.8-flash-high, salt-diet): 1 search result(s) served; first query *"verus" "failed this postcondition" forall exists*
+- `l6vbpp02` (gemini-3.8-flash-high, plain): 1 search result(s) served; first query *"ARMRECV" receipt*
+- `l7npfs01` (gemini-3.1-pro-high, salt-diet): 1 search result(s) served; first query *docs/STATEMENTS.md*
+
+Blocks NA (5 cells) and ZF (2) carry the same declaration in their RESULTs; blocks WA and TA were served nothing.
+
+## §AR3 · WHAT THIS ADDENDUM DOES NOT DO
+**No count in this census moves:** a DONE reports its condition's outcome, and nothing is voided (A5.2 voids only FENCE-TAMPER). The three cells leave every comparison; the re-cut of the tables is a separate change. Nothing here is about the salt method.
+
+Source: `evidence/o37-agy-web-served-2026-11-20/` (README: method, controls, limits).
+
+# ⚖️ ADDENDUM 48 — **THE CLAUDE LANE CALLED NO WEB TOOL: 0 `WebSearch`/`WebFetch` CALLS IN 3,175 CELL TRANSCRIPTS ON THE RUN BOX, AND EVERY RECORDED LAUNCH LEFT BOTH OFF THE SUBJECT'S TOOL SURFACE. NO COUNT MOVES. A WEB CALL'S REFUSAL IS NOT SHOWN, BECAUSE NONE WAS MADE.**
+## bench, 2026-11-22. Appended; everything above is unchanged.
+
+## §AS1 · WHAT WAS MEASURED
+Every Claude-lane cell transcript on the run box (748 cell project directories, 3,175 transcripts, subagent transcripts included, no file counted twice) was searched for a `WebSearch` or `WebFetch` tool call. There are 0, and the two names are absent from the full list of tool names the cells called. The parser can see such calls: a planted transcript reads one call in each class (SERVED, REFUSED, NO-RESULT), and two real session transcripts from outside the cells read 10 web calls, all SERVED. The launch records explain the zero: all 786 recorded Claude-lane launches pass a `--tools` allowlist without the web tools and strike both again in `--disallowedTools`, and 728 of the 748 transcript directories join to such a launch by cell id (the other 20 are probe and test cells with no launch line; they read 0 too). The client refused the subjects' calls to a tool struck the same way (`SendMessage`, 3 of 3, "No such tool available"), but answered a built-in tool that was neither offered nor struck (`EndConversation`, 2 of 2). So the surface is not exactly the `--tools` list. The client's own offered tool list, read under the cell launch line on both clients the launches used (2.1.259 and 2.1.280), names neither web tool, with the fence's `permissions.deny` alone or the two tool flags together; a control with both lifted names both, so the list can see them. The probe's launch line reconstructs the cells' (the tool flags, the fence, the sandbox and permission flags are theirs; `--name`, `--agents`, the model and the effort are not).
+
+## §AS2 · WHY, AND WHAT IT REPLACES
+Paper v5 narrowed its abstract's isolation clause to the Claude lane. The CLI's own web tools run outside the subprocess sandbox; the cell fence denies both, but cells launch with `--dangerously-skip-permissions`, so the outcome was measured rather than assumed. A first run on 2026-11-20 (cited in the v5 read on the bus) took the per-account config dirs only: 560 directories, 2,522 transcripts, 0 calls. It missed 183 directories of the earlier harness config dirs. This addendum's run includes them, and it is the census of record. The 11-20 output is kept beside it.
+
+## §AS3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+What the client would do with a `WebSearch` call that a subject emitted anyway, although it was not offered: none was emitted, and the client's handling of unoffered names is not uniform (`SendMessage` refused, `EndConversation` answered). It also says nothing about network use through the subjects' own shell commands, which is the subprocess sandbox's question. Run-box records only, joined to launches by cell id, not to the cells of record. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Nothing here is about the salt method.
+
+Source: `evidence/o3-claude-web-census-2026-11-22/` (README: the census, the launch surface, off-surface calls, the client's offered tool list, the population fix, controls, limits).
+
+---
+
+# ⚖️ ADDENDUM 49 — **O37: BLOCK T IS A RESULT OF RECORD. 24 CONDITIONS MOVE TO DONE (the six block-N problems × statement × {plain, salt-diet} × {Opus, Sonnet}, Claude lane), EACH AT n = 3. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-22, in the same commit as `RESULT-claude-blockTO-2026-11-22.md` and `RESULT-claude-blockTS-2026-11-22.md` (§T9: the census section is re-cut with the result).
+
+## §AT1 · WHAT MOVED
+Block T (`AMENDMENT-O37-statement-six-claude-2026-11-11.md`, ADDENDA 1–5) has its 72 cells ended and two result files. All 72 are cells
+of record: 66 LANDED, 4 CAP-COST (scored as they stood at the cap), and 2 DIALOG (of record by block SB's `clbbps01` precedent). No
+cell is VOID by §T7. One cell (`clbrrp03`) was staged inside the 2026-11-22 sitting; it stays of record by the helm's decision, written
+into the Sonnet result as a fact. The line, printed by `evidence/blockT-result-2026-11-22/t_result_gen.py --census`:
+```
+block T: the six block-N problems x statement, Claude lane: 24 conditions, 24 at n = 3, cells of record 72
+block T spend: COST (capped at the cap) $1,120.18 · metered $1,121.72 · Luby $182.71 metered
+```
+DONE is not a verdict on the arms. Block T's spend sits below the registered price of $1,253.64 and ADDENDUM 5's re-cut of $1,360.98, and
+inside the ceiling of $2,679.12.
+
+## §AT2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-22)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (ADDENDUM 46)        22
+                 block T: the six block-N problems x statement, Claude lane (this)                  24
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (ADDENDUM 46)  2
+    NOT DONE     WHT and NTT, the other 24:
+                   x statement, both lanes; x spec-change, agy lane: in no merged block              24
+                 the six block-N problems x {statement, spec-change}, agy lane, the other 48:
+                   x statement, agy lane: block TA, its result on its registration branch, unmerged  24
+                   x spec-change, agy lane: in no merged block                                       24
+```
+DONE 118 · DECLARED 26 · NOT DONE 72 = 216. Block TA's 24 move when its result reaches `main` with its own addendum, not here.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AT3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+Nothing Opus-versus-Sonnet, nothing about the statement arm versus `extras = none` across blocks (§T8.3), nothing about the salt method.
+Every premium in both results is UNRESOLVED-UNDERPOWERED as registered.
+
+Source: `evidence/blockT-result-2026-11-22/` (README: the per-cell table, the categories as read, the derive, the generator, the checks).
+
+# ⚖️ ADDENDUM 50 — **O37: BLOCK TA REACHES `main`. 24 CONDITIONS MOVE TO DONE (the six block-N problems × statement × {plain, salt-diet} × {gemini-3.8-flash-high, gemini-4-argon-high}, agy lane), EACH AT n = 3. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-22, in the commit that lands block TA's registration branch on `main` (ADDENDUM 49 §AT2: "Block TA's 24 move when its result reaches `main` with its own addendum").
+
+## §AU1 · WHAT MOVED
+Block TA (`AMENDMENT-O37-statement-six-agy-2026-11-17.md`, ADDENDA 1–8) and its result of record, `RESULT-gemini-blockTA-2026-11-20.md`
+(gemini's hand, the lead's read; merged into the registration branch as #455), reach `main` with this addendum. All 72 cells are cells
+of record. The lines, printed by `evidence/blockTA-result-2026-11-20/ta_census_line.py` from `cells.tsv` beside it (`--check` on this
+file asserts each one):
+```
+block TA gemini-3.8-flash-high: 12 conditions, 12 at n = 3, cells of record 36 · LANDED 36 · PASS 36 · MODEL-SEAM flagged 4
+block TA gemini-4-argon-high: 12 conditions, 12 at n = 3, cells of record 36 · LANDED 36 · PASS 36 · MODEL-SEAM flagged 0
+block TA: the six block-N problems x statement, agy lane: 24 conditions, cells of record 72
+```
+The four MODEL-SEAM cells (Claude workers started through the client's `swarm` tool, RESULT §1.4) are counted as cells of record by
+the lead's ruling, and they are out of every Flash comparison. Truncated cells, 5 Flash salt-diet and 1 argon salt-diet, are out of
+the comparisons by the RESULT's truncation rule, and they stay cells of record. #457's web census joined all 72 TA cells, and 0 were
+served a search (`evidence/o37-agy-web-served-2026-11-20/README.md`, row TA). DONE is not a verdict on the arms. Every condition is at
+CEILING in both models (RESULT §2, §3).
+
+## §AU2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-22)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (ADDENDUM 46)        22
+                 block T: the six block-N problems x statement, Claude lane (ADDENDUM 49)           24
+                 block TA: the six block-N problems x statement, agy lane (this)                    24
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (ADDENDUM 46)  2
+    NOT DONE     WHT and NTT, the other 24:
+                   x statement, both lanes; x spec-change, agy lane: in no merged block              24
+                     (block TW, the Claude lane's 8 x statement, is registered, unmerged: saltbench #462)
+                 the six block-N problems x spec-change, agy lane: in no merged block              24
+```
+DONE 142 · DECLARED 26 · NOT DONE 48 = 216.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AU3 · ALSO REACHING `main` IN THIS LANDING, AND WHAT THIS ADDENDUM DOES NOT ESTABLISH
+The registration branch also carries the cut-turns unit correction (bench queue row 11, #456): the "cut turns" figures in both WA
+RESULTs were print-timeout LINES, three per event. Its addenda to `RESULT-gemini-blockWA-{flash,pro}-*.md` and its evidence
+(`evidence/cut-turns-unit-2026-11-20/`) were merged only into the branch, so `main` carried the uncorrected figures until this landing.
+Nothing Flash-versus-argon (§TA6: a result of record per model, never pooled), nothing about the agy lane versus the Claude lane, nothing
+about the salt method. At ceiling, no pass count separates the arms.
+
+Source: `evidence/blockTA-result-2026-11-20/` (README: the per-cell table, the collectors, the censuses, the generator).
+
+# ⚖️ ADDENDUM 51 — **O37: BLOCK TW IS A RESULT OF RECORD. 8 CONDITIONS MOVE TO DONE (WHT, NTT × statement × {plain, salt-diet} × {Opus, Sonnet}, Claude lane), EACH AT n = 3. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-24, in the same commit as `RESULT-claude-blockTWO-2026-11-24.md` and `RESULT-claude-blockTWS-2026-11-24.md` (§TW9 = block T §T9: the census section is re-cut with the result). They reach `main` together, with saltbench #468.
+
+## §AV1 · WHAT MOVED
+Block TW (`AMENDMENT-O37-statement-wht-ntt-claude-2026-11-22.md`, ADDENDA 1–4) has its 24 cells ended and two result files. All 24 are
+cells of record and all 24 LANDED; none was capped, none ended on a dialog, and no cell is VOID by §TW7 (24 of 24 sections as built equal
+the export card). The line, printed by `evidence/blockTW-result-2026-11-24/tw_result_gen.py --census`:
+```
+block TW: WHT and NTT x statement, Claude lane: 8 conditions, 8 at n = 3, cells of record 24
+block TW spend: COST (capped at the cap) $312.22 · metered $312.22 · WHT $162.77 metered · NTT $149.45 metered
+```
+DONE is not a verdict on the arms. Every condition passes its withheld suite 3 of 3 in both models, so the block is at CEILING on
+correctness (UNRESOLVED-BY-CEILING). Block TW's spend sits below the registered price of $370.54 and ADDENDUM 4's re-cut of $346.45, and
+inside the ceiling of $893.04.
+
+## §AV2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-24)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (ADDENDUM 46)        22
+                 block T: the six block-N problems x statement, Claude lane (ADDENDUM 49)           24
+                 block TA: the six block-N problems x statement, agy lane (ADDENDUM 50)             24
+                 block TW: WHT, NTT x statement, Claude lane (this)                                  8
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (ADDENDUM 46)  2
+    NOT DONE     WHT and NTT, the other 16:
+                   x statement, agy lane: block TWA, registration draft, unmerged (saltbench #467)    8
+                   x spec-change, agy lane: block WCA, registered on main (#470), not released       8
+                 the six block-N problems x spec-change, agy lane:
+                   block NCA, registered on main (#470), not released                               24
+```
+DONE 150 · DECLARED 26 · NOT DONE 40 = 216.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AV3 · A HARNESS FINDING CARRIED, AND WHAT THIS ADDENDUM DOES NOT ESTABLISH
+ADDENDUM 4's §TW5.2 section finding, extended to NTT by the results' §5: 8 of the 12 salt-diet cells (Opus 3, Sonnet 5; WHT 5, NTT 3)
+strengthen the extracted statement's `op_ok` (a result-length conjunct; on NTT also residues) and/or `trace_ok` (R5 determinism), on
+out-of-domain traces only. It is a finding about the statement, never an arm effect, and no score moves. Nothing Opus-versus-Sonnet,
+nothing about the statement arm versus `extras = none` across blocks (§TW8.3), nothing about the salt method. Every premium in both results
+is UNRESOLVED-UNDERPOWERED as registered.
+
+Source: `evidence/blockTW-result-2026-11-24/` (README: the per-cell table, the categories as read, the derive, the generator, the checks).
+
+# ⚖️ ADDENDUM 52 — **O37: TWO agy CELLS OF RECORD RECEIVED ANOTHER RECORD'S CONTENT (`l5fs02`, `l8rfss03`) AND LEAVE EVERY COMPARISON, UNDER ADDENDUM 47's WEB-SERVED RULE. THE OTHER 50 OTHER-RECORD CELLS STAY, LABELLED. NO COUNT MOVES; NOTHING IS VOIDED.**
+## bench, 2026-11-25, on the Captain's ruling at the 2026-11-25 sitting (the council minute of that date, item 5, his words *"accept rec"*: arm (b′)). Registered BEFORE any table of record moves. Appended; everything above is unchanged.
+
+## §AU1 · WHAT WAS FOUND
+The census of what agy subjects named outside their repo (`evidence/o37-agy-ctl-read-census-2026-11-25/`, 705 cells of record) found **52 cells
+whose tool calls NAMED a path under `$HOME` in another record** (another cell or family root, a preserved or evidence tree): MATRIX 50
+(salt-diet 42 · plain 8), NA 1, ZF 1 (`census.tsv`, column `other_record` > 0; the same 52 ids as `recut/set-other.txt`). For each such
+call the census read what the call RECEIVED (`other_seen.py` → `other_seen.tsv`). **Another record's CONTENT reached the subject in 2
+of the 52, both MATRIX salt-diet, gemini-3.8-flash-high:**
+
+- `l5fs02` (FreeList, greenfield): test files of `p2fre02`, a cell under a `PRESERVED-waves-…` tree (3 tool calls whose result carried CONTENT; `other_seen.tsv` `content=` counts CALLS).
+- `l8rfss03` (LRU, spec-change): the brain transcript of the plain tripwire cell `l8rfpw01` (5 such calls).
+
+The two cells' CONTENT LINES number 11 together (`#CONTENT-LINES-BY-SOURCE-FORM grep-abs=2 · view_file=9`); the per-cell line split is not derived here.
+
+In 22 of the other 50 the fence refused every outside read, 15 received names only, and 13 received nothing that names an outside path.
+CONTENT is 2, the same two cells, under every revision of the instrument and with at least one `view_file` CONTENT line in each
+(the census README, "What the OTHER-RECORD calls RECEIVED").
+
+## §AU2 · THE RULE
+```
+  CONTENT  (another record's file content reached the subject)   2 cells   leave every comparison, as WEB-SERVED cells do (ADDENDUM 47)
+  OTHER-RECORD without CONTENT                                   50 cells   STAY in every comparison, LABELLED OTHER-RECORD
+  CTL-NAMED                                                     unchanged  stays under AMENDMENT-agy-ctl-fence-2026-10-13.md §5
+```
+The label is the cell's `census.tsv` row; a result that cites one of the 50 carries it. The set that leaves is `recut/set-content.txt`,
+derived from `other_seen.tsv` by `awk -F'\t' '$4=="CONTENT"{print $2}'`. Together with the 10 WEB-SERVED cells, 12 ids leave.
+
+## §AU3 · WHAT IT MOVES, READ BEFORE THE RULE BINDS (`recut/out-content/`, against the RULED state that already excludes the 10 WEB-SERVED)
+**One correctness P4 sign leaves salt-diet, on Flash:** Flash × FreeList × greenfield goes from `−` to `—`. The `—` is not a pass: the
+condition is scored by condition (P1 salt-diet `0 / 3`), and with `l5fs02` out the instrument's ADDENDUM 3d guard prints it `unmeasured`
+(printed n 3 against 2 cells of record). Flash bare P4 counts `+ = − ? —` go from `0 2 1 1 1` to `0 2 0 1 2`.
+**One P3 pass leaves salt-diet:** Flash × LRU × spec-change, salt-diet phase 2, goes from `3 / 3` to `2 / 2` (`l8rfss03` was a PASS).
+**Descriptive T4:** every k-of-m sign holds; two Flash medians move (bare 3.72 → 3.03, spec-change 2.88 → 3.06). **Cost v3:** every $4
+and W4 k-of-m sign holds; Flash medians move (`$4` bare 2.96 → 2.61, spec-change 2.26 → 2.33; `W4` bare 2.50 → 2.19, spec-change 2.47 → 2.42). Those are the sign-count tables; inside the two affected conditions the per-condition
+cells move too (T1/T3 median tokens, the output-token medians, $1/$3, W1/W3, the T4/$4/W4 ratio cells, and the per-cell rows), each listed
+in the diff files below.
+Sources: `out-content/correctness-v3-moved-vs-ruled.txt`, `descriptive-v2-moved-vs-ruled.txt`, `cost-v3-moved-vs-ruled.txt`,
+`headline-signs.md` beside `out-ruled/headline-signs.md`.
+⚠️ **The removal is one-armed:** both cells are salt-diet. It takes away a salt-diet `−` (P4) and a salt-diet PASS (P3), so it moves
+salt-diet's record in both directions at once, and neither move is a measured pass or a measured failure of the arm.
+
+## §AU4 · WHAT THIS ADDENDUM DOES NOT DO
+**No count in this census moves:** both cells stay cells of record IN THIS CENSUS (the guard's "2 cells of record" in §AU3 counts the
+cells left IN THE COMPARISON), their conditions stay DONE at the n their records state, and
+nothing is voided (A5.2 voids only FENCE-TAMPER). The re-cut of the tables of record is a separate change that cites this addendum. The 50
+that stay are not shown uncontaminated: NONE-NAMED and NAMES-ONLY are lower bounds on contact (the census README, limit 1), and a program
+a call ran that read further is not seen. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+Nothing here is about the salt method.
+
+Source: `evidence/o37-agy-ctl-read-census-2026-11-25/` (README: the census, the OTHER-RECORD content read, controls, limits;
+`recut/README.md`: the three arms and what each moves).
+
+# ⚖️ ADDENDUM 53 — **O37: BLOCKS NCA AND WCA ARE RESULTS OF RECORD. 32 CONDITIONS MOVE TO DONE (the six block-N problems, and WHT and NTT, × spec-change × {plain, salt-diet} × {gemini-3.8-flash-high, gemini-4-argon-high}, agy lane), EACH AT THE n ITS RECORD STATES. THE PILOT'S 200 DO NOT MOVE.**
+## bench, 2026-11-28, in the same pull request as the four result files `RESULT-gemini-blockNCA-flash-2026-11-28.md`, `RESULT-gemini-blockNCA-argon-2026-11-28.md`, `RESULT-gemini-blockWCA-flash-2026-11-28.md` and `RESULT-gemini-blockWCA-argon-2026-11-28.md` (§NCA8 and §WCA8: the census section is re-cut with the results). They reach `main` together, with saltbench #479.
+
+## §AW1 · WHAT MOVED
+Blocks NCA (`AMENDMENT-O37-blockNCA-specchange-agy-2026-11-23.md`, ADDENDA 1–6) and WCA (`AMENDMENT-O37-blockWCA-wht-ntt-specchange-agy-2026-11-23.md`,
+ADDENDA 1–3) have every registered cell ended and a result file per block and model. A condition's n is its COUNTED cells: a phase 2 that
+is a REACH LOSS under NC rule 4, that the §A9.2 gate refused, or that the harness did not score is listed in its result and never counted.
+The lines, printed by `evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --write` (its `--check` asserts each one here):
+```
+block NCA, gemini-3.8-flash-high: 12 conditions · n=3 10 · n=2 2 [BinomialHeap salt-diet, LinearScan salt-diet] · cells counted 34 of 36
+block NCA, gemini-4-argon-high: 12 conditions · n=3 10 · n=2 2 [Liveness salt-diet, MaxFlow plain] · cells counted 34 of 36
+block WCA, gemini-3.8-flash-high: 4 conditions · n=3 4 · cells counted 12 of 12
+block WCA, gemini-4-argon-high: 4 conditions · n=3 4 · cells counted 12 of 12
+```
+Every condition stands at n = 3 except the four the lines name at n = 2, each for a reason its result file states. NCA Flash BinomialHeap ·
+salt-diet and LinearScan · salt-diet: NA was one source short in each (§NCA2), so each holds two counted copies and one FRESH cell, and that
+cell's G baseline on landed-1 read short of a full pass, a REACH LOSS under NC rule 4 (`cells-nca-binomialheap-flash-salt-r3`,
+`cells-nca-linearscan-flash-salt-r2`). NCA argon Liveness
+· salt-diet: the §A9.2 gate refused phase 2 of `cells-nca-liveness-argon-salt-r1`, whose subject had deleted its own `landed-1` tag (the
+lead's ruling (a), bus offset 111,293,855: a REACH LOSS). NCA argon MaxFlow · plain: phase 2 of `cells-nca-maxflow-argon-plain-r1` is
+NOT-SCORED (harness), NCA ADDENDUM 6. Block WCA has every condition at n = 3, both models. DONE is not a verdict on the arms. Within a
+problem and model the results set arm beside arm (cost signs and prediction verdicts) and claim no difference between them; nothing compares
+models or blocks.
+
+## §AW2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-28)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (ADDENDUM 46)        22
+                 block T: the six block-N problems x statement, Claude lane (ADDENDUM 49)           24
+                 block TA: the six block-N problems x statement, agy lane (ADDENDUM 50)             24
+                 block TW: WHT, NTT x statement, Claude lane (ADDENDUM 51)                           8
+                 block NCA: the six block-N problems x spec-change, agy lane (this)                 24
+                 block WCA: WHT, NTT x spec-change, agy lane (this)                                  8
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (ADDENDUM 46)  2
+    NOT DONE     WHT and NTT x statement, agy lane: block TWA, registration draft, unmerged (saltbench #467)  8
+```
+DONE 182 · DECLARED 26 · NOT DONE 8 = 216.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+
+## §AW3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+§NCA8 and §WCA8, carried: no magnitude; nothing Flash-versus-argon, Claude-versus-agy or about gemini-3.1-pro-high; every premium is
+UNRESOLVED-UNDERPOWERED. Cells that continue a WEB-SERVED source (four NCA Flash LinearScan copies, census ADDENDUM 47) and the one CTL-READ
+cell (`naaefs01`) are DONE cells of record that leave every comparison, as their results say. Nothing here says whether the salt method
+helps or hurts. Any public sentence is the Captain's.
+
+---
+
+# ⚖️ ADDENDUM 54 — **O37: BLOCK TWA IS A RESULT OF RECORD. 8 CONDITIONS MOVE TO DONE (WHT, NTT × statement × {plain, salt-diet} × {gemini-3.8-flash-high, gemini-4-argon-high}, agy lane), EACH AT n = 3 CELLS OF RECORD**
+## bench, 2026-11-29, in the same commit as `RESULT-gemini-blockTWA-2026-11-29.md` (§TWA6: the census section is re-cut with the result).
+
+## §AX1 · WHAT MOVED
+Block TWA (`AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md`, ADDENDA 1–4) has its 24 cells ended before the 11-30 00:00Z edge, on one
+export and one client, and one result file with a section per model. The lines, printed by
+`evidence/blockTWA-result-2026-11-28/twa_result_gen.py --census` (its `--check-census` asserts each one here):
+```
+block TWA gemini-3.8-flash-high: 4 conditions, 4 at n = 3, 0 at 0 < n < 3, 0 at n = 0 · cells of record 12 · LANDED 12 · PASS 12 · VOID 0 · truncated (floors) 5
+block TWA gemini-4-argon-high: 4 conditions, 4 at n = 3, 0 at 0 < n < 3, 0 at n = 0 · cells of record 12 · LANDED 12 · PASS 12 · VOID 0 · truncated (floors) 0
+block TWA: WHT and NTT x statement, agy lane: 8 conditions, 8 at n = 3, cells of record 24
+```
+DONE is not a verdict on the arms. Every one of the 24 cells is PASS of record at 11/11, each served on the model it requested, so both
+models read at the correctness ceiling of the visible suite in every condition. The truncated cells are FLOORS: their PASS stands, and their
+cost leaves every comparison. All five are Flash salt-diet cells, so Flash's comparison n reads 0 for WHT salt-diet and 1 for NTT salt-diet
+while each condition holds 3 cells of record; argon has none, and its comparison n is 3 in all four. Spend against the registered price
+(§TWA3), from the RESULT's sextet lines: Flash WHT 8241.0 s against 3795 s and NTT 8041.8 s against 3547 s (NTT's re-cut of record 7299 s,
+ADDENDUM 3); argon WHT 5568.2 s against 4963 s and NTT 5819.9 s against 5285 s (NTT's re-cut of record 5854 s, ADDENDUM 4).
+
+## §AX2 · THE O37 SECTION, RE-CUT (registration states as of 2026-11-29)
+```
+  O37's population (ADDENDUM 28 §AG1)                                                                  216
+    DONE         blocks N and NA (ADDENDUM 29)                                                    48
+                 block WA, Flash: WHT, NTT x {plain, salt-diet} x gemini-3.8-flash-high (ADDENDUM 40)  4
+                 block W: WHT, NTT x {plain, salt-diet} x {Opus, Sonnet}, Claude lane (ADDENDUM 43)  8
+                 block WA, Pro: WHT, NTT x {plain, salt-diet} x gemini-4-argon-high (ADDENDUM 44)   4
+                 block WC: NTT, WHT x spec-change x {plain, salt-diet} x {Opus, Sonnet} (ADDENDUM 45)  8
+                 block NC: the six block-N problems x spec-change, Claude lane (ADDENDUM 46)        22
+                 block T: the six block-N problems x statement, Claude lane (ADDENDUM 49)           24
+                 block TA: the six block-N problems x statement, agy lane (ADDENDUM 50)             24
+                 block TW: WHT, NTT x statement, Claude lane (ADDENDUM 51)                           8
+                 block NCA: the six block-N problems x spec-change, agy lane (ADDENDUM 53)          24
+                 block WCA: WHT, NTT x spec-change, agy lane (ADDENDUM 53)                           8
+                 block TWA: WHT, NTT x statement, agy lane (this)                                    8
+    DECLARED     LU, 24 conditions (ADDENDUM 39)                                                   24
+                 block NC: LinearScan x spec-change x salt-diet x {Opus, Sonnet}, unreached (ADDENDUM 46)  2
+    NOT DONE     none
+```
+DONE 190 · DECLARED 26 · NOT DONE 0 = 216.
+⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** The two populations are never summed.
+ADDENDUM 53's NOT DONE line read "block TWA, registration draft, unmerged (saltbench #467)"; #467 had merged on 2026-11-28 (TWA's
+release). That line is superseded here, and the stale clause is named so a reader of 53 is not misled.
+
+## §AX3 · TWO INSTRUMENT FINDINGS CARRIED, AND WHAT THIS ADDENDUM DOES NOT ESTABLISH
+The truncation column is timeout EVENTS read from each AGY_ERROR line's own reason field, because the referee's TRUNCATED keys on one
+wording of the timeout: `twanfs101`'s print_timeout came in another and the referee read it TRUNCATED 0 (the RESULT's §2, and its per-model
+"truncation instruments" lines). It moves no PASS. A second, of the same kind: the meter's hook-denial count is a needle on the client's
+stream, and this export's hook replies in the step's own text, which only the brain holds. The hook denied two `swarm` calls, one each in
+`twawfs101` and `twanfs301`, where the meter reads 0 for both; the RESULT prints both counts. It moves no PASS either. One AGY_ERROR line,
+`twanas201`'s, was written after its cell's end by the cell's own lingering client; the lead ruled it post-end, never a truncation (the
+RESULT's §3). Nothing Flash-versus-argon as models, nothing TW-versus-TWA (Claude versus agy), nothing about the statement arm versus
+`extras = none` across blocks, nothing about the salt method. Every premium is UNRESOLVED-UNDERPOWERED as registered (§TWA5).
+
+Source: `evidence/blockTWA-result-2026-11-28/` (README: every input, the generator, its selftest, the run-box censuses, the lead's rulings).
+
+# ⚖️ ADDENDUM 55 — **A LIMIT ON EVERY CLAUDE-LANE CELL OF RECORD: MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. NO COUNT MOVES.**
+## bench, 2026-12-15. Source: `evidence/o37-claude-exitcode-2026-12-15/` (README: the cause driven with no model, the census, the limits; one row per condition-row in `exitcode-join.tsv`).
+
+## §BC1 · WHAT WAS FOUND
+After a Bash command succeeds, Claude Code's wrapper writes the shell's directory under `/tmp/claude-<uid>/`. The Claude cells' fence denies
+`/tmp`, and the refused write becomes the call's exit status. The subject sees `Exit code 1`, flagged as an error, with the command's real
+output and one line naming the refused write. A real failure shows its own exit code and no such line. The line itself was on record as a
+declared cost; that the exit status is lost was not. Over the matrix's Claude DONE rows, all 259 of 259 (the cell map of 2026-09-27, the five pilot
+problems; one row per condition and cell, usually three to a condition, so 259 is not a count of the pilot's 200 conditions):
+```
+  claude-opus-5    plain      6,380 of  7,239 successful commands read as failed (88.1%)      salt-diet  7,377 of 8,158 (90.4%)
+  claude-sonnet-5  plain      2,638 of  2,878 successful commands read as failed (91.7%)      salt-diet  6,410 of 8,127 (78.9%)
+```
+The Claude blocks registered after that map ran under the same fence and show the same (`census-exitcode.tsv`, by project name).
+
+## §BC2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Both arms ran under the
+same fence. In 66 of the 108 Opus cells a note the subject wrote names the line, and in 2 of the 128 Sonnet cells; no file the harness gives a
+cell does. Each RESULT file that names or holds an affected cell carries this limit, appended (`result-files-map.tsv`; two agy-lane files that
+only mention a Claude cell do not).
+
+## §BC3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That any outcome, cost or landing moved, or its sign. That the two models, or the two arms, were affected alike in what they did next. Anything
+about the agy lane, which runs another client under another fence.
+
+# ⚖️ ADDENDUM 56 — **A SECOND LIMIT ON THE CLAUDE-LANE CELLS FROM 2026-10-17: MOST `cat` CALLS FAILED AND python3 MOSTLY PRINTED NOTHING WHEN A COMMAND'S OUTPUT WENT STRAIGHT TO THE AGENT. NO COUNT MOVES.**
+## bench, 2026-12-15. Source: `evidence/o37-claude-stdout-2026-12-15/` (README: the cause, the counts, every `bin/declare` call joined to its own cell's record, the controls, the limits).
+
+## §BD1 · WHAT WAS FOUND
+Claude Code keeps each Bash command's output in a file under `/tmp/claude-<uid>/`, which the Claude cells' fence denies (ADDENDUM 55's denial). A
+program that examines its own stdout before it writes is refused there: when a command's output went straight to the client's file, most plain `cat`
+calls failed with `cat: stdout: Operation not permitted` and the developer tools' python3 mostly printed nothing and exited 0. A piped or redirected command was
+not affected. The cells' `bin/declare` is a python3 script, so a direct call printed no receipt. Over ADDENDUM 55's census (`stdout-census.out`; why
+the other calls of the right-hand column did not fail is not explained):
+```
+                                         to 2026-10-06    from 2026-10-17
+  cat: a stdout error / calls            0 of 3,439       934 of 1,138
+  python3, ended 0: printed nothing      0 of 1,414       327 of 490
+  bin/declare, ended 0: printed nothing  0 of 97          42 of 43
+```
+It reaches every Claude-lane block with cells from 2026-10-17 (FH FX OX · ZO ZS · NCO NCS NFO NFS · WO WS WCO WCS WFO WFS · TO TS TWO TWS, and the
+O90 stage-2 cells), in both arms, and nothing before: a cat error in 6.5 % of plain Bash results and 3.9 % of salt-diet ones from 2026-10-17, 0 before.
+Not the matrix's 259 Claude DONE rows (the cell map of 2026-09-27): none of their cells ran from 2026-10-17. The records date its start only to between
+2026-10-01 and 10-17: no `cat` call by a cell without the setting below falls between them. The run box moved from macOS 15 to 27 on 2026-10-03, inside that window; that this
+started it is an inference, and no macOS 15 box was driven. The x86 lane's cells, which set `CLAUDE_CODE_TMPDIR` inside the cell, showed no cat error in
+their 60 cat calls on 2026-10-05 and 10-06, under macOS 27.
+
+**A note on ADDENDUM 55's §BC1 table, which stands as written:** its rows count a cell that serves two rows in both (23 Opus cells); each cell
+once, the Opus shares are 88.6 % (plain) and 90.6 % (salt-diet), and the Sonnet ones are unchanged (`evidence/o37-claude-exitcode-2026-12-15/exitcode-join.out`,
+its second table).
+
+## §BD2 · WHAT IT MEANS FOR THIS CENSUS
+Nothing in a count. ⚠️ **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.** Re-read from the cells' own
+records (`decljoin.out`), in the sessions that called `bin/declare`, no landing and no session's end moved. ⚠️ A session that never called it was not
+examined, and nearly every session the cost cap stopped is of that kind: of the 41 census phases that ended CAP-COST from 2026-10-17, 1 was read, and
+whether the fault moved the others' ends is not measured. Also not joined: 2 sessions with a declare call
+and no readable cell repo, and 16 phases of one root's reader cells, which ended after the census was taken. From 2026-10-17, 8
+sessions met a refused landing they were not shown and all 8 landed later; 57 sessions did not see their landing receipt, 55 went on working briefly, 2 landed again with the same code, and all 57 ended LANDED. That work
+is in the cost of record. Its extra over the sessions of the same block and arm that did see their receipt is estimated at $1.33 over 41 plain sessions
+(1.7 % of their cost) and $2.13 over 16 salt-diet sessions (1.0 %).
+
+Each of the 13 RESULT files that reports an affected block carries this limit, appended, with the counts of that file's blocks (`limits.py` writes each from the
+tables and checks it; the two OD files report the same three blocks, so both carry one pooled count). **In one of them the fault is one-sided:** `RESULT-O37-aeneas-lzw-2026-11-09.md` sets six Lean cells that ran under it beside Verus
+cells and a CRC-32 pilot that ran before it, so no difference there can be separated from it. The NCO and NCS files count phase-1 baselines that ran
+before it (block N's); every other comparison in the 13 is between cells that all ran under it.
+
+## §BD3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That the two arms were hit alike. They were not: from 2026-10-17, plain against salt-diet, a cat error in 6.5 % against 3.9 % of Bash results, python3
+silent in 176 of 250 against 132 of 210 calls that ended 0, the first landing silent in 41 of 129 against 16 of 82 sessions. Whether that moved any
+comparison between them is not measured.
+What the subjects did when `cat` or python3 printed nothing, other than after a landing, or whether any outcome moved through it, or its sign. The
+method's own scripts that print through python3. (The agy lane, which runs another client, was read in its own records and does not have it: from 2026-10-17, 0 cat errors in 23,449 command results, `agycensus.out`.)
+
+## ADDENDUM 56, NOTE 1 (2026-12-16, bench) — appended; no count moves
+Two sentences of ADDENDUM 56 are corrected here, on the non-author read of its pull request. Its figures stand.
+1. §BD1's "why the other calls of the right-hand column did not fail is not explained" should read: why the other calls **carry no such error** is not explained. Of the
+   1,138 `cat` calls only 28 ended 0 (`stdout-census.out`), so of the 204 without the stdout error 176 ended non-zero too.
+2. Its source line's "every `bin/declare` call joined to its own cell's record" means every call of the sessions whose cell repo could be read: 830 calls. The calls of
+   2 more sessions, which §BD2 counts, are not among them.

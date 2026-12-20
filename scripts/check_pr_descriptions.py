@@ -88,6 +88,7 @@ import argparse
 import ast
 import contextlib
 import hashlib
+import html
 import io
 import json
 import os
@@ -97,10 +98,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import check_private_paths as gate  # noqa: E402  (the pattern owner)
 import check_commit_trailers as trailers  # noqa: E402  (the session-shape owner)
+try:  # the infra-name gate is a sibling in the repos that carry it; a repo without it is DECLARED in the OK line, never skipped silently
+    import check_infra_names as infra  # noqa: E402  (the infra-name owner)
+except ImportError:
+    infra = None
 
 
 def self_id() -> str:
@@ -124,6 +130,43 @@ def scan_session(number, title: str, body: str):
     rows = [(f"PR #{number} TITLE", title or ""),
             (f"PR #{number} BODY", body or "")]
     return trailers.scan(rows)
+
+
+_HTML_COMMENT = re.compile(r"<!--.*?(?:-->|\Z)", re.S)   # unclosed: to the end, as the forge hides it; linear (kent R1)
+_EMPHASIS = str.maketrans("", "", "*_~`")
+
+
+def rendered_text(s: str) -> str:
+    """What the forge SHOWS, near enough to match a name in (the helm's commission of 2026-10-18, on systems' G2):
+    drop HTML comments (keeping their newlines, so line numbers survive), html.unescape, NFKC, drop Unicode Cf
+    (zero-widths, soft hyphen, bidi), drop the markdown emphasis characters * _ ~ `. NOT a renderer: look-alike
+    letters from other scripts are not folded, and that is declared in the OK line."""
+    s = _HTML_COMMENT.sub(lambda m: "\n" * m.group(0).count("\n"), s or "")
+    s = unicodedata.normalize("NFKC", html.unescape(s))
+    return "".join(c for c in s if unicodedata.category(c) != "Cf").translate(_EMPHASIS)
+
+
+def scan_infra(number, title: str, body: str):
+    """Infrastructure names (a host, an account) in one PR's forge-side prose, via the
+    infra-name gate's FORBIDDEN list (imported, never re-typed; the helm's order of
+    2026-10-18 after a box host name sat in six public PR bodies). Returns
+    [(where, line_number)] and NEVER the matched text: this log is public too.
+    A repo with no check_infra_names.py returns [] and says so in the OK line."""
+    if infra is None:
+        return []
+    rows = [(f"PR #{number} TITLE", title or ""),
+            (f"PR #{number} BODY", body or "")]
+    # the SOURCE and its RENDERING both scanned; one finding per (surface, line)
+    hits = {(rel, i) for rel, i, _text in infra.scan(rows)}
+    hits |= {(rel, i) for rel, i, _text in infra.scan([(rel, rendered_text(s)) for rel, s in rows])}
+    order = {rel: k for k, (rel, _s) in enumerate(rows)}
+    return sorted(hits, key=lambda h: (order[h[0]], h[1]))
+
+
+def infra_finding_lines(rows) -> list[str]:
+    """Name the PR, the surface and the line number, NEVER the matched text."""
+    label = getattr(infra, "_FINDING_LABEL", "an infrastructure name")
+    return [f"  {where}, line {i}: {label}" for where, i in rows]
 
 
 def session_finding_lines(rows) -> list[str]:
@@ -438,7 +481,61 @@ def msg_file_mode(path: str) -> int:
         print("\n".join(subject_finding_lines(bad)))
         _debt_remedy()
         return 1
-    print(f"check_pr_descriptions --msg-file {tag}: OK -- subject and body clean.")
+    # The session arm too (2026-09-27): this mode is also used as a receipt for
+    # a PR's title and body, and until today it ran the subject arm alone while
+    # its OK line claimed "body clean" -- a planted session URL passed it.
+    subject, _, body = text.partition("\n")
+    sess = [(f"MESSAGE {w.split(' ', 2)[-1]}", what, ln)
+            for w, what, ln in scan_session(0, subject, body)]
+    if sess:
+        print(f"REFUSED {tag}: this message carries a chat-session trailer or URL "
+              "(withheld).\n")
+        print("\n".join(session_finding_lines(sess)))
+        return 1
+    print(f"check_pr_descriptions --msg-file {tag}: OK -- subject words and "
+          "session shapes clean (subject arm + session arm).")
+    return 0
+
+
+def body_file_mode(path: str, title: str = "") -> int:
+    """A PR description DRAFT, before `gh pr create` / `gh pr edit` (desk AGL).
+
+    The same four checks `--open` runs on a live PR (private paths through the
+    sibling's own rules, session trailers, infra names, lane words), on a file,
+    so a draft is refused BEFORE it is public. `--msg-file` is the commit-message
+    mode and does not run the private-path rules; checking a PR body with it
+    passed #923's first body, which named a rootless private-record path."""
+    tag = f"[pr-gate {self_id()}]"
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            text = fh.read()
+    except OSError as e:
+        print(f"REFUSED {tag}: cannot read the draft: {e}")
+        return 1
+    pr = {"number": "draft", "title": title, "body": text, "head": {"ref": ""}}
+    bad = scan_description("draft", title, text)
+    sess = scan_session("draft", title, text)
+    infra_f = scan_infra("draft", title, text)
+    words = subject_scan(pr_rows(pr))
+    if bad:
+        print(f"FAIL {tag}: {len(bad)} private-record path(s) in the PR draft.\n")
+        print("\n".join(gate.finding_lines(bad)))
+    if sess:
+        print(f"FAIL {tag}: {len(sess)} chat-session trailer/URL finding(s) in the PR "
+              "draft (matched text withheld).\n")
+        print("\n".join(session_finding_lines(sess)))
+    if infra_f:
+        print(f"FAIL {tag}: {len(infra_f)} infrastructure name(s) in the PR draft "
+              "(matched text withheld).\n")
+        print("\n".join(infra_finding_lines(infra_f)))
+    if words:
+        print(f"FAIL {tag}: the PR draft carries a refused word (withheld).\n")
+        print("\n".join(subject_finding_lines(words)))
+    if bad or sess or infra_f or words:
+        print("\nRewrite the draft before `gh pr create` / `gh pr edit`.")
+        return 1
+    print(f"check_pr_descriptions --body-file {tag}: OK -- the draft is clean "
+          "(the --open rules: private paths, session, infra names, lane words).")
     return 0
 
 
@@ -591,14 +688,16 @@ def open_mode(repo: str) -> int:
     bad = []
     sess = []
     words = []
+    infra_f = []
     notes = []
     for pr in prs:
         n = pr["number"]
         pr_bad = scan_description(n, pr.get("title"), pr.get("body"))
         pr_sess = scan_session(n, pr.get("title"), pr.get("body"))
+        pr_infra = scan_infra(n, pr.get("title"), pr.get("body"))
         pr_words = subject_scan(pr_rows(pr))
-        bad += pr_bad; sess += pr_sess; words += pr_words
-        live_clean = not (pr_bad or pr_sess or pr_words)   # desk SN rec (1): what this run READ
+        bad += pr_bad; sess += pr_sess; words += pr_words; infra_f += pr_infra
+        live_clean = not (pr_bad or pr_sess or pr_words or pr_infra)   # desk SN rec (1): what this run READ
         head = pr["head"]["sha"]
         base_ref = pr["base"]["ref"]
         run_sha = run_green = None
@@ -631,6 +730,15 @@ def open_mode(repo: str) -> int:
         print("\n".join(session_finding_lines(sess)))
         print("\nThe PR-opening harness appends a session URL; this repository is")
         print("public. Delete that line on the forge. No push required.")
+    if infra_f:
+        print(f"FAIL [pr-gate {self_id()}]: {len(infra_f)} infrastructure name(s) (a host or an "
+              f"account) in OPEN PR titles/bodies (matched text withheld: this log is public).\n")
+        print("\n".join(infra_finding_lines(infra_f)))
+        print("\nA title or body is EDITABLE on the forge: name the machine by ROLE (\"the Windows box\").")
+        print("The forge keeps edit history on a public repo, so the earlier text stays readable there:")
+        print("do not paste the name again.")
+        print("This check reads EVERY open PR, so a red on a clean PR can come from ANOTHER PR\'s body: after that body is fixed,")
+        print("re-run the failed job on the other PRs (an edit re-runs only the edited PR\'s own job).")
     if words:
         print(f"FAIL [pr-gate {self_id()}]: {len(words)} refused word(s) in OPEN PR "
               f"titles, head refs or bodies (withheld: this log is public).\n")
@@ -638,12 +746,16 @@ def open_mode(repo: str) -> int:
         print("\nA title or body is EDITABLE on the forge: name the lane or the person")
         print("by ROLE. A head ref is not: its merge subject will quote it, so push")
         print("the branch under a neutral name and reopen.")
-    if bad or sess or words:
+    if bad or sess or words or infra_f:
         print("\n".join(rerun_note_lines(edited_trigger_armed())))
         return 1
     print(f"check_pr_descriptions --open [pr-gate {self_id()}]: OK — {len(prs)} open "
           f"PR(s), 0 private-record paths and 0 session trailers/URLs in titles/bodies, "
           f"0 refused words in titles, head refs and bodies. {_vocab_id()}.")
+    print("infra-name arm: " + ("0 infrastructure names (host or account) in open PR titles/bodies. NOT COVERED by this arm: "
+          "look-alike letters from other scripts (confusables are not folded; the source AND its rendering are read: HTML comments, entities, Unicode Cf and * _ ~ ` dropped, then NFKC); "
+          "PR and review comments; CLOSED or MERGED PR bodies; more than 100 open PRs (no paging)." if infra is not None
+          else "NOT COVERED here: this repository carries no check_infra_names.py (declared, not skipped)."))
     print(_NOT_COVERED)
     if notes:
         print("REF-vs-RUN (which object each verdict is about; never status alone):")
@@ -840,6 +952,17 @@ def _subject_arms() -> list[str]:
         m_lane = bl("msg-lane.txt", "tidy " + w0 + "\n")
         m_kin = bl("msg-kin.txt", "the " + k0 + " agreed\n\nbody\n")
         m_clean = bl("msg-clean.txt", "clean\n\nbody\n")
+        # ASSEMBLED from the sibling gate's host pattern, never spelled out: this
+        # file is itself scanned, and a literal fixture is caught by its own gate.
+        m_sess = bl("msg-sess.txt", "clean subject\n\nhttps://"
+                    + trailers._HOST.replace(chr(92), "") + "/code/session_abc\n")
+        # desk AGL: a PR body draft. The private path is built from pieces, as
+        # ARM 4 does, so this source carries no path of its own.
+        d_path = bl("body-path.md", "see " + "bri" + "efs" + "/2026-11-12-x/y.md here\n")
+        d_clean = bl("body-clean.md", "A clean description of a change.\n")
+        # desk AHA (2026-11-18): the shape a sibling seat planted on 11-17, which --msg-file passes by design;
+        # a PR body is checked with --body-file.
+        d_aha = bl("body-aha.md", "see " + "se" + "at " + "bri" + "efs" + "/2026-11-16-x-BANK-1.md for the run\n")
 
         if history_verdict(set(), d) != (sorted([k1, k4]), [], [], 5):
             failures.append("history over an empty baseline must report both planted subjects as NEW")
@@ -872,6 +995,11 @@ def _subject_arms() -> list[str]:
             ("msg-file, a family-reference subject", msg_file_mode, (m_kin,), 1),
             ("msg-file, a clean message", msg_file_mode, (m_clean,), 0),
             ("msg-file, unreadable", msg_file_mode, (b_none,), 1),
+            ("msg-file, a session URL in the BODY", msg_file_mode, (m_sess,), 1),
+            ("body-file, a rootless private path (the #923 shape)", body_file_mode, (d_path,), 1),
+            ("body-file, a clean draft", body_file_mode, (d_clean,), 0),
+            ("body-file, unreadable", body_file_mode, (b_none,), 1),
+            ("body-file, a seat word and a rootless private dir (the desk AHA plant)", body_file_mode, (d_aha,), 1),
             ("ref, a lane word joined into a branch name", ref_mode, (ref,), 1),
             ("ref, a family word", ref_mode, ("refs/heads/tidy-" + k0,), 1),
             ("ref, clean", ref_mode, ("refs/heads/jas/tidy-branch",), 0),
@@ -978,7 +1106,106 @@ def _subject_arms() -> list[str]:
     return failures
 
 
+# ---------------------------------------------------------------- the self-test's git environment
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an absolute path under `git commit -a` and in
+# a linked worktree), and in a linked worktree GIT_DIR as well; any caller can export either. A `git init`, `add`,
+# `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
+# self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
+# repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
+# victim's own build is proven the same way: an OUTER repository, written by hand (no git call, so no guard of its own), is
+# planted in GIT_DIR first and must be byte-identical too, so that deleting the build's guard (env=clean) writes it and reds
+# the self-test, with no caller of CI's own. GIT_INDEX_FILE is planted beside it only to shadow the caller's index. The
+# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. LIMIT: the
+# victim proves the drop for git calls that read `os.environ` while the body runs. An environment copied at import, or
+# bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
+# byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
+_GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
+                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
+
+
+def _git_free_self_test(body):
+    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones; red if the planted victim changed."""
+    import hashlib
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+
+    def digest(top):
+        h = hashlib.sha256()
+        for d, dirs, files in os.walk(top):
+            dirs.sort()
+            for f in sorted(files):
+                p = os.path.join(d, f)
+                h.update(os.path.relpath(p, top).replace(os.sep, "/").encode("utf-8", "surrogateescape") + b"\0")
+                with open(p, "rb") as fh:
+                    h.update(hashlib.sha256(fh.read()).digest())
+        return h.hexdigest()
+
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in _GIT_IDENTITY}
+    saved = {k: v for k, v in os.environ.items() if k.startswith("GIT_")}
+    tmp = tempfile.mkdtemp(prefix="selftest-victim-")
+    try:
+        outer = os.path.join(tmp, "outer")
+        os.makedirs(os.path.join(outer, ".git", "objects"))
+        os.makedirs(os.path.join(outer, ".git", "refs", "heads"))
+        with open(os.path.join(outer, ".git", "HEAD"), "w", encoding="utf-8") as fh:
+            fh.write("ref: refs/heads/main\n")
+        outer_before = digest(outer)
+        os.environ["GIT_DIR"] = os.path.join(outer, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(outer, ".git", "index")
+        victim = os.path.join(tmp, "victim")
+        os.makedirs(victim)
+        with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
+            fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
+        g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
+        for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
+            r = subprocess.run(g + a, env=clean, capture_output=True)
+            if r.returncode != 0:
+                print("SELF-TEST FAIL: the victim repository could not be built (git " + a[0] + " rc "
+                      + str(r.returncode) + "), so the self-test's git environment is unproven")
+                return 1
+        before = digest(victim)
+        os.environ["GIT_DIR"] = os.path.join(victim, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(victim, ".git", "index")
+        dropped = [k for k in os.environ if k.startswith("GIT_") and k not in _GIT_IDENTITY]
+        for k in dropped:
+            del os.environ[k]
+        print("self-test git environment: " + str(len(dropped)) + " GIT_* variable(s) dropped, a victim's GIT_DIR and "
+              "GIT_INDEX_FILE among them; the victim is compared after the body", flush=True)
+        changed = True
+        try:
+            rc = body()
+        finally:
+            changed = digest(victim) != before
+            wrote_outer = digest(outer) != outer_before
+            for k in [k for k in os.environ if k.startswith("GIT_")]:
+                del os.environ[k]
+            os.environ.update(saved)
+            if changed:
+                print("SELF-TEST FAIL: the self-test WROTE to the repository GIT_DIR named (the planted victim is not "
+                      "byte-identical after the body): a git call of the self-test inherited the caller's GIT_* variables",
+                      flush=True)
+            if wrote_outer:
+                print("SELF-TEST FAIL: the self-test WROTE to the OUTER repository planted before the victim's build "
+                      "(not byte-identical after the body): a git call of the victim's build inherited the caller's "
+                      "GIT_* variables", flush=True)
+        return (rc or 1) if changed or wrote_outer else rc
+    finally:
+        for k in [k for k in os.environ if k.startswith("GIT_")]:
+            del os.environ[k]
+        os.environ.update(saved)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def self_test() -> int:
+    return _git_free_self_test(_self_test_inner)
+
+
+def _self_test_inner() -> int:
     failures = []
     S = "se" + "at"
     # ARM 1 — a planted forge-side path must be caught, in TITLE and in BODY.
@@ -1040,6 +1267,150 @@ def self_test() -> int:
             "[Claude Code](https://" + "claude" + ".com/claude-code)")
     if scan_session(6, "", kept) or scan_session(6, None, None):
         failures.append("Co-Authored-By, the product link and a null body must pass")
+    # ...and open_mode ITSELF, through a fake forge, for the path and session arms: a scan
+    # nobody adds up, or a finding printed over rc 0, passes every check above.
+    arm_gh = globals()["_gh"]
+
+    def drive(*prs, runs=True):
+        def forge(args):
+            if "/pulls?" in args[0]:
+                return [{"number": 21 + i, "title": t, "body": b, "head": {"sha": h, "ref": "x"},
+                         "base": {"ref": "main"}} for i, (t, b) in enumerate(prs)
+                        if "state=open&per_page=100" in args[0]]
+            if not runs:
+                raise RuntimeError("planted: the check-runs cannot be read")
+            return {"check_runs": []} if "/check-runs" in args[0] else {"ahead_by": 0}
+        globals()["_gh"], argv, sys.argv = forge, sys.argv, ["x", "--open", "--repo", "owner/repo"]
+        try:   # through main(): a dispatch that never scans reads as clean
+            return _quiet(main)
+        finally:
+            globals()["_gh"], sys.argv = arm_gh, argv
+    for what, title, body, surface, shape in (
+            ("a session URL in a BODY", "t", "Summary\n\n" + url + "\n", "BODY", "session URL"),
+            ("a session URL in a TITLE", "see " + url, None, "TITLE", "session URL"),
+            ("a session trailer in a BODY", "t", key + ": PLANTED0000\n", "BODY", "a " + key + " trailer")):
+        rc, out = drive((title, body))
+        if rc != 1 or f"PR #21 {surface}: " not in out or shape not in out:
+            failures.append(f"open_mode must RED on {what}, naming the PR, the surface and the shape")
+        if "PLANTED0000" in out:
+            failures.append(f"open_mode must NEVER echo the matched text ({what})")
+    both = "see " + S + "/x/y.md and " + url   # on ONE line: the path finding's own line carries the URL
+    for surface, pr in (("BODY", ("t", both)), ("TITLE", (both, None))):
+        rc, out = drive(pr)
+        if rc != 1 or "private-record path(s)" not in out or "chat-session" not in out:
+            failures.append(f"a {surface} with BOTH a private path and a session URL must report both")
+        if "PLANTED0000" in out or "/x/y" in out:
+            failures.append(f"a {surface} with both on ONE line must echo NEITHER: the path finding withholds its line too")
+    # TWO open PRs that each carry one kind of finding, for each kind: both are counted and both are NAMED. Reading one
+    # PR alone, or keeping one PR's finding alone, loses a name. Again with the check-runs unreadable: a finding does not
+    # wait for the REF-vs-RUN line. One FAIL only, so no other kind's line can stand in for the name.
+    kinds = [("a private path", "see " + S + "/x/y.md", "private-record path(s)"), ("a session URL", url, "chat-session"),
+             ("a refused word", "the " + lane_words()[0] + " notes", "refused word(s)")]
+    if infra is not None:
+        kinds.append(("an infrastructure name", "ran on " + infra.FORBIDDEN[0], "infrastructure name(s)"))
+    for what, text, head in kinds:
+        # ONE clean PR beside one dirty, in both orders: a clean PR neither ends the scan nor clears what was found
+        for n, prs in ((21, (("t", text), ("t", kept))), (22, (("t", kept), ("t", text)))):
+            rc, out = drive(*prs)
+            if rc != 1 or f"PR #{n} BODY" not in out or f": 1 {head}" not in out:
+                failures.append(f"of two open PRs, the one that carries {what}, #{n}, must be found (got rc {rc})")
+        for runs in (True, False):
+            rc, out = drive(("t", text), ("t", text), runs=runs)
+            lost = [n for n in (21, 22) if f"PR #{n} BODY" not in out]
+            if rc != 1 or lost or f": 2 {head}" not in out or out.count("FAIL [pr-gate") != 1:
+                failures.append(f"two open PRs that each carry {what}, check-runs {'read' if runs else 'UNREADABLE'}: "
+                                f"rc 1, both counted and both named (got rc {rc}, not named: {lost})")
+    rc, out = drive(("t", "see " + S + "/x/y.md"))
+    if rc != 1 or "private-record path(s)" not in out or "chat-session" in out:
+        failures.append("open_mode must RED on a private path alone, and name no session finding")
+    rc, out = drive(("t", kept))
+    if rc != 0 or "0 session trailers/URLs" not in out:
+        failures.append("open_mode must stay GREEN on the kept attribution and say what it read")
+    # ARM 5b -- the helm's order of 2026-10-18 (flask STATUS § 447): a host or account NAME in a PR TITLE or BODY is
+    # caught, the finding names the PR, the surface and the line and NEVER the name, role words and a null body pass, and
+    # open_mode itself (not only the scanner) reds on it and stays green on a clean PR. The name is read from the infra
+    # gate's own list, which assembles it; this file never spells one.
+    if infra is None:
+        failures.append("this repository must carry check_infra_names.py for the PR-body infra-name arm")
+    else:
+        nm = infra.FORBIDDEN[0]
+        if not scan_infra(11, "", "ran on " + nm + " today"):
+            failures.append("a planted infrastructure name in a BODY must be caught")
+        if not scan_infra(11, "on " + nm, ""):
+            failures.append("a planted infrastructure name in a TITLE must be caught")
+        got_i = scan_infra(12, "", "x\nran on " + nm)
+        if not got_i or "PR #12 BODY" not in got_i[0][0] or got_i[0][1] != 2:
+            failures.append("an infra finding must name its PR, its surface and its line")
+        if any(nm.lower() in l.lower() for l in infra_finding_lines(got_i)):
+            failures.append("an infra finding must NEVER echo the matched text")
+        if scan_infra(13, "the Windows box", "ran on the bench account") or scan_infra(13, None, None):
+            failures.append("role words and a null body must pass")
+        _real_gh = globals()["_gh"]
+        def _fake_gh(path_args, _title="t", _body=""):
+            p = path_args[0]
+            if "/pulls?" in p:
+                return [{"number": 21, "title": _title, "body": _body,
+                         "head": {"sha": "a" * 40, "ref": "x"}, "base": {"ref": "main"}}]
+            if "/check-runs" in p:
+                return {"check_runs": []}
+            return {"ahead_by": 0}
+        def _drive(body):
+            buf = io.StringIO()
+            globals()["_gh"] = lambda a: _fake_gh(a, "t", body)
+            try:
+                with contextlib.redirect_stdout(buf):
+                    rc = open_mode("owner/repo")
+            finally:
+                globals()["_gh"] = _real_gh
+            return rc, buf.getvalue()
+        rc_bad, out_bad = _drive("ran on " + nm)
+        if rc_bad != 1 or "infrastructure name" not in out_bad:
+            failures.append("open_mode must RED on a PR body carrying an infrastructure name")
+        if nm.lower() in out_bad.lower():
+            failures.append("open_mode must NEVER echo the infrastructure name into the log")
+        if "ANOTHER PR" not in out_bad:
+            failures.append("the infra FAIL block must carry the cross-PR remedy line")
+        rc_ok, out_ok = _drive("ran on the Windows box")
+        if "confusables are not folded" not in out_ok or "CLOSED or MERGED PR bodies" not in out_ok:
+            failures.append("the OK line must DECLARE what the infra arm does not cover")
+        if rc_ok != 0 or "infra-name arm: 0 infrastructure names" not in out_ok:
+            failures.append("open_mode must stay GREEN on a clean PR and DECLARE the infra arm's scope")
+        # ARM 5c -- the helm's commission of 2026-10-18 (systems' G2 on kent's arm): the arm read the SOURCE while the
+        # forge shows the RENDERING, so six spellings that RENDER as the name passed. Each is caught after the
+        # normalisation; the plain name still matches; a hyphenated near-name and a look-alike letter from another
+        # script still do NOT (confusables are not folded, and that is declared); a multi-line comment keeps line numbers.
+        a_, b_ = nm[:2], nm[2:]
+        rendered_cases = {
+            "an HTML comment inside the name": a_ + "<!-- -->" + b_,
+            "an HTML entity for one letter": "&#" + str(ord(nm[0])) + ";" + nm[1:],
+            "a zero-width space inside": a_ + chr(0x200B) + b_,      # chr(), never a literal: this file is cp1252-linted
+            "a soft hyphen inside": a_ + chr(0xAD) + b_,
+            "an emphasis split": "**" + a_ + "**" + b_,
+            "full-width letters": "".join(chr(ord(ch) + 0xFEE0) for ch in nm),
+        }
+        for what, s in rendered_cases.items():
+            if not scan_infra(14, "", "ran on " + s):
+                failures.append("a name that RENDERS through " + what + " must be caught")
+            if not scan_infra(14, "on " + s, ""):
+                failures.append("a TITLE that renders through " + what + " must be caught")
+        if not scan_infra(14, "", "ran on " + nm):
+            failures.append("the plain name must still be caught once the normaliser runs")
+        look = {"k": chr(0x43A), "y": chr(0x443), "j": chr(0x458), "s": chr(0x455), "c": chr(0x441), "a": chr(0x430)}
+        if scan_infra(15, "", "ran on " + nm[:2] + "-" + nm[2:]):
+            failures.append("a HYPHENATED near-name is not the name: the normaliser must not drop '-'")
+        if nm[0] in look and scan_infra(15, "", "ran on " + look[nm[0]] + nm[1:]):
+            failures.append("a look-alike letter from another script is NOT folded (declared): it must not match")
+        # kent's R1 (10-18 13:08): an UNCLOSED comment opener repeated was quadratic (64 KiB of "<!--" took 3 s); bounded
+        # here at 1 s, ~100x the fixed cost; and a name after an unclosed opener is still caught (by the SOURCE scan)
+        import time as _t
+        _t0 = _t.monotonic(); rendered_text("<!--" * 16384); _dt = _t.monotonic() - _t0
+        if _dt > 1.0:
+            failures.append("rendered_text must be linear on unclosed comment openers (64 KiB took %.2f s)" % _dt)
+        if not scan_infra(17, "", "<!-- never closed\nran on " + nm):
+            failures.append("a name after an UNCLOSED comment opener must still be caught")
+        got_c = scan_infra(16, "", "x\n<!-- a\nb -->\nran on " + a_ + "<!-- -->" + b_)
+        if [w for w in got_c] != [("PR #16 BODY", 4)]:
+            failures.append("a multi-line comment must keep the line numbers (want PR #16 BODY line 4, got " + repr(got_c) + ")")
     # ARM 6 -- desks SN/WB: the remedy promises a re-run on edit ONLY where the
     # workflow's bytes say so. Every state planted, both list forms; the note
     # must not promise what an unarmed trigger cannot deliver; and THIS
@@ -1048,7 +1419,10 @@ def self_test() -> int:
     try:
         def wf(text):
             p = os.path.join(d, "w.yml")
-            with open(p, "w", encoding="utf-8") as fh:
+            # newline="" per jas's encoding-hygiene gate: a text-mode
+            # write without it emits CRLF on Windows, and these bytes are
+            # parsed back by the arm below.
+            with open(p, "w", encoding="utf-8", newline="") as fh:
                 fh.write(text)
             return p
         top = "on:\n  push:\n  pull_request:\n"
@@ -1109,6 +1483,32 @@ def self_test() -> int:
                         "ALL of opened, synchronize, reopened and `edited` in its "
                         f"pull_request types (read: {read}) -- `types:` REPLACES the "
                         "defaults, and the remedy this gate prints depends on `edited`")
+    # ...and that list is worth nothing if the job is filtered, made conditional, or no longer scans. Each way of unwiring
+    # is planted in this repository's own workflow, and then the workflow itself is read.
+    step = r"(?m)^( +)(run: python3? scripts/check_pr_descriptions\.py --open)$"
+
+    def unwired(text):
+        lines = [_no_comment(l).rstrip() for l in text.splitlines()]
+        on = lines[lines.index("  pull_request:") + 1:] if "  pull_request:" in lines else []
+        on = on[:next((i for i, l in enumerate(on) if l and not l.startswith("    ")), len(on))]
+        jobs = re.split(r"\n(?=  [\w-]+:\n)", "\n".join(lines).partition("\njobs:\n")[2])
+        runs = [j for j in jobs if re.search(step, j)]
+        return ([f"`{l.strip()}` filters its pull_request trigger" for l in on
+                 if re.match(r"    [\w-]+:", l) and not l.startswith("    types:")]
+                + ([] if runs else ["no job runs `check_pr_descriptions.py --open`"])
+                + ["the job that runs --open, or a step in it, is conditional" for j in runs
+                   if re.search(r"(?m)^ +(- )?(if|continue-on-error):", j)])
+    try:
+        text = pathlib.Path(_WORKFLOW).read_text(encoding="utf-8")
+    except OSError:
+        text = ""                                   # named above as unreadable
+    for what, planted in (("a filter beside the types", text.replace("  pull_request:\n", "  pull_request:\n    branches: [release]\n", 1)),
+                          ("a condition", re.sub(step, r"\1if: github.event_name == 'push'\n\1\2", text)),
+                          ("the --open step commented out", re.sub(step, r"\1# \2", text)),
+                          ("the --open step replaced", re.sub(step, r"\1run: true", text))):
+        if not unwired(planted):
+            failures.append(f"a workflow with {what} must read as unwired")
+    failures += [f"THIS repository's scrub.yml does not read PR prose: {why}" for why in unwired(text)]
     failures += _subject_arms()
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
@@ -1116,7 +1516,7 @@ def self_test() -> int:
         return 1
     print(f"check_pr_descriptions SELF-TEST [pr-gate {self_id()}] over "
           f"[gate {gate.self_id()}]: OK (title+body arms both directions; "
-          f"session arm both surfaces, never echoed; "
+          f"session arm both surfaces, never echoed; path and session arms driven through open_mode; "
           f"ref_vs_run all five branches; sibling vocabulary reached via import; "
           f"pull_request types read from the workflow's bytes as a SET, comments "
           f"dropped, thirteen planted states; "
@@ -1143,9 +1543,17 @@ def main() -> int:
                            "baseline, both directions (needs full depth)")
     mode.add_argument("--msg-file", metavar="PATH",
                       help="one commit-message file (the commit-msg hook)")
+    mode.add_argument("--body-file", metavar="PATH",
+                      help="a PR description DRAFT, checked BEFORE `gh pr create` or "
+                           "`gh pr edit` with the same rules --open applies on the forge "
+                           "(private paths, session trailers, infra names, lane words); "
+                           "--msg-file is the commit-message mode and does NOT run the "
+                           "private-path rules")
     mode.add_argument("--ref", metavar="NAME",
                       help="one ref name (the pushed branch, or a PR's head): a merge "
                            "subject will quote it")
+    ap.add_argument("--title", default="",
+                    help="with --body-file: the PR title the draft will carry")
     ap.add_argument("--baseline", metavar="PATH",
                     help="accepted-debt baseline for --range/--history "
                          "(default: subject_debt_baseline.tsv beside this file)")
@@ -1165,6 +1573,8 @@ def main() -> int:
         return history_mode(None, args.baseline)
     if args.msg_file is not None:
         return msg_file_mode(args.msg_file)
+    if args.body_file is not None:
+        return body_file_mode(args.body_file, args.title)
     if args.ref is not None:
         return ref_mode(args.ref)
     if args.open:

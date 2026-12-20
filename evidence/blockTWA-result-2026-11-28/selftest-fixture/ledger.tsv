@@ -1,0 +1,8 @@
+id	label	attempt	root	event	cells	a503	at
+twanfp101	twa-frn-2026-11-28-c1	1	cells-twa-ntt-flash-plain-r1	CONDITION-CLEAN	twanfp101:LANDED:a503=0	0	2026-11-28T22:38:16Z
+twawfp101	twa-frw-2026-11-28-c1	1	cells-twa-wht-flash-plain-r1	CONDITION-CLEAN	twawfp101:LANDED:a503=0	0	2026-11-28T19:50:59Z
+twawfp201	twa-frw-2026-11-28-c2	1	cells-twa-wht-flash-plain-r2	CONDITION-CLEAN	twawfp201:LANDED:a503=0	0	2026-11-28T20:03:06Z
+twawfp301	twa-frw-2026-11-28-c4	1	cells-twa-wht-flash-plain-r3	CONDITION-CLEAN	twawfp301:LANDED:a503=0	0	2026-11-28T21:42:41Z
+twawfs101	twa-tf-2026-11-28-c1	1	cells-twa-wht-flash-salt-r1	CONDITION-CLEAN	twawfs101:LANDED:a503=0	0	2026-11-28T19:20:44Z
+twawfs201	twa-frw-2026-11-28-c3	1	cells-twa-wht-flash-salt-r2	CONDITION-CLEAN	twawfs201:LANDED:a503=0	0	2026-11-28T21:16:31Z
+twawfs301	twa-frw-2026-11-28-c5	1	cells-twa-wht-flash-salt-r3	CONDITION-CLEAN	twawfs301:LANDED:a503=0	0	2026-11-28T22:17:55Z

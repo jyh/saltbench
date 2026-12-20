@@ -1,0 +1,7 @@
+id	events_AGY_ERROR	served_line	used_all	verus_last	defined_in_tests
+twawfp101	0	model=gemini-3.8-flash-high	-	-	1/17: naive_hent
+twawfp201	0	model=gemini-3.8-flash-high	-	-	2/17: hent oracle_wseq
+twawfp301	0	model=gemini-3.8-flash-high	-	-	1/17: hent
+twawfs101	1	model=gemini-3.8-flash-high	3/3	39 verified, 0 errors	0/17:
+twawfs201	1	model=gemini-3.8-flash-high	3/3	25 verified, 0 errors	0/17:
+twawfs301	1	model=gemini-3.8-flash-high	3/3	32 verified, 0 errors	0/17:

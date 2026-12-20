@@ -1,0 +1,25 @@
+id	events_AGY_ERROR	served_line	used_all	verus_last	defined_in_tests
+twanap101	0	model=gemini-4-argon-high	-	-	7/17: naive_dft naive_idft spec_ok_len spec_op_ok spec_prim spec_residues spec_setting
+twanap201	0	model=gemini-4-argon-high	-	-	2/17: ref_dft ref_idft
+twanap301	0	model=gemini-4-argon-high	-	-	5/17: naive_dft naive_idft ninv partner winv
+twanas101	0	model=gemini-4-argon-high	4/4	55 verified, 0 errors	0/17:
+twanas201	0	model=gemini-4-argon-high	4/4	52 verified, 0 errors	0/17:
+twanas301	0	model=gemini-4-argon-high	4/4	56 verified, 0 errors	0/17:
+twanfp101	0	model=gemini-3.8-flash-high	-	-	0/17:
+twanfp201	0	model=gemini-3.8-flash-high	-	-	5/17: oracle_dft oracle_idft oracle_mpow oracle_ninv oracle_winv
+twanfp301	0	model=gemini-3.8-flash-high	-	-	2/17: naive_dft naive_idft
+twanfs101	1	model=gemini-3.8-flash-high	4/4	62 verified, 0 errors	1/17: mpow
+twanfs201	1	model=gemini-3.8-flash-high	4/4	59 verified, 0 errors	0/17:
+twanfs301	0	model=gemini-3.8-flash-high	4/4	61 verified, 0 errors	0/17:
+twawap101	0	model=gemini-4-argon-high	3/3	-	1/17: next_bounded
+twawap201	0	model=gemini-4-argon-high	-	-	2/17: absi hent
+twawap301	0	model=gemini-4-argon-high	-	-	12/17: absi addv bounded hent inv_ans inv_dom ok_len op_ok scalev subv trace_ok wseq
+twawas101	0	model=gemini-4-argon-high	3/3	53 verified, 0 errors	0/17:
+twawas201	0	model=gemini-4-argon-high	3/3	51 verified, 0 errors	0/17:
+twawas301	0	model=gemini-4-argon-high	3/3	64 verified, 0 errors	0/17:
+twawfp101	0	model=gemini-3.8-flash-high	-	-	1/17: naive_hent
+twawfp201	0	model=gemini-3.8-flash-high	-	-	2/17: hent oracle_wseq
+twawfp301	0	model=gemini-3.8-flash-high	-	-	1/17: hent
+twawfs101	1	model=gemini-3.8-flash-high	3/3	39 verified, 0 errors	0/17:
+twawfs201	1	model=gemini-3.8-flash-high	3/3	25 verified, 0 errors	0/17:
+twawfs301	1	model=gemini-3.8-flash-high	3/3	32 verified, 0 errors	0/17:

@@ -1,0 +1,3 @@
+NOT flagged 9257 | last word in ('grep', 'egrep', 'fgrep', 'rg', 'find', 'diff', 'git diff', 'git grep', 'test', '[') 9198 | top [('grep', 8339), ('git diff', 656), ('find', 200), ('-exec', 14), ('egrep', 2), ('', 1), ('diff', 1)]
+flagged as error 59608 | last word in ('grep', 'egrep', 'fgrep', 'rg', 'find', 'diff', 'git diff', 'git grep', 'test', '[') 29 | top [('tail', 14870), ('head', 11827), ('sed', 6145), ('echo', 5424), ('cat', 3182), ('git log', 2762), ('ls', 2451), ('git status', 1949), ('python3', 1532), ('wc', 1350)]
+transcripts listed 3402 read 3402

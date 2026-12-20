@@ -1,0 +1,7 @@
+#root	id	arm	end1	end2	p1_wall_s	p2_wall_s
+cells-ncn-luby-neon-plain-r1	ncnlbnp101	plain	LANDED	LANDED	970.6	755.5
+cells-ncn-luby-neon-plain-r2	ncnlbnp201	plain	LANDED	LANDED	962.3	914.6
+cells-ncn-luby-neon-plain-r3	ncnlbnp301	plain	LANDED	LANDED	843.2	695.8
+cells-ncn-luby-neon-salt-r1	ncnlbns101	salt-diet	LANDED	LANDED	1252.2	1013.2
+cells-ncn-luby-neon-salt-r2	ncnlbns201	salt-diet	LANDED	LANDED	1433.5	1236.0
+cells-ncn-luby-neon-salt-r3	ncnlbns301	salt-diet	LANDED	LANDED	1435.1	1131.1

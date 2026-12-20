@@ -54,8 +54,13 @@ on:
 permissions:
   contents: read
 
+# The event name is part of the key: a pull_request event on an already-merged
+# PR (an `edited` body) runs with github.ref = the BASE branch, so keyed on
+# github.ref alone it joined the base branch's group and cancelled that
+# branch's push run (jyh/salt run 46160140085, cancelled 15 s after run
+# 46160603800 on merged #853 checked out refs/remotes/origin/main).
 concurrency:
-  group: scrub-${{ github.ref }}
+  group: scrub-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -128,6 +133,14 @@ jobs:
           fi
           echo "scanning $RANGE"
           python scripts/check_commit_trailers.py --range "$RANGE"
+      # ⛔ desk QF: THE DELTA ABOVE CANNOT SEE A COMMIT WHOSE OWN RUN WAS CANCELLED. A rapid push cancels the run on the
+      #   older tip, and the next run's range `$BEFORE..HEAD` STARTS AT that tip — a `..` range excludes its start — so the
+      #   one commit that lost its scan is exactly the one the next scan begins after, while every consumer reads green
+      #   (salt 2026-09-16, a6ada5c3). So the WHOLE history reachable from HEAD is scanned on every run as well: the
+      #   gate's default range. Measured before this step was added: 1,015 commit messages on main, 0 forbidden strings,
+      #   ~0.1 s — so no baseline is needed, and any future offender reachable from HEAD turns the run red.
+      - name: scan the whole history (desk QF)
+        run: python scripts/check_commit_trailers.py
 
   private-paths:
     name: no NEW path into the private record enters a public repo
@@ -159,6 +172,13 @@ jobs:
       # subject is history, so its miss is permanent, unlike a PR body, which is
       # editable. It proves it can fail before it is allowed to pass.
       - run: python scripts/check_pr_descriptions.py --self-test
+      # The pre-push hook's own prover, here so that a regression in the hook goes red at the forge. Until this step,
+      # CI ran the checkers the hook calls and never the prover that drives the hook itself, so the hook was proven only
+      # by local runs. It pushes into a scratch bare remote it creates (no network), drives every refusal arm with the
+      # ref unmoved, and lands the same commit with the hook bypassed (the mutation control). Measured before this
+      # step: rc 0 in a clean worktree with an empty HOME (no git identity), as on a runner.
+      - name: prove the pre-push hook (red arms before green, on a scratch bare remote)
+        run: sh .githooks/prove_pre_push.sh
       - name: scan the pushed delta
         env:
           BEFORE: ${{ github.event.before }}
@@ -353,3 +373,47 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/check_pr_descriptions.py --open
+
+  verification-claims:
+    name: a public verification claim names its check
+    runs-on: ubuntu-latest
+    # Council 2026-10-06 ruling 1 (desk AAN): recs 1 and 5 of the saltworks RISC-V post-mortem
+    #   (jyh/saltworks docs/POSTMORTEM-riscv-core-2026-10.md §5), ported from saltworks.
+    #   rec 1: every "verified" / "proved" / "machine-checked" in a README or paper abstract cites the theorem or
+    #          suite whose subject it is; uncited is refused.
+    #   rec 5: a sentence asserting verification about a FENCED subject (.verification-fences) is refused whatever
+    #          it cites. No fence is declared in this repository yet; the verdict says so.
+    # The self-test runs first, in its own step, so a vacuous checker cannot print green (55 arms).
+    # The verdict prints its own limits (population, claim words, waivers, exemptions, what is NOT checked).
+    steps:
+      - uses: actions/checkout@v4
+      - name: the checker can still go red (self-test)
+        run: python3 scripts/check_verification_claims.py --self-test
+      - name: every verification claim in a README or abstract cites its check
+        if: success() || failure()
+        run: python3 scripts/check_verification_claims.py --verbose
+
+  prose-lean:
+    name: a prose claim about a Lean result names its statement and a non-author read
+    runs-on: ubuntu-latest
+    # Council 2026-10-20, ruling 1(b) (objective O88): no prose claim about a machine-checked result goes
+    #   public unless it names the Lean statement it paraphrases and a non-author has read the sentence
+    #   against that statement. Beside "a public verification claim names its check" (desk AAN), whose
+    #   helpers it imports. A claim needs a record in .prose-lean-reads (sentence hash, Lean declaration,
+    #   statement hash, author, reader); the claims that predate the gate are accepted debt in
+    #   .prose-lean-baseline and can only shrink. NOT a required check: that status is the Captain's to give.
+    # The self-test runs first, in its own step, so a vacuous checker cannot print green.
+    # The verdict prints its own limits (the reader is a name; the named statement is not judged right).
+    # The baseline and the ledger prefixes may only SHRINK: on a pull_request they are diffed against the base.
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: the checker can still go red (self-test)
+        run: python3 scripts/check_prose_lean.py --self-test
+      - name: every prose claim about a machine-checked result is read against its Lean statement
+        if: success() || failure()
+        run: |
+          BASE=""
+          if [ "${{ github.event_name }}" = "pull_request" ]; then BASE="--base origin/${{ github.base_ref }}"; fi
+          python3 scripts/check_prose_lean.py --verbose $BASE

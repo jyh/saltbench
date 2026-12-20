@@ -1,0 +1,7 @@
+id	requested_model	served_models	verdict	run_verdict	T	hook_denials	fence_denials	meter_sha256_16
+twawfp101	gemini-3.8-flash-high	gemini-3.8-flash-high	OK	OK	5633155	0	0	de2322f1e175c57a
+twawfp201	gemini-3.8-flash-high	gemini-3.8-flash-high	OK	OK	5054479	0	0	334031c41daf4fb6
+twawfp301	gemini-3.8-flash-high	gemini-3.8-flash-high	OK	OK	4484523	0	0	07f6f856adabb406
+twawfs101	gemini-3.8-flash-high	gemini-3.8-flash-high	OK	OK	22295341	0	0	29cc45b4c96c92a0
+twawfs201	gemini-3.8-flash-high	gemini-3.8-flash-high	OK	OK	36452807	0	0	426e7c9878b294f3
+twawfs301	gemini-3.8-flash-high	gemini-3.8-flash-high	OK	OK	22997216	0	0	5d3efe8b122129df

@@ -113,8 +113,10 @@ the pushed delta's commit messages, and the delta's added/modified file lines.
 from __future__ import annotations
 
 import argparse
-import os
+import contextlib
 import hashlib
+import io
+import os
 import pathlib
 import re
 import shutil
@@ -160,7 +162,19 @@ _EMPLOYER = ["lo" + "ca", "ho" + "ll", "pcc-" + "bios", "safe_" + "dav1d", "safe
 #   ⇒ WHAT FOUND THIS WAS NOT THE DISCLOSURE: a reader of x86lean #45's output, looking for something else.
 #     The fleet side now DERIVES the population (a census of the private trees on disk, mapped by the fleet
 #     map, tested against every gate's own scan()), so a birth no longer waits on this list's date.
-_LOCALONLY = ["ho" + "me", "soc" + "ial"]
+# content + studio ADDED 2026-09-27 (fleet map bullets, born 2026-09-26; scrub-roots-census UNWATCHED 12 pairs → 0), ordinary words ⇒ qualified forms only, like home and social.
+# jaguar ADDED 2026-10-09 (the private-lane tree, O63, born 2026-10-02; the Captain at council 2026-10-09, "ABS (a)": its NAME is
+#   watched by the public gates, never its contents; scrub-roots-census UNWATCHED 6 pairs → 0), an ordinary word ⇒ qualified forms only.
+# tutor ADDED 2026-10-20 (the coaching tree, O87, born 2026-10-19 at council ⑩; local-only; the fleet map lists it private;
+#   scrub-roots-census UNWATCHED 6 pairs → 0), an ordinary word ⇒ qualified forms only.
+# vir ADDED 2026-10-31 (the Verification IR campaign tree, O95, born 2026-10-31 at council; local-only, no remote yet; the fleet
+#   map lists it private; scrub-roots-census UNWATCHED 8 pairs → 0). Three letters inside common words (virtual, environment)
+#   ⇒ qualified forms only, and the qualified form's trailing boundary keeps `.../claude/virtual` out.
+_LOCALONLY = ["ho" + "me", "soc" + "ial", "con" + "tent", "stu" + "dio", "jag" + "uar", "tu" + "tor"]
+# vir MOVED 2026-11-29 from _LOCALONLY to _BAREONLY: jyh/vir is PUBLIC since 2026-11-01 (the fleet map), so a path into its
+#   checkout is a path into a public repo (declared out of scope above), like every other public tree. Its history was
+#   rewritten for the flip and the pre-rewrite history is private, so its BARE-REPOSITORY form stays watched.
+_BAREONLY = ["v" + "ir"]
 _PRIVATE_PROJ = ["soc" + "ial-run", "si" + "la", "mor" + "pho",
                  "emanu" + "ensis",                               # PRIVATE FOREVER, born 2026-09-03
                  "ver" + "so"]                                    # PRIVATE at the forge
@@ -223,15 +237,15 @@ _ROOT_ALT = "|".join(_ROOTS + _FAMILY_RE)   # ROW XK: the family joins as a PATT
 # ROW VD: the ordinary-word trees are PART OF THE SET the digest certifies, or two copies that differ only in
 #   them would print the same digest and read as reconciled. Marked "~" so no bare root can collide.
 # ROW XK: the family is part of the certified set too, marked "*" so no literal root can collide.
-ROOTS_DIGEST = hashlib.sha256("|".join(sorted(_ROOTS) + sorted("~" + w for w in _LOCALONLY)
+ROOTS_DIGEST = hashlib.sha256("|".join(sorted(_ROOTS) + sorted("~" + w for w in _LOCALONLY) + sorted("^" + w for w in _BAREONLY)
                                        + sorted("*" + f for f in _FAMILY)).encode()).hexdigest()[:10]
 
 # ⛔ ROW MK: these three were ABSENT from this repo alone -- the date lived inline in the f-string
 #   below, with no owner and no re-measure clock, so nobody was accountable for it and nothing
 #   aged. The other five gated repos have carried all three since row IB.
-ROOTS_RECONCILED = "2026-09-24"
+ROOTS_RECONCILED = "2026-11-29"
 ROOTS_OWNER = "evidence (PM)"
-ROOTS_REMEASURE_DUE = "2026-10-24"
+ROOTS_REMEASURE_DUE = "2026-12-29"
 
 # ⛔ THE DURABLE LOCAL TIER (born 2026-08-25) IS A PRIVATE ROOT WHOSE NAME IS AN
 # ORDINARY WORD, so it CANNOT join _ROOTS. Measured before deciding: a bare
@@ -257,10 +271,13 @@ _LOCAL_BAREREPO = _LOCALWORD + _BS + ".git"
 _LOCALONLY_ALT = "|".join(_LOCALONLY)
 _LOCALONLY_QUALIFIED = (_FLEETPARENT + _SEPCLASS + "(?:" + _LOCALONLY_ALT + ")"
                         + "(?:[/" + _BS + _BS + "]|" + _BS + "b)")
-_LOCALONLY_BAREREPO = "(?<![A-Za-z0-9_.-])(?:" + _LOCALONLY_ALT + ")" + _BS + ".git"
+_LOCALONLY_BAREREPO = "(?<![A-Za-z0-9_.-])(?:" + "|".join(_LOCALONLY + _BAREONLY) + ")" + _BS + ".git"
 # The backup volume that holds it is itself a private-record location.
 _BACKUPVOL = ("Volumes" + _SEPCLASS + "Content[ _]HD" + _SEPCLASS
               + "Salt" + "works")
+# The NAS home the Saltworks bare repositories moved to (O54 S3, 2026-10-24) is a private-record location too: the
+# same words, assembled from pieces like the line above, so the gate source never spells the path it forbids.
+_NASHOME = ("vol" + "ume1" + _SEPCLASS + "git" + _SEPCLASS + "Salt" + "works")
 
 # ⛔ ROOTLESS SHAPES — helm codebook-law 2026-08-30 (desk row J, ruled on the
 # Captain's question). A path can identify the private record with NO root in
@@ -279,6 +296,11 @@ _BACKUPVOL = ("Volumes" + _SEPCLASS + "Content[ _]HD" + _SEPCLASS
 # time of writing were 4 (salt), 3 (saltworks), 0 (jas), all pre-ruling
 # residue, all baselined in the same act that landed the shape.
 _ROOTLESS = ["bri" + "efs", "fle" + "et"]
+# desk AHE (2026-11-18): the private record's top-level directories, audited one by one. A directory is a rootless
+#   root only if its NAME is distinctive: an ordinary word (docs, tools, papers, memory, sources, watch, ...) would fire
+#   on ordinary public content, so of the record's 21 top-level directories these five join the two above. A PR body
+#   naming one of them passed every mode of check_pr_descriptions, the required --open arm included (measured 11-18).
+_ROOTLESS += ["mem" + "ory-seats", "salt-" + "memory", "salt-" + "memory-archive-0815", "h2c-" + "desk", "helm-" + "desk"]
 _ROOTLESS_ALT = "|".join(_ROOTLESS)
 _ROOTLESS_INTO = ("(?<![A-Za-z0-9_./" + _BS + _BS + "-])(?:"
                   + _ROOTLESS_ALT + ")" + _SEPCLASS + "[A-Za-z0-9_.-]+")
@@ -329,10 +351,50 @@ _SEP = r"[/\\]+"
 #   assembled the literal in the SCRIPT THAT WROTE THE FILE rather than in the file.
 #   ⇒ ASSEMBLY MUST LIVE IN THE ARTIFACT, NOT IN ITS GENERATOR.
 _INTO = rf"(?<![A-Za-z0-9_.-])(?:{_ROOT_ALT}){_SEP}[A-Za-z0-9_.-]+"
+# ⛔⛔ A PATH THAT ENDS *AT* A ROOT (systems, 2026-10-16, the helm's item 11). Every pattern here wants a CHILD after the
+#   root, so `<host>:~/projects/claude/<tree>-v3-export-0d97b68 (marker…)` — bench's line on saltbench #354 — passed in BOTH
+#   pushes, beside two flagged twins that continued with `/harness/…`. Driven one variable at a time: the `host:` prefix is
+#   irrelevant (with a trailing child the same line is caught); the missing CHILD is the whole cause.
+# ✅ THE FORM: the root as the LAST segment of a path that has a path anchor before it — `~`, `<seg>:`, or at least two
+#   segments — plus the scp form `<host>:<root>`. ⛔ A bare owner/repo COORDINATE (one segment, `jyh/<tree>`) is a NAME, not
+#   a path: it is left alone, as the bare root in prose already is, because frozen amendments carry it and it discloses no
+#   location. MEASURED before adding, across the six gated repos' tracked trees: 4 new lines here (frozen amendments,
+#   accepted residue in the baseline) · 1 in saltworks · 0 in salt, jas, x86lean, tt-neural-dataflow-fabric.
+_PSEG = r"[A-Za-z0-9_.$>-]+"
+# kent's read (2026-10-16 23:49:51): `(?![A-Za-z0-9_.-])` read a sentence-final `.` as part of the name, so `…/<root>.` hid
+#   the root; now a `.` ends the name unless a name character follows it (`<root>.git` is still a longer name). And `./` and
+#   `../` are anchors: a RELATIVE sibling-checkout path is a location, not a coordinate.
+_END_NAME = r"(?![A-Za-z0-9_-])(?!\.[A-Za-z0-9_-])"
+# kent's delta read (2026-10-17 00:02:08): the anchor took ZERO directories before the root, so `~/bench-dry/<root>`,
+#   `host:~/dir/<root>` and `/srv/<root>` passed. An anchor (`~`, `.`, `..`, `<host>:`) now takes any number of directories
+#   after it, and a LEADING `/` (not preceded by a name character) is an anchor too. `jyh/<root>` and `dir/<root>` stay names.
+_END_ROOT = (rf"(?:(?:~|\.\.?|{_PSEG}:~?)(?:{_SEP}{_PSEG})*|{_PSEG}{_SEP}{_PSEG}|(?<![A-Za-z0-9_.>~$:-])(?:{_SEP}{_PSEG})+)"
+             rf"{_SEP}(?:{_ROOT_ALT}){_END_NAME}(?!{_SEP}[A-Za-z0-9_.-])"
+             rf"|(?<=[A-Za-z0-9>_-]):(?:{_ROOT_ALT}){_END_NAME}")
+
+# CUT NAMES (2026-11-30, saltbench #500): a receipt line cut by a column limit ended INSIDE a private tree's name, under a
+#   worktree directory, so no whole-name rule matched and this gate read it clean. Refused now: a LINE THAT ENDS in a PROPER
+#   PREFIX of a private tree's name under the fleet parent (any directories between, or the dashed per-project slug form),
+#   and a line that ends inside a runtime config directory's name. A prefix that a PUBLIC name also begins with passes: it
+#   names nothing private. LIMITS: a name cut in the MIDDLE of a line (cut, then joined to later text) is not seen; a cut
+#   shorter than two characters is not seen; the public list is a hand copy of the fleet map's.
+_PUBLIC_NAMES = ["salt", "saltworks", "saltbench", "x86lean", "jas", "jas-spec", "vir", "libmojave", "metaprl", "omake",
+                 "mandelbrot", "jacobian-gist", "dinitz-gist", "jacobian-verify", "dinitz-verify", "fleet-guide", "seats",
+                 "tt-neural-dataflow-fabric", "tt-verified-banyan-switch"]
+_CUT_PREFIXES = sorted({n[:k] for n in _ROOTS + _LOCALONLY + _BAREONLY + _FAMILY for k in range(2, len(n))
+                        if not any(p.startswith(n[:k]) for p in _PUBLIC_NAMES)}, key=lambda s: (-len(s), s))
+# bench's read of #501: a cut is usually WRITTEN with a mark (an ellipsis, two or more dots) or inside delimiters, so any run
+#   of those may stand between the cut and the line end. A dot run is taken whole (the lookahead), so it cannot be split.
+_CUT_TAIL = "(?:[ \t]*(?:" + chr(0x2026) + r"|\.\.+(?!\.)|[\"'`)\]}>*|]))*[ \t\r]*$"
+_CUT_NAME = (rf"(?<![A-Za-z0-9_])projects(?:{_SEP}claude{_SEP}(?:{_PSEG}{_SEP})*|-claude-(?:[A-Za-z0-9_]+-)*?)"
+             rf"(?:{'|'.join(re.escape(p) for p in _CUT_PREFIXES)})" + _CUT_TAIL)
+_CUT_CFG = r"\.claude-(?:ac|acc|acco|accou|accoun|account|acct)-?" + _CUT_TAIL
 
 FORBIDDEN = [
     (re.compile(_INTO),
      "a path into a private-record repo"),
+    (re.compile(_END_ROOT),
+     "a path ending AT a private-record root"),
     (re.compile(_CFGDIR),
      "a per-" + _SEAT + " runtime config directory"),
     (re.compile(rf"(?<![A-Za-z0-9_-]){_KIT_RE}(?:{_SEP}|\b)"),
@@ -349,9 +411,15 @@ FORBIDDEN = [
      "a local-only private tree's bare repository (row VD)"),
     (re.compile(_BACKUPVOL),
      "the backup volume holding the private record"),
+    (re.compile(_NASHOME),
+     "the NAS home holding the private record"),
     (re.compile(_ROOTLESS_INTO),
      "a rootless path into the private record ("
      + _ROOTLESS[0] + "-/" + _ROOTLESS[1] + "-shape)"),
+    (re.compile(_CUT_NAME, re.M),
+     "a line that ends inside a private tree's name (a cut path)"),
+    (re.compile(_CUT_CFG, re.M),
+     "a line that ends inside a runtime config directory's name (a cut path)"),
 ]
 
 # Named so a future reader does not "tidy" these into the forbidden list.
@@ -409,7 +477,7 @@ def repo_slug() -> str:
     """This repo's name from its origin URL. EXACT match, never a substring --
     two of the three repos this file ships to differ by a suffix."""
     out = subprocess.run(["git", "config", "--get", "remote.origin.url"],
-                         capture_output=True, text=True, encoding="utf-8")
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
     url = out.stdout.strip()
     if not url:
         return ""
@@ -510,7 +578,7 @@ def audit_pins(exempt):
             # published -- naming the object the answer is about.
             local_only.append(e)
         blob = subprocess.run(["git", "show", f'{found_ref}:{e["file"]}'],
-                              capture_output=True, text=True, encoding="utf-8")
+                              capture_output=True, text=True, encoding="utf-8", errors="replace")
         if blob.returncode != 0:
             drifted.append(e)               # ref IS here and the FILE is gone
             continue
@@ -559,7 +627,7 @@ def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     sep = "@@PATHCOMMIT@@"
     out = subprocess.run(
         ["git", "log", f"--format=%H%x1f%B{sep}", rev_range],
-        capture_output=True, text=True, encoding="utf-8", check=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
     rows = []
     for chunk in out.split(sep):
@@ -600,7 +668,7 @@ def added_lines(rev_range: str) -> list[tuple[str, str]]:
     """
     out = subprocess.run(
         ["git", "diff", "--unified=0", "--no-color", rev_range],
-        capture_output=True, text=True, encoding="utf-8", check=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
     rows: list[tuple[str, str]] = []
     path = "?"
@@ -632,11 +700,110 @@ def _is_empty_scan_fatal(rows) -> bool:
 
 def is_shallow() -> bool:
     out = subprocess.run(["git", "rev-parse", "--is-shallow-repository"],
-                         capture_output=True, text=True, encoding="utf-8")
+                         capture_output=True, text=True, encoding="utf-8", errors="replace")
     return out.stdout.strip() == "true"
 
 
+# ---------------------------------------------------------------- the self-test's git environment
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an absolute path under `git commit -a` and in
+# a linked worktree), and in a linked worktree GIT_DIR as well; any caller can export either. A `git init`, `add`,
+# `commit` or `config` that inherits them acts on THAT repository or index, whatever directory it was pointed at. So the
+# self-test runs with every GIT_* variable dropped except the identity ones, and proves the drop on a victim: a scratch
+# repository is planted in GIT_DIR and GIT_INDEX_FILE before the drop and must be byte-identical after the body. The
+# victim's own build is proven the same way: an OUTER repository, written by hand (no git call, so no guard of its own), is
+# planted in GIT_DIR first and must be byte-identical too, so that deleting the build's guard (env=clean) writes it and reds
+# the self-test, with no caller of CI's own. GIT_INDEX_FILE is planted beside it only to shadow the caller's index. The
+# functions under test are not changed: outside the self-test a caller's GIT_DIR is honoured as before. LIMIT: the
+# victim proves the drop for git calls that read `os.environ` while the body runs. An environment copied at import, or
+# bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
+# byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
+_GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
+                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
+
+
+def _git_free_self_test(body):
+    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones; red if the planted victim changed."""
+    import hashlib
+    import os
+    import shutil
+    import subprocess
+    import tempfile
+
+    def digest(top):
+        h = hashlib.sha256()
+        for d, dirs, files in os.walk(top):
+            dirs.sort()
+            for f in sorted(files):
+                p = os.path.join(d, f)
+                h.update(os.path.relpath(p, top).replace(os.sep, "/").encode("utf-8", "surrogateescape") + b"\0")
+                with open(p, "rb") as fh:
+                    h.update(hashlib.sha256(fh.read()).digest())
+        return h.hexdigest()
+
+    clean = {k: v for k, v in os.environ.items() if not k.startswith("GIT_") or k in _GIT_IDENTITY}
+    saved = {k: v for k, v in os.environ.items() if k.startswith("GIT_")}
+    tmp = tempfile.mkdtemp(prefix="selftest-victim-")
+    try:
+        outer = os.path.join(tmp, "outer")
+        os.makedirs(os.path.join(outer, ".git", "objects"))
+        os.makedirs(os.path.join(outer, ".git", "refs", "heads"))
+        with open(os.path.join(outer, ".git", "HEAD"), "w", encoding="utf-8") as fh:
+            fh.write("ref: refs/heads/main\n")
+        outer_before = digest(outer)
+        os.environ["GIT_DIR"] = os.path.join(outer, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(outer, ".git", "index")
+        victim = os.path.join(tmp, "victim")
+        os.makedirs(victim)
+        with open(os.path.join(victim, "precious.txt"), "w", encoding="utf-8") as fh:
+            fh.write("the victim's one file\n")
+        # gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+        # objects/maintenance.lock can outlive the commit and be read by `before` (a false victim red, 2026-12-04).
+        g = ["git", "-C", victim, "-c", "user.name=victim", "-c", "user.email=victim@example.invalid",
+             "-c", "commit.gpgsign=false", "-c", "gc.auto=0", "-c", "maintenance.auto=false"]
+        for a in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the victim's only commit"]):
+            r = subprocess.run(g + a, env=clean, capture_output=True)
+            if r.returncode != 0:
+                print("SELF-TEST FAIL: the victim repository could not be built (git " + a[0] + " rc "
+                      + str(r.returncode) + "), so the self-test's git environment is unproven")
+                return 1
+        before = digest(victim)
+        os.environ["GIT_DIR"] = os.path.join(victim, ".git")
+        os.environ["GIT_INDEX_FILE"] = os.path.join(victim, ".git", "index")
+        dropped = [k for k in os.environ if k.startswith("GIT_") and k not in _GIT_IDENTITY]
+        for k in dropped:
+            del os.environ[k]
+        print("self-test git environment: " + str(len(dropped)) + " GIT_* variable(s) dropped, a victim's GIT_DIR and "
+              "GIT_INDEX_FILE among them; the victim is compared after the body", flush=True)
+        changed = True
+        try:
+            rc = body()
+        finally:
+            changed = digest(victim) != before
+            wrote_outer = digest(outer) != outer_before
+            for k in [k for k in os.environ if k.startswith("GIT_")]:
+                del os.environ[k]
+            os.environ.update(saved)
+            if changed:
+                print("SELF-TEST FAIL: the self-test WROTE to the repository GIT_DIR named (the planted victim is not "
+                      "byte-identical after the body): a git call of the self-test inherited the caller's GIT_* variables",
+                      flush=True)
+            if wrote_outer:
+                print("SELF-TEST FAIL: the self-test WROTE to the OUTER repository planted before the victim's build "
+                      "(not byte-identical after the body): a git call of the victim's build inherited the caller's "
+                      "GIT_* variables", flush=True)
+        return (rc or 1) if changed or wrote_outer else rc
+    finally:
+        for k in [k for k in os.environ if k.startswith("GIT_")]:
+            del os.environ[k]
+        os.environ.update(saved)
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
 def self_test() -> int:
+    return _git_free_self_test(_self_test_inner)
+
+
+def _self_test_inner() -> int:
     """BOTH ARMS DRIVEN BEFORE TRUST. A planted path must FAIL; a role-worded
     message must PASS. The fixtures are the three real instances that were
     measured in this repository after the ruling — not invented shapes."""
@@ -718,6 +885,10 @@ def self_test() -> int:
                       + _LOCALWORD + chr(92) + "x.md"),
         ("l-repo", "the bare repo " + _LOCALWORD + ".git"),
         ("l-vol", "/Volumes/Content HD/" + "Salt" + "works/archives"),
+        # 2026-10-24 (O54 S3): the NAS home. Split differently from `_NASHOME` ("v"+"olume1") so the plant never shares a constant with the pattern.
+        ("l-nas", "the bare repo on /v" + "olume1/git/" + "Salt" + "works/archives"),
+        ("l-nas-host", "pushed to oto" + "rongo:/v" + "olume1/git/" + "Salt" + "works/x.git"),
+        ("l-nas-bs", "see " + chr(92) + "v" + "olume1" + chr(92) + "git" + chr(92) + "Salt" + "works" + chr(92) + "x.git"),
         # ⛔⛔ ROW VD (2026-09-22): the two ordinary-word private trees born at council 2026-09-18, and the social
         #   seat's run directory. Split DIFFERENTLY from `_LOCALONLY` ("hom"+"e" vs "ho"+"me") so that editing one
         #   cannot silently keep the other in step — the plant must never share a constant with the pattern.
@@ -726,6 +897,25 @@ def self_test() -> int:
         ("vd-social-bs", "see projects" + chr(92) + "claude" + chr(92) + "so" + "cial" + chr(92) + "x.md"),
         ("vd-home-repo", "the bare repo " + "hom" + "e" + ".git"),
         ("vd-social-repo", "pushed to Saltworks/" + "so" + "cial" + ".git"),
+        # 2026-09-27: content + studio (born 2026-09-26), qualified forms only. Split differently from `_LOCALONLY`
+        #   ("co"+"ntent" vs "con"+"tent") so the plant never shares a constant with the pattern.
+        ("cs-content", "see projects/claude/" + "co" + "ntent" + "/docs/x.md"),
+        ("cs-content-bs", "see projects" + chr(92) + "claude" + chr(92) + "co" + "ntent" + chr(92) + "x.md"),
+        ("cs-content-repo", "pushed to Saltworks/" + "co" + "ntent" + ".git"),
+        ("cs-studio", "see projects/claude/" + "st" + "udio" + "/src/x.py"),
+        ("cs-studio-bs", "see projects" + chr(92) + "claude" + chr(92) + "st" + "udio" + chr(92) + "x.md"),
+        ("cs-studio-repo", "the bare repo " + "st" + "udio" + ".git"),
+        # 2026-10-09: jaguar (the private-lane tree), qualified forms only. Split differently from `_LOCALONLY`.
+        ("ja-jaguar", "see projects/claude/" + "ja" + "guar" + "/notes/x.md"),
+        ("ja-jaguar-bs", "see projects" + chr(92) + "claude" + chr(92) + "ja" + "guar" + chr(92) + "x.md"),
+        ("ja-jaguar-repo", "pushed to Saltworks/" + "ja" + "guar" + ".git"),
+        # 2026-10-20: tutor (the coaching tree), qualified forms only. Split differently from `_LOCALONLY`.
+        ("tu-tutor", "see projects/claude/" + "tut" + "or" + "/log/x.md"),
+        ("tu-tutor-bs", "see projects" + chr(92) + "claude" + chr(92) + "tut" + "or" + chr(92) + "x.md"),
+        ("tu-tutor-repo", "pushed to Saltworks/" + "tut" + "or" + ".git"),
+        # 2026-11-29: vir is PUBLIC; only its bare-repository form (the pre-rewrite history) is watched. Split differently
+        #   from `_BAREONLY`.
+        ("vi-vir-repo", "pushed to Saltworks/" + "vi" + "r" + ".git"),
         ("vd-run", "receipts in ~/" + "so" + "cial-run" + "/receipts.tsv"),
         # ROW XK (2026-09-24): the family, the bare tree and three real worktree shapes. Split differently from
         #   `_FAMILY` so the plant never shares a constant with the pattern.
@@ -733,11 +923,45 @@ def self_test() -> int:
         ("xk-wt", "tools from /Users/x/" + "saltbench-sys" + "tems-v3-export-2833621" + "/harness"),
         ("xk-wt2", "scorer/walk " + "saltbench-sys" + "tems-v3-gemini-abb7829" + "/harness/systems-v3"),
         ("xk-bs", "at C:" + chr(92) + "saltbench-sys" + "tems-x86r1" + chr(92) + "t.md"),
+        # ⛔ A PATH THAT ENDS *AT* A ROOT (systems, 2026-10-16, the helm's item 11): saltbench #354 carried bench's exact line,
+        #   unflagged beside two flagged twins, because every pattern above wants a CHILD after the root. Split differently again.
+        ("end-host", "studio_export: DONE → <the run box>:~/projects/claude/" + "saltbench-sy" + "stems-v3-export-0d97b68" + " (marker)"),
+        ("end-tilde", "dest ~/projects/claude/" + "saltbench-sy" + "stems-v3-export-906775a" + " · 377 files"),
+        ("end-scp", "pushed to host:" + "saltbench-sy" + "stems-v3" + " tonight"),
+        ("end-url", "https://github.com/jyh/" + "se" + "at" + " is the memory mirror"),
+        # kent's read of #355 (2026-10-16 23:49:51): a SENTENCE-FINAL period hid the root; and a RELATIVE sibling path is a location.
+        ("end-period", "the export is ~/projects/claude/" + "saltbench-sy" + "stems" + ". Next sentence"),
+        ("end-dotdot", "cd ../" + "saltbench-sy" + "stems-v3" + " and build"),
+        # kent's delta read of #355 (2026-10-17 00:02:08): ONE directory between the anchor and the root hid it.
+        ("end-one-tilde", "dest ~/bench-dry/" + "saltbench-sy" + "stems-v3-export-0d97b68" + " (marker)"),
+        ("end-one-tilde2", "dest ~/projects/" + "saltbench-sy" + "stems" + " tonight"),
+        ("end-one-host", "copied to host:~/bench-dry/" + "saltbench-sy" + "stems-v3" + " and built"),
+        ("end-one-abs", "dest /srv/" + "saltbench-sy" + "stems" + " on the box"),
         # ROOTLESS SHAPES (row J, 08/31). Assembled, never spelled.
         ("r-rl-b", "ruled in " + _ROOTLESS[0] + "/2026-08-30-x.md"),
         ("r-rl-f", "the row in " + _ROOTLESS[1] + "/RULING-x.md"),
         ("r-rl-bs", "see " + _ROOTLESS[1] + chr(92) + "DESK.tsv"),
+        # desk AHE: one planted path PER MEMBER, generated, so a member added later is armed by construction.
+        *[(f"r-rl-each-{i}", "see " + w + "/x-1.md for the run") for i, w in enumerate(_ROOTLESS)],
+        # CUT NAMES (2026-11-30, saltbench #500): a receipt line cut by a column limit ended INSIDE a private tree's name,
+        #   under a worktree directory, and every whole-name rule read it clean. Plants are synthetic and split differently.
+        ("cut-wt", "ran tasks from /Users/x/projects/clau" + "de/wt/" + "saltbench-s" + "ys"),
+        ("cut-direct", "ran tasks from /Users/x/projects/clau" + "de/" + "saltbench-sy" + "st"),
+        ("cut-direct-nl", "head\ntasks from /Users/x/projects/clau" + "de/" + "saltbench-sy" + "ste\ntail line"),
+        ("cut-crlf", "tasks from /Users/x/projects/clau" + "de/" + "saltbench-" + chr(13)),
+        ("cut-slug", "in /Users/x/.cfg/projects/-Users-x-projects-clau" + "de-" + "saltbench-sy" + "ste"),
+        ("cut-bs", "at C:" + chr(92) + "u" + chr(92) + "projects" + chr(92) + "clau" + "de" + chr(92) + "saltbench-sy" + "s"),
+        ("cut-employer", "see /Users/x/projects/clau" + "de/" + "pcc-" + "bi"),
+        ("cut-cfg", "config in ~/.claude-" + "acco" + "u"),
+        ("cut-cfg-dash", "config in /Users/x/.claude-" + "ac" + "ct-"),
+        # bench's read of #501 (2026-11-30): a cut is usually WRITTEN with a mark or inside delimiters (MED-1); the 2-character bound (LOW-1).
+        *[(f"cut-mark-{i}", "see /Users/x/projects/clau" + "de/wt/" + "saltbench-sy" + "s" + m)
+          for i, m in enumerate([chr(0x2026), "...", "..", "`", '"', "'", ")", "]", "}", ">", "**", " |", "`)", chr(0x2026) + "`", "...  "])],
+        ("cut-mark-cfg", "config in ~/.claude-" + "acco" + "u" + chr(0x2026)),
+        ("cut-two", "see /Users/x/projects/clau" + "de/" + "l" + "o"),
     ]
+    if len(_ROOTLESS) != 7:
+        failures.append(f"the rootless list has {len(_ROOTLESS)} members, expected 7 (desk AHE): a change to it is a change to this arm")
     for ident, text in planted:
         if not scan([(ident, text)]):
             failures.append(f"planted shape {ident} must be caught")
@@ -765,10 +989,34 @@ def self_test() -> int:
         ("vd-c-brew", "brew installs under /opt/" + "home" + "brew/bin"),
         ("vd-c-social", "the " + "social" + " cost of a false alarm"),
         ("vd-c-mid", "docs/" + "social" + "/x.md nests a PUBLIC dir"),
+        # 2026-09-27: content + studio are ordinary words and must never fire unqualified.
+        ("cs-c-content", "the " + "content" + " of the file"),
+        ("cs-c-content-dir", "docs/" + "content" + "/x.md nests a PUBLIC dir"),
+        ("cs-c-studio", "a " + "studio" + " apartment"),
+        ("cs-c-studio-dir", "open src/" + "studio" + "/main.rs in Visual " + "Studio"),
+        # 2026-10-09: jaguar is an ordinary word and must never fire unqualified.
+        ("ja-c-jaguar", "a " + "jaguar" + " in the rainforest"),
+        ("ja-c-jaguar-dir", "docs/" + "jaguar" + "/x.md nests a PUBLIC dir"),
+        # 2026-10-20: tutor is an ordinary word and must never fire unqualified.
+        ("tu-c-tutor", "a maths " + "tutor" + " after school"),
+        ("tu-c-tutor-dir", "docs/" + "tutor" + "/x.md nests a PUBLIC dir"),
+        # 2026-10-31: vir is three letters inside ordinary words and must never fire unqualified, nor as a prefix.
+        ("vi-c-words", "a " + "vir" + "tual machine and an en" + "vir" + "onment variable"),
+        ("vi-c-dir", "docs/" + "vir" + "/x.md nests a PUBLIC dir"),
+        ("vi-c-prefix", "see projects/claude/" + "vir" + "tual/x.md, a different tree"),
+        ("vi-c-repo-suffix", "pushed to Saltworks/en" + "vir" + ".git"),
+        # 2026-11-29: vir is PUBLIC, so a path into its checkout must pass, like a path into any public repo.
+        ("vi-c-public-path", "see projects/claude/" + "vir" + "/frozen/x.lean"),
+        ("vi-c-public-path-bs", "see projects" + chr(92) + "claude" + chr(92) + "vir" + chr(92) + "x.md"),
         # ROW XK: the PUBLIC benchmark repo, and the family name in prose, must never fire.
         ("xk-c-public", "see " + "saltbench" + "/harness/systems-v3/x.md"),
         ("xk-c-prose", "the " + "saltbench-sys" + "tems" + " harness runs the cells"),
         ("xk-c-near", "a dir named " + "saltbench-sys" + "temsx" + "/x is not the tree"),
+        # item 11's guard: an owner/repo COORDINATE names a repo, it is not a path, and frozen amendments carry it.
+        ("end-c-coord", "repo: jyh/" + "saltbench-sy" + "stems" + "          not the public repo"),
+        ("end-c-clone", "cd <a clone of jyh/" + "saltbench-sy" + "stems" + ">"),
+        ("end-c-reldir", "the tree dir/" + "saltbench-sy" + "stems" + " has no anchor"),
+        ("end-c-dotgit", "the bare repo ~/x/" + "saltbench-sy" + "stems" + ".git" + "x is a longer name"),
         ("c-meta", "this gate forbids paths into the private record"),
         # ROOTLESS guards: a bare name stays softened by the ruling; a MID-PATH
         # component of the same ordinary word is the declared consequence of
@@ -776,6 +1024,9 @@ def self_test() -> int:
         ("c-rl-bare", "the " + _ROOTLESS[0] + " directory holds the record"),
         ("c-rl-mid", "docs/" + _ROOTLESS[0] + "/x.md nests a PUBLIC dir"),
         ("c-rl-word", "a " + _ROOTLESS[1] + " of seats sailed at dawn"),
+        # desk AHE: the left guard, per member: a mid-path component and a bare name stay clean.
+        *[(f"c-rl-mid-{i}", "docs/" + w + "/x.md nests a PUBLIC dir") for i, w in enumerate(_ROOTLESS)],
+        *[(f"c-rl-bare-{i}", "the " + w + " directory holds the record") for i, w in enumerate(_ROOTLESS)],
         # ── THE DOT-PREFIXED SCRATCH DIRECTORY, added 2026-09-09 with its defect ──────────
         # A dot-prefixed directory whose name is a root is NOT that root: it is a cell-local
         # scratch dir in this repo's own harness. 23 of 27 findings on a live branch were this
@@ -786,6 +1037,21 @@ def self_test() -> int:
         #   proving the dot is EXCLUDED is worthless without the arm proving the SLASH is not.
         ("c-dot-scratch", "the cell wrote repo/." + _SEAT + "/rt.log"),
         ("c-dot-abs", "planted at /Users/x/cells/0b/repo/." + _SEAT + "/gitprobe-91920"),
+        # CUT NAMES, the controls: a PUBLIC name or its prefix at a line end passes, and so does a private prefix that is
+        #   not at a line end (the declared limit) or not under the fleet parent.
+        ("cut-c-salt", "the clone at /Users/x/projects/claude/salt"),
+        ("cut-c-saltb", "the clone at /Users/x/projects/claude/saltbench"),
+        ("cut-c-saltpre", "cut at /Users/x/projects/claude/saltb"),
+        ("cut-c-seats", "under /Users/x/projects/claude/se"),
+        ("cut-c-child", "see /Users/x/projects/claude/saltbench/evidence/x.md"),
+        ("cut-c-midline", "/Users/x/projects/clau" + "de/" + "saltbench-sy" + " then more words"),
+        ("cut-c-noparent", "the ratio is " + "saltbench-" + "s"),
+        ("cut-c-cfgdir", "settings live in ~/.claude"),
+        ("cut-c-cfgfile", "see ~/.claude-code"),
+        ("cut-c-mark-public", "the clone at /Users/x/projects/claude/salt" + chr(0x2026)),
+        ("cut-c-mark-ticks", "see `/Users/x/projects/claude/saltbench`"),
+        ("cut-c-mark-paren", "(the dirs are under projects/claude/seats)"),
+        ("cut-c-sentence", "the tree is not projects/claude/saltworks."),
     ]
     for ident, text in clean:
         got = scan([(ident, text)])
@@ -861,7 +1127,7 @@ def self_test() -> int:
 
         def g(*a):
             return subprocess.run(["git", "-C", repo, *a], capture_output=True,
-                                  text=True, encoding="utf-8")
+                                  text=True, encoding="utf-8", errors="replace")
 
         g("config", "user.email", "selftest@example.invalid")
         g("config", "user.name", "selftest")
@@ -942,7 +1208,7 @@ def self_test() -> int:
 
             def d(*a):
                 return subprocess.run(["git", "-C", div, *a], capture_output=True,
-                                      text=True, encoding="utf-8")
+                                      text=True, encoding="utf-8", errors="replace")
 
             d("config", "user.email", "selftest@example.invalid")
             d("config", "user.name", "selftest")
@@ -1039,14 +1305,80 @@ def self_test() -> int:
     #    `return set()` leaves them ALL GREEN and silently restores the defect. Driven: a mutant
     #    that did exactly that passed the suite rc 0 before this arm existed.
     #    ⇒ A PREDICATE ARM TESTS THE PREDICATE; ONLY A LOADER ARM TESTS THE LOADER.
-    _saved_baseline = BASELINE
+    # ⛔ AND ONLY A tree_mode ARM TESTS THE LINE THAT CHANGED (2026-12-18). Putting the old `if not base
+    #    and found:` back into tree_mode, or making load_baseline always return None, or dropping the
+    #    `base is None` guard, each left the arms above green. So tree_mode itself is driven: on a planted
+    #    finding and on none with the file missing, on one with it EMPTY, and with ACCEPTED ROWS in it,
+    #    the state a repo with accepted residue runs in. Accepting everything once any row stands, printing
+    #    the red and returning 0, a loader that drops every row, and a finding matched on its file alone, on
+    #    its line alone, or on the two apart, each passed until these runs. Two rows in two files, because one
+    #    row cannot tell the pair (file, line) from its halves.
+    _saved_baseline, _saved_findings = BASELINE, tree_findings
+    _tb = tempfile.mkdtemp(prefix="ppgate-treebase-")
+
+    def _tree_run(found):
+        globals()["tree_findings"] = lambda: found
+        buf = io.StringIO()
+        try:
+            with contextlib.redirect_stdout(buf):
+                rc = tree_mode(False)
+        except TypeError as e:                   # the missing guard: None - set()
+            return f"raised TypeError: {e}", ""
+        return rc, buf.getvalue()
     try:
-        globals()["BASELINE"] = os.path.join(tempfile.mkdtemp(), "no-such-baseline.tsv")
+        globals()["BASELINE"] = os.path.join(_tb, "baseline.tsv")
         if load_baseline() is not None:
             failures.append("load_baseline must return None when the baseline file is MISSING, "
                             "never set() -- None and empty are different verdicts")
+        one = [("planted.md", "some shape", "a planted line")]
+        rc, out = _tree_run(one)
+        if rc != 1 or "NO BASELINE" not in out or "TREE RATCHET" in out:
+            failures.append(f"tree_mode, MISSING baseline and one finding, must say NO BASELINE, rc 1 (got {rc}, {out[:80]!r})")
+        rc, out = _tree_run([])
+        if rc != 0:
+            failures.append(f"tree_mode, MISSING baseline over a clean tree, must be rc 0 (got {rc}, {out[:80]!r})")
+        open(BASELINE, "w", encoding="utf-8", newline="").close()
+        rc, out = _tree_run(one)
+        if rc != 1 or "TREE RATCHET" not in out or "NO BASELINE" in out:
+            failures.append("tree_mode, EMPTY baseline and one finding, must red it as NEW, never as NO BASELINE "
+                            f"(its remedy would accept the finding), rc 1 (got {rc}, {out[:80]!r})")
+        two = one + [("other.md", "some shape", "another planted line")]
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write("# a comment\n" + "".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in two))
+        rc, out = _tree_run(two)
+        if rc != 0 or "0 NEW residue" not in out:
+            failures.append(f"tree_mode, two ACCEPTED rows and their findings, must be rc 0 (got {rc}, {out[:80]!r})")
+        for what, line in (("a new line in an accepted FILE", "a new planted line"),
+                           ("an accepted LINE copied into another accepted file", one[0][2])):
+            rc, out = _tree_run(two + [("other.md", "some shape", line)])
+            if rc != 1 or "TREE RATCHET: 1 " not in out:
+                failures.append(f"tree_mode, two ACCEPTED rows and {what}, must red that one, rc 1 (got {rc}, {out[:80]!r})")
+        # an accepted line REPLACED by another leaves its file's COUNT as it was, so a match that counts per file passes
+        rc, out = _tree_run([("planted.md", "some shape", "a swapped line"), two[1]])
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, an accepted line REPLACED by another in its file, must red the new one, "
+                            f"rc 1 (got {rc}, {out[:80]!r})")
+        # THREE rows, two of them in one file, and a new line in EACH file: both are counted, and the report names those
+        # two and no accepted one. The runs above read the count alone, and never had two new lines or two rows in a file.
+        three = two + [("planted.md", "some shape", "a second planted line")]
+        fresh = [("planted.md", "some shape", "a first new line"), ("other.md", "some shape", "a second new line")]
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write("".join(f"{f}\t{line_sha(l)}\t{w}\n" for f, w, l in three))
+        rc, out = _tree_run(three + fresh)
+        if (rc != 1 or "TREE RATCHET: 2 " not in out or "\n".join(finding_lines(fresh)) not in out
+                or any(line_sha(l) in out for _, _, l in three)):
+            failures.append("tree_mode, three ACCEPTED rows and a new line in each file, must red the two new ones and "
+                            f"name no accepted one, rc 1 (got {rc}, {out[:80]!r})")
+        # and a baseline of exactly ONE row, the smallest that can be mistaken for a switch
+        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
+            fh.write(f"planted.md\t{line_sha(one[0][2])}\tsome shape\n")
+        rc, out = _tree_run(two)
+        if rc != 1 or "TREE RATCHET: 1 " not in out:
+            failures.append("tree_mode, ONE accepted row and a second finding, must red the second, "
+                            f"rc 1 (got {rc}, {out[:80]!r})")
     finally:
-        globals()["BASELINE"] = _saved_baseline
+        globals()["BASELINE"], globals()["tree_findings"] = _saved_baseline, _saved_findings
+        shutil.rmtree(_tb, ignore_errors=True)
 
     # 8. EVERY FAIL PATH NAMES ITS FINDINGS (row I(c)). The formatter is shared
     #    by construction — armed and unarmed paths all print finding_lines() —
@@ -1140,13 +1472,12 @@ def self_test() -> int:
         #     captured: the WALK must equal git's own count and must be labelled as the walk.
         os.chdir(r5)
         try:
-            import io, contextlib
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 history_mode(False)
             out5 = buf.getvalue()
             real5 = len(subprocess.run(["git", "rev-list", "HEAD"], capture_output=True,
-                                       text=True, encoding="utf-8").stdout.split())
+                                       text=True, encoding="utf-8", errors="replace").stdout.split())
         finally:
             os.chdir(here5)
         if f"{real5} commits walked" not in out5.lower():
@@ -1182,6 +1513,222 @@ def self_test() -> int:
         os.chdir(here5)
         shutil.rmtree(tmp5, ignore_errors=True)
 
+    # 12. --write-baseline MUST PRESERVE WHAT A READER WROTE (the helm's item 12, 2026-10-16 23:48:04). Until this arm,
+    #     every write REGENERATED its file from the scan: `--history --write-baseline` on this repo dropped d30ef38's
+    #     Captain's-word entry and row XK's text while every gate stayed green. The arm drives the three REAL write modes
+    #     over a scratch repo against ANNOTATED baselines: every `#` line survives, the history and message lists are
+    #     APPEND-ONLY (the old file is a byte prefix of the new one, a row the scan no longer sees is kept), and the tree
+    #     list keeps its comments and live rows in place, drops a paid row BY NAME, and appends the new one.
+    tmp12 = tempfile.mkdtemp()
+    here12 = os.getcwd()
+    saved12 = {k: globals()[k] for k in ("BASELINE", "HIST_BASELINE", "MSG_BASELINE")}
+    try:
+        r12 = os.path.join(tmp12, "r")
+        os.makedirs(r12)
+        os.chdir(r12)
+        g12 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q"], check=True)
+        plant12 = ["see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/a.md",
+                   "see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/b.md"]
+        for i, text in enumerate(plant12):
+            with open(f"f{i}.md", "w", encoding="utf-8", newline="") as fh:
+                fh.write(text + "\n")
+            subprocess.run(["git", "add", f"f{i}.md"], check=True)
+            subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        tf12 = tree_findings()
+        hf12 = scan(history_rows())
+        mf12 = scan(commit_messages("HEAD"))
+        if len({(f, line_sha(l)) for f, _, l in tf12}) < 2 or len({(a, w) for a, w, _ in hf12}) < 2 \
+                or len({a for a, _, _ in mf12}) < 2:
+            failures.append("write-baseline arm: the scratch repo must carry TWO findings in each population "
+                            f"(tree {len(tf12)}, history {len(hf12)}, messages {len(mf12)}) or the arm tests nothing")
+        else:
+            t0 = sorted(tf12)[0]
+            h0 = sorted(hf12)[0]
+            m0 = sorted(mf12)[0]
+            cases12 = {
+                "tree": ("BASELINE", tree_mode,
+                         f"{t0[0]}\t{line_sha(t0[2])}\t{t0[1]}\tKEPT-THIRD-FIELD\n",
+                         "gone.md\t0000000000000000\ta paid row\n"),
+                "history": ("HIST_BASELINE", history_mode,
+                            f"{h0[0]}\t{h0[1]}\n", "0" * 40 + "\ta row the scan no longer sees\n"),
+                "messages": ("MSG_BASELINE", messages_mode,
+                             f"{m0[0]}\t{m0[1]}\n", "1" * 40 + "\ta row the scan no longer sees\n"),
+            }
+            for kind, (var, mode, live, stale) in cases12.items():
+                bpath = os.path.join(tmp12, kind + ".tsv")
+                before = ("# HEADER a reader wrote\n" + live
+                          + "# ON THE CAPTAIN'S WORD -- an annotation between rows\n#   and its second line\n"
+                          + stale)
+                with open(bpath, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(before)
+                globals()[var] = bpath
+                buf12 = io.StringIO()
+                with contextlib.redirect_stdout(buf12):
+                    rc12 = mode(True)
+                after = open(bpath, encoding="utf-8").read()
+                out12 = buf12.getvalue()
+                if rc12 != 0:
+                    failures.append(f"--{kind} --write-baseline must succeed (rc {rc12}): {out12.strip()[-160:]}")
+                    continue
+                for l in before.splitlines():
+                    if l.startswith("#") and l not in after.splitlines():
+                        failures.append(f"--{kind} --write-baseline DROPPED an annotation line: {l[:60]!r}")
+                if live not in after:
+                    failures.append(f"--{kind} --write-baseline must keep an existing live row VERBATIM")
+                rows12 = [l for l in after.splitlines() if l.strip() and not l.startswith("#")]
+                if len(rows12) < (2 if kind == "tree" else 3):
+                    failures.append(f"--{kind} --write-baseline must APPEND the newly found row ({len(rows12)} rows)")
+                if kind == "tree":
+                    if stale in after:
+                        failures.append("--tree --write-baseline must DROP a paid row (it shrinks after a repair)")
+                    if "gone.md" not in out12:
+                        failures.append("--tree --write-baseline must NAME each row it drops")
+                elif not after.startswith(before):
+                    failures.append(f"--{kind} --write-baseline must be APPEND-ONLY: the old file must be a byte "
+                                    "prefix of the new one (this list does not shrink)")
+        # 12b. WHAT A REFUSAL PRINTS MUST NOT DEPEND ON THE TEXT IT REFUSED (2026-12-18): these logs are public. A list of needles was
+        #      beaten twice (by the gate's own match, a slice, upper case), so nothing here says what a leak looks like. Every mode runs for
+        #      real over TWO repositories whose private lines have one shape and one length and no word in common, and the two reports must
+        #      be the same lines once commit ids and line digests are masked. Each run must also refuse (rc 1) and NAME what it found: the
+        #      tree its files, a ratchet its commits, the delta both. Each list is MISSING, then EMPTY; the delta goes through main. A
+        #      failure names the mode and never the output. NOT SEEN: a write that goes round sys.stdout and sys.stderr, a single
+        #      character that both lines hold, and a report that only a third finding reaches.
+        q12 = os.path.join(tmp12, "q")
+        os.makedirs(q12)
+        os.chdir(q12)
+        subprocess.run(["git", "init", "-q"], check=True)
+        other12 = ["QF GIX WZ 012345678 ./" + "ver" + "so" + "/QZ/GGXW_WVKZQ/F0.TXT",
+                   "QF GIX WZ 012345678 ./" + "ver" + "so" + "/QZ/GGXW_WVKZQ/F1.TXT"]
+        for i, text in enumerate(other12):
+            with open(f"f{i}.md", "w", encoding="utf-8", newline="") as fh:
+                fh.write(text + "\n")
+            subprocess.run(["git", "add", f"f{i}.md"], check=True)
+            subprocess.run(g12 + ["commit", "-q", "-m", f"c{i} " + text], check=True)
+        if [(len(t), [w for _, w, _ in scan([("x", t)])]) for t in plant12] != [(len(t), [w for _, w, _ in scan([("x", t)])]) for t in other12]:
+            failures.append("the two planted texts must have one length and one shape, or the comparison tests nothing")
+        modes12 = {"BASELINE": "tree_mode", "HISTORY_BASELINE": "history_mode", "HIST_BASELINE": "history_mode", "MSG_BASELINE": "messages_mode"}
+        for name in sorted(n for n in globals() if n.endswith("_mode") and n not in [modes12.get(v) for v in saved12]):
+            failures.append(f"{name} is a mode this arm does not run: give it a planted finding here")
+        for var, name, how in [(v, modes12[v], h) for v in sorted(saved12) for h in ("missing", "empty")] + [("", "main", "--range")]:
+            reports12 = []
+            for repo12, texts in ((r12, plant12), (q12, other12)):
+                os.chdir(repo12)
+                ids12 = subprocess.run(["git", "rev-list", "HEAD"], capture_output=True, text=True, encoding="utf-8", check=True).stdout.split()
+                if var:
+                    globals()[var] = os.path.join(tmp12, f"{var}-{how}.tsv")
+                    if how == "empty":
+                        open(globals()[var], "w", encoding="utf-8", newline="").close()
+                argv12, buf12 = sys.argv, io.StringIO()
+                sys.argv = ["check_private_paths.py", "--range", "HEAD~1..HEAD"]
+                try:
+                    with contextlib.redirect_stdout(buf12), contextlib.redirect_stderr(buf12):
+                        rc12 = globals()[name](False) if var else main()
+                finally:
+                    sys.argv = argv12
+                out12 = buf12.getvalue()
+                need12 = {"tree_mode": ["f0.md", "f1.md"], "main": ["f1.md", ids12[0][:8]]}.get(name, [c[:8] for c in ids12])
+                if rc12 != 1 or [w for w in need12 if w not in out12]:
+                    failures.append(f"{name} ({how}) over a planted finding must refuse it and NAME it (rc {rc12})")
+                mask12 = [c[:7] + "[0-9a-f]*" for c in ids12] + [line_sha(p + t) for i, t in enumerate(texts) for p in ("", f"c{i} ")]
+                reports12.append(sorted(re.sub("|".join(mask12), "#", out12).splitlines()))
+            if reports12[0] != reports12[1]:
+                failures.append(f"{name} ({how}) must NOT print anything of the text it matched: its report changed with the text")
+    finally:
+        os.chdir(here12)
+        globals().update(saved12)
+        shutil.rmtree(tmp12, ignore_errors=True)
+
+    # 13. A CWD ON ANOTHER DRIVE (systems, 2026-10-17, measured on jas #503's Windows lane): arm 12's scratch repo sits under
+    #     the temp dir, which is C: on a Windows runner while the checkout is D:, and os.path.relpath raises ValueError
+    #     across drives. Driven here on any platform by making relpath raise: tree_rows must still return rows.
+    _relpath13 = os.path.relpath
+
+    def _cross_drive13(*a, **k):
+        raise ValueError("path is on mount 'D:', start on mount 'C:'")
+    os.path.relpath = _cross_drive13
+    try:
+        tree_rows()
+    except ValueError:
+        failures.append("tree_rows must survive a cwd on another drive (os.path.relpath raises across Windows drives)")
+    finally:
+        os.path.relpath = _relpath13
+
+    # 14. A GIT ERROR IN THE HISTORY WALK IS A FAILURE, NEVER AN EMPTY DIFF (STATUS-systems row 161, named in PR 434).
+    #     added_against ran `git diff` with stderr discarded and its exit code unread, so a diff git could not
+    #     produce read as a commit that added nothing: that commit passed clean. Driven on a scratch repo whose
+    #     second commit adds a planted path: CONTROL first (the walk charges that commit), then its blob object is
+    #     deleted, so `git diff` really fails; history_rows() must now raise CalledProcessError.
+    tmp14 = tempfile.mkdtemp(prefix="ppgate-giterr-")
+    here14 = os.getcwd()
+    try:
+        r14 = os.path.join(tmp14, "r")
+        os.makedirs(r14)
+        os.chdir(r14)
+        g14 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q"], check=True)
+        plant14 = "see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/g.md"
+        for name, text in (("ok.md", "nothing to see\n"), ("g.md", plant14 + "\n")):
+            with open(name, "w", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+            subprocess.run(["git", "add", name], check=True)
+            subprocess.run(g14 + ["commit", "-q", "-m", "add " + name], check=True)
+        head14 = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True,
+                                check=True).stdout.strip()
+        charged14 = {sha for sha, _w, _l in scan(history_rows())}
+        if head14[:12] not in charged14:
+            failures.append("git-error arm: CONTROL failed, the intact walk must charge the planting commit "
+                            f"({head14[:12]} not in {sorted(charged14)}), or the arm tests nothing")
+        else:
+            blob14 = subprocess.run(["git", "rev-parse", "HEAD:g.md"], capture_output=True, text=True,
+                                    check=True).stdout.strip()
+            os.remove(os.path.join(".git", "objects", blob14[:2], blob14[2:]))
+            try:
+                rows14 = history_rows()
+            except subprocess.CalledProcessError:
+                pass
+            else:
+                failures.append("history_rows must RAISE when `git diff` fails (a blob is missing); it returned "
+                                f"{len(rows14)} row(s) and charged {sorted({s for s, _w, _l in scan(rows14)})}, "
+                                "so the planting commit read as a commit that added nothing")
+    finally:
+        os.chdir(here14)
+        shutil.rmtree(tmp14, ignore_errors=True)
+
+    # 15. THE HISTORY OK LINE REPORTS THE LINES IT READ, AND NAMES THE HITS AS HITS (STATUS-systems row 162).
+    #     Since PR 434 `rows` holds only the rows scan() flags, but the OK line still printed len(rows) as
+    #     "added lines" and the commits holding them as "contributed added lines". On a clean history that read
+    #     "0 added lines", which a non-author reader took for an empty scan. Driven on a scratch repo with three
+    #     clean added lines and no findings: the OK line must carry "3 added lines READ".
+    import io as _io15, contextlib as _ctx15
+    tmp15 = tempfile.mkdtemp(prefix="ppgate-okline-")
+    here15 = os.getcwd()
+    saved15 = globals()["HIST_BASELINE"]
+    try:
+        r15 = os.path.join(tmp15, "r")
+        os.makedirs(r15)
+        os.chdir(r15)
+        g15 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q"], check=True)
+        for name, text in (("a.md", "one\ntwo\n"), ("b.md", "three\n")):
+            with open(name, "w", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+            subprocess.run(["git", "add", name], check=True)
+            subprocess.run(g15 + ["commit", "-q", "-m", "add " + name], check=True)
+        globals()["HIST_BASELINE"] = os.path.join(tmp15, "absent-baseline.tsv")
+        buf15 = _io15.StringIO()
+        with _ctx15.redirect_stdout(buf15):
+            rc15 = history_mode(False)
+        out15 = buf15.getvalue()
+        if rc15 != 0 or "3 added lines READ" not in out15:
+            failures.append("--history's OK line must report the lines it READ (3 here) and never label the hit "
+                            f"rows as added lines: rc {rc15}, printed {out15.strip()[-200:]!r}")
+    finally:
+        globals()["HIST_BASELINE"] = saved15
+        os.chdir(here15)
+        shutil.rmtree(tmp15, ignore_errors=True)
+
+    mem_receipt = _history_memory_arm(failures)
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
     if failures:
@@ -1192,8 +1739,66 @@ def self_test() -> int:
           f"shapes caught; {len(clean)} compliant forms passed; own source clean; "
           f"message-ratchet verdict driven on both arms; pin audit driven on a "
           f"real scratch repo — trichotomy, published-ref precedence in BOTH "
-          f"directions, local-only disclosure; every FAIL path NAMES findings)")
+          f"directions, local-only disclosure; every FAIL path NAMES findings; {mem_receipt})")
     return 0
+
+
+def _peak_rss_bytes(ru_maxrss: int) -> int:
+    """ru_maxrss is BYTES on macOS and KILOBYTES on Linux; a budget compared in the wrong unit passes everything."""
+    return ru_maxrss if sys.platform == "darwin" else ru_maxrss * 1024
+
+
+def _history_memory_arm(failures: list) -> str:
+    """THE HISTORY WALK MUST NOT HOLD THE HISTORY IN MEMORY (port of jyh/vir#67, 2026-11-14).
+
+    jyh/vir's Scrub hung five times on its history steps: two merges there diff 1.92 GB against one
+    parent, and its walk read every diff whole, peaking at 19 GB on a 16 GB runner. THIS copy is worse
+    in shape: history_rows() listed every added line of the WHOLE history before scanning. The arm: a
+    scratch repo whose one commit adds a SIZE-byte text file, history_mode() run in a child, and the
+    child's peak RSS compared against a child that only imports this module. The budget is derived
+    from the fixture: the walk may cost less than ONE copy of the diff it read.
+    """
+    size = 32 * 1024 * 1024
+    here = os.path.dirname(os.path.abspath(__file__))
+    if sys.platform == "win32":
+        # ⛔ A DECLARED LIMIT, NOT A PASS: Windows has no `resource` module, so no peak RSS can be read
+        #   here. The arm runs on the Linux and macOS lanes; this lane says it did not measure.
+        return "history memory arm NOT MEASURABLE on win32 (no resource module; the Linux lane carries it)"
+    probe = ("import resource, sys, io, contextlib; sys.path.insert(0, sys.argv[1]); import check_private_paths as c\n"
+             "with contextlib.redirect_stdout(io.StringIO()):\n"
+             "    r = c.history_mode(False) if sys.argv[2] == 'walk' else 0\n"
+             "print(r, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)")
+    with tempfile.TemporaryDirectory() as repo:
+        g = ["git", "-C", repo, "-c", "user.name=memory arm", "-c", "user.email=arm@example.invalid"]
+        if subprocess.run(["git", "init", "-q", "-b", "trunk", repo], capture_output=True).returncode != 0:
+            failures.append("history memory arm: git init failed (the arm could not run)")
+            return "history memory arm NOT RUN"
+        line = "an ordinary added line of prose, nothing private\n"
+        with open(os.path.join(repo, "big.md"), "w", encoding="utf-8", newline="") as fh:
+            fh.write(line * (size // len(line)))
+        for a in (["add", "big.md"], ["commit", "-q", "-m", "one large added file"]):
+            if subprocess.run(g + a, capture_output=True).returncode != 0:
+                failures.append(f"history memory arm: git {a[0]} failed (the arm could not run)")
+                return "history memory arm NOT RUN"
+        peaks, rcs = {}, {}
+        for mode in ("idle", "walk"):
+            r = subprocess.run([sys.executable, "-c", probe, here, mode], cwd=repo, env={**os.environ, "PYTHONIOENCODING": "utf-8"},
+                               capture_output=True, text=True, encoding="utf-8", errors="replace")
+            parts = r.stdout.split()
+            if r.returncode != 0 or len(parts) != 2 or not parts[1].isdigit():
+                failures.append(f"history memory arm: the {mode} child exited {r.returncode} with no peak")
+                return "history memory arm NOT RUN"
+            rcs[mode], peaks[mode] = parts[0], _peak_rss_bytes(int(parts[1]))
+    if rcs["walk"] != "0":
+        failures.append(f"history memory arm: history_mode over a clean one-commit repo returned {rcs['walk']}, "
+                        f"not 0 (a clean history must pass; an empty-scan rule must count lines READ, not lines KEPT)")
+    cost = peaks["walk"] - peaks["idle"]
+    if cost >= size:
+        failures.append(f"history memory arm: the walk over one {size} B added file cost {cost} B of peak RSS "
+                        f"beyond an idle import -- it holds the diff whole (the vir hang)")
+    shown = f"{cost // 1024} KiB" if cost > 0 else "0 KiB (below the idle noise)"
+    return (f"history walk cost {shown} over a {size // (1024 * 1024)} MiB diff (budget: under one copy; "
+            f"walk peak {peaks['walk'] // 1024} KiB, idle peak {peaks['idle'] // 1024} KiB)")
 
 
 # ---------------------------------------------------------------------------
@@ -1230,7 +1835,12 @@ def tree_rows(exclude_self: bool = True) -> list[tuple[str, str]]:
     out = subprocess.run(["git", "ls-files", "-z"], capture_output=True,
                          check=True).stdout.decode("utf-8", "replace")
     rows: list[tuple[str, str]] = []
-    own = os.path.relpath(os.path.abspath(__file__), os.getcwd())
+    try:
+        own = os.path.relpath(os.path.abspath(__file__), os.getcwd())
+    except ValueError:
+        # Windows: the cwd is on another drive (a self-test scratch repo under C:\ beside a checkout on D:\), so this
+        #   file cannot be in the scanned tree and there is nothing to exclude (systems, 2026-10-17, measured on jas #503).
+        own = None
     for path in out.split("\0"):
         if not path or (exclude_self and path == own):
             continue
@@ -1275,6 +1885,49 @@ def _tree_unarmed_fatal(baseline, finding_count: int) -> bool:
     return baseline is None and finding_count > 0
 
 
+def merge_write_baseline(path: str, header: str, key_of, rows: list, shrink: bool) -> tuple:
+    """Write a baseline WITHOUT erasing what a reader wrote in it (the helm's item 12, 2026-10-16).
+
+    `rows` is [(key, line)] for every finding the scan sees; `key_of(line)` reads the same key back from an existing
+    row. Every `#` line and blank line is kept IN PLACE, and every existing row is kept VERBATIM (extra fields too).
+    shrink=False (history, messages: "this list does not shrink"): nothing is dropped, so the old file is a byte prefix
+    of the new one. shrink=True (tree: "shrink it after a repair"): an existing row whose key the scan no longer sees
+    is dropped, and returned so the caller NAMES it. New keys are appended in sorted order. A missing file gets
+    `header`. Returns (kept, added, dropped_lines).
+    ⛔ Until 2026-10-16 every write REGENERATED its file from the scan, so `--history --write-baseline` on saltbench
+       dropped a Captain's-word entry and a desk row's text while every gate stayed green.
+    """
+    want = dict(rows)
+    out, seen, dropped = [], set(), []
+    if os.path.exists(path):
+        with open(path, encoding="utf-8", newline="") as fh:
+            old = fh.read()
+        if old and not old.endswith("\n"):
+            old += "\n"
+        for line in old.splitlines(keepends=True):
+            body = line.rstrip("\r\n")
+            if not body.strip() or body.startswith("#"):
+                out.append(line)
+                continue
+            k = key_of(body)
+            if shrink and k not in want:
+                dropped.append(body)
+                continue
+            out.append(line)
+            seen.add(k)
+    else:
+        out.append(header)
+    added = 0
+    for k in sorted(want):
+        if k not in seen:
+            out.append(want[k] + "\n")
+            seen.add(k)
+            added += 1
+    with open(path, "w", encoding="utf-8", newline="") as fh:
+        fh.write("".join(out))
+    return len(seen) - added, added, dropped
+
+
 def tree_findings() -> list[tuple[str, str, str]]:
     return scan(tree_rows())
 
@@ -1287,15 +1940,20 @@ def tree_mode(write: bool) -> int:
         # (jas's encoding-hygiene gate caught this when the ratchet was ported there: a file that
         # ships byte-identical to three repos must satisfy the STRICTEST repo's gates, not the
         # source's -- a port inherits the destination's rules, measured 08/29).
-        with open(BASELINE, "w", encoding="utf-8", newline="") as fh:
-            fh.write("# private_paths_baseline.tsv -- ACCEPTED residue for the tree ratchet "
-                     "(check_private_paths.py --tree).\n# file<TAB>line-sha16<TAB>what. "
-                     "Shrink it after a repair with --tree --write-baseline; a growth is a "
-                     "reviewed diff.\n")
-            for f, what, line in sorted(found):
-                fh.write(f"{f}\t{line_sha(line)}\t{what}\n")
+        kept, added, dropped = merge_write_baseline(
+            BASELINE,
+            "# private_paths_baseline.tsv -- ACCEPTED residue for the tree ratchet "
+            "(check_private_paths.py --tree).\n# file<TAB>line-sha16<TAB>what. "
+            "Shrink it after a repair with --tree --write-baseline; a growth is a "
+            "reviewed diff.\n",
+            lambda l: tuple(l.split("\t")[:2]),
+            [((f, line_sha(line)), f"{f}\t{line_sha(line)}\t{what}") for f, what, line in sorted(found)],
+            shrink=True)
         print(f"check_private_paths --write-baseline: {len(found)} accepted residue "
-              f"line(s) in {len({f for f,_,_ in found})} file(s) written to {os.path.basename(BASELINE)}")
+              f"line(s) in {len({f for f,_,_ in found})} file(s) in {os.path.basename(BASELINE)} "
+              f"({kept} kept in place, {added} appended, {len(dropped)} paid row(s) dropped; every # line kept)")
+        for d in dropped:
+            print(f"  dropped (paid): {d}")
         return 0
     base = load_baseline()
     if _tree_unarmed_fatal(base, len(found)):
@@ -1402,8 +2060,13 @@ def load_hist_baseline() -> set:
     return out
 
 
-def history_rows() -> list:
-    """(sha, added text) for every line every commit in history ADDS.
+def history_rows(keep=None, counter=None) -> list:
+    """(sha, added text) for every line every commit in history ADDS; with `keep`, only the rows keep()
+    accepts, and `counter[0]` counts every added line READ, kept or not (the empty-scan rule's population).
+
+    ⛔ STREAMED, NEVER HELD WHOLE (port of jyh/vir#67). Each diff is read through a pipe. history_mode
+    keeps only the rows scan() flags (scan is per-row), so memory follows the findings and not the size
+    of the history; with no `keep`, the self-test's arms get every row exactly as before.
 
     ⛔ Per commit against its FIRST parent, so a merge is charged for what it
     brings and not for the whole of the branch it merges. A root commit is
@@ -1412,26 +2075,45 @@ def history_rows() -> list:
     """
     EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 
-    def added_against(base, sha):
-        out = subprocess.run(["git", "diff", "--unified=0", "--no-color", base, sha],
-                             capture_output=True, text=True, encoding="utf-8",
-                             errors="replace", check=False).stdout
-        return [l[1:] for l in out.splitlines()
-                if l.startswith("+") and not l.startswith("+++")]
+    def added_against(base, sha, filt=None):
+        # ⛔ A GIT ERROR RAISES (self-test arm 14, STATUS-systems row 161). Until 2026-11-14 stderr was discarded
+        #   and the exit code unread, so a diff git could not produce read as a commit that added nothing and
+        #   passed clean. The stream is drained first, so git can never block on a full pipe, then a nonzero
+        #   exit raises CalledProcessError, which history_mode reports as FAIL.
+        argv = ["git", "diff", "--unified=0", "--no-color", base, sha]
+        got = []
+        with tempfile.TemporaryFile() as err:
+            p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=err)
+            with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="") as out:
+                for physical in out:
+                    for l in physical.splitlines():
+                        if l.startswith("+") and not l.startswith("+++"):
+                            if filt is None or filt(l[1:]):
+                                got.append(l[1:])
+            rc = p.wait()
+            if rc != 0:
+                err.seek(0)
+                raise subprocess.CalledProcessError(rc, argv, stderr=err.read().decode("utf-8", "replace"))
+        return got
+
+    def kept(sha, line):
+        if counter is not None:
+            counter[0] += 1
+        return keep is None or keep((sha[:12], line))
 
     shas = subprocess.run(["git", "rev-list", "HEAD"], capture_output=True,
-                          text=True, encoding="utf-8", check=True).stdout.split()
+                          text=True, encoding="utf-8", errors="replace", check=True).stdout.split()
     rows = []
     for sha in shas:
         parents = subprocess.run(["git", "rev-list", "--parents", "-n", "1", sha],
-                                 capture_output=True, text=True, encoding="utf-8",
+                                 capture_output=True, text=True, encoding="utf-8", errors="replace",
                                  check=True).stdout.split()[1:]
         if not parents:
             # a ROOT commit against the empty tree: the first commit is exactly where a
             # pre-gate path sits, and diffing it against nothing would never read it.
-            add = added_against(EMPTY_TREE, sha)
+            add = added_against(EMPTY_TREE, sha, lambda l: kept(sha, l))
         elif len(parents) == 1:
-            add = added_against(parents[0], sha)
+            add = added_against(parents[0], sha, lambda l: kept(sha, l))
         else:
             # ⛔⛔ A MERGE IS CHARGED ONLY FOR CONTENT **NO PARENT HAD**, AND THE FIRST CUT OF
             #   THIS FUNCTION GOT IT WRONG. It diffed against the FIRST PARENT alone, so a
@@ -1447,13 +2129,34 @@ def history_rows() -> list:
             #     can introduce content NEITHER parent had, and skipping merges would make that
             #     invisible. A line is the merge's own exactly when it is added against EVERY
             #     parent.
-            sets = [set(added_against(pa, sha)) for pa in parents]
-            common = set.intersection(*sets) if sets else set()
+            # ⛔ SMALLEST PARENT FIRST, THEN MEMBERSHIP (port of jyh/vir#67): the intersection is a
+            #   subset of every parent's added set, so it is built from the parent whose diff adds the
+            #   fewest lines and each other parent's diff is streamed as a filter on it. The counter
+            #   counts the FIRST-PARENT view only, as the population a merge contributes.
+            order = sorted(parents, key=lambda pa: _added_line_count(pa, sha))
+            common = set(added_against(order[0], sha, lambda l: keep is None or keep((sha[:12], l))))
+            for pa in order[1:]:
+                if not common:
+                    break
+                common = set(added_against(pa, sha, lambda l: l in common))
             # preserve order and multiplicity from the first-parent view
-            add = [l for l in added_against(parents[0], sha) if l in common]
+            add = added_against(parents[0], sha, lambda l: kept(sha, l) and l in common)
         for line in add:
             rows.append((sha[:12], line))
     return rows
+
+
+def _added_line_count(base: str, sha: str) -> int:
+    """Lines the diff base..sha adds, from --numstat (a binary file's `-` counts 0): the ORDER key for a
+    merge's parents, never a verdict."""
+    out = subprocess.run(["git", "diff", "--numstat", "--no-color", base, sha],
+                         capture_output=True, text=True, encoding="utf-8", errors="replace").stdout
+    return sum(int(f) for f in (l.split("\t", 1)[0] for l in out.splitlines()) if f.isdigit())
+
+
+def _is_hit(row) -> bool:
+    """scan() is a per-row predicate, so keeping only the rows it flags changes no verdict."""
+    return bool(scan([row]))
 
 
 def history_mode(write: bool) -> int:
@@ -1462,15 +2165,18 @@ def history_mode(write: bool) -> int:
               "truncated history scans the truncation, not the history.\n"
               "      CI must check out with `fetch-depth: 0` for this job.")
         return 1
+    read = [0]
     try:
-        rows = history_rows()
+        rows = history_rows(keep=_is_hit, counter=read)
     except subprocess.CalledProcessError as e:
         print(f"FAIL: could not read history from HEAD: {e}")
         return 1
     # ⛔ AN EMPTY SCAN IS NOT A CLEAN SCAN. Same refusal as every other arm:
     #   this gate reports a NEGATIVE, and a negative from a population of zero
     #   is the shape every silent failure in this campaign has taken.
-    if _is_empty_scan_fatal(rows):
+    #   ⛔ The population is the lines READ, not the rows KEPT: `rows` now holds only findings, and a
+    #   clean history keeps none.
+    if _is_empty_scan_fatal(range(read[0])):
         print("FAIL: scanned ZERO added lines across HEAD's history. An empty "
               "scan is not a clean scan — this gate refuses to report success "
               "on it.")
@@ -1480,17 +2186,20 @@ def history_mode(write: bool) -> int:
     for sha, what, line in found:
         per.setdefault((sha, what), line)
     if write:
-        with open(HIST_BASELINE, "w", encoding="utf-8", newline="") as fh:
-            fh.write("# private_paths_history_baseline.tsv -- ACCEPTED historical commits whose "
-                     "ADDED LINES carry a private-record path (check_private_paths.py --history).\n"
-                     "# sha<TAB>what. NEVER the line itself: an excerpt would put the path into the "
-                     "tree, where the tree ratchet reds on it.\n"
-                     "# A pushed commit's content cannot be repaired without a force-push (ruled out "
-                     "08/30), so this list does not shrink; a growth is a reviewed diff.\n")
-            for k in sorted(per):
-                fh.write(f"{k[0]}\t{k[1]}\n")
+        kept, added, _ = merge_write_baseline(
+            HIST_BASELINE,
+            "# private_paths_history_baseline.tsv -- ACCEPTED historical commits whose "
+            "ADDED LINES carry a private-record path (check_private_paths.py --history).\n"
+            "# sha<TAB>what. NEVER the line itself: an excerpt would put the path into the "
+            "tree, where the tree ratchet reds on it.\n"
+            "# A pushed commit's content cannot be repaired without a force-push (ruled out "
+            "08/30), so this list does not shrink; a growth is a reviewed diff.\n",
+            lambda l: tuple(l.split("\t")[:2]),
+            [(k, f"{k[0]}\t{k[1]}") for k in sorted(per)],
+            shrink=False)
         print(f"check_private_paths --history --write-baseline: {len(per)} accepted "
-              f"finding(s) written to {os.path.basename(HIST_BASELINE)}")
+              f"finding(s) in {os.path.basename(HIST_BASELINE)} (APPEND-ONLY: {kept} kept, "
+              f"{added} appended; every # line kept)")
         return 0
     base = load_hist_baseline()
     new = [k for k in sorted(per) if k not in base]
@@ -1509,7 +2218,7 @@ def history_mode(write: bool) -> int:
     #   ⛔ Counted from git, not from `rows`: the walk is the thing being reported, and
     #     deriving it from the findings is how the two got conflated in the first place.
     nwalked = len(subprocess.run(["git", "rev-list", "HEAD"], capture_output=True,
-                                 text=True, encoding="utf-8", check=True).stdout.split())
+                                 text=True, encoding="utf-8", errors="replace", check=True).stdout.split())
     ncommits = len(set(r[0] for r in rows))
     if new:
         print(f"FAIL: {len(new)} NEW private-record path(s) in history, not in "
@@ -1517,8 +2226,10 @@ def history_mode(write: bool) -> int:
         for sha, what in new[:20]:
             print(f"  {sha}  {what}")
         return 1
+    # ⛔ `rows` holds only the rows scan() flags (PR 434), so len(rows) is HITS, never added lines; the lines
+    #   READ are read[0], the same population the empty-scan refusal above is keyed on (self-test arm 15).
     print(f"check_private_paths --history: OK ({nwalked} commits WALKED, "
-          f"{ncommits} of them contributed added lines, {len(rows)} added lines; "
+          f"{read[0]} added lines READ; {len(rows)} hit row(s) in {ncommits} commit(s); "
           f"{len(base)} accepted historical finding(s), 0 new)")
     return 0
 
@@ -1575,18 +2286,21 @@ def messages_mode(write: bool) -> int:
         # newline="" for the same reason as the tree baseline: a file shipped
         # byte-identical to three repos must satisfy the STRICTEST repo's
         # encoding gate (jas), not the source's.
-        with open(MSG_BASELINE, "w", encoding="utf-8", newline="") as fh:
-            fh.write("# private_paths_message_baseline.tsv -- ACCEPTED historical commits whose "
-                     "MESSAGES carry a private-record path (check_private_paths.py --messages).\n"
-                     "# sha<TAB>what. NEVER the line itself: an excerpt would put the path into "
-                     "the tree, where the tree ratchet reds on it.\n"
-                     "# A pushed message cannot be repaired without a force-push (ruled out "
-                     "08/30), so this list does not shrink; a growth is a reviewed diff that "
-                     "should be nearly impossible to justify.\n")
-            for sha in sorted(per_sha):
-                fh.write(f"{sha}\t{per_sha[sha][0]}\n")
+        kept, added, _ = merge_write_baseline(
+            MSG_BASELINE,
+            "# private_paths_message_baseline.tsv -- ACCEPTED historical commits whose "
+            "MESSAGES carry a private-record path (check_private_paths.py --messages).\n"
+            "# sha<TAB>what. NEVER the line itself: an excerpt would put the path into "
+            "the tree, where the tree ratchet reds on it.\n"
+            "# A pushed message cannot be repaired without a force-push (ruled out "
+            "08/30), so this list does not shrink; a growth is a reviewed diff that "
+            "should be nearly impossible to justify.\n",
+            lambda l: l.split("\t")[0].strip(),
+            [(sha, f"{sha}\t{per_sha[sha][0]}") for sha in sorted(per_sha)],
+            shrink=False)
         print(f"check_private_paths --messages --write-baseline: {len(per_sha)} accepted "
-              f"commit(s) written to {os.path.basename(MSG_BASELINE)}")
+              f"commit(s) in {os.path.basename(MSG_BASELINE)} (APPEND-ONLY: {kept} kept, "
+              f"{added} appended; every # line kept)")
         return 0
     base = load_msg_baseline()
     if _msg_unarmed_fatal(base, len(per_sha)):

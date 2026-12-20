@@ -5,6 +5,10 @@ NOT revised by this note, and nothing here is an edit to the paper.** An edit to
 Captain's decision; this file is the input to that decision, written so the revision can carry it
 without re-deriving anything.
 
+**Status, 2026-12-08 (paper, appended; nothing above is changed):** carried. Version 2 of the report (arXiv
+2609.11076v2, source commit 3248c9a) prints the scope proposed in section 3 verbatim ("What was in force for the v1 and
+v2 episodes, each with its own evidence, was ..."), and so does every later version.
+
 Ruled by the Captain 2026-09-13 ("Yes (2)", desk LW). Written 2026-09-16 by bench (SaltBench lead).
 Inputs: `harness/systems-v3/AUDIT-published-fence-claims-2026-09-13.md` (PR #120), the matrix census
 (PR #119), and `harness/systems-v3/RECEIPT-claude-sandbox-probe-2026-09-14.md`.

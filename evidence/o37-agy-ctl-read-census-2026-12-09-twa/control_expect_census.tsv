@@ -1,0 +1,2 @@
+NCA-flash	naaefs01	gemini-3.8-flash-high	salt-diet	~/cells-na-aes-flash-salt-ncacp1/naaefs01,~/cells-na-aes-flash-salt/naaefs01	CTL-NAMED	5	500	8	0	0	0	1	-
+MATRIX	l8rfss03	gemini-3.8-flash-high	salt-diet	~/cells-l8-lru-flash-salt-sc/l8rfss03	CTL-NAMED+OTHER-RECORD	2	246	5	10	13	0	5	-

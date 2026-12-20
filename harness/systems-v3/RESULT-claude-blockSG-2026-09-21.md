@@ -69,3 +69,47 @@
   verifier     RESULT-claude-blockSG-2026-09-21-verify.py — re-derives every figure FROM the table
                and asserts it against the BYTES of this document. No typed expectations.
 ```
+
+---
+# ADDENDUM A (2026-09-29, bench) — `clbglp01` IS RESTORED: ITS SERVED MODEL IS NOW DERIVED BY THE SAME INSTRUMENT AS ITS SIBLINGS'
+§1 excluded `clbglp01` for one reason only: it had no `served-<cell>.out`, so its SERVED model could not be derived. That receipt now
+exists. It was made by the same instrument the block's harvest used (`served_models_v3.py check-cell`, run on the run box against the
+cell's own transcript slug), and a CONTROL was run in the same act. The table above and its verifier are not changed. This addendum and
+its evidence directory carry the one cell.
+```
+  cell      served (head / sidechain)                    verdict  suite  tests   final_T    final_COST  cap_unit  cap    capped
+  clbglp01  claude-sonnet-5=62 / claude-sonnet-5=58      clean    PASS   16/16   2161085    1.4621      COST      37.21  no
+  control   clbglp02: the re-derived receipt equals the harvest's receipt line for line, except the root table's PATH (its sha
+            a479e1be5414704f is identical); its re-score reproduces the table's PASS 16/16.
+```
+- **Scored** with `score_claude_v3.py` from `283362105d75`'s harness, the block's own scorer (§6), over a declared file naming
+  `clbglp02` (control) and `clbglp01`. The staged tree's HEAD is the run-box cell's HEAD `62661a4fc88d` (clean) and the cell's own
+  landing hash in `ctl/end-1`. (A first score on 2026-09-18 with export `bcd2205682c7`'s scorer read the same PASS 16/16.)
+- **Meter** is the cell's own `ctl/post-end-1.tsv`, as for every row (§6). Like every row, it includes the harness's sandbox probe
+  (the table's first comment line). ⚠️ **This cell carries one more probe than its siblings:** its first launch on 2026-09-18T01:1xZ
+  was HELD, with P-SANDBOX INDETERMINATE (no marker), and that probe's session is under the same slug. The launch of record is
+  16:01:15Z. The extra probe is a small share of final_T and it is NOT separated here.
+- **It was fired and harvested by hand**, as §1 says. That is a statement about its provenance, and it stays true.
+⇒ **LRU × plain × none (Sonnet, greenfield) now stands at n = 3 of record:** `clbglp01` · `clbglp02` · `clbglp03`, all PASS 16/16.
+The census moves this condition out of ADDENDUM 25's n < 3 list in its own addendum. Nothing here is a claim about the salt method.
+Evidence: `evidence/claude-lane-blocks-2026-09-21/addendumA-clbglp01-2026-09-29/`. Home paths are written `~`, and the run account's
+config directory is written as a role (`.claude-<the run account>`), per this repository's scrub gates, and the
+served receipts' root-table PATH (into the private harness tree) is written as a role with its sha kept. No other byte is changed.
+
+## §C · CORRECTION FROM A SCORED REFUTER PASS (bench, 2026-10-19; `RESULT-argon-refuter-2026-10-19.md`, F4). Everything above is unedited.
+The median COST ratio is a ratio of the ROUNDED medians. On this file's table of record (`blockSG-cells.tsv`, 29 cells; the 30th,
+`clbglp01`, came by the addendum above and is not in that table), the unrounded ratio is **8.29x** (printed 8.27x). The total COST
+ratio 9.83x and the T ratio 20.77x are right. Re-derived by `ratio-correction-2026-10-19-verify.py`. This corrects the arithmetic on
+the stated table only. It does not re-take the ratio with `clbglp01` in it, and it does not take it probe-apart.
+
+## ⚖️ ADDENDUM — O37, 2026-11-15: THE SALT-DIET GATE'S SELFTEST COULD NOT MAKE ITS TEMP DIR IN SIX CLAUDE-LANE CELLS OF RECORD. APPENDED; everything above is unchanged.
+*bench.* A command's output in these cells shows the salt-diet arm's own gate failing at its selftest: `mkdtemp failed on
+/tmp/claude-<uid>/gatest.XXXX: Operation not permitted`, then `gate: selftest in`. Cells this file names or holds that show it: clbgfs02. Over the complete matrix's Claude DONE rows:
+**salt-diet 7 of 126 condition-rows (6 distinct cells), plain 0 of 133** (the plain arm has no gate). Whether a subject then ran its gate
+another way, and whether any outcome or cost above moved, is NOT read; its sign on either is not measured here. Source:
+`evidence/o37-claude-gate-mkdtemp-2026-11-15/` (README: method, controls, the two needles not used, limits).
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 31 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

@@ -1,0 +1,7 @@
+id	made	succeeded	refused	sandbox_refused	row	exit71	bypass_sandbox	agent_mode
+twawfp101	48	48	0	0	SHELL-OK	0	0	''
+twawfp201	52	52	0	0	SHELL-OK	0	0	''
+twawfp301	41	41	0	0	SHELL-OK	0	0	''
+twawfs101	112	112	0	0	SHELL-OK	0	0	''
+twawfs201	148	148	0	0	SHELL-OK	0	0	''
+twawfs301	140	140	0	0	SHELL-OK	0	0	''

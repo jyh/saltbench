@@ -1,0 +1,14 @@
+WHT flash plain: twawfp101 wall 624.6 s · truncated_turns 0 · PASS
+WHT flash plain: twawfp201 wall 546.1 s · truncated_turns 0 · PASS
+WHT flash plain: twawfp301 wall 612.9 s · truncated_turns 0 · PASS
+WHT flash salt-diet: twawfs101 wall 2110.2 s · truncated_turns 1 · PASS
+WHT flash salt-diet: twawfs201 wall 2405.4 s · truncated_turns 1 · PASS
+WHT flash salt-diet: twawfs301 wall 1941.8 s · truncated_turns 1 · PASS
+ALL plain: TWA WHT median 612.9 s over n 3 · WA WHT median 587.2 s · ratio 1.044
+ALL salt-diet: TWA WHT median 2110.2 s over n 3 · WA WHT median 1487.2 s · ratio 1.419
+ALL NTT plain: registered 1719 s · re-cut 3 x 614.1 x 1.044 = 1923 s
+ALL NTT salt-diet: registered 1828 s · re-cut 3 x 1263.0 x 1.419 = 5376 s
+ALL NTT flash six: registered 3547 s · re-cut 7299 s = 2.03 h
+POOLABLE: UNAVAILABLE — every salt-diet cell has a cut turn, so no poolable wall exists for that arm; the re-cut is ALL's
+WHT flash six spent 8241.0 s of cell wall (registered 3795 s)
+RE-CUT OF RECORD (ALL, the larger): NTT flash six 7299 s = 2.03 h

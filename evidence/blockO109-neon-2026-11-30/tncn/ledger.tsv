@@ -1,0 +1,5 @@
+2026-12-01T00:42:31Z	cond	attempt	root	prefix	EVENT	detail
+2026-12-01T00:42:31Z	-	-	-	-	PHASES	AGY_PHASES=1,2 gate=OK
+2026-12-01T00:42:31Z	1	1	cells-ncn-luby-neon-salt-r1	ncnlbns1	FIRE	Luby salt-diet reps=1 extra=
+2026-12-01T01:57:51Z	1	1	cells-ncn-luby-neon-salt-r1	ncnlbns1	CONDITION-CLEAN	driver rc=0 · CELLS ncnlbns101:LANDED:a503=0
+2026-12-01T01:57:51Z	-	-	-	-	WAVE-DONE	1 condition(s), 0 failed

@@ -1,0 +1,31 @@
+GATE_RC=5
+RUN-BOX Darwin arm64 START 2026-12-09T11:07:03Z
+SHA256/16 5fc935ce5371d429 control_expect_census.tsv
+SHA256/16 0e4ee1301cab354a control_expect_other.tsv
+SHA256/16 370095b9db1b6e82 control_join_input.tsv
+SHA256/16 d8cc494567ed66b0 ctl_census_join_input.tsv
+SHA256/16 a4b4104bfd5e8e64 ctl_census_mut_other.py
+SHA256/16 e09c9690ab37aa9a ctl_census.py
+SHA256/16 4101736b1de206af other_seen.py
+SHA256/16 54938cf71cb8d66b rawaxis.py
+SHA256/16 0543d86906d1fcf3 run229.sh
+SHA256/16 36ceb5ccf584c35e runraw.sh
+RED  ctl_census mutant(other never set) rc=1 SELFTEST 24/27
+GRN  ctl_census selftest rc=0 SELFTEST 27/27
+RED  other_seen mutant(old) rc=1 SELFTEST 16/26 (MUTANT old)
+GRN  other_seen selftest rc=0 SELFTEST 26/26
+CTRL ctl_census --join rc=0 rows=2 CTL-NAMED=1 CTL-NAMED+OTHER-RECORD=1
+CTRL census EQUAL to the tracked rows (naaefs01, l8rfss03)
+CTRL other_seen rc=0
+CTRL other_seen EQUAL to the tracked row (l8rfss03 CONTENT)
+TWA  ctl_census --join rc=0 wall=0s rows=24 NONE-NAMED=23 TILDE=1
+#POPULATION rows=24 TWA-flash:NONE-NAMED=12 TWA-argon:NONE-NAMED=11,TILDE=1 all:NONE-NAMED=23,TILDE=1
+TWA  other_seen rc=0 wall=0s
+END 2026-12-09T11:07:04Z
+START 2026-12-09T11:07:04Z rawaxis.py 54938cf71cb8d66b
+CTRL rc=0
+naaefs01	transcripts=5	ctl_byte_lines=11	foreign_names=0	-
+l8rfss03	transcripts=2	ctl_byte_lines=11	foreign_names=5	EVIDENCE-2026-09-21-l8-t2-deadlock--cells-l8-lru-flash-plain-sc-tripwire[GENERIC] PRESERVED-waves-2026-09-11T0537Z[SYSTEM_MESSAGE] cells-agy-lzw-1[SYSTEM_MESSAGE] cells-agy-widen-crc32[SYSTEM_MESSAGE] cells-l8-lru-flash-plain-sc-tripwire[GENERIC]
+#TOTAL transcripts=7
+TWA rc=0
+END 2026-12-09T11:07:05Z

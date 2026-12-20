@@ -1,0 +1,12 @@
+# DRAFT (not released until bench's ADDENDUM 2): TWA argon (gemini-4-argon-high) rest, 11 cells in §TWA2 order (WHT then NTT; plain#1 salt-diet#1 ... salt-diet#3, T-TWA-P removed). Export 88b63df9, supervisor 81792dbe, one-phase (AGY_PHASES unset), pin 1.5.11/62f2102784bb74b7. saltbench #467 §TWA2.
+cells-twa-wht-argon-plain-r1	WHT	plain	1	twawap1	--field greenfield --statement
+cells-twa-wht-argon-plain-r2	WHT	plain	1	twawap2	--field greenfield --statement
+cells-twa-wht-argon-salt-r2	WHT	salt-diet	1	twawas2	--field greenfield --statement
+cells-twa-wht-argon-plain-r3	WHT	plain	1	twawap3	--field greenfield --statement
+cells-twa-wht-argon-salt-r3	WHT	salt-diet	1	twawas3	--field greenfield --statement
+cells-twa-ntt-argon-plain-r1	NTT	plain	1	twanap1	--field greenfield --statement
+cells-twa-ntt-argon-salt-r1	NTT	salt-diet	1	twanas1	--field greenfield --statement
+cells-twa-ntt-argon-plain-r2	NTT	plain	1	twanap2	--field greenfield --statement
+cells-twa-ntt-argon-salt-r2	NTT	salt-diet	1	twanas2	--field greenfield --statement
+cells-twa-ntt-argon-plain-r3	NTT	plain	1	twanap3	--field greenfield --statement
+cells-twa-ntt-argon-salt-r3	NTT	salt-diet	1	twanas3	--field greenfield --statement

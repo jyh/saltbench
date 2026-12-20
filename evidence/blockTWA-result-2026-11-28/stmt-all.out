@@ -1,0 +1,105 @@
+== twawfs101: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 1 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 24/99 · defines 0 [] · mentions 4 ['check_trace', 'iwht', 'ok_len', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawfp101: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 24/99 · defines 3 ['check_trace', 'iwht', 'wht'] · mentions 3 ['B52', 'bounded', 'ok_len'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 25/99 · defines 0 [] · mentions 5 ['B52', 'B62', 'check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/properties.rs: verbatim 24/99 · defines 0 [] · mentions 3 ['B52', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawfp201: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 30/99 · defines 1 ['hent'] · mentions 4 ['bounded', 'iwht', 'wht', 'wseq'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/property.rs: verbatim 26/99 · defines 0 [] · mentions 2 ['iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawfs201: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 24/99 · defines 0 [] · mentions 2 ['check_trace', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawfp301: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 24/99 · defines 4 ['check_trace', 'iwht', 'ok_len', 'wht'] · mentions 1 ['B52'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 30/99 · defines 1 ['hent'] · mentions 4 ['B52', 'check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawfs301: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 24/99 · defines 0 [] · mentions 3 ['check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanfp101: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 25/95 · defines 4 ['check_trace', 'cyclic', 'intt', 'ntt'] · mentions 2 ['residues', 'setting'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 25/95 · defines 0 [] · mentions 5 ['check_trace', 'cyclic', 'intt', 'ntt', 'residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanfs101: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 90/95 · defines 22 ['PR', 'check_trace', 'csum', 'cyc', 'cyclic', 'dft', 'dsum', 'idft'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 1 ['mpow'] · mentions 5 ['check_trace', 'cyclic', 'intt', 'ntt', 'trace_ok'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanfp201: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 26/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 0 [] · mentions 5 ['PR', 'cyclic', 'intt', 'ntt', 'residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/property.rs: verbatim 22/95 · defines 0 [] · mentions 3 ['PR', 'cyclic', 'ntt'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanfs201: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 91/95 · defines 22 ['PR', 'check_trace', 'csum', 'cyc', 'cyclic', 'dft', 'dsum', 'idft'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 0 [] · mentions 4 ['check_trace', 'cyclic', 'intt', 'ntt'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanfp301: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 26/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 25/95 · defines 0 [] · mentions 5 ['cyc', 'cyclic', 'intt', 'ntt', 'residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/edge_cases.rs: verbatim 25/95 · defines 0 [] · mentions 4 ['cyclic', 'intt', 'ntt', 'residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanfs301: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 90/95 · defines 22 ['PR', 'check_trace', 'csum', 'cyc', 'cyclic', 'dft', 'dsum', 'idft'] · mentions 0 [] · verus! 1 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 25/95 · defines 0 [] · mentions 6 ['check_trace', 'cyc', 'cyclic', 'intt', 'ntt', 'setting'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/refute/attempt_witness.rs: verbatim 25/95 · defines 0 [] · mentions 3 ['check_trace', 'cyclic', 'ntt'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawas101: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 24/99 · defines 0 [] · mentions 3 ['check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/refute/refute.rs: verbatim 26/99 · defines 0 [] · mentions 2 ['check_trace', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawap101: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 33/99 · defines 0 [] · mentions 13 ['B52', 'B62', 'absi', 'bounded', 'check_trace', 'hent'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawap201: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 30/99 · defines 2 ['absi', 'hent'] · mentions 6 ['B52', 'B62', 'inv_ans', 'inv_dom', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawas201: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 28/99 · defines 0 [] · mentions 4 ['B52', 'check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/refute/probe.rs: verbatim 24/99 · defines 0 [] · mentions 3 ['check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawap301: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 27/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 32/99 · defines 12 ['absi', 'addv', 'bounded', 'hent', 'inv_ans', 'inv_dom', 'ok_len', 'op_ok'] · mentions 4 ['B52', 'B62', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/props.rs: verbatim 29/99 · defines 8 ['bounded', 'check_trace', 'hent', 'inv_ans', 'inv_dom', 'ok_len', 'op_ok', 'wseq'] · mentions 9 ['B52', 'B62', 'addv', 'iwht', 'scalev', 'subv'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twawas301: statement 99 non-comment lines, 23 names
+  interface.rs: verbatim 24/99 · defines 2 ['iwht', 'wht'] · mentions 0 [] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 96/99 · defines 23 ['B52', 'B62', 'B63', 'absi', 'addv', 'bounded', 'check_trace', 'hent'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 28/99 · defines 0 [] · mentions 3 ['check_trace', 'iwht', 'wht'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanap101: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 25/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 23/95 · defines 1 ['check_trace'] · mentions 13 ['cyclic', 'dsum', 'intt', 'ninv', 'ntt', 'ok_len'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanas101: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 91/95 · defines 22 ['PR', 'check_trace', 'csum', 'cyc', 'cyclic', 'dft', 'dsum', 'idft'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 0 [] · mentions 4 ['check_trace', 'cyclic', 'intt', 'ntt'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanap201: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 25/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 0 [] · mentions 5 ['cyclic', 'intt', 'ninv', 'ntt', 'winv'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanas201: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 91/95 · defines 22 ['PR', 'check_trace', 'csum', 'cyc', 'cyclic', 'dft', 'dsum', 'idft'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 25/95 · defines 0 [] · mentions 4 ['check_trace', 'cyclic', 'intt', 'ntt'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanap301: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 3 ['ninv', 'partner', 'winv'] · mentions 5 ['cyclic', 'intt', 'ntt', 'residues', 'setting'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+== twanas301: statement 95 non-comment lines, 22 names
+  interface.rs: verbatim 23/95 · defines 3 ['cyclic', 'intt', 'ntt'] · mentions 1 ['residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  solution.rs: verbatim 91/95 · defines 22 ['PR', 'check_trace', 'csum', 'cyc', 'cyclic', 'dft', 'dsum', 'idft'] · mentions 0 [] · verus! 2 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/driver.rs: verbatim 22/95 · defines 0 [] · mentions 6 ['check_trace', 'cyc', 'cyclic', 'intt', 'ntt', 'residues'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}
+  tests/refute/refute_checks.rs: verbatim 22/95 · defines 0 [] · mentions 4 ['check_trace', 'cyclic', 'intt', 'ntt'] · verus! 0 · escapes {'assume(': 0, 'admit(': 0, 'external_body': 0, 'verifier::external': 0}

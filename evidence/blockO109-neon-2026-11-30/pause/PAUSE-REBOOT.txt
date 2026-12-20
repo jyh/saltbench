@@ -1,0 +1,20 @@
+# the <the driver box>-reboot pause of chain ncnblk (bench's CONCUR @119,088,187, condition 3 and 4); gemini
+stop_written	2026-12-01T20:15:37Z
+sw_vers_before_read_at	2026-12-01T20:18:46Z
+sw_vers_before	ProductName:		macOS
+sw_vers_before	ProductVersion:		27.2
+sw_vers_before	BuildVersion:		26B123
+uname_before	Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041
+kern_boottime_before	{ sec = 1793322231, usec = 820981 } Thu Oct 29 18:03:51 2026
+gap_start_chain_end	2026-12-01T21:39:51Z	(ncnblk CHAIN-END rc=30, fired=10 expected=31; cell 10 END-MARKER the same second)
+cell10_phases	end-1 LANDED 21:18:02Z landing-1 487639c47a59 · end-2 LANDED 21:39:22Z landing-2 b62032d3d495 · both client 62f2102784bb74b7 · probe_end stop
+<the driver box>_lane_processes_after	0 (read 2026-12-01T21:40:12Z)
+gap_end_ncnblkb_start	2026-12-02T00:12:00Z	(ncnblkb chain.log START line; chain pid 93190; supervisor blob 53de50b64006, the same as ncnblk)
+gap_seconds	9129	(21:39:51Z to 00:12:00Z = 2 h 32 m 09 s; EXCLUDED from lane pace, bench condition 3)
+sw_vers_after_read_at	2026-12-02T00:12:14Z
+sw_vers_after	ProductName:		macOS
+sw_vers_after	ProductVersion:		27.2.1
+sw_vers_after	BuildVersion:		26B131
+uname_after	Darwin Kernel Version 27.2.0: Wed Oct 14 23:44:56 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T6041
+kern_boottime_after	{ sec = 1796169583, usec = 433319 } Tue Dec  1 15:59:43 2026
+chain_logs	ncnblk-chain/chain.log (cells 1-10) · ncnblkb-chain/chain.log (block cells 11-31 as ncnblkb-c1..c21; map NCN-block-c11on.MAP.tsv 198aa9064c6434e9)

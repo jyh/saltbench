@@ -1,0 +1,15 @@
+== the first problem (Luby), Neon, read from its own cells
+  plain     Neon cells entering 3 of 3 (both walls numeric) · median p1+p2 1726 s · argon median 1420 s (3 of 3) · ratio 1.22
+  salt-diet Neon cells entering 3 of 3 (both walls numeric) · median p1+p2 2566 s · argon median 2774 s (3 of 3) · ratio 0.93
+  lane cells-ncn-luby-neon-salt-r1          FIRE 00:42:31Z · FIRE -> CLEAN  4520 s
+  lane cells-ncn-luby-neon-plain-r1         FIRE 02:13:25Z · FIRE -> CLEAN  3194 s
+  lane cells-ncn-luby-neon-plain-r2         FIRE 03:06:42Z · FIRE -> CLEAN  3497 s
+  lane cells-ncn-luby-neon-salt-r2          FIRE 04:05:02Z · FIRE -> CLEAN  6029 s
+  lane cells-ncn-luby-neon-plain-r3         FIRE 05:45:35Z · FIRE -> CLEAN  3674 s
+  lane cells-ncn-luby-neon-salt-r3          FIRE 06:46:52Z · FIRE -> CLEAN  6267 s
+  lane pace = median FIRE -> CLEAN 4097 s + median gap 3 s = 4100 s per cell (6 cells, 4 gaps)
+== projection for the 42 remaining cells (NOT a Neon measurement of the other problems)
+  A (cell wall: argon price x the Luby ratio of its arm, NCN and WCN): 33.2 h
+  B (lane: pace x cells): 47.8 h
+  pool: 100 % -> 99 % remaining over 1 cells = 1.00 points per cell (+/- 1.00, integer ends)
+  cells before the reset 2026-12-08T06:11Z at the lane pace: 42 of 42 · projected remaining AT the reset 57.0 % (stop: <= 10 %) -> ABOVE the stop

@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """fetch_problem_statements.py: re-derive harness/data/problem_statements.json from the pinned
-SWE-bench Verified revision, instead of redistributing the 30 issue texts from this repository.
+SWE-bench Verified revision, instead of carrying the 30 issue texts in this repository's tree.
 
 WHY THIS FILE EXISTS. The 30 problem statements are GitHub issue text authored by the reporters of
 nine source repositories. The SWE-bench Verified dataset card carries no licence field
-(PROVENANCE.md section 1.3), so this repository does not redistribute the text. It redistributes
+(PROVENANCE.md section 1.3), so the current tree does not carry the text (it remains in the public
+history before 2026-09-02, commit cb8cea3; corrected 2026-11-29). The tree carries
 what identifies it exactly: the 30 ids (TASKLIST.json "pilot"), the dataset repo revision
 (TASKLIST.json "dataset_repo_sha"), the sha256 over the 500 canonicalised rows the draw was made
 from (TASKLIST.json "rows_sha256_canonical"), and the sha256 of the projection itself

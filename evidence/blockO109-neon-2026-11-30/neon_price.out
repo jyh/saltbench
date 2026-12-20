@@ -1,0 +1,23 @@
+table evidence/blockNCA-WCA-result-2026-11-24/cells.tsv at 42e731c6f60e: 96 rows
+O109 Neon arm price, in cell wall, from the argon column of record (no Neon wall is measured):
+  NCN AES plain: argon cells read 3 of 3 · median p1+p2 1468 s · x3 = 4405 s
+  NCN AES salt-diet: argon cells read 3 of 3 · median p1+p2 5099 s · x3 = 15296 s
+  NCN BinomialHeap plain: argon cells read 3 of 3 · median p1+p2 1251 s · x3 = 3753 s
+  NCN BinomialHeap salt-diet: argon cells read 3 of 3 · median p1+p2 2711 s · x3 = 8133 s
+  NCN LinearScan plain: argon cells read 3 of 3 · median p1+p2 3241 s · x3 = 9723 s
+  NCN LinearScan salt-diet: argon cells read 3 of 3 · median p1+p2 6398 s · x3 = 19193 s
+  NCN Liveness plain: argon cells read 3 of 3 · median p1+p2 1767 s · x3 = 5301 s
+  NCN Liveness salt-diet: argon cells read 2 of 3 · median p1+p2 3132 s · x3 = 9395 s
+  NCN Luby plain: argon cells read 3 of 3 · median p1+p2 1420 s · x3 = 4259 s
+  NCN Luby salt-diet: argon cells read 3 of 3 · median p1+p2 2774 s · x3 = 8322 s
+  NCN MaxFlow plain: argon cells read 2 of 3 · median p1+p2 1834 s · x3 = 5502 s
+  NCN MaxFlow salt-diet: argon cells read 3 of 3 · median p1+p2 3652 s · x3 = 10956 s
+  WCN NTT plain: argon cells read 3 of 3 · median p1+p2 1402 s · x3 = 4205 s
+  WCN NTT salt-diet: argon cells read 3 of 3 · median p1+p2 2795 s · x3 = 8385 s
+  WCN WHT plain: argon cells read 3 of 3 · median p1+p2 1371 s · x3 = 4114 s
+  WCN WHT salt-diet: argon cells read 3 of 3 · median p1+p2 3118 s · x3 = 9354 s
+  NCA-argon rows standing after a 503 discard (column discarded = 1, a launch with no wall here): 2 of 36 rows
+  WCA-argon rows standing after a 503 discard (column discarded = 1, a launch with no wall here): 0 of 12 rows
+  NCN total: 104238 s = 29.0 h
+  WCN total: 26058 s = 7.2 h
+  ARM total: 48 launches floor · 130296 s = 36.2 h of cell wall; agy pool points per cell UNMEASURED

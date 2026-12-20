@@ -1,0 +1,8 @@
+  ok   an UNREAD wall is not a zero: the cell does not enter
+  ok   plain enters 2 of 3 and its median is of the ENTERING cells (300 and 600 -> 450), ratio 450/400
+  ok   salt-diet: the MEDIAN of 2000, 1000, 6000 is 2000 (the mean would be 3000), ratio 2.00
+  ok   lane pace = median FIRE->CLEAN 3600 + the one IN-CHAIN gap 600 = 4200 s (the 1 h 50 m to another chain is no gap)
+  ok   projection A scales AES plain by the plain ratio and WCN NTT salt-diet by the salt ratio (3000 x 1.125 + 1500 x 2 = 6375 s = 1.8 h)
+  ok   pool: 2 points over 2 cells = 1.00 per cell; 6 h to the reset at 4200 s -> 5 cells; 66 - 5 = 61 %, ABOVE the stop
+  ok   recut rc 0
+neon_recut --selftest: PASS

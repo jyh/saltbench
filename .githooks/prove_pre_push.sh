@@ -70,6 +70,62 @@ print(eval(expr, mod.__dict__))
 PYEOF
 }
 
+# ---- this proof's own output is scanned before it is printed -----------------
+# A CI log on a public repository is public. From 2026-10-15 ARM 22's receipt PRINTED the listed name it
+# had proved absent, in every run, and the run was green. So the proof runs as a child, and what it says
+# reaches the log only through the gate's own list: a listed name is printed as <name N>, N its index in
+# FORBIDDEN, and is a FAILURE of the proof. If the output cannot be scanned it is withheld, exit 2.
+# LIMIT: the infrastructure names only; the prover names no other gate's word in a receipt by convention.
+show_scanned() { # <file> -> the file with every listed name as <name N>; 0 none, 1 some, 3 could not scan
+  "$PY" - "$INFRA_GATE" "$1" <<'PYEOF'
+import re, sys, types
+try:
+    mod = types.ModuleType("_gate_under_proof")
+    mod.__file__ = sys.argv[1]
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        exec(compile(fh.read(), sys.argv[1], "exec"), mod.__dict__)
+    names = list(mod.FORBIDDEN)
+    with open(sys.argv[2], encoding="utf-8", errors="replace") as fh:
+        text = fh.read()
+    assert names and text
+except Exception:
+    sys.exit(3)
+hits = 0
+for i in sorted(range(len(names)), key=lambda k: -len(names[k])):
+    text, n = re.subn(re.escape(names[i]), "<name %d>" % i, text, flags=re.I)
+    hits += n
+sys.stdout.buffer.write(text.encode("utf-8", "replace"))
+sys.exit(1 if hits else 0)
+PYEOF
+}
+if [ "${1:-}" != --scanned ]; then
+  OWN=$(mktemp -d) || { note "FAIL: mktemp -d"; exit 2; }
+  trap 'rm -rf -- "${OWN:?}"' EXIT
+  # the scan can go red: a planted line carrying a listed name must come back by index, never in clear, and so must the same
+  #   name UPPER-CASED on a second line (the scan folds case: without it an upper-cased name is printed in clear)
+  read_const "$INFRA_GATE" '"planted: " + FORBIDDEN[1] + "\nPLANTED: " + FORBIDDEN[1].upper()' > "$OWN/plant"
+  show_scanned "$OWN/plant" > "$OWN/plant.out"; prc=$?
+  if [ "$prc" -ne 1 ] || [ "$(cat "$OWN/plant.out")" != "$(printf 'planted: <name 1>\nPLANTED: <name 1>')" ]; then
+    note "FAIL: the scan of this proof's own output does not catch a planted name (exit $prc)"; exit 2
+  fi
+  sh "$0" --scanned > "$OWN/log" 2>&1; crc=$?
+  show_scanned "$OWN/log" > "$OWN/log.out"; src=$?
+  [ "$src" -eq 3 ] && { note "FAIL: this proof's own output could not be scanned, so it is withheld (the proof's exit was $crc)"; exit 2; }
+  # the child's first line goes to STDERR, and it must be in what was scanned: stderr reaches the scan, never the log around it
+  if ! grep -qF "own output: the proof's stderr is captured and scanned" "$OWN/log"; then
+    note "FAIL: this proof's stderr did not reach the scan of its own output (the proof's exit was $crc)"; exit 2
+  fi
+  cat "$OWN/log.out"
+  if [ "$src" -ne 0 ]; then
+    note "FAIL own-output: a listed infrastructure name reached this proof's own output (shown above as <name N>, its index in the gate's list)"
+    [ "$crc" -ne 0 ] || crc=1
+  else
+    note "own output: scanned against the gate's list before printing, no listed name"
+  fi
+  exit "$crc"
+fi
+echo "own output: the proof's stderr is captured and scanned" >&2
+
 PRIVATE_PATH=$(read_const "$PATHS_GATE" '_EMPLOYER[0] + "/notes/x.md"') || PRIVATE_PATH=
 TRAILER_KEY=$(read_const "$TRAILER_GATE" '_SESSION_KEY') || TRAILER_KEY=
 [ -n "$PRIVATE_PATH" ] || { note "FAIL: could not read the private-path fixture out of the gate"; exit 2; }
@@ -83,9 +139,9 @@ TRAILER_KEY=$(read_const "$TRAILER_GATE" '_SESSION_KEY') || TRAILER_KEY=
 [ -f "$INFRA_GATE" ] || { note "FAIL: no $INFRA_GATE"; exit 2; }
 # The infra fixture is READ OUT OF THE GATE (it assembles its names and never spells them; so does this
 # prover), and its own scan must find exactly ONE occurrence on the planted line or the arm proves nothing.
-INFRA_NAME=$(read_const "$INFRA_GATE" 'sorted(FORBIDDEN, key=len)[0]') || INFRA_NAME=
+INFRA_NAME=$(read_const "$INFRA_GATE" 'FORBIDDEN[1]') || INFRA_NAME=
 [ -n "$INFRA_NAME" ] || { note "FAIL: could not read an infrastructure name out of the infra gate"; exit 2; }
-n=$(read_const "$INFRA_GATE" 'len(scan([("f", "the run box for tonight is " + sorted(FORBIDDEN, key=len)[0] + ", per the roster")]))') || n=
+n=$(read_const "$INFRA_GATE" 'len(scan([("f", "the run box for tonight is " + FORBIDDEN[1] + ", per the roster")]))') || n=
 [ "$n" = "1" ] || { note "FAIL: the infra-gate fixture is not exactly one finding (got '${n}') -- its arm would prove nothing"; exit 2; }
 LANE_WORD=$(read_const "$SUBJECT_GATE" 'sorted(lane_words(), key=len)[-1]') || LANE_WORD=
 KIN_WORD=$(read_const "$SUBJECT_GATE" '_KIN[0]') || KIN_WORD=
@@ -112,6 +168,57 @@ cleanup() {
 }
 trap cleanup EXIT
 
+# ---- the prover's git environment --------------------------------------------
+# git hands a hook GIT_* variables: every commit hook gets GIT_INDEX_FILE (an
+# absolute path under `git commit -a` and in a linked worktree), and in a linked
+# worktree GIT_DIR as well; any caller can export either. `git -C <sandbox>`
+# does not override them: every init, config, commit and push below would act
+# on THAT repository or index. So every GIT_* variable but the identity ones is
+# dropped before the first git call, and the drop is proven on a victim: a
+# scratch repository is planted in GIT_DIR and GIT_INDEX_FILE, the drop runs
+# again, and the victim must be byte-identical at the verdict. The FIRST drop,
+# which guards the victim's own build, is proven the same way: an OUTER
+# repository, written by hand (no git call, so no guard of its own), is exported
+# in GIT_DIR and GIT_INDEX_FILE before it and must be byte-identical at the
+# verdict too (GIT_INDEX_FILE is exported only to shadow the caller's index).
+# (This block is the same text in both provers.)
+drop_git_env() {
+  for _gv in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do
+    case "$_gv" in
+      GIT_AUTHOR_NAME|GIT_AUTHOR_EMAIL|GIT_AUTHOR_DATE) ;;
+      GIT_COMMITTER_NAME|GIT_COMMITTER_EMAIL|GIT_COMMITTER_DATE) ;;
+      *) unset "$_gv" ;;
+    esac
+  done
+}
+victim_sum() {
+  (cd "$VICTIM" && find . -type f | LC_ALL=C sort | while IFS= read -r _vf; do
+     printf '%s ' "$_vf"; cksum < "$_vf"; done) | cksum
+}
+OUTER="$SBX/outer"
+mkdir -p "$OUTER/.git/objects" "$OUTER/.git/refs/heads" && printf 'ref: refs/heads/main\n' > "$OUTER/.git/HEAD" \
+  || { note "FAIL: the OUTER repository could not be written, so the first drop is unproven"; exit 2; }
+outer_sum() {
+  (cd "$OUTER" && find . | LC_ALL=C sort | while IFS= read -r _of; do
+     printf '%s ' "$_of"; if [ -f "$_of" ]; then cksum < "$_of"; else echo; fi; done) | cksum
+}
+OUTER_BEFORE=$(outer_sum)
+GIT_DIR="$OUTER/.git"; GIT_INDEX_FILE="$OUTER/.git/index"
+export GIT_DIR GIT_INDEX_FILE
+drop_git_env
+VICTIM="$SBX/victim"
+# gc.auto / maintenance.auto OFF: a commit otherwise starts `git maintenance run --auto --detach`, whose
+# objects/maintenance.lock can outlive the commit and be read by VICTIM_BEFORE (a false victim red, 2026-12-04).
+git init -q "$VICTIM" \
+  && git -C "$VICTIM" -c user.name=victim -c user.email=victim@example.invalid -c commit.gpgsign=false \
+       -c gc.auto=0 -c maintenance.auto=false \
+       commit -q --allow-empty -m "the victim's only commit" \
+  || { note "FAIL: the victim repository could not be built, so the prover's git environment is unproven"; exit 2; }
+VICTIM_BEFORE=$(victim_sum)
+GIT_DIR="$VICTIM/.git"; GIT_INDEX_FILE="$VICTIM/.git/index"
+export GIT_DIR GIT_INDEX_FILE
+drop_git_env
+
 REMOTE="$SBX/remote.git"
 W="$SBX/work"
 git init -q --bare "$REMOTE"
@@ -128,6 +235,7 @@ git -C "$W" remote add origin "$REMOTE"
 # ONLY pre-push is installed. Installing commit-msg too would make the RED arms
 # unbuildable: that hook refuses the very trailer this prover must commit.
 cp "$HOOK" "$W/.githooks/pre-push"
+cp "$HERE/tag_scan.py" "$W/.githooks/tag_scan.py"
 chmod +x "$W/.githooks/pre-push"
 cp "$PATHS_GATE" "$W/scripts/check_private_paths.py"
 cp "$TRAILER_GATE" "$W/scripts/check_commit_trailers.py"
@@ -373,6 +481,191 @@ run_push 1 fail-closed-no-infra-gate origin main
 expect_out fail-closed-no-infra-gate "check_infra_names.py is not in this working tree"
 mv "$SBX/check_infra_names.py.hidden" "$W/scripts/check_infra_names.py"
 git -C "$W" reset -q --hard "$GOOD"
+
+# ── helpers the tag arms use, defined here because this prover predates them ───
+expect_no_out() { # <label> <fixed string> [<what to call it in the receipt: REQUIRED when the string is a listed name>]
+  _what=${3:-"\"$2\""}
+  if grep -qF -- "$2" "$OUT"; then
+    bad "$1: output carries $_what"
+    sed 's/^/         | /' "$OUT"
+  else
+    printf '       +   %s: output does not carry %s\n' "$1" "$_what"
+  fi
+}
+restore_remote() { git -C "$REMOTE" update-ref refs/heads/main "$GOOD"; }
+TRAILER_HOST=$(read_const "$TRAILER_GATE" '_HOST.replace(chr(92), "")') || TRAILER_HOST=
+[ -n "$TRAILER_HOST" ] || { note "FAIL: could not read the trailer host out of the gate"; exit 2; }
+SHAPE_2="see https://${TRAILER_HOST}/code/session_0123456789abcdef"
+n=$(MSG="$SHAPE_2" read_const "$TRAILER_GATE" 'len(scan([("m", __import__("os").environ["MSG"])]))') || n=
+[ "$n" = "1" ] || { note "FAIL: the session-URL shape is not exactly one gate finding (got '${n}') -- ARM 18 would prove nothing"; exit 2; }
+
+# ── ARMS 17-21 ── A TAG WHOSE COMMIT ORIGIN ALREADY HAS (the helm's ask, 2026-10-15).
+# An annotated tag on a commit that is already public adds no commit, so every
+# range arm listed zero commits and the hook refused it. ARM 17 is the arm that was
+# RED on the hook as it stood; 18-18c are the tag-OBJECT arms (the message is the
+# only new content, so it is the only place a leak can ride); 19 and 20 are the
+# arms that keep the exception from widening.
+git -C "$REMOTE" update-ref refs/heads/main "$GOOD"
+git -C "$W" reset -q --hard "$GOOD"
+remote_tag() { git -C "$REMOTE" rev-parse --verify --quiet "refs/tags/$1" 2>/dev/null; }
+tag_not_landed() { # <label> <tag>
+  if [ -z "$(remote_tag "$2")" ]; then
+    printf '       +   %s: the tag did NOT reach the remote\n' "$1"
+  else
+    bad "$1: THE TAG REACHED THE REMOTE"
+  fi
+}
+
+note "ARM 17 clean annotated tag on an ALREADY-PUBLIC commit         expect 0"
+git -C "$W" tag -a tag-public-ok -m "a submission tag: the tree a paper cites" "$GOOD"
+run_push 0 green-public-tag origin refs/tags/tag-public-ok
+expect_out green-public-tag "pre-push OK"
+expect_out green-public-tag "already an ancestor of"
+expect_out green-public-tag "annotated tag object scanned"
+if [ -n "$(remote_tag tag-public-ok)" ]; then
+  printf '       +   green-public-tag: the tag reached the remote\n'
+else
+  bad "green-public-tag: the tag did NOT reach the remote"
+fi
+
+note "ARM 17b clean LIGHTWEIGHT tag on an already-public commit      expect 0"
+git -C "$W" tag tag-public-light "$GOOD"
+run_push 0 green-public-light-tag origin refs/tags/tag-public-light
+expect_out green-public-light-tag "LIGHTWEIGHT tag"
+
+note "ARM 18  tag MESSAGE carries a session URL                      expect 1"
+git -C "$W" tag -a tag-red-url -m "cut for review: $SHAPE_2" "$GOOD"
+run_push 1 red-tag-url origin refs/tags/tag-red-url
+expect_out red-tag-url "carries a forbidden shape (named above)"
+expect_out red-tag-url "PUSH REFUSED by .githooks/pre-push"
+tag_not_landed red-tag-url tag-red-url
+
+note "ARM 18b tag MESSAGE carries a private-record path              expect 1"
+git -C "$W" tag -a tag-red-path -m "see $PRIVATE_PATH" "$GOOD"
+run_push 1 red-tag-path origin refs/tags/tag-red-path
+expect_out red-tag-path "carries a forbidden shape (named above)"
+tag_not_landed red-tag-path tag-red-path
+
+# Only a repository that HAS an infrastructure-name gate has this arm: a prover that
+# skipped it silently would read as covered, so the skip is said.
+if [ -n "${INFRA_NAME:-}" ]; then
+  note "ARM 18c tag MESSAGE carries an infrastructure name             expect 1"
+  git -C "$W" tag -a tag-red-infra -m "built on $INFRA_NAME" "$GOOD"
+  run_push 1 red-tag-infra origin refs/tags/tag-red-infra
+  expect_out red-tag-infra "carries a forbidden shape (named above)"
+  if grep -qF -- "$INFRA_NAME" "$OUT"; then bad "red-tag-infra: the refusal LEAKS the name"; fi
+  tag_not_landed red-tag-infra tag-red-infra
+else
+  note "ARM 18c SKIPPED: this repository has no infrastructure-name gate (not covered)"
+fi
+
+note "ARM 18d the tag NAME carries a refused word                    expect 1"
+git -C "$W" tag -a "tidy-$KIN_WORD" -m "a clean message" "$GOOD"
+run_push 1 red-tag-name origin "refs/tags/tidy-$KIN_WORD"
+expect_out red-tag-name "the pushed tag name carries a refused word"
+tag_not_landed red-tag-name "tidy-$KIN_WORD"
+
+# ARM 19 -- the exception must not widen: a tag on an UNPUSHED commit still scans
+# that commit. The commit's file line carries the private path; the tag message is clean.
+note "ARM 19  tag on an UNPUSHED commit with a dirty line           expect 1"
+commit_file leak19.txt "the record is at $PRIVATE_PATH" "docs: a clean message over a dirty line"
+git -C "$W" tag -a tag-unpushed-red -m "a clean message" HEAD
+run_push 1 red-tag-unpushed origin refs/tags/tag-unpushed-red
+expect_out red-tag-unpushed "private-record path"
+tag_not_landed red-tag-unpushed tag-unpushed-red
+git -C "$W" reset -q --hard "$GOOD"
+
+note "ARM 19b the same shape, CLEAN: still scanned, still passes    expect 0"
+commit_file clean19.txt "nothing wrong with this line" "clean: a commit the tag adds"
+git -C "$W" tag -a tag-unpushed-ok -m "a clean message" HEAD
+run_push 0 green-tag-unpushed origin refs/tags/tag-unpushed-ok
+expect_out green-tag-unpushed "commit(s) scanned"
+expect_no_out green-tag-unpushed "already an ancestor of"
+git -C "$W" reset -q --hard "$GOOD"; restore_remote
+
+# ARM 22 -- THE TAGGER HEADER IS MEASURED BY WHAT IT ADDS (found at the first real
+# push, 2026-10-15): the owner's identity is the author and committer of every public
+# commit, so a listed word in it tripped the infra-name scan of the tag object and
+# the arm refused EVERY tag he makes. ARM 17's fixture carried no listed word and so
+# never drove the property the gate keys on. Here the identity IS a listed word.
+if [ -n "${INFRA_NAME:-}" ]; then
+  note "ARM 22  tagger carries a listed word the tagged commit ALSO carries   expect 0"
+  printf '%s\n' "a line by the named identity" > "$W/ident22.txt"
+  git -C "$W" add -- ident22.txt
+  GIT_AUTHOR_NAME="$INFRA_NAME" GIT_AUTHOR_EMAIL="id@example.invalid" \
+  GIT_COMMITTER_NAME="$INFRA_NAME" GIT_COMMITTER_EMAIL="id@example.invalid" \
+    git -C "$W" commit -q --no-verify -m "docs: a clean subject by a named identity"
+  IDC=$(git -C "$W" rev-parse HEAD)
+  git -C "$W" push -q --no-verify origin main 2>/dev/null
+  GIT_COMMITTER_NAME="$INFRA_NAME" GIT_COMMITTER_EMAIL="id@example.invalid" \
+    git -C "$W" tag -a tag-ident-ok -m "a clean message" "$IDC"
+  run_push 0 green-tag-same-identity origin refs/tags/tag-ident-ok
+  expect_out green-tag-same-identity "NOT scanned (already public)"
+  expect_no_out green-tag-same-identity "$INFRA_NAME" "the listed name (name 1)"
+
+  note "ARM 22b tagger carries a listed word the tagged commit does NOT   expect 1"
+  GIT_COMMITTER_NAME="$INFRA_NAME" GIT_COMMITTER_EMAIL="id@example.invalid" \
+    git -C "$W" tag -a tag-ident-red -m "a clean message" "$GOOD"
+  run_push 1 red-tag-other-identity origin refs/tags/tag-ident-red
+  expect_out red-tag-other-identity "an infrastructure name"
+  if grep -qF -- "$INFRA_NAME" "$OUT"; then bad "red-tag-other-identity: the refusal LEAKS the name"; fi
+  tag_not_landed red-tag-other-identity tag-ident-red
+  git -C "$W" reset -q --hard "$GOOD"; restore_remote
+else
+  note "ARM 22/22b SKIPPED: this repository has no infrastructure-name gate (not covered)"
+fi
+
+# ARM 20 -- an EMPTY branch range is UNCHANGED by the tag branch. Measured on the
+# hook as it stood (origin/master 553252d): remote tip == local tip does NOT refuse,
+# it exits 0 and prints "adds NO commit that origin does not already have; nothing
+# to scan" -- the receipt that says nothing was read. This arm pins that behaviour
+# so the tag branch cannot silently turn it into a different verdict. git sends no
+# ref line for an up-to-date ref, so the hook is driven directly with the line
+# git would send.
+# The two verdicts are the two hook generations that exist across the public repos
+# (measured 2026-10-15): the generation that carries the ancestry guard on the remote
+# tip (desk ML finding #6, ARM 3b) prints the receipt and exits 0; the older one
+# refuses "scanned ZERO commits". Which one this repository's hook is, is read from
+# the hook; the tag branch must leave EITHER unchanged.
+if grep -qF 'merge-base --is-ancestor "$remote_sha"' "$HOOK"; then
+  note "ARM 20  empty BRANCH range (tip == tip): receipt, unchanged   expect 0"
+  want20=0
+else
+  note "ARM 20  empty BRANCH range (tip == tip): refused, unchanged   expect 1"
+  want20=1
+fi
+printf 'refs/heads/main %s refs/heads/main %s\n' "$GOOD" "$GOOD" > "$SBX/ref-line.txt"
+( cd "$W" && sh .githooks/pre-push origin "$REMOTE" < "$SBX/ref-line.txt" ) > "$OUT" 2>&1
+rc=$?
+if [ "$rc" -eq "$want20" ]; then
+  printf '  ok   %-22s exit=%s (expected %s)\n' empty-branch-range-unchanged "$rc" "$want20"
+else
+  printf '  FAIL %-22s exit=%s expected=%s\n' empty-branch-range-unchanged "$rc" "$want20"
+  sed 's/^/         | /' "$OUT"
+  fail=$((fail + 1))
+fi
+if [ "$want20" -eq 0 ]; then
+  expect_out empty-branch-range-unchanged "adds NO commit that origin does not already have; nothing to scan"
+else
+  expect_out empty-branch-range-unchanged "scanned ZERO commits"
+fi
+expect_no_out empty-branch-range-unchanged "already an ancestor of"
+
+# ARM 21 -- MUTATION CONTROL for the tag arms: the refused tag lands with --no-verify,
+# so ARM 18's refusal is the hook's and not git's.
+note "ARM 21  mutation control: the refused tag, --no-verify        expect 0"
+run_push 0 mutation-tag --no-verify origin refs/tags/tag-red-url
+if [ -n "$(remote_tag tag-red-url)" ]; then
+  printf '       +   mutation-tag: the tag landed once the hook was bypassed\n'
+else
+  bad "mutation-tag: the bypassed push did not land the tag"
+fi
+
+# The victim planted beside the sandbox must be untouched (see "the prover's git environment").
+[ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
+  || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
+[ "$(outer_sum)" = "$OUTER_BEFORE" ] \
+  || bad "the prover WROTE to the OUTER repository planted before the first drop: a git call before the victim's export inherited GIT_*"
 
 note ""
 if [ "$fail" -eq 0 ]; then

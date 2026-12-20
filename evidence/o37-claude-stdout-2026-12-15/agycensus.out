@@ -1,0 +1,54 @@
+agy cells 1176, with a brain transcript 1056
+== to 10-06
+         0  CAT ERROR
+         0  CAT ERROR text in ANY result, paired or not
+      2554  CONTROL a non-command result that reads as a command's
+      3976  CONTROL a run_command result with no exit line (async or other)
+     17448  Operation not permitted, any
+      2298  cat last, exit 0
+        45  cat last, exit 0, EMPTY Stdout
+       671  declare last, exit 0
+         3  declare last, exit 0, EMPTY Stdout
+     32089  form middle
+      2201  form older
+      1238  python last, exit 0
+        12  python last, exit 0, EMPTY Stdout
+     68212  results
+     34290  run_command results
+== 10-07..10-16
+         0  CAT ERROR
+         0  CAT ERROR text in ANY result, paired or not
+         0  CONTROL a non-command result that reads as a command's
+        40  CONTROL a run_command result with no exit line (async or other)
+      2115  Operation not permitted, any
+        15  cat last, exit 0
+         1  cat last, exit 0, EMPTY Stdout
+       104  declare last, exit 0
+         0  declare last, exit 0, EMPTY Stdout
+      3654  form middle
+       178  form older
+       142  python last, exit 0
+         0  python last, exit 0, EMPTY Stdout
+      8358  results
+      3832  run_command results
+== from 10-17
+         0  CAT ERROR
+         0  CAT ERROR text in ANY result, paired or not
+       218  CONTROL ... of them, a background task's notice
+         0  CONTROL a non-command result that reads as a command's
+       257  CONTROL a run_command result with no exit line (async or other)
+     15238  Operation not permitted, any
+       198  cat last, exit 0
+         3  cat last, exit 0, EMPTY Stdout
+       883  declare last, exit 0
+         0  declare last, exit 0, EMPTY Stdout
+      5143  form middle
+     18073  form newer
+       233  form older
+       770  python last, exit 0
+         0  python last, exit 0, EMPTY Stdout
+     52900  results
+     23449  run_command results
+       210  run_command results truncated to a file (output not empty)
+from 10-17, the cat calls with an EMPTY Stdout, by command: {'bin/bus --help || cat bin/bus': 3}
+NOTE: before 10-17 the pairing does not line up (the older client's records); the claims this census carries are about 2026-10-17 on.

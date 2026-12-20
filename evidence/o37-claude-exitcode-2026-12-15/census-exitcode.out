@@ -1,0 +1,5 @@
+config dirs read 56 transcripts 3402
+client	bash	D	D_and_exit1	D_not_error	no_D_error
+2.1.259	74742	67478	58319	9159	5803
+2.1.263	1	0	0	0	0
+2.1.280	1792	1387	1289	98	372

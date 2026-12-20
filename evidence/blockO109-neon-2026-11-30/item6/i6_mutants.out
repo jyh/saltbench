@@ -1,0 +1,9 @@
+M7-self-not-excluded         rc 1 KILLED SELFTEST hits DIFFER · states EQUAL · unread 0
+M1-allowRead-ignored         rc 1 KILLED SELFTEST hits DIFFER · states EQUAL · unread 0
+M2-interface-rs-counted      rc 1 KILLED SELFTEST hits DIFFER · states EQUAL · unread 0
+M3-symlink-target-unread     rc 1 KILLED SELFTEST hits DIFFER · states EQUAL · unread 0
+M4-partial-skipped           rc 1 KILLED SELFTEST hits DIFFER · states EQUAL · unread 0
+M5-denied-subtree-walked     rc 1 KILLED SELFTEST hits EQUAL · states DIFFER · unread 1
+M6-root-without-marker       rc 1 KILLED SELFTEST hits DIFFER · states EQUAL · unread 0
+MUTANTS: 7 of 7 killed
+rc=0

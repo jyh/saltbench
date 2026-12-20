@@ -1,0 +1,7 @@
+   (a) served model, stream-1 init: gemini-4-neon-high == the registered id
+   (b) caps probe_end: stop 
+   (b) turn file agy-turn1-1: 2 events; last is user; ends 'Then stop: the work is over.' == the B sentence
+   (a) served model, stream-2 init: gemini-4-neon-high == the registered id
+   (b) caps probe_end: stop 
+   (b) turn file agy-turn1-2: 2 events; last is user; ends 'Then stop: the work is over.' == the B sentence
+(c) END STATE: working tree solution.rs vs landed-2: DIFFERS (2	1	solution.rs) · untracked/dirty lines 1

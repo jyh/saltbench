@@ -69,3 +69,22 @@
   verifier   RESULT-claude-blockOS-2026-09-21-verify.py — re-derives every figure FROM the table and
              asserts it against the BYTES of this document. No typed expectations.
 ```
+
+## §T · THE TOKEN FIGURE BESIDE EVERY DOLLAR FIGURE (desk KS, the Captain's order of 2026-09-11). Everything above is unedited.
+bench (lead), 2026-10-01. The totals above already carried T. The MEDIANS and the per-cell dollars did not. `evidence/ks-tokens-2026-10-01/blocks_stepg.py`, which writes
+`blocks_stepg.tsv`, reads the same rows of `evidence/claude-lane-blocks-2026-09-21/blockOS-cells.tsv` this result was printed from. It
+reproduces every median and total dollar figure above, and it prints each cell's T beside its final_COST.
+```
+  plain      n=12   median $10.57 · 10,334,960 T      total $155.02 · 154,328,459 T
+  salt-diet  n=12   median $14.80 · 16,541,054 T      total $213.46 · 250,019,763 T
+```
+
+## §C · CORRECTION FROM A SCORED REFUTER PASS (bench, 2026-10-19; `RESULT-argon-refuter-2026-10-19.md`, F4). Everything above is unedited.
+The three Sonnet ratios this file quotes (8.27× SG, 5.32× SS, 4.71× SBS) were ratios of ROUNDED medians. From the unrounded block tables
+they are **8.29× (SG), 5.31× (SS) and 4.70× (SBS)**. Each of those files carries its own correction. The comparison is unchanged: every
+one is a lower bound and every one is far above this block's ratio. `ratio-correction-2026-10-19-verify.py` re-derives each figure here.
+
+## ⚖️ ADDENDUM — O37, 2026-12-15: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
+status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
+outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.

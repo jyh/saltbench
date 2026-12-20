@@ -1,0 +1,6 @@
+gemini_canary_wave: AGY_PHASES=1,2 · phases gate OK
+2026-12-01T03:06:42Z wave SUPERVISOR START label=ncnluby-c2 pid=36163 host=<the run box> model=gemini-4-neon-high export=<THE RELEASE EXPORT>-4e76cc3a AGY_PHASES=1,2 manifest=/Users/jyh/.fleet/executors/gemini.runs/ncnluby-chain/c2.tsv helper=4e786f54c7e26694
+2026-12-01T03:06:42Z wave   GATE GO — canary 'HEALTHY (consecutive_ok=4/4, last=2026-12-01T02:54:46Z, class=OK)' · OKs since last 503: -
+2026-12-01T03:06:42Z wave FIRE condition 1 attempt 1: cells-ncn-luby-neon-plain-r2 task=Luby arm=plain reps=1 prefix=ncnlbnp2 extra=<none> (driver label ncnluby-c2-c1a1)
+2026-12-01T04:04:59Z wave   ✅ CONDITION-CLEAN 1 attempt 1: cells-ncn-luby-neon-plain-r2 — driver rc=0 · CELLS ncnlbnp201:LANDED:a503=0
+2026-12-01T04:04:59Z wave SUPERVISOR END rc=0 — WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/ncnluby-c2/ledger.tsv

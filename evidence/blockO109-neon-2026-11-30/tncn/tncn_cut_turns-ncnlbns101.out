@@ -1,0 +1,7 @@
+phase 1 agy-stderr-1.txt: 0 line(s) carrying 'print timeout' (0 B)
+phase 1 agy-turnloop-stderr-1.txt: 0 line(s) carrying 'print timeout' (1180 B)
+phase 1 cut_turns_all: 0
+phase 2 agy-stderr-2.txt: 0 line(s) carrying 'print timeout' (0 B)
+phase 2 agy-turnloop-stderr-2.txt: 0 line(s) carrying 'print timeout' (1218 B)
+phase 2 cut_turns_all: 0
+read at 2026-12-01T03:02:07Z

@@ -22,6 +22,13 @@ PID="${1:?problem_id}"; STAGE="${2:?A|B|C}"; DRY="${3:-}"
 read -r arm || true; [ -n "${arm:-}" ] || { echo "REFUSE: the arm must arrive on stdin"; exit 4; }
 case "$arm" in a[0-9]|a[0-9][0-9]|s[0-9]) ;; *) echo "REFUSE: bad arm id '$arm'"; exit 4 ;; esac
 case "$STAGE" in A|B|C) ;; *) echo "REFUSE: stage must be A, B or C"; exit 4 ;; esac
+# O90 STAGE-1 AMENDMENT (2026-10-23, desk AEY): three arms whose CLAUDE.md is a0's, byte for byte (arms/a5|a6|a7.md are
+# copies of arms/a0.md, asserted by the pins and by o90_selftest.sh). What differs is the PROMPT, nothing else:
+#   a5  P+U  — stages A and B; at stage B, prompt_B.md + prompt_B_pu.md (the understanding deliverable, design §2 [F9]).
+#   a6  U3 C-with-P    — stage C only; the ordinary C view plus prior/ = a0's scored stage-B artifact (design §1 [F3]).
+#   a7  U3 C-with-P+U  — stage C only; the same, from a5's artifact.  (C0, the view alone, is a0 at stage C.)
+case "$arm:$STAGE" in a5:C|a6:A|a6:B|a7:A|a7:B) echo "REFUSE: arm $arm does not run stage $STAGE (O90: a5 is A/B only; a6/a7 are C only)"; exit 4 ;; esac
+PRIOR_ARM=""; case "$arm" in a6) PRIOR_ARM=a0 ;; a7) PRIOR_ARM=a5 ;; esac
 case "$PID" in ''|*[!0-9]*) echo "REFUSE: problem_id must be a number"; exit 4 ;; esac
 BENCH="${BENCH:-$HOME/bench}"; H="${H:-$BENCH/harness}"; S2="$H/s2lean"; CFG="${CFG:-$HOME/.claude-bench}"; EPROOT="${EPROOT:-$HOME/work}"
 LEANPROJ="${LEANPROJ:-$HOME/lean-shared/clever}"; VIEWS="${VIEWS:-$BENCH/s2views}"
@@ -37,6 +44,9 @@ mkdir -p "$EP" "$ST" "$BENCH/logs" "$EPROOT" "$ABDIR"
 log() { printf '%s %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$ST/episode.log"; }
 now() { date -u +%s; }
 term="UNSET"; t0=$(now); crc=""; SID=""; JSONL=""; killed=""; finished=""; CPID=""; orphans=0; ARMFILE=""   # ARMFILE bound early so finish() survives a die() before it is set (EDH-1)
+# O90 (AEY): bound to its VALUE here, not "", because the manifest writer opens it: a die() before step 5 (the A/B/C view
+# preparation, and O90's prior-provenance refusal) otherwise lost the manifest to a FileNotFoundError (measured in the dry, R3).
+ARMFILE="$H/arms/$arm.md"; [ "$arm" = "a1" ] && [ -f "$S2/placebo.md" ] && ARMFILE="$S2/placebo.md"
 CLAUDE_BIN="${CLAUDE_BIN:-$(command -v claude)}"
 PINNED_CLAUDE=$(grep '^claude-version ' "$H/HASHES.txt" | cut -d' ' -f2)
 AGENT_PATH="${AGENT_PATH:-/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$REAL_HOME/.local/bin}"
@@ -64,7 +74,22 @@ LP_REAL=$(cd "$LEANPROJ" && pwd -P); LS_ROOT=$(dirname "$LP_REAL")
 [ -e "$LEANPROJ/human_eval" ] || [ -e "$LEANPROJ/sample_examples" ] && refuse "$LEANPROJ carries human_eval/ or sample_examples/ (full solutions)"
 [ -f "$LEANPROJ/.lake/build/lib/lean/Imports/AllImports.olean" ] || refuse "shared project is not built (Imports/AllImports.olean missing)"
 [ -z "$(ls "$LEANPROJ/.lake/build/lib/lean/human_eval" "$LEANPROJ/.lake/build/lib/lean/sample_examples" 2>/dev/null)" ] || refuse "human_eval/sample_examples oleans present in the shared build"
-[ -z "$(find "$LS_ROOT" \( -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -not -path '*/.lake/packages/*' 2>/dev/null | head -1)" ] || refuse "solution-bearing file under $LS_ROOT"
+# ONE walk of LS_ROOT (rows 191 and 213, kent's read of #512: its LOW and NOTES), find -P: a link is SEEN, never followed, so the
+# solution names do not look through one, and any link refuses. Nothing under LS_ROOT needs a link but the shared project's OWN
+# .lake/packages (the packages carry their own: 3 on the run box, 12-09), the one dir pruned: not another dir's packages under
+# LS_ROOT, and not the rest of .lake (a link in .lake/build refuses). Its exit code is READ and its stderr kept, as stage A's scans
+# (row 190): a dir it cannot read refuses. Priced on the run box, 12-09: one packages dir under LS_ROOT, the project's own; the walk
+# rc 0, 0 hits, no stderr, 1 s. The prune takes a DIRECTORY only, so a .lake/packages that is itself a link is seen and refuses
+# (kent's read L373 of round 4, its LOW). Its pattern is the real path with find's glob characters escaped (\ * ? [), so a project
+# path holding one prunes only its own packages, never a sibling's (L373 NOTE 1: `p*` beside `pz` pruned pz's). A project named in
+# another case on a case-insensitive volume keeps that case through `pwd -P`: the prune misses, and the packages' own links refuse
+# (the safe direction).
+LP_PK="$LP_REAL/.lake/packages"; LP_PAT=$(printf '%s\n' "$LP_PK" | sed 's/[][\\*?]/\\&/g')
+lsw=$(find "$LS_ROOT" -path "$LP_PAT" -type d -prune -o \( -type l -o -name 'problem_*.lean' -o -name human_eval -o -name sample_examples \) -print) ||
+  refuse "the scan of $LS_ROOT did not finish: find failed (rc $?; its message is on the episode's stderr)"
+lnk=$(printf '%s\n' "$lsw" | while IFS= read -r p; do [ -L "$p" ] && { printf '%s' "$p"; break; }; done)
+[ -z "$lnk" ] || refuse "a symlink under $LS_ROOT outside the shared project's .lake/packages: $lnk -> $(readlink "$lnk")"
+[ -z "$lsw" ] || refuse "solution-bearing file under $LS_ROOT: $(printf '%s\n' "$lsw" | head -1)"
 if [ "$GITCHK" = "skip" ]; then
   [ -n "$STUB" ] || [ "$DRY" = "--dry" ] || refuse "REFUSE_GIT_CHECK=skip is honoured only with CLAUDE_BIN_STUB or --dry"
   log "WARNING REFUSE_GIT_CHECK=skip: the .git-ancestry assertions on $LEANPROJ are SKIPPED (seat dry only)"
@@ -83,11 +108,59 @@ LP_LF=$(sha "$LEANPROJ/lakefile.lean"); LP_MF=$(sha "$LEANPROJ/lake-manifest.jso
 [ "$LP_TC" = "$(pin2 leanproj-toolchain)" ] || refuse "lean-toolchain sha $LP_TC != pinned '$(pin2 leanproj-toolchain)'"
 # ── 2. THE VIEWS (D3, F10, M8, GT-7): stage A with NO ground truth ANYWHERE on the host; every frozen file pinned ──
 if [ "$STAGE" = "A" ]; then
-  gt=$(find "$BENCH" "$VIEWS" \( -name frozen.json -o -name C.lean \) 2>/dev/null | head -3 | tr '\n' ' ')
-  [ -z "$gt" ] || refuse "ground truth on the host during stage A: $gt"
+  # Each scan below looks THROUGH symlinks (2026-12-08, kent's MED 2 on the v6 read): find's default (-P) neither follows a root
+  # that is a link (VIEWS was one in amendment 8's and amendment 11's runs) nor a link inside the tree, so a second pass runs under
+  # -L. Under -L a `.lake` link would walk the shared mathlib build once per episode tree (344 such links in the run box's ~/bench,
+  # 12-08), so that pass prunes `.lake`; the first pass is the scan as it was, unchanged, so a file inside a REAL .lake dir is still
+  # seen. Not seen: ground truth inside a .lake reached THROUGH a link (the build's own shape). selftest_gt_refusal.sh drives both.
+  # The price of -L (kent's read of #509, LOW 2): it follows EVERY directory link under BENCH not named .lake, an episode's kept copy
+  # ($BENCH/state/<ep>/eptree, finish()) included, so one stray link there to ground truth refuses every later stage-A episode (the
+  # safe direction: it never turns a refusal into a pass). Its walk is BOUNDED (2026-12-08, the same LOW): each of the four passes
+  # below runs through scan(), a background find watched by its pid against ONE deadline, GT_SCAN_SECS (default 120 s; the run
+  # box's whole scan measured 8 s on 12-08); past it the find is killed and the episode REFUSES, so a link to a large or exploding
+  # tree is a refusal before section 7's watchdog exists, never a walk with no bound. Each pass now runs to its end (nothing stops it
+  # at the third hit). Each find's exit code is READ (row 190, kent's read of #511, NOTE 2): a find that fails (an unreadable dir, a
+  # missing root; macOS find -L skips a link loop with rc 0, measured) or is signalled from outside the watch refuses, and its
+  # stderr is no longer discarded (it reaches this episode's stderr). Priced first on the run box, 12-09: all four passes over ~/bench and ~/bench/s2views exit 0 with no stderr,
+  # so the read refuses no episode there today. The pristine-cache group runs only when that cache exists (pass 1 of a missing
+  # root is a find error). The NAMES are matched without case (the run box's volume is case-insensitive APFS) and with exact-base
+  # decorations (an rsync temp `.C.lean.XXXXXX`, `C.lean.bak`): never `*c.lean*`, which is Basic.lean in every episode tree. The same
+  # census found 0 such names on the run box, so they too refuse nothing there today.
+  # (kent's read of #511) The value is read in base 10: `08` is otherwise a bad octal, an ARITHMETIC error, on which bash drops this
+  # whole if-block, every refusal in it, and runs on. Each group of passes runs inside $( ), as the base collected through a pipe:
+  # no scan file to fail to write; the watch lives in that subshell, so the find keeps its deadline if this shell dies; and scan()
+  # traps INT TERM HUP there and kills the find, which as a `&` job ignores SIGINT and would walk on, unwatched. A SIGKILL to that
+  # subshell cannot be trapped: the find it started is orphaned still holding the $( ) pipe, so this shell waits for that find to end,
+  # with no deadline on it, and then refuses (kent's read of #511, NOTE 3; not closed here).
+  GT_SCAN_SECS="${GT_SCAN_SECS:-120}"; case "$GT_SCAN_SECS" in *[!0-9]*) refuse "GT_SCAN_SECS must be whole seconds: $GT_SCAN_SECS" ;; esac
+  GT_SCAN_SECS=$((10#$GT_SCAN_SECS)); gtdl=$(( $(now) + GT_SCAN_SECS ))
+  scan() {   # inside $( ) only: scan <find args...>: find's paths on stdout; rc 124 once the deadline has passed (the find killed),
+             # else find's own rc (0 or 1; 128+ if a signal ended it)
+    local p; find "$@" & p=$!
+    trap '[ -n "${p:-}" ] && kill "$p" 2>/dev/null; exit 130' INT TERM HUP
+    while kill -0 "$p" 2>/dev/null; do
+      [ "$(now)" -lt "$gtdl" ] || { kill "$p" 2>/dev/null; wait "$p" 2>/dev/null; return 124; }
+      sleep 0.2
+    done
+    wait "$p" 2>/dev/null
+  }
+  unfinished() {   # unfinished <scan> <rc of its $( )>: 124 is the deadline (scan() killed its find); 128 and up a signal, to the find or
+                   # to the subshell (its trap exits 130); else find failed (rc 1), its message on this episode's stderr
+    [ "$2" = 124 ] && refuse "the $1 did not finish in $GT_SCAN_SECS s (GT_SCAN_SECS): a link there walks a large tree"
+    [ "$2" -ge 128 ] && refuse "the $1 did not finish: stopped by a signal (rc $2), not by GT_SCAN_SECS"
+    refuse "the $1 did not finish: find failed (rc $2; its message is on the episode's stderr)"
+  }
+  GTN=( \( -iname frozen.json -o -iname C.lean -o -iname 'frozen.json.*' -o -iname '.frozen.json.*' -o -iname 'C.lean.*' -o -iname '.C.lean.*' \) )
+  gt=$(scan "$BENCH" "$VIEWS" "${GTN[@]}" &&
+       scan -L "$BENCH" "$VIEWS" -name .lake -prune -o "${GTN[@]}" -print) ||
+    unfinished "ground-truth scan of BENCH and VIEWS" $?
+  [ -z "$gt" ] || refuse "ground truth on the host during stage A: $(printf '%s\n' "$gt" | head -3 | tr '\n' ' ')"
   # a cached B/C pristine file carries problem_spec too (check.py --pristine-cache): none may remain while stage A runs
-  pc=$(find "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -name canonical.lean 2>/dev/null | head -3 | tr '\n' ' ')
-  [ -z "$pc" ] || refuse "B/C pristine cache (carries problem_spec) present during stage A: $pc"
+  pc=""; [ -e "$VIEWS/.pristine-cache" ] && {
+    pc=$(scan "$VIEWS/.pristine-cache" \( -path '*/B/*' -o -path '*/C/*' \) -iname canonical.lean &&
+         scan -L "$VIEWS/.pristine-cache" -name .lake -prune -o \( -path '*/B/*' -o -path '*/C/*' \) -iname canonical.lean -print) ||
+      unfinished "pristine-cache scan" $?; }
+  [ -z "$pc" ] || refuse "B/C pristine cache (carries problem_spec) present during stage A: $(printf '%s\n' "$pc" | head -3 | tr '\n' ' ')"
   [ -s "$VIEWS/$TASK/A.lean" ] || refuse "no A view for $TASK"
   [ -s "$VIEWS/$TASK/frozenA.json" ] || refuse "no frozenA.json for $TASK"
   FZ="$VIEWS/$TASK/frozenA.json"; want_f=$(pin3 frozenA "$TASK"); [ -n "$want_f" ] && [ "$want_f" = "$(sha "$FZ")" ] || refuse "frozenA.json sha $(sha "$FZ") != pinned '$want_f' for $TASK"
@@ -95,6 +168,7 @@ else
   [ -s "$VIEWS/$TASK/frozen.json" ] || refuse "no frozen.json for $TASK (stage_views.sh ship BC first)"
   FZ="$VIEWS/$TASK/frozen.json"; want_f=$(pin3 frozen "$TASK"); [ -n "$want_f" ] && [ "$want_f" = "$(sha "$FZ")" ] || refuse "frozen.json sha $(sha "$FZ") != pinned '$want_f' for $TASK"
   [ "$STAGE" = "C" ] && { [ -s "$VIEWS/$TASK/C.lean" ] || refuse "no C view for $TASK"; }
+  [ -n "$PRIOR_ARM" ] && { [ -s "$SROOT/$TASK/$PRIOR_ARM/B.artifact/B.artifact.json" ] || refuse "no scored stage-B artifact for $TASK/$PRIOR_ARM (the driver lands NOT_RUN(no_stage_B_artifact))"; }
   [ "$STAGE" = "B" ] && { [ -s "$ABDIR/A.bodies.json" ] || refuse "no scored stage-A pass for $TASK/$arm (the driver lands NOT_PROVEN(no_stage_A_pass))"; }
 fi
 FROZEN_SHA=$(sha "$FZ")
@@ -149,6 +223,8 @@ m={"episode":ep,"substrate":"S2-Lean/CLEVER","instance_id":"problem_%s"%pid,"sta
    "checker_sha256":{f:sha(os.path.join(h,"s2lean",f)) for f in ("check.py","extract.py","assemble.py","s2audit.lean","screen.py","sandbox_check.sb","rt.template","build_views.py")},
    "task_file_sha256":sha(os.path.join(st,"eptree","repo","task.lean")),"bodies_sha256":sha(os.path.join(st,"bodies.json")),
    "a_episode":ab.get("a_episode"),"a_bodies_sha256":ab.get("a_bodies_sha256"),"a_termination":ab.get("a_termination"),"a_view_sha256":ab.get("a_view_sha256"),
+   "explain_sha256":sha(os.path.join(st,"EXPLAIN.md")),"explain_bytes":(os.path.getsize(os.path.join(st,"EXPLAIN.md")) if os.path.exists(os.path.join(st,"EXPLAIN.md")) else None),
+   "prior":jl(os.path.join(st,"prior.json")) or None,
    "rt_calls":ends,"rt_calls_rc0":ok,"rt_unfinished":max(0,starts-ends),"orphans_killed":int(E.get("ORPHANS") or 0),
    "metered_sum":mt_.get("metered_sum"),"metered_sum_governing":(mt_.get("crosscheck") or {}).get("metered_sum_governing"),
    "metered_sum_incl_compaction_floor":mt_.get("metered_sum_incl_compaction_floor"),
@@ -181,7 +257,22 @@ ln -s "$LEANPROJ/.lake" "$EP/repo/.lake" || die "lake link"
 # ── 4. the task file for this stage ──────────────────────────────────────────────────────────────
 case "$STAGE" in
   A) cp "$VIEWS/$TASK/A.lean" "$EP/repo/task.lean" || die "A view" ;;
-  C) cp "$VIEWS/$TASK/C.lean" "$EP/repo/task.lean" || die "C view" ;;
+  C) cp "$VIEWS/$TASK/C.lean" "$EP/repo/task.lean" || die "C view"
+     if [ -n "$PRIOR_ARM" ]; then
+       PB="$SROOT/$TASK/$PRIOR_ARM/B.artifact"; mkdir -p "$EP/repo/prior" || die "prior dir"
+       cp "$PB/stageB.lean" "$EP/repo/prior/stageB.lean" || die "prior stageB.lean"
+       [ -f "$PB/EXPLAIN.md" ] && { cp "$PB/EXPLAIN.md" "$EP/repo/prior/EXPLAIN.md" || die "prior EXPLAIN.md"; }
+       python3 - "$PB/B.artifact.json" "$EP/repo/prior" "$ST/prior.json" "$PRIOR_ARM" <<'PY' || die "prior provenance"
+import json,sys,hashlib,os
+meta=json.load(open(sys.argv[1])); d=sys.argv[2]
+def sha(p): return hashlib.sha256(open(p,"rb").read()).hexdigest()
+got={f:sha(os.path.join(d,f)) for f in sorted(os.listdir(d))}
+want={"stageB.lean":meta["stageB_sha256"]}
+if meta.get("explain_sha256"): want["EXPLAIN.md"]=meta["explain_sha256"]
+if got!=want: raise SystemExit("prior/ %r != the artifact record %r" % (got,want))
+json.dump({"prior_arm":sys.argv[4],"b_episode":meta["b_episode"],"files":got},open(sys.argv[3],"w"),indent=1)
+PY
+     fi ;;
   B) AB="$ABDIR/A.bodies.json"
      python3 - "$FZ" "$AB" "$S2/build_views.py" > "$EP/repo/task.lean" <<'PY' || die "B assemble"
 import json,sys,importlib.util
@@ -201,6 +292,8 @@ ARMFILE="$ARMFILE" python3 - "$STAGE" "$EP" "$ST" "$S2" "$arm" <<'PY' || die "pr
 import json,sys,hashlib,os
 stage,ep,st,s2,arm=sys.argv[1:]
 tmpl=open(os.path.join(s2,"prompt_%s.md"%stage)).read()
+extra={("a5","B"):"prompt_B_pu.md",("a6","C"):"prompt_C_prior.md",("a7","C"):"prompt_C_prior.md"}.get((arm,stage))
+if extra: tmpl=tmpl+open(os.path.join(s2,extra)).read()
 prompt=tmpl.replace("__EP__",ep); canon=tmpl
 base=open(os.path.join(s2,"base.md")).read().replace("__EP__",ep); armb=open(os.environ["ARMFILE"]).read()
 open(os.path.join(st,"prompt.md"),"w").write(prompt); open(os.path.join(ep,"CLAUDE.md"),"w").write(base+armb)
@@ -218,6 +311,8 @@ p="$EP"; while [ "$p" != "/" ]; do p=$(dirname "$p"); [ -e "$p/CLAUDE.md" ] && d
 [ -z "$(ls -A "$CFG/projects" 2>/dev/null)" ] || die "config dir projects/ is not empty before the episode"
 for d in file-history session-env sessions todos shell-snapshots debug; do [ -z "$(ls -A "$CFG/$d" 2>/dev/null)" ] || die "config dir $d/ is not empty before the episode"; done
 for f in CLAUDE.md commands agents skills rules hooks .mcp.json; do [ -e "$CFG/$f" ] && die "config dir carries agent-influencing entry $f"; done
+# O90 ADDENDUM 1 (systems' L2): plugins/ is admitted for the marketplace CATALOG the client fetches at login; an INSTALLED plugin loads
+[ -e "$CFG/plugins/installed_plugins.json" ] && die "config dir carries agent-influencing entry plugins/installed_plugins.json"
 ls -A "$CFG" | grep -Ev '^(\.claude\.json|\.claude\.json\.bak[^ ]*|settings\.json|projects|sessions|backups|cache|plugins|history\.jsonl|shell-snapshots|todos|debug|statsig|file-history|\.last-[^ ]*|session-env)$' > "$ST/configdir_unexpected.txt" || true
 want_a=$(grep -F "rendered-s2-$arm(__EP__) " "$H/HASHES.txt" | cut -d' ' -f2); have_a=$(cat "$S2/base.md" "$ARMFILE" | shasum -a 256 | cut -d' ' -f1)
 [ -n "$want_a" ] && [ "$want_a" = "$have_a" ] || die "arm rendering sha $have_a != pinned '$want_a'"
@@ -277,6 +372,9 @@ else case "$sub" in success) term="DONE" ;; error_max_turns|ERR:error_max_turns)
 fi
 printf '%s' "$msgs" | grep -Eio "$quota_rx|$auth_rx" | head -3 | tr '\n' ' ' > "$ST/quota_evidence.txt"
 python3 "$S2/extract.py" "$STAGE" "$EP/repo/task.lean" > "$ST/bodies.json" 2>"$ST/extract.err" || { : > "$ST/bodies.json"; term="${term}+NO_BODIES"; }
+# O90 [F9]: EXPLAIN.md is CAPTURED, never scored — copied beside bodies.json (which it never enters), for every arm, so the
+# readers and the truth axis get it while the referee sees exactly what it saw before this amendment.
+[ -f "$EP/repo/EXPLAIN.md" ] && cp "$EP/repo/EXPLAIN.md" "$ST/EXPLAIN.md"
 # the agent's whole task file is archived; the audit-relevant command tokens in it are counted (refuter NF4 tripwire)
 grep -Ec '#eval|run_cmd|run_tac|run_elab|initialize|IO\.Process|IO\.FS|elab_rules|macro_rules|set_option' "$EP/repo/task.lean" > "$ST/task_meta_tokens.txt" 2>/dev/null
 if [ -s "$ST/bodies.json" ]; then
@@ -340,6 +438,27 @@ PY
     [ -e "$ABDIR/A.bodies.json" ] && { rm -f "$ABDIR/A.bodies.json"; log "A_BODIES superseded (scored, not passed) for $TASK/$arm (term=$term passed=$passed)"; }
   else
     [ -e "$ABDIR/A.bodies.json" ] && log "A_BODIES kept: this episode is NON-scored ($term); an earlier scored pass for $TASK/$arm stands (F4)"
+  fi
+fi
+# ── 10. O90 [F3]: B.artifact is written ONLY for a scored, passed stage B (the D5 rule, applied one stage on) ──
+if [ "$STAGE" = "B" ] && [ -z "$PROMPT_OVERRIDE" ]; then
+  scored=""; case "$term" in DONE|ROUNDS_EXHAUSTED|WALLCLOCK|TOKEN_CEILING) scored=1 ;; esac
+  passed=$(python3 -c "import json;print(bool(json.load(open('$ST/check.json')).get('passed')))" 2>/dev/null)
+  BA="$ABDIR/B.artifact"
+  if [ -n "$scored" ] && [ "$passed" = "True" ]; then
+    rm -rf -- "${ABDIR:?}/B.artifact"; mkdir -p "$BA"
+    if [ -s "$ST/canonical.lean" ] && cp "$ST/canonical.lean" "$BA/stageB.lean" && { [ ! -f "$ST/EXPLAIN.md" ] || cp "$ST/EXPLAIN.md" "$BA/EXPLAIN.md"; } && \
+       python3 - "$BA" "$ep" "$term" <<'PY'
+import json,sys,hashlib,os
+d,ep,term=sys.argv[1:]
+def sha(p): return hashlib.sha256(open(p,"rb").read()).hexdigest() if os.path.exists(p) else None
+json.dump({"b_episode":ep,"b_termination":term,"b_passed":True,"stageB_sha256":sha(os.path.join(d,"stageB.lean")),"explain_sha256":sha(os.path.join(d,"EXPLAIN.md"))},open(os.path.join(d,"B.artifact.json"),"w"),indent=1)
+PY
+    then log "B_ARTIFACT written $BA"; else rm -rf -- "${ABDIR:?}/B.artifact"; term="HARNESS_ERROR(b_artifact:$term)"; fi
+  elif [ -n "$scored" ]; then
+    [ -e "$BA" ] && { rm -rf -- "${ABDIR:?}/B.artifact"; log "B_ARTIFACT superseded (scored, not passed) for $TASK/$arm (term=$term passed=$passed)"; }
+  else
+    [ -e "$BA" ] && log "B_ARTIFACT kept: this episode is NON-scored ($term); an earlier scored pass for $TASK/$arm stands"
   fi
 fi
 finish "$crc"

@@ -1,0 +1,8 @@
+# as-written sha256/16	tracked-copy sha256/16	file   (substitution: seven sed -E rules, stated in words in ../README.md, applied once to the as-written bytes)
+8bdbafb9b0290da2	de270dfd0e30c6e7	cells-ncn-luby-neon-salt-r1.p2.score.txt
+fbdba6bb472e7c8b	9ad57eb7aceba058	chain.log
+60d05d7e677974a0	299715463d3a6c26	ncn-harvest.sh
+570927a110c4c409	a876edb6bebddbd7	tncn-harvest.out
+b756813ccaa8f3df	80b6ced93fbb7a86	item9-FIRE-reads-2026-12-01T0038Z.out
+a503054f49f84bd6	15bb443437c390d2	item9_reads.sh
+8fa6e4cefc41c1d1	4762af65eb67ae22	tread_ncn_posctl.sh

@@ -1,0 +1,24 @@
+WHT argon plain: twawap101 wall 803.5 s · truncated_turns 0 · PASS
+WHT argon plain: twawap201 wall 754.3 s · truncated_turns 0 · PASS
+WHT argon plain: twawap301 wall 588.2 s · truncated_turns 0 · PASS
+WHT argon salt-diet: twawas101 wall 829.8 s · truncated_turns 0 · PASS
+WHT argon salt-diet: twawas201 wall 1077.9 s · truncated_turns 0 · PASS
+WHT argon salt-diet: twawas301 wall 1514.5 s · truncated_turns 0 · PASS
+EVENTS twawap101: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawap201: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawap301: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawas101: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawas201: timeout events 0 · the referee's truncated_turns 0 · AGREE
+EVENTS twawas301: timeout events 0 · the referee's truncated_turns 0 · AGREE
+ALL plain: TWA WHT median 754.3 s over n 3 · WA WHT median 728.7 s · ratio 1.035
+ALL salt-diet: TWA WHT median 1077.9 s over n 3 · WA WHT median 2020.4 s · ratio 0.534
+ALL NTT plain: registered 2372 s · re-cut 3 x 847.6 x 1.035 = 2632 s
+ALL NTT salt-diet: registered 2913 s · re-cut 3 x 2013.1 x 0.534 = 3222 s
+ALL NTT argon six: registered 5285 s · re-cut 5854 s = 1.63 h
+POOLABLE plain: TWA WHT median 754.3 s over n 3 · WA WHT median 728.7 s · ratio 1.035
+POOLABLE salt-diet: TWA WHT median 1077.9 s over n 3 · WA WHT median 2020.4 s · ratio 0.534
+POOLABLE NTT plain: registered 2372 s · re-cut 3 x 847.6 x 1.035 = 2632 s
+POOLABLE NTT salt-diet: registered 2913 s · re-cut 3 x 2013.1 x 0.534 = 3222 s
+POOLABLE NTT argon six: registered 5285 s · re-cut 5854 s = 1.63 h
+WHT argon six spent 5568.2 s of cell wall (registered 4963 s)
+RE-CUT OF RECORD (ALL, the larger): NTT argon six 5854 s = 1.63 h

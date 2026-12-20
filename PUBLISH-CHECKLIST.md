@@ -309,7 +309,7 @@ from a message.
 | where | change | source |
 |---|---|---|
 | `paper/saltbench-v1.tex` section 6 item 1 | rewritten: the paired three-task quote at a 40-call cap (aggregate paired token ratio 1.55, per-episode median 2.06, lower tier at 0.71 of the higher tier's per-episode quota, 0 of 3 passing against 2 of 3, all three at the cap), then one episode at a 120-call cap as a three-line table (opus 40/23/957,722/307/9 verified; sonnet 40/40/3,051,144/768/0 verified; sonnet 120/79/8,375,623/1071/10 verified), the clean-gate list for the pass, the withdrawal of the 13-id read at 40 calls, and the read at 120 priced as a lower bound at roughly 218 million tokens for 26 episodes | `RESULT-DT-sonnet-probe-2026-09-02.md`, the `dt_quote.py` block and the appended 120-turn amendment |
-| `paper/saltbench-v1.tex` section 4.4, the cap caveat | one sentence: the cap cutting an episode that would otherwise have passed is now evidenced directly, not inferred from the shoulder | same |
+| `paper/saltbench-v1.tex` section 4.4, the cap caveat | one sentence: the cap cutting an episode that would otherwise have passed is now evidenced directly, not inferred from the shoulder [2026-11-28: overstated. RESULT-DT-sonnet-probe-2026-09-02.md records two episodes, one cut at 40 calls and a fresh one that passed at call 79 under a cap of 120; that shows a task passing with more calls, not what the cut episode would have done. The sentence is corrected in the next version.] | same |
 | `paper/saltbench-v1.tex` section 5, instrument finding 1 | extended: recording the censored state does not rescue the estimate on its own, because under a verifier an obligation is discharged or it is not, so a partial count is a distance and a zero count is an absent measurement | same |
 | `paper/saltbench-v1.tex` section 2, the fence | the void escape episode is no longer described as belonging to a probe "still in flight"; it points at section 6 | same |
 | `paper/saltbench-v1.tex` section 6 item 3 | the conditional second version-2 population resolved: the scout returned no (5 of 113 tasks are Rust, below the registered threshold of 8 before any screening; 0 of the 5 survived the screen) | `RESULT-DY-deepswe-scout-2026-09-02.md` sections 3, 4 and 5 |
@@ -815,6 +815,14 @@ unassigned DOI in one place and a real one in another.
 ⛔ **THE DOI IS NOT A STRING SUBSTITUTION.** Four of the five sentences say the DOI *will be*
 assigned; after release they must say what it *is*. A find-and-replace on the identifier leaves the
 future tense standing beside the number.
+
+*Added 2026-12-08 by `bench`:* the flip day has passed and no deposition exists (Zenodo's public
+search for "saltbench" on 2026-12-08 returns one record, another repository's). README's data-asset
+sentence and both of PROVENANCE's (sections 3 and 4) now carry a dated "(2026-12-08: not yet
+deposited; this line will carry the DOI when it is)". The paper's sentence now reads "recorded in
+the repository at release", which holds as a plan. This file's lines 120 and 189 are the 2026-09-02
+record and are not edited. When the DOI exists, all five sites still move together, and the dated
+notes go with them.
 
 ### ✅✅ THE ARXIV ID IS LANDED — `arXiv:2609.11076`, 2026-09-10. THE BLOCK BELOW IS DISCHARGED AND IS KEPT AS HISTORY
 **The identifier exists and all three sites carry it.** Verified at the object BEFORE any site moved,

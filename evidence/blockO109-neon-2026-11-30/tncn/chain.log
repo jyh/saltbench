@@ -1,0 +1,9 @@
+2026-12-01T00:42:28Z ncn-chain supervisor blob 53de50b64006 == the export's
+2026-12-01T00:42:28Z ncn-chain START manifest NCN-tripwire.tsv (1 cell(s)) model gemini-4-neon-high export <THE RELEASE EXPORT>-4e76cc3a (4e76cc3a2c68515abe340741e6f17534227fb3a9) pin 1.5.11/62f2102784bb74b7 persist 600s probe_end stop
+2026-12-01T00:42:30Z ncn-chain cell 1: quiet gate rc 0: QUIET: no Claude-lane cell, agy cell/wave or OC wave live (775 processes listed)
+2026-12-01T00:42:30Z ncn-chain cell 1: client 1.5.11/62f2102784bb74b7 OK; firing cells-ncn-luby-neon-salt-r1 (Luby salt-diet) AGY_PHASES=1,2 fresh probe_end stop as tncn-c1
+2026-12-01T01:57:51Z ncn-chain cell 1: supervisor rc=0 END-MARKER: rc=0 2026-12-01T01:57:51Z WAVE-DONE — 1 condition(s) — ledger /Users/jyh/.fleet/executors/gemini.runs/tncn-c1/ledger.tsv
+2026-12-01T01:57:51Z ncn-chain cell 1: client per phase:  1 phase1 62f2102784bb74b7
+ 1 phase2 62f2102784bb74b7
+2026-12-01T01:57:52Z ncn-chain cell 1: probe_end per caps.tsv:  1 stop
+2026-12-01T01:57:52Z ncn-chain END rc=0 CHAIN-DONE (fired 1 of 1)
