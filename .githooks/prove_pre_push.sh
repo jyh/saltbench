@@ -686,6 +686,30 @@ else
   bad "mutation-tag: the bypassed push did not land the tag"
 fi
 
+# ── ARM 23 ── row 298 (the pre-push twin of Scrub's row 280): a push that MERGES the default branch into an older branch. The
+#   first arm scanned remote..local, which then holds the mainline's own commits; a line the mainline carries as accepted residue
+#   (here a private path that reached main past this hook, as residue predating a gate does) refused a clean branch push. What the
+#   push adds is what the branch adds over the default branch. 23b is its control: the next ordinary push keeps the remote tip.
+note "ARM 23  an old branch merges main in; main holds residue        expect 0"
+git -C "$W" checkout -q main
+git -C "$W" checkout -q -b old23
+commit_file feat23.txt "nothing wrong with this line" "old23: the branch's first commit"
+run_push 0 green-23-first origin old23
+git -C "$W" checkout -q main
+commit_file residue23.txt "the record is at $PRIVATE_PATH" "main: a line the mainline carries as residue"
+git -C "$W" push -q --no-verify origin main 2>/dev/null || bad "ARM 23 fixture: main's residue commit did not reach the remote"
+git -C "$W" fetch -q origin
+git -C "$W" checkout -q old23
+git -C "$W" merge -q --no-edit main
+run_push 0 green-23-merge-in origin old23
+expect_out green-23-merge-in "pre-push OK"
+expect_out green-23-merge-in "brought"
+note "ARM 23b the next ordinary push on that branch (control)        expect 0"
+commit_file feat23b.txt "another clean line" "old23: one more commit"
+run_push 0 green-23b-next origin old23
+expect_out green-23b-next "delta against the remote tip"
+git -C "$W" checkout -q main
+
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
   || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
