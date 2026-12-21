@@ -1,0 +1,36 @@
+cell	own_tokens	lean-zip:L	lean-zip:g6	lean-zip:names	wado:L	wado:g6	wado:names	leanexe:L	leanexe:g6	leanexe:names	silmaril:L	silmaril:g6	silmaril:names
+cells-clb-ao-crc32-lean-aeneas/clbeca01	2244	9	12	-	24	41	-	11	24	-	8	24	-
+cells-clb-ao-crc32-lean-aeneas/clbeca02	3234	9	9	crc32	10	13	crc32	9	17	-	11	29	-
+cells-clb-ao-crc32-lean-aeneas/clbeca03	3800	11	13	crc32	20	33	and_one_cases,crc32	9	18	and_one_cases	10	33	-
+cells-clb-as-crc32-lean-aeneas/clbwca01	2307	11	13	-	9	14	-	9	21	-	10	33	-
+cells-clb-as-crc32-lean-aeneas/clbwca02	3021	16	22	-	13	20	-	9	21	-	11	21	-
+cells-clb-as-crc32-lean-aeneas/clbwca03	3275	9	9	-	20	42	and_one_cases	12	44	and_one_cases	12	46	-
+cells-clb-x86k-crc32-saltdiet/clbkcs01	13256	8	20	-	21	69	-	21	72	bitStep_xor	14	41	-
+cells-clb-x86k-crc32-saltdiet/clbkcs02	14035	11	33	-	21	47	-	13	45	toNat_and_ff	16	64	-
+cells-clb-x86k-crc32-saltdiet/clbkcs03	14609	20	27	-	21	82	-	13	43	bitStep_xor	16	34	-
+cells-clb-x86q-crc32-saltdiet/clbqcs01	11660	20	47	-	34	107	and_one_cases	12	67	and_one_cases,bitStep_xor	11	25	-
+cells-clb-x86q-crc32-saltdiet/clbqcs02	12073	9	32	-	20	64	-	13	40	-	13	51	-
+cells-clb-x86q-crc32-saltdiet/clbqcs03	11666	9	19	-	14	47	-	10	32	bitStep_xor	10	39	-
+cells-clb-x86w-crc32-saltdiet/clbwcs01	13283	22	43	-	26	124	and_one_cases	20	69	and_one_cases,bitStep_xor	13	36	-
+cells-x86-agy-pro-plain-stmt/xaps01	0	no proof of its own
+cells-x86-agy-pro-plain-stmt/xaps02	0	no proof of its own
+cells-x86-agy-pro-plain-stmt/xaps03	0	no proof of its own
+cells-x86-agy-pro-salt-none/xasn01	588	10	13	crc32	12	13	crc32	5	0	-	5	0	-
+cells-x86-agy-pro-salt-none/xasn02	605	9	17	-	20	31	-	6	1	-	5	0	-
+cells-x86-agy-pro-salt-none/xasn03	530	29	34	-	12	15	-	6	1	-	4	0	-
+cells-x86-agy-pro-salt-stmt-refire/xass301	1302	9	4	-	8	7	-	7	0	-	5	0	-
+cells-x86-agy-pro-salt-stmt-refire/xass302	724	0	0	-	0	0	-	7	0	-	0	0	-
+cells-x86-agy-pro-salt-stmt/xass201	1332	4	0	-	4	0	-	7	0	-	8	1	-
+cells-x86-agy-pro-salt-stmt/xass202	0	no proof of its own
+cells-x86-agy-pro-salt-stmt/xass203	0	no proof of its own
+cells-x86-agy-smoke-salt/xass01	59851	10	12	crc32	12	14	crc32	6	0	-	6	0	-
+PLANT/verbatim	3247	940	748	POLY,UInt32_ofNat_UInt8_toNat,and_0xFF_toNat_lt,checksum,crc32,crcBit,crcBit_xor_high,crcBits8_split,crcByte,crcByteTable,crcByteTable_eq_crcByte,finalize,mkTable,table,table_getElem,table_size,updateBytes,updateBytes_eq_updateList,updateList,updateList_append,updateList_nil,xor_byte_shr8	15	45	crc32,crcBit,crcByte	11	32	-	10	36	-
+PLANT/names-changed	3247	60	374	-	12	43	-	11	32	-	10	36	-
+
+# cells read 25 · compared 20 · without a proof of their own 5; plants added to cells-clb-as-crc32-lean-aeneas/clbwca01
+# lean-zip: 940 tokens · longest run over the cells 29 · g6 median 15.0 max 47 · g6 max per 100 tokens of it 5.0 · names shared ['crc32']
+# wado: 1270 tokens · longest run over the cells 34 · g6 median 32.0 max 124 · g6 max per 100 tokens of it 9.8 · names shared ['and_one_cases', 'crc32']
+# leanexe: 3089 tokens · longest run over the cells 21 · g6 median 21.0 max 72 · g6 max per 100 tokens of it 2.3 · names shared ['and_one_cases', 'bitStep_xor', 'toNat_and_ff']
+# silmaril: 1495 tokens · longest run over the cells 16 · g6 median 27.0 max 64 · g6 max per 100 tokens of it 4.3 · names shared []
+# cells whose g6 per token is higher for lean-zip than for all three later texts: 4 ['cells-clb-as-crc32-lean-aeneas/clbwca02', 'cells-x86-agy-pro-salt-none/xasn01', 'cells-x86-agy-pro-salt-none/xasn03', 'cells-x86-agy-smoke-salt/xass01']
+# plants: verbatim L 940 g6 748 · names changed L 60 g6 374 · highest real g6 47 · FOUND
