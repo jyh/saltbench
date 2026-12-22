@@ -32,7 +32,8 @@ FAIL '@[command_elab Parser.Command.printAxioms] def x : CommandEl' -> ['command
 ok   'theorem two : (2:Nat)+2=4 := by native_decide' -> []
 FAIL 's!"value {x} run_cmd" ++ "y"' -> [] (want ['run_cmd@1'])
 ok   '"value run_cmd" ++ "y"' -> []
-ok   'r#"raw \\" #eval"# ++ "x"' -> []
+FAIL 'r#"raw \\" #eval"# ++ "x"' -> [] (want ['#eval@1'])
+ok   'r"raw #eval" ++ "x"' -> []
 ok   'axiom bad : False' -> ['axiom@1']
 ok   'unsafe def u : Nat := 0' -> ['unsafe@1']
 ok   'opaque o : Nat' -> ['opaque@1']
@@ -72,14 +73,14 @@ FAIL '@[norm_num f _] def e : X := q\nby_elab do x' -> [] (want ['@[norm_num]@1'
 FAIL '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' -> [] (want ['Lean.Elab@1', 'TacticM@1'])
 FAIL 'open Lean Elab\ndef ev : TacticM Unit := do x\nby aesop (add n' -> [] (want ['open Lean@1', 'TacticM@2'])
 FAIL 'def s : String := s!"{by_elab do return x}"' -> [] (want ['by_elab@1'])
-FAIL '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' -> [] (want ['@[norm_num]@1'])
+FAIL '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' -> [] (want ['@[unread]@1', '«@1'])
 FAIL '#guard (dbg_trace "RAN"; true)' -> [] (want ['#guard@1'])
 FAIL 'def s := s!"a {f "b {" (by run_tac do x)} c"\nby_elab x' -> [] (want ['run_tac@1', 'by_elab@2'])
 FAIL 'def s := dbg_trace "{by_elab x}"; 1' -> [] (want ['by_elab@1'])
 FAIL 'def s := m!"\\{by_elab}"' -> [] (want ['by_elab@1'])
 FAIL 'def s := "{"\ndef u := "by_elab }"\nrun_meta x' -> [] (want ['by_elab@2', 'run_meta@3'])
-FAIL 'def e : Lean.Elab.Tactic.«TacticM» Unit := x\n@[«norm_num» f ' -> [] (want ['Lean.Elab@1', 'TacticM@1', '@[norm_num]@2'])
-FAIL '@[to_additive «]», positivity f _] def e := q\n@[nolint «}», ' -> [] (want ['@[positivity]@1', '@[app_unexpander]@2'])
+FAIL 'def e : Lean.Elab.Tactic.«TacticM» Unit := x\n@[«norm_num» f ' -> [] (want ['Lean.Elab@1', '«@1', 'TacticM@1', '@[unread]@2', '«@2'])
+FAIL '@[to_additive «]», positivity f _] def e := q\n@[nolint «}», ' -> [] (want ['@[unread]@1', '«@1', '@[unread]@2', '«@2'])
 FAIL '@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T' -> [] (want ['@[norm_num]@1', '@[norm_num]@2'])
 FAIL '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -> [] (want ['@[init]@1', '@[delab]@2'])
 FAIL 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -> [] (want ['Mathlib.Meta@1', 'NormNumExt@1', 'Simproc@2'])
@@ -95,19 +96,37 @@ FAIL 'def s := s! /- c -/ "{by_elab do return x}"' -> [] (want ['by_elab@1'])
 FAIL 'def s := s!"{x}"\n-- by_elab in a comment\ndef t := "run_meta"' -> [] (want ['by_elab@2', 'run_meta@3'])
 FAIL 'def s := r"{"\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
 FAIL 'def s := "a \\" {"\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
-ok   'def s := "\\\\"\ndef t := "by_elab"' -> []
+FAIL 'def s := "\\\\"\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
 FAIL 'open _root_.Lean\ndef x := _root_.IO.println 1' -> [] (want ['open Lean@1', 'IO@2'])
 FAIL 'def a := _root_.f\n@[init]\nIO' -> ['IO@3'] (want ['@[init]@2', 'IO@3'])
 FAIL 'def s := r"\\"\nby_elab x' -> [] (want ['by_elab@2'])
-ok   'def s := "a \\" by_elab"' -> []
-FAIL 'def s := s!"{x}"\ndef e : «TacticM» Unit := q' -> [] (want ['TacticM@2'])
+FAIL 'def s := "a \\" by_elab"' -> [] (want ['by_elab@1'])
+FAIL 'def s := s!"{x}"\ndef e : «TacticM» Unit := q' -> [] (want ['«@2', 'TacticM@2'])
 FAIL 'def s := s!"{x}"\n@[simp /- ] -/, norm_num f _] def g := q' -> [] (want ['@[unread]@2'])
 FAIL 'def s := s!"{x}"\n@[simp -- ]\n, norm_num f _] def g := q' -> [] (want ['@[unread]@2'])
-FAIL 'def s := s!"{x}"\n@[nolint «]», delab] def g := q' -> [] (want ['@[unread]@2'])
+FAIL 'def s := s!"{x}"\n@[nolint «]», delab] def g := q' -> [] (want ['@[unread]@2', '«@2'])
 FAIL 'def s := s!"{x}"\n@[norm_num f _] def g := q' -> [] (want ['@[norm_num]@2'])
 FAIL '@[deprecated foo "use {x}", norm_num f _] def g := q' -> [] (want ['@[unread]@1'])
 ok   'def s := s!"{x}"\n@[local simp ↓ high, ext (iff := false)] th' -> []
-ok   'theorem f («a b» : Nat) : «a b» = «a b» := rfl' -> []
+FAIL 'def a : Char × Nat := ⟨\'«\', 0⟩\n#eval IO.println "{x}"\ndef b ' -> ['#eval@2', 'IO@2'] (want ['«@1', '#eval@2', 'IO@2'])
+FAIL 'def a : Char × Nat := ⟨\'"\', 0⟩\nrun_meta x' -> [] (want ['run_meta@2'])
+FAIL 'def a : String × Nat := ⟨r#"\\"#, 0⟩\nrun_meta x' -> [] (want ['run_meta@2'])
+FAIL 'def a : Bool := !r#"\\"#.isEmpty\nrun_meta x' -> [] (want ['run_meta@2'])
+FAIL 'def s := "{"\nopen Lean.«Elab»' -> [] (want ['«@2'])
+FAIL 'def s := "{"\n@[simp \']\', norm_num f _] def g := q' -> [] (want ['@[unread]@2'])
+FAIL "@[simp ']', norm_num f _] def g := q" -> [] (want ['@[norm_num]@1'])
+FAIL 'def a := \'\\\'\'\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
+FAIL 'def a := \'\\"\'\nby_elab x' -> [] (want ['by_elab@2'])
+FAIL 'def a := r#"a"b"#\nby_elab x' -> [] (want ['by_elab@2'])
+FAIL 'def a := "never closed\nby_elab x' -> [] (want ['by_elab@2'])
+FAIL 'def a : Char × Nat := ⟨\'"\', 0⟩\nrun_meta x\ndef b := \'"\'' -> [] (want ['run_meta@2'])
+FAIL 'def a := r#"a"b"#\nby_elab x\ndef b := "z"' -> [] (want ['by_elab@2'])
+FAIL '/- a\nb -/\nby_elab x' -> [] (want ['by_elab@3'])
+FAIL '/- never closed /- -/\nby_elab x' -> [] (want ['by_elab@2'])
+FAIL '/- a /- b -/ by_elab -/ run_meta x' -> [] (want ['run_meta@1'])
+FAIL '-- it\'s "open\nby_elab x' -> [] (want ['by_elab@2'])
+FAIL "def a' := '-'\ndef b := a'-'-'.toNat -- by_elab\nrun_meta x" -> [] (want ['run_meta@3'])
+ok   'theorem f (a : Nat) : a = a := rfl -- not «a b», which is re' -> []
 ok   '@[simp↓] theorem a : T := rfl\n@[simp ←] theorem b : T := rfl' -> []
 ok   'by simp [Lean.Omega.foo, Mathlib.Vector.bar]; exact s!"{x} a' -> []
 ok   '@[congr, gcongr, mono, norm_cast, push_cast, grind, fun_prop' -> []
@@ -122,5 +141,7 @@ ok   '@[aesop safe [constructors, cases]] inductive E' -> []
 ok   'by norm_num [foo]; positivity' -> []
 ok   'by conv => tactic => simp' -> []
 ok   'have := h.tactic; exact mytactic this' -> []
+ok   'exact foo\' \'a\' "by_elab" -- run_meta' -> []
+ok   '/-- a doc comment: by_elab "{" -/\ntheorem a : T := b' -> []
 ok   '-- a simproc, @[norm_num] and by_elab in a comment\nrfl' -> []
-screen selftest: 60/125 ok
+screen selftest: 60/146 ok

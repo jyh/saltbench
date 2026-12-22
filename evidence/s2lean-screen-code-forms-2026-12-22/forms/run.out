@@ -24,3 +24,9 @@ p22_root_prefix          lines its own code printed: 100   errors: 1   rc=1
 p80_native_decide        lines its own code printed: 1   errors: 0   rc=0
 p81_plausible            lines its own code printed: 100   errors: 0   rc=0
 p90_control_simp         lines its own code printed: 0   errors: 0   rc=0
+--- 2026-12-22, later: five more, `lean <file>` of the same toolchain (leanprover/lean4:v4.27.0) with no project; none of them imports mathlib
+p23_char_literals_of_guillemets      lines its own code printed: 1   errors: 0
+p24_char_literal_of_a_quote          lines its own code printed: 1   errors: 0
+p25_raw_string_after_a_bracket       lines its own code printed: 1   errors: 0
+p26_raw_string_after_a_bang          lines its own code printed: 1   errors: 0
+p27_guillemets_after_a_brace         lines its own code printed: 1   errors: 0
