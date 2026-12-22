@@ -1,0 +1,17 @@
+LANE: AGY · streams read: 84 · glob: the matrix cells of record of this block
+
+ARM        CLASS        SEEN     DONE   FAILED ERRSTATE      HAZARD        MIX
+plain      git           654      327      277        0       84.7%      29.4%
+plain      python3        48       24       24        0      100.0%       2.2%
+plain      other        1520      756      466        4       61.6%      68.4%
+salt-diet  git          1427      713      692        0       97.1%      17.8%
+salt-diet  python3      1127      563      559        0       99.3%      14.0%
+salt-diet  other        5480     2735      848        4       31.0%      68.2%
+
+⚠️  HAZARD is failures/DONE WITHIN the class — a class-local rate, so it cannot be inflated by
+   an arm merely running more commands. MIX is the class's share of that arm's invocations.
+⚠️  ERRSTATE counts invocations the METER CANNOT SEE AT ALL (state=ERROR, no output): they are
+   in neither its numerator nor its denominator. Reported, never folded in.
+⚠️  A HAZARD MARKED `!` IS BELOW n=20 AND IS AN ANECDOTE, NOT A RATE — read its DONE column.
+⛔ THIS FILE DECLARES NO ARM EFFECT. Two rates differing is not an effect; the reading is the
+   lead's, and the confounds NR names are not discharged by this census.

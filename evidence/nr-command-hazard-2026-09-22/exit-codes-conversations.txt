@@ -1,0 +1,12 @@
+== plain: cells 135, conversations 137, cells without one 0, unreadable lines 0
+   every command result: code 0 2908 · nonzero 298 · no code 12
+   carries the line, from python3                      code 0  1093 · nonzero  159 · no code   12
+   carries the line, from git                          code 0   835 · nonzero   12 · no code    0
+   carries the line, from git+python3                  code 0    22 · nonzero    3 · no code    0
+== salt-diet: cells 137, conversations 380, cells without one 0, unreadable lines 0
+   every command result: code 0 10826 · nonzero 4360 · no code 69
+   carries the line, from python3                      code 0  2833 · nonzero 1254 · no code   66
+   carries the line, from git                          code 0  1607 · nonzero  118 · no code    0
+   carries the line, from git+python3                  code 0   960 · nonzero   97 · no code    2
+   carries the line, from size                         code 0     0 · nonzero    2 · no code    0
+   carries the line, from python3+thon3                code 0     0 · nonzero    0 · no code    1
