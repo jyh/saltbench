@@ -72,9 +72,9 @@ def _identity(header_line: str) -> str:
 
 
 def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
-    """A TAG whose commit origin already has adds no commit to scan; what it adds
-    is the TAG OBJECT, and that carries a message and a tagger line nobody has
-    scanned. Walk the chain (a tag may point at a tag), scan each object's raw
+    """EVERY pushed tag object is read, whether or not origin has its commit: the
+    hook's range arms read commits, and the object carries a name, a message and a
+    tagger line of its own that no commit holds. Walk the chain (a tag may point at a tag), scan each object's raw
     text with the trailer, private-paths and infra-names patterns and its message
     with the subject gate, and name every object scanned. Anything that is not an
     annotated tag, or a chain that does not end at a commit, is 'could not look'.
