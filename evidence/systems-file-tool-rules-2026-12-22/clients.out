@@ -1,0 +1,6 @@
+  773  client agy: fence.json without a Read rule
+  403  client agy: no fence.json
+  841  client claude: fence.json without a Read rule
+    2  client none on record: fence.json with Read rules
+   26  client none on record: fence.json without a Read rule
+    8  client none on record: no fence.json

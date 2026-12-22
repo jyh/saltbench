@@ -429,17 +429,21 @@ THE WRONG OBJECT.** Twelve is a reassuring number. It was twelve samples of one 
 in the other one. **A large n over the wrong object reads exactly like diligence.**
 
 ---
-# ADDENDUM 6 (2026-12-22): §S1's fence was one of two; the other cells have no Read rule, and a hook judges their Read calls
+# ADDENDUM 6 (2026-12-22): §S1's fence was of a kind that two cells have; the others have no Read rule, and a hook judges their Read calls
 §S1 says of `permissions.deny`: "338 entries — Read()/Edit()/Grep() per path, plus WebFetch, WebSearch". That is true of the fence that was read, and not of the cells in general.
 
-- **Every cell was asked** (`evidence/systems-file-tool-rules-2026-12-22/rules.out`): of 1,642 cells with a `fence.json`, 1,640 have rules for Edit, Grep, WebFetch and WebSearch and **none for Read**. Two have Read rules, `1062c631` and `d64c7ea2`,
-  and each has 338 entries: 112 paths, three tools, and the two for the web. §S1 read one of these two.
-- **The forty cells of the cost result** (`RESULT-matrix-opus-1-2026-09-08.md`, `RESULT-n3-topup-2026-09-09.md`) are all of the common kind: Edit and Grep, no Read. `AMENDMENT-S2-agent-fence-2026-12-22.md` says that the systems lane took its Read rules out on
+- **Every cell that stands in a root named `cells*` was asked** (`evidence/systems-file-tool-rules-2026-12-22/rules.out`): of 1,642 with a `fence.json`, 1,640 have rules for Edit, Grep, WebFetch and WebSearch and **none for Read**. 841 of the 1,642 are on record as
+  this client's, 773 as the other vendor's, and 28 have no client on record (`clients.out`). Two of the 28 have Read rules, `1062c631` and `d64c7ea2`, and each has 338 entries: 112 paths, three tools, and the two for the web. §S1 read a fence of that kind and does not say which.
+- **The forty cells of the cost result** (`RESULT-matrix-opus-1-2026-09-08.md`, `RESULT-n3-topup-2026-09-09.md`, its reading B) are all of the common kind: Edit and Grep, no Read. `AMENDMENT-S2-agent-fence-2026-12-22.md` says that the systems lane took its Read rules out on
   2026-09-05, and why.
-- **A Read call was judged all the same, by a hook.** The client calls it before each use of Read, Edit, Write, MultiEdit, NotebookEdit, Glob and Grep. It resolves the path, links included, and refuses one that is not in the cell's own working folder or its scratch
-  folder; Read, Glob and Grep may look into the folders of the toolchain too. A write to the harness's own files inside the cell is refused, and so is a call that the hook cannot read. Its self-test passes, 27 arms, on the copy that those cells ran (`hook-selftest.out`).
-- **It ran in every cell of the cost result that made a model call:** 36 of the forty stand in its log, with 278 Read calls allowed and 8 calls refused (`hook_log.out`). The other four are the four VOIDs of the matrix, which made none.
-- **Limits.** The log was read for these forty cells only. The hook is registered in the settings of the account that runs a cell and not in the cell's `fence.json`, so the count of `fence.json` files says nothing about it. The cells of the other vendor's client have the file as well, and
-  that client does not read it.
+- **A Read call was judged all the same, by a hook.** The client calls it before it carries out Read, Edit, Write, MultiEdit, NotebookEdit, Glob or Grep. It resolves the path, links included, and refuses one that is not in the cell's own working folder or its scratch
+  folder; Read, Glob and Grep may look into the folders of the toolchain too. A write to the harness's own files inside the cell is refused, and so is a call that the hook cannot read. Its self-test passes, 27 arms, on the copy that those cells ran (`hook-selftest.out`). The script
+  itself is not in this repository.
+- **It ran in every one of the forty that made a model call:** 36 stand in its log, with 278 Read calls allowed and 8 calls refused (`hook_log.out`). The other four are the four VOIDs of the matrix, which made none.
+  Reading A of that result counts three cells more, from the first root: no Read rule either, and that root's log has all three, with 28 Read calls allowed and one refused.
+- **No call of these cells took effect without it** (`calls.out`). The transcripts of the forty hold 1,792 calls of a file tool, and each was matched with the log by cell, tool, path and time. 1,758 took effect, each with a line that allows it. The hook refused 8, each with its line. The client refused 26 by
+  itself, 16 of them by a rule of `permissions.deny`, before the hook was asked. No line of the log is left over. The three cells of reading A: 138 calls, 137 took effect with their lines, one refused.
+- **Limits.** The log was read for these 43 cells only. The hook is registered in the settings of the account that runs a cell and not in the cell's `fence.json`, so the count of `fence.json` files says nothing about it. Those settings have moved on since; the log is the evidence that the hook ran. Of the 1,176
+  cells of the other vendor's client, 773 have the file as well, and that client does not read it (not measured here).
 
-No verdict and no number of a result turns on this.
+No verdict and no number of a result turns on this. The matching of calls with the log, the count of clients and four corrections of a first draft are the first reader's.
