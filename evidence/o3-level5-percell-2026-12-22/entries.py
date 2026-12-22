@@ -28,5 +28,5 @@ for lab in ("descriptive-v2-O57", "cost-v3", "correctness-v3"):
         for i, (a, b, c) in enumerate(zip(rec or [], mid or [], fin or [])):
             if a != c or a != b:
                 n += by2 and b != c
-                print("  %-26s %-24s %-12s col%d  record %-14s less3 %-14s less5 %-14s %s" % (k + (i + 1, a, b, c, "<-- the two" if b != c else "")))
+                print("  %-26s %-24s %-12s col%d  record %-14s less3 %-14s less5 %-14s %s" % (k + (i + 1, a, b, c, "<-- the two" if by2 and b != c else "")))
 print("entries the two move:", n)

@@ -23,8 +23,9 @@ the missing verdicts and counts the signs again.
 - **FreeList: `−` stays `−`.** The record says 0 of 3 for salt-diet, so whichever cell leaves, 0 of 2 remain, against plain's
   1 of 3. The re-cut of 2026-11-25 prints no sign here.
 
-⛔ **The new `−` is made by the removal, on one cell.** One of two passed where two of three did. It is a count under the
-registered rule, over two and three cells, with no test. It says nothing about whether the method makes code more or less correct.
+⛔ **Both signs turn on that one cell.** With the web-served cell the row is `=` (2 of 3 against 2 of 3); without it, `−` (1 of 2 against
+2 of 3). Each is a count under the registered rule, over two or three cells, with no test. Neither says whether the method makes code
+more or less correct.
 
 ## Where the verdicts come from
 
@@ -34,8 +35,10 @@ have not changed since 2026-09-04, before the cells ran. No cell was written to.
 
 **Control:** the record prints one count per condition, and for Paxos the three test counts as well. The re-score gives the
 same: FreeList plain 1 of 3 and salt-diet 0 of 3 (`RESULT-gemini-flash-level5-2026-09-15.md`, §A2); Paxos plain 2 of 3 with
-17/17, 17/17, 16/17, and salt-diet 2 of 3 with 17/17, 17/17, 16/17 (§C1). `signs.py` refuses when a condition's verdicts do not
-add up to its count of record. Its first block reproduces the counts of record.
+17/17, 17/17, 16/17, and salt-diet 2 of 3 with 17/17, 17/17, 16/17 (§C1). `signs.py` checks
+the whole table, both arms, before it uses it: a verdict must agree with its own test count and exit code, a cell must stand once and in its
+own condition, and each condition must add up to its count of record. `faults.py` plants thirteen faults and each is refused
+(`faults.out`; the first cut of `signs.py` let twelve of them through, which a first reader of this page found). The first block of `signs.out` reproduces the counts of record.
 
 ## Files
 
@@ -43,9 +46,11 @@ add up to its count of record. Its first block reproduces the counts of record.
 python3 -I evidence/o3-level5-percell-2026-12-22/signs.py               # signs.out
 python3 -I evidence/o3-level5-percell-2026-12-22/signs.py --no-percell  # signs-no-percell.out: the tracked record alone
 python3 -I evidence/o3-level5-percell-2026-12-22/entries.py .           # entries.out
+python3 -I evidence/o3-level5-percell-2026-12-22/faults.py              # faults.out
 ```
 
-- `signs-no-percell.out` shows what the record alone allows: FreeList is `−` either way, Paxos is `+` or `−`.
+- `signs-no-percell.out` shows what the two counts alone allow: FreeList is `−` either way, Paxos is `+` or `−`. The level-5 result says more in
+  words: `l5psra202`'s "PASS stands as a floor" (§C4, item 2), which is the verdict `percell.tsv` gives it.
 - `entries.out` lists every entry of the token, cost, wall and correctness tables that moves, from the tracked `*-moved.txt`
   files: of record, less the 3, less all 5. The two content cells move 23 entries. For the correctness rows it prints what the
   re-cuts print, so `unmeasured` and `—` stand there for the two conditions above.
@@ -54,5 +59,6 @@ python3 -I evidence/o3-level5-percell-2026-12-22/entries.py .           # entrie
 
 - The registered rule (REGISTRATION-correctness-tables-v3, ADDENDUM 3, rule d) reads a condition recorded by count whole or not
   at all. This page adds verdicts by cell beside that rule. It does not change the instrument, its map or its output.
+- Two whole rows exchanged inside one condition would pass every check of `signs.py`; for the web-served cell the sentence above fixes the verdict.
 - A suite's pass is bounded by the suite. The suites are withheld, so the page names no test.
 - The other 50 cells that named another record's path stay in every comparison, labelled (census ADDENDUM 52).

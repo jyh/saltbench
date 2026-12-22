@@ -950,5 +950,5 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 level 5 recorded them by a count. Their cells were scored again from copies, and the counts of record came back. By cell, the greenfield
 signs are **9** `−` and 2 `+` without the three web-served cells, and the same without all five. The brownfield `−` stay 5. The tables of
 record print 8, 2 and 5. Flash × Paxos × greenfield, `=` of record, becomes `−`: the web-served cell was one of salt-diet's two passes, so 1 of 2
-stands against plain's 2 of 3. Flash × FreeList × greenfield stays `−`: 0 of 2 against 1 of 3. The new `−` is made by taking one cell out. No test, and
+stands against plain's 2 of 3. Flash × FreeList × greenfield stays `−`: 0 of 2 against 1 of 3. Both signs of the Paxos row turn on that one cell. No test, and
 nothing here says whether the method makes code more or less correct. Source: `evidence/o3-level5-percell-2026-12-22/`.
