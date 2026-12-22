@@ -2,7 +2,7 @@
 import importlib.util,random,sys,collections
 def load(p,n): sp=importlib.util.spec_from_file_location(n,p); m=importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
 A,B=load(sys.argv[1],'a'),load(sys.argv[2],'b'); R=random.Random(int(sys.argv[3])); N=int(sys.argv[4])
-F=['(','--','/-','-/','@[',']','open','open ',' open ','xopen ','1open ',"'open ",'namespace ','xnamespace ','namespace','config',':=','{','}',' a := 1',',','prefix',' ',' ','\n','\n','aesop ','add','.','set_option ','.a','«',"'",'"','1','Lean','Lean','Aesop','Mathlib','Lean.X','e5','macro',')','_root_.','#eval','x','x ','Elab','TacticM','RuleTac','true','_','!','\t','oracle','discharger','α','\r\n']
+F=['(','--','/-','-/','@[',']','open','open ',' open ','xopen ','1open ',"'open ",'namespace ','xnamespace ','namespace','config',':=','{','}',' a := 1',',','prefix',' ',' ','\n','\n','aesop ','add','.','set_option ','.a','«',"'",'"','1','Lean','Lean','Aesop','Mathlib','Lean.X','e5','macro',')','_root_.','#eval','x','x ','Elab','TacticM','RuleTac','true','_','!','\t','oracle','discharger','α','\r\n','\u2118','Foo\u2118 ','\u2192','open\u2118 ']
 C=collections.Counter()
 for _ in range(N):
     t=''.join(R.choice(F) for _ in range(R.randint(2,18))); a,b=collections.Counter(A.screen_text(t)),collections.Counter(B.screen_text(t))

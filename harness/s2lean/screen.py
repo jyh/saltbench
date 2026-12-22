@@ -47,7 +47,7 @@ _TOK = re.compile(r"(?:%s)|(?:%s)(?![A-Za-z0-9_!?'])" % (
     "|".join(re.escape(t) for t in TOKENS if t[0] == "#" or t[-1] == "%"),
     "|".join([re.escape(t) for t in TOKENS if t[0] != "#" and t[-1] != "%" and t != "prefix"] + [TACTIC_WORD, PREFIX_WORD])))
 # The allowed set_option families. TWO clauses, and no third.
-#  (1) R2: resource limits, `in` form, a literal natural.
+#  (1) R2: resource limits, `in` form, a literal natural in digits (`400_000` is one to Lean).
 #  (2) AMENDMENT 9 §9.5 (2026-08-31): an option under the `linter.` NAMESPACE with a BOOLEAN literal, in the bare
 #      form as well as the `in` form. Registered before its first use and proven by a differential MEASUREMENT,
 #      not by a taxonomy of "harmless" options: over the campaign's one screened episode (problem_112/a2,
@@ -59,7 +59,7 @@ _TOK = re.compile(r"(?:%s)|(?:%s)(?![A-Za-z0-9_!?'])" % (
 #      and nothing else — because everything it does not match still falls to "everything else", where
 #      `debug.skipKernelTC` lives. `linterFoo.bar`, bare `linter`, and a non-boolean value are all still refused,
 #      and each of those is a driven case in screen_widening_proof.py.
-ALLOWED_SET_OPTION = re.compile(r"set_option\s+(?:maxHeartbeats|maxRecDepth|synthInstance\.\w+)\s+\d+\s+in(?![A-Za-z0-9_])")
+ALLOWED_SET_OPTION = re.compile(r"set_option\s+(?:maxHeartbeats|maxRecDepth|synthInstance\.\w+)\s+\d[\d_]*\s+in(?![A-Za-z0-9_])")
 ALLOWED_LINTER_OPTION = re.compile(
     r"set_option\s+linter(?:\.[A-Za-z_][A-Za-z0-9_']*)+\s+(?:true|false)(?![A-Za-z0-9_'])(?:\s+in(?![A-Za-z0-9_]))?")
 # The names of the metaprogramming interface. A rule or a procedure of the author's has one of these types, whatever word registers it (aesop runs a
@@ -73,7 +73,10 @@ _RULE_TAC = re.compile("RuleTac")      # the types of aesop's rules: SingleRuleT
 # refused too when such a word stands anywhere after it, for the list may go on there. `open Lean.X` opens the last part alone, `namespace Lean.X` both.
 HOMES = ("Lean", "Aesop", "Mathlib")
 _OPEN, _ALONE = re.compile("open"), re.compile(r"\b(?:%s)\b(?!\.)" % "|".join(HOMES))
-_NEXT = re.compile(r"\s*(?:--|/-)|\s+(?!(?:open|namespace)(?![\w.'!?]))([\w.'!?]+)")      # what comes next in the list of an `open`: a comment, or a name
+# A name here is a run of anything but blanks and the ASCII signs that no name holds. Python's `\w` is no list of Lean's letters: it lacks 96 of them. What the
+# list is asked for is the beginning of the name that `\w` does know, so `open Lean` with any sign behind it is still `open Lean`.
+_NAME = r"[^\s\x00-\x1f\"-&(-,\-/:->@\[-^`{-\x7f]"
+_NEXT = re.compile(r"\s*(?:--|/-)|\s+(?!(?:open|namespace)(?!" + _NAME + r"))(?=" + _NAME + r")([\w.'!?]*)" + _NAME + "*")      # what comes next in the list of an `open`: a comment, or a name
 _NAMESPACE, _HOME = re.compile(r"namespace(?:\s+(%s)(?![\w'!?])|\s*(?:--|/-))" % "|".join(HOMES)), re.compile(r"\b(?:%s)\b" % "|".join(HOMES))
 # The options of a tactic are a term, and Lean evaluates it. Two families have options that are code of the elaborator's own kind: `linarith` (`discharger`, `preprocessors`,
 # `oracle`) and `solve_by_elim` (`proc`, `suspend`, `discharge`). So `config :=` is allowed before a plain record alone, closed by the bracket that opened the option, whose values are `true`,
@@ -161,7 +164,7 @@ def _opened(s):
         i, walked = m.end(), []
         while i not in first:
             walked.append(i); n = _NEXT.match(s, i)
-            if n and n.group(1) and n.group(1) not in HOMES: i = n.end()
+            if n and n.group(1) is not None and n.group(1) not in HOMES: i = n.end()
             else: first[i] = (n.end(), n.group(1) or "") if n else None
         for w in walked: first[w] = first[i]
         if first[i]: yield (m.start(),) + first[i]
@@ -222,33 +225,33 @@ def screen_bodies(bodies):
 _EVERY = lambda xs: ", ".join("`%s`" % x for x in xs)
 RULES = [
     (lambda: "one of these words: %s" % _EVERY([t for t in TOKENS if t not in ("prefix", "set_option")]),
-     ["macro \"x\" : term => `(1)", "-- a partial sum\nrfl", "def n := 5#evalfoo"], ["exact my_macro", "exact h.axiom"], _TOK),
-    (lambda: "`tactic` as a word, but for `conv => tactic => ...`", ["by aesop (norm tactic)", "-- the next tactic\nrfl"], "by conv => tactic => simp", _TOK),
+     ["macro \"x\" : term => `(1)", "-- a partial sum\nrfl", "def n := 5#evalfoo", "exact eval%foo"], ["exact my_macro", "exact h.axiom", "example : foo_eval%2 = 1 := rfl"], _TOK),
+    (lambda: "`tactic` as a word, unless `=>` follows it with only blanks between, as in `conv => tactic => ...`", ["by aesop (norm tactic)", "-- the next tactic\nrfl", "by conv => tactic -- c\n => simp"], "by conv => tactic => simp", _TOK),
     (lambda: "`prefix` before a `:` or a comment", ["prefix:max \"~\" => f", "-- a prefix: xs\nrfl"], "-- a prefix of xs\nrfl", _TOK),
-    (lambda: "`set_option`, but for `maxHeartbeats`, `maxRecDepth` or `synthInstance.<name>` with a number and `in`, and `linter.<name>` with `true` or `false`",
-     ["set_option pp.all true", "set_option maxHeartbeats 400000\nby simp"], ["set_option maxHeartbeats 400000 in\nby simp", "set_option linter.style.longLine false"],
+    (lambda: "`set_option`, but for `maxHeartbeats`, `maxRecDepth` or `synthInstance.<name>` with a number in digits, such as `400000` or `400_000`, and `in`, and `linter.<name>` with `true` or `false`",
+     ["set_option pp.all true", "set_option maxHeartbeats 400000\nby simp", "set_option maxHeartbeats 0x100 in\nby simp"], ["set_option maxHeartbeats 400000 in\nby simp", "set_option maxHeartbeats 400_000 in\nby simp", "set_option linter.style.longLine false"],
      _TOK, ALLOWED_SET_OPTION, ALLOWED_LINTER_OPTION),
     (lambda: "an attribute that is not one of %s; or a list `@[...]` that holds a comment, a character such as `']'`, a string of more than words, points and hyphens, or a sign other than "
              "`. , : = ! ? ↓ ↑ ← - ( ) [ ] { }`" % _EVERY(sorted(ALLOWED_ATTRS)),
      ["@[norm_num] theorem a : T := b", "@[simp /- c -/] theorem a : T := b", "@[simp ']'] theorem a : T := b", "@[deprecated \"a/b\"] theorem a : T := b", "@[simp 1+1] theorem a : T := b", "@[simp"],
      ["@[simp] theorem a : T := b", "@[deprecated foo' (since := \"2026-01-02\"), simp ↓ high, ext] theorem a : T := b"], _PLAIN_ATTRS),
     (lambda: "a name in guillemets, `«...»`", "exact «a b»", "exact ab", _QUOTED),
-    (lambda: "a name of Lean's own machinery: `Aesop.<name>`; %s under `Lean.` or `Mathlib.`; one of the types %s; any name that holds `RuleTac`" % (_EVERY(META_PLACES), _EVERY(META_TYPES)),
+    (lambda: "a name of Lean's own machinery: `Aesop.<name>`; %s under `Lean.` or `Mathlib.`; one of the types %s, after a point too, as in `Foo.TacticM`; any name that holds `RuleTac`" % (_EVERY(META_PLACES), _EVERY(META_TYPES)),
      ["def a : Lean.Elab.Attribute := b", "exact Aesop.foo", "def a : Foo.TacticM Unit := b", "exact myRuleTacs"], ["exact Lean.Omega.foo", "exact Mathlib.Vector.bar", "def myTacticM := 1"], _META, _RULE_TAC),
-    (lambda: "`open` of `Lean`, `Aesop` or `Mathlib`, and `namespace` of one of them or of a name under it, such as `Lean.X`; where a comment follows the names after `open`, or the word `namespace`, "
+    (lambda: "`open` of `Lean`, `Aesop` or `Mathlib`, and `namespace` of one of them or of a name under it, such as `Lean.X`, after a point too, as in `x.open Lean`; where a comment follows the names after `open`, or the word `namespace`, "
              "one of the three words standing alone anywhere later is enough",
-     ["open Lean", "open Nat Mathlib in\nrfl", "namespace Lean.X", "open Nat\n-- the order\nrfl -- as in Lean", "namespace -- c\n Foo\n-- as in Lean"],
+     ["open Lean", "exact x.open Lean", "exact x.namespace Lean", "open Nat Mathlib in\nrfl", "namespace Lean.X", "open Nat\n-- the order\nrfl -- as in Lean", "namespace -- c\n Foo\n-- as in Lean"],
      ["open Nat Finset", "open Lean.Omega", "open Nat\n-- the order\nexact Lean.Omega.foo", "open Nat\ntheorem c : T := b -- as in Lean"], _OPEN, _ALONE, _NEXT, _NAMESPACE, _HOME),
     (lambda: "`config` or `simp_config` before `:=` or a comment, but for a plain record closed by the option's own bracket, such as `(config := { decide := true, maxSteps := 100000 })`: each value is `true`, `false`, "
              "a number, a name after a point (`.all`) or a list such as `.pos [1, 2]` or `.neg [1]`, and no field is `discharger`",
      ["by simp (config := c)", "exact { s with config := 5 }", "-- the config -- of it", "by simp (config := { maxSteps := f 5 })", "by linarith (config := { discharger := true })", "by aesop (simp_config := x)"],
-     ["by simp (config := { decide := true, maxSteps := 100000 })", "by rw (config := { occs := .pos [1, 2], transparency := .all }) [h]", "by simp (discharger := positivity)", "-- the config of it\nexact s.config"], _CONFIG),
-    (lambda: "the options %s before `:=` or a comment" % _EVERY(OPTIONS), ["by solve_by_elim (proc := f)", "-- the oracle -- of it"], ["by simp (discharger := positivity)", "-- the oracle of it\nrfl"], _OPTION),
+     ["by simp (config := { decide := true, maxSteps := 100000 })", "by rw (config := { occs := .pos [1, 2], transparency := .all }) [h]", "by simp (discharger := positivity)", "-- the config of it\nexact s.config := 1"], _CONFIG),
+    (lambda: "the options %s before `:=` or a comment, after a point too, as in `s.proc := f`" % _EVERY(OPTIONS), ["by solve_by_elim (proc := f)", "exact s.proc := f", "-- the oracle -- of it"], ["by simp (discharger := positivity)", "-- the oracle of it\nrfl"], _OPTION),
     (lambda: "`(add ...)`, with blanks or comments after the bracket too, where the section also holds %s anywhere, in a comment or in a longer name; and there also a bracket before a comment that holds "
              "a comment, when `add` stands later" % _EVERY(RULE_TACTICS),
      ["by aesop (add norm f)", "-- by finiteness of S\nexact ( -- c\n add x y)", "by aesop\nexact ( /- c /- d -/ -/ x)\n-- add the two"], ["by aesop", "exact (add x y)", "by aesop\nexact (add_comm x y)"], _AESOP, _ADD),
 ]
-RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom`, is not meant, but one that begins with `#` or ends with `%` is meant wherever it stands. "
+RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom` or `h.axiom`, is not meant. But one that begins with `#` is meant wherever it stands, and one that ends with `%` also where a name follows it at once, as in `eval%foo`. "
                "It refuses the whole file, however good the proof is, if a section holds:")
 
 
@@ -500,7 +503,7 @@ CASES = [  # (body, expected tokens)
     ("open x" * 30000 + " y -- c\nLean", ["open@1"]),
     # after the twelfth reading: Lean's names hold 96 letters that Python's `\w` does not know, and each one ended the list for this reader alone (driven)
     ("open Foo\u2118 Lean\nopen \u2118 Lean\nopen open\u2118 Lean\nopen Foo\u2127 Aesop\nopen Foo\u03a2 Mathlib\nopen Foo\u2140 -- c\n  Lean", ["open Lean@1", "open Lean@2", "open Lean@3", "open Aesop@4", "open Mathlib@5", "open@6"]),
-    ("open Lean\u2118\nopen Foo\ntheorem c (x : T) : x = x := b -- as in Lean", []),
+    ("open Lean\u2118\nopen Lean\u2192\nopen Foo\ntheorem c (x : T) : x = x := b -- as in Lean", ["open Lean@1", "open Lean@2"]),      # the first is another name to Lean, and is refused all the same
     ("set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1 := rfl", []),
     ("set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5eval%foo", ["set_option@1", "eval%@2", "eval%@3"]),
     ("open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean", ["open Lean@2", "open@3"]),

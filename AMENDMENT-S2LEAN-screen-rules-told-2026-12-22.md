@@ -10,15 +10,19 @@ made the screen longer, and says that this has to come before the next run.
 It is not the same for every arm. An arm that asks for more helper lemmas writes more text, and meets the rules more often.
 
 ## The change
-- **`harness/s2lean/base.md` states every rule.** Every arm and every stage reads that file, so no arm is told more than another. The text adds 3,590 bytes to it.
+- **`harness/s2lean/base.md` states every rule.** Every arm and every stage reads that file, so no arm is told more than another. The text adds 3,878 bytes to it.
 - **The text is made from the screen** (`screen.py --rules`): the words, the attributes, the types, the options and the tactics come from the tables that the screen itself uses.
 - **`selftest_prompt_coverage.py` fails when the two differ.** It asks for five things: the text stands in `base.md` letter for letter; no prompt and no arm's file holds a part of it; each of the
-  eleven rules refuses the bodies written beside it and passes the honest ones (61 in all); each of the 23 patterns that the screen reaches has a rule, or is named in the test as a helper that finds no fault by itself; and
-  each of the 154 words in those patterns and in the tables is in the text of its rule. The patterns and their words are asked of the screen's own code. It was red on the old `base.md`, and it is driven red in twelve ways each time it runs.
+  eleven rules refuses the bodies written beside it and passes the honest ones (69 in all); each of the 23 patterns that the screen makes has a rule, or is named in the test as a helper that finds no fault by itself; and
+  each of the 154 words in those patterns and in the tables is in the text of its rule. The patterns are asked of Python: `screen.py` runs once more while
+  each pattern that it makes is written down, wherever it keeps it. The test was red on the old `base.md`, and it is driven red in seventeen ways each time it runs.
 - **`s2_controls.sh` runs it** beside the screen's self-test, and refuses to start when it fails.
 
 The first form of this change named three of the twenty types that the screen refuses, and its test passed: the test looked for words from a list that its author had kept. A reader found it. The same reader found several
 conditions that the text left out, such as a comment in a list of attributes, and `(add` in a text whose comment names a tactic. They are in it now, each with a body that is refused.
+
+A later reading found four sentences that said something else than the screen does. A word that ends with `%` is not meant inside a longer name (`foo_eval%2` is arithmetic); the options, the types and `open` are
+meant after a point too; a number may hold `_`; and `tactic` passes wherever `=>` follows it with blanks alone between. The sentences say so now, each with bodies on both sides. The number is a change of the screen.
 
 The Verus screen has had such a rule since amendment 16. There a table is kept by hand; here the text is made.
 

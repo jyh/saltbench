@@ -219,6 +219,10 @@ FAIL 'exact Lean.Elab.x\nexact Lean.Meta.x\nexact Lean.Tactic.x\nexac' -> [] (wa
 FAIL 'def xopen (n : Nat) := n\ndef y := xopen 1open Lean Elab' -> [] (want ['open Lean@2'])
 FAIL "open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nope" -> [] (want ['open Lean@1', 'open Aesop@2', 'open Mathlib@3', 'open Lean@4', 'open Lean@5', 'open@6'])
 FAIL 'open xopen xopen xopen xopen xopen xopen xopen xopen xopen x' -> [] (want ['open@1'])
+FAIL 'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no' -> [] (want ['open Lean@1', 'open Lean@2', 'open Lean@3', 'open Aesop@4', 'open Mathlib@5', 'open@6'])
+FAIL 'open Lean℘\nopen Lean→\nopen Foo\ntheorem c (x : T) : x = x := ' -> [] (want ['open Lean@1', 'open Lean@2'])
+FAIL 'set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1' -> ['set_option@1'] (want [])
+FAIL 'set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5' -> ['set_option@1'] (want ['set_option@1', 'eval%@2', 'eval%@3'])
 FAIL "open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean" -> [] (want ['open Lean@2', 'open@3'])
 ok   'by aesop -- (--(--(--(--(--(--(--(--(--(--(--(--(--(--(--(--' -> []
 ok   'by aesop ( -- c' -> []
@@ -239,4 +243,4 @@ ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
 ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
 ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
 FAIL '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> [] (want ['@[simps]@1'])
-screen selftest: 74/241 ok
+screen selftest: 74/245 ok

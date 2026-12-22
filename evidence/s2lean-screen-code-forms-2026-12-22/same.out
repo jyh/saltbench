@@ -1,9 +1,9 @@
-one more open "{RuleTac)aesop \n{«open)\t\t open 'open Lean--" {'open Lean@2': 1}
-open, and the previous screen passed the text '\n{xopen 1oraclexopen Lean' {'open Lean@2': 1}
-{'same': 59863, 'one more open': 124, 'open, and the previous screen passed the text': 13}
-one more open "}--LeanαLeanxnamespace @[aesop  open 'open Aesop" {'open Aesop@1': 1}
-open, and the previous screen passed the text 'xopen .open Mathlib}.oracle open x ) \t_root_.' {'open Mathlib@1': 1}
-{'same': 59868, 'one more open': 120, 'open, and the previous screen passed the text': 12}
-one more open "\nElabxopen \t\r\n1open 'truex Mathlib{\t)(macro" {'open Mathlib@3': 1}
-open, and the previous screen passed the text ".1open oraclex open'open Aesop):=Lean_Lean " {'open Aesop@1': 1}
-{'same': 59879, 'one more open': 110, 'open, and the previous screen passed the text': 11}
+open, and the previous screen passed the text '{_root_.open\t\nFoo℘ Lean ' {'open Lean@1': 1}
+one more open 'truex _root_.Lean«open macro℘\n\nxnamespace Lean' {'open Lean@1': 1}
+{'same': 59702, 'open, and the previous screen passed the text': 57, 'one more open': 241}
+one more open '\n@[℘ open Foo℘ Mathlib℘@[' {'open Mathlib@2': 1}
+open, and the previous screen passed the text '{1openα_open trueopen℘ Mathlib--' {'open Mathlib@1': 1}
+{'same': 59685, 'one more open': 247, 'open, and the previous screen passed the text': 68}
+one more open '\nElab()RuleTac@[1open TacticMopen℘ Aesop/- a := 1RuleTac--!discharger{.a' {'open Aesop@2': 1}
+open, and the previous screen passed the text "open openFoo℘ Leanxopen ℘prefixmacrox macroMathlibaesop Lean a := 1macro'open " {'open Lean@1': 1}
+{'same': 59718, 'one more open': 211, 'open, and the previous screen passed the text': 71}
