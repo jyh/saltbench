@@ -28,8 +28,9 @@ and their difference is not read as an arm effect. Whether the line changed what
 records include sub-agents, which the streams do not. The Claude lane has its own correction (census ADDENDUM 55).
 
 **Where else this judgement is printed.** The token meter's `commands_failed`, `commands_ok` and `run_verdict` rest on the same rule, so `ERROR(NO-COMMAND-PROVEN-OK)`
-says that every command's output carried a marked phrase, not that every command failed. The launcher records it and no rule drops or scores a cell by it. Level 6's result
-(its note 2) asked whether its pattern, 10 of 18 plain cells and no salt-diet cell, was behaviour or an artefact of the meter: the mark is the cache line, so it is an artefact.
+says that each command's output carried a marked phrase or was empty, not that each command failed. The launcher records it and no rule drops or scores a cell by it. Level
+6's result (its note 2) left open whether its pattern, 10 of 18 plain cells and no salt-diet cell, was behaviour or an artefact of the meter. In those ten cells 204 of the
+207 marks are the cache line alone, and 15 more commands printed nothing (`unproven-cells.txt`): it is the line that makes the pattern.
 Level 5's result (section 6, item 5) prints the same quantity and calls it no pass rate. By the client's own codes, over the cells of record, 2,908 of plain's 3,218
 command results ended with code 0, and 10,826 of salt-diet's 15,255.
 
@@ -77,6 +78,7 @@ it is in neither arm's row.
 | `agy-pooled-2026-09-22.tsv` | Gemini lane pooled, an earlier run the same morning (09:23) | the working copy before `8d413ae` |
 | `agy-record-<block>.txt` (six) | 2026-12-22: the matrix cells of record of each block, 272 streams | `ad4cdc5` |
 | `exit-codes-streams.txt` · `exit-codes-conversations.txt` | 2026-12-22: the marks against the cache line, and the client's exit codes | the two scripts of the same names, beside `ad4cdc5`'s |
+| `unproven-cells.txt` | 2026-12-22: the cells of record with no command "proven ok", and what marked their commands | `unproven_cells.py`, beside `ad4cdc5`'s |
 | `claude-pooled-2026-09-22.tsv` | Claude lane pooled | the working copy committed as `8d413ae` (09:27) |
 
 The two Gemini pooled readings differ slightly (plain `git` 986 vs 972 completed invocations), and both give
