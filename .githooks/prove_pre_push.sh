@@ -549,7 +549,8 @@ expect_no_out() { # <label> <fixed string> [<what to call it in the receipt: REQ
     printf '       +   %s: output does not carry %s\n' "$1" "$_what"
   fi
 }
-restore_remote() { git -C "$REMOTE" update-ref refs/heads/main "$GOOD"; }
+# the clone fetches after it: a remote taken back under a clone that has not fetched is ARM 23g's case, and is refused (row 336)
+restore_remote() { git -C "$REMOTE" update-ref refs/heads/main "$GOOD"; git -C "$W" fetch -q origin; }
 TRAILER_HOST=$(read_const "$TRAILER_GATE" '_HOST.replace(chr(92), "")') || TRAILER_HOST=
 [ -n "$TRAILER_HOST" ] || { note "FAIL: could not read the trailer host out of the gate"; exit 2; }
 SHAPE_2="see https://${TRAILER_HOST}/code/session_0123456789abcdef"
@@ -880,6 +881,13 @@ git -C "$W" checkout -q main
 git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
 # ARM 23v, 23w -- a leak was removed from ANOTHER branch of origin, and this clone still has the old copy of it: under a tag (23v), and on a line of
 #   history that never met main (23w), "a branch of origin has it" was that copy speaking.
+# 23vc is their control: a commit that ANOTHER branch of origin does have now is public, also when origin has a tip this clone has never seen.
+note "ARM 23vc a tag on a commit that another branch of origin has (control) expect 0"
+git --git-dir="$REMOTE" update-ref refs/heads/theirs23v "$ON23U"; git -C "$W" tag light23vc on23u
+git --git-dir="$REMOTE" update-ref refs/heads/theirs23v "$(git --git-dir="$REMOTE" -c user.name=t -c user.email=t@example.invalid commit-tree "main^{tree}" -p "$ON23U" -m "theirs23v: never fetched here")"
+git -C "$W" cat-file -e "$(remote_tip theirs23v)" 2>/dev/null && bad "ARM 23vc fixture: the clone has that commit"
+run_push 0 green-23vc-tag origin refs/tags/light23vc
+expect_out green-23vc-tag "is already on a branch of origin (public)"
 note "ARM 23v a commit removed from another branch, under a tag          expect 1"
 git -C "$W" checkout -q -b gone23v main
 commit_file leak23v.txt "the record is at $PRIVATE_PATH" "gone23v: a leak"
@@ -902,6 +910,13 @@ note "ARM 23x origin is out of reach, the push goes elsewhere (control)  expect 
 git init -q --bare "$SBX/second23x.git"; git -C "$W" remote set-url origin "$SBX/nowhere23x.git"
 run_push 0 green-23x-elsewhere "$SBX/second23x.git" main
 expect_out green-23x-elsewhere "origin could not be asked"
+run_push 0 green-23x-tag "$SBX/second23x.git" refs/tags/light23vc
+expect_out green-23x-tag "is already on a branch of origin (public)"
+#   The push to origin itself is refused then. git asks the remote before it runs the hook, so the hook is driven directly here.
+printf 'refs/heads/main %s refs/heads/main %s\n' "$(git -C "$W" rev-parse main)" "$(git -C "$W" rev-parse main~1)" > "$SBX/ref-line.txt"
+( cd "$W" && sh .githooks/pre-push origin "$SBX/nowhere23x.git" < "$SBX/ref-line.txt" ) > "$OUT" 2>&1; rc=$?
+[ "$rc" = 1 ] && printf '  ok   %-22s exit=1 (expected 1)\n' red-23x-origin || bad "red-23x-origin: exit=$rc expected=1"
+expect_out red-23x-origin "origin could not be asked"
 git -C "$W" remote set-url origin "$REMOTE"
 # ARM 23h -- the fast-forward of a branch whose NAME carries a refused word: nothing is scanned, and the name is still asked.
 note "ARM 23h a fast-forward under a refused branch name            expect 1"
