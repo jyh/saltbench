@@ -1507,18 +1507,15 @@ def _self_test_inner() -> int:
         #   ⇒ Baseline the scratch repo's own findings, then the same call takes the OK path.
         os.chdir(r5)
         try:
-            hb = HIST_BASELINE
-            saved = open(hb).read() if os.path.exists(hb) else None
+            saved = HIST_BASELINE
+            globals()["HIST_BASELINE"] = os.path.join(tmp5, "history-list.tsv")     # never the checkout's own (arm 16)
             buf2 = io.StringIO()
             with contextlib.redirect_stdout(buf2):
                 history_mode(True)          # write the scratch repo's baseline
                 history_mode(False)         # now clean -> the OK path
             out6 = buf2.getvalue()
         finally:
-            if saved is None:
-                if os.path.exists(hb): os.remove(hb)
-            else:
-                open(hb, "w").write(saved)
+            globals()["HIST_BASELINE"] = saved
             os.chdir(here5)
         if "OK" not in out6 or f"{real5} commits WALKED" not in out6:
             failures.append("--history's OK line must report the COMMITS WALKED too "
