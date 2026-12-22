@@ -50,7 +50,7 @@ ARMFILE="$H/arms/$arm.md"; [ "$arm" = "a1" ] && [ -f "$S2/placebo.md" ] && ARMFI
 CLAUDE_BIN="${CLAUDE_BIN:-$(command -v claude)}"
 PINNED_CLAUDE=$(grep '^claude-version ' "$H/HASHES.txt" | cut -d' ' -f2)
 AGENT_PATH="${AGENT_PATH:-/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$REAL_HOME/.local/bin}"
-sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1 | tr -d '\\'; }     # shasum puts a \ before the digest when the name holds one, or a newline. Not by stdin: there a folder reads as an empty file, and arms/a0.md is one
 pin2() { grep -F -- "$1 " "$H/HASHES.txt" | grep -E "^$1 " | head -1 | cut -d' ' -f2; }     # `<key> <sha>`
 pin3() { grep -F -- "$1 $2 " "$H/HASHES.txt" | grep -E "^$1 $2 " | head -1 | cut -d' ' -f3; } # `<key> <task> <sha>`
 refuse() { echo "REFUSE: $*"; rm -rf "$EP" "$ST"; exit "${1:+3}"; }
@@ -75,7 +75,9 @@ python3 "$H/workspace_fence.py" "$CFG/settings.json" "$EP" "$LEANPROJ" || refuse
 command -v perl >/dev/null 2>&1 || refuse "perl missing (rt bound)"; command -v lsof >/dev/null 2>&1 || refuse "lsof missing (orphan sweep)"
 # ── 1. THE SHARED PROJECT (D2): an export, not a clone; no ground truth above or below it; its three files pinned ──
 [ -d "$LEANPROJ" ] && [ -f "$LEANPROJ/lakefile.lean" ] || refuse "LEANPROJ $LEANPROJ is not a lake project"
-LP_REAL=$(cd "$LEANPROJ" && pwd -P); LS_ROOT=$(dirname "$LP_REAL")
+LP_REAL=$(cd "$LEANPROJ" && pwd -P; echo .); LP_REAL=${LP_REAL%$'\n.'}     # the dot keeps a newline that ends the name: $( ) would drop it
+case "$LP_REAL" in *$'\n'*) refuse "the real path of LEANPROJ holds a newline, which \$( ) drops at the end of a name: the walk below would read another folder" ;; esac
+LS_ROOT=$(dirname "$LP_REAL")
 [ -e "$LEANPROJ/human_eval" ] || [ -e "$LEANPROJ/sample_examples" ] && refuse "$LEANPROJ carries human_eval/ or sample_examples/ (full solutions)"
 [ -f "$LEANPROJ/.lake/build/lib/lean/Imports/AllImports.olean" ] || refuse "shared project is not built (Imports/AllImports.olean missing)"
 [ -z "$(ls "$LEANPROJ/.lake/build/lib/lean/human_eval" "$LEANPROJ/.lake/build/lib/lean/sample_examples" 2>/dev/null)" ] || refuse "human_eval/sample_examples oleans present in the shared build"
