@@ -108,3 +108,8 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 (`evidence/crc32-public-proof-2026-12-21/README.md`). No count, pass or price above moves. A pass here does not show that a model found the
 argument without having seen it. Comparing the cells' own Lean text with that proof found no sign of copying, which does not
 show that no model had seen it.
+
+## ⚖️ ADDENDUM — 2026-12-22: THE THREE PROOFS WERE JUDGED AGAIN BY THE KERNEL. APPENDED; everything above is unchanged.
+*bench.* The TARGET and axiom columns above come from text that Lean printed (`#print axioms`, `#check`), and a subject's file can change what these print. On 2026-10-08 a corrected referee judged
+copies of these three cells' trees, clbkcs01, clbkcs02 and clbkcs03: it reads the compiled modules without running their code, and has the kernel check their declarations again (all but the `unsafe` and `partial` ones). All
+three read OK as before. `REGISTRATION-O60-scalar-population-2026-10-01.md`, in this folder, describes that referee and gives the count for the nine trees it judged that day, without their names.

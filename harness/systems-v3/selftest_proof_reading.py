@@ -151,7 +151,7 @@ def limit():
     """at the time limit the whole group ends: Verus starts z3, and z3 alone went on"""
     d = tempfile.mkdtemp(prefix="spr."); real = P.VERUS; P.FENCED = False; pid = None
     try:
-        open(d + "/verus", "w").write("#!/bin/bash\nsleep 9 & echo $! > pid; wait\n"); os.chmod(d + "/verus", 0o755); P.VERUS = d + "/verus"; t = time.time(); rc, _ = P.run(d, timeout=1); s = time.time() - t; time.sleep(.5)
+        open(d + "/verus", "w").write("#!/bin/bash\nsleep 9 & echo $! > pid; wait\n"); os.chmod(d + "/verus", 0o755); P.VERUS = d + "/verus"; P.LIMIT = 1; t = time.time(); rc, _ = P.run(d); s = time.time() - t; time.sleep(.5)
         pid = open(d + "/pid").read().strip(); left = subprocess.run(["ps", "-o", "stat=", "-p", pid], capture_output=True, text=True).stdout.strip(); ok = rc == "TIMEOUT" and s < 5 and left[:1] in ("", "Z")
         return ok, "%-4s %-44s %s" % ("ok" if ok else "FAIL", "the time limit ends what Verus started", "%s after %.0f s%s" % (rc, s, ", and a child goes on" if left else ""))
     finally: P.VERUS = real; P.FENCED = True; shutil.rmtree(d, ignore_errors=True)

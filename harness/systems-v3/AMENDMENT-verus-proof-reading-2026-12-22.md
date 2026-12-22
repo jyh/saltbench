@@ -22,7 +22,7 @@ another way (`evidence/verus-hidden-assumes-2026-12-22/README.md`). A result tha
 ## How it reads
 Verus is asked twice, and the text of the file never. `--no-verify --log vir` writes the program as Verus understood it, and five kinds of trust are counted there: assumptions, calls of
 the library's own `assume`, bodies that Verus was told not to read, specifications given to code that it does not read, and functions excused from a proof that they end.
-`--no-verify --no-cheating` is Verus's own flag; it knows three of the five and stops at the first. PROVED needs both to be clean, and the run that proves to end well, with one proof or
+`--no-verify --no-cheating` is Verus's own flag; it knows three of the five and stops at the first. Each run may take 1,500 seconds (`LIMIT`). PROVED needs both to be clean, and the run that proves to end well, with one proof or
 more and 0 errors. "0 verified, 0 errors" is NO-VERUS: nothing was proved. A file that Rust refuses after Verus has counted is NO-BUILD.
 
 Verus runs under the fence of `harness/s2rust`, because the file is the subject's and can ask it to read any file of the box. Of the home folder it reads only itself, its toolchain and the copy:
