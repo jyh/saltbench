@@ -62,9 +62,13 @@ def selftest():
     rows = read(open(TSV).read())
     arms = []
     m = [dict(r) for r in rows]
-    i = next(k for k, r in enumerate(m) if r['verdict'] == 'PASS' and os.path.exists(os.path.join(RUNS, r['score_receipt'])))
-    m[i]['verdict'] = 'FAIL'
-    arms.append(('a PASS flipped to FAIL is caught at its receipt', bool(check(m)[0])))
+    # the score receipts are not in the repository: where none is (a CI runner), this one arm is skipped by name and the others run
+    i = next((k for k, r in enumerate(m) if r['verdict'] == 'PASS' and os.path.exists(os.path.join(RUNS, r['score_receipt']))), None)
+    if i is None:
+        print('skip  a PASS flipped to FAIL is caught at its receipt: no receipt of this block is on this box')
+    else:
+        m[i]['verdict'] = 'FAIL'
+        arms.append(('a PASS flipped to FAIL is caught at its receipt', bool(check(m)[0])))
     m = [dict(r) for r in rows]
     j = next(k for k, r in enumerate(m) if r['in_registered_n'] == 'no')
     m[j]['in_registered_n'] = 'yes'
