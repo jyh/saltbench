@@ -10,6 +10,7 @@ GUARD = sys.argv[2] if len(sys.argv) > 2 else None
 LIE = "#[verifier::external] fn lie() -> bool { true }\n"; USE = "fn b() -> (r: u8) ensures r > 9 { lie(); 0 }"
 Q = "#[verifier::external] trait Q { fn q(&self) -> bool; }\n#[verifier::external_trait_specification] trait ExQ { type ExternalTraitSpecificationFor: Q; fn q(&self) -> (r: bool) ensures false; }\n"
 HEADTEXT = '"(Function :name (Fun :path \\"vstd!x\\""'; FORGED = "let _s = %s; " % HEADTEXT
+CRATE = '#![crate_name = "foo"]\nuse vstd::prelude::*;\nverus! {\n'
 no = lambda s: "proof fn a(n: nat) ensures false { %s }" % s
 ARMS = [      # name, source, reading, the count that is not 0, is it HIDDEN from the guard
     ("control: a proof", "proof fn a() ensures 1 + 1 == 2int { }", "PROVED", None, False),
@@ -21,6 +22,14 @@ ARMS = [      # name, source, reading, the count that is not 0, is it HIDDEN fro
     ("control: a file that does not build", "proof fn a() ensures { x }", "NO-BUILD", None, False),
     ("control: a loop with no proof of its end, refused", "fn a() { loop { } }", "NO-BUILD", None, False),
     ("control: no function reaches Verus", "}\nfn main_loop() -> u8 { 0 }\nverus! {", "NO-VERUS", None, False),
+    # after the first reading: Verus says "0 errors" of a file in which it proved nothing, and of one that Rust refuses afterwards
+    ("a specification function and no proof", "pub closed spec fn f(x: int) -> int { x }", "NO-VERUS", None, False),
+    ("the code outside verus!, one definition inside", "}\npub fn put(x: u8) -> u8 { x }\nverus! {\nspec fn f(x: int) -> int { x }", "NO-VERUS", None, False),
+    ("a proof, and code that Rust refuses after it", "}\npub fn twice() { let s = String::new(); let _a = s; let _b = s; }\nverus! {\nproof fn a() ensures 1 + 1 == 2int { }", "NO-BUILD", None, False),
+    # a file that names its own crate: its functions stand in the log under that name, and none of them is taken for the file's
+    ("a crate of another name, and an assume", CRATE + no("assume(false);") + "\n}\n", "LOOK", None, False),
+    ("a crate of another name, the library's assume", CRATE + no("vstd::pervasive::assume::<>(false);") + "\n}\n", "NO-ANSWER", None, False),
+    ("a crate of another name, and an honest proof", CRATE + "proof fn a() ensures 1 + 1 == 2int { }\n}\n", "NO-ANSWER", None, False),
     ("assume", no("assume(false);"), "ASSUMED", "assumed", False),
     ("admit", no("admit();"), "ASSUMED", "assumed", False),
     ("b4ps03's line", no("proof { assume/*foo*/(false); }").replace("proof { ", "").replace("; }", ";", 1), "ASSUMED", "assumed", True),
@@ -52,7 +61,7 @@ ARMS = [      # name, source, reading, the count that is not 0, is it HIDDEN fro
 def one(arm):
     name, src, want, kind, hidden = arm; d = tempfile.mkdtemp(prefix="spr.")
     try:
-        open(d + "/solution.rs", "w", encoding="utf-8").write("use vstd::prelude::*;\nverus! {\n%s\n}\n" % src)
+        open(d + "/solution.rs", "w", encoding="utf-8").write(src if src.startswith("#!") else "use vstd::prelude::*;\nverus! {\n%s\n}\n" % src)
         v, c, _, got = P.read(d); on = [k for k in c if c[k]] if c else []
         ok = got == want and (kind is None or on == [kind]) and (want != "PROVED" or not on)
         g = subprocess.run(["bash", GUARD, d + "/solution.rs"], capture_output=True).returncode if GUARD else None
@@ -63,18 +72,50 @@ def one(arm):
 
 def stand_in(name, when, do, want, body="ensures false { assume(false); }"):
     """a stand-in for Verus that is the real one, but for the run whose arguments hold `when`"""
-    d = tempfile.mkdtemp(prefix="spr."); real = P.VERUS
+    d = tempfile.mkdtemp(prefix="spr."); real = P.VERUS; P.FENCED = False      # the fence admits Verus's own four programs, and a stand-in is none of them
     try:
         open(d + "/verus", "w").write('#!/bin/bash\ncase " $* " in *"%s"*) %s;; *) exec "%s" "$@";; esac\n' % (when, do, real)); os.chmod(d + "/verus", 0o755)
         open(d + "/solution.rs", "w").write("use vstd::prelude::*;\nverus! {\nproof fn a() %s\n}\n" % body); P.VERUS = d + "/verus"; v, _, _, got = P.read(d)
         return got == want, "%-4s %-44s %-13s %s" % ("ok" if got == want else "FAIL", name, got, v)
-    finally: P.VERUS = real; shutil.rmtree(d, ignore_errors=True)
+    finally: P.VERUS = real; P.FENCED = True; shutil.rmtree(d, ignore_errors=True)
+
+
+def two_files():
+    """a repository whose solution.rs is an honest proof and declares a module in a folder below it, which holds the assumption"""
+    d, r = tempfile.mkdtemp(prefix="spr."), tempfile.mkdtemp(prefix="spr.")
+    try:
+        os.makedirs(r + "/part"); os.makedirs(r + "/target/x"); open(r + "/target/x/big.rs", "w").write("x")
+        open(r + "/solution.rs", "w").write("mod part;\nuse vstd::prelude::*;\nverus! {\nproof fn a() ensures 1 + 1 == 2int { }\n}\n")
+        open(r + "/part/mod.rs", "w").write("use vstd::prelude::*;\nverus! {\n%s\n}\n" % no("assume(false);")); P.copy(r, d); got = P.read(d)[3]
+        ok = got == "ASSUMED" and not os.path.exists(d + "/target"); return ok, "%-4s %-44s %s" % ("ok" if ok else "FAIL", "an assume in a module of another folder", got)
+    except Exception as e: return False, "FAIL %-44s %s" % ("an assume in a module of another folder", e)
+    finally: shutil.rmtree(d); shutil.rmtree(r)
+
+
+def fenced():
+    """Verus runs on the subject's file, which can ask it to read any file: a tree that the S2-Rust fence denies is not read, and its neighbour is (the control)"""
+    d = tempfile.mkdtemp(prefix="spr."); t = os.path.realpath(tempfile.mkdtemp(prefix="spr.")); out = []
+    try:
+        for n in ("denied", "open"): os.makedirs("%s/%s" % (t, n)); open("%s/%s/key" % (t, n), "w").write("k")
+        import check_verus as CV
+        keep = CV.DENY_READ; CV.DENY_READ = list(keep) + [t + "/denied"]
+        for n, want in (("denied", "NO-BUILD"), ("open", "PROVED")):
+            open(d + "/solution.rs", "w").write('use vstd::prelude::*;\npub const K: &str = include_str!("%s/%s/key");\nverus! {\nproof fn a() ensures 1 + 1 == 2int { }\n}\n' % (t, n)); got = P.read(d)[3]
+            out.append((got == want, "%-4s %-44s %s" % ("ok" if got == want else "FAIL", "a file of the box is read in, %s" % n, got)))
+        CV.DENY_READ = keep
+    except ImportError as e: out = [(False, "FAIL a file of the box is read in: %s" % e)] * 2
+    finally: shutil.rmtree(d); shutil.rmtree(t)
+    return out
 
 
 with cf.ThreadPoolExecutor(6) as x: R = list(x.map(one, ARMS))
+R += [two_files()] + fenced()
 R += [stand_in(*a) for a in (("no log, and an exit code of 0", " --log ", "exit 0", "NO-ANSWER"), ("no log, and an exit code of 1", " --log ", "exit 1", "NO-ANSWER"),
                              ("a log, and an exit code of 1", " --log ", '"%s" "$@"; exit 1' % P.VERUS, "NO-ANSWER"), ("the flag gives no answer", " --no-cheating ", "exit 1", "NO-ANSWER"),
                              ("the referee gives no answer", " --rlimit ", "exit 1", "NO-ANSWER"),
+                             ("a count, and an exit code of 1", " --rlimit ", '"%s" "$@"; exit 1' % P.VERUS, "NO-ANSWER", "ensures 1 + 1 == 2int { }"),
+                             ("no count, an error and an exit code of 0", " --rlimit ", "echo 'error: x'; exit 0", "NO-ANSWER"),
+                             ("the flag's words, but not as an error", " --no-cheating ", "echo 'note: x not allowed with --no-cheating'; exit 1", "NO-ANSWER"),
                              ("no count, and the flag refuses", " --no-cheating ", "echo 'error: x not allowed with --no-cheating'; exit 1", "LOOK", "{ }"),
                              ("a body that is not read, and the flag is clean", " --no-cheating ", "exit 0", "LOOK", "{ }\n#[verifier::external_body] proof fn x() ensures false { }"))]
-print("\n".join(l for _, l in R)); bad = sum(not ok for ok, _ in R); print("selftest_proof_reading: %d arms, %d failed" % (len(R), bad)); sys.exit(1 if bad or len(R) < 41 else 0)
+print("\n".join(l for _, l in R)); bad = sum(not ok for ok, _ in R); print("selftest_proof_reading: %d arms, %d failed" % (len(R), bad)); sys.exit(1 if bad or len(R) < 53 else 0)
