@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """check.py — the S2-Lean checker for one stage of one problem (repair round 1, D4/D5): THE KERNEL, OUTSIDE THE
 AGENT'S ELABORATION. Runs on the Studio, no model. Steps:
-  1. SCREEN   token screen over the comment/string-stripped bodies (screen.py). Stage B first merges the SAME
+  1. SCREEN   token screen over the bodies as they stand (screen.py). Stage B first merges the SAME
               ARM's scored stage-A body from --a-bodies (D5) — never from the agent's stage-B file.
   2. COMPILE  the CANONICAL file (assemble.py: frozen statements + bodies, NO `#print axioms`) with
               `lean --root=<work> -o canonical.olean` in the environment `lake env` gives, under

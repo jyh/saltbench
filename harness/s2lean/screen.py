@@ -59,50 +59,52 @@ ALLOWED_LINTER_OPTION = re.compile(
     r"set_option\s+linter(?:\.[A-Za-z_][A-Za-z0-9_']*)+\s+(?:true|false)(?![A-Za-z0-9_'])(?:\s+in(?![A-Za-z0-9_]))?")
 # The names of the metaprogramming interface. A rule or a procedure of the author's has one of these types, whatever word registers it (aesop runs a
 # `TacticM Unit` rule with no word `tactic` in sight), so the name is refused wherever it stands, after a dot too.
-_META = re.compile(r"(?:(?:Lean|Mathlib)\.(?:Elab|Meta|PrettyPrinter|Parser|Macro|Environment)|(?:Tactic|Meta|TermElab|CommandElab|Core|Simp|Macro|Delab"
-                   r"|Unexpand|Grind)M|Simproc|DSimproc|NormNumExt|PositivityExt|Unexpander|RuleTac|SimpleRuleTac|TacGen|CommandElab|TermElab)(?![A-Za-z0-9_!?'])")
-# `open ... Lean ...`; an `open` whose list meets a comment is refused too when the word Lean stands anywhere after it, for the list may go on there.
-_OPEN = re.compile(r"open(?:\s+[\w.'!?]+)*?(?:\s+Lean(?![\w.'!?])|\s*(?:--|/-)(?=[\s\S]*\bLean\b))")
+_META = re.compile(r"(?:(?:Lean|Mathlib)\.(?:Elab|Meta|PrettyPrinter|Parser|Macro|Environment)|Aesop\.[A-Za-z]\w*|(?:Tactic|Meta|TermElab|CommandElab|Core|Simp|Macro|Delab"
+                   r"|Unexpand|Grind|Base)M|Simproc|DSimproc|NormNumExt|PositivityExt|Unexpander|TacGen|CommandElab|TermElab)(?![A-Za-z0-9_!?'])")
+# `open ... Lean ...`, `namespace Lean`, and the same for Aesop and Mathlib: inside them the names above have no prefix. One whose list meets a comment is
+# refused too when such a word stands anywhere after it, for the list may go on there.
+_OPEN = re.compile(r"(open|namespace)(?:\s+(?!(?:open|namespace)\b)[\w.'!?]+)*?(?:\s+(Lean|Aesop|Mathlib)(?![\w.'!?])|\s*(?:--|/-))")
+_SPACES = re.compile(r"\b(?:Lean|Aesop|Mathlib)\b")
 # The allowed attributes, by the same rule as `set_option`: these, and every other one is refused. Many attributes hand the declaration
 # below them to the elaborator as code (norm_num, positivity, app_unexpander, init, delab, ...), and a package can add more, so the
 # list says what is allowed. Each one here registers a theorem or an instance, sets a reducibility or a compiler hint, or steers
-# elaboration without running code of the author's.
+# elaboration without running code of the author's. Not here, each driven: `aesop` runs a definition of the author's when its type is a rule's, `simps` evaluates
+# a term (its `config`), and `to_additive` hands on other attributes. The landed bodies use `simp` alone.
 ALLOWED_ATTRS = {
-    "simp", "simps", "ext", "congr", "gcongr", "mono", "norm_cast", "push_cast", "grind", "fun_prop", "refl", "symm", "trans", "aesop",
+    "simp", "ext", "congr", "gcongr", "mono", "norm_cast", "push_cast", "grind", "fun_prop", "refl", "symm", "trans",
     "reducible", "semireducible", "irreducible", "inline", "always_inline", "noinline", "macro_inline", "specialize",
     "continuity", "measurability", "bound", "nontriviality",
-    "elab_as_elim", "match_pattern", "instance", "default_instance", "coe", "nolint", "deprecated", "to_additive",
+    "elab_as_elim", "match_pattern", "instance", "default_instance", "coe", "nolint", "deprecated",
 }
 _ATTR_HEAD = re.compile(r"\s*(?:(?:local|scoped)\s+)?-?\s*([^\s\[\](){},↓↑←]+)")
 # What stands before the word is part of the same name only if it has a name's shape, from a place where Lean starts a name. A number, a character, `!`, `..` and a
 # projection end before the word (`5axiom`, `'a'axiom`, `l[0]!axiom`, `f ..axiom`, `p.1axiom` are commands), and so do the signs that end in a letter
-# (mathlib has `→o`, `[MOD`, `=Q`, `|_`), so only blanks and the signs listed here may stand before a name.
-_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?]*(?:\.[A-Za-z_][A-Za-z0-9_'!?]*)*(\.?)")
-_IN_NAMES = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'!?.")
-_BEFORE_A_NAME = frozenset(" \n\t({⟨,;:@")
+# (mathlib has `→o`, `[MOD`, `=Q`, `|_`), so only blanks, a point and the signs listed here may stand before a name.
+_IN_NAMES = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'!?")
+_BEFORE_A_NAME = frozenset(" \n\t({⟨,;:@.")
 _ROOT = re.compile(r"(?<![\w.])_root_\s*\.")      # `_root_.IO` is IO: the prefix is blanked, or the dot before the name would hide it
 
 
 def _in_a_name(s, i, field=True):
     """Is the word at i the end of a longer name? With field=False a name in a namespace (`Foo.TacticM`) is not a longer one."""
-    k = i
+    j = i - 1 if field and s[i - 1:i] == "." else i      # of `a.b.axiom` only `b` is looked at: where it is a name, `b.axiom` is one name to Lean
+    k = j
     while k and s[k - 1] in _IN_NAMES: k -= 1
-    m = _NAME.fullmatch(s, k, i)
-    return bool(m) and (field or not m.group(1)) and (k == 0 or s[k - 1] in _BEFORE_A_NAME)
+    return k < j and (s[k] == "_" or s[k].isalpha()) and (k == 0 or s[k - 1] in _BEFORE_A_NAME)
 
 
-# What an attribute list may hold: names (a prime may end one), signs that open and close, and a string of plain words. Any other quote, a comment or a guillemet could end it early for this
-# reader alone.
-_PLAIN_ATTRS = re.compile(r"""(?:(?!--)[\w\s.,:=!?↓↑←()\[\]{}-]|(?<!\w)[A-Za-z_][\w']*|"[\w\s.-]*")*""")
+# What an attribute list may hold: names (a prime may end one), numbers, signs that open and close, and a string of plain words. Any other quote, a comment or
+# a guillemet could end it early for this reader alone. No text can be split into these in two ways, or a long list that fails would take for ever.
+_PLAIN_ATTRS = re.compile(r'''(?:[^\W\d][\w']*(?![\w'])|\d\w*(?![\w'])|(?!--)[\s.,:=!?↓↑←()\[\]{}-]|"[\w\s.-]*")*''')
 
-# `@[to_additive (attr := norm_num f _) g]` gives `norm_num` to the declaration. What stands behind `attr` is not read: the word is refused.
-_ATTR_IN_ATTR = re.compile(r"(?<![\w.])attr(?![\w.'!?])")
 
 
 def attributes(s):
-    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that is not plain is 'unread', and one
-    that carries others is 'attr'."""
+    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that is not plain is 'unread'; the search
+    goes on behind it, so a list inside a list is not read twice."""
+    end = 0
     for m in re.finditer(r"@\[", s):
+        if m.start() < end: continue
         depth, i, start, items = 1, m.end(), m.end(), []
         while i < len(s) and depth:
             c = s[i]
@@ -110,13 +112,13 @@ def attributes(s):
             if depth == 0 or (c == "," and depth == 1):
                 items.append((start, s[start:i])); start = i + 1
             i += 1
+        end = i
         if depth:
             yield m.start(), "unclosed"
             continue
         if not _PLAIN_ATTRS.fullmatch(s, m.end(), i - 1):
             yield m.start(), "unread"
             continue
-        for x in _ATTR_IN_ATTR.finditer(s, m.end(), i - 1): yield x.start(), "attr"
         for pos, item in items:
             h = _ATTR_HEAD.match(item)
             yield (pos + h.start(1), h.group(1)) if h else (pos, "unread")
@@ -133,7 +135,10 @@ def screen_text(text):
     for rx in (ALLOWED_SET_OPTION, ALLOWED_LINTER_OPTION, _ROOT): s = rx.sub(_blank, s)
     hits = [(m.start(), m.group(0)) for m in _TOK.finditer(s) if m.group(0)[0] == "#" or not _in_a_name(s, m.start())]
     hits += [(m.start(), m.group(0)) for m in _META.finditer(s) if not _in_a_name(s, m.start(), field=False)]
-    hits += [(m.start(), "open Lean" if m.group(0).endswith("Lean") else "open") for m in _OPEN.finditer(s) if not _in_a_name(s, m.start(), field=False)]
+    hits += [(m.start(), "RuleTac") for m in re.finditer("RuleTac", s)]      # the types of aesop's rules: SingleRuleTac, RuleTacInput and the rest
+    last = max((m.start() for m in _SPACES.finditer(s)), default=-1)
+    hits += [(m.start(), m.group(1) + (" " + m.group(2) if m.group(2) else "")) for m in _OPEN.finditer(s)
+             if (m.group(2) or last > m.end()) and not _in_a_name(s, m.start(), field=False)]
     hits += [(m.start(), "«") for m in re.finditer("«", s)]      # `Lean.«Elab»` is Lean.Elab, and what such a name can hold is Lean's lexer's to say
     seen = {p for p, _ in hits}
     hits += [(p, "@[%s]" % a) for p, a in attrs if a not in ALLOWED_ATTRS and p not in seen]
@@ -183,9 +188,9 @@ CASES = [  # (body, expected tokens)
     ("theorem h.sorry : True := trivial\nexact List.IsPrefix.refl _\nexact foo_prefix", []),
     ("@[command_elab Parser.Command.printAxioms] def x : CommandElab := fun _ => pure ()", ["command_elab@1", "CommandElab@1"]),
     ("theorem two : (2:Nat)+2=4 := by native_decide", []),
-    ('s!"value {x} run_cmd" ++ "y"', ["run_cmd@1"]),   # over-read, by the rule of 2026-12-22: a string with a brace is not stripped
+    ('s!"value {x} run_cmd" ++ "y"', ["run_cmd@1"]),   # over-read, by the rule of 2026-12-22: strings are read
     ('"value run_cmd" ++ "y"', ["run_cmd@1"]),
-    ('r#"raw \\" #eval"# ++ "x"', ["#eval@1"]),        # over-read: a raw string with # is not stripped, nor what follows it
+    ('r#"raw \\" #eval"# ++ "x"', ["#eval@1"]),        # over-read: strings are read
     ('r"raw #eval" ++ "x"', ["#eval@1"]),
     ("axiom bad : False", ["axiom@1"]),
     ("unsafe def u : Nat := 0", ["unsafe@1"]),
@@ -216,7 +221,7 @@ CASES = [  # (body, expected tokens)
     ("by conv => lhs; run_conv pure ()", ["run_conv@1"]),
     ("by run_tacq pure ()", ["run_tacq@1"]),
     ("@[tactic Lean.Parser.Tactic.intro] def ev : T := fun _ => do x", ["tactic@1", "Lean.Parser@1"]),
-    ("@[aesop norm -100 tactic] def ev : T := do x", ["tactic@1"]),
+    ("@[aesop norm -100 tactic] def ev : T := do x", ["@[aesop]@1", "tactic@1"]),
     ("by aesop (add norm -100 tactic ev)", ["tactic@1"]),
     ("@[norm_num f _] def e : X where eval _ := do x", ["@[norm_num]@1"]),
     ("lemma a : T := by simp\n@[simp, positivity f _] def e : X := q", ["@[positivity]@2"]),
@@ -226,7 +231,7 @@ CASES = [  # (body, expected tokens)
     ("@[simp", ["@[unclosed]@1"]),
     ("@[norm_num f _] def e : X := q\nby_elab do x", ["@[norm_num]@1", "by_elab@2"]),
     # after a first reader (2026-12-22): each of the first five was driven too, and ran
-    ("@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit := do x", ["Lean.Elab@1", "TacticM@1"]),
+    ("@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit := do x", ["@[aesop]@1", "Lean.Elab@1", "TacticM@1"]),
     ("open Lean Elab\ndef ev : TacticM Unit := do x\nby aesop (add norm -100 ev)", ["open Lean@1", "TacticM@2"]),
     ("def s : String := s!\"{by_elab do return x}\"", ["by_elab@1"]),
     ("@[deprecated «)» (since := \"2026\"), norm_num f _] def e : X := q", ["@[unread]@1", "«@1"]),
@@ -238,7 +243,7 @@ CASES = [  # (body, expected tokens)
     ("def e : Lean.Elab.Tactic.«TacticM» Unit := x\n@[«norm_num» f _] def g := q", ["Lean.Elab@1", "«@1", "TacticM@1", "@[unread]@2", "«@2"]),
     ("@[to_additive «]», positivity f _] def e := q\n@[nolint «}», app_unexpander f] def g := q", ["@[unread]@1", "«@1", "@[unread]@2", "«@2"]),
     ("@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T := b", ["@[norm_num]@1", "@[norm_num]@2"]),
-    ("@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, delab] def g := q", ["@[init]@1", "@[delab]@2"]),
+    ("@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, delab] def g := q", ["@[simps]@1", "@[init]@1", "@[simps]@2", "@[delab]@2"]),
     ("def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc := q", ["Mathlib.Meta@1", "NormNumExt@1", "Simproc@2"]),
     ("def s := r\"a\nb\"\nby_elab x", ["by_elab@3"]),
     ("def a := panic! \"{\"\nby_elab x\ndef b := \"}\"", ["by_elab@2"]),
@@ -253,7 +258,7 @@ CASES = [  # (body, expected tokens)
     ("def s := s!\"{x}\"\n-- by_elab in a comment\ndef t := \"run_meta\"", ["by_elab@2", "run_meta@3"]),
     ("def s := r\"{\"\ndef t := \"by_elab\"", ["by_elab@2"]),
     ("def s := \"a \\\" {\"\ndef t := \"by_elab\"", ["by_elab@2"]),
-    ("def s := \"\\\\\"\ndef t := \"by_elab\"", ["by_elab@2"]),      # over-read: a string with a backslash ends the stripping
+    ("def s := \"\\\\\"\ndef t := \"by_elab\"", ["by_elab@2"]),      # over-read: strings are read
     ("open _root_.Lean\ndef x := _root_.IO.println 1", ["open Lean@1", "IO@2"]),
     ("def a := _root_.f\n@[init]\nIO", ["@[init]@2", "IO@3"]),
     ("def s := r\"\\\"\nby_elab x", ["by_elab@2"]),
@@ -290,13 +295,13 @@ CASES = [  # (body, expected tokens)
     ("by simp [Lean.Omega.foo, Mathlib.Vector.bar]; exact s!\"{x} and {y.toList}\"", []),
     ("@[congr, gcongr, mono, norm_cast, push_cast, grind, fun_prop, refl, symm, trans] theorem a : T := b", []),
     ("@[semireducible, always_inline, noinline, macro_inline, specialize, match_pattern] def a := b", []),
-    ("@[irreducible, instance, default_instance, coe, nolint simpNF, deprecated foo (since := \"2026\"), to_additive] def a := b", []),
+    ("@[irreducible, instance, default_instance, coe, nolint simpNF, deprecated foo (since := \"2026\"), to_additive] def a := b", ["@[to_additive]@1"]),
     ("by simp [-simprocs, foo]", []),
     ("by simp only [simprocs, ↓reduceIte, Nat.reduceAdd]", []),
     ("@[simp] lemma a : T := rfl\n@[ext, reducible] def b := c\n@[local simp ↓ high] theorem d : T := rfl", []),
-    ("@[simps (config := { rhsMd := .default }) [a, b]] def e := f", []),
+    ("@[simps (config := { rhsMd := .default }) [a, b]] def e := f", ["@[simps]@1"]),
     ("@[elab_as_elim, inline] def e := f\n@[-simp] theorem g : T := rfl", []),
-    ("@[aesop safe [constructors, cases]] inductive E", []),
+    ("@[aesop safe [constructors, cases]] inductive E", ["@[aesop]@1"]),
     ("by norm_num [foo]; positivity", []),
     ("by conv => tactic => simp", []),
     ("have := h.tactic; exact mytactic this", []),
@@ -321,18 +326,28 @@ CASES = [  # (body, expected tokens)
     ("open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean", ["open Lean@1", "open@2", "open@3"]),
     ("prefix:max \"~\" => f\nprefix /- c -/ :max \"~\" => f\nprefix\n  :max \"~\" => f\nprefix -- c\n :max \"~\" => f", ["prefix@1", "prefix@2", "prefix@3", "prefix@5"]),
     ("@[deprecated foo \"]\", norm_num f _] def e := q\n@[nolint \"a\\\"b\", x] def g := q\n@[foo', delab] def h := q", ["@[unread]@1", "@[unread]@2", "@[foo']@3", "@[delab]@3"]),
-    # after the fifth reading: an attribute that carries others (two of its three texts were driven, and ran)
-    ("@[to_additive (attr := app_unexpander f) u_add] def u := q\n@[simp, to_additive (attr:=norm_num f _)] def e := q", ["@[attr]@1", "@[attr]@2"]),
-    ("@[to_additive my_attr', simp Foo.attr, ext attr'] theorem attr : T := b", []),
+    # after the fifth and sixth readings: attributes that hand on others, take a term, or run a definition by its type. Such texts were driven, and ran
+    ("@[to_additive (attr := app_unexpander f) u_add] def u := q\n@[simp, simps (config := c)] def e := q", ["@[to_additive]@1", "@[simps]@2"]),
+    ("@[aesop norm -100] def ev : Aesop.SingleRuleTac := q\ndef e (_ : Aesop.RuleTacInput) : Aesop.BaseM T := q", ["@[aesop]@1", "Aesop.SingleRuleTac@1", "RuleTac@1", "Aesop.RuleTacInput@2", "RuleTac@2", "Aesop.BaseM@2"]),
+    ("def a : SingleRuleTac := q\ndef b (_ : RuleTacInput) : BaseM RuleTacOutput := q\ndef c : myRuleTac := q", ["RuleTac@1", "RuleTac@2", "BaseM@2", "RuleTac@2", "RuleTac@3"]),
+    ("namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat Aesop\nopen Mathlib in\nnamespace Foo -- c\n", ["namespace Lean@1", "open Aesop@4", "open Mathlib@5"]),
+    ("namespace Foo\nopen Foo.Lean' MyLean\nend Foo", []),
+    ("@[simp " + "abcdef " * 60 + "/- -/] theorem a : T := b\n@[simp " + "x' 5 " * 60 + "+] theorem b : T := c", ["@[unread]@1", "@[unread]@2"]),     # at once: a list that fails is not tried in many ways
+    ("@[" * 30000, ["@[unclosed]@1"]),
+    ("open " * 30000 + "Foo", []),
+    ("open Foo -- c\nopen Nat\nexact Lean.x -- Lean\nopen Foo -- c\n", ["open@1", "open@2"]),
+    ("@[ext foo', simp α'] theorem a : T := b", []),
+    ("exact (f)a_axiom; exact {a := 1}b_axiom", ["axiom@1", "axiom@1"]),      # over-read: no sign but those of _BEFORE_A_NAME may stand before a name
     ("@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h := q", ["@[unread]@1", "@[unread]@2"]),
     # ... and the longer names a listed word may stand in, with the English that an honest comment holds
     ("exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.IO; exact (my_import foo); exact axiom'", []),
+    ("exact _my_axiom", []),
     ("exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_import)", []),
     ("def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO, {x_syntax := 1}⟩\ndef y : foo_macro:= 1;b_import", []),
     ("-- the prefix sums of xs, a prefix, and its longest common prefix.\nexact List.prefix_append _ _", []),
     ("open Nat Real\n-- the usual order\ntheorem a : T := b", []),
     ("open Nat in\ntheorem c : T := b -- as in Lean", []),
-    ("@[deprecated foo (since := \"2026-01-02\"), simps (config := { rhsMd := .default }) [a, b]] def a := b", []),
+    ("@[deprecated foo (since := \"2026-01-02\"), simps (config := { rhsMd := .default }) [a, b]] def a := b", ["@[simps]@1"]),
 ]
 
 

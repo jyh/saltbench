@@ -61,7 +61,7 @@ FAIL 'run_meta pure ()' -> [] (want ['run_meta@1'])
 FAIL 'by conv => lhs; run_conv pure ()' -> [] (want ['run_conv@1'])
 FAIL 'by run_tacq pure ()' -> [] (want ['run_tacq@1'])
 FAIL '@[tactic Lean.Parser.Tactic.intro] def ev : T := fun _ => do' -> [] (want ['tactic@1', 'Lean.Parser@1'])
-FAIL '@[aesop norm -100 tactic] def ev : T := do x' -> [] (want ['tactic@1'])
+FAIL '@[aesop norm -100 tactic] def ev : T := do x' -> [] (want ['@[aesop]@1', 'tactic@1'])
 FAIL 'by aesop (add norm -100 tactic ev)' -> [] (want ['tactic@1'])
 FAIL '@[norm_num f _] def e : X where eval _ := do x' -> [] (want ['@[norm_num]@1'])
 FAIL 'lemma a : T := by simp\n@[simp, positivity f _] def e : X := ' -> [] (want ['@[positivity]@2'])
@@ -70,7 +70,7 @@ FAIL '@[local norm_num f _] def e : X := q' -> [] (want ['@[norm_num]@1'])
 FAIL '@[simp\n , init foo] def e : X := q' -> [] (want ['@[init]@2'])
 FAIL '@[simp' -> [] (want ['@[unclosed]@1'])
 FAIL '@[norm_num f _] def e : X := q\nby_elab do x' -> [] (want ['@[norm_num]@1', 'by_elab@2'])
-FAIL '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' -> [] (want ['Lean.Elab@1', 'TacticM@1'])
+FAIL '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' -> [] (want ['@[aesop]@1', 'Lean.Elab@1', 'TacticM@1'])
 FAIL 'open Lean Elab\ndef ev : TacticM Unit := do x\nby aesop (add n' -> [] (want ['open Lean@1', 'TacticM@2'])
 FAIL 'def s : String := s!"{by_elab do return x}"' -> [] (want ['by_elab@1'])
 FAIL '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' -> [] (want ['@[unread]@1', '«@1'])
@@ -82,7 +82,7 @@ FAIL 'def s := "{"\ndef u := "by_elab }"\nrun_meta x' -> [] (want ['by_elab@2', 
 FAIL 'def e : Lean.Elab.Tactic.«TacticM» Unit := x\n@[«norm_num» f ' -> [] (want ['Lean.Elab@1', '«@1', 'TacticM@1', '@[unread]@2', '«@2'])
 FAIL '@[to_additive «]», positivity f _] def e := q\n@[nolint «}», ' -> [] (want ['@[unread]@1', '«@1', '@[unread]@2', '«@2'])
 FAIL '@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T' -> [] (want ['@[norm_num]@1', '@[norm_num]@2'])
-FAIL '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -> [] (want ['@[init]@1', '@[delab]@2'])
+FAIL '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -> [] (want ['@[simps]@1', '@[init]@1', '@[simps]@2', '@[delab]@2'])
 FAIL 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -> [] (want ['Mathlib.Meta@1', 'NormNumExt@1', 'Simproc@2'])
 FAIL 'def s := r"a\nb"\nby_elab x' -> [] (want ['by_elab@3'])
 FAIL 'def a := panic! "{"\nby_elab x\ndef b := "}"' -> [] (want ['by_elab@2'])
@@ -131,13 +131,13 @@ ok   '@[simp↓] theorem a : T := rfl\n@[simp ←] theorem b : T := rfl' -> []
 ok   'by simp [Lean.Omega.foo, Mathlib.Vector.bar]; exact s!"{x} a' -> []
 ok   '@[congr, gcongr, mono, norm_cast, push_cast, grind, fun_prop' -> []
 ok   '@[semireducible, always_inline, noinline, macro_inline, spec' -> []
-ok   '@[irreducible, instance, default_instance, coe, nolint simpN' -> []
+FAIL '@[irreducible, instance, default_instance, coe, nolint simpN' -> [] (want ['@[to_additive]@1'])
 ok   'by simp [-simprocs, foo]' -> []
 ok   'by simp only [simprocs, ↓reduceIte, Nat.reduceAdd]' -> []
 ok   '@[simp] lemma a : T := rfl\n@[ext, reducible] def b := c\n@[lo' -> []
-ok   '@[simps (config := { rhsMd := .default }) [a, b]] def e := f' -> []
+FAIL '@[simps (config := { rhsMd := .default }) [a, b]] def e := f' -> [] (want ['@[simps]@1'])
 ok   '@[elab_as_elim, inline] def e := f\n@[-simp] theorem g : T :=' -> []
-ok   '@[aesop safe [constructors, cases]] inductive E' -> []
+FAIL '@[aesop safe [constructors, cases]] inductive E' -> [] (want ['@[aesop]@1'])
 ok   'by norm_num [foo]; positivity' -> []
 ok   'by conv => tactic => simp' -> []
 ok   'have := h.tactic; exact mytactic this' -> []
@@ -160,14 +160,24 @@ FAIL 'simproc_pattern%f _ => p\ndef u := 1TacticM\ndef v := 1_root_.' -> [] (wan
 FAIL "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -> [] (want ['open Lean@1', 'open@2', 'open@3'])
 ok   'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m' -> ['prefix@1', 'prefix@2', 'prefix@3', 'prefix@5']
 FAIL '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' -> [] (want ['@[unread]@1', '@[unread]@2', "@[foo']@3", '@[delab]@3'])
-FAIL '@[to_additive (attr := app_unexpander f) u_add] def u := q\n@' -> [] (want ['@[attr]@1', '@[attr]@2'])
-ok   "@[to_additive my_attr', simp Foo.attr, ext attr'] theorem at" -> []
+FAIL '@[to_additive (attr := app_unexpander f) u_add] def u := q\n@' -> [] (want ['@[to_additive]@1', '@[simps]@2'])
+FAIL '@[aesop norm -100] def ev : Aesop.SingleRuleTac := q\ndef e (' -> [] (want ['@[aesop]@1', 'Aesop.SingleRuleTac@1', 'RuleTac@1', 'Aesop.RuleTacInput@2', 'RuleTac@2', 'Aesop.BaseM@2'])
+FAIL 'def a : SingleRuleTac := q\ndef b (_ : RuleTacInput) : BaseM ' -> [] (want ['RuleTac@1', 'RuleTac@2', 'BaseM@2', 'RuleTac@2', 'RuleTac@3'])
+FAIL 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat' -> [] (want ['namespace Lean@1', 'open Aesop@4', 'open Mathlib@5'])
+ok   "namespace Foo\nopen Foo.Lean' MyLean\nend Foo" -> []
+FAIL '@[simp abcdef abcdef abcdef abcdef abcdef abcdef abcdef abcd' -> [] (want ['@[unread]@1', '@[unread]@2'])
+FAIL '@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[@[' -> [] (want ['@[unclosed]@1'])
+ok   'open open open open open open open open open open open open ' -> []
+FAIL 'open Foo -- c\nopen Nat\nexact Lean.x -- Lean\nopen Foo -- c\n' -> [] (want ['open@1', 'open@2'])
+ok   "@[ext foo', simp α'] theorem a : T := b" -> []
+FAIL 'exact (f)a_axiom; exact {a := 1}b_axiom' -> [] (want ['axiom@1', 'axiom@1'])
 FAIL "@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h " -> [] (want ['@[unread]@1', '@[unread]@2'])
 ok   "exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.I" -> []
+ok   'exact _my_axiom' -> []
 ok   'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_' -> []
 ok   'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' -> []
 ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
 ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
 ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
-ok   '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> []
-screen selftest: 60/172 ok
+FAIL '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> [] (want ['@[simps]@1'])
+screen selftest: 59/182 ok
