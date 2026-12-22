@@ -77,8 +77,15 @@
 #   G52 p*q* beside p*qz · G53 p?q? beside p?qz, the sibling's .lake/packages holding G36's link (the first run escaped only)
 #                                                                              -> a symlink under
 #   G54-G56 a project named p* p? p[z] with G37's link in its OWN .lake/packages (an escape that no longer matches the project's own
-#       path refuses: the safe direction, unasserted before) -> passes (the later frozenA refusal). Not p\z: a LEANPROJ path holding
-#       \ refuses at the lakefile pin whatever the walk does, because shasum prefixes \ to its line for such a path.
+#       path refuses: the safe direction, unasserted before) -> passes (the later frozenA refusal). G58 is their p\z.
+#   (G57, r305: kent's read of #515, its LOW and NOTE 1: every arm's glob character sat in the project's OWN name, so an escape of
+#   the basename and below, the ancestors raw, read 57 of 57; and gl()'s arms name the refusal, not the link, exact only while each
+#   plant holds one link: a plant with two must name its link, as G57 does.)
+#   G57 an ancestor named a57* (LS_ROOT) holding the project and another project whose .lake/packages holds G36's link
+#                                                                              -> a symlink under, naming that link
+#   G58 a project named p\z with G37's link in its OWN .lake/packages (r348). Until then such a path refused at the lakefile pin whatever
+#       the walk did: shasum prefixes \ to its line when the NAME it is given holds one, and sha() took that for the digest
+#                                                                              -> passes (the later frozenA refusal)
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -262,7 +269,10 @@ gl G52 'p*q*' 'p*qz' 'an escape of the first glob run only'; gl G53 'p?q?' 'p?qz
 glo() {   # glo <id> <project dir name>: a project whose path holds a glob character, with G37's link in its OWN .lake/packages
   local n=${1#G}; mkdir -p "$R/ls$n"; cp -R "$LP" "$R/ls$n/$2"; mkdir -p "$R/ls$n/$2/.lake/packages/foo"; ln -s "$R/far36" "$R/ls$n/$2/.lake/packages/foo/lnk"
   clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" "$LATER" "a project named $2 with a link in its OWN .lake/packages (allowed; kent's read of #514, NOTE 1)"; }
-glo G54 'p*'; glo G55 'p?'; glo G56 'p[z]'
+glo G54 'p*'; glo G55 'p?'; glo G56 'p[z]'; glo G58 'p\z'
+mkdir -p "$R/a57*/other/clever/.lake/packages"; cp -R "$LP" "$R/a57*/clever"; ln -s "$R/far36/problem_3.lean" "$R/a57*/other/clever/.lake/packages/notes.lean"
+clean "$R/g57/views"; LPX="$R/a57*/clever" run G57 "$R/g57/bench" "$R/g57/views" '/a57*/other/clever/.lake/packages/notes.lean -> ' \
+  'an ancestor named a57* holding the project and another project'"'"'s .lake/packages with a link (kent'"'"'s read of #515, LOW)'
 mkdir -p "$R/ls48/human_eval"; cp -R "$LP" "$R/ls48/clever"
 clean "$R/g48/views"; LPX="$R/ls48/clever" run G48 "$R/g48/bench" "$R/g48/views" 'solution-bearing file under' 'a real human_eval/ dir under LS_ROOT (M1)'
 mkdir -p "$R/ls49/sample_examples"; cp -R "$LP" "$R/ls49/clever"

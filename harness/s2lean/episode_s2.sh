@@ -50,7 +50,7 @@ ARMFILE="$H/arms/$arm.md"; [ "$arm" = "a1" ] && [ -f "$S2/placebo.md" ] && ARMFI
 CLAUDE_BIN="${CLAUDE_BIN:-$(command -v claude)}"
 PINNED_CLAUDE=$(grep '^claude-version ' "$H/HASHES.txt" | cut -d' ' -f2)
 AGENT_PATH="${AGENT_PATH:-/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin:$REAL_HOME/.local/bin}"
-sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1; }
+sha() { shasum -a 256 "$1" 2>/dev/null | cut -d' ' -f1 | tr -d '\\'; }     # shasum puts a \ before the digest when the name holds one. Not by stdin: there a folder reads as an empty file, and arms/a0.md is one
 pin2() { grep -F -- "$1 " "$H/HASHES.txt" | grep -E "^$1 " | head -1 | cut -d' ' -f2; }     # `<key> <sha>`
 pin3() { grep -F -- "$1 $2 " "$H/HASHES.txt" | grep -E "^$1 $2 " | head -1 | cut -d' ' -f3; } # `<key> <task> <sha>`
 refuse() { echo "REFUSE: $*"; rm -rf "$EP" "$ST"; exit "${1:+3}"; }
