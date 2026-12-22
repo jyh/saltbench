@@ -906,6 +906,35 @@ run_push 1 red-25m-latin1 -f origin refs/tags/tag-25m
 expect_out red-25m-latin1 "private-record"
 git -C "$W" checkout -q main
 
+# ARM 25n to 25p (a first reader of #541). An annotated tag carries its name INSIDE the object as well, and only the ref's name was asked (25n). A tag
+#   re-annotated on a commit that origin holds under that same tag alone was refused for scanning zero commits (25o). The infra gate's path was
+#   split at a space, so no annotated tag could be pushed from a directory with one in its name (25p).
+note "ARM 25n a refused word in the tag's own name, under a clean ref     expect 1"
+git -C "$W" tag -a "tidy-$KIN_WORD" -m "a clean message" "$GOOD"
+run_push 1 red-25n-inner origin "refs/tags/tidy-$KIN_WORD:refs/tags/tag-25n"
+expect_out red-25n-inner "carries a forbidden shape (named above)"
+tag_not_landed red-25n-inner tag-25n
+note "ARM 25o a tag re-annotated on a commit only that tag holds          expect 0"
+git -C "$W" checkout -q -b b25o "$GOOD"
+commit_file clean25o.txt "nothing wrong with this line" "b25o: a clean commit only the tag adds"
+git -C "$W" tag -a tag-25o -m "a clean message" HEAD
+run_push 0 green-25o-first origin refs/tags/tag-25o
+git -C "$W" tag -f -a tag-25o -m "a clean message, again" HEAD >/dev/null
+run_push 0 green-25o-again -f origin refs/tags/tag-25o
+expect_out green-25o-again "present target on origin"
+[ "$(remote_tag tag-25o)" = "$(git -C "$W" rev-parse refs/tags/tag-25o)" ] || bad "green-25o-again: the tag did NOT move on the remote"
+commit_file dirty25o.txt "see $PRIVATE_PATH" "b25o: a commit the moved tag would add"
+git -C "$W" tag -f -a tag-25o -m "a clean message, moved on" HEAD >/dev/null
+run_push 1 red-25o-moved -f origin refs/tags/tag-25o
+git -C "$W" checkout -q main
+note "ARM 25p an annotated tag from a directory with a space in its name  expect 0"
+W25P=$W
+mkdir -p "$SBX/a space" && cp -R "$W" "$SBX/a space/w" && W="$SBX/a space/w"
+git -C "$W" tag -a tag-25p -m "a clean message" "$GOOD"
+run_push 0 green-25p-space origin refs/tags/tag-25p
+expect_out green-25p-space "annotated tag object scanned"
+W=$W25P
+
 # ── ARM 26 ── A PUSH TO ANOTHER REMOTE IS JUDGED BY ORIGIN's REFS, and its receipt says so. The first cut of #541 judged it by the other
 #   remote's own refs, and a non-author's read found two new behaviours, which these arms hold out: a remote that shares no history put the
 #   whole push on the message arm alone, so a private path in a file line landed (26); and a remote whose default branch is old put main's
