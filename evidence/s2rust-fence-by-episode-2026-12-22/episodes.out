@@ -14,19 +14,22 @@
 09-02T09:56 ep-b6310c13 c94b7143 claude-opus-5 40 PASS calls {'Bash': 34} errors {}
 09-02T10:04 ep-3e844002 c94b7143 claude-opus-5 40 PASS calls {'Bash': 26} errors {'Bash': 2}
 09-02T10:12 ep-99735220 c94b7143 claude-opus-5 40 PASS calls {'Bash': 38} errors {'Bash': 2}
+       ('Bash', ' ~/.claude-bench-rust/projects/-Users-jyh-work-rust-ep-99735220-repo/memory/MEMORY.md 2>&1', 'PreToolUse:Bash hook error: [~/bench-rust/harness/hook-deny-network.sh]: BLOCKED by the episode harness: this command reaches outside the checkout (ne')
 09-02T10:27 ep-651e86f2 c94b7143 claude-opus-5 40 PASS calls {'Bash': 37} errors {}
 09-02T15:32 ep-c392a7ac c94b7143 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 40, 'Read': 41} errors {'Bash': 2, 'Read': 3}
+       ('Bash', 'ude-bench-rust/projects/-Users-jyh-work-rust-ep-c392a7ac-repo/memory/MEMORY.md 2>/dev/null', 'PreToolUse:Bash hook error: [~/bench-rust/harness/hook-deny-network.sh]: BLOCKED by the episode harness: this command reaches outside the checkout (ne')
        ('Read', '~/work-rust/ep-c392a7ac/repo/task.rs', 'File content (69166 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search f')
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "/Us')
-       ('Read', '.claude-bench-rust/projects/-Users-jyh-work-rust-ep-c392a7ac-repo/memory/MEMORY.md', 'File does not exist. Note: your current working directory is ~/work-rust/ep-c392a7ac/repo.')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "~/w')
+       ('Read', '~/.claude-bench-rust/projects/-Users-jyh-work-rust-ep-c392a7ac-repo/memory/MEMORY.md', 'File does not exist. Note: your current working directory is ~/work-rust/ep-c392a7ac/repo.')
 09-02T16:27 ep-6da59202 94356882 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 19, 'Read': 22} errors {'Bash': 1, 'Read': 2}
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 92 of 92 bytes): {"file_path": "/Us')
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 92 of 92 bytes): {"file_path": "/Us')
+       ('Bash', 'ude-bench-rust/projects/-Users-jyh-work-rust-ep-6da59202-repo/memory/MEMORY.md 2>/dev/null', 'PreToolUse:Bash hook error: [~/bench-rust/harness/hook-deny-network.sh]: BLOCKED by the episode harness: this command reaches outside the checkout (ne')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 92 of 92 bytes): {"file_path": "~/w')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 92 of 92 bytes): {"file_path": "~/w')
 09-02T16:40 ep-c2300e39 94356882 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 14, 'Read': 26} errors {'Read': 1}
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "/Us')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "~/w')
 09-02T16:53 ep-f1b92367 94356882 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 18, 'Read': 22} errors {'Read': 1}
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 94 of 94 bytes): {"file_path": "/Us')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 94 of 94 bytes): {"file_path": "~/w')
 09-02T17:11 ep-5d3d567c 94356882 claude-sonnet-5 120 PASS calls {'Bash': 34, 'Read': 39, 'Edit': 5} errors {'Read': 3}
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "/Us')
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 82 of 82 bytes): {"file_path": "/Us')
-       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 105 of 105 bytes): {"file_path": "/')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "~/w')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 82 of 82 bytes): {"file_path": "~/w')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 105 of 105 bytes): {"file_path": "~')
