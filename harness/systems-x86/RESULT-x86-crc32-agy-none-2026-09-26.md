@@ -112,3 +112,9 @@ Over the complete matrix's agy cells of record: **salt-diet 32 of 141 (34 counti
 to manufacture a salt-diet advantage, but its sign on cost and outcome is not measured here. A hit is a failure the
 stream PRINTED, not a changed outcome, and no figure above is re-read. Source: `evidence/o37-agy-tmpclaude-2026-11-15/` (README: method, controls, limits).
 The Claude lane is not measured by it.
+
+## ⚖️ ADDENDUM — 2026-12-21: CRC-32 IS NOT A HELD-OUT PROOF TASK. APPENDED; everything above is unchanged.
+*bench.* A complete Lean 4 proof of table-driven CRC-32 was public by 2026-03-03, before these cells ran
+(`evidence/crc32-public-proof-2026-12-21/README.md`). No count, pass or price above moves. A pass here does not show that a model found the
+argument without having seen it. Comparing the cells' own Lean text with that proof found no sign of copying, which does not
+show that no model had seen it.
