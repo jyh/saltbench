@@ -36,3 +36,13 @@ DROPS an empty-patch prediction before evaluation (`run_evaluation.py`: `empty_p
 harness therefore grades the UNMODIFIED tree, which is the control's meaning: all F2P must fail, all
 P2P must pass. Control (ii) unchanged. The table above gains no column; the trigger value for (i)
 reads `preflight(noop)`.
+
+---
+**NOTE 2026-12-21 (paper seat; appended, nothing above is edited).** The row "none yet — no run has
+occurred" was true when this log was created. One run has occurred since: stage 0, 2026-08-29, on the
+first 15 tasks of the pilot draw, both control arms. Its two controls ran on all 15 before either arm:
+pre-flight 15 of 15, gold control 15 of 15, nothing excluded (`RESULTS-stage0-2026-08-29.md`, the
+protocol paragraph and the morning line). The table has no rows for those 15: the per-task control
+records are in that run's archive, which is not in this repository (`PROVENANCE.md` section 4). The rest
+of the 80 instances were never run, because the substrate was abandoned as saturated
+(`paper/saltbench-v1.tex`, Section 10.2).
