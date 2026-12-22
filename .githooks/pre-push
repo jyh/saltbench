@@ -231,10 +231,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     # The new tip is ON the default branch (a branch fast-forwarded along it): every commit it gains is public already, and scanning
     #   them again refused the push for the mainline's own residue (prove_pre_push.sh ARM 23e). NOT when the default branch itself is
     #   pushed: its remote tip is behind this clone's copy of it only when the remote was taken back (a purge), and a push from a
-    #   clone that has not fetched since would publish the removed commits again (ARM 23g), so that push is read. LIMIT: "public already"
-    #   is what this clone last fetched. The removed commits pushed to ANOTHER branch from such a clone pass here; Scrub reads them.
+    #   clone that has not fetched since would publish the removed commits again (ARM 23g), so that push is read. For the same reason origin
+    #   is asked where its default branch is now, and any other answer than this clone's copy, or none, means the push is read (ARM 23o).
+    #   LIMIT: the removed commits pushed from such a clone as a NEW branch, or under a tag, pass here; Scrub reads the branch.
     if [ -n "${MB:-}" ] && [ "$MB" = "$(git rev-parse "$local_sha")" ] \
-       && [ "${remote_ref#refs/heads/}" != "${DEF#refs/remotes/origin/}" ]; then
+       && [ "${remote_ref#refs/heads/}" != "${DEF#refs/remotes/origin/}" ] \
+       && [ "$(git ls-remote origin "refs/heads/${DEF#refs/remotes/origin/}" 2>/dev/null | cut -f1)" = "$(git rev-parse "$DEF")" ]; then
       if [ "$refbad" -ne 0 ]; then status=1; continue; fi
       echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have (its tip is on $DEF); nothing to scan.${BRNOTE}"
       continue
