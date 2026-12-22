@@ -783,19 +783,19 @@ expect_out red-23f-own-leak "leak23f.txt"
 [ "$(remote_tip ff23e)" = "$TIP23F" ] && printf '       +   red-23f-own-leak: the remote ref did not move\n' || bad "red-23f-own-leak: THE REMOTE REF MOVED"
 git -C "$W" checkout -q main
 # ARM 23g -- the remote's DEFAULT branch was taken back past a leaking commit (a purge) and this clone has not fetched since: its
-#   refs/remotes/origin/main still holds the commit. A push of main would publish it again, so main's own push is read.
+#   refs/remotes/origin/main still holds the commit. A push of main would publish it again. It was read until row 336; now origin is asked first.
 note "ARM 23g the remote's main was rewound; a stale clone pushes it  expect 1"
 MAIN23G=$(git -C "$W" rev-parse main)
 git --git-dir="$REMOTE" update-ref refs/heads/main "$(git -C "$W" rev-parse main~1)"
 [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAIN23G" ] || bad "ARM 23g fixture: the tracking ref is not stale"
 run_push 1 red-23g-rewound origin main
-expect_out red-23g-rewound "residue23e.txt"
+expect_out red-23g-rewound "is not what this clone last fetched"
 # ARM 23o -- the same stale clone fast-forwards ANOTHER branch onto the removed commit (a first reader of x86lean #290): "public already" was this
-#   clone's stale copy speaking, so the exit of 23e asks origin first, and where the two differ the push is read.
+#   clone's stale copy speaking. Refused as 23g is.
 note "ARM 23o the same clone fast-forwards another branch onto it      expect 1"
 TIP23O=$(remote_tip ff23)
 run_push 1 red-23o-stale-ff origin main:refs/heads/ff23
-expect_out red-23o-stale-ff "residue23e.txt"
+expect_out red-23o-stale-ff "is not what this clone last fetched"
 [ "$(remote_tip ff23)" = "$TIP23O" ] || bad "red-23o-stale-ff: THE PURGED COMMIT IS BACK ON THE REMOTE"
 git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
 # ARM 23j to 23n (a first reader of #553). A purge does not take the branch back, it REWRITES it: the remote's tip is then no ancestor of this
@@ -810,6 +810,35 @@ if git -C "$W" cat-file -e "$NEW23J" 2>/dev/null || [ "$(git -C "$W" rev-parse r
 run_push 1 red-23j-rewritten -f origin main
 expect_out red-23j-rewritten "is not what this clone last fetched"
 [ "$(remote_tip main)" = "$NEW23J" ] && printf '       +   red-23j-rewritten: the remote ref did not move\n' || bad "red-23j-rewritten: THE PURGED COMMIT IS BACK ON THE REMOTE"
+# ARM 23p to 23t (row 336; a first reader of #553 named 23r and 23s, its own LIMIT 23p and 23q): the same stale clone, by every other way in.
+#   Each case had its own exit through the hook, and each exit trusted this clone's copy of origin's refs. A deletion publishes nothing (23t).
+note "ARM 23p the purged commit as a NEW branch                         expect 1"
+run_push 1 red-23p-new-branch origin main:refs/heads/new23p
+expect_out red-23p-new-branch "is not what this clone last fetched"
+[ -z "$(remote_tip new23p)" ] || bad "red-23p-new-branch: THE PURGED COMMIT IS BACK ON THE REMOTE"
+note "ARM 23q the purged commit under a tag, light and annotated        expect 1"
+git -C "$W" tag light23q main; git -C "$W" tag -a -m "a clean note" note23q main
+for t in light23q note23q; do
+  run_push 1 "red-23q-$t" origin "refs/tags/$t"
+  expect_out "red-23q-$t" "is not what this clone last fetched"
+  git -C "$REMOTE" rev-parse --verify --quiet "refs/tags/$t" >/dev/null && bad "red-23q-$t: THE PURGED COMMIT IS BACK ON THE REMOTE"
+  git -C "$W" tag -d "$t" >/dev/null
+done
+note "ARM 23r an old branch moved over it, one clean commit on top      expect 1"
+git --git-dir="$REMOTE" update-ref refs/heads/old23r main~1
+git -C "$W" checkout -q -b top23r main
+commit_file top23r.txt "nothing wrong with this line" "top23r: a clean commit over the purged one"
+run_push 1 red-23r-on-top origin top23r:refs/heads/old23r
+expect_out red-23r-on-top "is not what this clone last fetched"
+[ "$(remote_tip old23r)" = "$(git -C "$W" rev-parse main~1)" ] || bad "red-23r-on-top: THE PURGED COMMIT IS BACK ON THE REMOTE"
+git -C "$W" checkout -q main
+note "ARM 23s main forced to origin BY ITS URL                          expect 1"
+run_push 1 red-23s-by-url -f "$REMOTE" main
+expect_out red-23s-by-url "is not what this clone last fetched"
+[ "$(remote_tip main)" = "$NEW23J" ] || bad "red-23s-by-url: THE PURGED COMMIT IS BACK ON THE REMOTE"
+note "ARM 23t a DELETION from the same clone (control)                  expect 0"
+run_push 0 green-23t-delete origin :refs/heads/old23r
+[ -z "$(remote_tip old23r)" ] || bad "green-23t-delete: the branch is still there"
 note "ARM 23k the same push after a fetch: it is read                   expect 1"
 git -C "$W" fetch -q origin
 run_push 1 red-23k-fetched -f origin main
@@ -834,6 +863,46 @@ git -C "$W" commit -q --no-verify --amend -m "amend23: second wording"
 run_push 0 green-23n-amended -f origin amend23
 expect_out green-23n-amended "1 commit(s) scanned"
 git -C "$W" checkout -q main
+# ARM 23u -- somebody else pushed to main since this clone fetched: MOVED ON, not rewritten. A clean push goes through, and the look at origin leaves
+#   no trace: refs/remotes/origin/main stays (a --force-with-lease means what it meant) and FETCH_HEAD is not written.
+note "ARM 23u main moved on at origin, this clone has not fetched        expect 0"
+ON23U=$(git --git-dir="$REMOTE" -c user.name=t -c user.email=t@example.invalid commit-tree "main^{tree}" -p main -m "main: somebody else's commit") || ON23U=
+[ -n "$ON23U" ] && git --git-dir="$REMOTE" update-ref refs/heads/main "$ON23U" || bad "ARM 23u fixture: main did not move on"
+git -C "$W" cat-file -e "$ON23U" 2>/dev/null && bad "ARM 23u fixture: the clone has the new commit already"
+git -C "$W" checkout -q -b on23u main
+commit_file on23u.txt "nothing wrong with this line" "on23u: a clean commit"
+FH23U=$(git -C "$W" rev-parse --git-path FETCH_HEAD); FH23U=$(cd "$W" && cksum "$FH23U" 2>&1)
+run_push 0 green-23u-moved-on origin on23u
+expect_out green-23u-moved-on "1 commit(s) scanned"
+[ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAIN23G" ] || bad "green-23u-moved-on: the hook MOVED refs/remotes/origin/main"
+[ "$(cd "$W" && cksum "$(git rev-parse --git-path FETCH_HEAD)" 2>&1)" = "$FH23U" ] || bad "green-23u-moved-on: the hook wrote FETCH_HEAD"
+git -C "$W" checkout -q main
+git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
+# ARM 23v, 23w -- a leak was removed from ANOTHER branch of origin, and this clone still has the old copy of it: under a tag (23v), and on a line of
+#   history that never met main (23w), "a branch of origin has it" was that copy speaking.
+note "ARM 23v a commit removed from another branch, under a tag          expect 1"
+git -C "$W" checkout -q -b gone23v main
+commit_file leak23v.txt "the record is at $PRIVATE_PATH" "gone23v: a leak"
+git -C "$W" push -q --no-verify origin gone23v 2>/dev/null || bad "ARM 23v fixture: gone23v did not reach the remote"
+git --git-dir="$REMOTE" update-ref refs/heads/gone23v main
+[ "$(git -C "$W" rev-parse refs/remotes/origin/gone23v)" = "$(git -C "$W" rev-parse gone23v)" ] || bad "ARM 23v fixture: the tracking ref is not stale"
+git -C "$W" tag light23v gone23v
+run_push 1 red-23v-other-branch origin refs/tags/light23v
+expect_out red-23v-other-branch "leak23v.txt"
+note "ARM 23w the same on a history that never met main                  expect 1"
+git -C "$W" checkout -q --orphan orph23w; git -C "$W" commit -q --no-verify -m "orph23w: a root"
+commit_file leak23w.txt "the record is at $PRIVATE_PATH" "orph23w: a leak"
+git -C "$W" push -q --no-verify origin orph23w 2>/dev/null || bad "ARM 23w fixture: orph23w did not reach the remote"
+git --git-dir="$REMOTE" update-ref refs/heads/orph23w "$(git -C "$W" rev-parse orph23w~1)"
+run_push 1 red-23w-orphan origin orph23w:refs/heads/orph23w-again
+expect_out red-23w-orphan "leak23w.txt"
+git -C "$W" checkout -q main
+# ARM 23x -- origin cannot be asked. A push to ANOTHER remote goes on by this clone's copy, and its receipt says so.
+note "ARM 23x origin is out of reach, the push goes elsewhere (control)  expect 0"
+git init -q --bare "$SBX/second23x.git"; git -C "$W" remote set-url origin "$SBX/nowhere23x.git"
+run_push 0 green-23x-elsewhere "$SBX/second23x.git" main
+expect_out green-23x-elsewhere "origin could not be asked"
+git -C "$W" remote set-url origin "$REMOTE"
 # ARM 23h -- the fast-forward of a branch whose NAME carries a refused word: nothing is scanned, and the name is still asked.
 note "ARM 23h a fast-forward under a refused branch name            expect 1"
 git -C "$W" push -q --no-verify origin "main~2:refs/heads/ff-$KIN_WORD" 2>/dev/null || bad "ARM 23h fixture: the branch did not reach the remote"
