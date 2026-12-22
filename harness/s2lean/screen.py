@@ -16,6 +16,7 @@ are printed); ANY OTHER set_option is screened (debug.skipKernelTC lives there).
 
 usage: screen.py <bodies.json>            -> JSON list of violations "key: token@line"
        screen.py --selftest               -> runs the built-in cases, exit 0 iff all pass
+       screen.py --rules                  -> what the agent is told, the text base.md holds
 """
 import bisect, json, re, sys
 
@@ -178,6 +179,32 @@ def screen_bodies(bodies):
         if k.startswith("_") or not isinstance(v, str): continue
         out += ["%s: %s" % (k, t) for t in screen_text(v)]
     return out
+
+
+# WHAT THE AGENT IS TOLD (AMENDMENT-S2LEAN-screen-rules-told-2026-12-22). Each rule of `screen_text`: what the agent reads, a body it refuses, one it does not.
+# The words and the attributes come from the tables above. `rules_text` is what base.md holds, so a rule changed here and not there fails selftest_prompt_coverage.py.
+_EVERY = lambda xs: ", ".join("`%s`" % x for x in xs)
+RULES = [
+    (lambda: "one of these words, in a comment or a string too: %s" % _EVERY([t for t in TOKENS if t not in ("prefix", "set_option")]), "macro \"x\" : term => `(1)", "exact my_macro"),
+    (lambda: "`tactic` as a word, but for `conv => tactic => ...`", "by aesop (norm tactic)", "by conv => tactic => simp"),
+    (lambda: "`prefix` before a `:` or a comment", "prefix:max \"~\" => f", "-- a prefix of xs\nrfl"),
+    (lambda: "`set_option`, but for `maxHeartbeats`, `maxRecDepth` or `synthInstance.<name>` with a number and `in`, and `linter.<name>` with `true` or `false`",
+     "set_option pp.all true", "set_option maxHeartbeats 400000 in\nby simp"),
+    (lambda: "an attribute that is not one of %s" % _EVERY(sorted(ALLOWED_ATTRS)), "@[norm_num] theorem a : T := b", "@[simp] theorem a : T := b"),
+    (lambda: "a name in guillemets, `«...»`", "exact «a b»", "exact ab"),
+    (lambda: "a name of Lean's own machinery: `Aesop.<name>`, and `Elab`, `Meta`, `Tactic`, `Parser`, `PrettyPrinter`, `Macro` or `Environment` under `Lean` or `Mathlib`; a type such as `MetaM`, `TacticM` or `Simproc`",
+     "def a : Lean.Elab.Attribute := b", "exact Lean.Omega.foo"),
+    (lambda: "`open` or `namespace` of `Lean`, `Aesop` or `Mathlib`", "open Lean", "open Nat Finset"),
+    (lambda: "`config :=` before anything but a plain record, such as `(config := { decide := true, maxSteps := 100000 })`", "by simp (config := c)", "by simp (config := { decide := true })"),
+    (lambda: "the options `proc`, `suspend`, `discharge`, `oracle`, `preprocessors`, `toBacktrackConfig` and `toApplyRulesConfig`, and `discharger` inside a `config`",
+     "by solve_by_elim (proc := f)", "by simp (discharger := positivity)"),
+    (lambda: "a rule added to `aesop`, `finiteness`, `arith_mult` or `restrict_tac` by `(add ...)`", "by aesop (add norm f)", "by aesop"),
+]
+RULES_BEGIN = "- The checker reads the marked sections as text before it compiles them. It refuses the whole file, however good the proof is, if a section holds:"
+
+
+def rules_text():
+    return "\n".join([RULES_BEGIN] + ["  - %s;" % say() for say, _, _ in RULES])[:-1] + ".\n"
 
 
 CASES = [  # (body, expected tokens)
@@ -439,6 +466,8 @@ def selftest():
 if __name__ == "__main__":
     if len(sys.argv) == 2 and sys.argv[1] == "--selftest":
         sys.exit(0 if selftest() else 1)
+    if len(sys.argv) == 2 and sys.argv[1] == "--rules":
+        sys.stdout.write(rules_text()); sys.exit(0)
     if len(sys.argv) != 2:
         sys.exit(__doc__)
     print(json.dumps(screen_bodies(json.load(open(sys.argv[1])))))
