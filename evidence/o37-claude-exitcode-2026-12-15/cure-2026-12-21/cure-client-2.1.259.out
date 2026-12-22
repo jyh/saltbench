@@ -1,0 +1,22 @@
+FENCE rendered: denyRead 1316 · denyWrite 1324 (tmp entries ['/private/tmp', '/tmp', '/var/tmp']) · allowWrite None
+client 2.1.259 sha256/16 884baa38fe1a624b
+== unset: <dir>/claude-<uid> is - bytes · client rc=0 · 37 s for 5 commands
+   [true] error=True "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-2a46\""
+   [exit 7] error=True "\"Exit code 7\""
+   [echo a > f; cat f] error=True "\"Exit code 1\\ncat: stdout: Operation not permitted\""
+   [/Library/Developer/CommandLineTool] error=True "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-1c2b\""
+   [echo T=$TMPDIR; echo x > "$TMPDIR/] error=True "\"Exit code 1\\nT=/tmp/claude-501\\n(eval):1: operation not permitted: /tmp/claude-501/w\""
+== 44 bytes: <dir>/claude-<uid> is 44 bytes · client rc=0 · 36 s for 5 commands
+   [true] error=False "\"(Bash completed with no output)\""
+   [exit 7] error=True "\"Exit code 7\""
+   [echo a > f; cat f] error=False "\"a\""
+   [/Library/Developer/CommandLineTool] error=False "\"42\""
+   [echo T=$TMPDIR; echo x > "$TMPDIR/] error=True "\"Exit code 1\\nT=<home>/r338t44zzzzzzzzzzzzzzz\\n(eval):1: operation not permitted: <home>/r338t44zzzzzzzzzzzzzzz/w\""
+== 45 bytes: <dir>/claude-<uid> is 45 bytes · client rc=0 · 35 s for 5 commands
+   [true] error=True "\"Exit code 1\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-7b81\""
+   [exit 7] error=True "\"Exit code 7\""
+   [echo a > f; cat f] error=True "\"Exit code 1\\na\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-45e0\""
+   [/Library/Developer/CommandLineTool] error=True "\"Exit code 1\\n42\\nzsh:1: operation not permitted: /tmp/claude-501/cwd-097e\""
+   [echo T=$TMPDIR; echo x > "$TMPDIR/] error=True "\"Exit code 1\\nT=<home>/r338t45zzzzzzzzzzzzzzzz\\n(eval):1: operation not permitted: <home>/r338t45zzzzzzzzzzzzzzzz/w\""
+short dirs left: []
+fixture root and config dir removed: True

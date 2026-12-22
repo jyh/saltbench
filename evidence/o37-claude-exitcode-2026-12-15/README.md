@@ -67,3 +67,23 @@ Files: `census_exitcode.py` → `census-exitcode.tsv` (one row per transcript), 
 `lastword.py` → `lastword.out` · `notes_census.py` → `notes-census.out` · `result_files_map.py` → `result-files-map.tsv` · `drive/`.
 Re-run of the drive: in a directory holding `bin/` (the client binary) and `src/` (the four files of `drive/`),
 `R315_BIN=<client> python3 -I src/exitcode.py`. The two `.out` files are its result lines.
+
+## CORRECTION, 2026-12-21: the exit status is NOT lost for good; it depends on the length of the directory's path
+
+Above, under "A second effect", this file says of `CLAUDE_CODE_TMPDIR`: "the exit status is lost all the same". **That was true of the directory that drive
+used, and not in general.** The client writes the shell's directory under `CLAUDE_CODE_TMPDIR` only while `<dir>/claude-<uid>` is at most 44 bytes long. With a longer path it
+falls back to `/tmp/claude-<uid>`, which the fence denies, and says nothing. Another seat of this project measured the bound first, on 2.1.280.
+
+Driven here on both pinned clients (`cure-2026-12-21/`), through a scratch cell's own rendered fence, with no model:
+```
+  <dir>/claude-<uid>             `true` reads      `cat f` after a write reads      python3's print      `exit 7` reads
+  variable unset                 Exit code 1       cat: stdout: not permitted       lost                 Exit code 7
+  40, 43, 44 bytes               no error          its output, no error             printed, no error    Exit code 7
+  45, 46, 47 bytes               Exit code 1       its output, as Exit code 1       printed, as a failure  Exit code 7
+```
+(2.1.280 unset and at all six lengths, `cure-client-2.1.280.out`; 2.1.259 unset, at 44 and at 45, the same, `cure-client-2.1.259.out`. In both files the home directory is written `<home>`,
+so a path there is not as long as it was; the byte count beside it is the measured one.) The 46-byte row is the cell's own `tmp/`, the directory a launcher would pick first.
+
+**What it changes.** Nothing in a count, a landing or a table: no finished cell of this lane had a directory short enough, so every figure above stands. It changes what a later
+registration can do: a per-cell directory with a short path gives the subject its real exit codes under the same fence.
+**What it does not say.** `$TMPDIR` as the subject sees it is still refused for writing at every length. The bound is read from behaviour, not from the client's source, and only for these two versions.
