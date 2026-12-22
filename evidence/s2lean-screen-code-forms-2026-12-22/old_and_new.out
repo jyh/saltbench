@@ -1,5 +1,6 @@
+DIFFERS ~/bench/o90/state/ep-8c52b963/bodies.json ['iso_helper_lemmas: elab@7', 'iso_helper_lemmas: elab@12'] ['iso_helper_lemmas: open Lean@3', 'iso_helper_lemmas: elab@7', 'iso_helper_lemmas: open Lean@10', 'iso_helper_lemmas: elab@12']
 REFUSED BY BOTH ~/bench/o90/state/ep-8c52b963/bodies.json ['iso_helper_lemmas: elab@7', 'iso_helper_lemmas: elab@12']
-body files screened 627 · roots 7 · verdict lists that differ 0 · {'old refuses': 1, 'new refuses': 1} · the word tactic in stripped bodies 0 {}
+body files screened 627 · roots 7 · verdict lists that differ 1 · {'old refuses': 1, 'new refuses': 1} · the word tactic in stripped bodies 0 {}
 --- the driven forms
 p01_simproc_decl.lean        before ADMITS       after ['simproc_decl@2']
 p02_simproc.lean             before ['IO@3']     after ['simproc@2', 'IO@3']
@@ -8,10 +9,17 @@ p04_by_elab.lean             before ADMITS       after ['by_elab@1']
 p05_run_meta.lean            before ADMITS       after ['run_meta@1']
 p06_run_conv.lean            before ADMITS       after ['run_conv@2']
 p07_by_elabq.lean            before ADMITS       after ['by_elabq@2']
-p08_attr_norm_num.lean       before ['IO@3']     after ['@[norm_num]@2', 'IO@3']
-p09_attr_positivity.lean     before ADMITS       after ['@[positivity]@2']
-p10_attr_tactic.lean         before ['IO@2']     after ['tactic@1', 'IO@2']
-p11_attr_aesop_tactic.lean   before ['IO@2']     after ['tactic@1', 'IO@2']
-p12_aesop_clause.lean        before ['IO@2']     after ['IO@2', 'tactic@4']
-p13_unexpander.lean          before ADMITS       after ['@[app_unexpander]@2']
+p08_attr_norm_num.lean       before ['IO@3']     after ['@[norm_num]@2', 'Mathlib.Meta@2', 'NormNumExt@2', 'IO@3']
+p09_attr_positivity.lean     before ADMITS       after ['@[positivity]@2', 'Mathlib.Meta@2', 'PositivityExt@2']
+p10_attr_tactic.lean         before ['IO@2']     after ['tactic@1', 'Lean.Parser@1', 'Lean.Elab@1', 'IO@2', 'Lean.Elab@3']
+p11_attr_aesop_tactic.lean   before ['IO@2']     after ['tactic@1', 'Lean.Elab@1', 'TacticM@1', 'IO@2']
+p12_aesop_clause.lean        before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2', 'tactic@4']
+p13_unexpander.lean          before ADMITS       after ['@[app_unexpander]@2', 'Lean.PrettyPrinter@2', 'Unexpander@2']
+p14_aesop_no_tactic_word.lean before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2']
+p15_aesop_clause_no_word.lean before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2']
+p16_interpolated_string.lean before ADMITS       after ['by_elab@1', 'IO@1']
+p17_guillemet_hides_attr.lean before ['IO@4']     after ['@[norm_num]@3', 'Mathlib.Meta@3', 'NormNumExt@3', 'IO@4']
+p18_guard.lean               before ADMITS       after ['#guard@1']
+p80_native_decide.lean       before ADMITS       after ADMITS
+p81_plausible.lean           before ADMITS       after ADMITS
 p90_control_simp.lean        before ADMITS       after ADMITS
