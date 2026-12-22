@@ -498,6 +498,11 @@ CASES = [  # (body, expected tokens)
     # after the eleventh reading: a name that only begins with `open` or `namespace` is a name, and the list goes on behind it (driven)
     ("open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nopen open? Lean\nopen open.X Lean\nopen open' -- c\n  Lean", ["open Lean@1", "open Aesop@2", "open Mathlib@3", "open Lean@4", "open Lean@5", "open@6"]),
     ("open x" * 30000 + " y -- c\nLean", ["open@1"]),
+    # after the twelfth reading: Lean's names hold 96 letters that Python's `\w` does not know, and each one ended the list for this reader alone (driven)
+    ("open Foo\u2118 Lean\nopen \u2118 Lean\nopen open\u2118 Lean\nopen Foo\u2127 Aesop\nopen Foo\u03a2 Mathlib\nopen Foo\u2140 -- c\n  Lean", ["open Lean@1", "open Lean@2", "open Lean@3", "open Aesop@4", "open Mathlib@5", "open@6"]),
+    ("open Lean\u2118\nopen Foo\ntheorem c (x : T) : x = x := b -- as in Lean", []),
+    ("set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1 := rfl", []),
+    ("set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5eval%foo", ["set_option@1", "eval%@2", "eval%@3"]),
     ("open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean", ["open Lean@2", "open@3"]),
     ("by aesop -- " + "(--" * 30000 + "\n", []),
     ("by aesop ( -- c", []),
