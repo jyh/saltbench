@@ -256,6 +256,8 @@ def main():
         subprocess.run(["git", *a], check=True, env=clean, stdout=subprocess.DEVNULL)
     before = digest(v)
     os.environ.update(GIT_DIR=os.path.join(v, ".git"), GIT_INDEX_FILE=os.path.join(v, ".git", "index"))
+    for k in [k for k in os.environ if k.startswith("GIT_")]:   # THE DROP: every case below sets the GIT_* it needs itself
+        del os.environ[k]
     try:
         rcs = [scenario(D) for D in ("main", "master")]
     except subprocess.CalledProcessError as e:
