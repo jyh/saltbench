@@ -369,3 +369,9 @@ The client's main stream records `search_web` as a step that goes ACTIVE then DO
 No cell is voided (level 6 A5.2 registered that the agy fence makes no web-isolation claim and voids only FENCE-TAMPER). A WEB-SERVED cell keeps its verdict and **leaves every comparison**: an input from outside the arm, of unknown sign. The table re-cuts, where a comparison loses a cell, are a separate change; no figure above is re-read here.
 
 Source: `evidence/o37-agy-web-served-2026-11-20/`. Level 6 AMENDMENT A6.4's *"0 network-tool results were served"* falls with it (its addendum of this date).
+
+## NOTE 1 (2026-12-21, bench) on the O37 ADDENDUM of 2026-11-15 above (`/tmp/claude`) — appended; no other figure moves
+Its sentence over the complete matrix should read:
+**salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
+Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.

@@ -20,7 +20,10 @@ and `cellmap-join.out`:
   gemini-3.8-flash-high  plain         0          0               69        2          71
   gemini-3.8-flash-high  salt-diet    11          0               58        2          71
 ```
-Over both models: **salt-diet 32 of 141 cells of record (34 counting the two ambiguous ids), plain 2 of 139.**
+Over both models: **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+⚠️ **Corrected 2026-12-21.** This line said "32 of 141" and "2 of 139" until then, and so do ADDENDUM 41 of the census and 18 RESULT files, each now with a
+note. The last column above counts ROWS: the two "no stream" rows of each line (Paxos, statement) hold no cell, so the cells are 66, 68, 69 and 69.
+`denominators.py` counts them from `cellmap-join.tsv` and checks that every file with the old figure carries the note. No hit moves.
 `result_files_map.py` lists, for every hit, the RESULT files that name its cell → `result-files-map.tsv` (per-file counts at its foot).
 
 **Controls.** Empty hit set (the mutant): every HIT column reads 0. One plant (a clean plain cell, s3cp01, added to the hits): Pro
