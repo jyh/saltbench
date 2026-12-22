@@ -779,6 +779,68 @@ nohead24
 [ -z "$(git -C "$W" for-each-ref refs/remotes/origin/master)" ] && [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$SAVEDMM" ] \
   || bad "ARM 24: the sandbox was not restored (refs/remotes/origin/main back, master gone)"
 
+# ── ARM 25 ── row 306: THE TAG OBJECT IS READ ON EVERY TAG PUSH. The scan ran only for a NEW tag whose commit was already public.
+#   A tag moved along main was refused for scanning zero commits (25, kent's LOW), and a new tag on an unpushed commit had its commits
+#   read and its own message not: a private path in that message was pushed with an OK (25c). 19b is 25c's clean control.
+note "ARM 25  an annotated tag moved forward to a public commit      expect 0"
+git -C "$W" tag -a tag-moved -m "a clean message" "$GOOD"
+run_push 0 green-25-first origin refs/tags/tag-moved
+git -C "$W" tag -f -a tag-moved -m "a clean message, moved" refs/remotes/origin/main >/dev/null
+run_push 0 green-25-moved -f origin refs/tags/tag-moved
+expect_out green-25-moved "annotated tag object scanned"
+[ "$(remote_tag tag-moved)" = "$(git -C "$W" rev-parse refs/tags/tag-moved)" ] || bad "green-25-moved: the tag did NOT move on the remote"
+note "ARM 25b the moved tag's MESSAGE carries a private-record path  expect 1"
+TAG25=$(remote_tag tag-moved)
+git -C "$W" tag -f -a tag-moved -m "see $PRIVATE_PATH" "$GOOD" >/dev/null
+run_push 1 red-25b-moved -f origin refs/tags/tag-moved
+expect_out red-25b-moved "carries a forbidden shape (named above)"
+[ "$(remote_tag tag-moved)" = "$TAG25" ] || bad "red-25b-moved: THE TAG MOVED ON THE REMOTE"
+note "ARM 25c a NEW tag on an UNPUSHED clean commit, dirty MESSAGE   expect 1"
+git -C "$W" checkout -q -b b25c "$GOOD"
+commit_file clean25c.txt "nothing wrong with this line" "b25c: a clean commit only the tag adds"
+git -C "$W" tag -a tag-25c -m "see $PRIVATE_PATH" HEAD
+run_push 1 red-25c-new origin refs/tags/tag-25c
+expect_out red-25c-new "carries a forbidden shape (named above)"
+tag_not_landed red-25c-new tag-25c
+note "ARM 25d a tag on a BLOB: no arm can read it                    expect 1"
+printf 'the record is at %s\n' "$PRIVATE_PATH" > "$SBX/blob25d.txt"
+git -C "$W" tag tag-25d "$(git -C "$W" hash-object -w "$SBX/blob25d.txt")"
+run_push 1 red-25d-blob origin refs/tags/tag-25d
+expect_out red-25d-blob "does not lead to a commit"
+tag_not_landed red-25d-blob tag-25d
+git -C "$W" checkout -q main
+
+# ── ARM 26 ── row 306 (kent's LOW): A PUSH IS JUDGED BY THE REFS OF THE REMOTE IT GOES TO. The hook measured every push against origin's
+#   default branch, so a commit origin has and a second remote lacks was skipped when it went to that second remote. main on origin holds
+#   ARM 23's residue line; the second remote does not. 26b is the control (the second remote has it too), and 26c the declared fallback: a
+#   remote this clone has no refs for is judged by origin's, and the receipt says so.
+note "ARM 26  a second remote lacks a mainline commit that leaks     expect 1"
+git init -q --bare "$SBX/second.git"
+git -C "$W" remote add second "$SBX/second.git"
+git -C "$W" push -q --no-verify second "$GOOD:refs/heads/main" 2>/dev/null || bad "ARM 26 fixture: main did not reach the second remote"
+git -C "$W" checkout -q -b b26 "$GOOD"
+commit_file feat26.txt "nothing wrong with this line" "b26: the branch's first commit"
+git -C "$W" push -q --no-verify second b26 2>/dev/null || bad "ARM 26 fixture: b26 did not reach the second remote"
+git -C "$W" fetch -q second
+git -C "$W" merge -q --no-edit refs/remotes/origin/main
+TIP26=$(git -C "$SBX/second.git" rev-parse refs/heads/b26)
+run_push 1 red-26-second second b26
+expect_out red-26-second "private-record path"
+[ "$(git -C "$SBX/second.git" rev-parse refs/heads/b26)" = "$TIP26" ] || bad "red-26-second: THE REMOTE REF MOVED"
+note "ARM 26b the second remote has that commit too (control)        expect 0"
+git -C "$W" push -q --no-verify second refs/remotes/origin/main:refs/heads/main 2>/dev/null || bad "ARM 26b fixture: main did not reach the second remote"
+git -C "$W" fetch -q second
+run_push 0 green-26b-second second b26
+expect_out green-26b-second "brought refs/remotes/second/main in"
+note "ARM 26c a remote this clone has no refs for                    expect 0"
+git init -q --bare "$SBX/third.git"
+git -C "$W" checkout -q -b b26c refs/remotes/origin/main
+commit_file feat26c.txt "nothing wrong with this line" "b26c: one clean commit"
+run_push 0 green-26c-third "$SBX/third.git" b26c
+expect_out green-26c-third "judged by origin's refs"
+git -C "$W" checkout -q main
+git -C "$W" remote remove second
+
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
   || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
