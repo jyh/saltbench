@@ -97,7 +97,8 @@ BRNOTE=
 #   already disambiguated against a tag; the full name needs no such care, and the two arms now hand back the same spelling.
 default_remote_branch() {
   d=$(git symbolic-ref --quiet refs/remotes/origin/HEAD 2>/dev/null)
-  if [ -n "${d:-}" ]; then printf '%s\n' "$d"; return 0; fi
+  # an origin/HEAD that names a branch this clone no longer has answers nothing: the loop is asked then (prove_pre_push.sh ARM 23i)
+  if [ -n "${d:-}" ] && git rev-parse --verify --quiet "$d" >/dev/null 2>&1; then printf '%s\n' "$d"; return 0; fi
   for b in refs/remotes/origin/main refs/remotes/origin/master; do
     if git rev-parse --verify --quiet "$b" >/dev/null 2>&1; then
       printf '%s\n' "$b"; return 0
@@ -225,6 +226,16 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     DEF=$(default_remote_branch) || DEF=
     MB=
     [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
+    # The new tip is ON the default branch (a branch fast-forwarded along it): every commit it gains is public already, and scanning
+    #   them again refused the push for the mainline's own residue (prove_pre_push.sh ARM 23e). NOT when the default branch itself is
+    #   pushed: its remote tip is behind this clone's copy of it only when the remote was taken back (a purge), and a push from a
+    #   clone that has not fetched since would publish the removed commits again (ARM 23g), so that push is read.
+    if [ -n "${MB:-}" ] && [ "$MB" = "$(git rev-parse "$local_sha")" ] \
+       && [ "${remote_ref#refs/heads/}" != "${DEF#refs/remotes/origin/}" ]; then
+      if [ "$refbad" -ne 0 ]; then status=1; continue; fi
+      echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have (its tip is on $DEF); nothing to scan.${BRNOTE}"
+      continue
+    fi
     if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ] \
        && ! git merge-base --is-ancestor "$MB" "$remote_sha" 2>/dev/null; then
       RANGE="${MB}..${local_sha}"
