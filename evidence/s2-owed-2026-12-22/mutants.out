@@ -1,0 +1,26 @@
+unplanted: green
+  a file that differs passes                           caught
+  a file that is gone passes                           caught
+  a file with no row passes                            caught
+  only the top folder is looked through                caught
+  the last of two rows wins                            caught
+  no table is a crash                                  caught
+  settings.json's row is looked for by its name        caught
+  every kind of file needs a row                       caught
+  any client will do                                   caught
+  no pinned version is a match                         caught
+  no client is a crash                                 caught
+  a red step does not stop                             caught
+  a step's code is not read                            caught
+  a step that is over its time is green                caught
+  a step that is over its time runs on                 caught
+  the words of a red step are lost                     caught
+  --plan runs the steps                                caught
+  the caller's variables go on                         caught
+  the toolchain's variables are lost                   caught
+  S2-Rust's steps do not find rustup                   caught
+  a box with no client named                           caught
+  S2-Rust with no views named                          caught
+  it does not say what it does not ask                 caught
+  the receipt goes to another place                    caught
+24 of 24 caught

@@ -1,0 +1,17 @@
+S2 OWED s2rust box: 12 steps, harness ~/bench-dry/r350-358/h2
+GREEN 1/12 the table names every file as it stands (0 s)
+GREEN 2/12 the client is the pinned one (0 s)
+GREEN 3/12 the toolchain is the pinned one (0 s)
+GREEN 4/12 the agent is told what the checker refuses (0 s)
+GREEN 5/12 the settings as rendered (0 s)
+GREEN 6/12 the checker's fence (1 s)
+GREEN 7/12 the agent's one command (0 s)
+GREEN 8/12 each launcher refuses a blind agent and a missing receipt (9 s)
+GREEN 9/12 the agent's fence, by the pinned client; writes the receipt (6 s)
+GREEN 10/12 no finished body lies in the run's folder (0 s)
+GREEN 11/12 nor in the views (0 s)
+GREEN 12/12 the run-shaped dry (237 s)
+NOT ASKED HERE: a record of the controls: s2rust/controls_gate_verus.py reads one, and nothing in this harness writes it; the kit at the seat is what stands for it
+NOT ASKED HERE: gt_pass_verus.py over the drawn tasks
+ALL 12 GREEN
+exit 0

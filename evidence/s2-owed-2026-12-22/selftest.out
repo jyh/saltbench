@@ -1,0 +1,66 @@
+  S2-Rust's steps find rustup where the launcher does                                                  OK
+  a file of a row is gone                                                                              OK
+  a file of another kind needs no row                                                                  OK
+  a file that differs from its row                                                                     OK
+  a file with two rows                                                                                 OK
+  a new file with no row: arms/a9.md                                                                   OK
+  a new file with no row: new.py                                                                       OK
+  a new file with no row: s2lean/new.lean                                                              OK
+  a new file with no row: s2rust/new.sb                                                                OK
+  a step that hangs is ended, and red                                                                  OK
+  no table                                                                                             OK
+  s2lean box: all green, every step once and in the plan's order                                       OK
+  s2lean box: every script of the plan is in the real harness                                          OK
+  s2lean box: it says what it does not ask                                                             OK
+  s2lean box: red at s2lean/controls_gate.py 6: 1, its words are shown, nothing after it               OK
+  s2lean box: red at s2lean/controls_gate.py 7: 1, its words are shown, nothing after it               OK
+  s2lean box: red at s2lean/controls_gate.py 8: 1, its words are shown, nothing after it               OK
+  s2lean box: red at s2lean/screen.py 1: 1, its words are shown, nothing after it                      OK
+  s2lean box: red at s2lean/selftest_gt_refusal.sh 3: 1, its words are shown, nothing after it         OK
+  s2lean box: red at s2lean/selftest_prompt_coverage.py 2: 1, its words are shown, nothing after it    OK
+  s2lean box: red at selftest_agent_fence.py 5: 1, its words are shown, nothing after it               OK
+  s2lean box: red at selftest_launch_fence.py 4: 1, its words are shown, nothing after it              OK
+  s2lean box: the plan runs nothing, and names 8 scripts                                               OK
+  s2lean seat: all green, every step once and in the plan's order                                      OK
+  s2lean seat: every script of the plan is in the real harness                                         OK
+  s2lean seat: it says what it does not ask                                                            OK
+  s2lean seat: red at s2lean/screen.py 1: 1, its words are shown, nothing after it                     OK
+  s2lean seat: red at s2lean/selftest_prompt_coverage.py 2: 1, its words are shown, nothing after it   OK
+  s2lean seat: the plan runs nothing, and names 2 scripts                                              OK
+  s2lean/episode_s2.sh looks for state/agent-fence.receipt, and that is the one the step names         OK
+  s2lean/run_s2_stage0.sh looks for state/s2-controls.json, and that is the one the step names         OK
+  s2lean: another client than the pinned                                                               OK
+  s2lean: no client there                                                                              OK
+  s2lean: no version is pinned                                                                         OK
+  s2rust box: all green, every step once and in the plan's order                                       OK
+  s2rust box: every script of the plan is in the real harness                                          OK
+  s2rust box: it says what it does not ask                                                             OK
+  s2rust box: red at s2rust/gt_leak_check.py 8: 1, its words are shown, nothing after it               OK
+  s2rust box: red at s2rust/gt_leak_check.py 9: 1, its words are shown, nothing after it               OK
+  s2rust box: red at s2rust/selftest_dry_s2rust.sh 10: 1, its words are shown, nothing after it        OK
+  s2rust box: red at s2rust/selftest_fence_verus.py 4: 1, its words are shown, nothing after it        OK
+  s2rust box: red at s2rust/selftest_prompt_coverage.py 2: 1, its words are shown, nothing after it    OK
+  s2rust box: red at s2rust/selftest_rt_verus.sh 5: 1, its words are shown, nothing after it           OK
+  s2rust box: red at s2rust/selftest_settings_verus.py 3: 1, its words are shown, nothing after it     OK
+  s2rust box: red at s2rust/smoke_toolchain_verus.sh 1: 1, its words are shown, nothing after it       OK
+  s2rust box: red at selftest_agent_fence.py 7: 1, its words are shown, nothing after it               OK
+  s2rust box: red at selftest_launch_fence.py 6: 1, its words are shown, nothing after it              OK
+  s2rust box: the plan runs nothing, and names 10 scripts                                              OK
+  s2rust seat: all green, every step once and in the plan's order                                      OK
+  s2rust seat: every script of the plan is in the real harness                                         OK
+  s2rust seat: it says what it does not ask                                                            OK
+  s2rust seat: red at s2rust/selftest_check_verus.py 3: 1, its words are shown, nothing after it       OK
+  s2rust seat: red at s2rust/selftest_prompt_coverage.py 1: 1, its words are shown, nothing after it   OK
+  s2rust seat: red at s2rust/selftest_settings_verus.py 2: 1, its words are shown, nothing after it    OK
+  s2rust seat: the plan runs nothing, and names 3 scripts                                              OK
+  s2rust/episode_s2rust.sh looks for state/agent-fence.receipt, and that is the one the step names     OK
+  s2rust: another client than the pinned                                                               OK
+  s2rust: no client there                                                                              OK
+  s2rust: no version is pinned                                                                         OK
+  settings.json's row is settings.bench.json                                                           OK
+  the caller's run variables reach no step; the toolchain's do                                         OK
+  usage: s2go seat: 2                                                                                  OK
+  usage: s2lean box: 2                                                                                 OK
+  usage: s2lean: 2                                                                                     OK
+  usage: s2rust seat: 2                                                                                OK
+65 arms, 0 failed

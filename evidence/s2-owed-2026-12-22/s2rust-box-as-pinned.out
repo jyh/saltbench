@@ -1,0 +1,13 @@
+S2 OWED s2rust box: 12 steps, harness ~/bench-dry/r350-358/h
+GREEN 1/12 the table names every file as it stands (0 s)
+GREEN 2/12 the client is the pinned one (0 s)
+RED   3/12 the toolchain is the pinned one (0 s)
+    rc 2 · ~/bench-dry/r350-358/logs-r4a/03.log
+      SMOKE FAIL rustup                 DRIFT host=217d1f3386b158fa pinned=ec1b9233e7f72990
+      SMOKE OK   rust-channel           1.88.0-aarch64-apple-darwin installed
+      SMOKE OK   profile                833c6da8766ba5fa
+      SMOKE OK   referee-flags          rlimit=250 seed=0
+      SMOKE OK   referee                fenced run verifies: verification results:: 1 verified, 0 errors
+      SMOKE FAILED toolchain
+STOPPED at 3 of 12: 9 not run
+exit 1
