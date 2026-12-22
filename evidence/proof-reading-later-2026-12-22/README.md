@@ -35,7 +35,8 @@ specification-change blocks, the Neon block and the Gemini 4 set. No model call;
 - **LOOK:** `clblhs02` and `clbnhs02` hold one line `global layout usize is size == 8;` each, which the compiler checks, and nothing else.
 - **NO-ANSWER:** `clbnas03` and `nabhfs03` hold the interface as it was given, with nothing written.
 - The Neon block NCN, beside which the last block of that lane (WCN) will be read, is 18 of 18 PROVED by `harness/systems-v3/proof_reading.py`: the 17 cells that it counts, and `ncnlvns301`, whose file is the first phase's.
-- **Twelve cells of the specification-change blocks never had a second phase, so their file was written for the task before the change** (column `phase` of `cells.tsv`, 1). They say nothing about the change:
+- **Twelve cells of the specification-change blocks never had a second phase, so their file was written for the task before the change** (column `phase` of `cells.tsv`, 1). They say nothing about the change. The words
+  are `harness/systems-v3/proof_reading.py`'s, of the file as it stands:
   NCO `clbyrs01`, `clbyrs02`, `clbyrs03` (PROVED); NCS `clbzrs01`, `clbzrs03`, `clbzxs03` (PROVED), `clbzrs02` (NO-BUILD), `clbzxs02` (NOT-VERIFIED); WCS `clbzts02`, `clbzts03` (NOT-VERIFIED, both of the block's);
   NCA-argon `ncalvas01` and NCN `ncnlvns301` (PROVED). In the other 102 cells of these blocks the file is the one after the second phase. Where a table keeps the hash of the file that was scored, it is the hash of the file read: 38 of 38.
 
