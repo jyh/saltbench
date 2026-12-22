@@ -25,6 +25,9 @@ Write (and Grep, where the client has it).
 - **With this change 68 of 68,** on the clients 2.1.259, 2.1.278 (the pinned one), 2.1.280 and 2.1.355. The folders that must stay open are open to all four ways.
 - **A `*` works in both layers.** It finds the name in capitals too, and denies a link by its name. One rule covers the name and all that lies under it. The sandbox's list alone does not hold the
   client's own tools; the rules alone hold `cat` as well, so the self-test measures the sandbox without them too.
+- **The rules stop no ordinary command.** The systems lane took its Read rules out on 2026-09-05: its client runs in a terminal, and there `cd x; grep … file` made it ask while a Read rule stood, which
+  a cell cannot answer. These two regimes run the client with `-p`. 18 such commands were given to it under six settings, the old and the new among them: all 108 ran, on each of the four clients
+  (`commands.py`). A regime that runs the client in a terminal has to ask this again.
 - **12 planted defects, 10 caught** (2.1.278 and 2.1.280, the same lines). The two that are not caught take away an Edit rule while the Read rule stays: these clients neither edit nor write where they may
   not read. The Edit rules stay all the same, for a client that does.
 

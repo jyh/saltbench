@@ -1,0 +1,19 @@
+2.1.259 (Claude Code)
+grep -n WORD a.lean                                            old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd sub; grep -n WORD b.lean                                    old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd sub 2>/dev/null; grep -nE 'WORD|x' b.lean                   old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd sub && grep -rn WORD .                                      old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd @R@/sub && cat b.lean                                       old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd "$(pwd)/sub"; grep -n WORD b.lean                           old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+d=sub; cd $d; grep -n WORD b.lean                              old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+for f in a.lean sub/b.lean; do grep -n WORD $f; done           old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+find . -name '*.lean' | xargs grep -l WORD                     old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cat a.lean | head -3                                           old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd ..; ls repo; grep -c WORD repo/a.lean                       old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+ls ~; grep -rn WORD ~/work                                     old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+grep -rn WORD ~ 2>/dev/null | head -3                          old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd /; grep -c WORD @R@/a.lean                                  old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+sed -n 1,2p a.lean; cd sub; sed -n 1p b.lean                   old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+python3 -c "print(open('a.lean').read())"                      old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+echo WORD > c.lean; cat c.lean                                 old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
+cd sub; ls; cat b.lean; cd ..; cat a.lean                      old: ok | new: ok | new, Read rules only: ok | new, Edit rules only: ok | s2rust old: ok | s2rust new: ok
