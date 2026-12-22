@@ -11,9 +11,11 @@ The paper is `paper/saltbench-v1.tex` (build: `cd paper && tectonic saltbench-v1
 committed beside it). Every number in the paper carries a comment naming the file in this
 repository it was copied from.
 
-The paper is on arXiv as [arXiv:2609.11076](https://arxiv.org/abs/2609.11076). The version there is built
-by arXiv from that same `.tex`; the PDF committed here is built with `tectonic` and differs
-from it in line breaking and in the typewriter face, not in content.
+The paper is on arXiv as [arXiv:2609.11076](https://arxiv.org/abs/2609.11076). Each version there is built
+by arXiv from this `.tex` at one commit; version 5 (2026-11-21) is the file at `bedf3d1`. Between two
+versions the file here is ahead of arXiv: since 2026-12-08 it has corrections that version 5 does not
+have, one of them to a test result (`paper/README.md` lists them). From the same source, the PDF
+committed here, built with `tectonic`, differs from arXiv's in line breaking and in the typewriter face.
 
 ## What is here
 
@@ -67,12 +69,14 @@ episodes ran under Claude Code 2.1.251 headless on a subscription (the systems p
 cells under 2.1.259, the version their registration pins, and O90's first stage under 2.1.278,
 the version `harness/HASHES.txt` pins now); the agent is not redistributed, and a rerun
 needs a Claude Code login, the Lean and Verus toolchains at the pinned versions, and a run host
-laid out as `SCOUT-S2LEAN-STAGE0.md` section 3 and `AMENDMENT-15-s2rust-2026-09-01.md` section 6
+laid out as `SCOUT-S2LEAN-STAGE0.md` sections 4 and 7 and `AMENDMENT-15-s2rust-2026-09-01.md` section 5
 describe (the scripts call it `studio`; set `STUDIO` to your own ssh host).
 
 ```
-# 1. verify every file pin in the table against the tree (every line must read OK: 104 lines on 2026-12-21;
-#    13 more names in the table pin things this tree does not carry, and print nothing)
+# 1. verify every file pin in the table against the tree. The table is made again before a run, not at every
+#    change. At commit 5fc0184 (2026-12-21) all 104 lines read OK. A file that has changed since reads FAILED
+#    (18 of them after the changes of 2026-12-22), and the S2 episode scripts refuse to start until the table is
+#    made again. 13 more names in the table pin things that this tree does not carry, and print nothing.
 cd harness && awk '!/^#/ && NF==2 && $2 ~ /^[0-9a-f]{64}$/ {print $2"  "$1}' HASHES.txt \
   | while read h f; do [ -f "$f" ] && echo "$h  $f"; done | shasum -a 256 -c
 
@@ -80,7 +84,7 @@ cd harness && awk '!/^#/ && NF==2 && $2 ~ /^[0-9a-f]{64}$/ {print $2"  "$1}' HAS
 python3 fetch_problem_statements.py --download        # or --rows <your data/verified.json>
 
 # 3. rebuild the S2-Lean views from a CLEVER checkout at the pinned commit (tracked under s2lean/views/)
-python3 s2lean/build_views.py <clever-checkout> s2lean/views
+python3 s2lean/build_views.py <clever-checkout>/src/lean4 s2lean/views
 
 # 4. rebuild the S2-Rust views from the pinned tasks.jsonl and compare the set-hash to HASHES.txt
 python3 s2rust/build_views_verus.py <tasks.jsonl> <viewsdir> --projects AC,NR

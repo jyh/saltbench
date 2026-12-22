@@ -1,0 +1,8 @@
+S2 OWED s2lean box: 12 steps, harness ~/bench-dry/r351-575/box/h, run folder ~/bench-dry/r351-575/box/run-d, config folder ~/.claude-bench
+GREEN 1/12 the table names every file as it stands (0 s)
+GREEN 2/12 the folders are there (0 s)
+GREEN 3/12 the client is the pinned one (0 s)
+RED   4/12 the agent's settings, in its config folder (0 s)
+    ~/.claude-bench/settings.json is not there
+STOPPED at 4 of 12: 8 not run
+exit 1
