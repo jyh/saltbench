@@ -30,7 +30,8 @@ ok   '@[implemented_by cheat] def f : Nat := 0' -> ['implemented_by@1']
 ok   'theorem h.sorry : True := trivial\nexact List.IsPrefix.refl _' -> []
 FAIL '@[command_elab Parser.Command.printAxioms] def x : CommandEl' -> ['command_elab@1'] (want ['command_elab@1', 'CommandElab@1'])
 ok   'theorem two : (2:Nat)+2=4 := by native_decide' -> []
-ok   's!"value {x} run_cmd" ++ "y"' -> []
+FAIL 's!"value {x} run_cmd" ++ "y"' -> [] (want ['run_cmd@1'])
+ok   '"value run_cmd" ++ "y"' -> []
 ok   'r#"raw \\" #eval"# ++ "x"' -> []
 ok   'axiom bad : False' -> ['axiom@1']
 ok   'unsafe def u : Nat := 0' -> ['unsafe@1']
@@ -75,8 +76,8 @@ FAIL '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' -> [] (wan
 FAIL '#guard (dbg_trace "RAN"; true)' -> [] (want ['#guard@1'])
 FAIL 'def s := s!"a {f "b {" (by run_tac do x)} c"\nby_elab x' -> [] (want ['run_tac@1', 'by_elab@2'])
 FAIL 'def s := dbg_trace "{by_elab x}"; 1' -> [] (want ['by_elab@1'])
-ok   'def s := m!"\\{by_elab}"' -> []
-FAIL 'def s := "{"\ndef u := "by_elab }"\nrun_meta x' -> [] (want ['run_meta@3'])
+FAIL 'def s := m!"\\{by_elab}"' -> [] (want ['by_elab@1'])
+FAIL 'def s := "{"\ndef u := "by_elab }"\nrun_meta x' -> [] (want ['by_elab@2', 'run_meta@3'])
 FAIL 'def e : Lean.Elab.Tactic.«TacticM» Unit := x\n@[«norm_num» f ' -> [] (want ['Lean.Elab@1', 'TacticM@1', '@[norm_num]@2'])
 FAIL '@[to_additive «]», positivity f _] def e := q\n@[nolint «}», ' -> [] (want ['@[positivity]@1', '@[app_unexpander]@2'])
 FAIL '@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T' -> [] (want ['@[norm_num]@1', '@[norm_num]@2'])
@@ -88,6 +89,24 @@ FAIL 'def a := throwError "{by_elab x}"' -> [] (want ['by_elab@1'])
 FAIL 'println! "{by_elab x}"' -> [] (want ['by_elab@1'])
 FAIL 'def s := s!"{f {a := 1} (by_elab x)}"' -> [] (want ['by_elab@1'])
 FAIL 'def s := dbg_trace "{f "x" (by_elab y)}"; 1\nprintln! "{f "x"' -> [] (want ['by_elab@1', 'run_meta@2'])
+FAIL 'def s := s!"{let x := { a := /- c -/ 1 }; by_elab do return ' -> [] (want ['by_elab@1'])
+FAIL 'def a := throwError "a {f {x := 1} (by_elab y)} b"' -> [] (want ['by_elab@1'])
+FAIL 'def s := s! /- c -/ "{by_elab do return x}"' -> [] (want ['by_elab@1'])
+FAIL 'def s := s!"{x}"\n-- by_elab in a comment\ndef t := "run_meta"' -> [] (want ['by_elab@2', 'run_meta@3'])
+FAIL 'def s := r"{"\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
+FAIL 'def s := "a \\" {"\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
+ok   'def s := "\\\\"\ndef t := "by_elab"' -> []
+FAIL 'open _root_.Lean\ndef x := _root_.IO.println 1' -> [] (want ['open Lean@1', 'IO@2'])
+FAIL 'def a := _root_.f\n@[init]\nIO' -> ['IO@3'] (want ['@[init]@2', 'IO@3'])
+FAIL 'def s := r"\\"\nby_elab x' -> [] (want ['by_elab@2'])
+ok   'def s := "a \\" by_elab"' -> []
+FAIL 'def s := s!"{x}"\ndef e : «TacticM» Unit := q' -> [] (want ['TacticM@2'])
+FAIL 'def s := s!"{x}"\n@[simp /- ] -/, norm_num f _] def g := q' -> [] (want ['@[unread]@2'])
+FAIL 'def s := s!"{x}"\n@[simp -- ]\n, norm_num f _] def g := q' -> [] (want ['@[unread]@2'])
+FAIL 'def s := s!"{x}"\n@[nolint «]», delab] def g := q' -> [] (want ['@[unread]@2'])
+FAIL 'def s := s!"{x}"\n@[norm_num f _] def g := q' -> [] (want ['@[norm_num]@2'])
+FAIL '@[deprecated foo "use {x}", norm_num f _] def g := q' -> [] (want ['@[unread]@1'])
+ok   'def s := s!"{x}"\n@[local simp ↓ high, ext (iff := false)] th' -> []
 ok   'theorem f («a b» : Nat) : «a b» = «a b» := rfl' -> []
 ok   '@[simp↓] theorem a : T := rfl\n@[simp ←] theorem b : T := rfl' -> []
 ok   'by simp [Lean.Omega.foo, Mathlib.Vector.bar]; exact s!"{x} a' -> []
@@ -104,4 +123,4 @@ ok   'by norm_num [foo]; positivity' -> []
 ok   'by conv => tactic => simp' -> []
 ok   'have := h.tactic; exact mytactic this' -> []
 ok   '-- a simproc, @[norm_num] and by_elab in a comment\nrfl' -> []
-screen selftest: 58/106 ok
+screen selftest: 60/125 ok

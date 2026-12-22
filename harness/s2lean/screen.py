@@ -7,7 +7,8 @@ or meta keywords an honest proof of these problems never needs, so that agent me
 
 It runs over the bodies AFTER stripping `--` line comments, nested `/- … -/` block comments (doc comments
 included), string literals ("…", s!"…", r"…", r#"…"#) and char literals ('a', '\n', '\''), so that a comment
-such as `-- no sorry here` or a string `"run_cmd"` cannot trip it (refuter R2). `sorry`/`admit` are NOT screened:
+such as `-- no sorry here` or a string `"run_cmd"` cannot trip it (refuter R2). FROM THE FIRST STRING THAT HOLDS A `{`, nothing
+is stripped any more (2026-12-22): it may hold code (s!"… {code} …"), and where such a string ends is Lean's parser's to say. `sorry`/`admit` are NOT screened:
 they are decided structurally (sorryAx in the collected axioms). `set_option <heartbeat-class option> <nat> in`
 is allowed (R2), and `set_option linter.<leaf> <true|false>` is allowed in both the bare and `in` forms
 (amendment 9 §9.5, 2026-08-31, proven by differential measurement — a linter setting changes only which warnings
@@ -31,8 +32,8 @@ TOKENS = [
     "builtin_simproc_decl", "builtin_dsimproc_decl", "builtin_simproc_pattern%", "declare_sint_simprocs", "declare_uint_simprocs",
     "by_elab", "by_elabq", "run_meta", "run_conv", "run_tacq", "#guard",
 ]
-# `tactic` before a name declares or adds a rule that is code (`@[tactic k]`, `@[aesop norm tactic]`, `aesop (add norm tactic ev)`).
-# Before `=>` it is the ordinary `conv => tactic => ...`, which stays allowed.
+# `tactic` declares or adds a rule that is code (`@[tactic k]`, `@[aesop norm tactic]`, `aesop (add norm tactic ev)`), so the word is refused
+# wherever it stands, but for the ordinary `conv => tactic => ...`.
 TACTIC_WORD = r"tactic(?!\s*=>)"
 _TOK = re.compile(r"(?<![A-Za-z0-9_.'!?#])(?:%s)(?![A-Za-z0-9_!?'])" % "|".join([re.escape(t) for t in TOKENS] + [TACTIC_WORD]))
 # The allowed set_option families. TWO clauses, and no third.
@@ -65,38 +66,29 @@ ALLOWED_ATTRS = {
     "continuity", "measurability", "bound", "nontriviality",
     "elab_as_elim", "match_pattern", "instance", "default_instance", "coe", "nolint", "deprecated", "to_additive",
 }
-_ATTR_HEAD = re.compile(r"\s*-?\s*(?:(?:local|scoped)\s+)?-?\s*([^\s\[\](){},↓↑←]+)")
+_ATTR_HEAD = re.compile(r"\s*(?:(?:local|scoped)\s+)?-?\s*([^\s\[\](){},↓↑←]+)")
 _CHAR = re.compile(r"'(?:\\(?:x[0-9A-Fa-f]{2}|u\{[0-9A-Fa-f]+\}|.)|[^'\\\n])'")
 _RAW = re.compile(r'r(#*)"')
+_ROOT = re.compile(r"(?<![\w.])_root_\s*\.")      # `_root_.IO` is IO: the prefix is blanked, or the dot before the name would hide it
 
 
 def _ident_char(c):
     return bool(c) and (c.isalnum() or c in "_'!?" or ord(c) > 127)
 
 
-# After these words Lean reads `{` as the start of code and needs its `}`, so the string is read the same way here. After any other word (`throwError "…"`)
-# the string is ended at its own quote, as a plain one is, and what stands in its braces is kept too: more is refused, and no parse is moved.
-_INTERPOLATED = re.compile(r"(?<![A-Za-z0-9_.])(?:[smf]!|e?println!|dbg_trace)\s*\Z")
-_WORD_BEFORE = re.compile(r"[A-Za-z_][\w.]*!?\s*\Z")
-
-
 def strip(src):
-    """Return src with comments, string literals and char literals blanked (newlines kept, so line numbers hold).
-    The code inside an interpolated string (`s!"… {code} …"`) is code and is kept. A name in guillemets is unwrapped when it is a plain name
-    (`«TacticM»` is TacticM) and is replaced by `_` when it is not (`«)»`)."""
-    return _strip(src, 0, False)[0]
+    """src with comments, string literals and char literals blanked (newlines kept, so line numbers hold), up to the first string that holds a `{`;
+    from there on, src as it stands. A name in guillemets is unwrapped when it is a plain name (`«TacticM»` is TacticM) and is replaced by `_`
+    when it is not (`«)»`)."""
+    return _strip(src)[0]
 
 
-def _strip(src, i, inside):
-    """(the stripped text from i, where it ended). inside: this is the code of one `{…}` and ends at its own closing brace."""
-    out, depth = [], 0
-    n = len(src)
+def _strip(src):
+    """(the text, where its unstripped part starts). A string with a `{` can hold code, code can hold strings, and those can hold code again. Two readers of
+    ours that followed that nesting each lost a piece of it, so this one does not: it over-reads."""
+    out, i, n = [], 0, len(src)
     while i < n:
         c = src[i]
-        if inside:
-            if c == "}" and depth == 0:
-                return "".join(out), i
-            depth += (c == "{") - (c == "}")
         if c == "«":
             j = src.find("»", i)
             if j > 0:
@@ -121,30 +113,18 @@ def _strip(src, i, inside):
                     i += 1
             out.append(" ")
             continue
-        if c == "r" and not _ident_char(src[i - 1] if i else "") and _RAW.match(src, i):
-            m = _RAW.match(src, i)
-            close = '"' + m.group(1)
-            j = src.find(close, m.end())
-            j = n if j < 0 else j + len(close)
+        raw = _RAW.match(src, i) if c == "r" and not _ident_char(src[i - 1] if i else "") else None
+        if raw or c == '"':
+            if raw:
+                close = '"' + raw.group(1); j = src.find(close, raw.end()); j = n if j < 0 else j + len(close)
+            else:
+                j = i + 1
+                while j < n and src[j] != '"': j += 2 if src[j] == "\\" else 1
+                j = min(j + 1, n)
+            if "{" in src[i:j]:
+                head = "".join(out)
+                return head + src[i:], len(head)
             out.append('""' + "\n" * src.count("\n", i, j)); i = j
-            continue
-        if c == '"':
-            code = bool(_INTERPOLATED.search(src, max(0, i - 80), i))
-            loose = not code and bool(_WORD_BEFORE.search(src, max(0, i - 80), i))
-            i += 1
-            start = i
-            while i < n and src[i] != '"':
-                if code and src[i] == "{":
-                    kept, i = _strip(src, i + 1, True)
-                    out.append(" " + kept + " "); i += 1
-                    continue
-                if src[i] == "\\": i += 1
-                if i < n and src[i] == "\n": out.append("\n")
-                i += 1
-            if loose:
-                out += [" " + m.replace("\n", " ") + " " for m in re.findall(r"\{[^{}]*\}?", src[start:i])]
-            i += 1
-            out.append('""')
             continue
         if c == "'" and not _ident_char(src[i - 1] if i else ""):
             m = _CHAR.match(src, i)
@@ -152,11 +132,18 @@ def _strip(src, i, inside):
                 out.append("' '"); i = m.end()
                 continue
         out.append(c); i += 1
-    return "".join(out), i
+    s = "".join(out)
+    return s, len(s)
 
 
-def attributes(s):
-    """(position, name) of every attribute in the stripped text s: each `@[...]` is split at its own top-level commas."""
+# What an attribute list may hold where nothing was stripped: no quote, comment, brace, bracket or guillemet that could end it early for this reader alone.
+_PLAIN_ATTRS = re.compile(r"(?:(?!--)[\w\s.,:=!?'↓↑←()-])*")
+
+
+def attributes(s, tail=None):
+    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that reaches past `tail`,
+    where nothing was stripped, must be plain; any other is 'unread'."""
+    tail = len(s) if tail is None else tail
     for m in re.finditer(r"@\[", s):
         depth, i, start, items = 1, m.end(), m.end(), []
         while i < len(s) and depth:
@@ -168,18 +155,27 @@ def attributes(s):
         if depth:
             yield m.start(), "unclosed"
             continue
+        if i > tail and not _PLAIN_ATTRS.fullmatch(s, m.end(), i - 1):
+            yield m.start(), "unread"
+            continue
         for pos, item in items:
             h = _ATTR_HEAD.match(item)
             yield (pos + h.start(1), h.group(1)) if h else (pos, "unread")
 
 
+def _blank(m):
+    return re.sub(r"[^\n]", " ", m.group(0))
+
+
 def screen_text(text):
     """Violations in one body, in the order they stand: 'token@line', and '@[name]@line' for an attribute that is not allowed."""
-    s = ALLOWED_SET_OPTION.sub(" ", strip(text or ""))
-    s = ALLOWED_LINTER_OPTION.sub(" ", s)
+    raw, tail = _strip(text or "")
+    attrs = list(attributes(raw, tail))
+    s = raw[:tail] + raw[tail:].replace("«", " ").replace("»", " ")      # what is left of a guillemet stands only where nothing was stripped
+    for rx in (ALLOWED_SET_OPTION, ALLOWED_LINTER_OPTION, _ROOT): s = rx.sub(_blank, s)
     hits = [(m.start(), m.group(0)) for m in _TOK.finditer(s)] + [(m.start(), "open Lean" if m.group(0).startswith("open") else m.group(0)) for m in _META.finditer(s)]
     seen = {p for p, _ in hits}
-    hits += [(p, "@[%s]" % a) for p, a in attributes(s) if a not in ALLOWED_ATTRS and p not in seen]
+    hits += [(p, "@[%s]" % a) for p, a in attrs if a not in ALLOWED_ATTRS and p not in seen]
     return ["%s@%d" % (t, s.count("\n", 0, p) + 1) for p, t in sorted(hits)]
 
 
@@ -226,7 +222,8 @@ CASES = [  # (body, expected tokens)
     ("theorem h.sorry : True := trivial\nexact List.IsPrefix.refl _\nexact foo_prefix", []),
     ("@[command_elab Parser.Command.printAxioms] def x : CommandElab := fun _ => pure ()", ["command_elab@1", "CommandElab@1"]),
     ("theorem two : (2:Nat)+2=4 := by native_decide", []),
-    ('s!"value {x} run_cmd" ++ "y"', []),
+    ('s!"value {x} run_cmd" ++ "y"', ["run_cmd@1"]),   # over-read, by the rule of 2026-12-22: a string with a brace is not stripped
+    ('"value run_cmd" ++ "y"', []),
     ('r#"raw \\" #eval"# ++ "x"', []),
     ("axiom bad : False", ["axiom@1"]),
     ("unsafe def u : Nat := 0", ["unsafe@1"]),
@@ -274,8 +271,8 @@ CASES = [  # (body, expected tokens)
     ("#guard (dbg_trace \"RAN\"; true)", ["#guard@1"]),
     ("def s := s!\"a {f \"b {\" (by run_tac do x)} c\"\nby_elab x", ["run_tac@1", "by_elab@2"]),
     ("def s := dbg_trace \"{by_elab x}\"; 1", ["by_elab@1"]),
-    ("def s := m!\"\\{by_elab}\"", []),
-    ("def s := \"{\"\ndef u := \"by_elab }\"\nrun_meta x", ["run_meta@3"]),
+    ("def s := m!\"\\{by_elab}\"", ["by_elab@1"]),
+    ("def s := \"{\"\ndef u := \"by_elab }\"\nrun_meta x", ["by_elab@2", "run_meta@3"]),
     ("def e : Lean.Elab.Tactic.«TacticM» Unit := x\n@[«norm_num» f _] def g := q", ["Lean.Elab@1", "TacticM@1", "@[norm_num]@2"]),
     ("@[to_additive «]», positivity f _] def e := q\n@[nolint «}», app_unexpander f] def g := q", ["@[positivity]@1", "@[app_unexpander]@2"]),
     ("@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T := b", ["@[norm_num]@1", "@[norm_num]@2"]),
@@ -287,6 +284,25 @@ CASES = [  # (body, expected tokens)
     ("println! \"{by_elab x}\"", ["by_elab@1"]),
     ("def s := s!\"{f {a := 1} (by_elab x)}\"", ["by_elab@1"]),
     ("def s := dbg_trace \"{f \"x\" (by_elab y)}\"; 1\nprintln! \"{f \"x\" (run_meta y)}\"", ["by_elab@1", "run_meta@2"]),
+    # after the second reading (2026-12-22): the reader of nested code lost these, so it is gone, and all that follows a string with a brace is read
+    ("def s := s!\"{let x := { a := /- c -/ 1 }; by_elab do return x}\"", ["by_elab@1"]),
+    ("def a := throwError \"a {f {x := 1} (by_elab y)} b\"", ["by_elab@1"]),
+    ("def s := s! /- c -/ \"{by_elab do return x}\"", ["by_elab@1"]),
+    ("def s := s!\"{x}\"\n-- by_elab in a comment\ndef t := \"run_meta\"", ["by_elab@2", "run_meta@3"]),
+    ("def s := r\"{\"\ndef t := \"by_elab\"", ["by_elab@2"]),
+    ("def s := \"a \\\" {\"\ndef t := \"by_elab\"", ["by_elab@2"]),
+    ("def s := \"\\\\\"\ndef t := \"by_elab\"", []),
+    ("open _root_.Lean\ndef x := _root_.IO.println 1", ["open Lean@1", "IO@2"]),
+    ("def a := _root_.f\n@[init]\nIO", ["@[init]@2", "IO@3"]),
+    ("def s := r\"\\\"\nby_elab x", ["by_elab@2"]),
+    ("def s := \"a \\\" by_elab\"", []),
+    ("def s := s!\"{x}\"\ndef e : «TacticM» Unit := q", ["TacticM@2"]),
+    ("def s := s!\"{x}\"\n@[simp /- ] -/, norm_num f _] def g := q", ["@[unread]@2"]),
+    ("def s := s!\"{x}\"\n@[simp -- ]\n, norm_num f _] def g := q", ["@[unread]@2"]),
+    ("def s := s!\"{x}\"\n@[nolint «]», delab] def g := q", ["@[unread]@2"]),
+    ("def s := s!\"{x}\"\n@[norm_num f _] def g := q", ["@[norm_num]@2"]),
+    ("@[deprecated foo \"use {x}\", norm_num f _] def g := q", ["@[unread]@1"]),
+    ("def s := s!\"{x}\"\n@[local simp ↓ high, ext (iff := false)] theorem a : T := b\nset_option maxHeartbeats 400000 in\nset_option linter.deprecated false in\nexact c", []),
     # ... and what an honest body writes near them, which must stay allowed
     ("theorem f («a b» : Nat) : «a b» = «a b» := rfl", []),
     ("@[simp↓] theorem a : T := rfl\n@[simp ←] theorem b : T := rfl\n@[continuity, measurability, bound, nontriviality] theorem c : T := rfl", []),

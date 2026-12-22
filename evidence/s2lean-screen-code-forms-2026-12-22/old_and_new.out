@@ -20,6 +20,10 @@ p15_aesop_clause_no_word.lean before ['IO@2']     after ['Lean.Elab@1', 'TacticM
 p16_interpolated_string.lean before ADMITS       after ['by_elab@1', 'IO@1']
 p17_guillemet_hides_attr.lean before ['IO@4']     after ['@[norm_num]@3', 'Mathlib.Meta@3', 'NormNumExt@3', 'IO@4']
 p18_guard.lean               before ADMITS       after ['#guard@1']
+p19_comment_and_brace_in_code.lean before ADMITS       after ['by_elab@2', 'IO@2', 'IO@2']
+p20_error_message_nested.lean before ADMITS       after ['by_elab@3', 'IO@3', 'IO@3', 'CoreM@4', 'by_elab@4', 'IO@4', 'IO@4']
+p21_comment_before_string.lean before ADMITS       after ['by_elab@1', 'IO@1', 'IO@1']
+p22_root_prefix.lean         before ADMITS       after ['open Lean@1', 'Lean.Elab@1', 'Lean.Elab@1', 'TacticM@2', 'IO@2', 'IO@2']
 p80_native_decide.lean       before ADMITS       after ADMITS
 p81_plausible.lean           before ADMITS       after ADMITS
 p90_control_simp.lean        before ADMITS       after ADMITS

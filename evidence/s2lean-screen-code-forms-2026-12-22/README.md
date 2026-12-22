@@ -4,11 +4,11 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 
 | file | what it is |
 |---|---|
-| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | eighteen forms (`p01` to `p18`), two ways to evaluate an ordinary function (`p80`, `p81`) and one control (`p90`), elaborated on the pinned Lean and mathlib; each form's own code prints a line |
+| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | twenty-two forms (`p01` to `p22`), two ways to evaluate an ordinary function (`p80`, `p81`) and one control (`p90`), elaborated on the pinned Lean and mathlib; each form's own code prints a line |
 | `forms_census.py`, `.out` | what the landed bodies hold: named words, then every attribute and every word at the start of a line |
 | `old_and_new.py`, `.out` | the screen before and after, over every landed body file and over the forms |
-| `mutants.py`, `.out` | 82 mutants of the new screen, each killed by its self-test |
-| `selftest-RED.out`, `selftest-GREEN.out` | the new cases on the old screen (48 fail) and on the new one (none) |
+| `mutants.py`, `.out` | 91 mutants of the new screen, each killed by its self-test |
+| `selftest-RED.out`, `selftest-GREEN.out` | the new cases on the old screen (65 of 125 fail) and on the new one (none) |
 | `metaforms_census.py` | the census of 2026-12-16 for `by_elab` and `run_meta`; the two scripts above use its file walk |
 
 **To run again.** Put two copies beside the scripts: `git show 788a8ba6:harness/s2lean/screen.py > screen_before.py`, and the present file as
