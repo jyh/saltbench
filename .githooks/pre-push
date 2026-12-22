@@ -167,11 +167,12 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         trc=0
         # The infra-name gate is optional: a repository without one scans the rest and says so.
         TINFRA=
-        [ -n "${INFRA_GATE:-}" ] && [ -f "$ROOT/$INFRA_GATE" ] && TINFRA="--infra-gate $ROOT/$INFRA_GATE"
-        # shellcheck disable=SC2086
-        ( cd "$ROOT" && "$PY" "$SCAN" tag --trailers-gate "$ROOT/$TRAILER_GATE" \
+        [ -n "${INFRA_GATE:-}" ] && [ -f "$ROOT/$INFRA_GATE" ] && TINFRA="$ROOT/$INFRA_GATE"
+        ( cd "$ROOT" || exit 3
+          if [ -n "$TINFRA" ]; then set -- --infra-gate "$TINFRA"; else set --; fi   # one argument, whatever is in the path
+          "$PY" "$SCAN" tag --trailers-gate "$ROOT/$TRAILER_GATE" \
             --paths-gate "$ROOT/$GATE" --subject-gate "$ROOT/$SUBJECT_GATE" \
-            $TINFRA "$local_sha" ) < /dev/null || trc=$?
+            "$@" "$local_sha" ) < /dev/null || trc=$?
         if [ "$trc" -eq 1 ]; then
           echo "pre-push REFUSED: the tag object ${local_sha} carries a forbidden shape (named above)." >&2
           refbad=1
@@ -186,6 +187,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
         THAS="is already an ancestor of ${TDEF} (public)"
       elif [ -n "$(git for-each-ref --count=1 --contains "$TGT" refs/remotes/origin/ 2>/dev/null)" ]; then
         THAS="is already on a branch of origin (public)"
+      elif [ -n "${remote_sha:-}" ] && [ "$remote_sha" != "$ZERO" ] \
+           && RTGT=$(git rev-parse --verify --quiet "${remote_sha}^{commit}" 2>/dev/null) \
+           && git merge-base --is-ancestor "$TGT" "$RTGT" 2>/dev/null; then
+        # origin has it under this very ref: a tag re-annotated on a commit that no branch there holds
+        THAS="is already under this ref's present target on origin (public)"
       fi
       if [ -n "$THAS" ]; then
         if [ "$refbad" -ne 0 ]; then

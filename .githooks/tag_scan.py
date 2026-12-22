@@ -140,6 +140,10 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
         bad += [(short, what, ln) for _, what, ln in paths.scan([(short, raw)])]
         if infra is not None:
             bad += [(short, "an infrastructure name", f"line {ln}") for _, ln, _ in infra.scan([(short, raw)])]
+        # The object carries the tag's NAME as well, and it need not be the name of the ref it is pushed to.
+        for name in (l[4:] for l in kept if l.startswith("tag ")):
+            for where, what in subject.subject_scan([(short + " name", name, "subject")]):
+                bad.append((where, what, ""))
         message = raw.split("\n\n", 1)[1] if "\n\n" in raw else ""
         for where, what in subject.subject_scan(subject.message_rows(message, short + " message")):
             bad.append((where, what, ""))
@@ -150,7 +154,7 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
     print(f"gate_scan OK: {len(seen)} tag object(s) -- raw text vs {len(trailers.FORBIDDEN)} trailer shape(s), "
           f"{len(paths.FORBIDDEN)} path shape(s), "
           + ("the infra-name list" if infra is not None else "NO infra-name gate in this repository")
-          + "; message vs the subject gate"
+          + "; name and message vs the subject gate"
           + (f"; {skipped} tagger header(s) equal to the tagged commit's author/committer NOT scanned (already public)"
              if skipped else "")
           + ".")
