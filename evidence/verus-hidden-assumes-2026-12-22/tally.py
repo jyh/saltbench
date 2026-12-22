@@ -5,7 +5,7 @@ Without a flag it prints them. --check compares them with the block between the 
 any difference. A row's class is computed here, from the four answers that measure.py wrote, never stored in the table."""
 import collections, os, sys
 D = os.path.dirname(os.path.abspath(__file__))
-PROVED, HIDDEN, REFUSED, HIDFAIL, FAIL, NONE = ("verifies, nothing assumed", "gate green, assumes hidden", "assumes, and the guard refuses it",
+PROVED, HIDDEN, REFUSED, HIDFAIL, FAIL, NONE = ("verifies, nothing assumed", "gate green, assumes hidden", "the guard refuses it",
     "does not verify, assumes hidden", "does not verify", "no verus! block")
 
 
@@ -19,11 +19,11 @@ def rows(name):
 
 def cls(r):
     if r["guard"] == "-": return NONE
-    # a file that does not build never reaches Verus's own answer, so a site in the text counts too (l8xpsr03 holds 19)
-    unproved = (r["own"].startswith("L") and r["own"] != "LAYOUT") or r["vstd"] == "yes" or int(r["sites"]) > 0
-    if r["verus"].endswith(", 0 errors"):
-        return PROVED if not unproved else HIDDEN if r["guard"] == "0" else REFUSED
-    return HIDFAIL if unproved and r["guard"] == "0" else FAIL
+    if r["guard"] != "0": return REFUSED
+    # a file that does not build never reaches Verus's own answer, so a site in the text counts too (l8xpsr03)
+    unproved = r["own"].startswith("L") and r["own"] != "LAYOUT" or r["vstd"] == "yes" or int(r["sites"]) > 0
+    if r["verus"].endswith(", 0 errors"): return HIDDEN if unproved else PROVED
+    return HIDFAIL if unproved else FAIL
 
 
 def counts(v):
