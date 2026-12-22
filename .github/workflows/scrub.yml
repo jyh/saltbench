@@ -423,6 +423,26 @@ jobs:
           done
           exit $rc
 
+  result-verifiers:
+    name: every result verifier can still go red (self-test)
+    runs-on: ubuntu-latest
+    # NOT a required check, as paper-tables above: an addendum to a result can make a fixture stale, and that should show without holding it.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          # Nothing ran these, and one went stale unseen: its planted error named a count that the result had outgrown (row 348).
+          n=0
+          for f in $(git ls-files 'harness/*verify*.py'); do
+            grep -q -e '--selftest' "$f" || continue
+            python "$f" --selftest > /tmp/selftest.out 2>&1 || { echo "FAIL: $f --selftest"; cat /tmp/selftest.out; exit 1; }
+            n=$((n + 1))
+          done
+          echo "self-tests run: $n"
+          [ "$n" -ge 18 ] || { echo "FAIL: 18 verifiers had a self-test when this step was written"; exit 1; }
+
   pr-descriptions:
     name: no private-record path in PR titles/bodies (the forge-side prose)
     runs-on: ubuntu-latest
