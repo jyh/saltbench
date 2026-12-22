@@ -97,7 +97,8 @@ BRNOTE=
 #   already disambiguated against a tag; the full name needs no such care, and the two arms now hand back the same spelling.
 default_remote_branch() {
   d=$(git symbolic-ref --quiet refs/remotes/origin/HEAD 2>/dev/null)
-  if [ -n "${d:-}" ]; then printf '%s\n' "$d"; return 0; fi
+  # an origin/HEAD that names a branch this clone no longer has answers nothing: the loop is asked then (prove_pre_push.sh ARM 23i)
+  if [ -n "${d:-}" ] && git rev-parse --verify --quiet "$d" >/dev/null 2>&1; then printf '%s\n' "$d"; return 0; fi
   for b in refs/remotes/origin/main refs/remotes/origin/master; do
     if git rev-parse --verify --quiet "$b" >/dev/null 2>&1; then
       printf '%s\n' "$b"; return 0
@@ -190,8 +191,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       elif [ -n "${remote_sha:-}" ] && [ "$remote_sha" != "$ZERO" ] \
            && RTGT=$(git rev-parse --verify --quiet "${remote_sha}^{commit}" 2>/dev/null) \
            && git merge-base --is-ancestor "$TGT" "$RTGT" 2>/dev/null; then
-        # origin has it under this very ref: a tag re-annotated on a commit that no branch there holds
+        # the remote pushed to has it under this very ref: a tag re-annotated on a commit that no branch there holds. It need not be
+        #   origin, and its name is not printed (prove_pre_push.sh ARM 26d)
         THAS="is already under this ref's present target on origin (public)"
+        [ -n "$BRNOTE" ] && THAS="is already under this ref's present target on the remote pushed to"
       fi
       if [ -n "$THAS" ]; then
         if [ "$refbad" -ne 0 ]; then
@@ -225,6 +228,19 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     DEF=$(default_remote_branch) || DEF=
     MB=
     [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
+    # The new tip is ON the default branch (a branch fast-forwarded along it): every commit it gains is public already, and scanning
+    #   them again refused the push for the mainline's own residue (prove_pre_push.sh ARM 23e). NOT when the default branch itself is
+    #   pushed: its remote tip is behind this clone's copy of it only when the remote was taken back (a purge), and a push from a
+    #   clone that has not fetched since would publish the removed commits again (ARM 23g), so that push is read. For the same reason origin
+    #   is asked where its default branch is now, and any other answer than this clone's copy, or none, means the push is read (ARM 23o).
+    #   LIMIT: the removed commits pushed from such a clone as a NEW branch, or under a tag, pass here; Scrub reads the branch.
+    if [ -n "${MB:-}" ] && [ "$MB" = "$(git rev-parse "$local_sha")" ] \
+       && [ "${remote_ref#refs/heads/}" != "${DEF#refs/remotes/origin/}" ] \
+       && [ "$(git ls-remote origin "refs/heads/${DEF#refs/remotes/origin/}" 2>/dev/null | cut -f1)" = "$(git rev-parse "$DEF")" ]; then
+      if [ "$refbad" -ne 0 ]; then status=1; continue; fi
+      echo "pre-push OK: ${local_ref:-<ref>} -> ${remote_ref:-<ref>} adds NO commit that origin does not already have (its tip is on $DEF); nothing to scan.${BRNOTE}"
+      continue
+    fi
     if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ] \
        && ! git merge-base --is-ancestor "$MB" "$remote_sha" 2>/dev/null; then
       RANGE="${MB}..${local_sha}"
@@ -232,6 +248,16 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     fi
   else
     DEF=$(default_remote_branch) || DEF=
+    # origin's default branch is not where this clone last fetched it: it was REWRITTEN (a purge does that) or is gone, or somebody else pushed. What
+    #   a push over it would bring back cannot be told from here, and this clone's stale copy of it would call the removed commits public
+    #   (prove_pre_push.sh ARM 23j and 23m). Refused until a fetch; the push is then read as any other (23k).
+    if [ -z "$BRNOTE" ] && [ -n "$DEF" ] && [ "${remote_ref#refs/heads/}" = "${DEF#refs/remotes/origin/}" ] \
+       && [ "${remote_sha:-}" != "$local_sha" ] && [ "${remote_sha:-}" != "$(git rev-parse --verify --quiet "$DEF")" ]; then
+      echo "pre-push REFUSED: ${remote_ref} on origin is not what this clone last fetched (origin has ${remote_sha:-nothing}; zeros: no such branch)." >&2
+      echo "  A push over it could publish commits again that were removed there. Run: git fetch --prune origin -- then look at what changed, and push." >&2
+      status=1
+      continue
+    fi
     MB=
     [ -n "$DEF" ] && MB=$(git merge-base "$DEF" "$local_sha" 2>/dev/null)
     if [ -n "${MB:-}" ] && [ "$MB" != "$(git rev-parse "$local_sha")" ]; then
