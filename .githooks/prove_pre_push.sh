@@ -154,8 +154,32 @@ done
 
 # The fixture must actually be forbidden, or every RED arm below is vacuous.
 gate_selftest() { # <gate file>: 0 when its self-test passes; else 1, and why
-  if "$PY" "$1" --self-test >/dev/null 2>&1; then return 0; fi
-  note "FAIL: the private-paths gate's own self-test does not pass; nothing here is readable"
+  # Started in $REPO: it reads `git ls-files`, so from any other directory it died there. What it said is printed, because a red whose
+  #   reason is thrown away cannot be answered: its FAIL lines, or its last lines when it named none (a crash). A line the gate itself
+  #   would refuse is withheld, and all of it is when the gate cannot be loaded to ask: a CI log on a public repository is public.
+  _said=$(mktemp) || { note "FAIL: mktemp"; return 1; }
+  if (cd "$REPO" && "$PY" "$1" --self-test) > "$_said" 2>&1; then rm -f -- "${_said:?}"; return 0; fi
+  note "FAIL: the private-paths gate's own self-test does not pass; nothing here is readable. What it said:"
+  "$PY" - "$PATHS_GATE" "$_said" <<'PYEOF'
+import sys, types
+with open(sys.argv[2], encoding="utf-8", errors="replace") as fh:
+    said = [l for l in fh.read().splitlines() if l.strip()]
+picked = [l for l in said if "FAIL" in l][:20] or said[-5:]
+try:
+    mod = types.ModuleType("_gate_under_proof")
+    mod.__file__ = sys.argv[1]
+    with open(sys.argv[1], encoding="utf-8") as fh:
+        exec(compile(fh.read(), sys.argv[1], "exec"), mod.__dict__)
+    refused = [bool(mod.scan([("x", l)])) for l in picked]
+except BaseException as e:
+    print("  | (withheld: the gate cannot be loaded to scan these lines: %s)" % type(e).__name__)
+    sys.exit(0)
+for l, r in zip(picked, refused):
+    print("  | " + ("(a line withheld: it carries a shape this gate refuses)" if r else l[:400]))
+if not picked:
+    print("  | (it printed nothing)")
+PYEOF
+  rm -f -- "${_said:?}"
   return 1
 }
 gate_selftest "$PATHS_GATE" || exit 2

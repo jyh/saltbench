@@ -51,7 +51,7 @@ def load_gate(path: str, needs: tuple):
 
 def git(*args: str) -> str:
     return subprocess.run(["git", *args], capture_output=True, text=True,
-                          encoding="utf-8", check=True).stdout
+                          encoding="utf-8", errors="replace", check=True).stdout
 
 
 def show(rows, verb: str) -> None:
@@ -104,7 +104,7 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
             print(f"gate_scan: tag object {obj[:10]} read EMPTY -- refusing to call that clean.", file=sys.stderr)
             return 2
         seen.append((obj, raw))
-        nxt = [l.split(None, 1)[1].strip() for l in raw.splitlines() if l.startswith("object ")]
+        nxt = [l.split(None, 1)[1].strip() for l in raw.partition("\n\n")[0].splitlines() if l.startswith("object ")]
         if len(nxt) != 1:
             print(f"gate_scan: tag object {obj[:10]} has no single 'object' header -- refusing.", file=sys.stderr)
             return 2
