@@ -66,7 +66,7 @@ in `git` hazard is established on either lane, and the question NR asks stays op
 streams can settle it.
 
 The `other` class (49 to 83 % of an arm's invocations in these blocks) has a lower hazard under salt-diet in all
-three Gemini blocks (b4 23.9 vs 70.5 %, l5 34.3 vs 85.2 %, s3 30.3 vs 61.5 %). `other` is a mixed class whose composition differs by arm, so that difference is a question
+three Gemini blocks read here (b4 23.9 vs 70.5 %, l5 34.3 vs 85.2 %, s3 30.3 vs 61.5 %). `other` is a mixed class whose composition differs by arm, so that difference is a question
 about composition, not evidence of a hazard effect.
 
 These files declare no arm effect. Rows marked `!` have fewer than 20 completed invocations and are anecdotes.
