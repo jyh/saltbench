@@ -84,8 +84,12 @@
 #   G57 an ancestor named a57* (LS_ROOT) holding the project and another project whose .lake/packages holds G36's link
 #                                                                              -> a symlink under, naming that link
 #   G58 a project named p\z with G37's link in its OWN .lake/packages (r348). Until then such a path refused at the lakefile pin whatever
-#       the walk did: shasum prefixes \ to its line when the NAME it is given holds one, and sha() took that for the digest
+#       the walk did: shasum prefixes \ to its line when the NAME it is given holds one (or a newline), and sha() took that for the digest
 #                                                                              -> passes (the later frozenA refusal)
+#   (G59-G61, r349: paris's read of #569, LOW-1. The old sha() refused a path with a newline by accident; $( ) drops one at the end, so the
+#   walk then pruned, or read, a SIBLING's folder.)
+#   G59 a project named p<newline> beside p, whose .lake/packages holds G36's link · G60 a project in a folder named q<newline>, G41's file
+#       beside it (dirname's own $( ) drops it) · G61 a link without a newline that leads to G59's project   -> a newline in the path
 #   The scratch root is its PHYSICAL path: under /var a link hop of dag() cost two resolutions and find -L stopped at 32 with ELOOP,
 #   so before r300 "2^19 paths" was a walk cut short at depth ~16, and with find's rc read it refuses as a failure.
 #   (G10-G12, r289: kent's read of #509, MED 1 and LOW 1: before them no arm planted ground truth under BENCH, and none reached a
@@ -270,6 +274,12 @@ glo() {   # glo <id> <project dir name>: a project whose path holds a glob chara
   local n=${1#G}; mkdir -p "$R/ls$n"; cp -R "$LP" "$R/ls$n/$2"; mkdir -p "$R/ls$n/$2/.lake/packages/foo"; ln -s "$R/far36" "$R/ls$n/$2/.lake/packages/foo/lnk"
   clean "$R/g$n/views"; LPX="$R/ls$n/$2" run "$1" "$R/g$n/bench" "$R/g$n/views" "$LATER" "a project named $2 with a link in its OWN .lake/packages (allowed; kent's read of #514, NOTE 1)"; }
 glo G54 'p*'; glo G55 'p?'; glo G56 'p[z]'; glo G58 'p\z'
+NL=$'\n'; NLW='holds a newline'
+mkdir -p "$R/ls59/p/.lake/packages" "$R/ls60/q$NL" "$R/ls60/q"; ln -s "$R/far36/problem_3.lean" "$R/ls59/p/.lake/packages/notes.lean"; : > "$R/ls60/q$NL/problem_3.lean"
+cp -R "$LP" "$R/ls59/p$NL"; cp -R "$LP" "$R/ls60/q$NL/clever"; cp -R "$LP" "$R/ls60/q/clever"; ln -s "$R/ls59/p$NL" "$R/ls59-link"
+clean "$R/g59/views"; LPX="$R/ls59/p$NL" run G59 "$R/g59/bench" "$R/g59/views" "$NLW" 'a project named p<newline> beside p, whose .lake/packages holds a link'
+clean "$R/g60/views"; LPX="$R/ls60/q$NL/clever" run G60 "$R/g60/bench" "$R/g60/views" "$NLW" 'a project in a folder named q<newline> that holds a problem_3.lean, beside q'
+clean "$R/g61/views"; LPX="$R/ls59-link" run G61 "$R/g61/bench" "$R/g61/views" "$NLW" 'a link that leads to the project named p<newline>'
 mkdir -p "$R/a57*/other/clever/.lake/packages"; cp -R "$LP" "$R/a57*/clever"; ln -s "$R/far36/problem_3.lean" "$R/a57*/other/clever/.lake/packages/notes.lean"
 clean "$R/g57/views"; LPX="$R/a57*/clever" run G57 "$R/g57/bench" "$R/g57/views" '/a57*/other/clever/.lake/packages/notes.lean -> ' \
   'an ancestor named a57* holding the project and another project'"'"'s .lake/packages with a link (kent'"'"'s read of #515, LOW)'
