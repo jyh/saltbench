@@ -67,12 +67,21 @@ rep('prefix read in English',r'prefix(?=\s*(?::|--|/-))','prefix')
 rep('prefix, a line comment',r'(?::|--|/-))"',r'(?::|/-))"')
 rep('prefix, a block comment',r'(?::|--|/-))"',r'(?::|--))"')
 rep('prefix, a new line',r'prefix(?=\s*(','prefix(?=[ ]*(')
-OL='_NEXT = re.compile(r"\\s*(?:--|/-)|'; HOMES=('Lean','Aesop','Mathlib'); NM='"-&(-,\\-/:->@'; but=lambda w: [x for x in HOMES if x!=w]
+OL='_NEXT = re.compile(r"\\s*(?:--|/-)|'; HOMES=('Lean','Aesop','Mathlib'); NM='_NAME = r"[\\w.\'!?" + "'; but=lambda w: [x for x in HOMES if x!=w]
 rep('open, a line comment',OL,OL.replace('--|',''))
 rep('open, a block comment',OL,OL.replace('|/-',''))
-rep('open, a prime in a name',NM,'"-,\\-/:->@')
-N0='\\x00-\\x1f'; rep('open, a ! in a name',N0,N0+'!'); rep('open, a ? in a name',NM,NM+'?'); rep('open, a letter that Python does not know',"_NAME = r","_NAME = r\"[\\w.'!?]\" or r")
-rep('a number with _ refused','\\s+\\d[\\d_]*\\s+in(','\\s+\\d+\\s+in('); rep('any number of the author allowed','\\s+\\d[\\d_]*\\s+in(','\\s+\\d\\w*\\s+in(')
+rep('open, a prime in a name',NM,NM.replace("'",''))
+rep('open, a ! in a name',NM,NM.replace('!','')); rep('open, a ? in a name',NM,NM.replace('?','')); rep('open, a letter that Python does not know',NM,NM.replace('" + "',']" or "'))
+rep('open, a bullet is a letter',NM,NM.replace('" + "','\\u00b7" + "'))
+NL=src[src.index(NM):].split('\n')[0]; assert src.count(NL)==1      # the line of the letters; the self-test names some of them too
+# a range that Python's own \\w covers whole changes nothing when it goes: those are counted and not planted
+SPARE=[]
+for piece in re.findall(r'\\[uU][0-9a-f]+(?:-\\[uU][0-9a-f]+)?',NL):
+    assert NL.count(piece)==1; a,b=(piece.split('-')*2)[:2]; a,b=(int(x[2:],16) for x in (a,b))
+    if all(re.match(r'\w',chr(c)) for c in range(a,b+1)): SPARE.append(piece)
+    else: rep('open, no letters '+piece,NL,NL.replace(piece,''))
+assert len(SPARE)<15
+ND='\\s+\\d+(?:_\\d+)*\\s+in('; rep('a number with _ refused',ND,'\\s+\\d+\\s+in('); rep('any number of the author allowed',ND,'\\s+\\d\\w*\\s+in('); rep('a number that ends in _',ND,'\\s+\\d[\\d_]*\\s+in(')
 rep('no prime in a plain name',"[^\\W\\d][\\w']*(?![\\w'])","[^\\W\\d]\\w*(?![\\w'])")
 rep('a prime after a number',"\\d\\w*(?![\\w'])","\\d[\\w']*(?![\\w'])")
 rep('a word split in many ways',"[^\\W\\d][\\w']*(?![\\w'])","[^\\W\\d][\\w']*")
@@ -114,10 +123,10 @@ CL='for m in _CONFIG.finditer(s) if not _in_a_name(s, m.start())'
 rep('a longer name is a config',CL,'for m in _CONFIG.finditer(s)')
 rep('a field called config refused at a comment',CL,'for m in _CONFIG.finditer(s) if not _in_a_name(s, m.start(), field=False)')
 rep('plain: discharger allowed','(?!discharger\\b)','')
-VAL="(?:true|false|\\d[\\d_]*|\\.(?:pos|neg)\\s*\\[[\\d\\s,]*\\]|\\.[A-Za-z]\\w*)(?![\\w.'!?])"
+VAL="(?:true|false|\\d+(?:_\\d+)*|\\.(?:pos|neg)\\s*\\[[\\d\\s,]*\\]|\\.[A-Za-z]\\w*)(?![\\w.'!?])"
 rep('plain: any value',VAL,'[^,}]+')
 rep('plain: a value may go on',VAL,VAL.replace("(?![\\w.'!?])",''))
-for n,a,b in (('no true','true|false','false'),('no false','true|false','true'),('no number','|\\d[\\d_]*|','|'),('no _ in a number','\\d[\\d_]*','\\d+'),('no name after a point','|\\.[A-Za-z]\\w*)',')'),('no .pos list','|\\.(?:pos|neg)\\s*\\[[\\d\\s,]*\\]',''),('no .neg','pos|neg','pos'),('no .pos','pos|neg','neg'),('any list','[\\d\\s,]*','[^\\]]*')):
+for n,a,b in (('no true','true|false','false'),('no false','true|false','true'),('no number','|\\d+(?:_\\d+)*|','|'),('no _ in a number','\\d+(?:_\\d+)*','\\d+'),('no name after a point','|\\.[A-Za-z]\\w*)',')'),('no .pos list','|\\.(?:pos|neg)\\s*\\[[\\d\\s,]*\\]',''),('no .neg','pos|neg','pos'),('no .pos','pos|neg','neg'),('any list','[\\d\\s,]*','[^\\]]*')):
     assert VAL.count(a)==1,n; rep('plain: '+n,VAL,VAL.replace(a,b))
 rep('plain: a comma is asked','(?:\\s*,)?\\s*)*','(?:\\s*,)\\s*)*')
 rep('plain: nothing asked after the brace','\\s*)*\\}\\s*\\)")','\\s*)*\\}")')

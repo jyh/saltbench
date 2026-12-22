@@ -14,7 +14,8 @@ in whatever name, table, default or object it is kept; and the words in a patter
          a pattern made while the screen reads, in three ways. R9 reads words that a pattern spells in unusual ways.
 LIMITS: a rule's words can all be there and its sentence still say too little. A3 holds only the bodies that somebody thought of.
 A choice of more than 16 letters is read as a blank, so a word that such a choice begins is not asked for. A pattern made while the screen reads is seen
-when one of the bodies beside the rules makes it, or when a function of screen.py names `re` or a function of it.
+when one of the bodies beside the rules makes it, or when a function of screen.py brings in a module or names something that holds `re` or a function of it.
+A word with a letter repeated without end (`o+`) is read with one. This test finds what an editor forgot. It is no lock against one who hides a rule.
 usage: selftest_prompt_coverage.py          exit 0 iff every check passes
 """
 import ast, contextlib, glob, os, re, sys, types
@@ -51,27 +52,29 @@ def load(*edits):
     return M
 
 
-def texts(tree):
-    """every text that a parsed pattern can hold, with a blank for whatever is not a letter it asks for"""
-    out = {""}
+def texts(tree, beside=None):
+    """every text that a parsed pattern can hold, with a blank for whatever is not a letter it asks for. What it only looks at, before or behind, takes no room in
+    the text and is a text of its own"""
+    out, top = {""}, beside is None; beside = set() if top else beside
     for op, av in tree:
         op = str(op)
         if op == "LITERAL": alts = {chr(av)}
-        elif op == "BRANCH": alts = set().union(*(texts(b) for b in av[1]))
+        elif op == "BRANCH": alts = set().union(*(texts(b, beside) for b in av[1]))
         elif op == "IN" and all(str(o) in ("LITERAL", "RANGE") for o, _ in av) and sum(1 if str(o) == "LITERAL" else c[1] - c[0] + 1 for o, c in av) <= 16:
             alts = {chr(c) for o, v in av for c in ([v] if str(o) == "LITERAL" else range(v[0], v[1] + 1))}
-        elif op == "SUBPATTERN": alts = texts(av[-1])
+        elif op == "SUBPATTERN": alts = texts(av[-1], beside)
         elif op in ("MAX_REPEAT", "MIN_REPEAT", "POSSESSIVE_REPEAT"):
-            one, alts = texts(av[2]), {""}
-            for _ in range(min(max(av[0], 1), 16)): alts = {a + b for a in alts for b in one}
-            if av[0] == 0: alts = alts | {""}
-        elif op in ("ASSERT", "ASSERT_NOT"): alts = {" %s " % t for t in texts(av[1])}
+            one, alts, now = texts(av[2], beside), {""} if av[0] == 0 else set(), {""}
+            for n in range(1, min(av[1], max(av[0], 1) if av[1] > 16 else 16) + 1):      # every number of times that it allows; one, or the least, where there is no end
+                now = {a + b for a in now for b in one}
+                if n >= av[0]: alts = alts | now
+        elif op in ("ASSERT", "ASSERT_NOT"): beside |= texts(av[1], beside); alts = {""}
         else: alts = {" "}
         out = {re.sub(" +", " ", a + b) for a in out for b in alts}
-    return out
+    return out | beside if top else out
 
 
-def words(p): return {w for t in texts(sre.parse(p.pattern)) for w in re.findall(r"#[A-Za-z_]\w*[%!]?|[A-Za-z_]\w+[%!]?|[^\x00-\x7f]", t)}
+def words(p): return {w for t in texts(sre.parse(p.pattern, p.flags)) for w in re.findall(r"#[A-Za-z_]\w*[%!]?|[A-Za-z_]\w+[%!]?|[^\x00-\x7f]", t)}
 def holds(text, w): return re.search(r"(?<![\w#])%s(?![\w%%!])" % re.escape(w), text)
 def listed(x): return [x] if isinstance(x, str) else x
 def owners(M, p): return [say() for say, _, _, *pats in M.RULES if p in pats]
@@ -87,13 +90,17 @@ def told_apart(M, others):
 def untrue(M): return [say()[:50] for say, bad, good, *_ in M.RULES if not all(map(M.screen_text, listed(bad))) or any(map(M.screen_text, listed(good)))]
 def unowned(M): return sorted(named(M, p) for p in asked(M) if not owners(M, p))
 def on_the_way(M):
-    """what makes a pattern while the screen reads: a body that does, and a function that names `re` or one of its functions"""
+    """what makes a pattern while the screen reads: a body that does, and a function that brings in a module or names something that holds `re` or a function of it"""
     with watched([]) as log:
         for _, bad, good, *_ in M.RULES:
             for b in listed(bad) + listed(good): M.screen_text(b)
-    ours = lambda v: v is re or (isinstance(v, types.FunctionType) and v.__module__ == "re")
+    def ours(v, deep=6):
+        if v is re or (isinstance(v, types.FunctionType) and v.__module__ == "re"): return True
+        if deep == 0 or isinstance(v, (re.Pattern, types.ModuleType, types.FunctionType, str)): return False
+        inside = list(v.items()) if isinstance(v, dict) else list(v) if isinstance(v, (tuple, list, set, frozenset)) else list(vars(v).values()) if hasattr(v, "__dict__") else []
+        return any(ours(x, deep - 1) for x in inside)
     fns = {getattr(f, "name", "a lambda") for f in ast.walk(ast.parse(M.text)) if isinstance(f, (ast.FunctionDef, ast.Lambda))
-           for part in (f.body if isinstance(f.body, list) else [f.body]) for n in ast.walk(part) if isinstance(n, ast.Name) and ours(getattr(M, n.id, None))}
+           for part in (f.body if isinstance(f.body, list) else [f.body]) for n in ast.walk(part) if isinstance(n, (ast.Import, ast.ImportFrom)) or (isinstance(n, ast.Name) and n.id in vars(M) and ours(vars(M)[n.id]))}
     return sorted({"made: " + p.pattern for p in log} | fns)
 def missing(M):
     out = {w for p in asked(M) for w in words(p) if not any(holds(t, w) for t in owners(M, p))}

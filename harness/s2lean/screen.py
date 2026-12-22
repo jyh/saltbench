@@ -59,7 +59,7 @@ _TOK = re.compile(r"(?:%s)|(?:%s)(?![A-Za-z0-9_!?'])" % (
 #      and nothing else — because everything it does not match still falls to "everything else", where
 #      `debug.skipKernelTC` lives. `linterFoo.bar`, bare `linter`, and a non-boolean value are all still refused,
 #      and each of those is a driven case in screen_widening_proof.py.
-ALLOWED_SET_OPTION = re.compile(r"set_option\s+(?:maxHeartbeats|maxRecDepth|synthInstance\.\w+)\s+\d[\d_]*\s+in(?![A-Za-z0-9_])")
+ALLOWED_SET_OPTION = re.compile(r"set_option\s+(?:maxHeartbeats|maxRecDepth|synthInstance\.\w+)\s+\d+(?:_\d+)*\s+in(?![A-Za-z0-9_])")
 ALLOWED_LINTER_OPTION = re.compile(
     r"set_option\s+linter(?:\.[A-Za-z_][A-Za-z0-9_']*)+\s+(?:true|false)(?![A-Za-z0-9_'])(?:\s+in(?![A-Za-z0-9_]))?")
 # The names of the metaprogramming interface. A rule or a procedure of the author's has one of these types, whatever word registers it (aesop runs a
@@ -73,16 +73,17 @@ _RULE_TAC = re.compile("RuleTac")      # the types of aesop's rules: SingleRuleT
 # refused too when such a word stands anywhere after it, for the list may go on there. `open Lean.X` opens the last part alone, `namespace Lean.X` both.
 HOMES = ("Lean", "Aesop", "Mathlib")
 _OPEN, _ALONE = re.compile("open"), re.compile(r"\b(?:%s)\b(?!\.)" % "|".join(HOMES))
-# A name here is a run of anything but blanks and the ASCII signs that no name holds. Python's `\w` is no list of Lean's letters: it lacks 96 of them. What the
-# list is asked for is the beginning of the name that `\w` does know, so `open Lean` with any sign behind it is still `open Lean`.
-_NAME = r"[^\s\x00-\x1f\"-&(-,\-/:->@\[-^`{-\x7f]"
+# The letters beyond ASCII that a name of Lean 4.27.0 may hold, asked of Lean (letters.lean, in evidence/s2lean-screen-code-forms-2026-12-22; ask it again when the pinned Lean moves).
+# Python's `\w` lacks 96 of the 915. A sign such as a bullet is none of them, and ends the list. What the list is asked for is the beginning of the name that `\w` does
+# know, so `open Lean` with such a letter behind it is refused too.
+_NAME = r"[\w.'!?" + "\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u017f\u0391-\u039f\u03a1-\u03a2\u03a4-\u03a9\u03b1-\u03ba\u03bc-\u03fb\u1d62-\u1d6a\u1f00-\u1ffe\u2080-\u2089\u2090-\u209c\u2100-\u214f\u2c7c\U0001d49c-\U0001d59f" + "]"
 _NEXT = re.compile(r"\s*(?:--|/-)|\s+(?!(?:open|namespace)(?!" + _NAME + r"))(?=" + _NAME + r")([\w.'!?]*)" + _NAME + "*")      # what comes next in the list of an `open`: a comment, or a name
 _NAMESPACE, _HOME = re.compile(r"namespace(?:\s+(%s)(?![\w'!?])|\s*(?:--|/-))" % "|".join(HOMES)), re.compile(r"\b(?:%s)\b" % "|".join(HOMES))
 # The options of a tactic are a term, and Lean evaluates it. Two families have options that are code of the elaborator's own kind: `linarith` (`discharger`, `preprocessors`,
 # `oracle`) and `solve_by_elim` (`proc`, `suspend`, `discharge`). So `config :=` is allowed before a plain record alone, closed by the bracket that opened the option, whose values are `true`,
 # `false`, a number, a name after a point or `.pos [1]`. The five options that no other tactic has are refused wherever they are given, with the two records that hold them;
 # `discharger` is refused inside a record, because `simp (discharger := tac)` takes a tactic.
-_PLAIN_CONFIG = (r"\s*:=\s*\{\s*(?:(?!discharger\b)[A-Za-z]\w*\s*:=\s*(?:true|false|\d[\d_]*|\.(?:pos|neg)\s*\[[\d\s,]*\]|\.[A-Za-z]\w*)(?![\w.'!?])(?:\s*,)?\s*)*\}\s*\)")
+_PLAIN_CONFIG = (r"\s*:=\s*\{\s*(?:(?!discharger\b)[A-Za-z]\w*\s*:=\s*(?:true|false|\d+(?:_\d+)*|\.(?:pos|neg)\s*\[[\d\s,]*\]|\.[A-Za-z]\w*)(?![\w.'!?])(?:\s*,)?\s*)*\}\s*\)")
 _CONFIG = re.compile(r"(?:simp_)?config(?=\s*(?::=|--|/-))(?!%s)" % _PLAIN_CONFIG)
 OPTIONS = ["proc", "suspend", "discharge", "oracle", "preprocessors", "toBacktrackConfig", "toApplyRulesConfig"]
 _OPTION = re.compile(r"(?:%s)(?=\s*(?::=|--|/-))" % "|".join(OPTIONS))
@@ -507,6 +508,8 @@ CASES = [  # (body, expected tokens)
     # after the reading of that change: a bullet is no letter, and both ends of every range of Lean's letters are (evidence/s2lean-screen-code-forms-2026-12-22/letters.out)
     ("open Nat in\n\u00b7 exact h1\n\u00b7 -- as in Lean\n  exact h2", []),
     ("open Foo\u00c0 Lean\nopen Foo\u00d6 Lean\nopen Foo\u00d8 Lean\nopen Foo\u00f6 Lean\nopen Foo\u00f8 Lean\nopen Foo\u017f Lean\nopen Foo\u0391 Lean\nopen Foo\u039f Lean\nopen Foo\u03a1 Lean\nopen Foo\u03a2 Lean\nopen Foo\u03a4 Lean\nopen Foo\u03a9 Lean\nopen Foo\u03b1 Lean\nopen Foo\u03ba Lean\nopen Foo\u03bc Lean\nopen Foo\u03fb Lean\nopen Foo\u1d62 Lean\nopen Foo\u1d6a Lean\nopen Foo\u1f00 Lean\nopen Foo\u1ffe Lean\nopen Foo\u2080 Lean\nopen Foo\u2089 Lean\nopen Foo\u2090 Lean\nopen Foo\u209c Lean\nopen Foo\u2100 Lean\nopen Foo\u214f Lean\nopen Foo\u2c7c Lean\nopen Foo\U0001d49c Lean\nopen Foo\U0001d59f Lean\n", ["open Lean@%d" % i for i in range(1, 30)]),
+    # of each range that holds a letter that Python's `\w` does not know, the first such letter
+    ("open Foo\u03a2 Lean\nopen Foo\u03f6 Lean\nopen Foo\u1f16 Lean\nopen Foo\u2100 Lean\nopen Foo\U0001d49d Lean\n", ["open Lean@%d" % i for i in range(1, 6)]),
     ("set_option maxHeartbeats 400_000_ in rfl\nset_option maxHeartbeats 400__000 in rfl", ["set_option@1", "set_option@2"]),
     ("set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1 := rfl", []),
     ("set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5eval%foo", ["set_option@1", "eval%@2", "eval%@3"]),

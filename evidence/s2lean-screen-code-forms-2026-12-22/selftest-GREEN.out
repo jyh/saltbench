@@ -221,6 +221,10 @@ ok   "open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nope" -> ['open
 ok   'open xopen xopen xopen xopen xopen xopen xopen xopen xopen x' -> ['open@1']
 ok   'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no' -> ['open Lean@1', 'open Lean@2', 'open Lean@3', 'open Aesop@4', 'open Mathlib@5', 'open@6']
 ok   'open Lean℘\nopen Lean→\nopen Foo\ntheorem c (x : T) : x = x := ' -> ['open Lean@1', 'open Lean@2']
+ok   'open Nat in\n· exact h1\n· -- as in Lean\n  exact h2' -> []
+ok   'open FooÀ Lean\nopen FooÖ Lean\nopen FooØ Lean\nopen Fooö Lean\n' -> ['open Lean@1', 'open Lean@2', 'open Lean@3', 'open Lean@4', 'open Lean@5', 'open Lean@6', 'open Lean@7', 'open Lean@8', 'open Lean@9', 'open Lean@10', 'open Lean@11', 'open Lean@12', 'open Lean@13', 'open Lean@14', 'open Lean@15', 'open Lean@16', 'open Lean@17', 'open Lean@18', 'open Lean@19', 'open Lean@20', 'open Lean@21', 'open Lean@22', 'open Lean@23', 'open Lean@24', 'open Lean@25', 'open Lean@26', 'open Lean@27', 'open Lean@28', 'open Lean@29']
+ok   'open Foo\u03a2 Lean\nopen Foo϶ Lean\nopen Foo\u1f16 Lean\nopen Foo℀ Lean\n' -> ['open Lean@1', 'open Lean@2', 'open Lean@3', 'open Lean@4', 'open Lean@5']
+ok   'set_option maxHeartbeats 400_000_ in rfl\nset_option maxHeart' -> ['set_option@1', 'set_option@2']
 ok   'set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1' -> []
 ok   'set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5' -> ['set_option@1', 'eval%@2', 'eval%@3']
 ok   "open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean" -> ['open Lean@2', 'open@3']
@@ -243,4 +247,4 @@ ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
 ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
 ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
 ok   '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> ['@[simps]@1']
-screen selftest: 245/245 ok
+screen selftest: 249/249 ok

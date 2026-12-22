@@ -1,9 +1,9 @@
 open, and the previous screen passed the text '{_root_.open\t\nFoo℘ Lean ' {'open Lean@1': 1}
 one more open 'truex _root_.Lean«open macro℘\n\nxnamespace Lean' {'open Lean@1': 1}
-{'same': 59702, 'open, and the previous screen passed the text': 57, 'one more open': 241}
+{'same': 59763, 'open, and the previous screen passed the text': 47, 'one more open': 190}
 one more open '\n@[℘ open Foo℘ Mathlib℘@[' {'open Mathlib@2': 1}
 open, and the previous screen passed the text '{1openα_open trueopen℘ Mathlib--' {'open Mathlib@1': 1}
-{'same': 59685, 'one more open': 247, 'open, and the previous screen passed the text': 68}
+{'same': 59748, 'one more open': 189, 'open, and the previous screen passed the text': 63}
 one more open '\nElab()RuleTac@[1open TacticMopen℘ Aesop/- a := 1RuleTac--!discharger{.a' {'open Aesop@2': 1}
 open, and the previous screen passed the text "open openFoo℘ Leanxopen ℘prefixmacrox macroMathlibaesop Lean a := 1macro'open " {'open Lean@1': 1}
-{'same': 59718, 'one more open': 211, 'open, and the previous screen passed the text': 71}
+{'same': 59768, 'one more open': 169, 'open, and the previous screen passed the text': 63}

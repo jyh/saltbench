@@ -42,7 +42,7 @@ scoped not skipped           KILLED by 1: '@[scoped norm_num f _] def e := q\n@[
 round brackets not counted   KILLED by 1: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
 curly brackets not counted   KILLED by 1: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
 meta names not read          KILLED by 16: '@[command_elab Parser.Command.printAxioms] def x : CommandEl' ->
-open Lean allowed            KILLED by 18: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+open Lean allowed            KILLED by 20: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
 namespace Lean allowed: none read KILLED by 7: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
 META_PLACES: no Elab         KILLED by 3: '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' ->
 META_PLACES: no Meta         KILLED by 2: 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -
@@ -102,7 +102,7 @@ RULE_TACTICS: no aesop       KILLED by 11: 'by aesop (add norm -100 tactic ev)' 
 RULE_TACTICS: no arith_mult  KILLED by 1: 'by arith_mult (add norm -100 ev)' -> [] (want ['(add@1'])
 RULE_TACTICS: no finiteness  KILLED by 1: 'by finiteness (add norm -100 ev)\nby exact x' -> [] (want ['(add
 RULE_TACTICS: no restrict_tac KILLED by 1: 'by restrict_tac (add norm -100 ev)' -> [] (want ['(add@1'])
-HOMES: no Lean               KILLED by 18: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+HOMES: no Lean               KILLED by 20: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
 HOMES: no Aesop              KILLED by 6: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
 HOMES: no Mathlib            KILLED by 6: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
 Lean.Elab allowed            KILLED by 7: 'open Lean Elab Command in\n@[command_elab Lean.Parser.Command' -
@@ -122,7 +122,7 @@ a comment in an open list is always refused KILLED by 3: 'open Foo -- c\nopen Na
 a comment in an open list never is KILLED by 12: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
 the first Lean decides, not the last KILLED by 5: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
 a list of names walked again at every open KILLED by 1: the self-test did not end in 10 s
-the first name of a list alone KILLED by 18: 'def s := "{"\nopen Lean.«Elab»' -> ['open Lean.@2', '«@2'] (want
+the first name of a list alone KILLED by 21: 'def s := "{"\nopen Lean.«Elab»' -> ['open Lean.@2', '«@2'] (want
 a name that begins with such a letter ends a list KILLED by 1: 'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no
 a comment does not end a list KILLED by 9: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
 an open list goes on over the next open KILLED by 1: "open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean
@@ -161,9 +161,16 @@ open, a block comment        KILLED by 3: "open Foo' Lean\nopen /- c -/ Lean Ela
 open, a prime in a name      KILLED by 1: "open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nope"
 open, a ! in a name          KILLED by 1: "open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nope"
 open, a ? in a name          KILLED by 1: "open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nope"
-open, a letter that Python does not know KILLED by 1: 'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no
+open, a letter that Python does not know KILLED by 3: 'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no
+open, a bullet is a letter   KILLED by 1: 'open Nat in\n· exact h1\n· -- as in Lean\n  exact h2' -> ['open@
+open, no letters \u03a1-\u03a2 KILLED by 3: 'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no
+open, no letters \u03bc-\u03fb KILLED by 1: 'open Foo\u03a2 Lean\nopen Foo϶ Lean\nopen Foo\u1f16 Lean\nopen F
+open, no letters \u1f00-\u1ffe KILLED by 2: 'open FooÀ Lean\nopen FooÖ Lean\nopen FooØ Lean\nopen Fooö Lean\n
+open, no letters \u2100-\u214f KILLED by 3: 'open Foo℘ Lean\nopen ℘ Lean\nopen open℘ Lean\nopen Foo℧ Aesop\no
+open, no letters \U0001d49c-\U0001d59f KILLED by 1: 'open Foo\u03a2 Lean\nopen Foo϶ Lean\nopen Foo\u1f16 Lean\nopen F
 a number with _ refused      KILLED by 1: 'set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1' -
-any number of the author allowed KILLED by 1: 'set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5' 
+any number of the author allowed KILLED by 2: 'set_option maxHeartbeats 400_000_ in rfl\nset_option maxHeart' -
+a number that ends in _      KILLED by 1: 'set_option maxHeartbeats 400_000_ in rfl\nset_option maxHeart' -
 no prime in a plain name     KILLED by 2: '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' 
 a prime after a number       KILLED by 1: "@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h " -
 a word split in many ways    KILLED by 1: the self-test did not end in 10 s
@@ -187,7 +194,7 @@ a namespace with a point allowed KILLED by 1: 'namespace Lean.X\ndef a : Array E
 namespace Lean allowed       KILLED by 2: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
 open: no Lean after a comment KILLED by 7: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
 namespace: no Lean after a comment KILLED by 2: 'namespace -- c\n Lean.X' -> [] (want ['namespace@1'])
-open Lean allowed            KILLED by 12: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+open Lean allowed            KILLED by 14: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
 namespace Aesop allowed      KILLED by 1: 'namespace Aesop\nby linarith (config -- c\n := f)' -> ['config@2
 open: no Aesop after a comment KILLED by 1: 'open /- c -/ Aesop' -> [] (want ['open@1'])
 namespace: no Aesop after a comment KILLED by 1: 'namespace /- c -/ Aesop\n' -> [] (want ['namespace@1'])
@@ -249,4 +256,4 @@ a text walked again at every bracket KILLED by 1: the self-test did not end in 1
 any comment is a comment in a comment KILLED by 1: 'by aesop\nexact ( /- c -/ x)\n-- add the two' -> ['(add@2'] (wan
 Nat.add is add               KILLED by 1: 'by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ '
 add_x is add                 KILLED by 2: 'by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ '
-mutants 281 killed 281 not killed []
+mutants 288 killed 288 not killed []

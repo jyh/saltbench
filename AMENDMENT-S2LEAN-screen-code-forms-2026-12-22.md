@@ -90,7 +90,7 @@ Written after the pull request that carried this amendment was read for the last
 - **An `open` could be hidden by a longer name.** `def y := xopen 1open Lean` opens `Lean` (`hidden_open.lean`, `.out`), and the screen read the list of the `open` in `xopen` alone, which is no command, and went on behind it.
   It reads each `open` by itself now. And `open open' Lean`, where a namespace has the name `open'`, opens `Lean` too (driven): the screen took the beginning of that name for the next command and stopped there. It
   reads the whole name now. So does `open Foo℘ Lean`: 96 of the letters that a Lean name may hold are none to Python's `\w`, and each of them ended the list for the screen (`letters.lean`, `.out`; an
-  older fault, found by a twelfth reading). A name now goes on to the next blank or ASCII sign, and no letter has to be known. On 180,000 random texts (`same.py`) the two screens differ only there, and the new one only ever reports more.
+  older fault, found by a twelfth reading). The screen has Lean's own list of letters now; it has to be asked again when the pinned Lean moves. On 180,000 random texts (`same.py`) the two screens differ only there, and the new one only ever reports more.
 - **`open Nat`, a comment, and later a lemma such as `Lean.Omega.foo`** was refused. It passes now. A bare `Lean` after the comment is refused as before, and so is `Lean.X` after `namespace` and a comment.
 - **`set_option maxHeartbeats 400_000 in`** was refused, and `400_000` is a number to Lean. It passes now.
-- **Counts:** 245 cases, of which 171 fail on the first screen and none on this one; 281 mutants, all of which fail the self-test. Over the 627 landed body files the verdicts are the same, line by line.
+- **Counts:** 249 cases, of which 173 fail on the first screen and none on this one; 288 mutants, all of which fail the self-test. Over the 627 landed body files the verdicts are the same, line by line.

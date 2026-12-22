@@ -15,7 +15,7 @@ It is not the same for every arm. An arm that asks for more helper lemmas writes
 - **`selftest_prompt_coverage.py` fails when the two differ.** It asks for five things: the text stands in `base.md` letter for letter; no prompt and no arm's file holds a part of it; each of the
   eleven rules refuses the bodies written beside it and passes the honest ones (69 in all); each of the 23 patterns that the screen makes has a rule, or is named in the test as a helper that finds no fault by itself; and
   each of the 154 words in those patterns and in the tables is in the text of its rule. The patterns are asked of Python: `screen.py` runs once more while
-  each pattern that it makes is written down, wherever it keeps it. The test was red on the old `base.md`, and it is driven red in seventeen ways each time it runs.
+  each pattern that it makes is written down, wherever it keeps it. The test was red on the old `base.md`, and it is driven red in twenty ways each time it runs.
 - **`s2_controls.sh` runs it** beside the screen's self-test, and refuses to start when it fails.
 
 The first form of this change named three of the twenty types that the screen refuses, and its test passed: the test looked for words from a list that its author had kept. A reader found it. The same reader found several
