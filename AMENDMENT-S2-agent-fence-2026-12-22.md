@@ -46,3 +46,14 @@ The evidence is `evidence/agent-fence-2026-12-22/`.
 - The prompt hook is a third layer and is left out of the measurement.
 - It says what the client denies to scripted calls. It says nothing about a model.
 - `settings.bench.json`, the fence of the first SWE-bench stage, is not changed. No run is planned there.
+
+## ADDENDUM 1, the same day: rule 3 is a refusal, and a blind agent is seen again. APPENDED; everything above is unchanged.
+1. **No receipt, no episode.** `harness/selftest_agent_fence.py CLIENT --receipt FILE` writes, when it passes, the digest of the client and of every file that the test rests on, with the
+   system's build, since the sandbox is macOS's own. A run of the test takes an older receipt away first, so none outlives a failure. Both launchers refuse an episode whose
+   `$BENCH/state/agent-fence.receipt` is absent, or is the receipt of another client, of other files or of another system. A dry run and a stub start no agent and need none. The mock is in `harness/` now, because the run box gets that folder alone.
+   So the second limit above is closed.
+2. **`harness/workspace_fence.py` asks whether a folder that the agent needs is inside its own fence,** and both launchers call it. S2-Rust had such a check since two of its episodes ran blind and were scored; it compared plain paths
+   and did not know the `*` of rule 1, so it called a folder in another `~/bench-…` open while the client denies it (the second read of this change found it). S2-Lean had none. It is asked for the episode's folder in both, for
+   the shared project in S2-Lean, and for the toolchain in S2-Rust. An entry of a form that it does not know is a refusal.
+3. `harness/selftest_launch_fence.py HARNESS` drives both launchers up to their next refusal: 39 arms; the first 33 were 16 red before this addendum; 19 planted defects, all caught. No client is started and no model is called.
+4. `hashes.sh` pins the three new files. As above, `HASHES.txt` is made again before a run and is not changed here, so no episode starts until then.

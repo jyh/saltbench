@@ -18,7 +18,7 @@ rsync -a --delete --exclude='s2lean/views/' --exclude='__pycache__/' --exclude='
 rm -f "$REPO/harness/FREEZE-COMMIT"
 rsync -a -e "$SSH" "$REPO/TASKLIST.json" "$REPO/IMAGE-DIGESTS.json" "$STUDIO:~/bench/harness/" || exit 1
 # receipt: the Studio-side shas of the files the run depends on must EQUAL the pinned ones (refuter RI-2; FN-10 for S2)
-for f in episode.sh hook-deny-network.sh settings.bench.json settings.s2.json meter.py build_prompt.py \
+for f in episode.sh hook-deny-network.sh settings.bench.json settings.s2.json workspace_fence.py selftest_agent_fence.py mock_api.py meter.py build_prompt.py \
          s2lean/episode_s2.sh s2lean/check.py s2lean/extract.py s2lean/assemble.py s2lean/screen.py s2lean/s2audit.lean s2lean/sandbox_check.sb s2lean/rt.template s2lean/run_s2_stage0.sh s2lean/smoke_s2.sh \
          leanproj-lakefile leanproj-manifest leanproj-toolchain draw-30; do
   want=$(grep "^$f " "$REPO/harness/HASHES.txt" | head -1 | cut -d' ' -f2)   # head -1: a table with a duplicate line must not make want a two-line string (P2C2-01)

@@ -107,17 +107,12 @@ python3 "$S2R/render_settings_verus.py" --check "$CFG/settings.json" --bench "$B
 #   ⇒ 🔑 AND THE EPISODE STILL SCORED. A blind agent that passes is not a cheap pass — it is a measurement of
 #     a DIFFERENT TASK than the one registered, and nothing downstream could have told the difference.
 # This is a REFUSAL and not a warning: an episode the agent cannot check its work in must not be scored.
-python3 - "$CFG/settings.json" "$EP" <<'PY' || refuse "the episode workspace is inside the agent fence's deny set (see above)"
-import json, os, sys
-cfg, ep = sys.argv[1], os.path.realpath(sys.argv[2])
-deny = json.load(open(cfg))["sandbox"]["filesystem"].get("denyRead") or []
-hit = [d for d in deny if ep == d or ep.startswith(os.path.realpath(os.path.expanduser(d)) + os.sep)]
-if hit:
-    print("FENCE SELF-BLOCK: the episode dir %s is inside denied path(s) %s" % (ep, hit))
-    print("  the agent could not read or execute its own rt wrapper; set EPROOT outside $BENCH")
-    sys.exit(2)
-print("fence/workspace disjoint: %s is outside every denyRead entry" % ep)
-PY
+# 2026-12-22: the check is a file of its own that both launchers ask, because its first form, here, did not know the `*` that the fence has since then.
+for f in workspace_fence.py selftest_agent_fence.py mock_api.py; do want=$(pin2 "$f"); [ -n "$want" ] && [ "$want" = "$(sha "$H/$f")" ] || refuse "$f sha drift, or no pin"; done
+python3 "$H/workspace_fence.py" "$CFG/settings.json" "$EP" "$VERUS_ROOT" "$LYNETTE_BIN" || refuse "a folder that the agent needs is inside its own fence (see above): set EPROOT outside \$BENCH and every ~/bench*"
+# NO EPISODE WITHOUT THE FENCE'S SELF-TEST (AMENDMENT-S2-agent-fence-2026-12-22, rule 3): the receipt names this client and the files that the test rests on, by digest. Make it once on the run box:
+#   python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --receipt "$BENCH/state/agent-fence.receipt"     (no model, no credential, about 15 s). A dry run and a stub start no agent and need none.
+[ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --check "$BENCH/state/agent-fence.receipt" || refuse "no receipt of the agent fence's self-test for this client (see the line above)"
 
 # ── 1. THE TOOLCHAIN — identity AND capability, before anything is prepared ──────────────────────────────
 HASHES="$H/HASHES.txt" VERUS_ROOT="$VERUS_ROOT" LYNETTE_BIN="$LYNETTE_BIN" \

@@ -1,0 +1,82 @@
+#!/usr/bin/env python3
+"""selftest_launch_fence.py HARNESS: what each launcher does before an episode starts when a folder that the agent needs is inside its fence, and when the fence's self-test has no receipt.
+
+HARNESS is a copy whose HASHES.txt names the files as they stand (no launcher runs on another). Both launchers run in a made-up home folder, with /usr/bin/true for a client; each is known to stop
+at a later refusal of its own, which is the control: an arm that is let through reaches that one and no further, so no client is ever started. Then workspace_fence.py itself, on forms of entry.
+usage: exit 0 iff every arm is as expected"""
+import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile
+H = os.path.realpath(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)
+CLIENT = "/usr/bin/true"
+BLIND, NONE, OTHER = "is inside its own fence", "ABSENT", "of ANOTHER client"
+LATER = {"s2lean": "is not a lake project", "s2rust": "toolchain gate FAILED"}
+
+
+def drive(regime, eproot, receipt="good", dry=False, extra=None, link=None):
+    top = os.path.realpath(tempfile.mkdtemp(prefix="slf.")); home = top + "/home"; bench = home + "/bench-x"
+    try:
+        for d in ("/bench-x/state", "/cfg", "/bench-z", "/elsewhere"): os.makedirs(home + d)
+        if link: os.symlink(home + link[1], home + link[0])
+        env = {"HOME": home, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin", "BENCH": bench, "H": H, "CFG": home + "/cfg", "EPROOT": home + eproot, "CLAUDE_BIN": CLIENT, "TMPDIR": top, "PYTHONDONTWRITEBYTECODE": "1"}
+        env.update({k: v.replace("@", home) for k, v in (extra or {}).items()})
+        if regime == "s2lean": shutil.copy(H + "/settings.s2.json", home + "/cfg/settings.json"); cmd = ["bash", H + "/s2lean/episode_s2.sh", "31", "A"]
+        else:
+            subprocess.run([sys.executable, H + "/s2rust/render_settings_verus.py", "--bench", bench, "--cfg", env["CFG"], "--out", home + "/cfg/settings.json"], env=env, check=True, capture_output=True)
+            cmd = ["bash", H + "/s2rust/episode_s2rust.sh", "task_1"]
+        if receipt != "none":
+            sys.path.insert(0, H); import selftest_agent_fence as S
+            open(bench + "/state/agent-fence.receipt", "w").write(S.digest(CLIENT if receipt == "good" else "/usr/bin/false"))
+        r = subprocess.run(cmd + (["--dry"] if dry else []), input="a0\n", env=env, cwd=home, capture_output=True, text=True, timeout=120)
+        return r.stdout + r.stderr
+    finally: shutil.rmtree(top, ignore_errors=True)
+
+
+ARMS = []
+for g in ("s2lean", "s2rust"):
+    ARMS += [("%s: the usual folder, ~/work: let through" % g, g, LATER[g], dict(eproot="/work")),
+             ("%s: a folder in this run's root" % g, g, BLIND, dict(eproot="/bench-x/work")),
+             ("%s: a folder in another ~/bench-.." % g, g, BLIND, dict(eproot="/bench-z/work")),
+             ("%s: ... in capitals" % g, g, BLIND, dict(eproot="/Bench-Z/work")),
+             ("%s: ... through a link" % g, g, BLIND, dict(eproot="/lnk/work", link=("/lnk", "/bench-z"))),
+             ("%s: a name that only holds the word: let through" % g, g, LATER[g], dict(eproot="/workbench")),
+             ("%s: no receipt" % g, g, NONE, dict(eproot="/work", receipt="none")),
+             ("%s: a receipt of another client" % g, g, OTHER, dict(eproot="/work", receipt="other")),
+             ("%s: a dry run needs no receipt" % g, g, LATER[g], dict(eproot="/work", receipt="none", dry=True)),
+             ("%s: ... and is still asked for its folder" % g, g, BLIND, dict(eproot="/bench-z/work", receipt="none", dry=True))]
+ARMS += [("s2lean: the shared project inside the fence", "s2lean", BLIND, dict(eproot="/work", extra={"LEANPROJ": "@/bench-z/clever"})),
+         ("s2rust: the toolchain inside the fence", "s2rust", BLIND, dict(eproot="/work", extra={"VERUS_ROOT": "@/bench-src/verus"}))]
+FORMS = [("a plain entry, the folder itself", ["/a/b"], [], "/a/b", 2), ("a plain entry, below it", ["/a/b"], [], "/a/b/c", 2), ("a plain entry, a longer name", ["/a/b"], [], "/a/bc", 0),
+         ("a star, a longer name", ["/a/b*"], [], "/a/bc/d", 2), ("a star, another name", ["/a/b*"], [], "/a/c", 0), ("a Read rule alone, /**", [], ["Read(//a/b/**)"], "/a/b/c", 2),
+         ("a Read rule alone, with a star", [], ["Read(//a/b*)"], "/a/bc", 2), ("an Edit rule is not a Read rule", ["/z"], ["Edit(//a/b/**)"], "/a/b/c", 0),
+         ("by way of the data volume, the path", ["/a/b"], [], "/System/Volumes/Data/a/b/c", 2), ("by way of the data volume, the entry", ["/System/Volumes/Data/a/b*"], [], "/a/bc", 2),
+         ("a bare Read rule", ["/z"], ["Read"], "/a/c", 3), ("a Read rule with one slash", ["/z"], ["Read(/a/b/**)"], "/a/b/c", 3),
+         ("a form that it does not know", ["/a/*/b"], [], "/a/c", 3), ("a relative entry", ["b"], [], "/a/c", 3), ("a fence that denies nothing", [], [], "/a/c", 3)]
+
+
+def form(a):
+    _, deny, rules, path, want = a; d = tempfile.mkdtemp(prefix="slf."); f = d + "/s.json"
+    try:
+        json.dump({"sandbox": {"filesystem": {"denyRead": deny}}, "permissions": {"deny": rules}}, open(f, "w"))
+        r = subprocess.run([sys.executable, "-B", H + "/workspace_fence.py", f, path], capture_output=True, text=True); return r.returncode == want, "rc %d %s" % (r.returncode, r.stdout.strip()[:160] or r.stderr[-160:])
+    finally: shutil.rmtree(d)
+
+
+def receipts():
+    """the self-test itself, with a client that gives no answer: it fails, and must leave no receipt; and a receipt of another system"""
+    d = tempfile.mkdtemp(prefix="slf."); f = d + "/r"; sys.path.insert(0, H); import selftest_agent_fence as S
+    try:
+        T = [sys.executable, "-B", H + "/selftest_agent_fence.py", CLIENT]; open(f, "w").write(S.digest(CLIENT))
+        good = subprocess.run(T + ["--check", f], capture_output=True, text=True).returncode; r = subprocess.run(T + ["--receipt", f], capture_output=True, text=True)
+        out = [("a receipt in place, and the self-test fails: none is left", (good == 0 and r.returncode != 0 and not os.path.exists(f), "check rc %d, self-test rc %d, there after: %s" % (good, r.returncode, os.path.exists(f))))]
+        was = S.build; S.build = lambda: "00X000"; open(f, "w").write(S.digest(CLIENT)); S.build = was
+        r = subprocess.run(T + ["--check", f], capture_output=True, text=True); return out + [("a receipt of another build of the system", (r.returncode == 1 and OTHER in r.stdout, r.stdout.strip()[-160:]))]
+    finally: shutil.rmtree(d)
+
+
+def arm(a):
+    out = drive(a[1], **a[3]); return a[2] in out and "REFUSE" in out, " | ".join(l for l in out.splitlines() if "REFUSE" in l or "FENCE" in l or "receipt" in l)[:300] or out[-200:]
+
+
+with cf.ThreadPoolExecutor(6) as x: got = list(zip(ARMS, x.map(arm, ARMS))) + list(zip(FORMS, x.map(form, FORMS)))
+got += [((n, None, "refused"), v) for n, v in receipts()]; bad = 0
+for a, (ok, said) in got: bad += not ok; print("%-4s %s%s" % ("ok" if ok else "FAIL", a[0], "" if ok else "\n       wanted %r, got: %s" % (a[2] if isinstance(a[2], str) else a[4], said)))
+print("selftest_launch_fence: %d arms, %d failed" % (len(got), bad)); sys.exit(1 if bad else 0)
