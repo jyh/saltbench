@@ -78,9 +78,13 @@ def render(bench, hook=None, cfg=None):
         for tool in DENY_TOOLS:
             rules.append("%s(//%s/**)" % (tool, a))
             rules.append("%s(//%s/*)" % (tool, a))
+    # AND WHATEVER BEGINS AS THE CLIENT'S CONFIG FOLDERS DO (2026-12-22), as both checkers' fences deny it: a folder made after this list was written is denied too. Both layers of the client
+    # know a `*`, find a name in capitals and look through a link; harness/selftest_agent_fence.py asks the client itself.
+    begin = [os.path.join(os.path.realpath(d), n) + "*" for d, n in (os.path.split(os.path.expanduser(p)) for p in C.DENY_PREFIX)]
+    rules += ["%s(/%s)" % (tool, b) for b in begin for tool in DENY_TOOLS]      # the name, and all that lies under it
     txt = open(TEMPLATE, encoding="utf-8").read()
     txt = txt.replace("__DENY_TOOLS__", json.dumps(rules, indent=8).replace("\n]", "\n    ]"))
-    txt = txt.replace("__DENY_READ__", json.dumps(sorted(deny), indent=8).replace("\n]", "\n      ]"))
+    txt = txt.replace("__DENY_READ__", json.dumps(sorted(deny) + begin, indent=8).replace("\n]", "\n      ]"))
     txt = txt.replace("__HOOK__", hook)
     json.loads(txt)          # a rendering that is not valid JSON must fail HERE, not in the agent's launch
     return txt

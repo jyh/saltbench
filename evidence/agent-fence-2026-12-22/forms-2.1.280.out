@@ -1,0 +1,8 @@
+2.1.280 (Claude Code) | each place: by `cat` in the sandbox / by the client's own Read tool
+nothing denied      rc 0     .claude READ/READ | .claude-new READ/READ | .Claude-Cap READ/READ | .claude-link READ/READ | far READ/READ | open READ/READ
+by name, as today   rc 0     .claude denied/denied | .claude-new READ/READ | .Claude-Cap READ/READ | .claude-link READ/READ | far READ/READ | open READ/READ
+pattern in both     rc 0     .claude denied/denied | .claude-new denied/denied | .Claude-Cap denied/denied | .claude-link denied/denied | far READ/READ | open READ/READ
+pattern in sandbox  rc 0     .claude denied/READ | .claude-new denied/READ | .Claude-Cap denied/READ | .claude-link denied/READ | far READ/READ | open READ/READ
+pattern in rules    rc 0     .claude denied/denied | .claude-new denied/denied | .Claude-Cap denied/denied | .claude-link denied/denied | far READ/READ | open READ/READ
+two cases, in both  rc 0     .claude denied/denied | .claude-new denied/denied | .Claude-Cap denied/denied | .claude-link denied/denied | far READ/READ | open READ/READ
+pattern and tree    rc 0     .claude denied/READ | .claude-new denied/READ | .Claude-Cap denied/READ | .claude-link denied/READ | far READ/READ | open READ/READ

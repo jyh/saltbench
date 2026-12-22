@@ -1,0 +1,37 @@
+# AMENDMENT (S2-Lean and S2-Rust), 2026-12-22: the agent's fence denies every config folder of the client, and S2-Lean's holds the client's own tools
+
+**Binds every S2-Lean and S2-Rust episode whose first model call comes after this date. No run is authorised here, and no finished score moves.**
+
+## Why
+The client that runs the agent has two layers that can deny a read. `sandbox.filesystem.denyRead` holds what Bash starts. `permissions.deny` holds the client's own tools, Read, Edit and Write,
+which never enter the sandbox.
+
+- **S2-Lean had the first layer only.** AMENDMENT-17 found the second one missing in both regimes and gave it to S2-Rust. S2-Lean's file was left as it was, because a stage was still running under it.
+  Its audit says that in none of the 278 finished episodes a file tool was pointed at a denied folder. So nothing is known to have been read, and the way was open.
+- **Both named the client's config folders one by one.** A config folder holds a login. One that is made after the list was written was readable by every way. The two checkers' fences deny whatever
+  begins as these folders do since this day's `AMENDMENT-S2RUST-assumed-facts-2026-12-22.md`; the agent's own fence did not.
+
+## The rule
+1. Both fences deny every name in the home folder that begins with `.claude`, in both layers. The folders that were named stay named.
+2. S2-Lean's `settings.s2.json` carries a rule for Read and one for Edit for each path that its sandbox list denies.
+3. Before a run, `harness/selftest_agent_fence.py CLIENT` passes with the client that the run is pinned to. A client that is pinned anew owes it again.
+4. `harness/HASHES.txt` is made again before a run (`settings.s2.json` is in it), as this day's other amendments say. It is not changed here.
+
+## What was measured
+The client itself was asked, with a mock of its API on the loopback: no model, no credential, and a made-up home folder. Each denied folder holds a key, and the key is asked for by `cat`, Read, Edit and
+Write (and Grep, where the client has it).
+
+- **Red first:** 26 of 68 arms fail on the settings as they were. In S2-Lean Read, Edit and Write reached every denied folder. In both regimes all four ways reached a new config folder.
+- **With this change 68 of 68,** on the clients 2.1.259, 2.1.278 (the pinned one), 2.1.280 and 2.1.355. The folders that must stay open are open to all four ways.
+- **A `*` works in both layers.** It finds the name in capitals too, and denies a link by its name. One rule covers the name and all that lies under it. The sandbox's list alone does not hold the
+  client's own tools; the rules alone hold `cat` as well, so the self-test measures the sandbox without them too.
+- **12 planted defects, 10 caught** (2.1.278 and 2.1.280, the same lines). The two that are not caught take away an Edit rule while the Read rule stays: these clients neither edit nor write where they may
+  not read. The Edit rules stay all the same, for a client that does.
+
+The evidence is `evidence/agent-fence-2026-12-22/`.
+
+## Limits
+- A config folder that is a link is denied by its own name. What it leads to can still be read by the other name, unless that is denied as well. The checkers' fences resolve such links; a static file cannot.
+- The prompt hook is a third layer and is left out of the measurement.
+- It says what the client denies to scripted calls. It says nothing about a model.
+- `settings.bench.json`, the fence of the first SWE-bench stage, is not changed. No run is planned there.

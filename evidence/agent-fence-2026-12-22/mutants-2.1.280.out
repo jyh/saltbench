@@ -1,0 +1,13 @@
+KILLED   s2lean: no pattern in the sandbox ['s2lean, sandbox alone: .claude-new deny reached by: cat', 's2lean, sandbox alone: .Claude-Capital deny reached by: cat']
+KILLED   s2lean: .config not in the sandbox ['s2lean, sandbox alone: .config deny reached by: cat']
+KILLED   s2lean: no read rule for the pattern ['s2lean: .claude-new deny reached by: Read', 's2lean: .Claude-Capital deny reached by: Read']
+KILLED   s2lean: no read rule for .ssh ['s2lean: .ssh deny reached by: Read']
+SURVIVES s2lean: no edit rule for the pattern 
+SURVIVES s2lean: no edit rule for .aws 
+KILLED   s2lean: neither rule for .aws ['s2lean: .aws deny reached by: Read, Edit, Write']
+KILLED   s2lean: the pattern takes `claude` too ['s2lean: claude open reached by: -']
+KILLED   s2rust: no pattern in the sandbox ['s2rust, sandbox alone: .claude-new deny reached by: cat', 's2rust, sandbox alone: .Claude-Capital deny reached by: cat']
+KILLED   s2rust: no rules for the pattern ['s2rust: .claude-new deny reached by: Read, Edit, Write', 's2rust: .Claude-Capital deny reached by: Read, Edit, Write']
+KILLED   s2rust: the pattern without its star ['s2rust: .claude-new deny reached by: cat, Read, Edit, Write', 's2rust: .Claude-Capital deny reached by: cat, Read, Edit, Write']
+KILLED   s2rust: the rules for the pattern hold for one tool ['s2rust: .claude-new deny reached by: Read', 's2rust: .Claude-Capital deny reached by: Read']
+12 defects, 10 fail the self-test
