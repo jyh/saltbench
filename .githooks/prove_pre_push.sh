@@ -736,24 +736,70 @@ git -C "$W" merge -q --no-edit main
 run_push 0 green-23-merge-in origin old23
 expect_out green-23-merge-in "pre-push OK"
 expect_out green-23-merge-in "brought"
+# the same merge-in read through refs/remotes/origin/HEAD: the default branch's FULL name is what the receipt gives
+git -C "$W" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
+git -C "$W" push -q --no-verify origin +old23~1:refs/heads/old23 2>/dev/null || bad "ARM 23 fixture: old23 did not go back one commit"
+run_push 0 green-23-symref origin old23
+expect_out green-23-symref "brought refs/remotes/origin/main in"
+git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD
 note "ARM 23b the next ordinary push on that branch (control)        expect 0"
 commit_file feat23b.txt "another clean line" "old23: one more commit"
 run_push 0 green-23b-next origin old23
 expect_out green-23b-next "delta against the remote tip"
 git -C "$W" checkout -q main
-# ARM 23c -- a branch FAST-FORWARDED along main (its new tip IS on main, so the merge-base is the tip): the remote tip stays the range,
-#   never the empty tip..tip (the `MB != local` clause; without it the hook refused a clean push for scanning zero commits).
-note "ARM 23c a branch fast-forwarded along main (control)          expect 0"
+# ARM 23c -- a branch FAST-FORWARDED along main: its new tip IS on main, so every commit it gains is public already and nothing is scanned.
+#   (The remote tip stayed the range before; 23e is the case that made that wrong.)
+note "ARM 23c a branch fast-forwarded along main                    expect 0"
 commit_file main23c1.txt "a clean mainline line" "main: clean 1"
 run_push 0 green-23c-main1 origin main
 git -C "$W" branch ff23 main
 run_push 0 green-23c-new origin ff23
+git -C "$W" branch ff23e main
+run_push 0 green-23e-new origin ff23e
 commit_file main23c2.txt "another clean mainline line" "main: clean 2"
 run_push 0 green-23c-main2 origin main
 git -C "$W" fetch -q origin
 git -C "$W" branch -f ff23 main
 run_push 0 green-23c-ff origin ff23
-expect_out green-23c-ff "delta against the remote tip"
+expect_out green-23c-ff "adds NO commit that origin does not already have"
+# ARM 23e -- the same fast-forward over a mainline commit that carries residue (a first reader of x86lean #290): remote..local held that commit and
+#   refused a push that publishes nothing, while a NEW branch at the same commit passed.
+note "ARM 23e a branch fast-forwarded over main's residue            expect 0"
+commit_file residue23e.txt "the record is at $PRIVATE_PATH" "main: more residue"
+git -C "$W" push -q --no-verify origin main 2>/dev/null || bad "ARM 23e fixture: main's residue commit did not reach the remote"
+git -C "$W" fetch -q origin
+git -C "$W" branch -f ff23e main
+run_push 0 green-23e-ff origin ff23e
+expect_out green-23e-ff "adds NO commit that origin does not already have"
+[ "$(remote_tip ff23e)" = "$(git -C "$W" rev-parse main)" ] && printf '       +   green-23e-ff: the remote ref moved to main\n' || bad "green-23e-ff: the remote ref did not move"
+# ARM 23f -- the same fast-forward with ONE commit of the branch's own on top, which leaks: read, and refused.
+note "ARM 23f fast-forwarded over residue, then a leak of its own    expect 1"
+git -C "$W" checkout -q ff23e
+commit_file main23f.txt "a clean line of the branch's own" "ff23e: clean"
+commit_file leak23f.txt "the record is at $PRIVATE_PATH" "ff23e: a leak of its own"
+TIP23F=$(remote_tip ff23e)
+run_push 1 red-23f-own-leak origin ff23e
+expect_out red-23f-own-leak "leak23f.txt"
+[ "$(remote_tip ff23e)" = "$TIP23F" ] && printf '       +   red-23f-own-leak: the remote ref did not move\n' || bad "red-23f-own-leak: THE REMOTE REF MOVED"
+git -C "$W" checkout -q main
+# ARM 23g -- the remote's DEFAULT branch was taken back past a leaking commit (a purge) and this clone has not fetched since: its
+#   refs/remotes/origin/main still holds the commit. A push of main would publish it again, so main's own push is always read.
+note "ARM 23g the remote's main was rewound; a stale clone pushes it  expect 1"
+MAIN23G=$(git -C "$W" rev-parse main)
+git --git-dir="$REMOTE" update-ref refs/heads/main "$(git -C "$W" rev-parse main~1)"
+[ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAIN23G" ] || bad "ARM 23g fixture: the tracking ref is not stale"
+run_push 1 red-23g-rewound origin main
+expect_out red-23g-rewound "residue23e.txt"
+git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
+# ARM 23h -- the fast-forward of a branch whose NAME carries a refused word: nothing is scanned, and the name is still asked.
+note "ARM 23h a fast-forward under a refused branch name            expect 1"
+git -C "$W" push -q --no-verify origin "main~2:refs/heads/ff-$KIN_WORD" 2>/dev/null || bad "ARM 23h fixture: the branch did not reach the remote"
+TIP23H=$(remote_tip "ff-$KIN_WORD")
+run_push 1 red-23h-refname origin "main:refs/heads/ff-$KIN_WORD"
+expect_out red-23h-refname "the pushed ref name carries a refused word"
+[ "$(remote_tip "ff-$KIN_WORD")" = "$TIP23H" ] || bad "red-23h-refname: THE REMOTE REF MOVED"
+git --git-dir="$REMOTE" update-ref -d "refs/heads/ff-$KIN_WORD"
+git -C "$W" fetch -q --prune origin
 # ARM 23d -- a TAG NAMED origin/main on the push's first new commit, which carries a private path: the merge-in test reads the
 #   default branch by its full name (default_remote_branch), so the tag cannot make the range start after the leak.
 note "ARM 23d a tag named origin/main on a pushed commit that leaks  expect 1"
@@ -781,6 +827,15 @@ nohead24() {
   git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD >/dev/null 2>&1 && bad "ARM 24 fixture: origin/HEAD is still set, so the loop is not reached"
   return 0
 }
+note "ARM 23i  origin/HEAD names a branch that is gone: main is found  expect 0"
+git -C "$W" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/gone
+git -C "$W" checkout -q -b dangle23 main
+commit_file feat23i.txt "nothing wrong with this line" "dangle23: the branch's first commit"
+run_push 0 green-23i-dangling origin dangle23
+expect_out green-23i-dangling "merge-base with refs/remotes/origin/main"
+git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD
+git -C "$W" checkout -q main
+
 note "ARM 24  a master-default remote: a new branch, then a merge-in  expect 0"
 SAVEDHEADMM=$(git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null) || SAVEDHEADMM=
 SAVEDMM=$(git -C "$W" rev-parse refs/remotes/origin/main)
