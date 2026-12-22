@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """denominators.py [--write]: the cells behind "salt-diet 32 of ..., plain 2 of ...", counted from cellmap-join.tsv, and the note that says so in every
-file that carries the old sentence.
+.md file that carries the old sentence.
 
 WHY (2026-12-21): ADDENDUM 41 of the census and 18 RESULT files say "32 of 141" and "2 of 139" cells. 141 and 139 are ROWS of the join table, and eight
 rows (Paxos, statement) hold no cell. A reader of the paper found it.
-Without --write it CHECKS: every tracked file outside paper/ that holds the old figure must also hold the note with the counts this table gives now.
+Without --write it CHECKS: every tracked .md file outside paper/ that holds the old figure must also hold the note with the counts this table gives now.
 exit 0 every carrier is annotated · 1 one is not · 2 the table or the repository could not be read
-NOT READ: paper/ (its own version carries its own correction), and a copy that spells the figure another way."""
+NOT READ: paper/ (its own version carries its own correction), a file that is not .md, and a copy that spells the figure another way."""
 import collections, csv, os, re, subprocess, sys
 
 HERE = os.path.dirname(os.path.realpath(__file__))
