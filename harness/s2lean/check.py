@@ -27,7 +27,7 @@ usage: check.py <A|B|C> <frozen.json> <bodies.json> <LEANPROJ> <work>/canonical.
          [--timeout 600] [--audit-timeout 600] [--no-screen]                 -> check.json on stdout
 exit 0 (verdict in JSON), 2 on class HARNESS.
 """
-import argparse, hashlib, json, os, shutil, signal, subprocess, sys, tempfile, time, traceback
+import argparse, hashlib, json, os, re, shutil, signal, subprocess, sys, tempfile, time, traceback
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 import screen as scr
 from assemble import assemble
@@ -53,11 +53,14 @@ def lake_env(proj):
 
 
 # credential/config trees the fenced compile must not READ (AP-2: `include_str`/#eval reading a secret into log_tail)
-DENY_READ = ["~/.claude-bench", "~/.claude", "~/.ssh", "~/.aws", "~/.gnupg", "~/.config", "~/.gitconfig",
+DENY_READ = ["~/.ssh", "~/.aws", "~/.gnupg", "~/.config", "~/.gitconfig",
              "~/Library/Keychains", "~/Library/Application Support"]
-def render_profile(template, lean_bin, write_paths):
+# A client's config folders share the beginning of their name, and a new one can be made at any time: they are denied by that beginning.
+DENY_PREFIX = ["~/.claude"]
+def render_profile(template, lean_bin, write_paths, deny=()):
     wp = " ".join('(subpath "%s")' % os.path.realpath(p) for p in write_paths)
-    dr = " ".join('(subpath "%s")' % os.path.expanduser(p) for p in DENY_READ)
+    dr = " ".join(['(subpath "%s")' % os.path.expanduser(p) for p in DENY_READ] + ['(subpath "%s")' % os.path.realpath(p) for p in deny]
+                  + ['(regex #"^%s")' % re.escape(os.path.expanduser(p)) for p in DENY_PREFIX])
     return template.replace("__LEAN_BIN__", lean_bin).replace("__WRITE_PATHS__", wp).replace("__DENY_READ__", "(deny file-read* %s)" % dr)
 
 

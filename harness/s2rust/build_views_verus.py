@@ -237,11 +237,12 @@ def main():
     jsonl, outdir = args
     projects = "AC,NR"
     only = None
-    for a in sys.argv[1:]:
-        if a.startswith("--projects"):
-            projects = a.split("=", 1)[1] if "=" in a else sys.argv[sys.argv.index(a) + 1]
-        if a.startswith("--only"):
-            only = (a.split("=", 1)[1] if "=" in a else sys.argv[sys.argv.index(a) + 1]).split(",")
+    for i, a in enumerate(sys.argv):
+        if not a.startswith(("--projects", "--only")): continue
+        value = a.split("=", 1)[1] if "=" in a else "".join(sys.argv[i + 1:i + 2])
+        if not value: sys.exit(__doc__)
+        if a.startswith("--projects"): projects = value
+        else: only = value.split(",")
     keep = set(projects.split(","))
     os.makedirs(os.path.join(outdir, "views"), exist_ok=True)
     os.makedirs(os.path.join(outdir, "gt"), exist_ok=True)

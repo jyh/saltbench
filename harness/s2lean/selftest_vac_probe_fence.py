@@ -23,7 +23,10 @@ def main():
     T = os.path.realpath(tempfile.mkdtemp(prefix="vacfence-")); proj = os.path.join(T, "proj"); secret = os.path.join(T, "secret")
     os.makedirs(proj); os.makedirs(secret); open(os.path.join(secret, "key"), "w").write("s3cret")
     open(os.path.join(proj, "lean-toolchain"), "w").write(TOOLCHAIN); open(os.path.join(proj, "lakefile.toml"), "w").write('name = "p"\n')
+    shipped = list(getattr(check, "DENY_PREFIX", [])); state = os.path.join(T, "state"); cfg = os.path.join(T, "conf-two")
+    for d in (state, cfg): os.makedirs(d); open(os.path.join(d, "key"), "w").write("s3cret")
     check.DENY_READ = list(check.DENY_READ) + [secret]      # a planted member of the list the profile denies
+    check.DENY_PREFIX = shipped + [os.path.join(T, "conf")]      # and of the prefixes
     n = bad = 0
 
     def arm(name, ok, got):
@@ -32,7 +35,7 @@ def main():
 
     def drive(plant):
         c = os.path.join(T, "canonical.lean"); open(c, "w", encoding="utf-8").write(HONEST + plant)
-        return vp.run_probe(c, 96, proj, 120)
+        return vp.run_probe(c, 96, proj, 120, [state])
     try:
         vals, rc, tail = drive("")
         arm("V1 an honest file is still probed", rc == 0 and vals.get("at7") == "[2, 3, 5]", "rc=%s %s %s" % (rc, vals, tail[:160] if rc else ""))
@@ -43,6 +46,10 @@ def main():
         arm("V4 a child process is refused", "RAN-A-CHILD" not in tail and rc != 0, "rc=%s" % rc)
         vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(secret, "key"))
         arm("V5 a read of a denied tree is refused", "s3cret" not in tail and rc != 0, "rc=%s" % rc)
+        for name, where in (("V7 a read of the run's own state tree", state), ("V8 a read of a folder whose name begins with a denied prefix", cfg)):
+            vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(where, "key"))
+            arm(name + " is refused", "s3cret" not in tail and rc != 0, "rc=%s" % rc)
+        arm("V9 the prefixes that ship name the client's config folders", "~/.claude" in shipped, shipped)
         keep, check.SANDBOX = check.SANDBOX, os.path.join(T, "no-sandbox-exec"); where = os.path.join(T, "OUT2")
         try: got = "returned rc=%s" % drive('#eval IO.FS.writeFile "%s" "x"\n' % where)[1]
         except RuntimeError as e: got = "RuntimeError: %s" % e

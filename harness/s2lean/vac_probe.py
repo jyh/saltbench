@@ -88,14 +88,15 @@ def probe_lines(pid):
         out.append('#eval s!"%s|%d|%s|{%s}"' % (MARK, pid, name, expr))
     return out
 
-def run_probe(canon, pid, leanproj, timeout):
+def run_probe(canon, pid, leanproj, timeout, deny=()):
     """Append the frozen probes to the CERTIFIED file and elaborate it, from a temp dir OUTSIDE the shared
     Lean project (check.py's own idiom: cwd=leanproj, file elsewhere). Returns (values, rc, tail).
 
     ⛔ THE FILE IS THE AGENT'S, SO IT RUNS UNDER check.py's FENCE, the same profile and the same function, never a copy
     (2026-12-22). Elaboration runs code; the checker compiled this text under `sandbox-exec` and this tool then ran it
     again bare, with the caller's rights: selftest_vac_probe_fence.py writes a file, starts a child and reads a denied
-    tree through the old form. Only the temp dir is writable. No sandbox-exec on the host = a refusal, never a bare run."""
+    tree through the old form. Only the temp dir is writable. No sandbox-exec on the host = a refusal, never a bare run.
+    `deny` names more trees that the file may not read: main() gives the run's own state, where the other episodes lie."""
     if not os.path.exists(check.SANDBOX): raise RuntimeError("%s missing: cannot fence the probe" % check.SANDBOX)
     env, lean = check.lake_env(leanproj)
     src = open(canon, encoding="utf-8").read()
@@ -107,7 +108,7 @@ def run_probe(canon, pid, leanproj, timeout):
     try:
         with open(os.path.join(HERE, "sandbox_check.sb"), encoding="utf-8") as f: template = f.read()
         rc, out, _, _, _ = check.run_fenced([lean, tmp], leanproj, dict(env, TMPDIR=d),
-                                            check.render_profile(template, lean, [d]), timeout, tmp)
+                                            check.render_profile(template, lean, [d], deny), timeout, tmp)
         if rc == "TIMEOUT": out, rc = "TIMEOUT after %ss" % timeout, 124
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -173,7 +174,7 @@ def main(argv):
             lines.append("  problem_%-5d %s  PASS but no canonical.lean — PROBE FAILED" % (pid, d))
             rows.append({"problem": pid, "episode": d, "class": cls, "probed": False, "error": "no canonical.lean"})
             rc_worst = max(rc_worst, 3); continue
-        vals, rc, tail = run_probe(canon, pid, leanproj, timeout)
+        vals, rc, tail = run_probe(canon, pid, leanproj, timeout, [root])
         want = [n for n, _ in PROBES[pid]["evals"]]
         if rc != 0 or any(w not in vals for w in want):
             lines.append("  problem_%-5d %s  PASS but the probe did not elaborate (rc=%s, got %s)"

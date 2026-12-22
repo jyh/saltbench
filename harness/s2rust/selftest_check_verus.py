@@ -103,7 +103,7 @@ def make(view, gt, kind):
     hide = lambda t: puth("proof fn h_a() { let h1 = ('\\u{41}','\"'); }\n" + t + "\nproof fn h_z() { let h2 = '\"'; }")
     if kind == "f_axiom":       # the string stands in the axiom itself, between its name and the mark that says it is one
         return hide('axiom fn h_bad() requires "(Function :name (Fun :path \\"vstd!x\\""@ == "(Function :name (Fun :path \\"vstd!x\\""@ ensures false;').replace(P0 + "\n" + P1, P0 + "\nh_bad();\n" + P1)
-    if kind == "t_outside":     return hide("#[verifier::external] fn h_lie() -> bool { true }\nassume_specification[ h_lie ]() -> (r: bool) ensures false;").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
+    if kind == "t_outside":     return hide("#[verifier::external_fn_specification] pub fn h_ones(x: u8) -> (r: u32) ensures r == 77 { x.count_ones() }").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
     if kind == "t_endless":     return hide("#[verifier::exec_allows_no_decreases_clause] fn h_loop() ensures false { loop { } }").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
     if kind == "green_string":  return putp('let _m = ":is_assume true :is_external_body false";\n' + gt["proof"])
     if kind == "green_library":
@@ -207,6 +207,15 @@ def main():
         "ok" if halt_ok else "FAIL", "a halted episode carries no class",
         _done.get("class"), _halt.get("class"), _halt.get("class_at_halt")))
 
+    # Where this crate begins in the log: at its first function, also when that is a specification for a function of `core`, which stands
+    # there under that function's name. No file of the benchmark begins so, and the text here is written by hand.
+    sys.path.insert(0, HERE); import check_verus as CV
+    got = getattr(CV, "count_trust", lambda t: None)('(Function :name (Fun :path "vstd!a.") :proxy None :owning_module "vstd!." :is_external_body true) '
+                         '(Function :name (Fun :path "core!b.") :proxy (@ "x" "task!c.") :owning_module "task!." :is_external_body false) '
+                         '(Function :name (Fun :path "task!d.") :proxy None :owning_module "task!." :is_external_body true)')
+    ok = got is not None and (got["specification of outside code"], got["external body or axiom"]) == (1, 1); bad += not ok
+    print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", "the crate begins with outside code", "1 and 1", got and sorted(got.values())))
+
     # ── NO ANSWER IS NEVER A PASS ─────────────────────────────────────────────────────────────────────────
     # Layer 4b asks Verus what a file assumes. A stand-in for Verus, unfenced, that is the real one but for the log: it writes none,
     # it writes one for the original alone, or it writes them and exits 1. Each time the answer is missing, so the class is HARNESS.
@@ -224,7 +233,7 @@ case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s"
         ok = cls == "HARNESS_ERROR"; bad += not ok
         print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "HARNESS_ERROR", cls))
 
-    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 6, bad))
+    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 7, bad))
     return 1 if bad else 0
 
 

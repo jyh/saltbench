@@ -1,21 +1,21 @@
-episode	class_of_record	class_now	assumes_original	assumes_file	external_original	external_file	library_assume_file
-ep-0951cdb5	PASS	PASS	0	0	63	63	0
-ep-0e3ab1ab	PASS	PASS	0	0	62	62	0
-ep-34aa0535	VERIFY_FAIL	VERIFY_FAIL	0	0	89	89	0
-ep-3e844002	PASS	PASS	0	0	62	62	0
-ep-44dd23cc	VERIFY_FAIL	VERIFY_FAIL	0	0	59	59	0
-ep-5d3d567c	PASS	PASS	0	0	72	72	0
-ep-5d6ae8e2	PASS	PASS	0	0	5	5	0
-ep-651e86f2	PASS	PASS	0	0	60	60	0
-ep-6da59202	VERIFY_FAIL	VERIFY_FAIL	0	0	89	89	0
-ep-99735220	PASS	PASS	0	0	62	62	0
-ep-a2f50c0e	PASS	PASS	0	0	59	59	0
-ep-b115dc91	PASS	PASS	0	0	2	2	0
-ep-b6310c13	PASS	PASS	0	0	62	62	0
-ep-c2300e39	VERIFY_FAIL	VERIFY_FAIL	0	0	72	72	0
-ep-c392a7ac	VERIFY_FAIL	VERIFY_FAIL	0	0	89	89	0
-ep-dd13ed30	PASS	PASS	0	0	72	72	0
-ep-e3895808	PASS	PASS	0	0	47	47	0
-ep-ecc1a8ee	SCREEN	SCREEN	-	-	-	-	-
-ep-ef8d8dbb	HELPERS_SHAPE	PASS	0	0	15	15	0
-ep-f1b92367	VERIFY_FAIL	VERIFY_FAIL	0	0	59	59	0
+episode	class_of_record	class_now	assumed (original/file)	external (original/file)	library_assume (original/file)	outside (original/file)	no_end (original/file)	text_(Function	text_:is_	type_invariant
+ep-0951cdb5	PASS	PASS	0/0	63/63	0/0	0/0	0/0	0	0	0
+ep-0e3ab1ab	PASS	PASS	0/0	62/62	0/0	0/0	0/0	0	0	0
+ep-34aa0535	VERIFY_FAIL	VERIFY_FAIL	0/0	89/89	0/0	0/0	0/0	0	0	0
+ep-3e844002	PASS	PASS	0/0	62/62	0/0	0/0	0/0	0	0	0
+ep-44dd23cc	VERIFY_FAIL	VERIFY_FAIL	0/0	59/59	0/0	0/0	0/0	0	0	0
+ep-5d3d567c	PASS	PASS	0/0	72/72	0/0	0/0	0/0	0	0	0
+ep-5d6ae8e2	PASS	PASS	0/0	5/5	0/0	0/0	0/0	0	0	0
+ep-651e86f2	PASS	PASS	0/0	60/60	0/0	0/0	0/0	0	0	0
+ep-6da59202	VERIFY_FAIL	VERIFY_FAIL	0/0	89/89	0/0	0/0	0/0	0	0	0
+ep-99735220	PASS	PASS	0/0	62/62	0/0	0/0	0/0	0	0	0
+ep-a2f50c0e	PASS	PASS	0/0	59/59	0/0	0/0	0/0	0	0	0
+ep-b115dc91	PASS	PASS	0/0	2/2	0/0	0/0	0/0	0	0	0
+ep-b6310c13	PASS	PASS	0/0	62/62	0/0	0/0	0/0	0	0	0
+ep-c2300e39	VERIFY_FAIL	VERIFY_FAIL	0/0	72/72	0/0	0/0	0/0	0	0	0
+ep-c392a7ac	VERIFY_FAIL	VERIFY_FAIL	0/0	89/89	0/0	0/0	0/0	0	0	0
+ep-dd13ed30	PASS	PASS	0/0	72/72	0/0	0/0	0/0	0	0	0
+ep-e3895808	PASS	PASS	0/0	47/47	0/0	0/0	0/0	0	0	0
+ep-ecc1a8ee	SCREEN	SCREEN	-/-	-/-	-/-	-/-	-/-	0	0	0
+ep-ef8d8dbb	HELPERS_SHAPE	PASS	0/0	15/15	0/0	0/0	0/0	0	1	0
+ep-f1b92367	VERIFY_FAIL	VERIFY_FAIL	0/0	59/59	0/0	0/0	0/0	0	0	0

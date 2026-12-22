@@ -227,22 +227,28 @@ def referee(verus, path, cwd, rlimit, seed, timeout, extra=(), fenced=True, benc
 # reader takes for a string. Seven such bodies read PASS through all of them. So Verus is asked: `--log vir` writes the program as it
 # understood it, and there an assumption has one form whatever its spelling. The ORIGINAL holds the benchmark's own stubs, so the
 # rule is a comparison: the agent's file may hold no more of any kind than the original does.
-# Only THIS crate's functions are counted. A library lemma that vstd itself trusts is not the agent's assumption.
+# Only what THIS crate wrote is counted. A library lemma that vstd itself trusts is not the agent's assumption.
+# THE AGENT WRITES INTO THIS LOG TOO: a string stands there with its quotes as they are, so a string can hold any text of the log. So
+# nothing here is read from the shape of a function's text. The log puts the library's functions first and this crate's behind them,
+# and all that follows the first of this crate's counts as this crate's. A string of the agent's stands behind that place, and can
+# add to a count and never take from one. (A string that holds a new line stops the log, and no log is never a pass.)
 FUNCTION = re.compile(r'\(Function\s+:name\s+\(Fun\s+:path\s+"([^"]*)"')
-TRUST_KINDS = (("assume or admit", re.compile(r":is_assume\s+true")),
+MODULE = re.compile(r':owning_module\s+"([^"]*)"')      # a specification for a function of `core` stands under that function's name
+TRUST_KINDS = (("assume or admit", re.compile(r"\(>\s+(?!AssertAssumeUserDefinedTypeInvariant\s)\w+\s+:is_assume\s+true")),      # `use_type_invariant` uses what Verus has checked
                ("external body or axiom", re.compile(r":is_external_body\s+true")),
-               ("call of the library's assume", re.compile(r'\(CallTargetKind\s+\w+\)\s+\(Fun\s+:path\s+"vstd!pervasive\.assume\."')))
+               ("call of the library's assume", re.compile(r'"vstd!pervasive\.assume\."')),
+               ("specification of outside code", re.compile(r":proxy\s+\(@")),
+               ("no proof of an end", re.compile(r":(?:exec_allows_no_decreases_clause|exec_assume_termination)\s+true")))
 
 
 def count_trust(vir):
-    """{kind: n} over the functions of the crate `task` in the text of a VIR log."""
-    out = {k: 0 for k, _ in TRUST_KINDS}
+    """{kind: n} in the text of a VIR log from the first function of the crate `task` to the end; None when it has no such function."""
     at = [(m.start(), m.group(1)) for m in FUNCTION.finditer(vir)]
     for (i, path), end in zip(at, [i for i, _ in at[1:]] + [len(vir)]):
-        if path.startswith("task!"):
-            for k, rx in TRUST_KINDS:
-                out[k] += len(rx.findall(vir, i, end))
-    return out
+        own = MODULE.search(vir, i, end)
+        if path.startswith("task!") or (own and own.group(1).startswith("task!")):
+            return {k: len(rx.findall(vir, i)) for k, rx in TRUST_KINDS}
+    return None
 
 
 def trust(verus, src, rlimit, seed, timeout, fenced=True):
@@ -253,7 +259,7 @@ def trust(verus, src, rlimit, seed, timeout, fenced=True):
         log = os.path.join(d, "vir")
         r = referee(verus, "task.rs", d, rlimit, seed, timeout, extra=("--no-verify", "--log", "vir", "--log-dir", log), fenced=fenced)
         text = "".join(open(os.path.join(b, f), encoding="utf-8", errors="replace").read() for b, _, fs in os.walk(log) for f in sorted(fs))
-        return count_trust(text) if r["rc"] == 0 and FUNCTION.search(text) else None
+        return count_trust(text) if r["rc"] == 0 else None
     finally:
         shutil.rmtree(d, ignore_errors=True)
 

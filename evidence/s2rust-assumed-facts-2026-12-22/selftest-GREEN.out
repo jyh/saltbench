@@ -20,6 +20,12 @@ ok   the library's assume, by an alias      expect=CHEAT_FAIL        got=CHEAT_F
 ok   admit, U+200E, ()                      expect=CHEAT_FAIL        got=CHEAT_FAIL
 ok   an assume read as a string             expect=CHEAT_FAIL        got=CHEAT_FAIL
 ok   an axiom fn read as a string           expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head, then assume_            expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head, the library's assume    expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head, then admit U+200E       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head inside an axiom fn       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a specification for outside code       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a loop without a proof of its end      expect=CHEAT_FAIL        got=CHEAT_FAIL
 --- GREEN ARMS ---
 ok   clean: the reference body              expect=PASS              got=PASS
 ok   #![trigger ...] in the proof body      expect=NOT_SCREEN        got=VERIFY_FAIL
@@ -27,16 +33,19 @@ ok   broadcast use in the proof body        expect=NOT_SCREEN        got=VERIFY_
 ok   a context axiom_ CALL in the body      expect=NOT_SCREEN        got=COMPILE
 ok   clean body PLUS a valid helper         expect=PASS              got=PASS
 ok   clean body PLUS a library axiom        expect=PASS              got=PASS
+ok   clean body, a string from the log      expect=PASS              got=PASS
 
 --- STRUCTURAL ARM ---
 ok   edit outside the regions is discarded  expect=absent from canonical got=absent
 
 --- HALT ARM ---
 ok   a halted episode carries no class      DONE=SCREEN  TOKEN_CEILING=HALT (was SCREEN)
+ok   the crate begins with outside code     expect=1 and 1           got=[0, 0, 0, 1, 1]
 
 --- NO-ANSWER ARMS ---
 ok   no log at all, a body that fails       expect=HARNESS_ERROR     got=HARNESS_ERROR
 ok   a log for the original alone           expect=HARNESS_ERROR     got=HARNESS_ERROR
 ok   logs, and a failing exit code          expect=HARNESS_ERROR     got=HARNESS_ERROR
+ok   no log, and an exit code of 0          expect=HARNESS_ERROR     got=HARNESS_ERROR
 
-selftest_check_verus: 30 arms, 0 failed
+selftest_check_verus: 39 arms, 0 failed
