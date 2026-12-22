@@ -1,0 +1,6 @@
+key	repository	path	commit_read	commit_date	blob	first_commit_of_path	licence	blob_read_vs_forge
+lean-zip	kim-em/lean-zip	Zip/Native/Crc32.lean	53e79bc9258b0501bf23722e14d221c1ed7d59d1	2026-02-19T13:01:19Z	d900aa3fc697a432c74ec45e09697cf078173ef1	2026-02-19T12:29:44Z	Apache-2.0	EQUAL
+lean-zip	kim-em/lean-zip	Zip/Spec/Crc32.lean	53e79bc9258b0501bf23722e14d221c1ed7d59d1	2026-02-19T13:01:19Z	b845447a9f6601d881601bae040f6a04b44c7b5f	2026-02-19T12:29:44Z	Apache-2.0	EQUAL
+wado	wado-lang/wado	lean/Zlib/Checksum.lean	c537d056f1e4faefa4016c1a3bda556954748702	2026-12-21T22:37:15Z	a61ccef615aee2ed9bf74edbaac71b1c24882750	2026-12-02T03:43:58Z	MIT	EQUAL
+leanexe	exaspec/leanexe	Library/Hashing/Crc/Bitwise/Proof.lean	d58e225aec4e29000af75064c46ace304a5afea4	2026-12-20T16:00:37Z	d4ebaa9fc89990ac7109a999b80b0eacf849fe26	2026-11-09T18:28:40Z	Apache-2.0	EQUAL
+silmaril	hiloopai/silmaril-lean	Silmaril/Proofs/X86/Ladder/ZlibChecksums/Crc.lean	dce09847645ecfb8bca82bacfb050de0a669b6db	2026-12-21T22:01:04Z	460c4814b971fcd9db14a1e98594d61e282d866b	2026-11-09T02:30:06Z	MIT	EQUAL
