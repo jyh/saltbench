@@ -4,14 +4,15 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 
 | file | what it is |
 |---|---|
-| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | fifty-one forms (`p01` to `p51`), eight ways to evaluate an ordinary function (`p80` to `p87`; `p82` is refused now) and two controls (`p90`, `p91`), elaborated on the pinned Lean and mathlib; each form's own code prints a line |
+| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | fifty-seven forms (`p01` to `p57`), eight ways to evaluate an ordinary function (`p80` to `p87`; `p82` is refused now) and two controls (`p90`, `p91`), elaborated on the pinned Lean and mathlib; each form's own code prints a line |
 | `keywords.lean`, `.out` | every keyword that begins a command, a tactic, a term, a conversion or an attribute in the pinned Lean and mathlib, asked of Lean |
+| `option_types.lean`, `.out` | the thirty-four records of options that a tactic takes: every field that is not a flag or a number, with its type, asked of Lean |
 | `config_fields.lean`, `.out` | the option records of the pinned Lean and mathlib: each field that is a function or an action of the elaborator, asked of Lean |
 | `glued.py`, `.out` | fifty-one texts with a command written straight after a number, a character, a name or a sign: what Lean does with each, and which screen sees it (the toolchain alone, no mathlib) |
 | `forms_census.py`, `.out` | what the landed bodies hold: named words, then every attribute and every word at the start of a line |
 | `old_and_new.py`, `.out` | the screen before and after, over every landed body file and over the forms |
-| `mutants.py`, `.out` | 190 mutants of the new screen, each killed by its self-test |
-| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (145 of 211 fail) and on the new one (none) |
+| `mutants.py`, `.out` | 217 mutants of the new screen, each killed by its self-test |
+| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (156 of 226 fail) and on the new one (none) |
 | `metaforms_census.py` | the census of 2026-12-16 for `by_elab` and `run_meta`; the two scripts above use its file walk |
 
 **What the fourth reading changed.** The screen strips nothing any more. `forms_census.py` strips with the old screen, as before, to tell a word in a comment from one in code.
@@ -21,6 +22,6 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 
 **Read with care.** Five probes first printed nothing. Some were aimed at a point that the elaborator never reached, and a message
 logged in a branch that then fails is taken back. They were aimed again, and print through `IO`, which is not taken back. A silent probe is not a form that does not run.
-`p23` to `p27` came from a third reading and need no mathlib; `p28` to `p30` came from a fifth and `p31` to `p34` from a sixth. `p46` came from a seventh, and the rest of `p35` to `p51` from the two lists.
-`run.out` is one run of all sixty-one files. In `p35` to `p37` and `p50` the code runs and the proof or the command then fails: code that runs is what is counted.
+`p23` to `p27` came from a third reading and need no mathlib; `p28` to `p30` came from a fifth and `p31` to `p34` from a sixth. `p46` came from a seventh, the rest of `p35` to `p51` from the two lists, and `p52` to `p57` from an eighth reading and what it led to.
+`run.out` is one run of all sixty-seven files. In `p35` to `p37`, `p50` and `p52` to `p54` the code runs and the proof or the command then fails: code that runs is what is counted.
 `config_fields.lean` first missed `linarith`'s `discharger`, the field that was known to be there, because it looked through the monad. It reads the type as written now.
