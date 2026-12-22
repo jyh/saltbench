@@ -27,6 +27,12 @@ What this does not say: an exit code belongs to the whole shell call, so the 15 
 and their difference is not read as an arm effect. Whether the line changed what a subject did is not measured. The conversation
 records include sub-agents, which the streams do not. The Claude lane has its own correction (census ADDENDUM 55).
 
+**Where else this judgement is printed.** The token meter's `commands_failed`, `commands_ok` and `run_verdict` rest on the same rule, so `ERROR(NO-COMMAND-PROVEN-OK)`
+says that every command's output carried a marked phrase, not that every command failed. The launcher records it and no rule drops or scores a cell by it. Level 6's result
+(its note 2) asked whether its pattern, 10 of 18 plain cells and no salt-diet cell, was behaviour or an artefact of the meter: the mark is the cache line, so it is an artefact.
+Level 5's result (section 6, item 5) prints the same quantity and calls it no pass rate. By the client's own codes, over the cells of record, 2,908 of plain's 3,218
+command results ended with code 0, and 10,826 of salt-diet's 15,255.
+
 ### The blocks this page had not read, over the matrix cells of record
 Six Gemini blocks carry both arms, not three: levels 6, 7 and 8 do as well. The same script, unchanged, gives for `git`:
 
