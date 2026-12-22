@@ -427,3 +427,19 @@ tool I opened in the same hour, to answer the same question.**
 ⇒ 📌 **AN ABSENCE CLAIM NEEDS ITS POPULATION STATED, AND "twelve directories" NAMED A BIG POPULATION OF
 THE WRONG OBJECT.** Twelve is a reassuring number. It was twelve samples of one file, and the answer was
 in the other one. **A large n over the wrong object reads exactly like diligence.**
+
+---
+# ADDENDUM 6 (2026-12-22): §S1's fence was one of two; the other cells have no Read rule, and a hook judges their Read calls
+§S1 says of `permissions.deny`: "338 entries — Read()/Edit()/Grep() per path, plus WebFetch, WebSearch". That is true of the fence that was read, and not of the cells in general.
+
+- **Every cell was asked** (`evidence/systems-file-tool-rules-2026-12-22/rules.out`): of 1,642 cells with a `fence.json`, 1,640 have rules for Edit, Grep, WebFetch and WebSearch and **none for Read**. Two have Read rules, `1062c631` and `d64c7ea2`,
+  and each has 338 entries: 112 paths, three tools, and the two for the web. §S1 read one of these two.
+- **The forty cells of the cost result** (`RESULT-matrix-opus-1-2026-09-08.md`, `RESULT-n3-topup-2026-09-09.md`) are all of the common kind: Edit and Grep, no Read. `AMENDMENT-S2-agent-fence-2026-12-22.md` says that the systems lane took its Read rules out on
+  2026-09-05, and why.
+- **A Read call was judged all the same, by a hook.** The client calls it before each use of Read, Edit, Write, MultiEdit, NotebookEdit, Glob and Grep. It resolves the path, links included, and refuses one that is not in the cell's own working folder or its scratch
+  folder; Read, Glob and Grep may look into the folders of the toolchain too. A write to the harness's own files inside the cell is refused, and so is a call that the hook cannot read. Its self-test passes, 27 arms, on the copy that those cells ran (`hook-selftest.out`).
+- **It ran in every cell of the cost result that made a model call:** 36 of the forty stand in its log, with 278 Read calls allowed and 8 calls refused (`hook_log.out`). The other four are the four VOIDs of the matrix, which made none.
+- **Limits.** The log was read for these forty cells only. The hook is registered in the settings of the account that runs a cell and not in the cell's `fence.json`, so the count of `fence.json` files says nothing about it. The cells of the other vendor's client have the file as well, and
+  that client does not read it.
+
+No verdict and no number of a result turns on this.
