@@ -28,6 +28,8 @@ The prompt (`base.md`, the same for every arm) says it in one sentence.
 ## What was measured
 - The fixture kit: 6 of 27 arms failed on the old checker, all six new; 30 of 30 pass now, three of them for a missing answer. 12 of 12 planted defects
   are caught (`evidence/s2rust-assumed-facts-2026-12-22/mutants.out`).
+- The run-shaped dry kit, which starts the real episode script with no model, passes 7 of 7 through the new layer, and the fence kit 29 of 29. The
+  dry kit ran on a copy whose `HASHES.txt` names the new prompt; in this tree it refuses until the hashes are made again, as it should.
 - **The twelve finished passes stand.** Each was asked again: no assumption in the file and none in its original, and the same number of external bodies
   in both (`evidence/s2rust-assumed-facts-2026-12-22/episodes.tsv`). So the layers did not refuse every spelling, and no finished episode had used one.
 - The new layer changes no verdict on the twenty finished episodes. One, `ep-ef8d8dbb`, has `HELPERS_SHAPE` on record and reads `PASS` now; the checker
