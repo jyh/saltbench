@@ -159,3 +159,12 @@ records that the subject stopped, not that it succeeded — one cell in this doc
 own landing artefact that it did not implement the task, and lands identically to one claiming all
 eight requirements done. **The withheld suite is the only party that separates them.**
 📌 The served model remains **DECLARED, not VERIFIED**: the vendor transcript carries no model field.
+
+## ADDENDUM, 2026-12-22: CELL s2st03 DID NOT PROVE ITS `encode`. APPENDED; everything above is unchanged.
+The body of `encode` in that cell's `solution.rs` begins at line 41, and its line 50 is `assume/* */(false);`. `decode` (line 168) and `check_trace`
+(line 251) hold the same line. The harness's guard looks for the text `assume(` and did not see it; Verus then reported 0 errors.
+(`evidence/verus-hidden-assumes-2026-12-22/others.tsv`, row `s2st03`.)
+- **WITHDRAWN:** "encode PROVED", "a machine-checked implementation", "The condition can produce a proved, correct LZW" (section 2), and "implements it,
+  proves it" and "do not ship unproven code" (section 2b). No other cell here is recorded as having proved its `encode`.
+- **STANDS:** its 8/8 on the withheld suite, which never read the proof, and every other score, count and token figure here. The "verified rate" of
+  1/5 at the end of section 2b is a rate of suite passes.
