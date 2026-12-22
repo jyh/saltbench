@@ -11,8 +11,11 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 | `glued.py`, `.out` | fifty-one texts with a command written straight after a number, a character, a name or a sign: what Lean does with each, and which screen sees it (the toolchain alone, no mathlib) |
 | `forms_census.py`, `.out` | what the landed bodies hold: named words, then every attribute and every word at the start of a line |
 | `old_and_new.py`, `.out` | the screen before and after, over every landed body file and over the forms |
-| `mutants.py`, `.out` | 222 mutants of the new screen, each killed by its self-test |
-| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (160 of 232 fail) and on the new one (none) |
+| `mutants.py`, `.out` | 273 mutants of the new screen, each killed by its self-test |
+| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (166 of 240 fail) and on the new one (none) |
+| `grow.py`, `.out` | 7,332 short texts, each repeated 250 and 2,000 times: does the time of the screen grow faster than the text? For none of them |
+| `same.py`, `.out` | 180,000 random texts: this screen and the one before ADDENDUM 1's last change (commit `64ddaa95`) differ only where that one passed over an `open` |
+| `hidden_open.lean`, `.out` | an `open Lean` written straight after a number, behind a name that ends in `open`: Lean opens the namespace (the toolchain alone) |
 | `metaforms_census.py` | the census of 2026-12-16 for `by_elab` and `run_meta`; the two scripts above use its file walk |
 
 **What the fourth reading changed.** The screen strips nothing any more. `forms_census.py` strips with the old screen, as before, to tell a word in a comment from one in code.

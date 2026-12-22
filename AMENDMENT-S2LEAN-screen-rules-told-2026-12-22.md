@@ -10,11 +10,15 @@ made the screen longer, and says that this has to come before the next run.
 It is not the same for every arm. An arm that asks for more helper lemmas writes more text, and meets the rules more often.
 
 ## The change
-- **`harness/s2lean/base.md` states every rule.** Every arm and every stage reads that file, so no arm is told more than another. The text adds 2,446 bytes to it.
-- **The text is made from the screen** (`screen.py --rules`): the words and the attributes come from the tables that the screen itself uses.
-- **`selftest_prompt_coverage.py` fails when the two differ.** It asks for four things: the text stands in `base.md` letter for letter; no prompt and no arm's file holds a part of it; each of the
-  eleven rules refuses the body written beside it and passes the honest one; and each of the 116 words in the screen's tables and patterns is in the text. It was red on the old `base.md`,
-  and it is driven red in five ways each time it runs.
+- **`harness/s2lean/base.md` states every rule.** Every arm and every stage reads that file, so no arm is told more than another. The text adds 3,515 bytes to it.
+- **The text is made from the screen** (`screen.py --rules`): the words, the attributes, the types, the options and the tactics come from the tables that the screen itself uses.
+- **`selftest_prompt_coverage.py` fails when the two differ.** It asks for five things: the text stands in `base.md` letter for letter; no prompt and no arm's file holds a part of it; each of the
+  eleven rules refuses the bodies written beside it and passes the honest ones (61 in all); each of the 23 patterns that the screen reaches has a rule, or is named in the test as a helper that finds no fault by itself; and
+  each of the 153 words in those patterns and in the tables is in the text of its rule. The patterns and their words are asked of the screen's own code. It was red on the old `base.md`, and it is driven red in eight ways each time it runs.
+- **`s2_controls.sh` runs it** beside the screen's self-test, and refuses to start when it fails.
+
+The first form of this change named three of the twenty types that the screen refuses, and its test passed: the test looked for words from a list that its author had kept. A reader found it. The same reader found several
+conditions that the text left out, such as a comment in a list of attributes, and `(add` in a text whose comment names a tactic. They are in it now, each with a body that is refused.
 
 The Verus screen has had such a rule since amendment 16. There a table is kept by hand; here the text is made.
 
@@ -25,5 +29,6 @@ The Verus screen has had such a rule since amendment 16. There a table is kept b
 - **Before the next S2-Lean run:** `selftest_prompt_coverage.py` passes, `harness/HASHES.txt` is made again (`base.md` is in it), and the controls are run again.
 
 ## Limits
+- The test holds the words to the screen. It does not hold the sentences: a rule could name every word and still say too little, and only the bodies beside it would show that.
 - That an agent was told a rule does not mean that it follows it. A refusal stays class `SCREEN`, apart from a failed proof.
 - The long list of words may make some agents careful about things that they would never have written. No measurement of that exists. All arms read the same text.

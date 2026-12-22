@@ -81,10 +81,13 @@ each clause: all 217 fail the self-test. Amendment 9's own proof (`screen_wideni
   own lists, found sixteen more forms and items 7 to 9. The eighth found that a `config` could go on after its closing brace (`{} |> f`), and asked about the options that `linarith` takes one by one.
 
 ---
-## ADDENDUM 1 (2026-12-22): one sentence above was not true, and one honest text was refused
+## ADDENDUM 1 (2026-12-22): one sentence above was not true, one honest text was refused, and one `open` was hidden
 Written after the pull request that carried this amendment was read for the last time. No model call lies between.
 
-- **"Every pattern now takes time in proportion to the text" was false** for the search for `(add ...)`: in a text with `aesop`, thousands of comment lines that each hold a bracket cost time squared (8,000 lines took
-  1.35 s). No text is walked twice now, and the same 8,000 lines take 0.012 s.
+- **"Every pattern now takes time in proportion to the text" was false in two places.** The search for `(add ...)`, in a text with `aesop`, read a comment again from every bracket in it, whether the brackets stood in
+  8,000 comment lines or in one long one (a tenth reading found the second). The list of names after `open` was read again from every `open` that ends a longer name (`open xopen y`). Both keep what they have read now:
+  8,000 such lines took 1.35 s and take 0.02 s, one line with 32,000 brackets took 0.36 s and takes 0.05 s, and `open x` 8,000 times took more than 9 s and takes 0.02 s. `grow.py` repeats 7,332 short texts 250 and 2,000 times, and for none of them does the time grow more than twenty times where the text grows eight times. That is a search, and not a proof.
+- **An `open` could be hidden by a longer name.** `def y := xopen 1open Lean` opens `Lean` (`hidden_open.lean`, `.out`), and the screen read the list of the `open` in `xopen` alone, which is no command, and went on behind it.
+  It reads each `open` by itself now. On 180,000 random texts (`same.py`) the two screens differ only there, and the new one only ever reports more.
 - **`open Nat`, a comment, and later a lemma such as `Lean.Omega.foo`** was refused. It passes now. A bare `Lean` after the comment is refused as before, and so is `Lean.X` after `namespace` and a comment.
-- **Counts:** 232 cases, of which 160 fail on the first screen and none on this one; 222 mutants, all of which fail the self-test. Over the 627 landed body files the verdicts are the same, line by line.
+- **Counts:** 240 cases, of which 166 fail on the first screen and none on this one; 273 mutants, all of which fail the self-test. Over the 627 landed body files the verdicts are the same, line by line.

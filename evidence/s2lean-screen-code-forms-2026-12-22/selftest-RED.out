@@ -214,6 +214,14 @@ FAIL 'namespace -- c\n  Mathlib.X' -> [] (want ['namespace@1'])
 FAIL 'namespace /- c -/ Aesop\n' -> [] (want ['namespace@1'])
 FAIL 'exact s.config\n-- the config of the machine, a config\nexact ' -> [] (want ['config@3'])
 ok   'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -> []
+FAIL 'def a : TacticM ⟨MetaM, TermElabM, CommandElabM, CoreM, Simp' -> [] (want ['TacticM@1', 'MetaM@1', 'TermElabM@1', 'CommandElabM@1', 'CoreM@1', 'SimpM@1', 'MacroM@1', 'DelabM@1', 'UnexpandM@2', 'GrindM@2', 'GoalM@2', 'BaseM@2', 'Simproc@2', 'DSimproc@2', 'NormNumExt@3', 'PositivityExt@3', 'Unexpander@3', 'TacGen@3', 'CommandElab@3', 'TermElab@3'])
+FAIL 'exact Lean.Elab.x\nexact Lean.Meta.x\nexact Lean.Tactic.x\nexac' -> [] (want ['Lean.Elab@1', 'Lean.Meta@2', 'Lean.Tactic@3', 'Lean.Parser@4', 'Lean.PrettyPrinter@5', 'Lean.Macro@6', 'Lean.Environment@7', 'Mathlib.Meta@8'])
+FAIL 'def xopen (n : Nat) := n\ndef y := xopen 1open Lean Elab' -> [] (want ['open Lean@2'])
+FAIL 'open xopen xopen xopen xopen xopen xopen xopen xopen xopen x' -> [] (want ['open@1'])
+FAIL "open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean" -> [] (want ['open Lean@2', 'open@3'])
+ok   'by aesop -- (--(--(--(--(--(--(--(--(--(--(--(--(--(--(--(--' -> []
+ok   'by aesop ( -- c' -> []
+FAIL 'by aesop ( -- c\n-- d\n  add norm f)' -> [] (want ['(add@1'])
 ok   'by simp (config := { decide := true, zeta := false, maxSteps' -> []
 ok   'by simp (discharger := positivity)\nby field_simp (disch := a' -> []
 ok   'exact (add x y)\n-- the proc and its config_x, which suspend\n' -> []
@@ -230,4 +238,4 @@ ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
 ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
 ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
 FAIL '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> [] (want ['@[simps]@1'])
-screen selftest: 72/232 ok
+screen selftest: 74/240 ok

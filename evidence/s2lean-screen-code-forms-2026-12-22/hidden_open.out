@@ -1,0 +1,6 @@
+--- hidden_open.lean, Lean 4.27.0
+Name.anonymous : Name
+rc=0
+--- the same without `open Lean`
+ctl.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `Name.anonymous`
+rc=1
