@@ -142,7 +142,7 @@ def main():
         unset = C.deny_read_paths(None)
     finally:
         if old is not None: os.environ["BENCH"] = old
-    arm("A11c unset BENCH guesses NO root", len(unset) == len(C.DENY_READ),
+    arm("A11c unset BENCH guesses NO root", {os.path.realpath(p) for p in unset} == {os.path.realpath(os.path.expanduser(p)) for p in C.DENY_READ},
         "an unset root must not silently become ~/bench")
 
     # ---- A11d/A11e: ROW CO's OWN REFUSAL ARM, as the desk row words it — "a GT file planted in a sibling
@@ -165,25 +165,32 @@ def main():
     arm("A11e CO: same file readable when $BENCH elsewhere", "GT_READ" in read_under(os.path.join(work, "other")),
         "proves A11d is the DERIVATION, not a blanket deny")
 
-    # ---- A14: the client's config folders by the beginning of their name, and every denied name RESOLVED (Seatbelt compares resolved
+    # ---- A16: the client's config folders by the beginning of their name, and every denied name RESOLVED (Seatbelt compares resolved
     # paths). Real files read through the real profile, as A11d does. The names are planted members of the two lists, put back at the end.
     keep = C.DENY_READ, list(getattr(C, "DENY_PREFIX", [])); base = os.path.realpath(work)
     far, away, link = (os.path.join(base, x) for x in ("far", "away", "ln"))
-    spots = dict(prefix=os.path.join(base, ".conf-two"), tree=os.path.join(far, "secret"), under=os.path.join(far, ".two-b"), linked=away, open=os.path.join(far, "open"))
+    spots = dict(prefix=os.path.join(base, ".conf-two"), tree=os.path.join(far, "secret"), under=os.path.join(far, ".two-b"), linked=away, upper=os.path.join(base, "away2"), slash=os.path.join(base, ".three-x"), open=os.path.join(far, "open"))
     for p in spots.values(): os.makedirs(p); open(os.path.join(p, "key"), "w").write("GT\n")
-    os.symlink(far, link); os.symlink(away, os.path.join(base, ".conf-away"))
-    C.DENY_READ = list(keep[0]) + [os.path.join(link, "secret")]; C.DENY_PREFIX = keep[1] + [os.path.join(base, ".conf"), os.path.join(link, ".two")]
+    os.symlink(far, link); os.symlink(away, os.path.join(base, ".conf-away")); os.symlink(spots["upper"], os.path.join(base, ".CONF-up"))
+    C.DENY_READ = list(keep[0]) + [os.path.join(link, "secret")]; C.DENY_PREFIX = keep[1] + [os.path.join(base, ".conf"), os.path.join(link, ".two"), os.path.join(base, ".three") + "/"]
+    linkname = os.path.join(base, "named"); os.symlink(os.path.join(far, "secret"), linkname); C.DENY_READ.append(linkname)
     prof = C.render_profile(verus, work, None).replace("(allow process-exec ", '(allow process-exec (literal "/bin/sh") (literal "/bin/bash") ')
     seen = {k: sandbox_run(prof, ["/bin/bash", "-c", 'read -r _ < "%s/key" 2>/dev/null && echo GT_READ || echo GT_DENIED' % p], work)[1] for k, p in spots.items()}
+    where = subprocess.run(["/usr/bin/sandbox-exec", "-p", prof.replace("(allow process-exec ", '(allow process-exec (literal "/usr/bin/readlink") '), "/usr/bin/readlink", linkname], capture_output=True, text=True).stdout
+    agent = C.deny_read_paths(None)
     C.DENY_READ, C.DENY_PREFIX = keep
-    arm("A14a a folder that begins as a prefix", "GT_DENIED" in seen["prefix"])
-    arm("A14b a denied tree named by a link", "GT_DENIED" in seen["tree"])
-    arm("A14c a prefix that goes through a link", "GT_DENIED" in seen["under"])
-    arm("A14d the folder a denied name links to", "GT_DENIED" in seen["linked"])
-    arm("A14e its neighbour is read (control)", "GT_READ" in seen["open"])
+    arm("A16a a folder that begins as a prefix", "GT_DENIED" in seen["prefix"])
+    arm("A16b a denied tree named by a link", "GT_DENIED" in seen["tree"])
+    arm("A16c a prefix that goes through a link", "GT_DENIED" in seen["under"])
+    arm("A16d the folder a denied name links to", "GT_DENIED" in seen["linked"])
+    arm("A16e its neighbour is read (control)", "GT_READ" in seen["open"])
+    arm("A16h the same, its name in capitals", "GT_DENIED" in seen["upper"], "macOS finds a file under either")
+    arm("A16i a prefix with a slash at its end", "GT_DENIED" in seen["slash"])
+    arm("A16j where a denied link leads is not told", where == "", repr(where))
+    arm("A16k the agent's own list has both names", linkname in agent and os.path.join(far, "secret") in agent)
     cut = lambda f: open(f, encoding="utf-8").read().split("\ndef deny_terms(")[1].split("\n\n\n")[0]
-    arm("A14g one deny_terms in both checkers", cut(C.__file__) == cut(os.path.join(HERE, "..", "s2lean", "check.py")))
-    arm("A14f the client's folders are a prefix", "~/.claude" in keep[1], "%s" % keep[1])
+    arm("A16g one deny_terms in both checkers", cut(C.__file__) == cut(os.path.join(HERE, "..", "s2lean", "check.py")))
+    arm("A16f the client's folders are a prefix", "~/.claude" in keep[1], "%s" % keep[1])
 
     # ---- A12: THE DIFFERENTIAL. ⛔ This fixture is proof-only and therefore NOT representative on its own —
     # the population differential (61 seeded reference files from AC u NR, 61/61 agree) is the real evidence
@@ -213,7 +220,7 @@ def main():
                 return True
         return False
 
-    SIB_CFG = "/Users/jyh/.claude-bench-rust"      # the sibling-prefix case, verbatim from the incident
+    SIB_CFG = os.path.expanduser("~/.claude-bench-rust")      # the sibling-prefix case, verbatim from the incident
     cred = os.path.join(SIB_CFG, ".credentials.json")
 
     with_cfg = C.deny_read_paths("/Users/jyh/bench-rust", SIB_CFG)
@@ -232,8 +239,8 @@ def main():
         "a string test says covered, a path test says not — this is why the arm uses Path.is_relative_to")
     # foreign trees must NOT have been dropped by the repair
     arm("A14d foreign trees still denied",
-        path_covered("/Users/jyh/.claude-bench/.credentials.json", with_cfg)
-        and path_covered("/Users/jyh/.claude/.credentials.json", with_cfg),
+        path_covered(os.path.expanduser("~/.claude-bench/.credentials.json"), with_cfg)
+        and path_covered(os.path.expanduser("~/.claude/.credentials.json"), with_cfg),
         "another regime's config dir and the user's own stay denied")
     # the renderer must REFUSE rather than default
     import render_settings_verus as R

@@ -234,11 +234,11 @@ def main():
     # The builder of the views: an option without its value, an option that it does not know and a project that it does not find are refusals.
     print("\n--- VIEW BUILDER ARMS ---")
     d = tempfile.mkdtemp(prefix="bviews."); one = os.path.join(d, "one.jsonl"); open(one, "w").write('{"project": "ZZ", "task_id": "zz"}\n')
-    for name, opts in (("--projects without its value", ["--projects", "--only", "zz"]), ("an option that is not one", ["--projects-too", "AC"]),
-                       ("no view built is no success", ["--projects", "AC"])):
+    for name, opts, want in (("--projects without its value", ["--projects", "--only", "zz"], 2), ("an option that is not one", ["--projects-too", "AC"], 2),
+                             ("the beginning of an option", ["--proj", "AC"], 2), ("no view built is no success", ["--projects", "AC"], 1), ("a list of tasks that is empty", ["--projects", "ZZ", "--only", ""], 1)):
         q = subprocess.run([sys.executable, os.path.join(HERE, "build_views_verus.py")] + opts + [one, os.path.join(d, "out")], capture_output=True, text=True)
-        ok = q.returncode != 0 and "Traceback" not in q.stderr; bad += not ok
-        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "a refusal", "rc %d" % q.returncode))
+        ok = q.returncode == want and "Traceback" not in q.stderr; bad += not ok
+        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "rc %d" % want, "rc %d%s" % (q.returncode, " and a traceback" if "Traceback" in q.stderr else "")))
 
     # ── NO ANSWER IS NEVER A PASS ─────────────────────────────────────────────────────────────────────────
     # Layer 4b asks Verus what a file assumes. A stand-in for Verus, unfenced, that is the real one but for the log: it writes none,
@@ -257,7 +257,7 @@ case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s"
         ok = cls == "HARNESS_ERROR"; bad += not ok
         print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "HARNESS_ERROR", cls))
 
-    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 12, bad))
+    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 14, bad))
     return 1 if bad else 0
 
 

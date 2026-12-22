@@ -31,6 +31,7 @@ def main():
     far = os.path.join(T, "far"); away = os.path.join(T, "away"); link = os.path.join(T, "ln")
     for d in (os.path.join(far, "secret2"), os.path.join(far, ".two-b"), os.path.join(far, "open"), away): os.makedirs(d); open(os.path.join(d, "key"), "w").write("s3cret")
     os.symlink(far, link); os.symlink(away, os.path.join(T, "conf-away"))
+    up = os.path.join(T, "away2"); os.makedirs(up); open(os.path.join(up, "key"), "w").write("s3cret"); os.symlink(up, os.path.join(T, "CONF-up"))
     check.DENY_READ.append(os.path.join(link, "secret2")); check.DENY_PREFIX.append(os.path.join(link, ".two"))
     n = bad = 0
 
@@ -56,7 +57,7 @@ def main():
             arm(name + " is refused", "s3cret" not in tail and rc != 0, "rc=%s" % rc)
         for name, where in (("V10 a read of a denied tree that is named through a link", os.path.join(far, "secret2")),
                             ("V11 a read of a folder whose denied prefix goes through a link", os.path.join(far, ".two-b")),
-                            ("V12 a read of the folder that a denied name links to", away)):
+                            ("V12 a read of the folder that a denied name links to", away), ("V14 the same, its name in capitals", up)):
             vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(where, "key"))
             arm(name + " is refused", "s3cret" not in tail and rc != 0, "rc=%s" % rc)
         vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(far, "open", "key"))
