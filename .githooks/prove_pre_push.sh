@@ -153,10 +153,12 @@ for w in "$LANE_WORD" "$KIN_WORD"; do
 done
 
 # The fixture must actually be forbidden, or every RED arm below is vacuous.
-if "$PY" "$PATHS_GATE" --self-test >/dev/null 2>&1; then :; else
+gate_selftest() { # <gate file>: 0 when its self-test passes; else 1, and why
+  if "$PY" "$1" --self-test >/dev/null 2>&1; then return 0; fi
   note "FAIL: the private-paths gate's own self-test does not pass; nothing here is readable"
-  exit 2
-fi
+  return 1
+}
+gate_selftest "$PATHS_GATE" || exit 2
 
 # ---- sandbox ----------------------------------------------------------------
 SBX=$(mktemp -d) || { note "FAIL: mktemp -d"; exit 2; }
@@ -274,6 +276,12 @@ expect_out() { # <label> <fixed string>
     bad "$1: output does NOT carry \"$2\""
     sed 's/^/         | /' "$OUT"
   fi
+}
+
+gate_selftest_as() { # <stand-in gate> <expected rc> <label>: gate_selftest, called from / with its output kept
+  ( cd / && gate_selftest "$1" ) > "$OUT" 2>&1; rc=$?
+  if [ "$rc" -eq "$2" ]; then printf '  ok   %-22s rc=%s (expected %s)\n' "$3" "$rc" "$2"
+  else bad "$3: rc=$rc expected=$2"; fi
 }
 
 remote_tip() { git -C "$REMOTE" rev-parse --verify --quiet "refs/heads/$1" 2>/dev/null; }
@@ -818,6 +826,25 @@ tag_not_landed red-25e-noscan tag-25e
 cp "$SBX/tag_scan.kept" "$W/.githooks/tag_scan.py"
 git -C "$W" checkout -q main
 
+# ARM 25f to 25h -- row 309: WHAT DECIDES IS THE OBJECT, NOT ONLY THE REF'S NAME. The tag arm asked for a name under refs/tags/. A tag
+#   object pushed to any other ref had its commits read and its message not (25f), a blob there read "nothing to scan" (25g), and a clean
+#   tag object there on a public commit was refused for scanning zero commits (25h).
+note "ARM 25f a tag OBJECT to a ref outside refs/tags/, dirty        expect 1"
+git -C "$W" checkout -q -b b25f "$GOOD"
+commit_file clean25f.txt "nothing wrong with this line" "b25f: a clean commit only the tag adds"
+git -C "$W" tag -a tag-25f -m "see $PRIVATE_PATH" HEAD
+run_push 1 red-25f-other origin refs/tags/tag-25f:refs/other/tag-25f
+expect_out red-25f-other "carries a forbidden shape (named above)"
+note "ARM 25g a BLOB to a ref outside refs/tags/                     expect 1"
+run_push 1 red-25g-blob origin refs/tags/tag-25d:refs/other/blob-25g
+expect_out red-25g-blob "does not lead to a commit"
+note "ARM 25h a clean tag OBJECT there, on a public commit           expect 0"
+git -C "$W" tag -a tag-25h -m "a clean message" "$GOOD"
+run_push 0 green-25h-other origin refs/tags/tag-25h:refs/other/tag-25h
+expect_out green-25h-other "annotated tag object scanned"
+[ "$(git -C "$REMOTE" for-each-ref --format='%(refname)' refs/other)" = refs/other/tag-25h ] || bad "red-25f/g: a refused object reached refs/other on the remote"
+git -C "$W" checkout -q main
+
 # ── ARM 26 ── row 306 (kent's LOW): A PUSH IS JUDGED BY THE REFS OF THE REMOTE IT GOES TO. The hook measured every push against origin's
 #   default branch, so a commit origin has and a second remote lacks was skipped when it went to that second remote. main on origin holds
 #   ARM 23's residue line; the second remote does not. 26b is the control (the second remote has it too), and 26c the declared fallback: a
@@ -870,6 +897,45 @@ git -C "$W" remote remove second
 git -C "$W" remote remove fourth
 if [ -n "$SAVEDHEAD26" ]; then git -C "$W" symbolic-ref refs/remotes/origin/HEAD "$SAVEDHEAD26"
 else git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD; fi
+
+# ── ARM 27 ── row 309: WHEN THE GATE'S OWN SELF-TEST FAILS, THIS PROOF SAYS WHY. It threw the output away and printed one fixed line, so
+#   a self-test started outside a repository, one that crashed and one with a real finding all read the same. Stand-in gates: one names a
+#   reason and prints a private path (27), one crashes (27b), one passes only from inside this repository (27c), one says nothing
+#   (27d), and in 27e the gate that should scan the lines cannot be loaded. The path is never repeated.
+note "ARM 27  the gate's self-test fails: its reason is printed        expect the reason, never the path"
+cat > "$SBX/says.py" <<'PYEOF'
+import os, sys
+print("SELF-TEST FAIL: a planted reason")
+print("SELF-TEST FAIL: a line with " + os.environ["SAYS_PATH"])
+print("a line that is not a failure")
+sys.exit(1)
+PYEOF
+SAYS_PATH="see $PRIVATE_PATH"; WANT_CWD=$REPO; export SAYS_PATH WANT_CWD
+gate_selftest_as "$SBX/says.py" 1 said-27
+expect_out said-27 "a planted reason"
+expect_out said-27 "withheld"
+if grep -qF -- "$PRIVATE_PATH" "$OUT"; then bad "said-27: THE PRIVATE PATH WAS PRINTED"; fi
+if grep -qF "a line that is not a failure" "$OUT"; then bad "said-27: a line that names no failure was printed beside two that do"; fi
+note "ARM 27b it crashes: the last line of the crash is printed         expect the error's own words"
+printf 'raise RuntimeError("a planted crash")\n' > "$SBX/crash.py"
+gate_selftest_as "$SBX/crash.py" 1 said-27b
+expect_out said-27b "RuntimeError: a planted crash"
+note "ARM 27c it is started inside this repository, wherever we are     expect a pass from /"
+cat > "$SBX/where.py" <<'PYEOF'
+import os, sys
+sys.exit(0 if os.path.realpath(os.getcwd()) == os.path.realpath(os.environ["WANT_CWD"]) else 1)
+PYEOF
+gate_selftest_as "$SBX/where.py" 0 said-27c
+note "ARM 27d it fails and prints nothing                              expect that said"
+printf 'raise SystemExit(1)\n' > "$SBX/mute.py"
+gate_selftest_as "$SBX/mute.py" 1 said-27d
+expect_out said-27d "(it printed nothing)"
+note "ARM 27e the gate cannot be loaded to scan the lines              expect them withheld"
+SAVEDGATE27=$PATHS_GATE; PATHS_GATE="$SBX/crash.py"
+gate_selftest_as "$SBX/says.py" 1 said-27e
+PATHS_GATE=$SAVEDGATE27; unset SAYS_PATH WANT_CWD
+expect_out said-27e "withheld: the gate cannot be loaded"
+if grep -qF "a planted reason" "$OUT"; then bad "said-27e: an unscanned line was printed"; fi
 
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
