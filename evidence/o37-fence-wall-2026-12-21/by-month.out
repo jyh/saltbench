@@ -1,0 +1,9 @@
+head sessions with a Bash call 1538 of 1636
+month arm sessions calls median_s p90_s | quick calls median_s p90_s | Bash share of wall: pooled, median session, max
+2026-09 plain/other 581 18064 0.75 3.1 | 1687 0.23 1.6 | 19.9% 7.1% 78.4%
+2026-09 salt-diet 326 13730 1.36 2.5 | 1184 1.00 1.6 | 8.6% 5.7% 50.9%
+2026-10 plain/other 76 930 3.12 10.3 | 47 2.62 3.1 | 9.9% 24.0% 68.4%
+2026-10 salt-diet 6 263 1.91 3.2 | 24 1.76 1.8 | 14.2% 16.7% 22.4%
+2026-11 plain/other 236 5311 4.28 6.5 | 653 3.85 4.7 | 17.7% 23.2% 60.0%
+2026-11 salt-diet 227 9525 4.63 6.1 | 863 3.90 4.7 | 17.4% 21.6% 79.6%
+2026-12 plain/other 86 250 6.58 28.5 | 72 6.37 6.6 | 25.4% 71.1% 83.0%

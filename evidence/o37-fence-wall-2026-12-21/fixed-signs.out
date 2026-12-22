@@ -1,0 +1,63 @@
+cells with a wall and shell rows 262 · two-root cells summed 23 · left out 6 · shell above wall 0
+  left out: claude-sonnet-5 FreeList greenfield salt-diet spec-change clbcfs01 unmeasured
+  left out: claude-sonnet-5 FreeList greenfield salt-diet spec-change clbcfs02 unmeasured
+  left out: claude-sonnet-5 FreeList greenfield salt-diet spec-change clbcfs03 unmeasured
+  left out: claude-sonnet-5 Paxos greenfield salt-diet spec-change clbcps01 unmeasured
+  left out: claude-sonnet-5 Paxos greenfield salt-diet spec-change clbcps02 unmeasured
+  left out: claude-sonnet-5 Paxos greenfield salt-diet spec-change clbcps03 unmeasured
+CONTROL: 43 published Claude ratios compared, 0 differ
+
+model    field       treatment    problem   | printed        | minus fence est. | minus all shell
+opus-5   brownfield  none         Crc32     |              1.53 >1   |              1.57 >1   |              1.49 >1  
+opus-5   brownfield  none         FreeList  |           ≥  2.57 >1   |           ≥  2.61 >1   |           ≥  3.03 >1  
+opus-5   brownfield  none         LRU       |              1.60 >1   |              1.62 >1   |              2.17 >1  
+opus-5   brownfield  none         LZW       |              2.12 >1   |              2.16 >1   |              1.69 >1  
+opus-5   brownfield  none         Paxos     |              1.23 >1   |              1.22 >1   |              2.81 >1  
+opus-5   brownfield  statement    Crc32     |              0.89 <1   |              0.89 <1   |              0.84 <1  
+opus-5   brownfield  statement    FreeList  |              1.48 >1   |              1.46 >1   |              1.77 >1  
+opus-5   brownfield  statement    LRU       |              1.58 >1   |              1.56 >1   |              1.77 >1  
+opus-5   brownfield  statement    LZW       |              1.20 >1   |              1.21 >1   |              2.07 >1  
+opus-5   greenfield  none         Crc32     | bounds only  1.28 open | bounds only  1.28 open | bounds only  1.26 open
+opus-5   greenfield  none         FreeList  | bounds only  1.80 open | bounds only  1.79 open | bounds only  2.23 open
+opus-5   greenfield  none         LRU       |           ≤  1.49 open |           ≤  1.49 open |           ≤  1.51 open
+opus-5   greenfield  none         LZW       |           ≤  1.84 open |           ≤  1.90 open |              2.10 >1    SIGN open / open / >1
+opus-5   greenfield  none         Paxos     | bounds only  1.37 open | bounds only  1.37 open |           ≤  2.30 open
+opus-5   greenfield  spec-change  Crc32     | bounds only  1.26 open | bounds only  1.27 open | bounds only  0.99 open  SIDE OF 1 MOVES
+opus-5   greenfield  spec-change  FreeList  |           ≤  1.20 open |           ≤  1.20 open |           ≤  1.82 open
+opus-5   greenfield  spec-change  LRU       |           ≤  0.97 <1   |           ≤  0.96 <1   |           ≤  1.15 open  SIGN <1 / <1 / open  SIDE OF 1 MOVES
+opus-5   greenfield  spec-change  LZW       |           ≥  1.94 >1   |           ≥  1.94 >1   |              1.82 >1  
+opus-5   greenfield  spec-change  Paxos     | bounds only  1.31 open | bounds only  1.31 open | bounds only  1.50 open
+opus-5   greenfield  statement    Crc32     | bounds only  1.30 open | bounds only  1.30 open | bounds only  1.29 open
+opus-5   greenfield  statement    FreeList  |              1.19 >1   |              1.19 >1   |           ≤  1.86 open  SIGN >1 / >1 / open
+opus-5   greenfield  statement    LRU       |           ≥  1.16 >1   |           ≥  1.15 >1   |              1.41 >1  
+opus-5   greenfield  statement    LZW       | bounds only  2.03 open | bounds only  2.04 open | bounds only  1.61 open
+sonnet-5 brownfield  none         Crc32     |              5.39 >1   |              5.66 >1   |              4.73 >1  
+sonnet-5 brownfield  none         FreeList  |           ≥  9.73 >1   |           ≥  9.80 >1   |           ≥  9.86 >1  
+sonnet-5 brownfield  none         LRU       |              7.93 >1   |              8.17 >1   |              8.37 >1  
+sonnet-5 brownfield  none         LZW       |             10.97 >1   |             11.35 >1   |             11.69 >1  
+sonnet-5 brownfield  none         Paxos     |           ≥  4.59 >1   |           ≥  4.60 >1   |           ≥  4.77 >1  
+sonnet-5 brownfield  statement    Crc32     |              3.05 >1   |              3.12 >1   |              3.23 >1  
+sonnet-5 brownfield  statement    FreeList  |           ≥  8.24 >1   |           ≥  8.42 >1   |           ≥  8.12 >1  
+sonnet-5 brownfield  statement    LRU       |              4.76 >1   |              4.87 >1   |              4.95 >1  
+sonnet-5 brownfield  statement    LZW       |              7.33 >1   |              7.46 >1   |              7.53 >1  
+sonnet-5 greenfield  none         Crc32     |              4.20 >1   |              4.22 >1   |              4.17 >1  
+sonnet-5 greenfield  none         FreeList  |           ≥  5.84 >1   |           ≥  5.82 >1   |           ≥  5.89 >1  
+sonnet-5 greenfield  none         LRU       |              5.03 >1   |              5.12 >1   |              5.21 >1  
+sonnet-5 greenfield  none         LZW       |              6.42 >1   |              6.43 >1   |              6.42 >1  
+sonnet-5 greenfield  none         Paxos     |           ≥  4.41 >1   |           ≥  4.45 >1   |           ≥  4.47 >1  
+sonnet-5 greenfield  spec-change  Crc32     |              4.47 >1   |              4.57 >1   |              4.55 >1  
+sonnet-5 greenfield  spec-change  LRU       |              5.75 >1   |              5.93 >1   |              9.55 >1  
+sonnet-5 greenfield  statement    Crc32     |              4.00 >1   |              4.06 >1   |              4.21 >1  
+sonnet-5 greenfield  statement    FreeList  |              7.06 >1   |              7.04 >1   |              6.93 >1  
+sonnet-5 greenfield  statement    LRU       |              4.47 >1   |              4.67 >1   |              4.71 >1  
+sonnet-5 greenfield  statement    LZW       |              5.46 >1   |              5.55 >1   |              5.61 >1  
+
+pairs 43 · median ratio 2.12 -> 2.16 -> 2.81 (printed, minus fence estimate, minus all shell)
+  fixed signs, printed           opus-5 11 above, 2 below, 10 open; sonnet-5 20 above, 0 below, 0 open
+  fixed signs, minus fence est.  opus-5 11 above, 2 below, 10 open; sonnet-5 20 above, 0 below, 0 open
+  fixed signs, minus all shell   opus-5 11 above, 1 below, 11 open; sonnet-5 20 above, 0 below, 0 open
+pairs whose sign or side changes: 4
+   claude-opus-5 greenfield none LZW SIGN open / open / >1
+   claude-opus-5 greenfield spec-change Crc32 SIDE OF 1 MOVES
+   claude-opus-5 greenfield spec-change LRU SIGN <1 / <1 / open  SIDE OF 1 MOVES
+   claude-opus-5 greenfield statement FreeList SIGN >1 / >1 / open
