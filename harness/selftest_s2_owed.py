@@ -13,11 +13,19 @@ WHERE = [("s2lean", "seat"), ("s2lean", "box"), ("s2rust", "seat"), ("s2rust", "
 TABLE, CLIENT, FENCE = "the table names every file as it stands", "the client is the pinned one", ["each launcher refuses a blind agent and a missing receipt", "the agent's fence, by the pinned client; writes the receipt"]
 STEPS = {      # ⛔ by hand, never from the plan: a step that is gone would take its arms with it (gemini's read of #575: 12 of 15 steps could be lost and this file stayed green)
     ("s2lean", "seat"): [TABLE, "the screen's own test", "the agent is told what the screen refuses"],
-    ("s2lean", "box"): [TABLE, "the folders are there", CLIENT, "the agent's settings, in its config folder", "the screen's own test", "the agent is told what the screen refuses", "ground truth on the box is refused", *FENCE,
+    ("s2lean", "box"): [TABLE, "the folders are there", CLIENT, "the agent's settings, in its config folder", "the screen's own test", "the agent is told what the screen refuses", "the launcher refuses ground truth, on planted layouts", *FENCE,
                         "the controls' record is this checker's, stage A", "the controls' record is this checker's, stage B", "the controls' record is this checker's, stage C"],
     ("s2rust", "seat"): [TABLE, "the folders are there", "the agent is told what the checker refuses", "the settings as rendered", "the kit of finished bodies (the controls)"],
     ("s2rust", "box"): [TABLE, "the folders are there", CLIENT, "the toolchain is the pinned one", "the agent's settings, in its config folder", "the agent is told what the checker refuses", "the settings as rendered", "the checker's fence",
                         "the agent's one command", *FENCE, "no finished body lies in the run's folder", "nor in the views", "the run-shaped dry"]}
+
+RUST = ["s2rust/selftest_prompt_coverage.py", "s2rust/selftest_settings_verus.py"]; LEAN = ["s2lean/screen.py --selftest", "s2lean/selftest_prompt_coverage.py"]
+AGENT = ["selftest_launch_fence.py R/h", "selftest_agent_fence.py R/client --receipt R/run/state/agent-fence.receipt"]
+COMMANDS = {      # by hand too, R for the stand-in's folder: a step can keep its name and run something else (gemini's second read: three of eight such changes stayed green)
+    ("s2lean", "seat"): LEAN, ("s2rust", "seat"): RUST + ["s2rust/selftest_check_verus.py R/views /v/verus /l"],
+    ("s2lean", "box"): LEAN + ["s2lean/selftest_gt_refusal.sh R/h", *AGENT] + ["s2lean/controls_gate.py R/run/state/s2-controls.json R/h/s2lean --stage " + x for x in "ABC"],
+    ("s2rust", "box"): ["s2rust/smoke_toolchain_verus.sh", "s2rust/render_settings_verus.py --check R/cfg/settings.json --bench R/run --cfg R/cfg", *RUST, "s2rust/selftest_fence_verus.py --verus /v/verus", "s2rust/selftest_rt_verus.sh /v/verus", *AGENT,
+                        "s2rust/gt_leak_check.py R/run", "s2rust/gt_leak_check.py R/views", "s2rust/selftest_dry_s2rust.sh"]}
 
 
 def owed(r, regime, place, *more, client=None, env=None):
@@ -60,9 +68,10 @@ def arms(top):
     def whole(w):
         r = harness(top); want = planned(r, *w); c0 = calls(r); rc, o = owed(r, *w)
         names = re.findall(r"(?m)^PLAN \d+/\d+ (.*?): ", owed(r, *w, "--plan")[1]); arm("%s %s: its steps are the ones written here, in this order" % w, names == STEPS[w], names)
+        arm("%s %s: each step's command is the one written here" % w, [c.strip().replace(r, "R") for c in want] == COMMANDS[w], want)
         arm("%s %s: the plan runs nothing, and names %d scripts" % (*w, len(want)), c0 == [] and len(want) >= 2, (c0, want))
         arm("%s %s: all green, every step once and in the plan's order" % w, rc == 0 and calls(r) == want and "RED" not in o and re.search(r"ALL \d+ GREEN", o), (rc, o, calls(r)))
-        arm("%s %s: it says what it does not ask" % w, o.count("NOT ASKED HERE: ") == {"s2lean": 4, "s2rust": 3}[w[0]], o)
+        arm("%s %s: it says what it does not ask" % w, o.count("NOT ASKED HERE: ") == {"s2lean": 5, "s2rust": 3}[w[0]], o)
     def red(w, i):
         r = harness(top); want = planned(r, *w); c = want[i]; open(r + "/bad", "w").write(c + "\n3"); rc, o = owed(r, *w)
         arm("%s %s: red at %s %d: 1, its words are shown, nothing after it" % (*w, c.split(" ")[0], i + 1), rc == 1 and calls(r) == want[:i + 1] and "the reason" in o and "GREEN" not in o.split("RED")[1] and "STOPPED at" in o, (rc, o, calls(r)))
@@ -76,6 +85,9 @@ def arms(top):
     broken("a file of a row is gone", lambda r: os.remove(r + "/h/arms/a1.md"), "arms/a1.md is not there")
     for f in ("new.py", "s2lean/new.lean", "s2rust/new.sb", "arms/a9.md"): broken("a new file with no row: %s" % f, put(f, "x\n"), "%s has no row" % f)
     broken("a file with two rows", lambda r: table(r, lambda rows: rows + [rows[0]]), "two rows")
+    def value(f): return lambda r: table(r, lambda rows: [[k, f(v)] if k == "arms/a1.md" else [k, v, *x] for k, v, *x in rows])
+    for name, f in (("is no digest", lambda v: "owed"), ("is a digest in capitals", str.upper), ("is cut short", lambda v: v[:63])): broken("a row whose value %s" % name, value(f), "arms/a1.md: its value is no digest")
+    broken("a row that begins with a space", lambda r: table(r, lambda rows: [["", *x] if x[0] == "arms/a1.md" else x for x in rows]), "arms/a1.md has no row")
     broken("no table", lambda r: os.remove(r + "/h/HASHES.txt"), "no HASHES.txt")
     broken("settings.json's row is settings.bench.json", put("settings.bench.json", "{ }\n"), "settings.json differs")
     for f in ("s2lean/nohup.out", "s2rust/nohup.out", "s2lean/HASHES.old"): broken("a stray file that a launcher refuses, of any kind: %s" % f, put(f, "x\n"), "%s has no row" % f)
@@ -97,9 +109,10 @@ def arms(top):
     with cf.ThreadPoolExecutor(4) as ex: [f.result() for f in [ex.submit(*j) for j in jobs]]
     r = harness(top); c = planned(r, "s2lean", "seat")[0]; open(r + "/bad", "w").write(c + "\nhang"); t = time.time(); rc, o = owed(r, "s2lean", "seat", "--wall", "2")
     arm("a step that hangs is ended, and red", rc == 1 and "over 2 s" in o and time.time() - t < 30, (rc, o, time.time() - t))
+    def unshut(): signal.signal(signal.SIGINT, signal.SIG_DFL); signal.signal(signal.SIGHUP, signal.SIG_DFL)      # this test may run under nohup or behind `&`, and a child inherits what those shut out
     for sig in (signal.SIGINT, signal.SIGTERM, signal.SIGHUP):
         r = harness(top); c = planned(r, "s2lean", "seat")[0]; open(r + "/bad", "w").write(c + "\nhang")
-        p = subprocess.Popen([sys.executable, "-B", r + "/h/s2_owed.py", "s2lean", "seat", "--logs", r + "/logs"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t = time.time()
+        p = subprocess.Popen([sys.executable, "-B", r + "/h/s2_owed.py", "s2lean", "seat", "--logs", r + "/logs"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, preexec_fn=unshut); t = time.time()
         while not (os.path.isfile(r + "/pid") and open(r + "/pid").read()) and time.time() - t < 20: time.sleep(0.05)
         pid = int(open(r + "/pid").read()) if os.path.isfile(r + "/pid") else None; p.send_signal(sig); alive = "its step never ran"
         try: o = p.communicate(timeout=20)[0]
@@ -109,6 +122,10 @@ def arms(top):
         except ProcessLookupError: alive = False
         except TypeError: pass
         arm("stopped by %s: not green, and its step does not run on" % sig.name, p.returncode not in (0, None) and alive is False and "did not end" not in o and "GREEN 2/" not in o, (p.returncode, alive, o))
+    r = harness(top); c = planned(r, "s2lean", "seat")[0]; open(r + "/h/" + c.split(" ")[0], "a").write("open(r + '/pid', 'w').write(str(os.getpid())); time.sleep(2)\n"); table(r)
+    p = subprocess.Popen(["nohup", sys.executable, "-B", r + "/h/s2_owed.py", "s2lean", "seat", "--logs", r + "/logs"], stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True); t = time.time()
+    while not (os.path.isfile(r + "/pid") and open(r + "/pid").read()) and time.time() - t < 20: time.sleep(0.05)
+    p.send_signal(signal.SIGHUP); o = p.communicate(timeout=30)[0]; arm("under nohup a lost terminal stops nothing", os.path.isfile(r + "/pid") and p.returncode == 0 and "GREEN" in o and "ALL 3 GREEN" in o, (p.returncode, o))
     r = harness(top)
     for w in (("s2lean", "box"), ("s2rust", "box")):
         q = subprocess.run([sys.executable, "-B", r + "/h/s2_owed.py", *w, "--plan", "--client", "/c", "--views", "/views"], capture_output=True, text=True).stdout

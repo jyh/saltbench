@@ -7,12 +7,17 @@
   a new file with no row: new.py                                                                       OK
   a new file with no row: s2lean/new.lean                                                              OK
   a new file with no row: s2rust/new.sb                                                                OK
+  a row that begins with a space                                                                       OK
+  a row whose value is a digest in capitals                                                            OK
+  a row whose value is cut short                                                                       OK
+  a row whose value is no digest                                                                       OK
   a step that hangs is ended, and red                                                                  OK
   a stray file that a launcher refuses, of any kind: s2lean/HASHES.old                                 OK
   a stray file that a launcher refuses, of any kind: s2lean/nohup.out                                  OK
   a stray file that a launcher refuses, of any kind: s2rust/nohup.out                                  OK
   no table                                                                                             OK
   s2lean box: all green, every step once and in the plan's order                                       OK
+  s2lean box: each step's command is the one written here                                              OK
   s2lean box: every script of the plan is in the real harness                                          OK
   s2lean box: it says what it does not ask                                                             OK
   s2lean box: its steps are the ones written here, in this order                                       OK
@@ -30,6 +35,7 @@
   s2lean box: the plan runs nothing, and names 8 scripts                                               OK
   s2lean box: the run's folder is not there                                                            OK
   s2lean seat: all green, every step once and in the plan's order                                      OK
+  s2lean seat: each step's command is the one written here                                             OK
   s2lean seat: every script of the plan is in the real harness                                         OK
   s2lean seat: it says what it does not ask                                                            OK
   s2lean seat: its steps are the ones written here, in this order                                      OK
@@ -44,6 +50,7 @@
   s2lean: no client there                                                                              OK
   s2lean: no version is pinned                                                                         OK
   s2rust box: all green, every step once and in the plan's order                                       OK
+  s2rust box: each step's command is the one written here                                              OK
   s2rust box: every script of the plan is in the real harness                                          OK
   s2rust box: it says what it does not ask                                                             OK
   s2rust box: its steps are the ones written here, in this order                                       OK
@@ -63,6 +70,7 @@
   s2rust box: the settings are asked of the renderer, for this run's folder and this config folder     OK
   s2rust box: the views are not there                                                                  OK
   s2rust seat: all green, every step once and in the plan's order                                      OK
+  s2rust seat: each step's command is the one written here                                             OK
   s2rust seat: every script of the plan is in the real harness                                         OK
   s2rust seat: it says what it does not ask                                                            OK
   s2rust seat: its steps are the ones written here, in this order                                      OK
@@ -82,8 +90,9 @@
   stopped by SIGINT: not green, and its step does not run on                                           OK
   stopped by SIGTERM: not green, and its step does not run on                                          OK
   the caller's run variables reach no step; the toolchain's do                                         OK
+  under nohup a lost terminal stops nothing                                                            OK
   usage: s2go seat: 2                                                                                  OK
   usage: s2lean box: 2                                                                                 OK
   usage: s2lean: 2                                                                                     OK
   usage: s2rust seat: 2                                                                                OK
-88 arms, 0 failed
+97 arms, 0 failed

@@ -18,21 +18,23 @@ NO_ROW = {"hashes.sh": "makes the table", "contamination.py": "the first stage's
           "TASKLIST.json": "sync_studio.sh lays it beside", "IMAGE-DIGESTS.json": "sync_studio.sh lays it beside"}
 NOT_OURS = ["BASH_ENV", "ENV", "BENCH", "CFG", "VIEWS", "EPROOT", "LEANPROJ", "CLAUDE_BIN", "CLAUDE_BIN_STUB", "CLAUDE_CONFIG_DIR", "DRY_RUN", "MODEL", "MAX_TURNS"]      # a caller's run variables reach no step
 CONFIG = "what else lies in the config folder: a launcher refuses a CLAUDE.md, a hook, a skill or an old session there, at each episode"
-NOT_ASKED = {"s2lean": [CONFIG, "a run-shaped dry: DRY_RUN=1 with s2lean/run_s2_stage0.sh, which calls it a part of its gate; no step here is one", "the smoke: five episodes with a model (s2lean/smoke_s2.sh); run_s2_stage0.sh refuses without it", "the controls themselves: s2lean/s2_controls.sh with a kit made at the seat; here their record is read"],
+NOT_ASKED = {"s2lean": [CONFIG, "this box's shared project (its pins, its build, its links, its .git), the rows of the views, and a solution that lies in the run's folder: the launcher asks, in the dry or at the first episode",
+                        "a run-shaped dry: DRY_RUN=1 with s2lean/run_s2_stage0.sh, which calls it a part of its gate; no step here is one", "the smoke: five episodes with a model (s2lean/smoke_s2.sh); run_s2_stage0.sh refuses without it", "the controls themselves: s2lean/s2_controls.sh with a kit made at the seat; here their record is read"],
              "s2rust": [CONFIG, "a record of the controls: s2rust/controls_gate_verus.py reads one, and nothing in this harness writes it; the kit at the seat is what stands for it", "gt_pass_verus.py over the drawn tasks"]}
 
 
 def pins(a):
-    """every file that HASHES.txt names has its bytes, and every file in the harness's own folder, arms/, s2lean/ and s2rust/ has a row (not the folders below them, nor the rows of three fields)"""
+    """every file that HASHES.txt names has its bytes, and every file in the harness's own folder, arms/, s2lean/ and s2rust/ has a row, one that begins the line as the launchers want it (not the folders below them, nor the rows of three fields)"""
     table = os.path.join(H, "HASHES.txt")
     if not os.path.isfile(table): return ["there is no HASHES.txt"]
-    rows = [l.split() for l in open(table, encoding="utf-8") if l.strip() and l[0] != "#"]; two = {}; bad = []
+    rows = [l.split() for l in open(table, encoding="utf-8") if l.strip() and l[0] not in "# \t"]; two = {}; bad = []
     for r in rows:
         if len(r) != 2: continue
         if r[0] in two: bad.append("%s has two rows" % r[0])
         two[r[0]] = r[1]
     for k, v in sorted(two.items()):
-        if k == "problem_statements.json" or not k.endswith(KINDS) or not re.fullmatch(r"[0-9a-f]{64}", v): continue
+        if k == "problem_statements.json" or not k.endswith(KINDS): continue
+        if not re.fullmatch(r"[0-9a-f]{64}", v): bad.append("%s: its value is no digest" % k); continue
         f = os.path.join(H, "settings.bench.json" if k == "settings.json" else k)
         if not os.path.isfile(f): bad.append("%s is not there" % k)
         elif hashlib.sha256(open(f, "rb").read()).hexdigest() != v: bad.append("%s differs" % k)
@@ -78,7 +80,7 @@ def steps(a):
              ("the agent's fence, by the pinned client; writes the receipt", py("selftest_agent_fence.py", a.client, "--receipt", os.path.join(a.bench, "state", "agent-fence.receipt")))]
     first.append(("the client is the pinned one", client))
     if a.regime == "s2lean":
-        return first + [("the agent's settings, in its config folder", settings)] + told + [("ground truth on the box is refused", sh("s2lean/selftest_gt_refusal.sh", H))] + fence + [
+        return first + [("the agent's settings, in its config folder", settings)] + told + [("the launcher refuses ground truth, on planted layouts", sh("s2lean/selftest_gt_refusal.sh", H))] + fence + [
             ("the controls' record is this checker's, stage %s" % s, py("s2lean/controls_gate.py", os.path.join(a.bench, "state", "s2-controls.json"), os.path.join(H, "s2lean"), "--stage", s)) for s in "ABC"], env
     return first + [("the toolchain is the pinned one", sh("s2rust/smoke_toolchain_verus.sh")),
         ("the agent's settings, in its config folder", py("s2rust/render_settings_verus.py", "--check", os.path.join(a.cfg, "settings.json"), "--bench", a.bench, "--cfg", a.cfg))] + told + [
@@ -109,7 +111,8 @@ def main():
     a.bench, a.cfg = os.path.abspath(a.bench), os.path.abspath(a.cfg)
     if a.place == "box" and not a.client: ap.error("box wants --client PATH, the pinned client's binary")
     if a.regime == "s2rust" and not a.views: ap.error("s2rust wants --views DIR")
-    for s in (signal.SIGTERM, signal.SIGHUP): signal.signal(s, lambda n, _: sys.exit(128 + n))      # as Ctrl-C: an exception, so that run() ends its step
+    for s in (signal.SIGTERM, signal.SIGHUP):
+        if signal.getsignal(s) != signal.SIG_IGN: signal.signal(s, lambda n, _: sys.exit(128 + n))      # as Ctrl-C: an exception, so that run() ends its step; what nohup has shut out stays out
     todo, env = steps(a); logs = a.logs or (None if a.plan else tempfile.mkdtemp(prefix="s2owed.")); n = len(todo)
     if logs: os.makedirs(logs, exist_ok=True)
     print("S2 OWED %s %s: %d steps, harness %s, run folder %s, config folder %s" % (a.regime, a.place, n, H, a.bench, a.cfg), flush=True)

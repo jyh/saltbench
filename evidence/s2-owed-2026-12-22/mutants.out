@@ -4,6 +4,10 @@ unplanted: green
   a file with no row passes                                                                  caught
   only the top folder is looked through                                                      caught
   the last of two rows wins                                                                  caught
+  a row whose value is no digest passes                                                      caught
+  a digest in capitals passes                                                                caught
+  a digest cut short is said to differ, not to be none                                       caught
+  a row may begin with a space                                                               caught
   no table is a crash                                                                        caught
   settings.json's row is looked for by its name                                              caught
   every kind of file needs a row                                                             caught
@@ -20,6 +24,7 @@ unplanted: green
   Ctrl-C leaves the step running                                                             caught
   TERM leaves the step running                                                               caught
   a lost terminal leaves the step running                                                    caught
+  nohup is undone                                                                            caught
   any client will do                                                                         caught
   no pinned version is a match                                                               caught
   no client is a crash                                                                       caught
@@ -36,9 +41,17 @@ unplanted: green
   S2-Rust with no views named                                                                caught
   it does not say what it does not ask                                                       caught
   the receipt goes to another place                                                          caught
+  a step keeps its name and runs something else: py("s2lean/screen.py")                      caught
+  a step keeps its name and runs something else: py("s2rust/selftest_check_verus.py", a.views) caught
+  a step keeps its name and runs something else: py("s2rust/selftest_fence_verus.py")        caught
+  a step keeps its name and runs something else: sh("s2rust/selftest_rt_verus.sh")           caught
+  a step keeps its name and runs something else: sh("s2lean/selftest_gt_refusal.sh")         caught
+  a step keeps its name and runs something else: py("s2rust/gt_leak_check.py", a.bench)      caught
+  a step keeps its name and runs something else: py("selftest_launch_fence.py")              caught
+  a step keeps its name and runs something else: "--stage", "A")                             caught
   a step is lost: the screen's own test                                                      caught
   a step is lost: the agent is told what the screen refuses                                  caught
-  a step is lost: ground truth on the box is refused                                         caught
+  a step is lost: the launcher refuses ground truth, on planted layouts                      caught
   a step is lost: the agent's settings, in its config folder                                 caught
   a step is lost: the kit of finished bodies (the controls)                                  caught
   a step is lost: the folders are there                                                      caught
@@ -58,4 +71,4 @@ unplanted: green
   a step is lost: the controls' record is this checker's, stage A                            caught
   a step is lost: the controls' record is this checker's, stage B                            caught
   a step is lost: the controls' record is this checker's, stage C                            caught
-59 of 59 caught
+72 of 72 caught
