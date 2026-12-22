@@ -1,0 +1,40 @@
+FIELD Besicovitch.SatelliteConfig c : {α : Type u_1} → [inst : MetricSpace α] → {N : ℕ} → {τ : ℝ} → Besicovitch.SatelliteConfig α N τ → Fin N.succ → α
+FIELD Besicovitch.SatelliteConfig r : {α : Type u_1} → [inst : MetricSpace α] → {N : ℕ} → {τ : ℝ} → Besicovitch.SatelliteConfig α N τ → Fin N.succ → ℝ
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig proc : Tactic.Backtrack.BacktrackConfig → List MVarId → List MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig suspend : Tactic.Backtrack.BacktrackConfig → MVarId → MetaM Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig discharge : Tactic.Backtrack.BacktrackConfig → MVarId → MetaM (Option (List MVarId))
+FIELD Mathlib.ProxyType.ProxyEquivConfig mkCtorProxyType : Mathlib.ProxyType.ProxyEquivConfig → List (Expr × Name) → TermElabM (Expr × Term)
+FIELD Mathlib.ProxyType.ProxyEquivConfig mkProxyType : Mathlib.ProxyType.ProxyEquivConfig → Array (Name × Expr × Term) → TermElabM (Expr × Array Term × TSyntax `tactic)
+FIELD Mathlib.TacticAnalysis.Config run : Mathlib.TacticAnalysis.Config → Array Mathlib.TacticAnalysis.TacticNode → CommandElabM Unit
+FIELD Mathlib.TacticAnalysis.ComplexConfig trigger : (self : Mathlib.TacticAnalysis.ComplexConfig) →
+  Option self.ctx → Syntax → Mathlib.TacticAnalysis.TriggerCondition self.ctx
+FIELD Mathlib.TacticAnalysis.ComplexConfig test : (self : Mathlib.TacticAnalysis.ComplexConfig) → ContextInfo → TacticInfo → self.ctx → MVarId → CommandElabM self.out
+FIELD Mathlib.TacticAnalysis.ComplexConfig tell : (self : Mathlib.TacticAnalysis.ComplexConfig) →
+  Syntax → List MVarId → ℕ → self.out → ℕ → CommandElabM (Option MessageData)
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig proc : Tactic.Backtrack.BacktrackConfig → List MVarId → List MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig suspend : Tactic.Backtrack.BacktrackConfig → MVarId → MetaM Bool
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig discharge : Tactic.Backtrack.BacktrackConfig → MVarId → MetaM (Option (List MVarId))
+FIELD Lean.LibrarySuggestions.Config filter : LibrarySuggestions.Config → Name → MetaM Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig proc : Tactic.Backtrack.BacktrackConfig → List MVarId → List MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig suspend : Tactic.Backtrack.BacktrackConfig → MVarId → MetaM Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig discharge : Tactic.Backtrack.BacktrackConfig → MVarId → MetaM (Option (List MVarId))
+FIELD Mathlib.Tactic.Linarith.LinarithConfig discharger : Mathlib.Tactic.Linarith.LinarithConfig → Tactic.TacticM Unit
+FIELD Configuration.ProjectivePlane eq_or_eq : ∀ {P : Type u_1} {L : Type u_2} {inst : Membership P L} [self : Configuration.Nondegenerate P L] {p₁ p₂ : P}
+  {l₁ l₂ : L}, p₁ ∈ l₁ → p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.ProjectivePlane mkPoint : {P : Type u_1} →
+  {L : Type u_2} → {inst : Membership P L} → [self : Configuration.HasPoints P L] → {l₁ l₂ : L} → l₁ ≠ l₂ → P
+FIELD Configuration.ProjectivePlane mkLine : {P : Type u_1} →
+  {L : Type u_2} → {inst : Membership P L} → [self : Configuration.ProjectivePlane P L] → {p₁ p₂ : P} → p₁ ≠ p₂ → L
+FIELD Configuration.HasPoints eq_or_eq : ∀ {P : Type u_1} {L : Type u_2} {inst : Membership P L} [self : Configuration.Nondegenerate P L] {p₁ p₂ : P}
+  {l₁ l₂ : L}, p₁ ∈ l₁ → p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.HasPoints mkPoint : {P : Type u_1} →
+  {L : Type u_2} → {inst : Membership P L} → [self : Configuration.HasPoints P L] → {l₁ l₂ : L} → l₁ ≠ l₂ → P
+FIELD Lean.MonadOptions getOptions : {m : Type → Type} → [self : MonadOptions m] → m Options
+FIELD Configuration.Nondegenerate eq_or_eq : ∀ {P : Type u_1} {L : Type u_2} {inst : Membership P L} [self : Configuration.Nondegenerate P L] {p₁ p₂ : P}
+  {l₁ l₂ : L}, p₁ ∈ l₁ → p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Lean.MonadWithOptions withOptions : {m : Type → Type} → [self : MonadWithOptions m] → {α : Type} → (Options → Options) → m α → m α
+FIELD Configuration.HasLines eq_or_eq : ∀ {P : Type u_1} {L : Type u_2} {inst : Membership P L} [self : Configuration.Nondegenerate P L] {p₁ p₂ : P}
+  {l₁ l₂ : L}, p₁ ∈ l₁ → p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.HasLines mkLine : {P : Type u_1} →
+  {L : Type u_2} → {inst : Membership P L} → [self : Configuration.HasLines P L] → {p₁ p₂ : P} → p₁ ≠ p₂ → L
+STRUCTURES 94

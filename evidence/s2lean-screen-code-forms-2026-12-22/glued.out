@@ -10,6 +10,8 @@ a number with an exponent, then #eval          Lean RUNS it  old screen ADMITS  
 a number with an exponent, then axiom          Lean RUNS it  old screen ADMITS                   new screen ['axiom@1']
 a number and a point, then #eval               Lean RUNS it  old screen ADMITS                   new screen ['#eval@1']
 a number and a point, then axiom               Lean RUNS it  old screen ADMITS                   new screen ['axiom@1']
+a number, a point and an exponent, then #eval  Lean RUNS it  old screen ADMITS                   new screen ['#eval@1']
+a number, a point and an exponent, then axiom  Lean RUNS it  old screen ADMITS                   new screen ['axiom@1']
 a bit vector, then #eval                       Lean RUNS it  old screen ADMITS                   new screen ['#eval@1']
 a bit vector, then axiom                       Lean RUNS it  old screen ADMITS                   new screen ['axiom@1']
 a character, then #eval                        Lean RUNS it  old screen ADMITS                   new screen ['#eval@1']
@@ -47,4 +49,4 @@ a word after a point (a name)                  Lean does not old screen ADMITS  
 prefix with no precedence (a syntax error)     Lean does not old screen ['prefix@1']             new screen ADMITS
 prefix with one                                Lean RUNS it  old screen ['prefix@1']             new screen ['prefix@1']
 open, a comment, Lean                          Lean RUNS it  old screen ADMITS                   new screen ['open@1']
-forms 49 · that run 43 · of these the old screen admits 35, the new one 0
+forms 51 · that run 45 · of these the old screen admits 37, the new one 0

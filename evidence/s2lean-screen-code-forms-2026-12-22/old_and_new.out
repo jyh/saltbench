@@ -15,10 +15,10 @@ p08_attr_norm_num.lean       before ['IO@3']     after ['@[norm_num]@2', 'Mathli
 p09_attr_positivity.lean     before ADMITS       after ['@[positivity]@2', 'Mathlib.Meta@2', 'PositivityExt@2']
 p10_attr_tactic.lean         before ['IO@2']     after ['tactic@1', 'Lean.Parser@1', 'Lean.Elab@1', 'IO@2', 'Lean.Elab@3']
 p11_attr_aesop_tactic.lean   before ['IO@2']     after ['@[aesop]@1', 'tactic@1', 'Lean.Elab@1', 'TacticM@1', 'IO@2']
-p12_aesop_clause.lean        before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2', 'tactic@4']
+p12_aesop_clause.lean        before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2', '(add@4', 'tactic@4']
 p13_unexpander.lean          before ADMITS       after ['@[app_unexpander]@2', 'Lean.PrettyPrinter@2', 'Unexpander@2']
 p14_aesop_no_tactic_word.lean before ['IO@2']     after ['@[aesop]@1', 'Lean.Elab@1', 'TacticM@1', 'IO@2']
-p15_aesop_clause_no_word.lean before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2']
+p15_aesop_clause_no_word.lean before ['IO@2']     after ['Lean.Elab@1', 'TacticM@1', 'IO@2', '(add@4']
 p16_interpolated_string.lean before ADMITS       after ['by_elab@1', 'IO@1']
 p17_guillemet_hides_attr.lean before ['IO@4']     after ['«@2', '@[unread]@3', '«@3', 'Mathlib.Meta@3', 'NormNumExt@3', 'IO@4']
 p18_guard.lean               before ADMITS       after ['#guard@1']
@@ -30,15 +30,38 @@ p23_char_literals_of_guillemets.lean before ['#eval@2', 'IO@2'] after ['«@1', '
 p24_char_literal_of_a_quote.lean before ADMITS       after ['run_meta@2']
 p25_raw_string_after_a_bracket.lean before ADMITS       after ['run_meta@2']
 p26_raw_string_after_a_bang.lean before ADMITS       after ['run_meta@2']
-p27_guillemets_after_a_brace.lean before ADMITS       after ['«@2', '«@3', 'MetaM@3', 'run_meta@4']
+p27_guillemets_after_a_brace.lean before ADMITS       after ['open Lean@2', '«@2', '«@3', 'MetaM@3', 'run_meta@4']
 p28_attr_in_to_additive_unexpander.lean before ADMITS       after ['@[to_additive]@2', 'Lean.PrettyPrinter@2', 'Unexpander@2']
 p29_attr_in_to_additive_norm_num.lean before ['IO@3']     after ['@[to_additive]@2', 'Mathlib.Meta@2', 'NormNumExt@2', 'IO@3']
 p30_attr_in_to_additive_delab.lean before ADMITS       after ['@[to_additive]@2', 'Lean.PrettyPrinter@2']
 p31_aesop_single_rule_tac.lean before ADMITS       after ['@[aesop]@1', 'Aesop.SingleRuleTac@1', 'RuleTac@1']
 p32_aesop_type_spelled_out.lean before ADMITS       after ['@[aesop]@1', 'Aesop.RuleTacInput@1', 'RuleTac@1', 'Aesop.BaseM@1', 'Aesop.RuleTacOutput@1', 'RuleTac@1']
 p33_namespace_lean.lean      before ADMITS       after ['namespace Lean@1', 'MetaM@2', '@[aesop]@4']
-p34_simps_attrs.lean         before ADMITS       after ['namespace Lean@1', '@[simps]@4']
+p34_simps_attrs.lean         before ADMITS       after ['namespace Lean@1', '@[simps]@4', 'config@4']
+p35_linarith_discharger.lean before ADMITS       after ['config@2']
+p36_linarith_reads_the_disk.lean before ADMITS       after ['config@2']
+p37_linarith_config_by_position.lean before ADMITS       after ['config@2']
+p38_solve_by_elim_config.lean before ADMITS       after ['config@2', 'proc@2']
+p39_solve_by_elim_option.lean before ADMITS       after ['suspend@2']
+p40_solve_by_elim_record.lean before ADMITS       after ['toBacktrackConfig@2']
+p41_binder_predicate.lean    before ADMITS       after ['binder_predicate@1']
+p42_library_suggestions.lean before ADMITS       after ['set_library_suggestions@1']
+p43_add_aesop_rules.lean     before ADMITS       after ['Mathlib.Tactic@1', 'add_aesop_rules@2']
+p44_aesop_type_not_written.lean before ADMITS       after ['Mathlib.Tactic@1', '(add@2']
+p45_aesop_comment_before_add.lean before ADMITS       after ['Mathlib.Tactic@1', '(add@2']
+p46_namespace_with_a_point.lean before ADMITS       after ['namespace Lean@1', 'TacticM@2', '(add@4']
+p47_with_weak_namespace.lean before ADMITS       after ['with_weak_namespace@1', 'TacticM@1', '(add@2']
+p48_eval_term.lean           before ADMITS       after ['eval%@1']
+p49_html.lean                before ADMITS       after ['#html@1']
+p50_sample.lean              before ADMITS       after ['#sample@1']
+p51_library_suggestions_tactic.lean before ADMITS       after ['set_library_suggestions@1']
 p80_native_decide.lean       before ADMITS       after ADMITS
 p81_plausible.lean           before ADMITS       after ADMITS
-p82_config_term.lean         before ADMITS       after ADMITS
+p82_config_term.lean         before ADMITS       after ['config@1']
+p83_option_value.lean        before ADMITS       after ADMITS
+p84_trace.lean               before ADMITS       after ADMITS
+p85_widget.lean              before ADMITS       after ADMITS
+p86_test_extern.lean         before ADMITS       after ADMITS
+p87_lrat_proof.lean          before ADMITS       after ADMITS
 p90_control_simp.lean        before ADMITS       after ADMITS
+p91_control_config.lean      before ADMITS       after ADMITS

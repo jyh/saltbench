@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import screen_be
 A = "axiom bad : False\n"; T = "theorem t : False := bad\n#print axioms t\n"
 L1 = "def l : List Nat := [1]\n"; P = "def p : Nat × Nat := (1, 2)\n"; H = "theorem h' : True := trivial\n"
 BEFORE = [("a number", "def n : Nat := 5"), ("a number with _", "def n := 1_000"), ("a binary number", "def n := 0b1"), ("a hex number", "def n := 0x1F"), ("a number with an exponent", "def n : Float := 1e3"),
-          ("a number and a point", "def n : Float := 1."), ("a bit vector", "def n := 5#8"), ("a character", "def c : Char := 'a'"), ("an escaped character", "def c := '\\n'"), ("a character by its code", "def c := '\\x41'"),
+          ("a number and a point", "def n : Float := 1."), ("a number, a point and an exponent", "def n : Float := 1.e5"), ("a bit vector", "def n := 5#8"), ("a character", "def c : Char := 'a'"), ("an escaped character", "def c := '\\n'"), ("a character by its code", "def c := '\\x41'"),
           ("a string", 'def s := "x"'), ("a name", "def g := 1\ndef u := g"), ("a name that ends in a prime", H + "theorem k : True := h'"), ("a name in guillemets", "def «w» := 1\ndef v := «w»"),
           ("a name and a field", P + "def q := p.fst"), ("a projection", P + "def q := p.1"), ("brackets and !", L1 + "def b := l[0]!"), ("brackets and ?", L1 + "def b := l[0]?"),
           ("..", "def f (a : Nat := 1) (b : Nat := 2) := a + b\ndef y := f .."), ("a closing bracket", L1.strip())]
