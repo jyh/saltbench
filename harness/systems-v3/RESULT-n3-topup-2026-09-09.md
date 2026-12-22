@@ -317,3 +317,52 @@ magnitude was already below the registered resolvable floor and reported as such
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 3 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚖️ ADDENDUM — 2026-12-22: WHAT AMENDMENT 26 SAYS, AND WHERE IT IS. APPENDED; everything above is unchanged.
+*bench.* This file cites AMENDMENT 26 in §1, §4 and §6, and a reader finds no such file here. It stands in the harness's private tree, committed there on 2026-09-09 at 08:48:38 PDT. Its
+sha256 is `e613a4885ba6ff9aeaf835ece34e2c77ca09aeebae3dec779ddc0202399dd356` (9,791 bytes). The launcher wrote that digest beside the three cells at 08:59:00, and the first commit that a subject made in any of them is from 09:00:35.
+**Nobody outside can check that order:** the commit and the digest are our own records, and this note is written three months later. The file itself stays private, because it names the accounts of the run.
+Its parts that this file relies on follow, copied by a script from that commit.
+
+From its §3, the harness (§1 above cites it):
+> * **Harness: the `6b6fc12` export**, not matrix #1's own `eee8d83`. Driven before choosing: the same
+>   `--arm plain --budgets pricing` cell built from both exports **with the nonce pinned** has a
+>   byte-identical subject-facing tree (`4735bd20…` over `git ls-files` in `repo/`, both), and
+>   `git diff eee8d83 6b6fc12 -- tasks/systems-v3` is empty. `6b6fc12` additionally writes a build-time
+>   provenance receipt, which matrix #1 lacks.
+
+Its §4, §5 and §8, whole (§4 and §6 above cite the last two):
+> ## §4 — THE DECLARED SET IS AMENDED
+> `score_matrix1.py` **reads a declared set and never a glob** — by design, because a glob silently
+> pooled matrix #1 with stage 1 and with the pricing set. Cells in a fresh root are therefore invisible
+> to it. This amendment declares `~/cells-n3-topup` into matrix #1's set, exactly as §12 declared the
+> three smoke cells. **Until the scorer's declared set is edited to match this section, these cells
+> score nowhere** — running them without that edit spends money for no datum.
+>
+> ## §5 — WHAT THIS CANNOT CHANGE, COMPUTED IN ADVANCE
+> A fourth value moves a median only between two extremes (the new cell arbitrarily cheap, or
+> arbitrarily expensive). Computed 2026-09-09 from the scorer's own printed cells, **before the cells
+> ran**:
+>
+>     problem    premium now (n=3)    premium range at n=4    can it reach 1?
+>     FreeList   2.7306x              2.0242x .. 2.8070x      NO
+>     LRU        1.4465x              1.2826x .. 1.5537x      NO
+>     Paxos      2.6514x              2.4306x .. 3.1786x      NO
+>
+> ⇒ **NO OUTCOME OF THIS TOP-UP CAN CHANGE THE PRIMARY READING.** The sign test stays 5 of 5,
+> p = 0.0312, whatever the three cells cost. FreeList's worst case (2.0242×) also stays above the
+> registered 2.0072× floor, by a margin of +0.0170 — thin, and stated here so it is not discovered
+> later as a surprise.
+> ⛔ **AND THE CONVERSE, WHICH IS THE HONEST HALF: because it cannot change the verdict, it cannot
+> confirm it either.** This adds precision, not independent replication. Nobody may describe these
+> three cells as corroborating matrix #1.
+>
+> ## §8 — DECLARED HETEROGENEITY, BECAUSE IT IS REAL
+> * Three of twelve conditions will sit at n = 4 while nine sit at n = 3. At n = 4 `statistics.median`
+>   averages the two middle values; at n = 3 it takes the middle one. **The estimator's behaviour
+>   therefore differs between the topped-up conditions and the rest**, and that is declared here rather
+>   than left to be noticed.
+> * **Realised concurrency.** The launcher uses matrix #1's own `-ge 4` gate, but a three-cell queue
+>   realises **3-wide**, not 4. Matrix #1's RESULT file records contention as a confound (stage 1 was
+>   ~1-wide against matrix #1's 4-wide), so this is named, not claimed away. 3-wide is also exactly what
+>   the §12 smoke cells ran at — all three started `2026-09-08T16:28:37Z`.
