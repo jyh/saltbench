@@ -1,6 +1,6 @@
 # RESULT — MATRIX #1 (opus). ⛔ DRAFTED BEFORE THE DECIDING CELL LANDED, WITH **BOTH** CONCLUSIONS WRITTEN.
 # Every number names the file it came from. Nothing here is retyped from a message.
-
+### ⛔⛔ BEFORE THE COST RESULT, 2026-12-22: by the correctness measure that was registered for the post-hoc pass, the count of cells that pass the withheld suite, `plain` is ahead of `salt-diet` on three of five problems under reading A and on two under reading B, and `salt-diet` on none (one-sided p = 0.125 and 0.25): no verdict. Source: the addendum of `RESULT-posthoc-correctness-2026-09-09.md`; it stands here because section 5(b) of that pass's pre-specification puts it ahead of the cost.
 ## ⛔⛔ READ THIS FIRST: WHY THIS FILE CONTAINS TWO HEADLINES
 
 At the moment of writing, 4 of 5 problems have premiums and **all four are above 1**
@@ -153,7 +153,7 @@ edge, on my own claim, hours after making it.
 > withheld suites. **Zero model tokens, 43 cells, 246 seconds.**
 > ```
 >   PASS 35 · FAIL 1 · CAP-COST 3 · FAILED-BOOT 4        of 36 LANDED cells, 35 pass
->   four of five problems TIE at 100% on both bare arms  ⇒ the instrument did not separate them
+>   four of five problems TIE at 100% on both bare arms  ⇒ the instrument did not separate them   [2026-12-22: these are pass RATES. The registered COUNT is not equal on three problems (reading A) or two (B): see the addendum of the reading named below]
 >   all six +stmt cells PASS 8/8, both arms
 > ```
 > **Full per-cell verdicts:** `RESULT-posthoc-correctness-verdicts-2026-09-09.tsv`. **The reading:**
@@ -166,7 +166,7 @@ edge, on my own claim, hours after making it.
 > cells are `salt-diet`, none is `plain`, so the correctness column scores **18 plain against 12 salt**.
 > The dropped salt cells are the ones that ran long enough to hit a cap — **the hard ones** — so **salt's
 > pass rate is biased UP by construction.** ⇒ ***THE ARM THAT COSTS MORE IS SYSTEMATICALLY LESS LIKELY TO
-> BE ASKED THE CORRECTNESS QUESTION.***
+> BE ASKED THE CORRECTNESS QUESTION.*** [2026-12-22: "biased UP" is wrong on this run, where all three capped cells pass; see the addendum of the reading]
 > 📌 **A PASS IS STILL NOT "CORRECT"** — it is *the withheld suite did not fail it*, and that suite's
 > 44/44 is a **ceiling, not a strength**. **No sentence joins the premium to correctness with "and
 > therefore".**
