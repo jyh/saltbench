@@ -790,6 +790,13 @@ git --git-dir="$REMOTE" update-ref refs/heads/main "$(git -C "$W" rev-parse main
 [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAIN23G" ] || bad "ARM 23g fixture: the tracking ref is not stale"
 run_push 1 red-23g-rewound origin main
 expect_out red-23g-rewound "residue23e.txt"
+# ARM 23o -- the same stale clone fast-forwards ANOTHER branch onto the removed commit (a first reader of x86lean #290): "public already" was this
+#   clone's stale copy speaking, so the exit of 23e asks origin first, and where the two differ the push is read.
+note "ARM 23o the same clone fast-forwards another branch onto it      expect 1"
+TIP23O=$(remote_tip ff23)
+run_push 1 red-23o-stale-ff origin main:refs/heads/ff23
+expect_out red-23o-stale-ff "residue23e.txt"
+[ "$(remote_tip ff23)" = "$TIP23O" ] || bad "red-23o-stale-ff: THE PURGED COMMIT IS BACK ON THE REMOTE"
 git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
 # ARM 23j to 23n (a first reader of #553). A purge does not take the branch back, it REWRITES it: the remote's tip is then no ancestor of this
 #   clone's main, and the push went the other way through the hook, where a stale refs/remotes/origin/main made the leak read as public (23j).
