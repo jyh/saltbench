@@ -1022,6 +1022,18 @@ note "ARM 26c a remote this clone holds no refs for                   expect 0"
 git init -q --bare "$SBX/third.git"
 run_push 0 green-26c-third "$SBX/third.git" b26b
 expect_out green-26c-third "judged by origin's refs"
+# ARM 26d -- a tag re-annotated on a commit that only that REMOTE holds, under this very ref: the receipt named origin, which has never had it
+#   (a first reader of #541). Nothing new goes out, so the push is let through, and the receipt says which remote holds the commit.
+note "ARM 26d a tag re-annotated on a commit the second remote holds   expect 0"
+git -C "$W" checkout -q -b b26d "$GOOD"
+commit_file clean26d.txt "nothing wrong with this line" "b26d: a clean commit for the second remote"
+git -C "$W" tag -a tag-26d -m "a clean message" HEAD
+run_push 0 green-26d-first second refs/tags/tag-26d
+git -C "$W" tag -f -a tag-26d -m "a clean message, again" HEAD >/dev/null
+run_push 0 green-26d-again -f second refs/tags/tag-26d
+expect_out green-26d-again "present target on the remote pushed to"
+expect_no_out green-26d-again "on origin (public)"
+git -C "$W" checkout -q main
 git -C "$W" checkout -q main
 git -C "$W" remote remove second
 git -C "$W" remote remove old
