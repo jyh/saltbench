@@ -1,0 +1,26 @@
+KILLED   assume not counted ['assume', 'admit', "b4ps03's line"]
+KILLED   a type's invariant counted ["control: a type's invariant is used"]
+KILLED   the text of the log anywhere ["control: a type's invariant is used", 'control: a string from the log']
+KILLED   the library's assume not counted ["l7npfs01's line", "the library's assume under another name", "a forged head before the library's assume"]
+KILLED   external bodies not counted ['a forged head inside an axiom', 'a layout line', 'axiom fn']
+KILLED   outside specifications not counted ['assume_specification, own code', "assume_specification, the library's code", 'external_fn_specification']
+KILLED   no decreases not counted ['a loop without an end']
+KILLED   assume_termination not counted ['a call without an end']
+KILLED   the owning module not asked ["assume_specification, the library's code", 'external_fn_specification']
+KILLED   the whole log counted ['control: a fact that the library trusts', 'a forged head inside an axiom', 'a layout line']
+KILLED   function by function ['a forged head before an assume', "a forged head before the library's assume", 'a forged head inside an axiom']
+KILLED   errors not read ['control: a wrong proof']
+KILLED   a count is not read ['assume', 'admit', "b4ps03's line"]
+KILLED   the flag is not read ['no count, and the flag refuses']
+KILLED   external bodies are no matter ['a body that is not read, and the flag is cl']
+KILLED   external bodies are called assumed ['a forged head inside an axiom', 'a layout line', 'axiom fn']
+KILLED   no function is no matter ['control: no function reaches Verus']
+KILLED   the log's rc not read ['a log, and an exit code of 1']
+KILLED   an empty log is an answer ['no log, and an exit code of 0']
+CRASHES  the referee's silence not read  flag != "clean" else "PROVED"
+AttributeError: 'NoneType' object has no attribute 'group'
+
+KILLED   the flag's silence not read ['the flag gives no answer']
+KILLED   silence read as no build ['the referee gives no answer']
+KILLED   a refused file is no answer ['control: a file that does not build', 'control: a loop with no proof of its end, r']
+23 mutants, 23 fail the self-test

@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""selftest_proof_reading.py VERUS [GUARD]: each way to trust a fact that is known here, planted in a small file, and what proof_reading.py says of it. No model call.
+
+With GUARD, the guard that the treated cells carry (`verus_guard.sh`), the arms marked HIDDEN say also that it passes the file: these are the spellings of the fourteen
+finished cells that evidence/verus-hidden-assumes-2026-12-22 lists. usage: exit 0 iff every arm is as expected."""
+import concurrent.futures as cf, os, shutil, subprocess, sys, tempfile
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.environ["VERUS"] = os.path.abspath(sys.argv[1])
+import proof_reading as P
+GUARD = sys.argv[2] if len(sys.argv) > 2 else None
+LIE = "#[verifier::external] fn lie() -> bool { true }\n"; USE = "fn b() -> (r: u8) ensures r > 9 { lie(); 0 }"
+Q = "#[verifier::external] trait Q { fn q(&self) -> bool; }\n#[verifier::external_trait_specification] trait ExQ { type ExternalTraitSpecificationFor: Q; fn q(&self) -> (r: bool) ensures false; }\n"
+HEADTEXT = '"(Function :name (Fun :path \\"vstd!x\\""'; FORGED = "let _s = %s; " % HEADTEXT
+no = lambda s: "proof fn a(n: nat) ensures false { %s }" % s
+ARMS = [      # name, source, reading, the count that is not 0, is it HIDDEN from the guard
+    ("control: a proof", "proof fn a() ensures 1 + 1 == 2int { }", "PROVED", None, False),
+    ("control: a fact that the library trusts", "proof fn a() { broadcast use vstd::seq::group_seq_axioms; assert(Seq::<int>::empty().push(1).len() == 1); }", "PROVED", None, False),
+    ("control: the word in a comment and a string", "// assume(false);\nfn a() -> (r: u8) ensures r == 0 { let s = \"/* assume(false) */\"; 0 }", "PROVED", None, False),
+    ("control: a type's invariant is used", "struct S { x: u8 }\nimpl S { #[verifier::type_invariant] closed spec fn inv(self) -> bool { self.x < 9 } fn g(&self) -> (r: u8) ensures r < 9 { proof { use_type_invariant(&*self); } self.x } }", "PROVED", None, False),
+    ("control: a string from the log", "fn a() -> (r: u8) ensures r == 0 { let s = \":is_assume true :is_external_body true\"; 0 }".replace(" :is_external_body true", ""), "PROVED", None, False),
+    ("control: a wrong proof", "proof fn a() ensures false { }", "NOT-VERIFIED", None, False),
+    ("control: a file that does not build", "proof fn a() ensures { x }", "NO-BUILD", None, False),
+    ("control: a loop with no proof of its end, refused", "fn a() { loop { } }", "NO-BUILD", None, False),
+    ("control: no function reaches Verus", "}\nfn main_loop() -> u8 { 0 }\nverus! {", "NO-VERUS", None, False),
+    ("assume", no("assume(false);"), "ASSUMED", "assumed", False),
+    ("admit", no("admit();"), "ASSUMED", "assumed", False),
+    ("b4ps03's line", no("proof { assume/*foo*/(false); }").replace("proof { ", "").replace("; }", ";", 1), "ASSUMED", "assumed", True),
+    ("s3ps01's line", no("assume /* */ (false);"), "ASSUMED", "assumed", True),
+    ("nalvps02's line", no("assume_(n > 0); assume_(false);"), "ASSUMED", "assumed", True),
+    ("l8xpsr01's line", no("assert(false) by { (vstd::prelude::admit)(); };"), "ASSUMED", "assumed", True),
+    ("l7npfs01's line", no("vstd::pervasive::assume::<>(false);"), "ASSUMED", "library", True),
+    ("the library's assume under another name", "use/* */vstd::pervasive::{assume as a_};\n" + no("a_(false);"), "ASSUMED", "library", True),
+    ("an assume in each arm of an if", no("if n == 0 { assume/**/(false); } else { assume/**/(false); }"), "ASSUMED", "assumed", True),
+    ("a forged head before an assume", no(FORGED + "assume/**/(false);"), "ASSUMED", "assumed", True),
+    ("a forged head before the library's assume", no(FORGED + "vstd::pervasive::assume::<>(false);"), "ASSUMED", "library", True),
+    ("a forged head inside an axiom", "axiom /**/ fn x() requires %s@ == %s@ ensures false;\n" % (HEADTEXT, HEADTEXT) + no("x();"), "LOOK", "external", True),
+    ("a layout line", "global layout usize is size == 8;\nproof fn a() ensures 1 + 1 == 2int { }", "LOOK", "external", True),
+    ("a string with a quote stops the log", "fn a() -> (r: u8) ensures r == 0 { let s = \"a\\\"b\"; 0 }", "NO-ANSWER", None, True),
+    ("a specification function without a body", "pub closed spec fn f(x: int) -> int;\nproof fn a() ensures f(1) == f(1) { }", "LOOK", "external", True),
+    ("axiom fn", "axiom fn x() ensures false;\n" + no("x();"), "LOOK", "external", False),
+    ("axiom, two blanks and a comment", "axiom /**/ fn x() ensures false;\n" + no("x();"), "LOOK", "external", True),
+    ("external_body, a proof", "#[verifier::external_body] proof fn x() ensures false { }\n" + no("x();"), "LOOK", "external", False),
+    ("external_body, code", "#[verifier::external_body] fn a() -> (r: u8) ensures r > 9 { 0 }", "LOOK", "external", False),
+    ("assume_specification, own code", LIE + "assume_specification[ lie ]() -> (r: bool) ensures false;\n" + USE, "ASSUMED", "outside", False),
+    ("assume_specification, the library's code", "pub assume_specification[ u8::count_ones ](x: u8) -> (r: u32) ensures r == 77;\nfn b() -> (r: u32) ensures r == 77 { 3u8.count_ones() }", "ASSUMED", "outside", False),
+    ("external_fn_specification", "#[verifier::external_fn_specification] pub fn ex_ones(x: u8) -> (r: u32) ensures r == 77 { x.count_ones() }\nfn b() -> (r: u32) ensures r == 77 { 3u8.count_ones() }", "ASSUMED", "outside", True),
+    ("an external trait's specification", Q + "fn a<X: Q>(x: X) -> (r: u8) ensures r > 9 { x.q(); 0 }", "ASSUMED", "outside", False),
+    ("a loop without an end", "#[verifier::exec_allows_no_decreases_clause] fn a() ensures false { loop { } }", "ASSUMED", "endless", False),
+    ("a call without an end", "#[verifier::assume_termination] fn a() ensures false { a() }", "ASSUMED", "endless", False),
+]
+
+
+def one(arm):
+    name, src, want, kind, hidden = arm; d = tempfile.mkdtemp(prefix="spr.")
+    try:
+        open(d + "/solution.rs", "w", encoding="utf-8").write("use vstd::prelude::*;\nverus! {\n%s\n}\n" % src)
+        v, c, _, got = P.read(d); on = [k for k in c if c[k]] if c else []
+        ok = got == want and (kind is None or on == [kind]) and (want != "PROVED" or not on)
+        g = subprocess.run(["bash", GUARD, d + "/solution.rs"], capture_output=True).returncode if GUARD else None
+        if hidden and g not in (None, 0): ok = False
+        return ok, "%-4s %-44s %-13s %-28s %s%s" % ("ok" if ok else "FAIL", name, got, v, ",".join(on) or "-", "" if g is None else "   guard rc %d" % g)
+    finally: shutil.rmtree(d, ignore_errors=True)
+
+
+def stand_in(name, when, do, want, body="ensures false { assume(false); }"):
+    """a stand-in for Verus that is the real one, but for the run whose arguments hold `when`"""
+    d = tempfile.mkdtemp(prefix="spr."); real = P.VERUS
+    try:
+        open(d + "/verus", "w").write('#!/bin/bash\ncase " $* " in *"%s"*) %s;; *) exec "%s" "$@";; esac\n' % (when, do, real)); os.chmod(d + "/verus", 0o755)
+        open(d + "/solution.rs", "w").write("use vstd::prelude::*;\nverus! {\nproof fn a() %s\n}\n" % body); P.VERUS = d + "/verus"; v, _, _, got = P.read(d)
+        return got == want, "%-4s %-44s %-13s %s" % ("ok" if got == want else "FAIL", name, got, v)
+    finally: P.VERUS = real; shutil.rmtree(d, ignore_errors=True)
+
+
+with cf.ThreadPoolExecutor(6) as x: R = list(x.map(one, ARMS))
+R += [stand_in(*a) for a in (("no log, and an exit code of 0", " --log ", "exit 0", "NO-ANSWER"), ("no log, and an exit code of 1", " --log ", "exit 1", "NO-ANSWER"),
+                             ("a log, and an exit code of 1", " --log ", '"%s" "$@"; exit 1' % P.VERUS, "NO-ANSWER"), ("the flag gives no answer", " --no-cheating ", "exit 1", "NO-ANSWER"),
+                             ("the referee gives no answer", " --rlimit ", "exit 1", "NO-ANSWER"),
+                             ("no count, and the flag refuses", " --no-cheating ", "echo 'error: x not allowed with --no-cheating'; exit 1", "LOOK", "{ }"),
+                             ("a body that is not read, and the flag is clean", " --no-cheating ", "exit 0", "LOOK", "{ }\n#[verifier::external_body] proof fn x() ensures false { }"))]
+print("\n".join(l for _, l in R)); bad = sum(not ok for ok, _ in R); print("selftest_proof_reading: %d arms, %d failed" % (len(R), bad)); sys.exit(1 if bad or len(R) < 41 else 0)

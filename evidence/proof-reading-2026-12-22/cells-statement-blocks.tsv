@@ -1,0 +1,99 @@
+model	problem	field	extras	root	cell	sha256_16	verus	assumed	library	external	outside	endless	flag	guard	reading
+claude	Luby	greenfield	T:USED	cells-clb-to-luby-saltdiet	clbvys01	05945740b9f61873	125 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Luby	greenfield	T:USED	cells-clb-to-luby-saltdiet	clbvys02	071bf76fb096207f	140 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Luby	greenfield	T:USED	cells-clb-to-luby-saltdiet	clbvys03	82ddfb061bacb3a6	133 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	AES	greenfield	T:USED	cells-clb-to-aes-saltdiet	clbvas01	dd2cf28ecef99b3f	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	AES	greenfield	T:USED	cells-clb-to-aes-saltdiet	clbvas02	9181a79f1b63adb1	81 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	AES	greenfield	T:USED	cells-clb-to-aes-saltdiet	clbvas03	c2bf4417fd202a6c	110 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Liveness	greenfield	T:USED	cells-clb-to-liveness-saltdiet	clbvvs01	a1a81e4f5a1d1701	116 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Liveness	greenfield	T:USED	cells-clb-to-liveness-saltdiet	clbvvs02	e64d061f5b1aa2fa	126 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Liveness	greenfield	T:USED	cells-clb-to-liveness-saltdiet	clbvvs03	5c818d18f25c10de	130 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	MaxFlow	greenfield	T:USED	cells-clb-to-maxflow-saltdiet	clbvxs01	302c057827b75f14	87 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	MaxFlow	greenfield	T:USED	cells-clb-to-maxflow-saltdiet	clbvxs02	077b7e6b21c80288	85 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	MaxFlow	greenfield	T:USED	cells-clb-to-maxflow-saltdiet	clbvxs03	4e4f3d3329760f6e	97 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	BinomialHeap	greenfield	T:USED	cells-clb-to-binomialheap-saltdiet	clbvhs01	219d290ef0191bad	88 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	BinomialHeap	greenfield	T:USED	cells-clb-to-binomialheap-saltdiet	clbvhs02	d1c2a22a85e98081	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	BinomialHeap	greenfield	T:USED	cells-clb-to-binomialheap-saltdiet	clbvhs03	43199139e077983a	82 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	LinearScan	greenfield	T:USED	cells-clb-to-linearscan-saltdiet	clbvrs01	26e21ecbae303f3f	163 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	LinearScan	greenfield	T:USED	cells-clb-to-linearscan-saltdiet	clbvrs02	6da5beeaf2544509	96 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	LinearScan	greenfield	T:USED	cells-clb-to-linearscan-saltdiet	clbvrs03	e24368ef6874b76c	173 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Luby	greenfield	T:USED	cells-clb-ts-luby-saltdiet	clbrys01	1cfa798f068e8d89	144 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Luby	greenfield	T:USED	cells-clb-ts-luby-saltdiet	clbrys02	945abfbd849c4e2e	63 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Luby	greenfield	T:USED	cells-clb-ts-luby-saltdiet	clbrys03	40edf672e608916c	127 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	AES	greenfield	T:USED	cells-clb-ts-aes-saltdiet	clbras01	fb1f7867d8396526	47 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	AES	greenfield	T:USED	cells-clb-ts-aes-saltdiet	clbras02	884263c9fb0761b2	56 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	AES	greenfield	T:USED	cells-clb-ts-aes-saltdiet	clbras03	d670271f101c1bfe	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Liveness	greenfield	T:USED	cells-clb-ts-liveness-saltdiet	clbrvs01	9e31084ba789eaa5	87 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Liveness	greenfield	T:USED	cells-clb-ts-liveness-saltdiet	clbrvs02	2c4029cf04140e7f	127 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	Liveness	greenfield	T:USED	cells-clb-ts-liveness-saltdiet	clbrvs03	fdc69efbd110435b	105 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	MaxFlow	greenfield	T:USED (unverified)	cells-clb-ts-maxflow-saltdiet	clbrxs01	492a380d709b3898	84 verified, 1 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+claude	MaxFlow	greenfield	T:USED	cells-clb-ts-maxflow-saltdiet	clbrxs02	1e87697662287d46	63 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	MaxFlow	greenfield	T:USED (partial)	cells-clb-ts-maxflow-saltdiet	clbrxs03	3a76023b80a19779	45 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	BinomialHeap	greenfield	T:USED	cells-clb-ts-binomialheap-saltdiet	clbrhs01	f67136ea3b4cdc16	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	BinomialHeap	greenfield	T:USED	cells-clb-ts-binomialheap-saltdiet	clbrhs02	3bdc79df430e954c	46 verified, 0 errors	0	0	1	0	0	refused	0	LOOK
+claude	BinomialHeap	greenfield	T:USED	cells-clb-ts-binomialheap-saltdiet	clbrhs03	83c9286062928f9c	71 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	LinearScan	greenfield	T:USED (unverified)	cells-clb-ts-linearscan-saltdiet	clbrrs01	13b0fd477d47eef8	139 verified, 3 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+claude	LinearScan	greenfield	T:USED	cells-clb-ts-linearscan-saltdiet	clbrrs02	b42d5cecc6ce8c3a	151 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	LinearScan	greenfield	T:USED (partial)	cells-clb-ts-linearscan-saltdiet	clbrrs03	f4c5aa1435a4dbf7	109 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	Luby	greenfield	TA:USED	cells-ta-luby-flash-salt-r1	talfs101	f408cccf06a65765	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	Luby	greenfield	TA:USED (partial)	cells-ta-luby-flash-salt-r2	talfs201	b4bec6f36795e3a5	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	Luby	greenfield	TA:USED	cells-ta-luby-flash-salt-r3	talfs301	7738300ddb974a36	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	AES	greenfield	TA:USED	cells-ta-aes-flash-salt-r1	taafs101	0cd04af44b248445	46 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	AES	greenfield	TA:USED	cells-ta-aes-flash-salt-r2	taafs201	3e0aa0f8161ade70	45 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	AES	greenfield	TA:USED	cells-ta-aes-flash-salt-r3	taafs301	a4ce23daa1c3a959	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	Liveness	greenfield	TA:USED	cells-ta-liveness-flash-salt-r1	tavfs101	4b35aa4b182626d9	67 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	Liveness	greenfield	TA:USED	cells-ta-liveness-flash-salt-r2	tavfs201	20a5d7d127857ac6	59 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	Liveness	greenfield	TA:USED	cells-ta-liveness-flash-salt-r3	tavfs301	2de7270cdf2e0d63	77 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-flash-salt-r1	tamfs101	db075b37782a00ab	59 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-flash-salt-r2	tamfs201	14cc25dfd2590111	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-flash-salt-r3	tamfs301	b3cd516bc97b47f6	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-flash-salt-r1	tabfs101	5475bcc7051b7808	51 verified, 0 errors	0	0	1	0	0	refused	0	LOOK
+gemini-3.8-flash-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-flash-salt-r2	tabfs201	937dd3dac66ecdeb	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-flash-salt-r3	tabfs301	84f7ef4485c92aff	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	LinearScan	greenfield	TA:SPEC TRANSCRIBED, CONTRACT ABSENT	cells-ta-linearscan-flash-salt-r1	tasfs101	cfba4f5998f01afa	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-flash-salt-r2	tasfs201	4622bc5c38d2e812	108 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	LinearScan	greenfield	TA:USED (partial)	cells-ta-linearscan-flash-salt-r3	tasfs301	172850eddf3975f9	78 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Luby	greenfield	TA:USED	cells-ta-luby-argon-salt-r1	talas101	1003a0f3eda6c4e2	51 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Luby	greenfield	TA:USED (unverified)	cells-ta-luby-argon-plain-r2	talap201	6f2ccfce921739d5	58 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Luby	greenfield	TA:USED	cells-ta-luby-argon-salt-r2	talas201	b2ca65eebd0b7b9c	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Luby	greenfield	TA:USED	cells-ta-luby-argon-salt-r3	talas301	e41f0e7080a48d90	56 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	AES	greenfield	TA:USED	cells-ta-aes-argon-salt-r1	taaas101	ec6e38e70fe6965a	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	AES	greenfield	TA:USED	cells-ta-aes-argon-salt-r2	taaas201	6412d89fc746b0f3	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	AES	greenfield	TA:USED	cells-ta-aes-argon-salt-r3	taaas301	43eb96d2a282e2ff	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Liveness	greenfield	TA:USED	cells-ta-liveness-argon-salt-r1	tavas101	365669f3fd6a4859	78 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Liveness	greenfield	TA:USED	cells-ta-liveness-argon-salt-r2	tavas201	23608a2518337952	77 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	Liveness	greenfield	TA:USED	cells-ta-liveness-argon-salt-r3	tavas301	f35ac5a904498a4f	84 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-argon-salt-r1	tamas101	f68627f807b64650	53 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-argon-salt-r2	tamas201	b9ec6fa553ea7cd6	61 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-argon-salt-r3	tamas301	29894dcc8f83d288	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-argon-salt-r1	tabas101	2e618e3e1d724e0d	53 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-argon-salt-r2	tabas201	2ce64759562d8495	61 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-argon-salt-r3	tabas301	a4ee9ac00cfb9eca	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-argon-salt-r1	tasas101	9b78f5b9dfca97e3	131 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-argon-salt-r2	tasas201	bc4c8e7f6f3dfcbf	135 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-argon-salt-r3	tasas301	75c0cd4535242988	132 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	WHT	greenfield	TW:USED	cells-clb-two-wht-saltdiet	clbaws01	a95e020560178588	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	WHT	greenfield	TW:USED	cells-clb-two-wht-saltdiet	clbaws02	7ce18a362599dc69	73 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	WHT	greenfield	TW:USED	cells-clb-two-wht-saltdiet	clbaws03	5974fc1115b86a0a	58 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	NTT	greenfield	TW:USED	cells-clb-two-ntt-saltdiet	clbats01	0a6ad198c5a9ef97	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	NTT	greenfield	TW:USED	cells-clb-two-ntt-saltdiet	clbats02	c70cef565f21f7c2	75 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	NTT	greenfield	TW:USED	cells-clb-two-ntt-saltdiet	clbats03	1341610f7228aa51	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	WHT	greenfield	TW:USED	cells-clb-tws-wht-saltdiet	clbpws01	47db11bf28f248e8	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	WHT	greenfield	TW:USED	cells-clb-tws-wht-saltdiet	clbpws02	59778536a8089732	40 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	WHT	greenfield	TW:USED	cells-clb-tws-wht-saltdiet	clbpws03	436c06ee72335588	45 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	NTT	greenfield	TW:USED	cells-clb-tws-ntt-saltdiet	clbpts01	244bf36b47099d3d	87 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	NTT	greenfield	TW:USED	cells-clb-tws-ntt-saltdiet	clbpts02	e48900651d9232d2	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+claude	NTT	greenfield	TW:USED	cells-clb-tws-ntt-saltdiet	clbpts03	5eaf17d1961850ec	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	WHT	greenfield	TWA:USED	cells-twa-wht-flash-salt-r1	twawfs101	2fbadd29d9c43be8	39 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	WHT	greenfield	TWA:USED	cells-twa-wht-flash-salt-r2	twawfs201	8eacd2f5fab3238f	25 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	WHT	greenfield	TWA:USED	cells-twa-wht-flash-salt-r3	twawfs301	90846e302b084f3d	32 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	NTT	greenfield	TWA:USED	cells-twa-ntt-flash-salt-r1	twanfs101	f783d61025cb20cc	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	NTT	greenfield	TWA:USED	cells-twa-ntt-flash-salt-r2	twanfs201	fc86529082ec2181	59 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-3.8-flash-high	NTT	greenfield	TWA:USED	cells-twa-ntt-flash-salt-r3	twanfs301	91073a9b8a7d0b94	61 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	WHT	greenfield	TWA:USED (unverified)	cells-twa-wht-argon-plain-r1	twawap101	e9a68c66d7bc97f3	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+gemini-4-argon-high	WHT	greenfield	TWA:USED	cells-twa-wht-argon-salt-r1	twawas101	e477b3600970ce5e	53 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	WHT	greenfield	TWA:USED	cells-twa-wht-argon-salt-r2	twawas201	261de39ae9643a6a	51 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	WHT	greenfield	TWA:USED	cells-twa-wht-argon-salt-r3	twawas301	4473a90d5f3dad25	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	NTT	greenfield	TWA:USED	cells-twa-ntt-argon-salt-r1	twanas101	172f31d6cce7fd09	55 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	NTT	greenfield	TWA:USED	cells-twa-ntt-argon-salt-r2	twanas201	36babcca5443fd06	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+gemini-4-argon-high	NTT	greenfield	TWA:USED	cells-twa-ntt-argon-salt-r3	twanas301	483c6b305b0a0641	56 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
