@@ -130,9 +130,13 @@ def main():
         got = unowned(load(*edits)); arm("R7 a pattern that no rule owns is caught, %s" % where, got == ["_zz" if where == "in a name" else "in no name: Zz."], got)
     body = '    return _NOT_NEWLINE.sub(" ", m.group(0))'
     for where, edits, want in (("by a function of re", [(body, '    re.sub("Zz.", "", "")\n' + body)], ["_blank", "made: Zz."]), ("by another name", [(line, "from re import sub as _s\n" + line), (body, '    _s("Zz.", "", "")\n' + body)], ["_blank", "made: Zz."]),
-                               ("where no body goes", [("def attributes(s):", "def _never():\n    return re.compile('Zz.')\n\n\ndef attributes(s):")], ["_never"])):
+                               ("where no body goes", [("def attributes(s):", "def _never():\n    return re.compile('Zz.')\n\n\ndef attributes(s):")], ["_never"]),
+                               ("by `re` brought in inside a function", [(body, '    if len(m.group(0)) > 9**9:\n        import re as _r; _r.sub("Zz.", "", "")\n' + body)], ["_blank"]),
+                               ("by a function of re in a list", [(line, "_box = [{'c': re.compile}]\n" + line), (body, '    if len(m.group(0)) > 9**9: _box[0]["c"]("Zz.")\n' + body)], ["_blank"]),
+                               ("by a function of re in an object", [(line, "class _Kit: c = re.compile\n" + line), (body, '    if len(m.group(0)) > 9**9: _Kit.c("Zz.")\n' + body)], ["_blank"])):
         got = on_the_way(load(*edits)); arm("R8 a pattern made on the way is caught, %s" % where, got == want, got)
-    for pat, want in (("[Zz]zNewM|«", {"ZzNewM", "zzNewM", "«"}), ("[abcde]Foo", {c + "Foo" for c in "abcde"}), ("[a-c]Foo", {c + "Foo" for c in "abc"}), ("o{2}ps", {"oops"}), ("#x", {"#x"}), ("(?:ab)?cd", {"abcd", "cd"}), ("[a-z]Foo", {"Foo"})):
+    got = words(re.compile("# a comment\nfoo  # ZzNo", re.VERBOSE)); arm("R9 the words of a pattern with comments in it", got == {"foo"}, got)
+    for pat, want in (("o{0,2}ps", {"ps", "ops", "oops"}), ("o{1,2}ps", {"ops", "oops"}), ("Zz(?=NewM)NewM(?!Foo)", {"ZzNewM", "NewM", "Foo"}), ("[Zz]zNewM|«", {"ZzNewM", "zzNewM", "«"}), ("[abcde]Foo", {c + "Foo" for c in "abcde"}), ("[a-c]Foo", {c + "Foo" for c in "abc"}), ("o{2}ps", {"oops"}), ("#x", {"#x"}), ("(?:ab)?cd", {"abcd", "cd"}), ("[a-z]Foo", {"Foo"})):
         got = words(re.compile(pat)); arm("R9 the words of %s" % pat, got == want, got)
     print("prompt coverage: %s" % ("OK" if not bad else "%d FAILED" % bad)); return 1 if bad else 0
 

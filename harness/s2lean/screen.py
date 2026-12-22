@@ -504,6 +504,10 @@ CASES = [  # (body, expected tokens)
     # after the twelfth reading: Lean's names hold 96 letters that Python's `\w` does not know, and each one ended the list for this reader alone (driven)
     ("open Foo\u2118 Lean\nopen \u2118 Lean\nopen open\u2118 Lean\nopen Foo\u2127 Aesop\nopen Foo\u03a2 Mathlib\nopen Foo\u2140 -- c\n  Lean", ["open Lean@1", "open Lean@2", "open Lean@3", "open Aesop@4", "open Mathlib@5", "open@6"]),
     ("open Lean\u2118\nopen Lean\u2192\nopen Foo\ntheorem c (x : T) : x = x := b -- as in Lean", ["open Lean@1", "open Lean@2"]),      # the first is another name to Lean, and is refused all the same
+    # after the reading of that change: a bullet is no letter, and both ends of every range of Lean's letters are (evidence/s2lean-screen-code-forms-2026-12-22/letters.out)
+    ("open Nat in\n\u00b7 exact h1\n\u00b7 -- as in Lean\n  exact h2", []),
+    ("open Foo\u00c0 Lean\nopen Foo\u00d6 Lean\nopen Foo\u00d8 Lean\nopen Foo\u00f6 Lean\nopen Foo\u00f8 Lean\nopen Foo\u017f Lean\nopen Foo\u0391 Lean\nopen Foo\u039f Lean\nopen Foo\u03a1 Lean\nopen Foo\u03a2 Lean\nopen Foo\u03a4 Lean\nopen Foo\u03a9 Lean\nopen Foo\u03b1 Lean\nopen Foo\u03ba Lean\nopen Foo\u03bc Lean\nopen Foo\u03fb Lean\nopen Foo\u1d62 Lean\nopen Foo\u1d6a Lean\nopen Foo\u1f00 Lean\nopen Foo\u1ffe Lean\nopen Foo\u2080 Lean\nopen Foo\u2089 Lean\nopen Foo\u2090 Lean\nopen Foo\u209c Lean\nopen Foo\u2100 Lean\nopen Foo\u214f Lean\nopen Foo\u2c7c Lean\nopen Foo\U0001d49c Lean\nopen Foo\U0001d59f Lean\n", ["open Lean@%d" % i for i in range(1, 30)]),
+    ("set_option maxHeartbeats 400_000_ in rfl\nset_option maxHeartbeats 400__000 in rfl", ["set_option@1", "set_option@2"]),
     ("set_option maxHeartbeats 400_000 in\nexample : foo_eval%2 = 1 := rfl", []),
     ("set_option maxHeartbeats 0x100 in rfl\nexact eval%foo\nexact 5eval%foo", ["set_option@1", "eval%@2", "eval%@3"]),
     ("open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean", ["open Lean@2", "open@3"]),
