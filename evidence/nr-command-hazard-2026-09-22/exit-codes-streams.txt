@@ -1,0 +1,34 @@
+== b4 · streams 24
+arm        class                     done                marked                code 0          code nonzero             code none        marked, code 0  marked, code nonzero     marked, code none             shim only
+plain      git                         29                    29                     0                     0                    29                     0                     0                    29                    29
+plain      other                      146                   103                     0                     0                   146                     0                     0                   103                    90
+salt-diet  git                        302                   292                     0                     0                   302                     0                     0                   292                   285
+salt-diet  python3                    271                   261                     0                     0                   271                     0                     0                   261                   252
+salt-diet  other                     1239                   296                     0                     1                  1238                     0                     1                   295                   105
+== l5 · streams 56
+arm        class                     done                marked                code 0          code nonzero             code none        marked, code 0  marked, code nonzero     marked, code none             shim only
+plain      git                        289                   183                     0                     0                   289                     0                     0                   183                   181
+plain      python3                     47                    47                     0                     0                    47                     0                     0                    47                    47
+plain      other                      318                   271                     0                     0                   318                     0                     0                   271                   271
+salt-diet  git                        511                   482                     0                     0                   511                     0                     0                   482                   480
+salt-diet  python3                    147                   147                     0                     0                   147                     0                     0                   147                   146
+salt-diet  other                     1059                   363                     5                     0                  1054                     3                     0                   360                   349
+UNKNOWN    git                          6                     6                     0                     0                     6                     0                     0                     6                     6
+UNKNOWN    python3                      1                     1                     0                     0                     1                     0                     0                     1                     1
+UNKNOWN    other                       21                    16                     0                     0                    21                     0                     0                    16                    13
+== s3 · streams 45
+arm        class                     done                marked                code 0          code nonzero             code none        marked, code 0  marked, code nonzero     marked, code none             shim only
+plain      git                         58                    58                     0                     0                    58                     0                     0                    58                    57
+plain      python3                      9                     9                     0                     0                     9                     0                     0                     9                     9
+plain      other                      273                   168                     0                     0                   273                     0                     0                   168                   134
+salt-diet  git                        254                   248                     0                     0                   254                     0                     0                   248                   246
+salt-diet  python3                    163                   163                     0                     0                   163                     0                     0                   163                   161
+salt-diet  other                     1437                   435                     6                     4                  1427                     3                     4                   428                   196
+== the 272 matrix cells of record · streams 272
+arm        class                     done                marked                code 0          code nonzero             code none        marked, code 0  marked, code nonzero     marked, code none             shim only
+plain      git                       1026                   862                     0                     0                  1026                     0                     0                   862                   859
+plain      python3                     65                    65                     0                     0                    65                     0                     0                    65                    65
+plain      other                     2166                  1349                     0                     0                  2166                     0                     0                  1349                  1230
+salt-diet  git                       2347                  2279                     0                     0                  2347                     0                     0                  2279                  2263
+salt-diet  python3                   1124                  1120                     1                     0                  1123                     1                     0                  1119                  1103
+salt-diet  other                     7346                  2433                    98                    35                  7213                    69                    35                  2329                  1567

@@ -1,0 +1,22 @@
+out, web-served: l5psra202 l6vbpp02 l7npfs01
+out, another record's content: l5fs02 l8rfss03
+
+== the tables of record
+  greenfield rows: + 2 · = 35 · ? 8 · — 7 · − 8
+  brownfield rows: = 29 · ? 2 · — 4 · − 5
+
+== the tables less the 3 web-served
+  gemini-3.1-pro-high FreeList brownfield none | out l7npfs01 | salt-diet 0 / 2 | plain 3 / 3 | sign of record −, now −
+  gemini-3.8-flash-high Paxos brownfield none | out l6vbpp02 | salt-diet 3 / 3 | plain 2 / 2 | sign of record =, now =
+  gemini-3.8-flash-high Paxos greenfield none | out l5psra202 | salt-diet 1 / 2 | plain 2 / 3 † | sign of record =, now −
+  greenfield rows: + 2 · = 34 · ? 8 · — 7 · − 9
+  brownfield rows: = 29 · ? 2 · — 4 · − 5
+
+== the tables less all 5
+  gemini-3.1-pro-high FreeList brownfield none | out l7npfs01 | salt-diet 0 / 2 | plain 3 / 3 | sign of record −, now −
+  gemini-3.8-flash-high FreeList greenfield none | out l5fs02 | salt-diet 0 / 2 | plain 1 / 3 † | sign of record −, now −
+  gemini-3.8-flash-high LRU greenfield spec-change | out l8rfss03 | salt-diet 2 / 2 | plain 3 / 3 | sign of record =, now =
+  gemini-3.8-flash-high Paxos brownfield none | out l6vbpp02 | salt-diet 3 / 3 | plain 2 / 2 | sign of record =, now =
+  gemini-3.8-flash-high Paxos greenfield none | out l5psra202 | salt-diet 1 / 2 | plain 2 / 3 † | sign of record =, now −
+  greenfield rows: + 2 · = 34 · ? 8 · — 7 · − 9
+  brownfield rows: = 29 · ? 2 · — 4 · − 5

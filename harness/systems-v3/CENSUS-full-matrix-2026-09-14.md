@@ -2372,3 +2372,10 @@ Two sentences of ADDENDUM 56 are corrected here, on the non-author read of its p
    1,138 `cat` calls only 28 ended 0 (`stdout-census.out`), so of the 204 without the stdout error 176 ended non-zero too.
 2. Its source line's "every `bin/declare` call joined to its own cell's record" means every call of the sessions whose cell repo could be read: 830 calls. The calls of
    2 more sessions, which §BD2 counts, are not among them.
+
+## ADDENDUM 41, NOTE 1 (2026-12-21, bench) — appended; no count moves
+The denominators in ADDENDUM 41's title and in §AL1's table are not cells. The title should read:
+**salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+and the table's four, in cells of record: gemini-3.1-pro-high, plain: 66 · gemini-3.1-pro-high, salt-diet: 68 · gemini-3.8-flash-high, plain: 69 · gemini-3.8-flash-high, salt-diet: 69.
+The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move, and the pilot's line does not.
+Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.

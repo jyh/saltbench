@@ -168,3 +168,9 @@ The Claude lane is not measured by it.
 (`evidence/crc32-public-proof-2026-12-21/README.md`). No count, pass or price above moves. A pass here does not show that a model found the
 argument without having seen it. Comparing the cells' own Lean text with that proof found no sign of copying, which does not
 show that no model had seen it.
+
+## NOTE 1 (2026-12-21, bench) on the O37 ADDENDUM of 2026-11-15 above (`/tmp/claude`) — appended; no other figure moves
+Its sentence over the complete matrix should read:
+**salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
+Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
