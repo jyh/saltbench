@@ -1,0 +1,44 @@
+ok   a fresh, honest record                               PASS
+ok   CHECKER DRIFT (the live 09/01 defect)                REFUSE   <- old gate would have PASSED this
+ok   a record that leaves the screen out                  REFUSE   <- old gate would have PASSED this
+ok   ... or a module imported inside a function           REFUSE   <- old gate would have PASSED this
+ok   ... or the fence's text                              REFUSE   <- old gate would have PASSED this
+ok   ... or the kit itself                                REFUSE   <- old gate would have PASSED this
+ok   a file that the harness does not have                REFUSE   <- old gate would have PASSED this
+ok   controls taken at a DIFFERENT RLIMIT                 REFUSE   <- old gate would have PASSED this
+ok   controls taken against a DIFFERENT VERUS BINARY      REFUSE   <- old gate would have PASSED this
+ok   ... a different rust_verify behind the same verus    REFUSE   <- old gate would have PASSED this
+ok   a binary that was not there to be measured           REFUSE   <- old gate would have PASSED this
+ok   no toolchain block at all                            REFUSE   <- old gate would have PASSED this
+ok   controls_pass TRUE over ZERO rows                    REFUSE   <- old gate would have PASSED this
+ok   controls_pass is a word                              REFUSE   <- old gate would have PASSED this
+ok   one control was not ok                               REFUSE   <- old gate would have PASSED this
+ok   more controls counted than there are rows            REFUSE   <- old gate would have PASSED this
+ok   no count at all                                      REFUSE   <- old gate would have PASSED this
+ok   a control returned the WRONG class                   REFUSE   <- old gate would have PASSED this
+ok   ... and the record says it was asked for that        REFUSE   <- old gate would have PASSED this
+ok   NOT_SCREEN, and the checker gave no answer           REFUSE   <- old gate would have PASSED this
+ok   NOT_SCREEN, and the harness broke                    REFUSE   <- old gate would have PASSED this
+ok   NOT_SCREEN, and it was SCREEN                        REFUSE   <- old gate would have PASSED this
+ok   a row without a class                                REFUSE   <- old gate would have PASSED this
+ok   a row that is not ok under a green summary           REFUSE   <- old gate would have PASSED this
+ok   a control of the kit is ABSENT                       REFUSE   <- old gate would have PASSED this
+ok   an arm without a fixture is ABSENT                   REFUSE   <- old gate would have PASSED this
+ok   a control stands twice                               REFUSE   <- old gate would have PASSED this
+ok   the record never says WHICH checker ran              REFUSE   <- old gate would have PASSED this
+ok   a pin is not in HASHES.txt                           ['toolchain pin lynette-sha absent from HASHES.txt']
+ok   the table in s2rust/, where nothing writes it        ['no HASHES.txt beside TMP/harness/s2rust — cannot verify the toolchain pins']
+ok   no record at all                                     ["cannot read TMP/none.json: [Errno 2] No such file or directory: 'TMP/none.json'"]
+ok   a folder that is no harness                          ['selftest_check_verus.py or check_verus.py is not in TMP/verus: this is no harness']
+ok   the clock: an old record, and the fresh one          
+ok   a record of a kit with one red arm says so           (False, 6, 5)
+ok   the command: pass, refuse, an argument short, unknown [0, 3, 2, 2, 2]
+ok   a kit that ends early leaves no record               rc 1, a record is gone
+ok   an option that the kit does not know runs nothing    rc 1, a record is there
+ok   ... nor a record without a name                      rc 1, a record is there
+ok   the real checker's files                             ['build_views_verus.py', 'check_verus.py', 'controls_gate_verus.py', 'rustspan.py', 'sandbox_verus.sb', 'screen_verus.py', 'selftest_check_verus.py']
+ok   the real kit's controls, ten of them by hand         49 named
+ok   the real table has every pin                         ['7a7b319b', '43bfcd7c', 'bbb24b8f', 'b3ab83d2', '8e2e4d96', '250', '0']
+
+controls_gate_verus selftest: 41 arms, 0 failed
+DIFFERENTIAL: 27 of the 27 refused records EXIT 0 under the one-line predicate this replaces.

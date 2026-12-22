@@ -63,3 +63,23 @@ was written `~/.gitconfig` is a link, and its target could be read through eithe
 link and what it leads to now, whether its name is in capitals or not. The Verus fence hides the client's folders by the beginning of their name too. The
 fence of the agent itself, `render_settings_verus.py`, is made from the same list, and gets both names. The defects planted there are caught
 (`evidence/s2rust-assumed-facts-2026-12-22/fence-mutants.out`).
+
+## Note, 2026-12-22: the controls leave a record, and the launcher asks for it
+This changes what a run needs before its first episode. It changes no verdict, no limit and no text that an agent reads, and it authorises no run.
+
+The section above asks that the controls run again before a run. Nothing made sure of it: `controls_gate_verus.py` reads a record of them, but no script wrote
+one and no launcher called the gate. The gate had never met a real record, and it would have refused every one: it looked for `HASHES.txt` in `s2rust/`,
+where the table has not been since AMENDMENT-16.
+
+- The fixture kit writes the record: `selftest_check_verus.py <views> <verus> <lynette> --record=FILE`, at the seat. It holds the name and the class of each
+  arm, the digests of the checker's files, and the digests of the toolchain that ran, measured at the binaries. It holds no finished body, so it alone goes to
+  the run box, to `state/s2rust-controls.json` in the run's folder. The kit's views have the finished bodies and stay at the seat.
+- `episode_s2rust.sh` refuses to start an episode without a record that the gate passes. A dry run and a stub start no agent and are not asked.
+- The gate takes neither the list of files nor the list of controls from the record. It follows the live checker's imports and the files that it names, and it
+  reads the kit's own tables. A record that leaves out the screen, or one control, is refused; so is one whose control was asked for another class than the
+  kit asks for today. `rust_verify` is among the pins now: `verus` only starts it.
+- An arm that expects "any class but SCREEN" took a checker without an answer for a pass. It does not now. No arm's result changed by it.
+- `s2_owed.py` asks for both halves: at the seat the kit writes the record, and on the run box the gate reads it.
+- `smoke_toolchain_verus.sh` stops when it gets no scratch folder. It would have asked the referee about a `task.rs` in the caller's folder.
+
+Evidence: `evidence/s2rust-controls-record-2026-12-22/`. The record there is of the test and not for a run: a run wants one made with its own table.

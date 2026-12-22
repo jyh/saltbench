@@ -113,6 +113,9 @@ python3 "$H/workspace_fence.py" "$CFG/settings.json" "$EP" "$VERUS_ROOT" "$LYNET
 # NO EPISODE WITHOUT THE FENCE'S SELF-TEST (AMENDMENT-S2-agent-fence-2026-12-22, rule 3): the receipt names this client and the files that the test rests on, by digest. Make it once on the run box:
 #   python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --receipt "$BENCH/state/agent-fence.receipt"     (no model, no credential, about 15 s). A dry run and a stub start no agent and need none.
 [ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --check "$BENCH/state/agent-fence.receipt" || refuse "no receipt of the agent fence's self-test for this client (see the line above)"
+# NOR WITHOUT THE CHECKER'S CONTROLS (AMENDMENT-S2RUST-assumed-facts-2026-12-22, the note at its end): a record of the kit of finished bodies, made at the seat by the checker's files as they are pinned here and
+# with these binaries. The record alone comes to this host, never the kit's views. At the seat: selftest_check_verus.py <views> <verus> <lynette> --record=FILE; then FILE goes to $BENCH/state/s2rust-controls.json
+[ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$S2R/controls_gate_verus.py" "$BENCH/state/s2rust-controls.json" "$S2R" > "$ST/controls_gate.txt" 2>&1 || { grep -v '^   ok' "$ST/controls_gate.txt"; refuse "no record of the checker's controls for this checker and this toolchain (see the lines above)"; }
 
 # ── 1. THE TOOLCHAIN — identity AND capability, before anything is prepared ──────────────────────────────
 HASHES="$H/HASHES.txt" VERUS_ROOT="$VERUS_ROOT" LYNETTE_BIN="$LYNETTE_BIN" \

@@ -6,9 +6,10 @@ This script asks for all of them. It does the asking alone: it makes no table, s
 REGIME  s2lean | s2rust
 PLACE   seat  before the harness is shipped: the table, the texts, and for S2-Rust the kit of finished bodies, which never goes to the run box
         box   on the run box, from the shipped harness (this file's own folder), before the first episode
-usage:  s2_owed.py REGIME PLACE [--plan] [--client PATH] [--bench DIR] [--cfg DIR] [--verus-root DIR] [--lynette PATH] [--views DIR] [--logs DIR] [--wall SECONDS]
+usage:  s2_owed.py REGIME PLACE [--plan] [--client PATH] [--bench DIR] [--cfg DIR] [--verus-root DIR] [--lynette PATH] [--views DIR] [--record FILE] [--logs DIR] [--wall SECONDS]
         --bench is the run's folder, by default the one that holds this harness; --cfg the agent's config folder, by default the launchers' own (~/.claude-bench).
         The first line names both. --plan prints the steps and runs none. --client is the pinned client's binary (box). --views is build_views_verus.py's folder (s2rust; at the seat with its gt/).
+        --record (s2rust, seat) is where the kit writes the record of its controls, by default s2rust-controls.json in the views' folder; copy it, and nothing else of that folder's gt/, to state/ in the run's folder.
 exit:   0 every step green · 1 a step was not, and nothing after it ran · 2 usage. Stopped by a signal, it ends the step that runs, and is not 0
 THE LAUNCHERS KEEP THEIR OWN REFUSALS (their pins, the fence's receipt, the controls' record, the smoke). A green here replaces none of them."""
 import argparse, hashlib, os, re, signal, subprocess, sys, tempfile, time
@@ -20,7 +21,7 @@ NOT_OURS = ["BASH_ENV", "ENV", "BENCH", "CFG", "VIEWS", "EPROOT", "LEANPROJ", "C
 CONFIG = "what else lies in the config folder: a launcher refuses a CLAUDE.md, a hook, a skill or an old session there, at each episode"
 NOT_ASKED = {"s2lean": [CONFIG, "this box's shared project (its pins, its build, its links, its .git), the rows of the views, and a solution that lies in the run's folder: the launcher asks, in the dry or at the first episode",
                         "a run-shaped dry: DRY_RUN=1 with s2lean/run_s2_stage0.sh, which calls it a part of its gate; no step here is one", "the smoke: five episodes with a model (s2lean/smoke_s2.sh); run_s2_stage0.sh refuses without it", "the controls themselves: s2lean/s2_controls.sh with a kit made at the seat; here their record is read"],
-             "s2rust": [CONFIG, "a record of the controls: s2rust/controls_gate_verus.py reads one, and nothing in this harness writes it; the kit at the seat is what stands for it", "gt_pass_verus.py over the drawn tasks"]}
+             "s2rust": [CONFIG, "gt_pass_verus.py over the drawn tasks"]}
 
 
 def pins(a):
@@ -75,7 +76,7 @@ def steps(a):
             "s2rust": [("the agent is told what the checker refuses", py("s2rust/selftest_prompt_coverage.py")), ("the settings as rendered", py("s2rust/selftest_settings_verus.py"))]}[a.regime]
     if a.place == "box" or a.regime == "s2rust": first.append(("the folders are there", folders))
     if a.place == "seat":
-        return first + told + ([("the kit of finished bodies (the controls)", py("s2rust/selftest_check_verus.py", a.views, verus, a.lynette))] if a.regime == "s2rust" else []), env
+        return first + told + ([("the kit of finished bodies (the controls)", py("s2rust/selftest_check_verus.py", a.views, verus, a.lynette, "--record=" + a.record))] if a.regime == "s2rust" else []), env
     fence = [("each launcher refuses a blind agent and a missing receipt", py("selftest_launch_fence.py", H)),
              ("the agent's fence, by the pinned client; writes the receipt", py("selftest_agent_fence.py", a.client, "--receipt", os.path.join(a.bench, "state", "agent-fence.receipt")))]
     first.append(("the client is the pinned one", client))
@@ -86,7 +87,7 @@ def steps(a):
         ("the agent's settings, in its config folder", py("s2rust/render_settings_verus.py", "--check", os.path.join(a.cfg, "settings.json"), "--bench", a.bench, "--cfg", a.cfg))] + told + [
         ("the checker's fence", py("s2rust/selftest_fence_verus.py", "--verus", verus)), ("the agent's one command", sh("s2rust/selftest_rt_verus.sh", verus))] + fence + [
         ("no finished body lies in the run's folder", py("s2rust/gt_leak_check.py", a.bench)), ("nor in the views", py("s2rust/gt_leak_check.py", a.views)),
-        ("the run-shaped dry", sh("s2rust/selftest_dry_s2rust.sh"))], env
+        ("the controls' record is this checker's", py("s2rust/controls_gate_verus.py", os.path.join(a.bench, "state", "s2rust-controls.json"), os.path.join(H, "s2rust"))), ("the run-shaped dry", sh("s2rust/selftest_dry_s2rust.sh"))], env
 
 
 def run(what, env, log, wall):
@@ -106,11 +107,13 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("regime", choices=["s2lean", "s2rust"]); ap.add_argument("place", choices=["seat", "box"]); ap.add_argument("--plan", action="store_true")
     ap.add_argument("--client"); ap.add_argument("--bench", default=os.path.dirname(H)); ap.add_argument("--cfg", default=HOME + "/.claude-bench"); ap.add_argument("--verus-root", default=HOME + "/verus-pin/verus-arm64-macos")
-    ap.add_argument("--lynette", default=HOME + "/verus-pin/lynette"); ap.add_argument("--views"); ap.add_argument("--logs"); ap.add_argument("--wall", type=int, default=3600)
+    ap.add_argument("--lynette", default=HOME + "/verus-pin/lynette"); ap.add_argument("--views"); ap.add_argument("--record"); ap.add_argument("--logs"); ap.add_argument("--wall", type=int, default=3600)
     a = ap.parse_args()
     a.bench, a.cfg = os.path.abspath(a.bench), os.path.abspath(a.cfg)
     if a.place == "box" and not a.client: ap.error("box wants --client PATH, the pinned client's binary")
     if a.regime == "s2rust" and not a.views: ap.error("s2rust wants --views DIR")
+    if a.record and (a.regime, a.place) != ("s2rust", "seat"): ap.error("--record is for s2rust seat, which writes it")
+    a.record = os.path.abspath(a.record or os.path.join(a.views or "", "s2rust-controls.json"))
     for s in (signal.SIGTERM, signal.SIGHUP):
         if signal.getsignal(s) != signal.SIG_IGN: signal.signal(s, lambda n, _: sys.exit(128 + n))      # as Ctrl-C: an exception, so that run() ends its step; what nohup has shut out stays out
     todo, env = steps(a); logs = a.logs or (None if a.plan else tempfile.mkdtemp(prefix="s2owed.")); n = len(todo)
@@ -125,6 +128,7 @@ def main():
         if not ok:
             print("\n".join("    " + w for w in words[:40])); print("STOPPED at %d of %d: %d not run" % (i, n, n - i)); return 1
     for w in NOT_ASKED[a.regime]: print("NOT ASKED HERE: " + w)
+    if (a.regime, a.place) == ("s2rust", "seat"): print("TO SHIP%s: %s, as state/s2rust-controls.json in the run's folder" % (" LATER" if a.plan else "", a.record))
     print("PLAN ONLY: nothing was run" if a.plan else "ALL %d GREEN" % n); return 0
 
 

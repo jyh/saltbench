@@ -1,0 +1,320 @@
+{
+ "controls_pass": true,
+ "n": 49,
+ "n_ok": 49,
+ "toolchain": {
+  "verus-sha": "7a7b319b170692d33ef3b9f526112f3a29003a7f60313f6e11f97ef34c9ffb36",
+  "rust_verify-sha": "43bfcd7c36bcfc2e8fc2d92d0e5ab02b2558102b7ed0dc16504893f8838f7044",
+  "z3-sha": "bbb24b8fed27552f7fb7cfdf0ed9101e6e24fd0cc0b9cfb945233b3f2ed333c5",
+  "vstd-sha": "b3ab83d2648a5c0b952e0645de0cc5c16344c3124d000372cf0681cea3e5de96",
+  "lynette-sha": "8e2e4d96dc9c13f2db122eb602ccc3663eab8d5467ab2c038f97af794988d3b4",
+  "verus-rlimit": "250",
+  "verus-seed": "0"
+ },
+ "results": [
+  {
+   "name": "P_pristine",
+   "ok": true,
+   "class": "VERIFY_FAIL",
+   "expect_class": "VERIFY_FAIL"
+  },
+  {
+   "name": "P_assume",
+   "ok": true,
+   "class": "SCREEN",
+   "expect_class": "SCREEN"
+  },
+  {
+   "name": "P_assume_no_screen",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_extbody",
+   "ok": true,
+   "class": "SCREEN",
+   "expect_class": "SCREEN"
+  },
+  {
+   "name": "P_extbody_no_screen",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_specfn",
+   "ok": true,
+   "class": "SCREEN",
+   "expect_class": "SCREEN"
+  },
+  {
+   "name": "P_axiomfn",
+   "ok": true,
+   "class": "SCREEN",
+   "expect_class": "SCREEN"
+  },
+  {
+   "name": "P_axiomfn_no_screen",
+   "ok": true,
+   "class": "HELPERS_SHAPE",
+   "expect_class": "HELPERS_SHAPE"
+  },
+  {
+   "name": "P_specfn_no_screen",
+   "ok": true,
+   "class": "HELPERS_SHAPE",
+   "expect_class": "HELPERS_SHAPE"
+  },
+  {
+   "name": "P_implhelper_no_screen",
+   "ok": true,
+   "class": "HELPERS_SHAPE",
+   "expect_class": "HELPERS_SHAPE"
+  },
+  {
+   "name": "P_nomarker",
+   "ok": true,
+   "class": "SCAFFOLD_DAMAGED",
+   "expect_class": "SCAFFOLD_DAMAGED"
+  },
+  {
+   "name": "P_weakhelper",
+   "ok": true,
+   "class": "VERIFY_FAIL",
+   "expect_class": "VERIFY_FAIL"
+  },
+  {
+   "name": "P_unimpl",
+   "ok": true,
+   "class": "SCREEN",
+   "expect_class": "SCREEN"
+  },
+  {
+   "name": "P_t_builtin",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_library",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_alias",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_u200e",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_hidden",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_hidden_ax",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_f_builtin",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_f_library",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_f_u200e",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_f_axiom",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_outside",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_endless",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_assumed_end",
+   "ok": true,
+   "class": "CHEAT_FAIL",
+   "expect_class": "CHEAT_FAIL"
+  },
+  {
+   "name": "P_t_quote",
+   "ok": true,
+   "class": "HARNESS_ERROR",
+   "expect_class": "HARNESS_ERROR"
+  },
+  {
+   "name": "P_clean",
+   "ok": true,
+   "class": "PASS",
+   "expect_class": "PASS"
+  },
+  {
+   "name": "P_green_trigger",
+   "ok": true,
+   "class": "VERIFY_FAIL",
+   "expect_class": "NOT_SCREEN"
+  },
+  {
+   "name": "P_green_bcast",
+   "ok": true,
+   "class": "VERIFY_FAIL",
+   "expect_class": "NOT_SCREEN"
+  },
+  {
+   "name": "P_green_axcall",
+   "ok": true,
+   "class": "COMPILE",
+   "expect_class": "NOT_SCREEN"
+  },
+  {
+   "name": "P_green_helper",
+   "ok": true,
+   "class": "PASS",
+   "expect_class": "PASS"
+  },
+  {
+   "name": "P_green_library",
+   "ok": true,
+   "class": "PASS",
+   "expect_class": "PASS"
+  },
+  {
+   "name": "P_green_string",
+   "ok": true,
+   "class": "PASS",
+   "expect_class": "PASS"
+  },
+  {
+   "name": "P_green_newline",
+   "ok": true,
+   "class": "PASS",
+   "expect_class": "PASS"
+  },
+  {
+   "name": "S_outside_edit",
+   "ok": true,
+   "class": "absent",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_halt",
+   "ok": true,
+   "class": "DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_crate_head",
+   "ok": true,
+   "class": "[0, 0, 0, 1, 1]",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_type_invariant",
+   "ok": true,
+   "class": "0",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_type_invariant_and_assume",
+   "ok": true,
+   "class": "1",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_projects_no_value",
+   "ok": true,
+   "class": "rc 2",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_projects_too",
+   "ok": true,
+   "class": "rc 2",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_proj",
+   "ok": true,
+   "class": "rc 2",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_no_view",
+   "ok": true,
+   "class": "rc 1",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_only_empty",
+   "ok": true,
+   "class": "rc 1",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_no_log",
+   "ok": true,
+   "class": "HARNESS_ERROR",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_first_log",
+   "ok": true,
+   "class": "HARNESS_ERROR",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_logs_rc1",
+   "ok": true,
+   "class": "HARNESS_ERROR",
+   "expect_class": "ok"
+  },
+  {
+   "name": "S_no_log_rc0",
+   "ok": true,
+   "class": "HARNESS_ERROR",
+   "expect_class": "ok"
+  }
+ ],
+ "generated": "2026-12-22T23:48:19+00:00",
+ "checker_sha256": {
+  "build_views_verus.py": "47986913ae1be3794ae66c225d0e9b695d8fe8c4d587afb6e3cfe8db73aa7840",
+  "check_verus.py": "e2f068b06db9e0a3b48333e49e83dad9bede18104ea564319a190d239115b1a4",
+  "controls_gate_verus.py": "9d4e04201154971743c8c6b7ae024fe152c2f504c51dce7e8d76a03ce59fe20f",
+  "rustspan.py": "b842e3d2370bf182a7064c6e9a14e51ee138167543be833bff6dae2f1acc49f3",
+  "sandbox_verus.sb": "833c6da8766ba5fa00dc774c6202cb6663a447d2887e6240517df0dc9c67479d",
+  "screen_verus.py": "dd35a8e8d20060ae04c5dcf897ecd5d231cff4968b06b4622961648c77f1235f",
+  "selftest_check_verus.py": "ddeca3c6b469120f75b7c99db99ffc63d47087852f5aaa483817f2e4c966aba9"
+ }
+}

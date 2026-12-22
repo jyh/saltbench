@@ -17,15 +17,15 @@ STEPS = {      # ⛔ by hand, never from the plan: a step that is gone would tak
                         "the controls' record is this checker's, stage A", "the controls' record is this checker's, stage B", "the controls' record is this checker's, stage C"],
     ("s2rust", "seat"): [TABLE, "the folders are there", "the agent is told what the checker refuses", "the settings as rendered", "the kit of finished bodies (the controls)"],
     ("s2rust", "box"): [TABLE, "the folders are there", CLIENT, "the toolchain is the pinned one", "the agent's settings, in its config folder", "the agent is told what the checker refuses", "the settings as rendered", "the checker's fence",
-                        "the agent's one command", *FENCE, "no finished body lies in the run's folder", "nor in the views", "the run-shaped dry"]}
+                        "the agent's one command", *FENCE, "no finished body lies in the run's folder", "nor in the views", "the controls' record is this checker's", "the run-shaped dry"]}
 
 RUST = ["s2rust/selftest_prompt_coverage.py", "s2rust/selftest_settings_verus.py"]; LEAN = ["s2lean/screen.py --selftest", "s2lean/selftest_prompt_coverage.py"]
 AGENT = ["selftest_launch_fence.py R/h", "selftest_agent_fence.py R/client --receipt R/run/state/agent-fence.receipt"]
 COMMANDS = {      # by hand too, R for the stand-in's folder: a step can keep its name and run something else (gemini's second read: three of eight such changes stayed green)
-    ("s2lean", "seat"): LEAN, ("s2rust", "seat"): RUST + ["s2rust/selftest_check_verus.py R/views /v/verus /l"],
+    ("s2lean", "seat"): LEAN, ("s2rust", "seat"): RUST + ["s2rust/selftest_check_verus.py R/views /v/verus /l --record=R/views/s2rust-controls.json"],
     ("s2lean", "box"): LEAN + ["s2lean/selftest_gt_refusal.sh R/h", *AGENT] + ["s2lean/controls_gate.py R/run/state/s2-controls.json R/h/s2lean --stage " + x for x in "ABC"],
     ("s2rust", "box"): ["s2rust/smoke_toolchain_verus.sh", "s2rust/render_settings_verus.py --check R/cfg/settings.json --bench R/run --cfg R/cfg", *RUST, "s2rust/selftest_fence_verus.py --verus /v/verus", "s2rust/selftest_rt_verus.sh /v/verus", *AGENT,
-                        "s2rust/gt_leak_check.py R/run", "s2rust/gt_leak_check.py R/views", "s2rust/selftest_dry_s2rust.sh"]}
+                        "s2rust/gt_leak_check.py R/run", "s2rust/gt_leak_check.py R/views", "s2rust/controls_gate_verus.py R/run/state/s2rust-controls.json R/h/s2rust", "s2rust/selftest_dry_s2rust.sh"]}
 
 
 def owed(r, regime, place, *more, client=None, env=None):
@@ -71,7 +71,7 @@ def arms(top):
         arm("%s %s: each step's command is the one written here" % w, [c.strip().replace(r, "R") for c in want] == COMMANDS[w], want)
         arm("%s %s: the plan runs nothing, and names %d scripts" % (*w, len(want)), c0 == [] and len(want) >= 2, (c0, want))
         arm("%s %s: all green, every step once and in the plan's order" % w, rc == 0 and calls(r) == want and "RED" not in o and re.search(r"ALL \d+ GREEN", o), (rc, o, calls(r)))
-        arm("%s %s: it says what it does not ask" % w, o.count("NOT ASKED HERE: ") == {"s2lean": 5, "s2rust": 3}[w[0]], o)
+        arm("%s %s: it says what it does not ask" % w, o.count("NOT ASKED HERE: ") == {"s2lean": 5, "s2rust": 2}[w[0]], o)
     def red(w, i):
         r = harness(top); want = planned(r, *w); c = want[i]; open(r + "/bad", "w").write(c + "\n3"); rc, o = owed(r, *w)
         arm("%s %s: red at %s %d: 1, its words are shown, nothing after it" % (*w, c.split(" ")[0], i + 1), rc == 1 and calls(r) == want[:i + 1] and "the reason" in o and "GREEN" not in o.split("RED")[1] and "STOPPED at" in o, (rc, o, calls(r)))
@@ -132,10 +132,11 @@ def arms(top):
         arm("%s: no --bench: the folder that holds this harness, never ~/bench; the first line names it and the config folder" % w[0],
             "run folder %s," % r in q.splitlines()[0] and "config folder " + os.path.expanduser("~/.claude-bench") in q.splitlines()[0] and " %s/state/agent-fence.receipt" % r in q and os.path.expanduser("~/bench/") not in q, q)
     q = owed(r, "s2rust", "box", "--plan")[1]; arm("s2rust box: the settings are asked of the renderer, for this run's folder and this config folder", "s2rust/render_settings_verus.py --check %s/cfg/settings.json --bench %s/run --cfg %s/cfg" % (r, r, r) in q, q)
+    r = harness(top); rc, o = owed(r, "s2rust", "seat", "--record", r + "/run/elsewhere.json"); arm("s2rust seat: the record goes where it is told, and the last words name it", rc == 0 and calls(r)[-1].endswith(" --record=%s/run/elsewhere.json" % r) and "TO SHIP: %s/run/elsewhere.json, as state/s2rust-controls.json" % r in o, (rc, o, calls(r)))
     r = harness(top); rc, o = owed(r, "s2rust", "box", env={"BENCH": "/somewhere", "CLAUDE_BIN_STUB": "1"}); e = open(r + "/env").read()
     arm("the caller's run variables reach no step; the toolchain's do", rc == 0 and not re.search(r"\b(BENCH|CLAUDE_BIN_STUB)\b", e) and e.count("VERUS_ROOT") == len(calls(r)), (rc, o, e))
     arm("S2-Rust's steps find rustup where the launcher does", len(re.findall(r" PATH=[^:]*/\.cargo/bin:", e)) == len(calls(r)) > 0, e)
-    for a in (["s2lean"], ["s2rust", "seat"], ["s2lean", "box"], ["s2go", "seat"]):
+    for a in (["s2lean"], ["s2rust", "seat"], ["s2lean", "box"], ["s2go", "seat"], ["s2lean", "seat", "--record", "x"], ["s2rust", "box", "--client", "c", "--views", "v", "--record", "x"]):
         p = subprocess.run([sys.executable, "-B", r + "/h/s2_owed.py", *a], capture_output=True, text=True); arm("usage: %s: 2" % " ".join(a), p.returncode == 2, p.stdout + p.stderr)
     r = harness(top)
     for w in WHERE:

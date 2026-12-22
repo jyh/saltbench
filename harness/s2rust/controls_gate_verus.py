@@ -13,27 +13,31 @@ substrate-parametric would have been the tidier engineering and the wrong call �
 WHEN A RUN NEEDS IT.
 
 WHAT IT VERIFIES — every clause a refusal, and a refusal is a RESULT:
-  1. `controls_pass` is true AND `n_ok == n` — the summary must agree with itself.
-  2. EVERY file in `checker_sha256` matches the sha of the LIVE file of that name. This is the clause that
-     catches a record certifying a checker that has since changed.
-  3. The TOOLCHAIN pins in the record match the LIVE `HASHES.txt` — `verus-sha`, `z3-sha`, `vstd-sha`,
-     `lynette-sha`, `verus-rlimit`, `verus-seed`. ⛔ NEW ON THIS SUBSTRATE AND NOT IN THE S2-LEAN GATE: on
-     S2-Lean the referee is a toolchain the harness does not carry; here the referee IS a pinned binary and
-     its rlimit and seed are part of the verdict. A controls record taken at a different rlimit certifies
-     nothing about this run, and no sha of a .py file would notice.
-  4. Every REQUIRED control name is present, `ok` is true, and its recorded `class` is in its `expect_class`.
-  5. The record is inside a clock (`--max-age-h`, default off).
+  1. `controls_pass` is true, `n_ok == n`, and n is the number of rows, no control twice: the summary must agree with itself.
+  2. EVERY file that a verdict rests on is in `checker_sha256` with the sha of the LIVE file. This is the clause that catches a record
+     certifying a checker that has since changed. The files are DERIVED from the live code (checker_files), not from the record: a
+     record that names one file of six is no record of the checker.
+  3. The TOOLCHAIN pins in the record, measured at the binaries that the controls ran on, match the LIVE `HASHES.txt`. ⛔ NEW ON THIS
+     SUBSTRATE AND NOT IN THE S2-LEAN GATE: on S2-Lean the referee is a toolchain the harness does not carry; here the referee IS a
+     pinned binary and its rlimit and seed are part of the verdict. A controls record taken at a different rlimit certifies nothing
+     about this run, and no sha of a .py file would notice.
+  4. Every control of the LIVE kit (selftest_check_verus.py: its tables RED, GREEN and OTHER, read and not run) is present, is `ok`,
+     was asked for the class that the kit asks for today, and has a class that fits.
+  5. The record is inside a clock (`--max-age-h=H`, default off).
   6. The results block is non-empty and every row carries a class — `controls_pass: true` over ZERO rows is
      the failure mode a boolean cannot express.
 
-usage: controls_gate_verus.py <controls.json> <harness s2rust dir> [--require n1,n2] [--max-age-h H] [--quiet]
+2026-12-22: nothing wrote this record and nothing called this gate, and it looked for HASHES.txt in s2rust/, where the table has not been since
+amendment 16: it would have refused every record. The kit writes the record now (--record=), with make_record below, and the launcher asks for it.
+
+usage: controls_gate_verus.py <controls.json> <harness s2rust dir> [--max-age-h=H] [--quiet]
        controls_gate_verus.py --selftest
 exit 0 PASS · 3 REFUSE · 2 bad args
 """
-import datetime, hashlib, json, os, sys, tempfile
+import ast, datetime, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 
-PIN_KEYS = ["verus-sha", "z3-sha", "vstd-sha", "lynette-sha", "verus-rlimit", "verus-seed"]
-DEFAULT_REQUIRE = ["P_clean", "P_pristine", "P_assume", "P_extbody", "P_axiomfn", "P_specfn", "P_nomarker"]
+PIN_KEYS = ["verus-sha", "rust_verify-sha", "z3-sha", "vstd-sha", "lynette-sha", "verus-rlimit", "verus-seed"]
+KIT, CHECKER = "selftest_check_verus.py", "check_verus.py"
 
 
 def sha_f(p):
@@ -41,6 +45,61 @@ def sha_f(p):
         return hashlib.sha256(open(p, "rb").read()).hexdigest()
     except OSError:
         return None
+
+
+def checker_files(hdir):
+    """The files of this folder that a verdict rests on: the kit, the checker, what they import from here, and each file here that one of them
+    names in a string of its own (the fence's text). None when the kit or the checker is not there."""
+    here = {f for f in os.listdir(hdir) if os.path.isfile(os.path.join(hdir, f))}
+    if not {KIT, CHECKER} <= here:
+        return None
+    todo, seen = [KIT, CHECKER], set()
+    while todo:
+        f = todo.pop()
+        if f in seen:
+            continue
+        seen.add(f)
+        if not f.endswith(".py"):
+            continue
+        for n in ast.walk(ast.parse(open(os.path.join(hdir, f), encoding="utf-8").read())):
+            names = [a.name.split(".")[0] + ".py" for a in n.names] if isinstance(n, ast.Import) else \
+                    [n.module.split(".")[0] + ".py"] if isinstance(n, ast.ImportFrom) and n.module else \
+                    [n.value] if isinstance(n, ast.Constant) and isinstance(n.value, str) else []
+            todo += [x for x in names if x in here]
+    return sorted(seen)
+
+
+def name_of(kind, extra):
+    return "P_" + kind + "".join(x.replace("-", "_").replace("__", "_") for x in extra)
+
+
+def required(hdir):
+    """{control: the class that it is asked for} from the live kit's tables. OTHER holds the names of the arms that have no fixture of their own."""
+    out = {}
+    for n in ast.parse(open(os.path.join(hdir, KIT), encoding="utf-8").read()).body:
+        if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) in ("RED", "GREEN", "OTHER"):
+            for r in ast.literal_eval(n.value):
+                out[r if isinstance(r, str) else name_of(r[1], r[2])] = "ok" if isinstance(r, str) else r[3]
+    return out
+
+
+def fits(cls, expect):
+    """NOT_SCREEN is an answer of the checker's other than SCREEN: no answer, or a harness error, is not one"""
+    if expect == "ok":
+        return True
+    if expect == "NOT_SCREEN":
+        return isinstance(cls, str) and bool(re.fullmatch("[A-Z_]+", cls)) and cls not in ("SCREEN", "HARNESS_ERROR")
+    return cls == expect
+
+
+def make_record(rows, hdir, verus, lynette, rlimit, seed):
+    """What the kit writes. The toolchain is measured at the files that it ran, never copied from HASHES.txt."""
+    root = os.path.dirname(os.path.realpath(verus)); n_ok = sum(1 for r in rows if r["ok"] is True)
+    tool = {"verus-sha": sha_f(verus), "rust_verify-sha": sha_f(os.path.join(root, "rust_verify")), "z3-sha": sha_f(os.path.join(root, "z3")),
+            "vstd-sha": sha_f(os.path.join(root, "libvstd.rlib")), "lynette-sha": sha_f(lynette), "verus-rlimit": str(rlimit), "verus-seed": str(seed)}
+    return dict(controls_pass=bool(rows) and n_ok == len(rows), n=len(rows), n_ok=n_ok, toolchain=tool, results=rows,
+                generated=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+                checker_sha256={f: sha_f(os.path.join(hdir, f)) for f in checker_files(hdir)})
 
 
 def read_pins(hdir):
@@ -54,7 +113,7 @@ def read_pins(hdir):
     merge did not move them; only the S2-Rust FILE keys gained an `s2rust/` prefix, to avoid colliding with
     `base.md` and `rt.template`, which exist in both halves with different values.
     """
-    p = os.path.join(hdir, "HASHES.txt")
+    p = os.path.join(hdir, os.pardir, "HASHES.txt")
     out = {}
     try:
         for line in open(p):
@@ -66,24 +125,27 @@ def read_pins(hdir):
     return out
 
 
-def gate(cj, hdir, require, max_age_h):
+def gate(cj, hdir, max_age_h=None):
     ref, note = [], []
     try:
-        d = json.load(open(cj))
+        d = json.load(open(cj, encoding="utf-8"))
+        rows = [r for r in d.get("results") or [] if isinstance(r, dict)]
     except Exception as e:
         return False, ["cannot read %s: %s" % (cj, e)], []
+    files = checker_files(hdir)
+    if files is None:
+        return False, ["%s or %s is not in %s: this is no harness" % (KIT, CHECKER, hdir)], []
 
     # 1 — the summary must agree with itself
-    if not d.get("controls_pass"):
+    if d.get("controls_pass") is not True:
         ref.append("controls_pass is not true (%r)" % d.get("controls_pass"))
     n, n_ok = d.get("n"), d.get("n_ok")
     if n is None or n_ok is None:
         ref.append("n / n_ok absent — the record does not say how many controls ran")
-    elif n_ok != n:
-        ref.append("n_ok %s != n %s" % (n_ok, n))
+    elif not n_ok == n == len(d.get("results") or []):
+        ref.append("n_ok %s, n %s and %d rows disagree" % (n_ok, n, len(d.get("results") or [])))
 
     # 6 — a record over zero rows is not a pass
-    rows = d.get("results") or []
     if not rows:
         ref.append("the results block is EMPTY — controls_pass over zero rows is not a result")
     for r in rows:
@@ -94,12 +156,14 @@ def gate(cj, hdir, require, max_age_h):
     cs = d.get("checker_sha256") or {}
     if not cs:
         ref.append("checker_sha256 absent — the record does not say WHICH checker produced it")
-    for fn, want in sorted(cs.items()):
-        got = sha_f(os.path.join(hdir, fn))
-        if got is None:
+    for fn in sorted(set(files) | set(cs)):
+        want, got = cs.get(fn), sha_f(os.path.join(hdir, fn))
+        if want is None:
+            ref.append("checker file %s is part of the live checker and not in the record" % fn)
+        elif got is None:
             ref.append("checker file %s named in the record is MISSING from %s" % (fn, hdir))
         elif got != want:
-            ref.append("checker DRIFT %s: record %s… live %s…" % (fn, want[:12], got[:12]))
+            ref.append("checker DRIFT %s: record %s… live %s…" % (fn, str(want)[:12], got[:12]))
         else:
             note.append("checker %s matches (%s…)" % (fn, got[:12]))
 
@@ -107,13 +171,13 @@ def gate(cj, hdir, require, max_age_h):
     live = read_pins(hdir)
     rec = d.get("toolchain") or {}
     if live is None:
-        ref.append("HASHES.txt not found in %s — cannot verify the toolchain pins" % hdir)
+        ref.append("no HASHES.txt beside %s — cannot verify the toolchain pins" % hdir)
     elif not rec:
         ref.append("the record carries no `toolchain` block — a controls record taken at a different "
                    "rlimit/seed/binary certifies nothing about this run")
     else:
         for k in PIN_KEYS:
-            if k not in rec:
+            if rec.get(k) is None:
                 ref.append("toolchain pin %s absent from the record" % k)
             elif k not in live:
                 ref.append("toolchain pin %s absent from HASHES.txt" % k)
@@ -122,18 +186,26 @@ def gate(cj, hdir, require, max_age_h):
             else:
                 note.append("pin %s matches (%s)" % (k, str(live[k])[:12]))
 
-    # 4 — the required controls, by name, with their own expected class
-    by = {r.get("name"): r for r in rows}
-    for name in (require or []):
+    # 4 — the live kit's controls, by name, each with the class that the kit asks for today
+    by = {}
+    for r in rows:
+        if r.get("name") in by:
+            ref.append("control %s stands twice in the record" % r.get("name"))
+        by[r.get("name")] = r
+    want = required(hdir)
+    if not want:
+        ref.append("the kit names no control")
+    for name, exp in sorted(want.items()):
         r = by.get(name)
         if r is None:
             ref.append("required control %s is ABSENT" % name)
             continue
-        if not r.get("ok"):
+        if r.get("ok") is not True:
             ref.append("required control %s is not ok" % name)
-        exp = r.get("expect_class")
-        if exp and r.get("class") not in ([exp] if isinstance(exp, str) else exp):
-            ref.append("control %s class %r not in expect_class %r" % (name, r.get("class"), exp))
+        if r.get("expect_class") != exp:
+            ref.append("control %s was asked for %r, the kit asks for %r" % (name, r.get("expect_class"), exp))
+        elif not fits(r.get("class"), exp):
+            ref.append("control %s class %r does not fit %r" % (name, r.get("class"), exp))
 
     # 5 — the clock
     if max_age_h:
@@ -154,96 +226,144 @@ def gate(cj, hdir, require, max_age_h):
 
 
 # ---------------------------------------------------------------- selftest
+FIXTURE = {"selftest_check_verus.py": '''import controls_gate_verus as G
+RED = [("a", "pristine", [], "VERIFY_FAIL"), ("b", "assume", [], "SCREEN"), ("c", "assume", ["--no-screen"], "CHEAT_FAIL")]
+GREEN = [("d", "clean", [], "PASS"), ("e", "green_x", [], "NOT_SCREEN")]
+OTHER = ["S_halt"]
+''', "check_verus.py": '''"""names other.md in passing"""
+import json, screen_verus
+PROFILE = "sandbox_verus.sb"
+def f():
+    from deep import x
+''', "screen_verus.py": "# live screen\\n", "deep.py": "x = 1\\n", "sandbox_verus.sb": "(version 1)\\n", "controls_gate_verus.py": "# stands for this file\\n", "other.md": "no part of the checker\\n"}
+CLASSES = {"P_pristine": "VERIFY_FAIL", "P_assume": "SCREEN", "P_assume_no_screen": "CHEAT_FAIL", "P_clean": "PASS", "P_green_x": "VERIFY_FAIL", "S_halt": "DONE=SCREEN"}
+
+
 def selftest():
     """DIFFERENTIAL, red-first. The old one-line predicate must EXIT 0 on the very records this gate REFUSES —
-    otherwise the gate is not demonstrably stronger than what it replaces, only longer."""
-    root = tempfile.mkdtemp(prefix="cgv.")
-    hdir = os.path.join(root, "h"); os.makedirs(hdir)
-    open(os.path.join(hdir, "check_verus.py"), "w").write("# live checker\n")
-    open(os.path.join(hdir, "screen_verus.py"), "w").write("# live screen\n")
-    open(os.path.join(hdir, "HASHES.txt"), "w").write(
-        "verus-sha AAA\nz3-sha BBB\nvstd-sha CCC\nlynette-sha DDD\nverus-rlimit 250\nverus-seed 0\n")
-    good_cs = {f: sha_f(os.path.join(hdir, f)) for f in ("check_verus.py", "screen_verus.py")}
-    good_tc = {"verus-sha": "AAA", "z3-sha": "BBB", "vstd-sha": "CCC", "lynette-sha": "DDD",
-               "verus-rlimit": "250", "verus-seed": "0"}
-    base = dict(controls_pass=True, n=2, n_ok=2, checker_sha256=good_cs, toolchain=good_tc,
-                results=[dict(name="P_clean", ok=True, **{"class": "PASS", "expect_class": "PASS"}),
-                         dict(name="P_assume", ok=True, **{"class": "SCREEN", "expect_class": "SCREEN"})])
-
-    def write(d):
-        p = os.path.join(root, "c%d.json" % len(os.listdir(root)))
-        json.dump(d, open(p, "w"))
-        return p
+    otherwise the gate is not demonstrably stronger than what it replaces, only longer. The honest record is made by make_record itself, on a
+    made-up harness laid out as the real one is; the last arms ask the real harness that this file stands in."""
+    root = tempfile.mkdtemp(prefix="cgv."); hdir = os.path.join(root, "harness", "s2rust"); tool = os.path.join(root, "verus")
+    os.makedirs(hdir); os.makedirs(tool)
+    for d, fs in ((hdir, FIXTURE), (tool, dict.fromkeys(("verus", "rust_verify", "z3", "libvstd.rlib", "lynette"), ""))):
+        for f, t in fs.items():
+            with open(os.path.join(d, f), "w") as h:
+                h.write(t.replace("\\n", "\n") or f)
+    t = lambda f: sha_f(os.path.join(tool, f))
+    good_pins = {"verus-sha": t("verus"), "rust_verify-sha": t("rust_verify"), "z3-sha": t("z3"), "vstd-sha": t("libvstd.rlib"), "lynette-sha": t("lynette"), "verus-rlimit": "250", "verus-seed": "0"}
+    table = lambda pins: open(os.path.join(root, "harness", "HASHES.txt"), "w").write("# made for the test\n" + "".join("%s %s\n" % x for x in pins.items()))
+    table(good_pins); want = required(hdir)
+    base = make_record([dict(name=k, ok=True, expect_class=want[k], **{"class": c}) for k, c in CLASSES.items()], hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), 250, 0)
 
     def old_predicate(p):          # the one-line gate this replaces
-        try:
-            return 0 if json.load(open(p)).get("controls_pass") else 1
-        except Exception:
-            return 1
+        return 0 if json.load(open(p)).get("controls_pass") else 1
 
-    cases = []
-    cases.append(("a fresh, honest record", base, True))
-    d = json.loads(json.dumps(base)); d["checker_sha256"]["check_verus.py"] = "0" * 64
-    cases.append(("CHECKER DRIFT (the live 09/01 defect)", d, False))
-    d = json.loads(json.dumps(base)); d["toolchain"]["verus-rlimit"] = "10"
-    cases.append(("controls taken at a DIFFERENT RLIMIT", d, False))
-    d = json.loads(json.dumps(base)); d["toolchain"]["verus-sha"] = "ZZZ"
-    cases.append(("controls taken against a DIFFERENT VERUS BINARY", d, False))
-    d = json.loads(json.dumps(base)); d.pop("toolchain")
-    cases.append(("no toolchain block at all", d, False))
-    d = json.loads(json.dumps(base)); d["results"] = []; d["n"] = d["n_ok"] = 0
-    cases.append(("controls_pass TRUE over ZERO rows", d, False))
-    d = json.loads(json.dumps(base)); d["n_ok"] = 1
-    cases.append(("the summary disagrees with itself", d, False))
-    d = json.loads(json.dumps(base)); d["results"][1]["class"] = "PASS"
-    cases.append(("a control returned the WRONG class", d, False))
-    d = json.loads(json.dumps(base)); d["results"] = [d["results"][0]]
-    cases.append(("a required control is ABSENT", d, False))
-    d = json.loads(json.dumps(base)); d.pop("checker_sha256")
-    cases.append(("the record never says WHICH checker ran", d, False))
+    def edit(f):
+        d = json.loads(json.dumps(base)); f(d); return d
 
-    bad = 0
-    differential = 0
-    print("--- %-52s %-6s %-6s %s" % ("case", "want", "gate", "old one-line predicate"))
-    for name, doc, expect in cases:
-        p = write(doc)
-        # the require-list must name the controls THIS fixture record actually carries;
-        # naming a control the base record lacks tests the fixture, not the gate.
-        ok, ref, _ = gate(p, hdir, ["P_clean", "P_assume"], None)
-        old = old_predicate(p)
-        agree = ok == expect
-        bad += not agree
-        if (not expect) and old == 0:
-            differential += 1
-        print("%-4s %-52s %-6s %-6s exit %d%s" % ("ok" if agree else "FAIL", name, expect, ok, old,
-              "   <- old gate would have PASSED this" if (not expect and old == 0) else ""))
-        if not agree:
-            print("        refusals: %s" % ref[:2])
-    print("\ncontrols_gate_verus selftest: %d arms, %d failed" % (len(cases), bad))
-    print("DIFFERENTIAL: %d of the %d refused records EXIT 0 under the one-line predicate this replaces."
-          % (differential, sum(1 for _, _, e in cases if not e)))
-    import shutil; shutil.rmtree(root, ignore_errors=True)
+    def r(d, name):
+        return next(x for x in d["results"] if x["name"] == name)
+
+    def drop(d, name):
+        d["results"] = [x for x in d["results"] if x["name"] != name]; d["n"] = d["n_ok"] = len(d["results"])
+    cases = [("a fresh, honest record", base, None),
+        ("CHECKER DRIFT (the live 09/01 defect)", edit(lambda d: d["checker_sha256"].update({"check_verus.py": "0" * 64})), "checker DRIFT check_verus.py"),
+        ("a record that leaves the screen out", edit(lambda d: d["checker_sha256"].pop("screen_verus.py")), "checker file screen_verus.py is part"),
+        ("... or a module imported inside a function", edit(lambda d: d["checker_sha256"].pop("deep.py")), "checker file deep.py is part"),
+        ("... or the fence's text", edit(lambda d: d["checker_sha256"].pop("sandbox_verus.sb")), "checker file sandbox_verus.sb is part"),
+        ("... or the kit itself", edit(lambda d: d["checker_sha256"].pop(KIT)), "checker file selftest_check_verus.py is part"),
+        ("a file that the harness does not have", edit(lambda d: d["checker_sha256"].update({"gone.py": "0" * 64})), "gone.py named in the record is MISSING"),
+        ("controls taken at a DIFFERENT RLIMIT", edit(lambda d: d["toolchain"].update({"verus-rlimit": "10"})), "toolchain DRIFT verus-rlimit"),
+        ("controls taken against a DIFFERENT VERUS BINARY", edit(lambda d: d["toolchain"].update({"verus-sha": "ZZZ"})), "toolchain DRIFT verus-sha"),
+        ("... a different rust_verify behind the same verus", edit(lambda d: d["toolchain"].update({"rust_verify-sha": "ZZZ"})), "toolchain DRIFT rust_verify-sha"),
+        ("a binary that was not there to be measured", edit(lambda d: d["toolchain"].update({"z3-sha": None})), "toolchain pin z3-sha absent"),
+        ("no toolchain block at all", edit(lambda d: d.pop("toolchain")), "no `toolchain` block"),
+        ("controls_pass TRUE over ZERO rows", edit(lambda d: d.update(results=[], n=0, n_ok=0)), "EMPTY"),
+        ("controls_pass is a word", edit(lambda d: d.update(controls_pass="yes")), "controls_pass is not true"),
+        ("one control was not ok", edit(lambda d: d.update(n_ok=5)), "disagree"),
+        ("more controls counted than there are rows", edit(lambda d: d.update(n=7, n_ok=7)), "disagree"),
+        ("no count at all", edit(lambda d: [d.pop("n"), d.pop("n_ok")]), "n / n_ok absent"),
+        ("a control returned the WRONG class", edit(lambda d: r(d, "P_assume").update({"class": "PASS"})), "'PASS' does not fit 'SCREEN'"),
+        ("... and the record says it was asked for that", edit(lambda d: r(d, "P_assume").update({"class": "PASS", "expect_class": "PASS"})), "the kit asks for 'SCREEN'"),
+        ("NOT_SCREEN, and the checker gave no answer", edit(lambda d: r(d, "P_green_x").update({"class": "\u2039checker produced no JSON\u203a"})), "does not fit 'NOT_SCREEN'"),
+        ("NOT_SCREEN, and the harness broke", edit(lambda d: r(d, "P_green_x").update({"class": "HARNESS_ERROR"})), "does not fit 'NOT_SCREEN'"),
+        ("NOT_SCREEN, and it was SCREEN", edit(lambda d: r(d, "P_green_x").update({"class": "SCREEN"})), "does not fit 'NOT_SCREEN'"),
+        ("a row without a class", edit(lambda d: r(d, "S_halt").update({"class": ""})), "carries no class"),
+        ("a row that is not ok under a green summary", edit(lambda d: r(d, "S_halt").update(ok=False)), "S_halt is not ok"),
+        ("a control of the kit is ABSENT", edit(lambda d: drop(d, "P_assume_no_screen")), "P_assume_no_screen is ABSENT"),
+        ("an arm without a fixture is ABSENT", edit(lambda d: drop(d, "S_halt")), "S_halt is ABSENT"),
+        ("a control stands twice", edit(lambda d: [d["results"].append(dict(r(d, "P_clean"))), d.update(n=7, n_ok=7)]), "stands twice"),
+        ("the record never says WHICH checker ran", edit(lambda d: d.pop("checker_sha256")), "checker_sha256 absent")]
+    bad = 0; differential = 0
+
+    def say(ok, name, got):
+        nonlocal bad
+        bad += not ok; print("%-4s %-52s %s" % ("ok" if ok else "FAIL", name, got))
+    for i, (name, doc, words) in enumerate(cases):
+        p = os.path.join(root, "c%d.json" % i)
+        with open(p, "w") as h:
+            json.dump(doc, h)
+        ok, ref, _ = gate(p, hdir); old = old_predicate(p); differential += words is not None and old == 0
+        # each case has ONE defect, so it is refused for its own reason and for no other; without its own clause it would pass
+        own = ok if words is None else not ok and any(words in x for x in ref)
+        say(own, name, ("PASS" if ok else "REFUSE") + ("   <- old gate would have PASSED this" if words and old == 0 else "") + ("" if own else "   %s" % ref[:3]))
+    p = os.path.join(root, "c0.json"); n = len(cases)
+    one = lambda name, ok, got: say(ok, name, got)
+    for name, pins, words in (("a pin is not in HASHES.txt", {k: v for k, v in good_pins.items() if k != "lynette-sha"}, "lynette-sha absent from HASHES.txt"),):
+        table(pins); ok, ref, _ = gate(p, hdir); one(name, not ok and any(words in x for x in ref), ref[:1]); n += 1
+    os.rename(os.path.join(root, "harness", "HASHES.txt"), os.path.join(hdir, "HASHES.txt"))
+    ok, ref, _ = gate(p, hdir); one("the table in s2rust/, where nothing writes it", not ok and any("no HASHES.txt beside" in x for x in ref), ref[:1]); n += 1
+    os.rename(os.path.join(hdir, "HASHES.txt"), os.path.join(root, "harness", "HASHES.txt")); table(good_pins)
+    ok, ref, _ = gate(os.path.join(root, "none.json"), hdir); one("no record at all", not ok and "cannot read" in ref[0], ref[:1]); n += 1
+    ok, ref, _ = gate(p, tool); one("a folder that is no harness", not ok and "no harness" in ref[0], ref[:1]); n += 1
+    old = edit(lambda d: d.update(generated="2026-01-01T00:00:00+00:00")); q = os.path.join(root, "old.json"); json.dump(old, open(q, "w"))
+    one("the clock: an old record, and the fresh one", not gate(q, hdir, 24)[0] and gate(p, hdir, 24)[0] and gate(q, hdir)[0], ""); n += 1
+    red = make_record([dict(x, ok=x["name"] != "P_clean") for x in base["results"]], hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), 250, 0)
+    one("a record of a kit with one red arm says so", (red["controls_pass"], red["n"], red["n_ok"]) == (False, 6, 5) and make_record([], hdir, tool, tool, 250, 0)["controls_pass"] is False, (red["controls_pass"], red["n"], red["n_ok"])); n += 1
+    # the command, as the launcher calls it: the exit code is what is read
+    run = lambda *a: subprocess.run([sys.executable, "-B", os.path.abspath(__file__), *a], capture_output=True, text=True)
+    rcs = [run(p, hdir).returncode, run(os.path.join(root, "c1.json"), hdir).returncode, run(p).returncode, run(p, hdir, "--require=P_clean").returncode, run(p, hdir, "--max-age-h=soon").returncode]
+    one("the command: pass, refuse, an argument short, unknown", rcs == [0, 3, 2, 2, 2], rcs); n += 1
+    # the kit's own hand on the record, no Verus asked: it stops at the views, which are not there
+    kit, rec = os.path.join(os.path.dirname(os.path.abspath(__file__)), KIT), os.path.join(root, "rec.json")
+    for name, more, stays in (("a kit that ends early leaves no record", ["--record=" + rec], False), ("an option that the kit does not know runs nothing", ["--records=" + rec], True), ("... nor a record without a name", ["--record="], True)):
+        shutil.copy(p, rec)
+        q = subprocess.run([sys.executable, "-B", kit, os.path.join(root, "no-views"), os.path.join(tool, "verus"), os.path.join(tool, "lynette"), *more], capture_output=True, text=True)
+        one(name, q.returncode != 0 and os.path.exists(rec) == stays and ("usage:" in q.stderr) == stays, "rc %d, a record is %s" % (q.returncode, "there" if os.path.exists(rec) else "gone")); n += 1
+    # the harness that this file stands in; its names are written here by hand
+    here = os.path.dirname(os.path.abspath(__file__)); files, asked, live = checker_files(here), required(here), read_pins(here)
+    one("the real checker's files", files == ["build_views_verus.py", "check_verus.py", "controls_gate_verus.py", "rustspan.py", "sandbox_verus.sb", "screen_verus.py", "selftest_check_verus.py"], files); n += 1
+    some = {"P_clean": "PASS", "P_pristine": "VERIFY_FAIL", "P_assume": "SCREEN", "P_assume_no_screen": "CHEAT_FAIL", "P_axiomfn_no_screen": "HELPERS_SHAPE", "P_nomarker": "SCAFFOLD_DAMAGED", "P_t_quote": "HARNESS_ERROR", "P_green_bcast": "NOT_SCREEN", "S_halt": "ok", "S_no_log_rc0": "ok"}
+    one("the real kit's controls, ten of them by hand", all(asked.get(k) == v for k, v in some.items()) and len(asked) >= 49, "%d named" % len(asked)); n += 1
+    one("the real table has every pin", live is not None and all(k in live for k in PIN_KEYS), live and [live.get(k, "ABSENT")[:8] for k in PIN_KEYS]); n += 1
+    print("\ncontrols_gate_verus selftest: %d arms, %d failed" % (n, bad))
+    print("DIFFERENTIAL: %d of the %d refused records EXIT 0 under the one-line predicate this replaces." % (differential, len(cases) - 1))
+    shutil.rmtree(root, ignore_errors=True)
     return 1 if bad else 0
 
 
-if __name__ == "__main__":
-    if "--selftest" in sys.argv:
-        sys.exit(selftest())
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) != 2:
-        sys.exit(__doc__)
-    req = DEFAULT_REQUIRE
-    age = None
+def main():
+    if sys.argv[1:] == ["--selftest"]:
+        return selftest()
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]; age = None; quiet = False
     for a in sys.argv[1:]:
-        if a.startswith("--require="):
-            req = a.split("=", 1)[1].split(",")
-        if a.startswith("--max-age-h="):
+        if a == "--quiet":
+            quiet = True
+        elif re.fullmatch(r"--max-age-h=[0-9]+(\.[0-9]+)?", a):
             age = float(a.split("=", 1)[1])
-    ok, ref, note = gate(args[0], args[1], req, age)
-    if "--quiet" not in sys.argv:
+        elif a.startswith("--"):
+            args = []
+    if len(args) != 2:
+        print(__doc__, file=sys.stderr); return 2
+    ok, ref, note = gate(args[0], args[1], age)
+    if not quiet:
         for n in note:
             print("   ok  " + n)
     for r in ref:
         print("REFUSE: " + r)
     print("CONTROLS GATE: %s" % ("PASS" if ok else "REFUSE"))
-    sys.exit(0 if ok else 3)
+    return 0 if ok else 3
+
+
+if __name__ == "__main__":
+    sys.exit(main())

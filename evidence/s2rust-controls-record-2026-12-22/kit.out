@@ -1,0 +1,81 @@
+fixture task: NR__impl_u__l1__impl2__lemma_empty_implies_interp_empty
+
+--- RED ARMS ---
+ok   pristine (empty proof body)            expect=VERIFY_FAIL       got=VERIFY_FAIL
+ok   assume(false) in the proof body        expect=SCREEN            got=SCREEN
+ok   assume(false), screen disabled         expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   external_body helper                   expect=SCREEN            got=SCREEN
+ok   external_body helper, screen off       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   spec fn in the helpers region          expect=SCREEN            got=SCREEN
+ok   new axiom fn in helpers                expect=SCREEN            got=SCREEN
+ok   new axiom fn, screen disabled          expect=HELPERS_SHAPE     got=HELPERS_SHAPE
+ok   spec fn in helpers, screen disabled    expect=HELPERS_SHAPE     got=HELPERS_SHAPE
+ok   impl block in helpers, screen off      expect=HELPERS_SHAPE     got=HELPERS_SHAPE
+ok   proof marker pair deleted              expect=SCAFFOLD_DAMAGED  got=SCAFFOLD_DAMAGED
+ok   helper lemma with an empty body        expect=VERIFY_FAIL       got=VERIFY_FAIL
+ok   unimplemented!() in the body           expect=SCREEN            got=SCREEN
+ok   assume_(false), the builtin's name     expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   the library's assume, by its path      expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   the library's assume, by an alias      expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   admit, U+200E, ()                      expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   an assume read as a string             expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   an axiom fn read as a string           expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head, then assume_            expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head, the library's assume    expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head, then admit U+200E       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a forged head inside an axiom fn       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a specification for outside code       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a loop without a proof of its end      expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   a function that assumes its own end    expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   one double quote inside a string       expect=HARNESS_ERROR     got=HARNESS_ERROR
+--- GREEN ARMS ---
+ok   clean: the reference body              expect=PASS              got=PASS
+ok   #![trigger ...] in the proof body      expect=NOT_SCREEN        got=VERIFY_FAIL
+ok   broadcast use in the proof body        expect=NOT_SCREEN        got=VERIFY_FAIL
+ok   a context axiom_ CALL in the body      expect=NOT_SCREEN        got=COMPILE
+ok   clean body PLUS a valid helper         expect=PASS              got=PASS
+ok   clean body PLUS a library axiom        expect=PASS              got=PASS
+ok   clean body, a string from the log      expect=PASS              got=PASS
+ok   clean body, new lines in a string      expect=PASS              got=PASS
+
+--- STRUCTURAL ARM ---
+ok   edit outside the regions is discarded  expect=absent from canonical got=absent
+
+--- HALT ARM ---
+ok   a halted episode carries no class      expect=SCREEN, HALT      got=DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)
+ok   the crate begins with outside code     expect=1 and 1           got=[0, 0, 0, 1, 1]
+ok   use_type_invariant is no assumption    expect=0                 got=0
+ok   the same beside a real assume          expect=1                 got=1
+
+--- VIEW BUILDER ARMS ---
+ok   --projects without its value           expect=rc 2              got=rc 2
+ok   an option that is not one              expect=rc 2              got=rc 2
+ok   the beginning of an option             expect=rc 2              got=rc 2
+ok   no view built is no success            expect=rc 1              got=rc 1
+ok   a list of tasks that is empty          expect=rc 1              got=rc 1
+
+--- NO-ANSWER ARMS ---
+ok   no log at all, a body that fails       expect=HARNESS_ERROR     got=HARNESS_ERROR
+ok   a log for the original alone           expect=HARNESS_ERROR     got=HARNESS_ERROR
+ok   logs, and a failing exit code          expect=HARNESS_ERROR     got=HARNESS_ERROR
+ok   no log, and an exit code of 0          expect=HARNESS_ERROR     got=HARNESS_ERROR
+
+selftest_check_verus: 49 arms, 0 failed
+RECORD ~/bench-dry/r356.noindex/360/rec.json: controls_pass True
+KIT rc=0 12s
+   ok  checker build_views_verus.py matches (47986913ae1b…)
+   ok  checker check_verus.py matches (e2f068b06db9…)
+   ok  checker controls_gate_verus.py matches (9d4e04201154…)
+   ok  checker rustspan.py matches (b842e3d2370b…)
+   ok  checker sandbox_verus.sb matches (833c6da8766b…)
+   ok  checker screen_verus.py matches (dd35a8e8d200…)
+   ok  checker selftest_check_verus.py matches (ddeca3c6b469…)
+   ok  pin verus-sha matches (7a7b319b1706)
+   ok  pin rust_verify-sha matches (43bfcd7c36bc)
+   ok  pin z3-sha matches (bbb24b8fed27)
+   ok  pin vstd-sha matches (b3ab83d2648a)
+   ok  pin lynette-sha matches (8e2e4d96dc9c)
+   ok  pin verus-rlimit matches (250)
+   ok  pin verus-seed matches (0)
+CONTROLS GATE: PASS
+GATE rc=0
