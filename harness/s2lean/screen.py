@@ -36,6 +36,15 @@ TOKENS = [
     # that make a macro or a notation, that hand `aesop` a rule, or that enter a namespace as `namespace` does.
     "binder_predicate", "notation3", "set_library_suggestions", "add_aesop_rules", "with_weak_namespace", "eval%", "#html", "#sample",
     "grind_propagator", "builtin_grind_propagator",
+    # ADDENDUM 2 of the same amendment (2026-12-22): Lean 4.27's 2,175 keywords read one by one. First the words that evaluate an ordinary function of the author's, then those that
+    # declare or register code, evaluate a term of the author's as code, or reach for the network, a program or a file that the text names.
+    "#aesop_stats", "#find_syntax", "#widget", "from_lrat", "lrat_proof", "mk_rpc_widget%", "pi_lower_bound", "pi_upper_bound", "plausible", "show_panel_widgets",
+    "success_if_fail_with_msg", "test_extern", "trace", "with_panel_widgets",
+    "#clear_deprecations", "#import_diff", "#leansearch", "#lint", "#loogle", "#search", "#statesearch", "#test", "builtin_bv_normalize_proc", "builtin_command_code_action", "builtin_sevalproc",
+    "bv_check", "declare_aesop_exception", "declare_aesop_rule_sets", "declare_bitwise_int_theorems", "declare_bitwise_uint_theorems", "declare_command_config_elab", "declare_config_elab",
+    "declare_config_getter", "declare_int_theorems", "declare_simp_like_tactic", "declare_uint_theorems", "elab_stx_quot", "leading_parser", "polyrith", "register_builtin_option",
+    "register_error_explanation", "register_hint", "register_label_attr", "register_linter_set", "register_option", "register_simp_attr", "register_tactic_tag", "register_try?_tactic",
+    "trailing_parser",
 ]
 # `tactic` declares or adds a rule that is code (`@[tactic k]`, `@[aesop norm tactic]`, `aesop (add norm tactic ev)`), so the word is refused
 # wherever it stands, but for the ordinary `conv => tactic => ...`.
@@ -79,12 +88,37 @@ _OPEN, _ALONE = re.compile("open"), re.compile(r"\b(?:%s)\b(?!\.)" % "|".join(HO
 _NAME = r"[\w.'!?" + "\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u017f\u0391-\u039f\u03a1-\u03a2\u03a4-\u03a9\u03b1-\u03ba\u03bc-\u03fb\u1d62-\u1d6a\u1f00-\u1ffe\u2080-\u2089\u2090-\u209c\u2100-\u214f\u2c7c\U0001d49c-\U0001d59f" + "]"
 _NEXT = re.compile(r"\s*(?:--|/-)|\s+(?!(?:open|namespace)(?!" + _NAME + r"))(?=" + _NAME + r")([\w.'!?]*)" + _NAME + "*")      # what comes next in the list of an `open`: a comment, or a name
 _NAMESPACE, _HOME = re.compile(r"namespace(?:\s+(%s)(?![\w'!?])|\s*(?:--|/-))" % "|".join(HOMES)), re.compile(r"\b(?:%s)\b" % "|".join(HOMES))
-# The options of a tactic are a term, and Lean evaluates it. Two families have options that are code of the elaborator's own kind: `linarith` (`discharger`, `preprocessors`,
-# `oracle`) and `solve_by_elim` (`proc`, `suspend`, `discharge`). So `config :=` is allowed before a plain record alone, closed by the bracket that opened the option, whose values are `true`,
-# `false`, a number, a name after a point or `.pos [1]`. The five options that no other tactic has are refused wherever they are given, with the two records that hold them;
-# `discharger` is refused inside a record, because `simp (discharger := tac)` takes a tactic.
-_PLAIN_CONFIG = (r"\s*:=\s*\{\s*(?:(?!discharger\b)[A-Za-z]\w*\s*:=\s*(?:true|false|\d+(?:_\d+)*|\.(?:pos|neg)\s*\[[\d\s,]*\]|\.[A-Za-z]\w*)(?![\w.'!?])(?:\s*,)?\s*)*\}\s*\)")
-_CONFIG = re.compile(r"(?:simp_)?config(?=\s*(?::=|--|/-))(?!%s)" % _PLAIN_CONFIG)
+# The value of a tactic's option is a term, and Lean 4.27 compiles it and runs it: a function of the author's in it runs too. Two families even have options that are code of the elaborator's
+# own kind: `linarith` (`discharger`, `preprocessors`, `oracle`) and `solve_by_elim` (`proc`, `suspend`, `discharge`). No value is plain: `500` is asked of an instance `OfNat Nat 500`,
+# which the author can give, and `true` and `.foo` can be functions of the author's (each driven). So `config :=` is refused, and so is every option that is given a value in
+# brackets, `(maxSteps := 500)`. The switches `+name` and `-name` stay: Lean makes their value itself. An option's name may be the last part of a path to it.
+_CONFIG = re.compile(r"(?:simp_)?config(?=\s*(?::=|--|/-))")
+# The options by name: every field of the 34 records that the pinned Lean and mathlib evaluate for a tactic (evidence/s2lean-screen-values-2026-12-22/, asked of Lean), but the seven of OPTIONS below, and `discharger`:
+# `simp (discharger := tac)` takes a tactic, and the grammar of the others refuses that word there.
+VALUED = (
+    "abstract abstractProof ac acNf acSteps all allowSynthFailures andFlattening applyHypsTransparency approx arith assumptionTransparency autoUnfold "
+    "backtracking beqEq beta binaryProofs bitVecOfNat canonHeartbeats castMode castTransparency catchRuntime clean closePost closePre "
+    "commitIndependentGoals congrConsts constructor contextual debug decide descend destructProductsTransparency detailed distrib dsimp elimLets em ematch "
+    "embeddedConstraintSubst enableSimp enableUnfold enums eta etaExpand etaStruct exfalso exp ext extAll failIfUnchanged fixedInt funCC funext gen "
+    "graphviz grind ground harder hoFns ignoreInstances implicationHyp implicitDefEqProofs implicits index inj instances intro introsTransparency? iota jp "
+    "kernel lax leave letToHave lia lift linarith lookahead main matchEqs max maxArgs maxDepth maxDischargeDepth maxGoals maxNormIterations "
+    "maxRuleApplicationDepth maxRuleApplications maxSafePrefixRuleApplications maxSize maxSteps maxTransitionDepth mbtc memoize merge min minimize missing "
+    "mode name native newGoals numInst numRetries occs offsetCnstrs only onlyGivenNames order partialApp preTransparency preferLHS preserveBinderNames proj "
+    "proofs properties qlia quiet randomSeed red reducible revert ring ringSteps sameFun shortCircuit singlePass splitDisjunctions splitHypotheses splitImp "
+    "splitIndPred splitIte splitMatch splitMinMax splitNatAbs splitNatSub splitNe splits star stepLimit strategy structures suggestions symm "
+    "synthAssignedInstances targetOnly terminal timeout toApplyConfig toConfig toExtractLetsConfig toNoopConfig trace traceDiscarded traceScript "
+    "traceShrink traceShrinkCandidates traceSuccesses transparency trimProofs trivial try? typeEqs types underBinder unfoldPartialApp useCongrSimp "
+    "useContext useDefaultSimpSet useRewrite useSimpAll useSorry usedOnly values verbose warnExponents warnOnNonterminal wrapWithBy zeta zetaDelta zetaHave "
+    "zetaReduce zetaUnused ").split()
+_NAMED = re.compile(r"(%s)(?=\s*(?::=|--|/-))" % "|".join(map(re.escape, VALUED)))
+_GIVEN = re.compile(r"(?:[\w'!?]+\.)*" + _NAMED.pattern)
+# Native evaluation, in every form that Lean 4.27 has: the tactic, the switch (no blank may stand in it), and the two functions that the kernel evaluates with the two axioms about them.
+_NATIVE = re.compile(r"(?:native_decide|reduceBool|reduceNat|ofReduceBool|ofReduceNat|\+native)(?![A-Za-z0-9_!?'])")
+# The tactic of an `autoParam` is a value of type Syntax, and a text can build one that holds any tactic, `run_tac` too, out of pieces of strings.
+# ONLY THE PLAIN FORM IS HELD: Lean also infers both from the type of a function such as `Array.set`, and a body that goes that way holds none of these words. The sandbox and
+# the kernel replay hold there (ADDENDUM 2, Limits; control B_inferred_tactic).
+_BY_HAND = re.compile(r"(?:autoParam|T?Syntax)(?![A-Za-z0-9_!?'])")
+# The options that no other tactic has and that hold code of the elaborator's own kind, with the two records that hold them, are refused wherever they are given a value, in a record too.
 OPTIONS = ["proc", "suspend", "discharge", "oracle", "preprocessors", "toBacktrackConfig", "toApplyRulesConfig"]
 _OPTION = re.compile(r"(?:%s)(?=\s*(?::=|--|/-))" % "|".join(OPTIONS))
 # `aesop (add norm ev)` runs `ev` when its type is a rule's, and the type need not be written: Lean finds it. Four tactics hand such a clause on to aesop. Comments may stand
@@ -171,9 +205,9 @@ def _opened(s):
         if first[i]: yield (m.start(),) + first[i]
 
 
-def _rules_added(s):
-    """The places of `(add`, whatever blanks and comments stand between."""
-    adds = {m.start() for m in _ADD.finditer(s)}; last = max(adds, default=-1); ends = {}      # ends: from a place, where its blanks and comments end
+def _brackets(s):
+    """(place, end) of every `(`: where the blanks and comments behind it end."""
+    ends = {}      # from a place, where its blanks and comments end
     lines = [m.end() for m in _NEWLINE.finditer(s)]      # the end of a line is looked up here: a line of comment that holds many brackets is not read again from each
     for m in _BRACKET.finditer(s):
         i, walked = m.end(), []
@@ -183,7 +217,23 @@ def _rules_added(s):
             elif n < len(lines): i = lines[n]
             else: ends[i] = i
         for w in walked: ends[w] = ends[i]
-        if ends[i] in adds or (s.startswith("/-", ends[i]) and last > ends[i]): yield m.start()
+        yield m.start(), ends[i]
+
+
+def _rules_added(s):
+    """The places of `(add`, whatever blanks and comments stand between."""
+    adds = {m.start() for m in _ADD.finditer(s)}; last = max(adds, default=-1)
+    return [p for p, end in _brackets(s) if end in adds or (s.startswith("/-", end) and last > end)]
+
+
+def _values_given(s):
+    """(place, name) of every option that is given a value in brackets. A comment that holds a comment is not followed, and is refused when an option is named so anywhere after it."""
+    last = max((m.start() for m in _NAMED.finditer(s)), default=-1); found = {}      # found: from where a bracket's blanks end, the option there. No name is read twice
+    if last < 0: return
+    for p, end in _brackets(s):
+        if end not in found: found[end] = _GIVEN.match(s, end)
+        if found[end]: yield found[end].start(1), found[end].group(1)
+        elif s.startswith("/-", end) and last > end: yield p, "(/-"
 
 
 def _blank(m):
@@ -200,6 +250,9 @@ def screen_text(text):
     hits += [(m.start(), "RuleTac") for m in _RULE_TAC.finditer(s)]
     hits += [(m.start(), m.group(0)) for m in _CONFIG.finditer(s) if not _in_a_name(s, m.start())]
     hits += [(m.start(), m.group(0)) for m in _OPTION.finditer(s) if not _in_a_name(s, m.start(), field=False)]
+    hits += [(m.start(), m.group(0)) for m in _NATIVE.finditer(s) if m.group(0)[0] == "+" or not _in_a_name(s, m.start(), field=False)]
+    hits += [(m.start(), m.group(0)) for m in _BY_HAND.finditer(s) if not _in_a_name(s, m.start(), field=False)]
+    taken = {p for p, _ in hits}; hits += sorted({(p, w) for p, w in _values_given(s) if p not in taken})
     if _AESOP.search(s): hits += [(p, "(add") for p in _rules_added(s)]
     for word, found, home in (("open", _opened(s), _ALONE), ("namespace", ((m.start(), m.end(), m.group(1) or "") for m in _NAMESPACE.finditer(s)), _HOME)):
         last = max((m.start() for m in home.finditer(s)), default=-1)
@@ -232,33 +285,61 @@ RULES = [
     (lambda: "`set_option`, but for `maxHeartbeats`, `maxRecDepth` or `synthInstance.<name>` with a number in digits, such as `400000` or `400_000`, and `in`, and `linter.<name>` with `true` or `false`",
      ["set_option pp.all true", "set_option maxHeartbeats 400000\nby simp", "set_option maxHeartbeats 0x100 in\nby simp"], ["set_option maxHeartbeats 400000 in\nby simp", "set_option maxHeartbeats 400_000 in\nby simp", "set_option linter.style.longLine false"],
      _TOK, ALLOWED_SET_OPTION, ALLOWED_LINTER_OPTION),
-    (lambda: "an attribute that is not one of %s; or a list `@[...]` that holds a comment, a character such as `']'`, a string of more than words, points and hyphens, or a sign other than "
+    (lambda: "an attribute that is not one of %s; or a list `@[...]` that is not closed, in a comment too, or that holds a comment, a character such as `']'`, a string of more than words, points and hyphens, or a sign other than "
              "`. , : = ! ? ↓ ↑ ← - ( ) [ ] { }`" % _EVERY(sorted(ALLOWED_ATTRS)),
      ["@[norm_num] theorem a : T := b", "@[simp /- c -/] theorem a : T := b", "@[simp ']'] theorem a : T := b", "@[deprecated \"a/b\"] theorem a : T := b", "@[simp 1+1] theorem a : T := b", "@[simp"],
      ["@[simp] theorem a : T := b", "@[deprecated foo' (since := \"2026-01-02\"), simp ↓ high, ext] theorem a : T := b"], _PLAIN_ATTRS),
     (lambda: "a name in guillemets, `«...»`", "exact «a b»", "exact ab", _QUOTED),
-    (lambda: "a name of Lean's own machinery: `Aesop.<name>`; %s under `Lean.` or `Mathlib.`; one of the types %s, after a point too, as in `Foo.TacticM`; any name that holds `RuleTac`" % (_EVERY(META_PLACES), _EVERY(META_TYPES)),
+    (lambda: "a name of Lean's own machinery: `Aesop.<name>`; %s under `Lean.` or `Mathlib.`; one of the types %s; each of them after a point too, as in `Foo.TacticM` or `Foo.Lean.Meta`; any name that holds `RuleTac`" % (_EVERY(META_PLACES), _EVERY(META_TYPES)),
      ["def a : Lean.Elab.Attribute := b", "exact Aesop.foo", "def a : Foo.TacticM Unit := b", "exact myRuleTacs"], ["exact Lean.Omega.foo", "exact Mathlib.Vector.bar", "def myTacticM := 1"], _META, _RULE_TAC),
     (lambda: "`open` of `Lean`, `Aesop` or `Mathlib`, and `namespace` of one of them or of a name under it, such as `Lean.X`, after a point too, as in `x.open Lean`; where a comment follows the names after `open`, or the word `namespace`, "
              "one of the three words standing alone anywhere later is enough",
      ["open Lean", "exact x.open Lean", "exact x.namespace Lean", "open Nat Mathlib in\nrfl", "namespace Lean.X", "open Nat\n-- the order\nrfl -- as in Lean", "namespace -- c\n Foo\n-- as in Lean"],
      ["open Nat Finset", "open Lean.Omega", "open Nat\n-- the order\nexact Lean.Omega.foo", "open Nat\ntheorem c : T := b -- as in Lean"], _OPEN, _ALONE, _NEXT, _NAMESPACE, _HOME),
-    (lambda: "`config` or `simp_config` before `:=` or a comment, but for a plain record closed by the option's own bracket, such as `(config := { decide := true, maxSteps := 100000 })`: each value is `true`, `false`, "
-             "a number, a name after a point (`.all`) or a list such as `.pos [1, 2]` or `.neg [1]`, and no field is `discharger`",
-     ["by simp (config := c)", "exact { s with config := 5 }", "-- the config -- of it", "by simp (config := { maxSteps := f 5 })", "by linarith (config := { discharger := true })", "by aesop (simp_config := x)"],
-     ["by simp (config := { decide := true, maxSteps := 100000 })", "by rw (config := { occs := .pos [1, 2], transparency := .all }) [h]", "by simp (discharger := positivity)", "-- the config of it\nexact s.config := 1"], _CONFIG),
+    (lambda: "`config` or `simp_config` before `:=` or a comment, whatever the value",
+     ["by simp (config := c)", "exact { s with config := 5 }", "-- the config -- of it", "by simp (config := { decide := true })", "by aesop (simp_config := x)"],
+     ["by simp +decide", "by simp (discharger := positivity)", "-- the config of it\nexact s.config := 1"], _CONFIG),
     (lambda: "the options %s before `:=` or a comment, after a point too, as in `s.proc := f`" % _EVERY(OPTIONS), ["by solve_by_elim (proc := f)", "exact s.proc := f", "-- the oracle -- of it"], ["by simp (discharger := positivity)", "-- the oracle of it\nrfl"], _OPTION),
     (lambda: "`(add ...)`, with blanks or comments after the bracket too, where the section also holds %s anywhere, in a comment or in a longer name; and there also a bracket before a comment that holds "
              "a comment, when `add` stands later" % _EVERY(RULE_TACTICS),
      ["by aesop (add norm f)", "-- by finiteness of S\nexact ( -- c\n add x y)", "by aesop\nexact ( /- c /- d -/ -/ x)\n-- add the two"], ["by aesop", "exact (add x y)", "by aesop\nexact (add_comm x y)"], _AESOP, _ADD),
+    (lambda: "in round brackets, one of the names below before `:=` or a comment, as in `(maxSteps := 500)` or `(max -- c`, with blanks or comments after the bracket too: an option of a tactic may be given no value, whatever it is (`+name` and `-name` switch an option, and are not meant). "
+             "The names, each also as the last part of a name with points: %s; and a bracket before a comment that holds a comment, when one of these names, or a longer word that ends in one, such as `domain`, stands before `:=` or a comment later" % _EVERY(VALUED),
+     ["by simp (maxSteps := 500)", "by simp (decide := true)", "by rw (occs := .pos [1]) [h]", "by simp ( -- c\n maxSteps /- d -/ := 5)", "by solve_by_elim (toApplyRulesConfig.maxDepth := 5)", "exact ( /- c /- d -/ -/ x)\nlet max := 5", "exact (max -- c\n a b)", "exact ( /- c /- d -/ -/ x)\nlet domain := 5"],
+     ["by simp +decide -zeta", "by simp (discharger := positivity)", "exact foo (n := 5) (hmax := h)", "let max := 5", "exact { s with max := 5 }", "exact ( /- c /- d -/ -/ x)"], _NAMED, _GIVEN),
+    (lambda: "`native_decide`, `reduceBool`, `reduceNat`, `ofReduceBool` or `ofReduceNat`, after a point too, as in `Lean.ofReduceBool`, and `+native` wherever it stands, as in `a+native`",
+     ["by native_decide", "by decide +native", "exact Lean.ofReduceBool a b h"], ["by decide +kernel", "exact my_native_decide", "by simp [reduceIte]"], _NATIVE),
+    (lambda: "`autoParam`, `Syntax` or `TSyntax`, after a point too, as in `Lean.Syntax`", ["theorem a (h : autoParam T s) : T := h", "def s : Lean.Syntax := x", "def s : TSyntax k := x"], ["exact foo_autoParam", "def MySyntax := 1"], _BY_HAND),
 ]
-RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom` or `h.axiom`, is not meant. But one that begins with `#` is meant wherever it stands, and one that ends with `%` also where a name follows it at once, as in `eval%foo`. "
+RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom` or `h.axiom`, is not meant where a blank, a point or one of `(`, `{`, `⟨`, `,`, `;`, `:`, `@` stands before that name, or nothing: after any other sign it is, so write `simp [ Matrix.trace]` or `← h.trace`, with a blank, and not `simp [Matrix.trace]`. One that begins with `#` is meant wherever it stands, and one that ends with `%` also where a name follows it at once, as in `eval%foo`. "
                "It refuses the whole file, however good the proof is, if a section holds:")
 
 
 def rules_text():
     return "\n".join([RULES_BEGIN] + ["  - %s;" % say() for say, *_ in RULES])[:-1] + ".\n"
 
+
+# Every option of ADDENDUM 2 by its name, written down a second time: the cases below ask for each, and a name that goes from VALUED goes from here only by hand.
+_ASKED = (
+    "abstract abstractProof ac acNf acSteps all allowSynthFailures andFlattening applyHypsTransparency approx arith assumptionTransparency autoUnfold "
+    "backtracking beqEq beta binaryProofs bitVecOfNat canonHeartbeats castMode castTransparency catchRuntime clean closePost closePre "
+    "commitIndependentGoals congrConsts constructor contextual debug decide descend destructProductsTransparency detailed discharge distrib dsimp elimLets "
+    "em ematch embeddedConstraintSubst enableSimp enableUnfold enums eta etaExpand etaStruct exfalso exp ext extAll failIfUnchanged fixedInt funCC funext "
+    "gen graphviz grind ground harder hoFns ignoreInstances implicationHyp implicitDefEqProofs implicits index inj instances intro introsTransparency? iota "
+    "jp kernel lax leave letToHave lia lift linarith lookahead main matchEqs max maxArgs maxDepth maxDischargeDepth maxGoals maxNormIterations "
+    "maxRuleApplicationDepth maxRuleApplications maxSafePrefixRuleApplications maxSize maxSteps maxTransitionDepth mbtc memoize merge min minimize missing "
+    "mode name native newGoals numInst numRetries occs offsetCnstrs only onlyGivenNames oracle order partialApp preTransparency preferLHS preprocessors "
+    "preserveBinderNames proc proj proofs properties qlia quiet randomSeed red reducible revert ring ringSteps sameFun shortCircuit singlePass "
+    "splitDisjunctions splitHypotheses splitImp splitIndPred splitIte splitMatch splitMinMax splitNatAbs splitNatSub splitNe splits star stepLimit strategy "
+    "structures suggestions suspend symm synthAssignedInstances targetOnly terminal timeout toApplyConfig toApplyRulesConfig toBacktrackConfig toConfig "
+    "toExtractLetsConfig toNoopConfig trace traceDiscarded traceScript traceShrink traceShrinkCandidates traceSuccesses transparency trimProofs trivial "
+    "try? typeEqs types underBinder unfoldPartialApp useCongrSimp useContext useDefaultSimpSet useRewrite useSimpAll useSorry usedOnly values verbose "
+    "warnExponents warnOnNonterminal wrapWithBy zeta zetaDelta zetaHave zetaReduce zetaUnused ").split()
+_WORDS = ("#aesop_stats #find_syntax #widget from_lrat lrat_proof mk_rpc_widget% pi_lower_bound pi_upper_bound plausible show_panel_widgets success_if_fail_with_msg test_extern trace with_panel_widgets "
+          "#clear_deprecations #import_diff #leansearch #lint #loogle #search #statesearch #test builtin_bv_normalize_proc builtin_command_code_action builtin_sevalproc bv_check declare_aesop_exception "
+          "declare_aesop_rule_sets declare_bitwise_int_theorems declare_bitwise_uint_theorems declare_command_config_elab declare_config_elab declare_config_getter declare_int_theorems declare_simp_like_tactic "
+          "declare_uint_theorems elab_stx_quot leading_parser polyrith register_builtin_option register_error_explanation register_hint register_label_attr register_linter_set register_option register_simp_attr "
+          "register_tactic_tag register_try?_tactic trailing_parser").split()
 
 CASES = [  # (body, expected tokens)
     ("by\n  -- no sorry left here, no macro_rules either\n  intro impl; exact Iff.rfl", ["macro_rules@2"]),
@@ -293,7 +374,7 @@ CASES = [  # (body, expected tokens)
     ("@[implemented_by cheat] def f : Nat := 0", ["implemented_by@1"]),
     ("theorem h.sorry : True := trivial\nexact List.IsPrefix.refl _\nexact foo_prefix", []),
     ("@[command_elab Parser.Command.printAxioms] def x : CommandElab := fun _ => pure ()", ["command_elab@1", "CommandElab@1"]),
-    ("theorem two : (2:Nat)+2=4 := by native_decide", []),
+    ("theorem two : (2:Nat)+2=4 := by native_decide", ["native_decide@1"]),      # ADDENDUM 2; before it the axiom list refused such a proof
     ('s!"value {x} run_cmd" ++ "y"', ["run_cmd@1"]),   # over-read, by the rule of 2026-12-22: strings are read
     ('"value run_cmd" ++ "y"', ["run_cmd@1"]),
     ('r#"raw \\" #eval"# ++ "x"', ["#eval@1"]),        # over-read: strings are read
@@ -302,7 +383,7 @@ CASES = [  # (body, expected tokens)
     ("unsafe def u : Nat := 0", ["unsafe@1"]),
     ("opaque o : Nat", ["opaque@1"]),
     ("import Mathlib", ["import@1"]),
-    ("line1\n-- #eval here\nsyntax \"#test \" term : command", ["#eval@2", "syntax@3"]),
+    ("line1\n-- #eval here\nsyntax \"#test \" term : command", ["#eval@2", "syntax@3", "#test@3"]),
     ("open Lean Elab Command in\n@[command_elab Lean.Parser.Command.declaration] def hij : CommandElab := fun _ => IO.FS.writeFile \"x\" \"y\"", ["open Lean@1", "command_elab@2", "Lean.Parser@2", "CommandElab@2", "IO@2"]),
     ("theorem h : True := by have s := include_str \"/etc/hosts\"; trivial", ["include_str@1"]),
     ("#eval IO.Process.run { cmd := \"curl\" }", ["#eval@1", "IO@1"]),
@@ -405,7 +486,7 @@ CASES = [  # (body, expected tokens)
     ("by simp [-simprocs, foo]", []),
     ("by simp only [simprocs, ↓reduceIte, Nat.reduceAdd]", []),
     ("@[simp] lemma a : T := rfl\n@[ext, reducible] def b := c\n@[local simp ↓ high] theorem d : T := rfl", []),
-    ("@[simps (config := { rhsMd := .default }) [a, b]] def e := f", ["@[simps]@1"]),
+    ("@[simps (config := { rhsMd := .default }) [a, b]] def e := f", ["@[simps]@1", "config@1"]),
     ("@[elab_as_elim, inline] def e := f\n@[-simp] theorem g : T := rfl", []),
     ("@[aesop safe [constructors, cases]] inductive E", ["@[aesop]@1"]),
     ("by norm_num [foo]; positivity", []),
@@ -462,7 +543,7 @@ CASES = [  # (body, expected tokens)
     ("by aesop ( -- c\n add norm -100 ev)", ["(add@1"]),
     ("by aesop\n  (add safe h)", ["(add@2"]),
     ("by linarith (config := { discharger := do x })\nby nlinarith (config := { splitNe := true, oracle := x })", ["config@1", "config@2", "oracle@2"]),
-    ("by linarith (config := { preprocessors := .x })\nby linarith (config := { splitNe := true, discharger := true })\nby linarith (config := { oracle := .x })", ["preprocessors@1", "config@2", "oracle@3"]),
+    ("by linarith (config := { preprocessors := .x })\nby linarith (config := { splitNe := true, discharger := true })\nby linarith (config := { oracle := .x })", ["config@1", "preprocessors@1", "config@2", "config@3", "oracle@3"]),
     ("by linarith (config := c)\nby linarith (config := ⟨do x, true⟩)\nby linarith (config := { c with splitNe := true })", ["config@1", "config@2", "config@3"]),
     ("by linarith (config /- c -/ := { discharger := do x })\nby simp (config := f; {})\nby aesop (simp_config := f x)", ["config@1", "config@2", "simp_config@3"]),
     ("by simp (config := { maxSteps := f 5 })\nby simp (config := { maxSteps := 5 + x })\nby simp (config := { zeta := true && x })", ["config@1", "config@2", "config@3"]),
@@ -490,7 +571,7 @@ CASES = [  # (body, expected tokens)
     ("namespace -- c\n  Mathlib.X", ["namespace@1"]),
     ("namespace /- c -/ Aesop\n", ["namespace@1"]),
     ("exact s.config\n-- the config of the machine, a config\nexact { s with config := 5 }", ["config@3"]),      # over-read: a field that is called config
-    ("by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config := { occs := .neg [1] }) [h]\nby simp (config := { maxSteps := 200_000 } )", []),
+    ("by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config := { occs := .neg [1] }) [h]\nby simp (config := { maxSteps := 200_000 } )", ["config@1", "config@2", "config@3"]),
     # after the tenth reading: every type and every place by its name, and one comment line that holds many openings of a comment
     ("def a : TacticM ⟨MetaM, TermElabM, CommandElabM, CoreM, SimpM, MacroM, DelabM⟩ := b\ndef a : UnexpandM ⟨GrindM, GoalM, BaseM, Simproc, DSimproc⟩ := b\n"
      "def a : NormNumExt ⟨PositivityExt, Unexpander, TacGen, CommandElab, TermElab⟩ := b",
@@ -518,8 +599,8 @@ CASES = [  # (body, expected tokens)
     ("by aesop ( -- c", []),
     ("by aesop ( -- c\n-- d\n  add norm f)", ["(add@1"]),
     # ... and what stays allowed near them
-    ("by simp (config := { decide := true, zeta := false, maxSteps := 100000 })\nby linarith (config := {})\nby rw (config := { occs := .all\n  transparency := .default }) [h]", []),
-    ("by simp (discharger := positivity)\nby field_simp (disch := assumption)\nby linarith +splitNe\nby solve_by_elim (maxDepth := 5)", []),
+    ("by simp (config := { decide := true, zeta := false, maxSteps := 100000 })\nby linarith (config := {})\nby rw (config := { occs := .all\n  transparency := .default }) [h]", ["config@1", "config@2", "config@3"]),      # allowed until ADDENDUM 2
+    ("by simp (discharger := positivity)\nby field_simp (disch := assumption)\nby linarith +splitNe\nby solve_by_elim (maxDepth := 5)", ["maxDepth@4"]),
     ("exact (add x y)\n-- the proc and its config_x, which suspend\nexact foo_config", []),
     ("by aesop (erase foo) -- add the two", []),
     ("by aesop\nexact ( -- c\n x)", []),
@@ -534,7 +615,43 @@ CASES = [  # (body, expected tokens)
     ("-- the prefix sums of xs, a prefix, and its longest common prefix.\nexact List.prefix_append _ _", []),
     ("open Nat Real\n-- the usual order\ntheorem a : T := b", []),
     ("open Nat in\ntheorem c : T := b -- as in Lean", []),
-    ("@[deprecated foo (since := \"2026-01-02\"), simps (config := { rhsMd := .default }) [a, b]] def a := b", ["@[simps]@1"]),
+    ("@[deprecated foo (since := \"2026-01-02\"), simps (config := { rhsMd := .default }) [a, b]] def a := b", ["@[simps]@1", "config@1"]),
+    # ADDENDUM 2 (2026-12-22): what evaluates an ordinary function of the author's. Each form was driven on the pinned Lean (evidence/s2lean-screen-values-2026-12-22/), and ran but for the ones that say so
+    ("\n".join(w + " x" for w in _WORDS), ["%s@%d" % (w, i + 1) for i, w in enumerate(_WORDS)]),
+    ("\n".join("by t (%s := x)" % n for n in _ASKED), ["%s@%d" % (n, i + 1) for i, n in enumerate(_ASKED)]),
+    ("def g (n : Nat) : Bool := n == n\ntheorem t : g 3 = true := by native_decide", ["native_decide@2"]),
+    ("by decide +native\nby decide (native := true)", ["+native@1", "native@2"]),
+    ("exact Lean.ofReduceBool k true rfl\nexact Foo.ofReduceNat k 5 rfl\nexact Lean.reduceBool k\nexact reduceNat k", ["ofReduceBool@1", "ofReduceNat@2", "reduceBool@3", "reduceNat@4"]),
+    ("theorem aux (_h : autoParam True s) : True := trivial\ndef s : Lean.Syntax := .missing\ndef u : TSyntax `term := t\ndef v : Foo.autoParam T s := b", ["autoParam@1", "Syntax@2", "TSyntax@3", "autoParam@4"]),
+    # no value is plain: `500` is asked of an instance of the author's, `true` and `.foo` can be functions of the author's
+    ("instance : OfNat Nat 500 := \u27e8g 3\u27e9\nby simp (maxSteps := 500)\nby simp (config := { maxSteps := 500 })", ["maxSteps@2", "config@3"]),
+    ("def Bool.foo : Bool := g 3\nby simp (decide := .foo)\nby simp (config := { decide := .foo })", ["decide@2", "config@3"]),
+    ("namespace Foo\ndef true : Bool := g 3\nby simp (decide := true)\nby simp (config := { decide := true })", ["decide@3", "config@4"]),
+    ("by rw (occs := .pos [1]) [h]\nby rw (config := { occs := .pos [1] }) [h]", ["occs@1", "config@2"]),
+    # the brackets, as Lean reads them: blanks and comments after them, a path to a field, and a comment before the sign
+    ("by solve_by_elim ( /- c -/ maxDepth /- d -/ := g 5)\nby solve_by_elim ( -- c\n  maxDepth := g 5)\nby solve_by_elim (\n  maxDepth -- c\n := g 5)", ["maxDepth@1", "maxDepth@3", "maxDepth@5"]),
+    ("by solve_by_elim (toApplyRulesConfig.maxDepth := g 5)\nby solve_by_elim (toApplyRulesConfig.toApplyConfig.newGoals := x)\nby t (a.b'.trace := x)", ["maxDepth@1", "newGoals@2", "trace@3"]),
+    ("by solve_by_elim ( /- a /- b -/ c -/ maxDepth := g 5)", ["(/-@1"]),
+    ("by simp (discharger := simp (maxSteps := x))\nby simp +decide (maxSteps := x)", ["maxSteps@1", "maxSteps@2"]),
+    ("by simp " + "( -- c\n" * 30000 + "maxSteps := 5)", ["maxSteps@30001"]),
+    ("by simp " + "( /-" * 30000 + " maxSteps := 5)", ["(/-@1"] * 30000),
+    ("by simp ( -- a (\n maxSteps := 5)", ["maxSteps@2"]),      # two brackets, one option
+    ("let max := 5\nby t ( /- c /- d -/ -/ maxDepth := 5)", ["(/-@2"]),
+    ("by t (\n" + "-- (\n" * 30000 + "maxDepth" + " " * 300000 + ":= 5)", ["maxDepth@30002"]),      # at once: no option is read again from every bracket
+    ("a" * 60000 + "\nexact (" + "a." * 30000 + "x)\nexact f" + "( " * 30000, []),
+    # ... and what stays allowed near them: a switch, a tactic that is handed over, an argument of another name, a field and a name of an honest text
+    ("by simp +decide -zeta\nby decide +kernel\nby simp +zetaDelta only [foo]", []),
+    ("exact foo (n := 5) (hmax := h) (motive := P) (maxDepth' := x) (maxDepth\u03b1 := x)\nexact foo (maxDepth.x := 1) (Nat.max a b) (maxDepth : Nat)", []),
+    ("let max := l.foldl max 0\nhave index := 5\nexact { s with max := 5, order := h }\nexact (max a b, index)", []),
+    ("exact ( /- c /- d -/ -/ x)\nlet k := 5", []),
+    ("let max := 5\nexact ( /- c /- d -/ -/ x)", []),
+    ("exact (motive := P) x; exact foo (index' := x) (maxDepth\u2081 := x)", []),
+    ("theorem my_native_decide : T := h.trace\nexact A.trace_add; exact foo_autoParam; exact MySyntax; exact a+native_x", []),
+    # `trace` is the end of a name of Mathlib's too. After a sign that is not in _BEFORE_A_NAME the name is not trusted, and the rules say so (the first reading of saltbench #580)
+    ("by simp [Matrix.trace]\nby rw [←h.trace]\nexact -A.trace", ["trace@1", "trace@2", "trace@3"]),
+    ("by simp [ Matrix.trace]\nby rw [← h.trace, Matrix.trace]\nexact (Matrix.trace A)", []),
+    ("exact (max -- c\n a b)", ["max@1"]), ("exact (max a b)", []),
+    ("by simp [Nat.reduceMod, reduceIte]\nby bv_decide\n#reduce 5\ntrace_state\nby conv => trace_state", []),
 ]
 
 
