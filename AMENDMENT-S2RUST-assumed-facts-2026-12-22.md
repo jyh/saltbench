@@ -33,9 +33,9 @@ release; a new release has to be asked again.
 The prompt (`base.md`, the same for every arm) says it in one sentence.
 
 ## What was measured
-- The fixture kit: 17 of 39 arms fail on the checker before this change, and 6 of 38 on the first form of the layer. After the second reading it has 47
+- The fixture kit: 17 of 39 arms fail on the checker before this change, and 6 of 38 on the first form of the layer. After the later readings it has 49
   arms, and none fails. 19 of 19 planted defects are caught (`evidence/s2rust-assumed-facts-2026-12-22/mutants.out`).
-- The run-shaped dry kit, which starts the real episode script with no model, passes 7 of 7 through the new layer, and the fence kit 36 of 36. The
+- The run-shaped dry kit, which starts the real episode script with no model, passes 7 of 7 through the new layer, and the fence kit 41 of 41. The
   dry kit ran on a copy whose `HASHES.txt` names the new prompt; in this tree it refuses until the hashes are made again, as it should.
 - **The twelve finished passes stand.** Each was asked again with the layer as it is now: no assumption in the file and none in its original, the same number
   of external bodies in both, and none of the other three kinds (`evidence/s2rust-assumed-facts-2026-12-22/episodes.tsv`). No body holds the text
@@ -59,6 +59,7 @@ The list of folders that this fence hides, which `check.py` shares, named two of
 theirs do. And `build_views_verus.py --projects AC,NR`, the form that the README gives, printed its usage text; it builds the pinned views now.
 
 **A denied name that goes through a link.** macOS compares resolved paths, and both checkers gave their fence the names as written. On the box where this
-was written `~/.gitconfig` is a link, and its target could be read through either fence; on the run box none of the names is a link. Each name is resolved
-now, in both. The Verus fence hides the client's folders by the beginning of their name too. Eight defects planted in that function are caught
-(`evidence/s2rust-assumed-facts-2026-12-22/fence-mutants.out`). The fence of the agent itself, `render_settings_verus.py`, is not changed here.
+was written `~/.gitconfig` is a link, and its target could be read through either fence; on the run box none of the names is a link. Both fences deny the
+link and what it leads to now, whether its name is in capitals or not. The Verus fence hides the client's folders by the beginning of their name too. The
+fence of the agent itself, `render_settings_verus.py`, is made from the same list, and gets both names. The defects planted there are caught
+(`evidence/s2rust-assumed-facts-2026-12-22/fence-mutants.out`).

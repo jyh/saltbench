@@ -90,14 +90,15 @@ DENY_PREFIX = ["~/.claude"]
 
 def deny_terms(trees, prefixes):
     """The profile's terms for these trees and these beginnings of names. Seatbelt compares RESOLVED paths, so each is resolved first: a tree
-    whole; of a prefix its folder, and beside it whatever a name with that beginning links to. This function stands
-    in s2lean/check.py and in s2rust/check_verus.py, and selftest_fence_verus.py asks that the two are equal."""
-    out = ['(subpath "%s")' % os.path.realpath(os.path.expanduser(p)) for p in trees]
-    for p in prefixes:
-        d, name = os.path.split(os.path.expanduser(p)); d = os.path.realpath(d)
+    whole, and the link too when its name is one; of a prefix its folder, and beside it whatever a name with that beginning links to, in capitals
+    or not, for macOS finds a file under either. This function stands in s2lean/check.py and in s2rust/check_verus.py, and selftest_fence_verus.py
+    asks that the two are equal."""
+    parts = lambda p: (lambda d, name: (os.path.realpath(d), name))(*os.path.split(os.path.expanduser(p).rstrip("/")))
+    out = ['(subpath "%s")' % q for p in trees for q in sorted({os.path.realpath(os.path.expanduser(p)), os.path.join(*parts(p))})]
+    for d, name in map(parts, prefixes):
         out.append('(regex #"^%s")' % re.escape(os.path.join(d, name)))
         out += ['(subpath "%s")' % os.path.realpath(os.path.join(d, f)) for f in sorted(os.listdir(d) if os.path.isdir(d) else ())
-                if f.startswith(name) and os.path.islink(os.path.join(d, f))]
+                if f.lower().startswith(name.lower()) and os.path.islink(os.path.join(d, f))]
     return out
 
 
@@ -117,7 +118,8 @@ def deny_read_paths(bench=None, cfg=None):
     Falling back to `~/bench` when $BENCH is unset would silently reinstate the exact defect this repairs, so
     an unset $BENCH contributes NO root rather than a guessed one, and the caller records which it used.
     """
-    paths = [os.path.expanduser(p) for p in DENY_READ]
+    # each name as it is written, and where it leads when it is a link: the agent's own fence is rendered from this list too
+    paths = [q for p in DENY_READ for q in dict.fromkeys((os.path.expanduser(p), os.path.realpath(os.path.expanduser(p))))]
     root = bench if bench is not None else os.environ.get("BENCH")
     if root:
         paths.append(os.path.realpath(os.path.expanduser(root)))

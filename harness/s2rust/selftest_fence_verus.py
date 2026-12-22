@@ -169,11 +169,11 @@ def main():
     # paths). Real files read through the real profile, as A11d does. The names are planted members of the two lists, put back at the end.
     keep = C.DENY_READ, list(getattr(C, "DENY_PREFIX", [])); base = os.path.realpath(work)
     far, away, link = (os.path.join(base, x) for x in ("far", "away", "ln"))
-    spots = dict(prefix=os.path.join(base, ".conf-two"), tree=os.path.join(far, "secret"), under=os.path.join(far, ".two-b"), linked=away, upper=os.path.join(base, "away2"), slash=os.path.join(base, ".three-x"), open=os.path.join(far, "open"))
+    spots = dict(prefix=os.path.join(base, ".conf-two"), tree=os.path.join(far, "secret"), under=os.path.join(far, ".two-b"), linked=away, upper=os.path.join(base, "away2"), slash=os.path.join(base, ".three-x"), itself=os.path.join(base, "away3"), open=os.path.join(far, "open"))
     for p in spots.values(): os.makedirs(p); open(os.path.join(p, "key"), "w").write("GT\n")
     os.symlink(far, link); os.symlink(away, os.path.join(base, ".conf-away")); os.symlink(spots["upper"], os.path.join(base, ".CONF-up"))
     C.DENY_READ = list(keep[0]) + [os.path.join(link, "secret")]; C.DENY_PREFIX = keep[1] + [os.path.join(base, ".conf"), os.path.join(link, ".two"), os.path.join(base, ".three") + "/"]
-    linkname = os.path.join(base, "named"); os.symlink(os.path.join(far, "secret"), linkname); C.DENY_READ.append(linkname)
+    linkname = os.path.join(base, "named"); os.symlink(spots["itself"], linkname); C.DENY_READ.append(linkname)
     prof = C.render_profile(verus, work, None).replace("(allow process-exec ", '(allow process-exec (literal "/bin/sh") (literal "/bin/bash") ')
     seen = {k: sandbox_run(prof, ["/bin/bash", "-c", 'read -r _ < "%s/key" 2>/dev/null && echo GT_READ || echo GT_DENIED' % p], work)[1] for k, p in spots.items()}
     where = subprocess.run(["/usr/bin/sandbox-exec", "-p", prof.replace("(allow process-exec ", '(allow process-exec (literal "/usr/bin/readlink") '), "/usr/bin/readlink", linkname], capture_output=True, text=True).stdout
@@ -184,10 +184,11 @@ def main():
     arm("A16c a prefix that goes through a link", "GT_DENIED" in seen["under"])
     arm("A16d the folder a denied name links to", "GT_DENIED" in seen["linked"])
     arm("A16e its neighbour is read (control)", "GT_READ" in seen["open"])
+    arm("A16l a denied name that is itself a link", "GT_DENIED" in seen["itself"], "~/.gitconfig is one on the box where this was found")
     arm("A16h the same, its name in capitals", "GT_DENIED" in seen["upper"], "macOS finds a file under either")
     arm("A16i a prefix with a slash at its end", "GT_DENIED" in seen["slash"])
     arm("A16j where a denied link leads is not told", where == "", repr(where))
-    arm("A16k the agent's own list has both names", linkname in agent and os.path.join(far, "secret") in agent)
+    arm("A16k the agent's own list has both names", linkname in agent and spots["itself"] in agent)
     cut = lambda f: open(f, encoding="utf-8").read().split("\ndef deny_terms(")[1].split("\n\n\n")[0]
     arm("A16g one deny_terms in both checkers", cut(C.__file__) == cut(os.path.join(HERE, "..", "s2lean", "check.py")))
     arm("A16f the client's folders are a prefix", "~/.claude" in keep[1], "%s" % keep[1])

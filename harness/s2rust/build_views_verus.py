@@ -235,7 +235,7 @@ def main():
     ap.add_argument("jsonl"); ap.add_argument("outdir"); ap.add_argument("--projects", default="AC,NR"); ap.add_argument("--only")
     a = ap.parse_args()
     jsonl, outdir = a.jsonl, a.outdir
-    only = a.only.split(",") if a.only else None
+    only = None if a.only is None else a.only.split(",")
     keep = set(a.projects.split(","))
     os.makedirs(os.path.join(outdir, "views"), exist_ok=True)
     os.makedirs(os.path.join(outdir, "gt"), exist_ok=True)
@@ -244,7 +244,7 @@ def main():
         rec = json.loads(line)
         if rec["project"] not in keep:
             continue
-        if only and rec["task_id"] not in only:
+        if only is not None and rec["task_id"] not in only:
             continue
         try:
             frozen, view, gt_body = build_one(rec)

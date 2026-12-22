@@ -48,9 +48,11 @@ ok   use_type_invariant is no assumption    expect=0                 got=0
 ok   the same beside a real assume          expect=1                 got=1
 
 --- VIEW BUILDER ARMS ---
-ok   --projects without its value           expect=a refusal         got=rc 2
-ok   an option that is not one              expect=a refusal         got=rc 2
-ok   no view built is no success            expect=a refusal         got=rc 1
+ok   --projects without its value           expect=rc 2              got=rc 2
+ok   an option that is not one              expect=rc 2              got=rc 2
+ok   the beginning of an option             expect=rc 2              got=rc 2
+ok   no view built is no success            expect=rc 1              got=rc 1
+ok   a list of tasks that is empty          expect=rc 1              got=rc 1
 
 --- NO-ANSWER ARMS ---
 ok   no log at all, a body that fails       expect=HARNESS_ERROR     got=HARNESS_ERROR
@@ -58,4 +60,4 @@ ok   a log for the original alone           expect=HARNESS_ERROR     got=HARNESS
 ok   logs, and a failing exit code          expect=HARNESS_ERROR     got=HARNESS_ERROR
 ok   no log, and an exit code of 0          expect=HARNESS_ERROR     got=HARNESS_ERROR
 
-selftest_check_verus: 47 arms, 0 failed
+selftest_check_verus: 49 arms, 0 failed
