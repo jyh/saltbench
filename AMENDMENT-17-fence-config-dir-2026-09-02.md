@@ -365,3 +365,21 @@ was caught.
 - **MAY NOT:** that any episode read a fenced file. None did.
 - ⚠️ **AND THE HONEST LIMIT:** this audits what the agents *did*, not what they *could have done*. The
   canary shows the gap was open. **An absence of exploitation is not a presence of protection.**
+
+---
+## §12 · ADDENDUM, 2026-12-22 — **§9 AND §11 SAY "EVERY SCORED EPISODE", AND FOUR OF S2-RUST CAME AFTER THE REPAIR**
+
+**APPENDED; everything above is unchanged.** §9 says that no scored episode of this campaign had its agent tools fenced by path, and §11 allows the paper to say so of "every scored episode of this campaign, in both substrates".
+That was true of the episodes that were finished when §9 was written. Four more S2-Rust episodes ran after the repair on the same day, and they are reported (`RESULT-DT-sonnet-probe-2026-09-02.md`).
+
+Each S2-Rust episode records the hash of its settings. The settings were rendered again from the three commits of that day, and the hashes compared (`evidence/s2rust-fence-by-episode-2026-12-22/`):
+
+| episodes | settings | rules for the client's own tools |
+|---|---|---|
+| the 15 of `claude-opus-5`, and the voided one of `claude-sonnet-5` (`ep-c392a7ac`) | `c94b7143` = commit `bf730b2f` | 0 |
+| `ep-6da59202`, `ep-c2300e39`, `ep-f1b92367` (cap 40) and `ep-5d3d567c` (cap 120), of `claude-sonnet-5` | `94356882` = commit `917faa1a`, §9's repair | 132 |
+
+- **MAY:** no S1 and no S2-Lean episode finished before 2026-12-22, and none of the 15 of `claude-opus-5` in S2-Rust, had the client's own tools fenced by path. (S1's settings never held such a rule; S2-Lean's took it on 2026-12-22,
+  `AMENDMENT-S2-agent-fence-2026-12-22.md`.)
+- **MAY NOT:** that this holds for every scored episode of the campaign, or that the three pairs of the probe differ in the model alone. The two sides of each pair ran under different settings.
+- **No number moves.** The 15 called Bash and no file tool at all. The four made 109 calls of Read and 5 of Edit, and no rule refused one.
