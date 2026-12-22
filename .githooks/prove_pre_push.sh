@@ -798,6 +798,14 @@ TIP23O=$(remote_tip ff23)
 run_push 1 red-23o-stale-ff origin main:refs/heads/ff23
 expect_out red-23o-stale-ff "is not what this clone last fetched"
 [ "$(remote_tip ff23)" = "$TIP23O" ] || bad "red-23o-stale-ff: THE PURGED COMMIT IS BACK ON THE REMOTE"
+# ARM 23y -- the plainest way in, no force and no other branch (a first reader of x86lean #290, on the port of #553): the remote's main was only taken
+#   back, so a clean commit on this clone's main is a fast-forward of it, and the merge-in reading (ARM 23) took the removed commit for the mainline's own.
+note "ARM 23y the same clone pushes main with one clean commit on it    expect 1"
+commit_file clean23y.txt "nothing wrong with this line" "main: a clean commit over the purged one"
+run_push 1 red-23y-plain-push origin main
+expect_out red-23y-plain-push "is not what this clone last fetched"
+[ "$(remote_tip main)" = "$(git -C "$W" rev-parse main~2)" ] || bad "red-23y-plain-push: THE PURGED COMMIT IS BACK ON THE REMOTE"
+git -C "$W" reset -q --hard main~1
 git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
 # ARM 23j to 23n (a first reader of #553). A purge does not take the branch back, it REWRITES it: the remote's tip is then no ancestor of this
 #   clone's main, and the push went the other way through the hook, where a stale refs/remotes/origin/main made the leak read as public (23j).
