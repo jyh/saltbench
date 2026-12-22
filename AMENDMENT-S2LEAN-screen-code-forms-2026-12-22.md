@@ -79,3 +79,18 @@ each clause: all 217 fail the self-test. Amendment 9's own proof (`screen_wideni
   that `(a','"')` hid the code after it, and that ended the stripping. The fifth found the attributes inside `to_additive`, and the sixth asked
   about `aesop` and `simps`, which gave four more forms, and found that a long attribute list could keep the screen busy for hours. Every pattern now takes time in proportion to the text. The seventh found `namespace Lean.X`; in the same hour its author, asking Lean for its
   own lists, found sixteen more forms and items 7 to 9. The eighth found that a `config` could go on after its closing brace (`{} |> f`), and asked about the options that `linarith` takes one by one.
+
+---
+## ADDENDUM 1 (2026-12-22): one sentence above was not true, one honest text was refused, and one `open` was hidden
+Written after the pull request that carried this amendment was read for the last time. No model call lies between.
+
+- **"Every pattern now takes time in proportion to the text" was false in two places.** The search for `(add ...)`, in a text with `aesop`, read a comment again from every bracket in it, whether the brackets stood in
+  8,000 comment lines or in one long one (a tenth reading found the second). The list of names after `open` was read again from every `open` that ends a longer name (`open xopen y`). Both keep what they have read now:
+  8,000 such lines took 1.35 s and take 0.02 s, one line with 32,000 brackets took 0.36 s and takes 0.05 s, and `open x` 8,000 times took more than 9 s and takes 0.02 s. `grow.py` repeats 7,332 short texts 250 and 2,000 times, and for none of them does the time grow more than twenty times where the text grows eight times. That is a search, and not a proof.
+- **An `open` could be hidden by a longer name.** `def y := xopen 1open Lean` opens `Lean` (`hidden_open.lean`, `.out`), and the screen read the list of the `open` in `xopen` alone, which is no command, and went on behind it.
+  It reads each `open` by itself now. And `open open' Lean`, where a namespace has the name `open'`, opens `Lean` too (driven): the screen took the beginning of that name for the next command and stopped there. It
+  reads the whole name now. So does `open Foo℘ Lean`: 96 of the letters that a Lean name may hold are none to Python's `\w`, and each of them ended the list for the screen (`letters.lean`, `.out`; an
+  older fault, found by a twelfth reading). The screen has Lean's own list of letters now; it has to be asked again when the pinned Lean moves. On 180,000 random texts (`same.py`) the two screens differ only there, and the new one only ever reports more.
+- **`open Nat`, a comment, and later a lemma such as `Lean.Omega.foo`** was refused. It passes now. A bare `Lean` after the comment is refused as before, and so is `Lean.X` after `namespace` and a comment.
+- **`set_option maxHeartbeats 400_000 in`** was refused, and `400_000` is a number to Lean. It passes now.
+- **Counts:** 249 cases, of which 173 fail on the first screen and none on this one; 288 mutants, all of which fail the self-test. Over the 627 landed body files the verdicts are the same, line by line.

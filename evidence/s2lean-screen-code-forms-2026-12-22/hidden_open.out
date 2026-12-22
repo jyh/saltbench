@@ -1,0 +1,6 @@
+--- hidden_open.lean, Lean 4.27.0
+Name.anonymous : Name
+Name.anonymous : Name
+Name.anonymous : Name
+--- a control: the same question with no `open`
+ctl.lean:3:8: error(lean.unknownIdentifier): Unknown identifier `Name.anonymous`
