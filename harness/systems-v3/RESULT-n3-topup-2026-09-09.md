@@ -321,7 +321,8 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 ## ⚖️ ADDENDUM — 2026-12-22: WHAT AMENDMENT 26 SAYS, AND WHERE IT IS. APPENDED; everything above is unchanged.
 *bench.* This file cites AMENDMENT 26 in §1, §4 and §6, and a reader finds no such file here. It stands in the harness's private tree, committed there on 2026-09-09 at 08:48:38 PDT. Its
 sha256 is `e613a4885ba6ff9aeaf835ece34e2c77ca09aeebae3dec779ddc0202399dd356` (9,791 bytes). The launcher wrote that digest beside the three cells at 08:59:00, and the first commit that a subject made in any of them is from 09:00:35.
-**Nobody outside can check that order:** the commit and the digest are our own records, and this note is written three months later. The file itself stays private, because it names the accounts of the run.
+**Nobody outside can check that order:** the commit and the digest are our own records, and this note is written three months later. So "pre-registered" in the heading of §4, and "registered"
+in its table, mean written down before the run in our own record, not registered where the public could see it. The file itself stays private, because it names the accounts of the run.
 Its parts that this file relies on follow, copied by a script from that commit.
 
 From its §3, the harness (§1 above cites it):
