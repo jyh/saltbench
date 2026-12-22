@@ -71,7 +71,8 @@ laid out as `SCOUT-S2LEAN-STAGE0.md` section 3 and `AMENDMENT-15-s2rust-2026-09-
 describe (the scripts call it `studio`; set `STUDIO` to your own ssh host).
 
 ```
-# 1. verify every file pin in the table against the tree (95 files; every line must read OK)
+# 1. verify every file pin in the table against the tree (every line must read OK: 104 lines on 2026-12-21;
+#    13 more names in the table pin things this tree does not carry, and print nothing)
 cd harness && awk '!/^#/ && NF==2 && $2 ~ /^[0-9a-f]{64}$/ {print $2"  "$1}' HASHES.txt \
   | while read h f; do [ -f "$f" ] && echo "$h  $f"; done | shasum -a 256 -c
 
