@@ -9,6 +9,7 @@ case "$KIT" in /*) ;; *) echo "REFUSE: kit dir must be absolute"; exit 2 ;; esac
 [ -s "$KIT/controls.json" ] && [ -f "$KIT/.s2_controls_kit" ] || { echo "REFUSE: $KIT is not a controls kit"; exit 2; }
 [ -d "$P/.lake/build/lib/lean/Imports" ] || { echo "REFUSE: $P has no built Imports"; exit 2; }
 python3 "$H/screen.py" --selftest >/dev/null || { echo "REFUSE: screen.py selftest fails"; exit 2; }
+python3 "$H/selftest_prompt_coverage.py" >/dev/null || { echo "REFUSE: the agent is not told what the screen refuses (selftest_prompt_coverage.py)"; exit 2; }
 WORK="$KIT/work"; rm -rf "$WORK"; mkdir -p "$WORK"
 python3 - "$P" "$KIT" "$OUT" "$H" <<'PY'
 import json, os, subprocess, sys, time, hashlib
