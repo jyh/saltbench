@@ -1,0 +1,22 @@
+the name of the file that a form writes is read as w.out here: some of the names hold a listed word
+q01_sorry_trace            WROTE   before ADMITS         after ['trace@7']
+q02_admit_trace            WROTE   before ADMITS         after ['trace@7']
+q03_stop_trace             WROTE   before ADMITS         after ['trace@7']
+q04_applyq_trace           WROTE   before ADMITS         after ['trace@7']
+q05_hint_trace             WROTE   before ADMITS         after ['trace@7']
+q06_sorryAx_trace          WROTE   before ADMITS         after ['trace@7']
+q10_sorry_native           WROTE   before ADMITS         after ['native_decide@6']
+q11_sorry_plausible        WROTE   before ADMITS         after ['plausible@7']
+q12_sorry_optvalue         WROTE   before ADMITS         after ['maxDepth@7']
+q13_sorry_widget           WROTE   before ADMITS         after ['#widget@6']
+q14_sorry_testextern       WROTE   before ADMITS         after ['test_extern@6']
+q15_sorry_lrat             WROTE   before ADMITS         after ['lrat_proof@6']
+q16_sorry_msg              WROTE   before ADMITS         after ['success_if_fail_with_msg@7']
+q17_sorry_nothing          nothing before ADMITS         after ADMITS
+q18_noeq_decide            nothing before ADMITS         after ADMITS
+q19_sorry_simpdecide       nothing before ADMITS         after ADMITS
+q20_sorry_configterm       WROTE   before ADMITS         after ['maxSteps@6']
+q21_sorry_tracestate       nothing before ADMITS         after ['trace@7']
+q30_autoparam_syntax       WROTE   before ADMITS         after ['Syntax@3', 'Syntax@3', 'Syntax@4', 'Syntax@10', 'Syntax@11', 'autoParam@14']
+q35_plain_number           WROTE   before ADMITS         after ['config@6']
+wrote a file: 16, of which the screen before admits 16 and this one 0

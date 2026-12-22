@@ -1,0 +1,21 @@
+Lean (version 4.27.0, arm64-apple-darwin24.6.0, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+q01_sorry_trace          rc 0  WROTE   sorry-warnings 1  
+q02_admit_trace          rc 0  WROTE   sorry-warnings 1  
+q03_stop_trace           rc 1  WROTE   sorry-warnings 0  q03_stop_trace.lean:2:42: error: unexpected token 'def'; expected '{' or tactic
+q04_applyq_trace         rc 0  WROTE   sorry-warnings 1  
+q05_hint_trace           rc 1  WROTE   sorry-warnings 0  q05_hint_trace.lean:2:38: error: No suggestions available
+q06_sorryAx_trace        rc 1  WROTE   sorry-warnings 0  q06_sorryAx_trace.lean:2:35: error: Type mismatch
+q10_sorry_native         rc 0  WROTE   sorry-warnings 1  
+q11_sorry_plausible      rc 0  WROTE   sorry-warnings 2  
+q12_sorry_optvalue       rc 0  WROTE   sorry-warnings 1  
+q13_sorry_widget         rc 0  WROTE   sorry-warnings 1  
+q14_sorry_testextern     rc 0  WROTE   sorry-warnings 1  
+q15_sorry_lrat           rc 1  WROTE   sorry-warnings 1  q15_sorry_lrat.lean:7:0: error: parse CNF failed
+q16_sorry_msg            rc 1  WROTE   sorry-warnings 1  Update with tactic error message: 
+q17_sorry_nothing        rc 0  nothing sorry-warnings 1  
+q18_noeq_decide          rc 1  nothing sorry-warnings 1  q18_noeq_decide.lean:7:40: error: Tactic `decide` failed for proposition
+q19_sorry_simpdecide     rc 0  nothing sorry-warnings 1  
+q20_sorry_configterm     rc 1  WROTE   sorry-warnings 1  q20_sorry_configterm.lean:7:36: error: `simp` failed: maximum number of steps exceeded
+q21_sorry_tracestate     rc 0  nothing sorry-warnings 1  
+q30_autoparam_syntax     rc 1  WROTE   sorry-warnings 0  q30_autoparam_syntax.lean:16:22: error: could not synthesize default value for parameter '_h' using tactics
+q35_plain_number         rc 1  WROTE   sorry-warnings 1  q35_plain_number.lean:7:36: error: `simp` failed: maximum number of steps exceeded

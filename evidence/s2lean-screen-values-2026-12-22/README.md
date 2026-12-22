@@ -8,6 +8,7 @@ The evidence for ADDENDUM 2 of `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md
 | `option_fields.lean`, `.out` | every record named like a set of options, with every field and its type |
 | `keywords427.txt` | the 2,175 keywords of the pinned Lean, mathlib and their packages, with every scoped namespace open |
 | `forms/*.lean`, `run.sh`, `run.out` | 47 forms; `RAN` counts the lines that the form's own code printed. A form that printed nothing is a question that was answered with no, not a gap in the list |
+| `writes/*.lean`, `run.sh`, `run.out`, `screens.out` | 20 forms that try to write a file by an ordinary function, with `sorry` or with a tactic built by hand: did it, and which screen admits the form |
 | `old_and_new.out` | the screen before and after over the 627 landed body files, and over these forms and the older ones (made by `old_and_new.py` of `../s2lean-screen-code-forms-2026-12-22/`) |
 | `census.py`, `.out` | the words and every named argument in the landed bodies, whatever our list says |
 | `mutants.py`, `.out` | 533 mutants of the screen, each killed by its self-test |

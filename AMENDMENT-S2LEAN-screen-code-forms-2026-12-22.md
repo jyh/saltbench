@@ -100,19 +100,19 @@ Written after the pull request that carried this amendment was read for the last
 Written before any model call it could affect. No S2-Lean run is in progress, and none is authorised here. **Model tokens: zero.** The evidence is `evidence/s2lean-screen-values-2026-12-22/`.
 
 **The false sentence.** The Limits say of an ordinary function that Lean evaluates while a body is checked: "What such a function returns is a number, a string or a record of data. It is not an action of the elaborator". But a text that holds `sorry` can assume the equation
-`Unit = b`, a cast then makes the token of IO, and the ordinary function writes a file. Driven on the pinned Lean, by `trace`, by a tactic's option and by six more ways. `sorry` stays admitted, because the axioms decide it, and refusing it would not close the door: a theorem whose proof is an error
+`Unit = b`, a cast then makes the token of IO, and the ordinary function writes a file. Driven on the pinned Lean (`writes/run.out`): by `trace`, by a tactic's option and by six more ways. `sorry` stays admitted, because the axioms decide it, and refusing it would not close the door: a theorem whose proof is an error
 leaves its equation behind too. So the ways to evaluate are what the screen refuses now.
 
 **What was measured, on Lean v4.27.0 and mathlib a3a10db0**
 - **Lean was asked who calls its evaluators** (`evaluators.out`): 126 constants of all that `import Mathlib` brings in, and `import` is refused. The README of the evidence names the rule that holds each one. This list is closed by Lean and not by the forms that somebody thought of.
 - **The value of an option is compiled and run,** for each of the 34 records of options that have a field (`option_fields.out`). Item 7 above allowed `config :=` before a "plain" record, and any single option. **No value is plain.** `(maxSteps := 500)` asks for an instance `OfNat Nat 500`, which the author can give; `true` can be a
-  definition of the author's in an open namespace; `.foo` can be `Bool.foo`. Nine such forms ran, and one of them writes a file by a plain number (`r20` to `r35`). `+name` and `-name` are safe: Lean makes that value itself (`r28`).
-- **47 forms were driven, 23 ran the author's code, and the screen before this admits 20 of the 23.** This one admits none of the 23. Nor does it admit the eight forms `p80` to `p87` that the Limits had left open.
+  definition of the author's in an open namespace; `.foo` can be `Bool.foo`. Nine such forms printed their line (`r20` to `r34`), and another writes a file by a plain number (`q35`). `+name` and `-name` are safe: Lean makes that value itself (`r28`).
+- **67 forms were driven: 47 that print a line, of which 23 did (`forms/run.out`), and 20 that write a file, of which 16 did (`writes/run.out`).** The screen before this admits 20 of the 23 and all 16; this one admits none of them (`old_and_new.out`, `writes/screens.out`). Nor does it admit the seven forms that the Limits had left open (`p80`, `p81`, `p83` to `p87`).
 - **The 2,175 keywords of this Lean, against a table that classes each keyword of Lean 4.32 by what its elaborator does,** made for another campaign. The screen before this one admits 13 of its 14 words that evaluate an ordinary function and 37 of its 83 that take, declare or register code or reach outside. Three of the 37 stay admitted:
   `#reduce` runs nothing that is compiled (`r06`), and `bv_decide` with `bv_decide?` is an honest tactic whose proof can stand on the three standard axioms (`r17`).
 
 **The change**
-1. **48 words more,** and `declare_config_getter`, which Lean 4.32 no longer has.
+1. **49 words more:** the 14, the 34 others, and `declare_config_getter`, which Lean 4.32 no longer has.
 2. **`config :=` is refused whatever its value,** and so is every option that is given a value in round brackets, by its name: the 191 fields of those records, but for `discharger`, which takes a tactic. Blanks and comments after the bracket and a path to the field (`toApplyRulesConfig.maxDepth`) are followed.
 3. **Native evaluation by name:** `native_decide`, `+native`, `reduceBool`, `reduceNat`, `ofReduceBool`, `ofReduceNat`. A proof by `native_decide` failed the axiom list before. It is class `SCREEN` now.
 4. **`autoParam`, `Syntax`, `TSyntax`:** the tactic of an `autoParam` is a value that a text can build out of pieces of strings, `run_tac` in it (`q30`).
