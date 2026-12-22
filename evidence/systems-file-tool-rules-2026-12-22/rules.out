@@ -1,0 +1,9 @@
+cells with a fence.json: 1642
+   1640  rules for Edit, Grep, WebFetch, WebSearch
+      2  rules for Edit, Grep, Read, WebFetch, WebSearch
+the cost result:
+     37  cells-matrix1: rules for Edit, Grep, WebFetch, WebSearch
+      3  cells-n3-topup: rules for Edit, Grep, WebFetch, WebSearch
+cells that are not like the rest:
+   cells 1062c631 {'WebFetch': 1, 'WebSearch': 1, 'Read': 112, 'Edit': 112, 'Grep': 112} 338
+   cells d64c7ea2 {'WebFetch': 1, 'WebSearch': 1, 'Read': 112, 'Edit': 112, 'Grep': 112} 338

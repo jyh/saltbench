@@ -1,0 +1,29 @@
+== cells-matrix1 37 cells; calls 1676 ; log lines not used 0
+       1  refused by the hook · Edit · line
+       3  refused by the hook · Read · line
+       2  refused by the hook · Write · line
+       5  the client's error · Edit · NO LINE
+       2  the client's error · Glob · NO LINE
+      18  the client's error · Write · NO LINE
+     996  took effect · Edit · line
+       7  took effect · Grep · line
+     251  took effect · Read · line
+     391  took effect · Write · line
+   took effect with no line: 0
+       15 refused by the client itself, by a rule of permissions.deny
+       10 refused by the client itself, by its own checks
+== cells-n3-topup 3 cells; calls 116 ; log lines not used 0
+       2  refused by the hook · Read · line
+       1  the client's error · Write · NO LINE
+      61  took effect · Edit · line
+       1  took effect · Grep · line
+      27  took effect · Read · line
+      24  took effect · Write · line
+   took effect with no line: 0
+        1 refused by the client itself, by a rule of permissions.deny
+== cells 3 cells; calls 138 ; log lines not used 0
+       1  refused by the hook · Read · line
+      87  took effect · Edit · line
+      28  took effect · Read · line
+      22  took effect · Write · line
+   took effect with no line: 0
