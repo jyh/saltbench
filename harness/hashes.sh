@@ -9,7 +9,7 @@ cd "$(dirname "$0")" || exit 1
 OUT=HASHES.txt.tmp; trap 'rm -f HASHES.txt.tmp' EXIT   # atomic: a fail-loud exit (e.g. CLEVER_SRC unset) must NOT clobber HASHES.txt (FN2-01)
 {
   echo "# HASHES — regenerate with harness/hashes.sh; sha256; generated $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-  for f in base.md prompt.md rt.template episode.sh check2b.sh check2b.selftest.sh hook-deny-network.sh meter.py build_prompt.py preflight_gold.sh bridge_assert.sh score.sh run_stage0.sh predictions.py project_data.py morning_line.py pull_pilot.sh sync_studio.sh studio_phase.sh dry_exec_stub.sh smoke.sh settings.bench.json arms/*.md; do
+  for f in base.md prompt.md rt.template episode.sh check2b.sh check2b.selftest.sh hook-deny-network.sh meter.py workspace_fence.py selftest_agent_fence.py mock_api.py build_prompt.py preflight_gold.sh bridge_assert.sh score.sh run_stage0.sh predictions.py project_data.py morning_line.py pull_pilot.sh sync_studio.sh studio_phase.sh dry_exec_stub.sh smoke.sh settings.bench.json arms/*.md; do
     printf '%s %s\n' "$f" "$(shasum -a 256 "$f" | cut -d' ' -f1)"
   done
   printf 'settings.json %s\n' "$(shasum -a 256 settings.bench.json | cut -d' ' -f1)"

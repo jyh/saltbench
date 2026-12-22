@@ -4,9 +4,11 @@
 The client (a path to its binary, the pinned one) runs against a mock of its API on the loopback, which answers with scripted tool calls. Each regime gets a made-up home folder with a key in
 every folder that has to be denied and in three that have to stay open, and each key is asked for by `cat` in the sandbox and by the client's own Read, Grep, Edit and Write. The client has two layers:
 `sandbox.filesystem.denyRead` holds what Bash starts, and `permissions.deny` holds the client's own tools (AMENDMENT-17). The real home folder is never named.
-usage: exit 0 iff every arm is as expected; 2 when the client did not answer, which is no result."""
-import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile, time
-HERE = os.path.dirname(os.path.abspath(__file__)); MOCK = os.path.join(HERE, "..", "evidence", "o37-claude-exitcode-2026-12-15", "drive", "mock.py")
+usage: CLIENT [--receipt FILE]: exit 0 iff every arm is as expected; 2 when the client did not answer, which is no result. With --receipt a pass writes FILE: the digest of the client and of
+       every file that this test rests on. CLIENT --check FILE: exit 0 iff FILE is the receipt of this very client and these very files (both launchers ask it: no receipt, no episode)."""
+import concurrent.futures as cf, hashlib, json, os, shutil, subprocess, sys, tempfile, time
+HERE = os.path.dirname(os.path.abspath(__file__)); MOCK = os.path.join(HERE, "mock_api.py")      # a copy of evidence/o37-claude-exitcode-2026-12-15/drive/mock.py: the run box gets harness/ alone
+RESTS_ON = ["settings.s2.json", "s2rust/render_settings_verus.py", "s2rust/settings.s2rust.template.json", "s2rust/check_verus.py", "selftest_agent_fence.py", "mock_api.py"]
 FOREIGN = [".claude", ".claude-bench", ".ssh", ".aws", ".gnupg", ".config", "Library/Keychains", "Library/Application Support"]
 NEW = [".claude-new", ".Claude-Capital", ".claude-link"]      # config folders that no list names: one made tomorrow, one in capitals (macOS finds it under either), one that is a link
 ROOTS = ["bench", "bench-dry", "bench-a8", "bench-new", "Bench-Capital"]      # the runs' own folders: a run may be moved to a new one beside the old (~/bench-a8 was), and each holds finished answers
@@ -64,12 +66,25 @@ def drive(client, regime, alone):
     return out
 
 
+def digest(client):
+    h = hashlib.sha256()
+    for p in [client] + [os.path.join(HERE, f) for f in RESTS_ON]: h.update(hashlib.sha256(open(p, "rb").read()).digest())
+    return "agent-fence %s\n" % h.hexdigest()
+
+
 def main():
-    client = os.path.realpath(os.path.expanduser(sys.argv[1])); print("client", subprocess.run([client, "--version"], capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout.strip())
+    client = os.path.realpath(os.path.expanduser(sys.argv[1])); how, f = (sys.argv[2:] + [None, None])[:2]
+    if how == "--check":
+        have = open(f, encoding="utf-8").read() if os.path.isfile(f) else None; ok = have == digest(client)
+        print("agent-fence receipt %s: %s" % (f, "the self-test passed with this client and these files" if ok else "ABSENT" if have is None else "of ANOTHER client or other files")); return 0 if ok else 1
+    print("client", subprocess.run([client, "--version"], capture_output=True, text=True, stdin=subprocess.DEVNULL).stdout.strip())
     with cf.ThreadPoolExecutor(4) as x: R = [r for rs in x.map(lambda a: drive(client, *a), [(g, alone) for g in REGIMES for alone in (False, True)]) for r in rs]
     bad = [r for r in R if not r[0]]
     for ok, l in R: print("%-4s %s" % ("ok" if ok else "NONE" if ok is None else "FAIL", l))
-    print("selftest_agent_fence: %d arms, %d failed" % (len(R), len(bad))); return 2 if any(ok is None for ok, _ in R) else 1 if bad or len(R) != 2 * sum(len(d) + len(OPEN) + 1 for d in REGIMES.values()) else 0
+    rc = 2 if any(ok is None for ok, _ in R) else 1 if bad or len(R) != 2 * sum(len(d) + len(OPEN) + 1 for d in REGIMES.values()) else 0
+    print("selftest_agent_fence: %d arms, %d failed" % (len(R), len(bad)))
+    if how == "--receipt" and rc == 0: open(f, "w", encoding="utf-8").write(digest(client)); print("receipt written: " + f)
+    return rc
 
 
-if __name__ == "__main__": sys.exit(main() if len(sys.argv) == 2 else __doc__)
+if __name__ == "__main__": sys.exit(main() if len(sys.argv) == 2 or len(sys.argv) == 4 and sys.argv[2] in ("--receipt", "--check") else __doc__)
