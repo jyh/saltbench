@@ -37,7 +37,7 @@ Rust item order does not affect name resolution, so a target may call a helper d
 
 usage: build_views_verus.py <tasks.jsonl> <outdir> [--projects AC,NR] [--only <task_id>[,...]]
 """
-import json, os, re, sys
+import argparse, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import rustspan
@@ -230,20 +230,13 @@ def assemble(fz, bodies, pristine=False):
 
 
 def main():
-    # an option's value may follow it as a word of its own, as the usage line says; it is not a positional argument
-    args = [a for i, a in enumerate(sys.argv) if i and not a.startswith("--") and sys.argv[i - 1] not in ("--projects", "--only")]
-    if len(args) != 2:
-        sys.exit(__doc__)
-    jsonl, outdir = args
-    projects = "AC,NR"
-    only = None
-    for i, a in enumerate(sys.argv):
-        if not a.startswith(("--projects", "--only")): continue
-        value = a.split("=", 1)[1] if "=" in a else "".join(sys.argv[i + 1:i + 2])
-        if not value: sys.exit(__doc__)
-        if a.startswith("--projects"): projects = value
-        else: only = value.split(",")
-    keep = set(projects.split(","))
+    # argparse: a value may follow its option as a word of its own, as the usage line says; an option without one, or an unknown one, is refused
+    ap = argparse.ArgumentParser(usage="build_views_verus.py <tasks.jsonl> <outdir> [--projects AC,NR] [--only <task_id>[,...]]", allow_abbrev=False)
+    ap.add_argument("jsonl"); ap.add_argument("outdir"); ap.add_argument("--projects", default="AC,NR"); ap.add_argument("--only")
+    a = ap.parse_args()
+    jsonl, outdir = a.jsonl, a.outdir
+    only = a.only.split(",") if a.only else None
+    keep = set(a.projects.split(","))
     os.makedirs(os.path.join(outdir, "views"), exist_ok=True)
     os.makedirs(os.path.join(outdir, "gt"), exist_ok=True)
     counts, built, gt_missing = {}, 0, []
@@ -271,7 +264,8 @@ def main():
     report = dict(built=built, refused=counts, gt_body_missing=gt_missing, projects=sorted(keep))
     json.dump(report, open(os.path.join(outdir, "draw_report.json"), "w"), indent=1)
     print(json.dumps(report, indent=1))
+    return 0 if built else 1      # a project or a task that the file does not hold: nothing was built, and that is no success
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

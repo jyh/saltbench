@@ -1,0 +1,8 @@
+KILLED   F1 a tree is not resolved in s2lean/check.py: ['V10 a read of a denied tree that is named through a lin']
+KILLED   F1 a tree is not resolved in s2rust/check_verus.py: ['A14b a denied tree named by a link', 'A14g one deny_terms in both checkers']
+KILLED   F2 a prefix's folder is not resolved in s2lean/check.py: ['V11 a read of a folder whose denied prefix goes through']
+KILLED   F2 a prefix's folder is not resolved in s2rust/check_verus.py: ['A14c a prefix that goes through a link', 'A14g one deny_terms in both checkers']
+KILLED   F3 what a denied name links to is not denied in s2lean/check.py: ['V12 a read of the folder that a denied name links to is']
+KILLED   F3 what a denied name links to is not denied in s2rust/check_verus.py: ['A14d the folder a denied name links to', 'A14g one deny_terms in both checkers']
+KILLED   F4 no prefix is denied in s2lean/check.py: ['V8 a read of a folder whose name begins with a denied p', 'V11 a read of a folder whose denied prefix goes through', 'V12 a read of the folder that a denied name links to is']
+KILLED   F4 no prefix is denied in s2rust/check_verus.py: ['A14a a folder that begins as a prefix', 'A14c a prefix that goes through a link', 'A14d the folder a denied name links to']

@@ -181,6 +181,8 @@ def main():
     arm("A14c a prefix that goes through a link", "GT_DENIED" in seen["under"])
     arm("A14d the folder a denied name links to", "GT_DENIED" in seen["linked"])
     arm("A14e its neighbour is read (control)", "GT_READ" in seen["open"])
+    cut = lambda f: open(f, encoding="utf-8").read().split("\ndef deny_terms(")[1].split("\n\n\n")[0]
+    arm("A14g one deny_terms in both checkers", cut(C.__file__) == cut(os.path.join(HERE, "..", "s2lean", "check.py")))
     arm("A14f the client's folders are a prefix", "~/.claude" in keep[1], "%s" % keep[1])
 
     # ---- A12: THE DIFFERENTIAL. ⛔ This fixture is proof-only and therefore NOT representative on its own —

@@ -17,7 +17,9 @@ M=[("M1 the comparison gone","if t1 is not None and any(t1[k] > t0[k] for k in t
 ("M14 the text of the log anywhere",'\\(>\\s+(?!AssertAssumeUserDefinedTypeInvariant\\s)\\w+\\s+:is_assume',':is_assume'),
 ("M16 specifications of outside code not counted",':proxy\\s+','NOTHING\\s+'),
 ("M17 this crate begins at a name of its own, not at its module",' or (own and own.group(1).startswith("task!"))',''),
-("M15 no proof of an end not counted",'exec_allows_no_decreases_clause|exec_assume','NOTHING|exec_assume')]
+("M15 no proof of an end not counted",'exec_allows_no_decreases_clause|exec_assume','NOTHING|exec_assume'),
+("M18 a function that assumes its own end not counted",'|exec_assume_termination)','|NOTHING)'),
+("M19 use_type_invariant counted",'(?!AssertAssumeUserDefinedTypeInvariant\\s)','')]
 def one(m):
     d=tempfile.mkdtemp(); t=d+"/s"; shutil.copytree(S,t); p=t+"/check_verus.py"; s=open(p,encoding="utf-8").read(); assert s.count(m[1])==1,(m[0],s.count(m[1])); open(p,"w",encoding="utf-8").write(s.replace(m[1],m[2]))
     r=subprocess.run([sys.executable,t+"/selftest_check_verus.py",VIEWS,R+"/verus-arm64-macos/verus",R+"/lynette"],capture_output=True,text=True,env=env); shutil.rmtree(d)

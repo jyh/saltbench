@@ -83,6 +83,22 @@ FOREIGN_CREDENTIAL_TREES = [
 ]
 # Kept as the old name so existing callers and arms (A11c counts it) keep working.
 DENY_READ = FOREIGN_CREDENTIAL_TREES
+# A client's config folders share the beginning of their name, and a new one can be made at any time: this fence denies them by that beginning
+# (2026-12-22, as s2lean/check.py does). The two named above stay in the list, which the agent's own fence reads.
+DENY_PREFIX = ["~/.claude"]
+
+
+def deny_terms(trees, prefixes):
+    """The profile's terms for these trees and these beginnings of names. Seatbelt compares RESOLVED paths, so each is resolved first: a tree
+    whole; of a prefix its folder, and beside it whatever a name with that beginning links to. This function stands
+    in s2lean/check.py and in s2rust/check_verus.py, and selftest_fence_verus.py asks that the two are equal."""
+    out = ['(subpath "%s")' % os.path.realpath(os.path.expanduser(p)) for p in trees]
+    for p in prefixes:
+        d, name = os.path.split(os.path.expanduser(p)); d = os.path.realpath(d)
+        out.append('(regex #"^%s")' % re.escape(os.path.join(d, name)))
+        out += ['(subpath "%s")' % os.path.realpath(os.path.join(d, f)) for f in sorted(os.listdir(d) if os.path.isdir(d) else ())
+                if f.startswith(name) and os.path.islink(os.path.join(d, f))]
+    return out
 
 
 def deny_read_paths(bench=None, cfg=None):
@@ -143,7 +159,7 @@ def verus_exec_set(verus):
 def render_profile(verus, work, bench=None, cfg=None):
     tmpl = open(PROFILE_TEMPLATE, encoding="utf-8").read()
     ex = " ".join('(literal "%s")' % b for b in verus_exec_set(verus))
-    dr = " ".join('(subpath "%s")' % p for p in deny_read_paths(bench, cfg))
+    dr = " ".join(deny_terms(deny_read_paths(bench, cfg), DENY_PREFIX))
     wp = '(subpath "%s")' % os.path.realpath(work)
     return (tmpl.replace("__EXEC_ALLOW__", ex)
                 .replace("__DENY_READ__", "(deny file-read* %s)" % dr)
@@ -231,7 +247,7 @@ def referee(verus, path, cwd, rlimit, seed, timeout, extra=(), fenced=True, benc
 # THE AGENT WRITES INTO THIS LOG TOO: a string stands there with its quotes as they are, so a string can hold any text of the log. So
 # nothing here is read from the shape of a function's text. The log puts the library's functions first and this crate's behind them,
 # and all that follows the first of this crate's counts as this crate's. A string of the agent's stands behind that place, and can
-# add to a count and never take from one. (A string that holds a new line stops the log, and no log is never a pass.)
+# add to a count and never take from one. (A string with an odd number of double quotes stops the log, and no log is never a pass.)
 FUNCTION = re.compile(r'\(Function\s+:name\s+\(Fun\s+:path\s+"([^"]*)"')
 MODULE = re.compile(r':owning_module\s+"([^"]*)"')      # a specification for a function of `core` stands under that function's name
 TRUST_KINDS = (("assume or admit", re.compile(r"\(>\s+(?!AssertAssumeUserDefinedTypeInvariant\s)\w+\s+:is_assume\s+true")),      # `use_type_invariant` uses what Verus has checked

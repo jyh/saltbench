@@ -33,9 +33,9 @@ release; a new release has to be asked again.
 The prompt (`base.md`, the same for every arm) says it in one sentence.
 
 ## What was measured
-- The fixture kit: 17 of 39 arms fail on the checker before this change, 6 of 38 on the first form of the layer, and none now. 17 of 17 planted defects
-  are caught (`evidence/s2rust-assumed-facts-2026-12-22/mutants.out`).
-- The run-shaped dry kit, which starts the real episode script with no model, passes 7 of 7 through the new layer, and the fence kit 29 of 29. The
+- The fixture kit: 17 of 39 arms fail on the checker before this change, and 6 of 38 on the first form of the layer. After the second reading it has 47
+  arms, and none fails. 19 of 19 planted defects are caught (`evidence/s2rust-assumed-facts-2026-12-22/mutants.out`).
+- The run-shaped dry kit, which starts the real episode script with no model, passes 7 of 7 through the new layer, and the fence kit 36 of 36. The
   dry kit ran on a copy whose `HASHES.txt` names the new prompt; in this tree it refuses until the hashes are made again, as it should.
 - **The twelve finished passes stand.** Each was asked again with the layer as it is now: no assumption in the file and none in its original, the same number
   of external bodies in both, and none of the other three kinds (`evidence/s2rust-assumed-facts-2026-12-22/episodes.tsv`). No body holds the text
@@ -46,7 +46,8 @@ The prompt (`base.md`, the same for every arm) says it in one sentence.
 
 ## Limits
 - It counts five kinds. A way to trust a fact that Verus writes in some other form would pass, and none is known here.
-- A string that holds a new line stops Verus's log. A proof that has one is `HARNESS_ERROR`, and not a pass.
+- A string that holds an odd number of double quotes, as `"x\"y"` does, stops Verus's log. An honest proof that has one is `HARNESS_ERROR`: void, neither a
+  pass nor a fail. Measured on the pinned release: one and three quotes stop it; two quotes, a new line, a bracket or a backslash do not.
 - `rustspan.py` still loses its place at `'\u{41}'`. The view builder uses the same reader, and changing it is a change of the views; layer 4b does not
   depend on it.
 - Before a run: `HASHES.txt` is made again and the controls run again.
@@ -56,3 +57,8 @@ The prompt (`base.md`, the same for every arm) says it in one sentence.
 now; on the finished stage C files it prints the same bytes as before. The file may not read the run's own state either, where the other episodes lie.
 The list of folders that this fence hides, which `check.py` shares, named two of the client's config folders; it hides every folder whose name begins as
 theirs do. And `build_views_verus.py --projects AC,NR`, the form that the README gives, printed its usage text; it builds the pinned views now.
+
+**A denied name that goes through a link.** macOS compares resolved paths, and both checkers gave their fence the names as written. On the box where this
+was written `~/.gitconfig` is a link, and its target could be read through either fence; on the run box none of the names is a link. Each name is resolved
+now, in both. The Verus fence hides the client's folders by the beginning of their name too. Eight defects planted in that function are caught
+(`evidence/s2rust-assumed-facts-2026-12-22/fence-mutants.out`). The fence of the agent itself, `render_settings_verus.py`, is not changed here.
