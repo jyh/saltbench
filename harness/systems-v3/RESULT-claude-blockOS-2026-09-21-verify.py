@@ -80,8 +80,8 @@ def selftest():
         rc = run(d0, t2)
         print("  arm 1 control (unmutated)                 rc=%d  %s" % (rc, "PASS" if rc == 0 else "FAIL"))
         if rc != 0: fails.append(1)
-        # mutate the SUITE claim in the prose
-        m = re.sub(r"PASS 22 of 22", "PASS 21 of 22", text, count=1)
+        # mutate the SUITE claim in the prose: whatever number it holds, one less (a number typed here went stale when the block grew from 22 cells to 24)
+        m = re.sub(r"PASS (\d+) of (\d+)", lambda x: "PASS %d of %s" % (int(x.group(1)) - 1, x.group(2)), text, count=1)
         assert m != text, "arm 2 fixture did not mutate"
         open(d0, "w", encoding="utf-8").write(m)
         rc = run(d0, t2)
