@@ -6,6 +6,8 @@
       "Edit(~/bench/**)",
       "Read(~/bench-dry/**)",
       "Edit(~/bench-dry/**)",
+      "Read(~/bench*)",
+      "Edit(~/bench*)",
       "Read(~/.claude-bench/**)",
       "Edit(~/.claude-bench/**)",
       "Read(~/.claude-o90-jason/**)",
@@ -54,6 +56,7 @@
       "denyRead": [
         "~/bench",
         "~/bench-dry",
+        "~/bench*",
         "~/.claude-bench",
         "~/.claude-o90-jason",
         "~/.claude",

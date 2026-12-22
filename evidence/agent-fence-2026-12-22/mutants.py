@@ -6,6 +6,8 @@ M = [("s2lean: no pattern in the sandbox", J, '        "~/.claude*",\n', ''), ("
      ("s2lean: no read rule for the pattern", J, '      "Read(~/.claude*)",\n', ''), ("s2lean: no read rule for .ssh", J, '      "Read(~/.ssh/**)",\n', ''),
      ("s2lean: no edit rule for the pattern", J, '      "Edit(~/.claude*)",\n', ''), ("s2lean: no edit rule for .aws", J, '      "Edit(~/.aws/**)",\n', ''),
      ("s2lean: neither rule for .aws", J, '      "Read(~/.aws/**)",\n      "Edit(~/.aws/**)",\n', ''), ("s2lean: the pattern takes `claude` too", J, '"Read(~/.claude*)"', '"Read(~/*claude*)"'),
+     ("s2lean: no pattern for the runs' folders in the sandbox", J, '        "~/bench*",\n', ''), ("s2lean: neither rule for the runs' folders", J, '      "Read(~/bench*)",\n      "Edit(~/bench*)",\n', ''),
+     ("s2lean: the pattern for the runs' folders takes `workbench` too", J, '"Read(~/bench*)"', '"Read(~/*bench*)"'), ("s2rust: no pattern for the runs' folders", P, "C.DENY_PREFIX + ROOTS", "C.DENY_PREFIX"),
      ("s2rust: no pattern in the sandbox", P, 'sorted(deny) + begin', 'sorted(deny)'), ("s2rust: no rules for the pattern", P, '    rules += [', '    rules + ['),
      ("s2rust: the pattern without its star", P, 'n) + "*" for', 'n) for'), ("s2rust: the rules for the pattern hold for one tool", P, 'for b in begin for tool in DENY_TOOLS]', 'for b in begin for tool in ("Edit",)]')]
 

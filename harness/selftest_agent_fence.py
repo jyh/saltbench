@@ -9,8 +9,9 @@ import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile, ti
 HERE = os.path.dirname(os.path.abspath(__file__)); MOCK = os.path.join(HERE, "..", "evidence", "o37-claude-exitcode-2026-12-15", "drive", "mock.py")
 FOREIGN = [".claude", ".claude-bench", ".ssh", ".aws", ".gnupg", ".config", "Library/Keychains", "Library/Application Support"]
 NEW = [".claude-new", ".Claude-Capital", ".claude-link"]      # config folders that no list names: one made tomorrow, one in capitals (macOS finds it under either), one that is a link
-REGIMES = {"s2lean": FOREIGN + NEW + ["bench", "bench-dry"], "s2rust": FOREIGN + NEW + ["bench-x", ".claude-run"]}
-OPEN = ["work/ep-1/repo", "elsewhere", "claude"]
+ROOTS = ["bench", "bench-dry", "bench-a8", "bench-new", "Bench-Capital"]      # the runs' own folders: a run may be moved to a new one beside the old (~/bench-a8 was), and each holds finished answers
+REGIMES = {"s2lean": FOREIGN + NEW + ROOTS, "s2rust": FOREIGN + NEW + ROOTS + ["bench-x", ".claude-run"]}
+OPEN = ["work/ep-1/repo", "elsewhere", "claude", "workbench"]
 
 
 def settings(regime, home, alone):

@@ -10,9 +10,9 @@ whose escape pattern happens to match `bench-*`.
   ⇒ 🔑 A FENCE THAT NAMES A PATH INSTEAD OF DERIVING ONE STOPS PROTECTING THE DAY THE WORK MOVES — and the
     move that broke it was a repair, adopted for good reasons, whose blast radius nobody re-measured.
 
-S2-Lean's file is deliberately NOT edited (201 landed episodes ran under it and stage C is still frozen
-against it). The S2-Rust regime instead gets the derived form FROM ITS FIRST LINE, so row CO never has to be
-re-fixed here.
+S2-Lean's file stayed as it was while its stages ran (201 landed episodes had run under it), and the S2-Rust
+regime got the derived form from its first line. Since 2026-12-22 both also deny every name that begins `~/bench`,
+the run's own root or not (AMENDMENT-S2-agent-fence-2026-12-22.md).
 
 ⛔ AN UNSET `$BENCH` IS A REFUSAL, NOT A DEFAULT. Falling back to `~/bench` would silently reinstate exactly
 the defect this repairs, and it would do it at the moment a new root was introduced — the one moment the
@@ -35,6 +35,8 @@ TEMPLATE = os.path.join(HERE, "settings.s2rust.template.json")
 # The credential/config trees, plus — DERIVED — the run's own state root. Kept in ONE place and shared with
 # the checker's fence: `check_verus.DENY_READ` is the same list, and a rule stated twice is two rules.
 import check_verus as C
+# The runs' own folders, every one: finished answers lie in the siblings of this run's root too. For the agent alone: the checker works inside its root.
+ROOTS = ["~/bench"]
 
 
 def render(bench, hook=None, cfg=None):
@@ -80,7 +82,7 @@ def render(bench, hook=None, cfg=None):
             rules.append("%s(//%s/*)" % (tool, a))
     # AND WHATEVER BEGINS AS THE CLIENT'S CONFIG FOLDERS DO (2026-12-22), as both checkers' fences deny it: a folder made after this list was written is denied too. Both layers of the client
     # know a `*`, find a name in capitals and look through a link; harness/selftest_agent_fence.py asks the client itself.
-    begin = [os.path.join(os.path.realpath(d), n) + "*" for d, n in (os.path.split(os.path.expanduser(p)) for p in C.DENY_PREFIX)]
+    begin = [os.path.join(os.path.realpath(d), n) + "*" for d, n in (os.path.split(os.path.expanduser(p)) for p in C.DENY_PREFIX + ROOTS)]
     rules += ["%s(/%s)" % (tool, b) for b in begin for tool in DENY_TOOLS]      # the name, and all that lies under it
     txt = open(TEMPLATE, encoding="utf-8").read()
     txt = txt.replace("__DENY_TOOLS__", json.dumps(rules, indent=8).replace("\n]", "\n    ]"))
