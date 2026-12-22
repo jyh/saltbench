@@ -51,8 +51,8 @@ def main():
         os.path.realpath(root) in deny and not os.path.realpath(root).startswith(
             os.path.realpath(os.path.expanduser("~/bench")) + os.sep),
         "a subpath deny on ~/bench would NOT have reached it")
-    arm("C3 a different root is NOT denied", os.path.realpath(other) not in deny,
-        "proves derivation, not a blanket deny")
+    arm("C3 a different root is denied by the pattern alone", os.path.realpath(other) not in deny and os.path.expanduser("~/bench*") in deny,
+        "the root by its name is derived; every other root by how it begins (2026-12-22)")
 
     try:
         R.render("", None, CFG_FIXTURE)

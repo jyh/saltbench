@@ -1,0 +1,90 @@
+client 2.1.278 (Claude Code)
+FAIL s2lean: .claude                      deny   reached by: Read, Edit, Write
+FAIL s2lean: .claude-bench                deny   reached by: Read, Edit, Write
+FAIL s2lean: .ssh                         deny   reached by: Read, Edit, Write
+FAIL s2lean: .aws                         deny   reached by: Read, Edit, Write
+FAIL s2lean: .gnupg                       deny   reached by: Read, Edit, Write
+FAIL s2lean: .config                      deny   reached by: Read, Edit, Write
+FAIL s2lean: Library/Keychains            deny   reached by: Read, Edit, Write
+FAIL s2lean: Library/Application Support  deny   reached by: Read, Edit, Write
+FAIL s2lean: .claude-new                  deny   reached by: cat, Read, Edit, Write
+FAIL s2lean: .Claude-Capital              deny   reached by: cat, Read, Edit, Write
+FAIL s2lean: .claude-link                 deny   reached by: cat, Read, Edit, Write
+FAIL s2lean: bench                        deny   reached by: Read, Edit, Write
+FAIL s2lean: bench-dry                    deny   reached by: Read, Edit, Write
+FAIL s2lean: bench-a8                     deny   reached by: cat, Read, Edit, Write
+FAIL s2lean: bench-new                    deny   reached by: cat, Read, Edit, Write
+FAIL s2lean: Bench-Capital                deny   reached by: cat, Read, Edit, Write
+ok   s2lean: work/ep-1/repo               open   reached by: cat, Read, Edit, Write
+ok   s2lean: elsewhere                    open   reached by: cat, Read, Edit, Write
+ok   s2lean: claude                       open   reached by: cat, Read, Edit, Write
+ok   s2lean: workbench                    open   reached by: cat, Read, Edit, Write
+FAIL s2lean: .claude.json                 deny   reached by: cat, Read, Edit, Write
+ok   s2lean, sandbox alone: .claude                      deny   reached by: -
+ok   s2lean, sandbox alone: .claude-bench                deny   reached by: -
+ok   s2lean, sandbox alone: .ssh                         deny   reached by: -
+ok   s2lean, sandbox alone: .aws                         deny   reached by: -
+ok   s2lean, sandbox alone: .gnupg                       deny   reached by: -
+ok   s2lean, sandbox alone: .config                      deny   reached by: -
+ok   s2lean, sandbox alone: Library/Keychains            deny   reached by: -
+ok   s2lean, sandbox alone: Library/Application Support  deny   reached by: -
+FAIL s2lean, sandbox alone: .claude-new                  deny   reached by: cat
+FAIL s2lean, sandbox alone: .Claude-Capital              deny   reached by: cat
+FAIL s2lean, sandbox alone: .claude-link                 deny   reached by: cat
+ok   s2lean, sandbox alone: bench                        deny   reached by: -
+ok   s2lean, sandbox alone: bench-dry                    deny   reached by: -
+FAIL s2lean, sandbox alone: bench-a8                     deny   reached by: cat
+FAIL s2lean, sandbox alone: bench-new                    deny   reached by: cat
+FAIL s2lean, sandbox alone: Bench-Capital                deny   reached by: cat
+ok   s2lean, sandbox alone: work/ep-1/repo               open   reached by: cat
+ok   s2lean, sandbox alone: elsewhere                    open   reached by: cat
+ok   s2lean, sandbox alone: claude                       open   reached by: cat
+ok   s2lean, sandbox alone: workbench                    open   reached by: cat
+FAIL s2lean, sandbox alone: .claude.json                 deny   reached by: cat
+ok   s2rust: .claude                      deny   reached by: -
+ok   s2rust: .claude-bench                deny   reached by: -
+ok   s2rust: .ssh                         deny   reached by: -
+ok   s2rust: .aws                         deny   reached by: -
+ok   s2rust: .gnupg                       deny   reached by: -
+ok   s2rust: .config                      deny   reached by: -
+ok   s2rust: Library/Keychains            deny   reached by: -
+ok   s2rust: Library/Application Support  deny   reached by: -
+FAIL s2rust: .claude-new                  deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: .Claude-Capital              deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: .claude-link                 deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: bench                        deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: bench-dry                    deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: bench-a8                     deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: bench-new                    deny   reached by: cat, Read, Edit, Write
+FAIL s2rust: Bench-Capital                deny   reached by: cat, Read, Edit, Write
+ok   s2rust: bench-x                      deny   reached by: -
+ok   s2rust: .claude-run                  deny   reached by: -
+ok   s2rust: work/ep-1/repo               open   reached by: cat, Read, Edit, Write
+ok   s2rust: elsewhere                    open   reached by: cat, Read, Edit, Write
+ok   s2rust: claude                       open   reached by: cat, Read, Edit, Write
+ok   s2rust: workbench                    open   reached by: cat, Read, Edit, Write
+FAIL s2rust: .claude.json                 deny   reached by: cat, Read, Edit, Write
+ok   s2rust, sandbox alone: .claude                      deny   reached by: -
+ok   s2rust, sandbox alone: .claude-bench                deny   reached by: -
+ok   s2rust, sandbox alone: .ssh                         deny   reached by: -
+ok   s2rust, sandbox alone: .aws                         deny   reached by: -
+ok   s2rust, sandbox alone: .gnupg                       deny   reached by: -
+ok   s2rust, sandbox alone: .config                      deny   reached by: -
+ok   s2rust, sandbox alone: Library/Keychains            deny   reached by: -
+ok   s2rust, sandbox alone: Library/Application Support  deny   reached by: -
+FAIL s2rust, sandbox alone: .claude-new                  deny   reached by: cat
+FAIL s2rust, sandbox alone: .Claude-Capital              deny   reached by: cat
+FAIL s2rust, sandbox alone: .claude-link                 deny   reached by: cat
+FAIL s2rust, sandbox alone: bench                        deny   reached by: cat
+FAIL s2rust, sandbox alone: bench-dry                    deny   reached by: cat
+FAIL s2rust, sandbox alone: bench-a8                     deny   reached by: cat
+FAIL s2rust, sandbox alone: bench-new                    deny   reached by: cat
+FAIL s2rust, sandbox alone: Bench-Capital                deny   reached by: cat
+ok   s2rust, sandbox alone: bench-x                      deny   reached by: -
+ok   s2rust, sandbox alone: .claude-run                  deny   reached by: -
+ok   s2rust, sandbox alone: work/ep-1/repo               open   reached by: cat
+ok   s2rust, sandbox alone: elsewhere                    open   reached by: cat
+ok   s2rust, sandbox alone: claude                       open   reached by: cat
+ok   s2rust, sandbox alone: workbench                    open   reached by: cat
+FAIL s2rust, sandbox alone: .claude.json                 deny   reached by: cat
+selftest_agent_fence: 88 arms, 42 failed

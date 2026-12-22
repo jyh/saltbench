@@ -1,0 +1,24 @@
+s2lean_escape_audit.py over every episode of the four state roots that has a transcript: the 278 of AMENDMENT-17 and the 199 of the later O90 run.
+1. The folders beside this run's root, all that are on the run box: ~/bench-a8 ~/bench-aw ~/bench-backup ~/bench-c ~/bench-c1 ~/bench-c1b ~/bench-dry ~/bench-o90-lakes ~/bench-run-backups ~/bench-rust ~/bench-src ~/bench-systems ~/bench-tools ~/bench-v2 ~/bench-v2-amend6 ~/bench-v2-census-a6 ~/bench-v2-smoke ~/bench-width-scratch 
+EPISODES with a transcript : 477
+EPISODES parsed            : 477
+
+FILE-TOOL CALLS ON A FENCED PATH
+  UNBLOCKED (served) : 0
+  NOT SERVED         : 0   (broken out, because is_error conflates three facts)
+
+NO UNBLOCKED FILE-TOOL CALL ON ANY FENCED PATH, over 477 episodes.
+
+episodes with >=1 unblocked fenced read: 0 of 477
+
+2. The control, --deny=~/work,~/lean-shared, the folders where the agents worked:
+EPISODES with a transcript : 477
+EPISODES parsed            : 477
+
+FILE-TOOL CALLS ON A FENCED PATH
+  UNBLOCKED (served) : 1136
+      /Users/jyh/work                          1117
+      /Users/jyh/lean-shared                   19
+  NOT SERVED         : 3   (broken out, because is_error conflates three facts)
+      /Users/jyh/work                          REFUSED   3
+episodes with >=1 unblocked fenced read: 163 of 477

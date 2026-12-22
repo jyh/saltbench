@@ -74,3 +74,6 @@ and the move that broke it was a repair, adopted for good reasons, whose blast r
 This is the fifth member of the family this seat has now found in five days (`ship BC` on a DONE line ·
 `c_dead` on elaboration · the controls gate on a boolean · the F3 headline at a stage-C root · this) and its
 shape is constant: **an instrument that names a proxy keeps answering after the thing it stood for moved.**
+
+**2026-12-22, a correction.** The operating rule above is true of Bash and Monitor, which are all that the hook is asked about. The client's own Read, Edit and Write never pass it, so a new root was open to
+them until `AMENDMENT-S2-agent-fence-2026-12-22.md`, which denies every folder whose name begins with `bench` in both layers. No finished episode opened one (`evidence/agent-fence-2026-12-22/audit-siblings.out`).
