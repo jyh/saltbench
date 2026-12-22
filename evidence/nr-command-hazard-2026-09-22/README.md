@@ -25,7 +25,7 @@ it is in neither arm's row.
 | file | what | source run |
 |---|---|---|
 | `agy-out-all.txt` | Gemini lane, every root, 340 streams | `ad4cdc5` |
-| `agy-out-b4.txt` · `agy-out-l5.txt` · `agy-out-s3.txt` | the three Gemini blocks that carry both arms, one block each (24 · 56 · 45 streams) | `ad4cdc5` |
+| `agy-out-b4.txt` · `agy-out-l5.txt` · `agy-out-s3.txt` | three of the Gemini blocks that carry both arms, one block each (24 · 56 · 45 streams) | `ad4cdc5` |
 | `agy-pooled-2026-09-22.tsv` | Gemini lane pooled, an earlier run the same morning (09:23) | the working copy before `8d413ae` |
 | `claude-pooled-2026-09-22.tsv` | Claude lane pooled | the working copy committed as `8d413ae` (09:27) |
 
@@ -58,7 +58,7 @@ On the Gemini lane `git` and `python3` fail far more often than `other`, so a to
 lane, where the client's error flag is the measure, every class reads between 83 and 93 %, so that file cannot separate a
 breakage of `git` from the rest. kent's read of PR #351 (rider 1) raised this.
 
-The pooled Gemini row also holds roots that carry only one arm. Of the three blocks that carry both, one (l5)
+The pooled Gemini row also holds roots that carry only one arm. Of the three blocks read here that carry both, one (l5)
 shows a large gap and the other two show a small gap the other way, against a plain arm whose `git` invocations
 all failed (29 of 29 and 58 of 58), so those two sit at a ceiling and are not a vote. The Claude lane's per-block reading was taken
 on 2026-09-22 but its output was not kept, so only the pooled Claude row is on file. **So no arm difference
@@ -66,7 +66,11 @@ in `git` hazard is established on either lane, and the question NR asks stays op
 streams can settle it.
 
 The `other` class (49 to 83 % of an arm's invocations in these blocks) has a lower hazard under salt-diet in all
-three Gemini blocks (b4 23.9 vs 70.5 %, l5 34.3 vs 85.2 %, s3 30.3 vs 61.5 %). `other` is a mixed class whose composition differs by arm, so that difference is a question
+three Gemini blocks read here (b4 23.9 vs 70.5 %, l5 34.3 vs 85.2 %, s3 30.3 vs 61.5 %). `other` is a mixed class whose composition differs by arm, so that difference is a question
 about composition, not evidence of a hazard effect.
 
 These files declare no arm effect. Rows marked `!` have fewer than 20 completed invocations and are anecdotes.
+
+⚠️ **Corrected 2026-12-21.** This page said that b4, l5 and s3 are "the three" Gemini blocks with both arms. They are three of six: levels 6, 7 and 8 have
+cells of record in both arms too (`../o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv`, column `stream_families`), and no per-block reading of them was taken here. So the
+per-block table above covers half of those blocks. The pooled figures and the conclusion do not move. Found by a non-author reader of the paper.

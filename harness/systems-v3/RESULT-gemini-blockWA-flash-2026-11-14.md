@@ -112,3 +112,9 @@ WA Flash NTT salt-diet: cut turns 0 of 10 sent (EVENTS); the RESULT printed 0 (p
 WA Flash cells cut (events/lines): none
 ```
 Source: `evidence/cut-turns-unit-2026-11-20/cut_unit_gen.py --summary`. The Pro half's non-zero figures are corrected in its own addendum.
+
+## NOTE 1 (2026-12-21, bench) on the O37 ADDENDUM of 2026-11-15 above (`/tmp/claude`) — appended; no other figure moves
+Its sentence over the complete matrix should read:
+**salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
+Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
