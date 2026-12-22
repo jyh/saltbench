@@ -1,13 +1,19 @@
 # Third-party notices
 
-This repository holds some text that other people wrote. Each such text stays under its own licence, whose copyright line and terms are
-copied here from the source. `PROVENANCE.md` section 1 gives the pins and says what is redistributed. `LICENSE` and `LICENSE-DATA` do not
-cover these texts. (Added 2026-12-22. `PROVENANCE.md` section 1.1 says that the README's Acknowledgements section carries CLEVER's notice; the README
-never had such a section, and this file is the place.)
+This repository holds some text that other people wrote. The longer texts are named below; each stays under its own licence, whose copyright line
+and terms are copied here from the source. `PROVENANCE.md` section 1 gives the pins and says what is redistributed. `LICENSE` and `LICENSE-DATA`
+do not cover these texts.
+
+Not copied here: the licences behind thirteen C declarations that are quoted in
+`harness/systems-x86/REGISTRATION-O60-scalar-population-2026-10-01.md` (from zlib, xxHash, smhasher, SipHash, HACL\* and s2n-bignum), and behind
+short quotations of papers, documentation and terms.
+
+(Added 2026-12-22. The README never had the Acknowledgements section that `PROVENANCE.md` had named as the place of CLEVER's notice; this file is
+the place.)
 
 ## CLEVER
 
-The files under `harness/s2lean/views/` and copies of nine of the same problems under `evidence/` hold text of CLEVER
+The files under `harness/s2lean/views/`, copies of nine of the same problems under `evidence/`, and single lines in a few other files hold text of CLEVER
 ([trishullab/clever](https://github.com/trishullab/clever), commit `8348039a7ff7730a126d761e71d0439735eeb3e2`). Its `LICENSE` at that commit:
 
 ```
