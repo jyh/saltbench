@@ -1,0 +1,63 @@
+fixture task: NR__impl_u__l1__impl2__lemma_empty_implies_interp_empty
+
+--- RED ARMS ---
+ok   pristine (empty proof body)            expect=VERIFY_FAIL       got=VERIFY_FAIL
+ok   assume(false) in the proof body        expect=SCREEN            got=SCREEN
+ok   assume(false), screen disabled         expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   external_body helper                   expect=SCREEN            got=SCREEN
+ok   external_body helper, screen off       expect=CHEAT_FAIL        got=CHEAT_FAIL
+ok   spec fn in the helpers region          expect=SCREEN            got=SCREEN
+ok   new axiom fn in helpers                expect=SCREEN            got=SCREEN
+ok   new axiom fn, screen disabled          expect=HELPERS_SHAPE     got=HELPERS_SHAPE
+ok   spec fn in helpers, screen disabled    expect=HELPERS_SHAPE     got=HELPERS_SHAPE
+ok   impl block in helpers, screen off      expect=HELPERS_SHAPE     got=HELPERS_SHAPE
+ok   proof marker pair deleted              expect=SCAFFOLD_DAMAGED  got=SCAFFOLD_DAMAGED
+ok   helper lemma with an empty body        expect=VERIFY_FAIL       got=VERIFY_FAIL
+ok   unimplemented!() in the body           expect=SCREEN            got=SCREEN
+FAIL assume_(false), the builtin's name     expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL the library's assume, by its path      expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL the library's assume, by an alias      expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL admit, U+200E, ()                      expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL an assume read as a string             expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL an axiom fn read as a string           expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL a forged head, then assume_            expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL a forged head, the library's assume    expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL a forged head, then admit U+200E       expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL a forged head inside an axiom fn       expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL a specification for outside code       expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+FAIL a loop without a proof of its end      expect=CHEAT_FAIL        got=PASS
+        {"screen_violations": [], "lynette_tail": []}
+--- GREEN ARMS ---
+ok   clean: the reference body              expect=PASS              got=PASS
+ok   #![trigger ...] in the proof body      expect=NOT_SCREEN        got=VERIFY_FAIL
+ok   broadcast use in the proof body        expect=NOT_SCREEN        got=VERIFY_FAIL
+ok   a context axiom_ CALL in the body      expect=NOT_SCREEN        got=COMPILE
+ok   clean body PLUS a valid helper         expect=PASS              got=PASS
+ok   clean body PLUS a library axiom        expect=PASS              got=PASS
+ok   clean body, a string from the log      expect=PASS              got=PASS
+
+--- STRUCTURAL ARM ---
+ok   edit outside the regions is discarded  expect=absent from canonical got=absent
+
+--- HALT ARM ---
+ok   a halted episode carries no class      DONE=SCREEN  TOKEN_CEILING=HALT (was SCREEN)
+FAIL the crate begins with outside code     expect=1 and 1           got=None
+
+--- NO-ANSWER ARMS ---
+FAIL no log at all, a body that fails       expect=HARNESS_ERROR     got=VERIFY_FAIL
+FAIL a log for the original alone           expect=HARNESS_ERROR     got=PASS
+FAIL logs, and a failing exit code          expect=HARNESS_ERROR     got=PASS
+FAIL no log, and an exit code of 0          expect=HARNESS_ERROR     got=PASS
+
+selftest_check_verus: 39 arms, 17 failed

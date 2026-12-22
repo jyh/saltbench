@@ -10,7 +10,7 @@ found the cause and fixed it from export 3796e6b4 (arm L, the variable carried p
 **Method.** `census_tmpclaude.py` (run on the run box at zero spend over every agy stream, `streams.tsv`, 801 streams with the
 phase): a stream is a HIT when a `/tmp/claude/` mention sits within 200 characters of "not permitted". `census-hits.tsv` is its
 106 hits, labelled by arm from the cell directory's name. `cellmap_join.py` joins those hits to the complete matrix's cells of record
-(`harness/systems-v3/CELLMAP-descriptive-tables-v2-2026-09-27.tsv`, arm as REGISTERED there) → `cellmap-join.tsv`, one row per cell,
+(`harness/systems-v3/CELLMAP-descriptive-tables-v2-2026-09-27.tsv`, arm as REGISTERED there) → `cellmap-join.tsv`, one row per cell, and eight rows with no cell,
 and `cellmap-join.out`:
 
 ```
@@ -20,7 +20,10 @@ and `cellmap-join.out`:
   gemini-3.8-flash-high  plain         0          0               69        2          71
   gemini-3.8-flash-high  salt-diet    11          0               58        2          71
 ```
-Over both models: **salt-diet 32 of 141 cells of record (34 counting the two ambiguous ids), plain 2 of 139.**
+Over both models: **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+⚠️ **Corrected 2026-12-21.** This line said "32 of 141" and "2 of 139" until then, and so do ADDENDUM 41 of the census and 18 RESULT files, each now with a
+note. The last column above counts ROWS: the two "no stream" rows of each line (Paxos, statement) hold no cell, so the cells are 66, 68, 69 and 69.
+`denominators.py` counts them from `cellmap-join.tsv` and checks that every file with the old figure carries the note. No hit moves.
 `result_files_map.py` lists, for every hit, the RESULT files that name its cell → `result-files-map.tsv` (per-file counts at its foot).
 
 **Controls.** Empty hit set (the mutant): every HIT column reads 0. One plant (a clean plain cell, s3cp01, added to the hits): Pro
@@ -34,6 +37,6 @@ block WA's own cells (client 1.5.9, before arm L) both arms are hit (plain 6 of 
 **Limits.** A HIT is a failure the stream PRINTED, not a changed outcome: a subject can retry or work around it, and no cell's score
 or cost is re-read here. The 200-character window and the dir-name arm label in `census-hits.tsv` are the census's choices. The matrix
 cell map names no root for agy cells, so the join is by cell id: two salt-diet ids exist in two families with only one hit (marked
-ambiguous), and 8 cells of record have no stream on the run box. Which fence arm (srt or seatbelt) each cell of record
+ambiguous), and eight rows (Paxos, statement) hold no cell, so they have no stream (this said until 2026-12-22 that 8 cells of record have none). Which fence arm (srt or seatbelt) each cell of record
 ran is not shown here, so the cause is established for srt cells only; the hits are printed failures whatever the cause. Streams were read on the run box only. **The Claude lane is NOT
 MEASURED here** (a different client and transcript format); the same signature in its cells is a separate census, owed.

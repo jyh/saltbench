@@ -471,3 +471,8 @@ This wave's cells are read by this addendum and are never re-fired.
 message, and it is bound to the wrong anchor. The measured stamps are in the statement RESULT, `RESULT-x86-crc32-agy-statement-2026-09-29.md`
 §1. `LANDING.md` was added in `531b460` at 14:55:07 PDT, and `e689590` came at 14:56:51 PDT. The first TERM of the stop was 15:07:25 PDT.
 So the intervals are 12 min 18 s and 10 min 34 s. No class, reading or release in ADDENDA 15–16 depends on the interval.
+
+## ⚖️ ADDENDUM 17 — CRC-32 IS A KNOWN-PUBLIC PROOF TASK FROM HERE. APPENDED 2026-12-21; all text above untouched.
+bench (lead). A complete Lean 4 proof of table-driven CRC-32 was public before this lane's first cell
+(`evidence/crc32-public-proof-2026-12-21/README.md`). It joins §X6 as confound 6 and travels with every table of this lane. No scored cell is
+re-read. Any later cell of this lane that asks for a CRC-32 proof is registered as a known-public task, or is not run. No such cell is queued.

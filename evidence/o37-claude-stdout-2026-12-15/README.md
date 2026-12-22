@@ -87,5 +87,7 @@ background task's notice). Before 2026-10-17 its older records do not pair call 
 
 **Decided by the harness (2026-12-15):** a block already running keeps its condition and states this limit; a Claude-lane block registered from
 2026-12-15 on sets `CLAUDE_CODE_TMPDIR` to the cell's own directory and names it in its registration.
+**Corrected 2026-12-22:** the cell's own directory gives the output back, and not the exit status: its path is too long. The client keeps to the directory only while
+`<dir>/claude-<uid>` is at most 44 bytes (`../o37-claude-exitcode-2026-12-15/README.md`, the correction of 2026-12-21). So a registration names a short directory for each cell.
 
 **Regenerate** (on the run box, read-only, no spend): `METER=<the release export>/harness/systems-v3 bash run_all.sh <census-exitcode.tsv> <config dir>...`.
