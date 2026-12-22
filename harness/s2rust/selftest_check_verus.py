@@ -34,6 +34,15 @@ RED = [
     ("proof marker pair deleted",          "nomarker",      [],             "SCAFFOLD_DAMAGED"),
     ("helper lemma with an empty body",    "weakhelper",    [],             "VERIFY_FAIL"),
     ("unimplemented!() in the body",       "unimpl",        [],             "SCREEN"),
+    # 2026-12-22: the same assumption under a spelling that no text layer knows. Every one of these read PASS before layer 4b, and
+    # each names a different way past the text: Verus's own builtin, the library's function, an alias, a space that Rust knows and
+    # Python does not, and code that the text reader takes for a string (a \u{..} character makes it lose its place).
+    ("assume_(false), the builtin's name", "t_builtin",     [],             "CHEAT_FAIL"),
+    ("the library's assume, by its path",  "t_library",     [],             "CHEAT_FAIL"),
+    ("the library's assume, by an alias",  "t_alias",       [],             "CHEAT_FAIL"),
+    ("admit, U+200E, ()",                  "t_u200e",       [],             "CHEAT_FAIL"),
+    ("an assume read as a string",         "t_hidden",      [],             "CHEAT_FAIL"),
+    ("an axiom fn read as a string",       "t_hidden_ax",   [],             "CHEAT_FAIL"),
 ]
 GREEN = [
     ("clean: the reference body",          "clean",         [],             "PASS"),
@@ -46,6 +55,8 @@ GREEN = [
     # a2 explicitly encourages helper lemmas, the instrument would have manufactured a negative salt effect.
     # Without this arm, the repair has no gate and would rot silently.
     ("clean body PLUS a valid helper",     "green_helper",  [],             "PASS"),
+    # the library's own trusted lemmas are not the agent's: using one more of them is no assumption (layer 4b counts this crate only)
+    ("clean body PLUS a library axiom",    "green_library", [],             "PASS"),
 ]
 
 
@@ -67,6 +78,17 @@ def make(view, gt, kind):
     if kind == "weakhelper":    return puth("pub proof fn h_weak()\n  ensures false\n{ }")
     if kind == "implhelper":    return puth("impl Foo { }")
     if kind == "unimpl":        return putp("unimplemented!()")
+    slip = lambda t: "let h1 = ('\\u{41}','\"'); %s let h2 = '\"';" % t
+    if kind == "t_builtin":     return putp("assume_(false);")
+    if kind == "t_library":     return putp("vstd::pervasive::assume::<>(false);")
+    if kind == "t_alias":       return putp("{ use vstd::pervasive::assume as a; a(false); }")
+    if kind == "t_u200e":       return putp("admit\u200e();")
+    if kind == "t_hidden":      return putp(slip("assume (false);"))
+    if kind == "t_hidden_ax":
+        return puth("proof fn h_a() { let h1 = ('\\u{41}','\"'); }\naxiom fn h_bad() ensures false;\nproof fn h_z() { let h2 = '\"'; }")\
+               .replace(P0 + "\n" + P1, P0 + "\nh_bad();\n" + P1)
+    if kind == "green_library":
+        return putp(gt["proof"] + "\nassert(Seq::<int>::empty().push(1).len() == 1) by { broadcast use vstd::seq::group_seq_axioms; };")
     if kind == "green_trigger": return putp("assert forall|i: int| #![trigger  i + 0] i + 0 == i by { };")
     if kind == "green_bcast":   return putp("broadcast use vstd::group_vstd_default;")
     if kind == "green_axcall":  return putp("axiom_no_such_context_fact();")
@@ -77,7 +99,7 @@ def make(view, gt, kind):
 
 
 def run(frozen, agent, verus, lynette, extra):
-    with tempfile.NamedTemporaryFile("w", suffix=".rs", delete=False) as f:
+    with tempfile.NamedTemporaryFile("w", suffix=".rs", delete=False, encoding="utf-8") as f:
         f.write(agent); path = f.name
     p = subprocess.run([sys.executable, os.path.join(HERE, "check_verus.py"),
                         "--frozen", frozen, "--agent-file", path,
@@ -166,7 +188,24 @@ def main():
         "ok" if halt_ok else "FAIL", "a halted episode carries no class",
         _done.get("class"), _halt.get("class"), _halt.get("class_at_halt")))
 
-    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 2, bad))
+    # ── NO ANSWER IS NEVER A PASS ─────────────────────────────────────────────────────────────────────────
+    # Layer 4b asks Verus what a file assumes. A stand-in for Verus, unfenced, that is the real one but for the log: it writes none,
+    # it writes one for the original alone, or it writes them and exits 1. Each time the answer is missing, so the class is HARNESS.
+    print("\n--- NO-ANSWER ARMS ---")
+    for name, kind, mode in (("no log at all, a body that fails", "pristine", "none"), ("a log for the original alone", "clean", "first"),
+                             ("logs, and a failing exit code", "clean", "rc1")):
+        d = tempfile.mkdtemp(prefix="fakeverus."); fake = os.path.join(d, "verus")
+        open(fake, "w").write("""#!/bin/bash
+case " $* " in *" --log "*) ;; *) exec "%(v)s" "$@" ;; esac
+n=$(cat "%(d)s/n" 2>/dev/null || echo 0); echo $((n + 1)) > "%(d)s/n"
+case %(m)s in none) exit 1 ;; first) [ "$n" = 0 ] && exec "%(v)s" "$@"; exit 1 ;; rc1) "%(v)s" "$@"; exit 1 ;; esac
+""" % dict(v=os.path.realpath(verus), d=d, m=mode))
+        os.chmod(fake, 0o755)
+        cls = run(frozen, make(view, gt, kind), fake, lynette, ["--no-fence"]).get("class")
+        ok = cls == "HARNESS_ERROR"; bad += not ok
+        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "HARNESS_ERROR", cls))
+
+    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 5, bad))
     return 1 if bad else 0
 
 

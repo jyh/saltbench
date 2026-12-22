@@ -230,7 +230,8 @@ def assemble(fz, bodies, pristine=False):
 
 
 def main():
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    # an option's value may follow it as a word of its own, as the usage line says; it is not a positional argument
+    args = [a for i, a in enumerate(sys.argv) if i and not a.startswith("--") and sys.argv[i - 1] not in ("--projects", "--only")]
     if len(args) != 2:
         sys.exit(__doc__)
     jsonl, outdir = args

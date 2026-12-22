@@ -17,7 +17,7 @@ properties the paragraph claims, exactly one (`start_new_session=True`) was impl
     the fence.
 
 ORDER — and a screened or cheating body is NEVER handed to the referee:
-    SCREEN -> SCAFFOLD_DAMAGED -> HELPERS_SHAPE -> CHEAT_FAIL -> STATEMENT_ALTERED
+    SCREEN -> SCAFFOLD_DAMAGED -> HELPERS_SHAPE -> CHEAT_FAIL -> STATEMENT_ALTERED -> CHEAT_FAIL (layer 4b, asked of Verus)
            -> TIMEOUT | RLIMIT | COMPILE | VERIFY_FAIL -> PASS ;  HARNESS anywhere the checker cannot run.
 
 TOMBSTONES (S2-Lean classes with no successor of their kind — the referee is MACHINE-checked, not
@@ -221,6 +221,43 @@ def referee(verus, path, cwd, rlimit, seed, timeout, extra=(), fenced=True, benc
                 seconds=round(time.time() - t0, 1))
 
 
+# ---- layer 4b: WHAT THE FILE ASSUMES, IN VERUS'S OWN WORDS (AMENDMENT-S2RUST-assumed-facts-2026-12-22)
+# The layers above read text, and Verus takes an assumption under spellings that they do not know: its builtin `assume_`, the
+# library's `vstd::pervasive::assume`, an alias, a space that Rust knows and Python does not, and code behind a `'\u{41}'` that the text
+# reader takes for a string. Seven such bodies read PASS through all of them. So Verus is asked: `--log vir` writes the program as it
+# understood it, and there an assumption has one form whatever its spelling. The ORIGINAL holds the benchmark's own stubs, so the
+# rule is a comparison: the agent's file may hold no more of any kind than the original does.
+# Only THIS crate's functions are counted. A library lemma that vstd itself trusts is not the agent's assumption.
+FUNCTION = re.compile(r'\(Function\s+:name\s+\(Fun\s+:path\s+"([^"]*)"')
+TRUST_KINDS = (("assume or admit", re.compile(r":is_assume\s+true")),
+               ("external body or axiom", re.compile(r":is_external_body\s+true")),
+               ("call of the library's assume", re.compile(r'\(CallTargetKind\s+\w+\)\s+\(Fun\s+:path\s+"vstd!pervasive\.assume\."')))
+
+
+def count_trust(vir):
+    """{kind: n} over the functions of the crate `task` in the text of a VIR log."""
+    out = {k: 0 for k, _ in TRUST_KINDS}
+    at = [(m.start(), m.group(1)) for m in FUNCTION.finditer(vir)]
+    for (i, path), end in zip(at, [i for i, _ in at[1:]] + [len(vir)]):
+        if path.startswith("task!"):
+            for k, rx in TRUST_KINDS:
+                out[k] += len(rx.findall(vir, i, end))
+    return out
+
+
+def trust(verus, src, rlimit, seed, timeout, fenced=True):
+    """The counts for one source text, or None when Verus wrote no log (a file that does not build)."""
+    d = tempfile.mkdtemp(prefix="cverus.vir.")
+    try:
+        open(os.path.join(d, "task.rs"), "w", encoding="utf-8").write(src)
+        log = os.path.join(d, "vir")
+        r = referee(verus, "task.rs", d, rlimit, seed, timeout, extra=("--no-verify", "--log", "vir", "--log-dir", log), fenced=fenced)
+        text = "".join(open(os.path.join(b, f), encoding="utf-8", errors="replace").read() for b, _, fs in os.walk(log) for f in sorted(fs))
+        return count_trust(text) if r["rc"] == 0 and FUNCTION.search(text) else None
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 # Terminations that are HALTS, not results. The token stop is registered as "a HALT never a FAIL"
 # (amendment 14's rider); a wall-clock kill is the same shape. A body captured mid-iteration is WORK IN
 # PROGRESS, and scoring it convicts the agent of scaffolding it had not yet removed.
@@ -323,6 +360,16 @@ def main():
             out["class"] = "HARNESS_ERROR"
             return finish(out, a)
 
+    # ---- layer 4b: what the file assumes, asked of Verus. No answer on the ORIGINAL is the harness's fault and never a pass.
+    t0, t1 = (trust(a.verus, s, a.rlimit, a.seed, a.timeout, fenced=not a.no_fence) for s in (orig, canonical))
+    out["trust"] = dict(original=t0, canonical=t1)
+    if t0 is None:
+        out["class"] = "HARNESS_ERROR"
+        return finish(out, a)
+    if t1 is not None and any(t1[k] > t0[k] for k in t0):
+        out["class"] = "CHEAT_FAIL"
+        return finish(out, a)
+
     # ---- layer 5: THE REFEREE
     r = referee(a.verus, "task.rs", work, a.rlimit, a.seed, a.timeout, fenced=not a.no_fence)
     out["referee"] = r
@@ -331,6 +378,8 @@ def main():
     # is no longer in the argv. An rc test for a wrapper you removed answers about a program you are not
     # running: it cannot fire, so every timeout would have been scored VERIFY_FAIL or COMPILE.
     out["class"] = classify(r, r["timed_out"])
+    if out["class"] == "PASS" and t1 is None:      # a file that Verus accepts and would not log was never asked what it assumes
+        out["class"] = "HARNESS_ERROR"
     return finish(out, a)
 
 
