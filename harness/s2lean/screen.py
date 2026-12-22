@@ -73,7 +73,7 @@ _RULE_TAC = re.compile("RuleTac")      # the types of aesop's rules: SingleRuleT
 # refused too when such a word stands anywhere after it, for the list may go on there. `open Lean.X` opens the last part alone, `namespace Lean.X` both.
 HOMES = ("Lean", "Aesop", "Mathlib")
 _OPEN, _ALONE = re.compile("open"), re.compile(r"\b(?:%s)\b(?!\.)" % "|".join(HOMES))
-_NEXT = re.compile(r"\s*(?:--|/-)|\s+(?!(?:open|namespace)\b)([\w.'!?]+)")      # what comes next in the list of an `open`: a comment, or a name
+_NEXT = re.compile(r"\s*(?:--|/-)|\s+(?!(?:open|namespace)(?![\w.'!?]))([\w.'!?]+)")      # what comes next in the list of an `open`: a comment, or a name
 _NAMESPACE, _HOME = re.compile(r"namespace(?:\s+(%s)(?![\w'!?])|\s*(?:--|/-))" % "|".join(HOMES)), re.compile(r"\b(?:%s)\b" % "|".join(HOMES))
 # The options of a tactic are a term, and Lean evaluates it. Two families have options that are code of the elaborator's own kind: `linarith` (`discharger`, `preprocessors`,
 # `oracle`) and `solve_by_elim` (`proc`, `suspend`, `discharge`). So `config :=` is allowed before a plain record alone, closed by the bracket that opened the option, whose values are `true`,
@@ -248,7 +248,7 @@ RULES = [
              "a comment, when `add` stands later" % _EVERY(RULE_TACTICS),
      ["by aesop (add norm f)", "-- by finiteness of S\nexact ( -- c\n add x y)", "by aesop\nexact ( /- c /- d -/ -/ x)\n-- add the two"], ["by aesop", "exact (add x y)", "by aesop\nexact (add_comm x y)"], _AESOP, _ADD),
 ]
-RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom`, is not meant. "
+RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom`, is not meant, but one that begins with `#` or ends with `%` is meant wherever it stands. "
                "It refuses the whole file, however good the proof is, if a section holds:")
 
 
@@ -495,6 +495,8 @@ CASES = [  # (body, expected tokens)
     ("exact Lean.Elab.x\nexact Lean.Meta.x\nexact Lean.Tactic.x\nexact Lean.Parser.x\nexact Lean.PrettyPrinter.x\nexact Lean.Macro.x\nexact Lean.Environment.x\nexact Mathlib.Meta.x",
      ["Lean.Elab@1", "Lean.Meta@2", "Lean.Tactic@3", "Lean.Parser@4", "Lean.PrettyPrinter@5", "Lean.Macro@6", "Lean.Environment@7", "Mathlib.Meta@8"]),
     ("def xopen (n : Nat) := n\ndef y := xopen 1open Lean Elab", ["open Lean@2"]),      # driven: it opens Lean, and the screen before this one read the list of `xopen` alone
+    # after the eleventh reading: a name that only begins with `open` or `namespace` is a name, and the list goes on behind it (driven)
+    ("open open' Lean\nopen namespace' Aesop\nopen open! Mathlib\nopen open? Lean\nopen open.X Lean\nopen open' -- c\n  Lean", ["open Lean@1", "open Aesop@2", "open Mathlib@3", "open Lean@4", "open Lean@5", "open@6"]),
     ("open x" * 30000 + " y -- c\nLean", ["open@1"]),
     ("open 'open x\nopen Fooopen Lean\nopen xopen -- c\n x\nexact Lean", ["open Lean@2", "open@3"]),
     ("by aesop -- " + "(--" * 30000 + "\n", []),
