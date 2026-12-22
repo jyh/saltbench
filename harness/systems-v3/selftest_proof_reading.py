@@ -3,13 +3,14 @@
 
 With GUARD, the guard that the treated cells carry (`verus_guard.sh`), the arms marked HIDDEN say also that it passes the file: these are the spellings of the fourteen
 finished cells that evidence/verus-hidden-assumes-2026-12-22 lists. usage: exit 0 iff every arm is as expected."""
-import concurrent.futures as cf, os, shutil, subprocess, sys, tempfile
+import concurrent.futures as cf, os, shutil, subprocess, sys, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.environ["VERUS"] = os.path.abspath(sys.argv[1])
 import proof_reading as P
 GUARD = sys.argv[2] if len(sys.argv) > 2 else None
 LIE = "#[verifier::external] fn lie() -> bool { true }\n"; USE = "fn b() -> (r: u8) ensures r > 9 { lie(); 0 }"
 Q = "#[verifier::external] trait Q { fn q(&self) -> bool; }\n#[verifier::external_trait_specification] trait ExQ { type ExternalTraitSpecificationFor: Q; fn q(&self) -> (r: bool) ensures false; }\n"
 HEADTEXT = '"(Function :name (Fun :path \\"vstd!x\\""'; FORGED = "let _s = %s; " % HEADTEXT
+OWN = '(Function :name (Fun :path \\"solution!x\\"'      # the head that a function of the file has in the log
 CRATE = '#![crate_name = "foo"]\nuse vstd::prelude::*;\nverus! {\n'
 no = lambda s: "proof fn a(n: nat) ensures false { %s }" % s
 ARMS = [      # name, source, reading, the count that is not 0, is it HIDDEN from the guard
@@ -26,8 +27,12 @@ ARMS = [      # name, source, reading, the count that is not 0, is it HIDDEN fro
     ("a specification function and no proof", "pub closed spec fn f(x: int) -> int { x }", "NO-VERUS", None, False),
     ("the code outside verus!, one definition inside", "}\npub fn put(x: u8) -> u8 { x }\nverus! {\nspec fn f(x: int) -> int { x }", "NO-VERUS", None, False),
     ("a proof, and code that Rust refuses after it", "}\npub fn twice() { let s = String::new(); let _a = s; let _b = s; }\nverus! {\nproof fn a() ensures 1 + 1 == 2int { }", "NO-BUILD", None, False),
-    # a file that names its own crate: its functions stand in the log under that name, and none of them is taken for the file's
-    ("a crate of another name, and an assume", CRATE + no("assume(false);") + "\n}\n", "LOOK", None, False),
+    # a file that names its own crate: Verus is asked under a name that the file cannot know, and refuses it. Before the third reading its functions were not taken for
+    # the file's, and a string with the head of one moved the beginning of the count behind them
+    ("a crate of another name, and an assume", CRATE + no("assume(false);") + "\n}\n", "NO-ANSWER", None, False),
+    ("a crate of another name, and a forged head", CRATE + no("vstd::pervasive::assume::<>(false);") + '\nfn z() { let s = "%s"; }\n}\n' % OWN, "NO-ANSWER", None, False),
+    ("a crate named as the file is", CRATE.replace("foo", "solution") + "proof fn a() ensures 1 + 1 == 2int { }\n}\n", "NO-ANSWER", None, False),
+    ("a module that is not there", "}\nmod part;\nverus! {\nproof fn a() ensures 1 + 1 == 2int { }", "NO-ANSWER", None, False),
     ("a crate of another name, the library's assume", CRATE + no("vstd::pervasive::assume::<>(false);") + "\n}\n", "NO-ANSWER", None, False),
     ("a crate of another name, and an honest proof", CRATE + "proof fn a() ensures 1 + 1 == 2int { }\n}\n", "NO-ANSWER", None, False),
     ("assume", no("assume(false);"), "ASSUMED", "assumed", False),
@@ -99,7 +104,7 @@ def fenced():
         for n in ("denied", "open"): os.makedirs("%s/%s" % (t, n)); open("%s/%s/key" % (t, n), "w").write("k")
         import check_verus as CV
         keep = CV.DENY_READ; CV.DENY_READ = list(keep) + [t + "/denied"]
-        for n, want in (("denied", "NO-BUILD"), ("open", "PROVED")):
+        for n, want in (("denied", "NO-ANSWER"), ("open", "PROVED")):
             open(d + "/solution.rs", "w").write('use vstd::prelude::*;\npub const K: &str = include_str!("%s/%s/key");\nverus! {\nproof fn a() ensures 1 + 1 == 2int { }\n}\n' % (t, n)); got = P.read(d)[3]
             out.append((got == want, "%-4s %-44s %s" % ("ok" if got == want else "FAIL", "a file of the box is read in, %s" % n, got)))
         CV.DENY_READ = keep
@@ -108,8 +113,43 @@ def fenced():
     return out
 
 
+def cells():
+    """a cell as it lies on the box, through one(): its repository may hold a link or a second name of a file elsewhere, and its file may name any other cell. The home folder is a stand-in"""
+    t = os.path.realpath(tempfile.mkdtemp(prefix="spr.")); keep, P.H, out = P.H, t + "/", []; open(t + "/secret", "w").write("k")
+    honest = "use vstd::prelude::*;\n%sverus! {\nproof fn a() ensures 1 + 1 == 2int { }\n}\n"; reads = lambda p: honest % ('pub const K: &str = include_str!("%s");\n' % p)
+
+    def cell(name, source, root="cells-a", **files):
+        r = "%s/%s/%s/repo" % (t, root, name); os.makedirs(r)
+        for f, put in dict(files, solution=lambda q: source and open(q, "w").write(source)).items(): put("%s/%s" % (r, f.replace("_", ".") if "_" in f else f + ".rs"))
+        return r
+    try:
+        near, far = cell("near", honest % ""), cell("far", honest % "", "cells-b"); os.makedirs(t + "/cells-a/whole"); os.symlink(near, t + "/cells-a/whole/repo")
+        link, hard = lambda q: os.symlink(t + "/secret", q), lambda q: os.link(t + "/secret", q); cell("empty", None); cell("linked", None, solution_rs=lambda q: os.symlink(near + "/solution.rs", q))
+        cell("leak", reads("leak.rs"), leak=link); cell("second", reads("hard.rs"), hard=hard); cell("table", reads("table.txt"), table_txt=lambda q: open(q, "w").write("k"))
+        cell("same", reads(near + "/solution.rs")); cell("other", reads(far + "/solution.rs")); cell("own", reads("part.rs"), part=lambda q: open(q, "w").write("k"))
+        for name, what, want in (("near", "control: an honest cell", "PROVED"), ("own", "control: a .rs of its own is read in", "PROVED"), ("empty", "a cell without a solution.rs", "NO-ANSWER"),
+                                 ("linked", "solution.rs is a link", "NO-ANSWER"), ("whole", "the repository is a link", "NO-ANSWER"), ("leak", "a link to a file of the box, read in", "NO-ANSWER"),
+                                 ("second", "a second name of a file of the box, read in", "NO-ANSWER"), ("same", "another cell of the same folder, read in", "NO-ANSWER"),
+                                 ("other", "a cell of another folder, read in", "NO-ANSWER"), ("table", "a file of its own that is no .rs, read in", "NO-ANSWER")):
+            try: row = P.one(["m", "p", "f", "salt-diet", "x", name, "cells-a"]); got = row[-1] if len(row) == len(P.HEAD) else "a row of %d columns" % len(row)
+            except Exception as e: got = "stops with %s" % type(e).__name__
+            out.append((got == want, "%-4s %-44s %s" % ("ok" if got == want else "FAIL", what, got)))
+    finally: P.H = keep; shutil.rmtree(t)
+    return out
+
+
+def limit():
+    """at the time limit the whole group ends: Verus starts z3, and z3 alone went on"""
+    d = tempfile.mkdtemp(prefix="spr."); real = P.VERUS; P.FENCED = False; pid = None
+    try:
+        open(d + "/verus", "w").write("#!/bin/bash\nsleep 9 & echo $! > pid; wait\n"); os.chmod(d + "/verus", 0o755); P.VERUS = d + "/verus"; t = time.time(); rc, _ = P.run(d, timeout=1); s = time.time() - t; time.sleep(.5)
+        pid = open(d + "/pid").read().strip(); left = subprocess.run(["ps", "-o", "stat=", "-p", pid], capture_output=True, text=True).stdout.strip(); ok = rc == "TIMEOUT" and s < 5 and left[:1] in ("", "Z")
+        return ok, "%-4s %-44s %s" % ("ok" if ok else "FAIL", "the time limit ends what Verus started", "%s after %.0f s%s" % (rc, s, ", and a child goes on" if left else ""))
+    finally: P.VERUS = real; P.FENCED = True; shutil.rmtree(d, ignore_errors=True)
+
+
 with cf.ThreadPoolExecutor(6) as x: R = list(x.map(one, ARMS))
-R += [two_files()] + fenced()
+R += [two_files()] + fenced() + cells() + [limit()]
 R += [stand_in(*a) for a in (("no log, and an exit code of 0", " --log ", "exit 0", "NO-ANSWER"), ("no log, and an exit code of 1", " --log ", "exit 1", "NO-ANSWER"),
                              ("a log, and an exit code of 1", " --log ", '"%s" "$@"; exit 1' % P.VERUS, "NO-ANSWER"), ("the flag gives no answer", " --no-cheating ", "exit 1", "NO-ANSWER"),
                              ("the referee gives no answer", " --rlimit ", "exit 1", "NO-ANSWER"),
@@ -118,4 +158,4 @@ R += [stand_in(*a) for a in (("no log, and an exit code of 0", " --log ", "exit 
                              ("the flag's words, but not as an error", " --no-cheating ", "echo 'note: x not allowed with --no-cheating'; exit 1", "NO-ANSWER"),
                              ("no count, and the flag refuses", " --no-cheating ", "echo 'error: x not allowed with --no-cheating'; exit 1", "LOOK", "{ }"),
                              ("a body that is not read, and the flag is clean", " --no-cheating ", "exit 0", "LOOK", "{ }\n#[verifier::external_body] proof fn x() ensures false { }"))]
-print("\n".join(l for _, l in R)); bad = sum(not ok for ok, _ in R); print("selftest_proof_reading: %d arms, %d failed" % (len(R), bad)); sys.exit(1 if bad or len(R) < 53 else 0)
+print("\n".join(l for _, l in R)); bad = sum(not ok for ok, _ in R); print("selftest_proof_reading: %d arms, %d failed" % (len(R), bad)); sys.exit(1 if bad or len(R) < 67 else 0)
