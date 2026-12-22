@@ -1,0 +1,29 @@
+  ok   head Read BANK.md in repo
+  ok   head Read peer through a link
+  ok   head Write through a link to withheld
+  ok   head Read the withheld dir
+  ok   head Read a read-only root
+  ok   head Write a read-only root
+  ok   head Write repo/.claude/settings.json
+  ok   head Edit SEAT.md
+  ok   head Write bin/rt
+  ok   head Write .seat/x
+  ok   head Write tmp/scratch
+  ok   head Write solution.rs
+  ok   head cwd /
+  ok   head cwd tmp/
+  ok   transcript outside cells
+  ok   sidechain Read BANK.md
+  ok   sidechain Read peer through a link
+  ok   Glob outside
+  ok   Grep in repo
+  ok   relative path in cwd
+  ok   relative climb
+  ok   unparsable payload
+  ok   every audit line carries the actor's cell column (20 aaaa1111 + 2 UNKNOWN)
+  ok   HARNESS-PATH names the resolved ABSOLUTE path, the relative beside it
+  ok   a subject-controlled path of 1402 B is capped to 799 B and KEEPS its cell column
+  ok   an ordinary line is NOT truncated (the cap does not fire on every line)
+  ok   four writers x 40 lines through the real audit(): 160 lines, 0 torn, 0 over the 800 B cap
+fence selftest: 27 arms, 0 failed; audit lines: 22
+rc=0
