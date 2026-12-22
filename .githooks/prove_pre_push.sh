@@ -808,12 +808,23 @@ git -C "$W" tag tag-25d "$(git -C "$W" hash-object -w "$SBX/blob25d.txt")"
 run_push 1 red-25d-blob origin refs/tags/tag-25d
 expect_out red-25d-blob "does not lead to a commit"
 tag_not_landed red-25d-blob tag-25d
+note "ARM 25e the tag-object scan cannot run                         expect 1"
+cp "$W/.githooks/tag_scan.py" "$SBX/tag_scan.kept"
+printf 'import sys\nsys.exit(2)\n' > "$W/.githooks/tag_scan.py"
+git -C "$W" tag -a tag-25e -m "a clean message" "$GOOD"
+run_push 1 red-25e-noscan origin refs/tags/tag-25e
+expect_out red-25e-noscan "the tag-object scan could NOT RUN"
+tag_not_landed red-25e-noscan tag-25e
+cp "$SBX/tag_scan.kept" "$W/.githooks/tag_scan.py"
 git -C "$W" checkout -q main
 
 # ── ARM 26 ── row 306 (kent's LOW): A PUSH IS JUDGED BY THE REFS OF THE REMOTE IT GOES TO. The hook measured every push against origin's
 #   default branch, so a commit origin has and a second remote lacks was skipped when it went to that second remote. main on origin holds
 #   ARM 23's residue line; the second remote does not. 26b is the control (the second remote has it too), and 26c the declared fallback: a
 #   remote this clone has no refs for is judged by origin's, and the receipt says so.
+#   refs/remotes/origin/HEAD is set for these arms, as `git clone` sets it: the default branch must come from the pushed remote even so.
+SAVEDHEAD26=$(git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null) || SAVEDHEAD26=
+git -C "$W" symbolic-ref refs/remotes/origin/HEAD refs/remotes/origin/main
 note "ARM 26  a second remote lacks a mainline commit that leaks     expect 1"
 git init -q --bare "$SBX/second.git"
 git -C "$W" remote add second "$SBX/second.git"
@@ -838,8 +849,27 @@ git -C "$W" checkout -q -b b26c refs/remotes/origin/main
 commit_file feat26c.txt "nothing wrong with this line" "b26c: one clean commit"
 run_push 0 green-26c-third "$SBX/third.git" b26c
 expect_out green-26c-third "judged by origin's refs"
+# ARM 26d -- a second remote with refs here and NO default branch: there is no merge-base to take, so what is new is counted against
+#   that remote's own refs. Counted against origin's, main's residue commit read as "nothing to scan". 26e is the same remote and a tag
+#   that adds no commit to it: the tag's own message is still read.
+note "ARM 26d a second remote without a default branch lacks it      expect 1"
+git init -q --bare "$SBX/fourth.git"
+git -C "$W" remote add fourth "$SBX/fourth.git"
+git -C "$W" push -q --no-verify fourth "$GOOD:refs/heads/side" 2>/dev/null || bad "ARM 26d fixture: side did not reach the fourth remote"
+git -C "$W" fetch -q fourth
+[ -z "$(git -C "$W" for-each-ref refs/remotes/fourth/HEAD refs/remotes/fourth/main refs/remotes/fourth/master)" ] || bad "ARM 26d fixture: the fourth remote has a default branch here"
+run_push 1 red-26d-fourth fourth refs/remotes/origin/main:refs/heads/copy
+expect_out red-26d-fourth "private-record path"
+note "ARM 26e a tag that adds no commit there, dirty MESSAGE         expect 1"
+git -C "$W" tag -a tag-26e -m "see $PRIVATE_PATH" "$GOOD"
+run_push 1 red-26e-tag fourth refs/tags/tag-26e
+expect_out red-26e-tag "carries a forbidden shape (named above)"
+[ -z "$(git -C "$SBX/fourth.git" for-each-ref refs/tags)" ] || bad "red-26e-tag: THE TAG REACHED THE REMOTE"
 git -C "$W" checkout -q main
 git -C "$W" remote remove second
+git -C "$W" remote remove fourth
+if [ -n "$SAVEDHEAD26" ]; then git -C "$W" symbolic-ref refs/remotes/origin/HEAD "$SAVEDHEAD26"
+else git -C "$W" symbolic-ref --delete refs/remotes/origin/HEAD; fi
 
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
