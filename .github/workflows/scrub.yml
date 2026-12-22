@@ -293,6 +293,9 @@ jobs:
             # The tip-only fallback above can name an OLD commit; there the
             # baseline excuses the subject and never the body -- a stated limit.
             python scripts/check_pr_descriptions.py --range "$RANGE"
+            # No host or account name in what this push adds, its commit MESSAGES included: the infra-names job below reads the tree and
+            # the added lines of every commit, never a message, so a message naming a host was refused by the local hook only (row 346).
+            python scripts/check_infra_names.py --range "$RANGE"
           fi
           # The branch name: a merge subject will quote it, and the forge
           # writes that subject where no hook runs.
