@@ -18,8 +18,8 @@ token run_tacq               KILLED by 1: 'by run_tacq pure ()' -> [] (want ['ru
 token #guard                 KILLED by 2: '#guard (dbg_trace "RAN"; true)' -> [] (want ['#guard@1'])
 tactic word gone             KILLED by 3: '@[tactic Lean.Parser.Tactic.intro] def ev : T := fun _ => do' ->
 tactic refused before =>     KILLED by 1: 'by conv => tactic => simp' -> ['tactic@1'] (want [])
-attributes not read          KILLED by 22: '@[norm_num f _] def e : X where eval _ := do x' -> [] (want ['@[
-no split at commas           KILLED by 3: 'lemma a : T := by simp\n@[simp, positivity f _] def e : X := ' -
+attributes not read          KILLED by 24: '@[norm_num f _] def e : X where eval _ := do x' -> [] (want ['@[
+no split at commas           KILLED by 4: 'lemma a : T := by simp\n@[simp, positivity f _] def e : X := ' -
 nesting not counted          KILLED by 4: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
 unclosed passes              KILLED by 1: '@[simp' -> [] (want ['@[unclosed]@1'])
 double report                KILLED by 5: '@[implemented_by cheat] def f : Nat := 0' -> ['@[implemented_by]
@@ -37,7 +37,7 @@ TacticM allowed              KILLED by 5: '@[aesop norm -100] def ev : Lean.Elab
 NormNumExt allowed           KILLED by 1: 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -
 Simproc type allowed         KILLED by 1: 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -
 guillemets not refused       KILLED by 8: '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' ->
-no name is ever longer       KILLED by 8: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+no name is ever longer       KILLED by 9: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
 whatever a name may hold protects KILLED by 11: '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' ->
 a number starts a name       KILLED by 3: 'def n := 5#eval x\ndef m := 5axiom bad : False' -> ['#eval@1'] (
 a prime starts a name        KILLED by 2: "def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False" 
@@ -47,7 +47,7 @@ two points go on             KILLED by 1: 'def c := !axiom bad : False\ndef y :=
 a point ends the name        KILLED by 2: 'have := h.tactic; exact mytactic this' -> ['tactic@1'] (want [])
 a namespace is a longer name KILLED by 2: '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' ->
 anything stands before a name KILLED by 3: "def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False" 
-no name after ' '            KILLED by 7: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+no name after ' '            KILLED by 8: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
 no name after '\\n'          KILLED by 1: 'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_'
 no name after '\\t'          KILLED by 1: 'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_'
 no name after '('            KILLED by 1: "exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.I" ->
@@ -77,6 +77,12 @@ open, a line comment         KILLED by 1: "open Foo' Lean\nopen /- c -/ Lean Ela
 open, a block comment        KILLED by 1: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
 open, any comment            KILLED by 1: 'open Nat Real\n-- the usual order\ntheorem a : T := b' -> ['open
 open, a prime in a name      KILLED by 1: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+no prime in a plain name     KILLED by 2: '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' 
+a prime after a number       KILLED by 1: "@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h " -
+attributes in an attribute not read KILLED by 1: '@[to_additive (attr := app_unexpander f) u_add] def u := q\n@' -
+any word with attr in it     KILLED by 1: "@[to_additive my_attr', simp Foo.attr, ext attr'] theorem at" ->
+attr after a point           KILLED by 1: "@[to_additive my_attr', simp Foo.attr, ext attr'] theorem at" ->
+attr before a prime          KILLED by 1: "@[to_additive my_attr', simp Foo.attr, ext attr'] theorem at" ->
 no plain string in an attribute KILLED by 2: '@[irreducible, instance, default_instance, coe, nolint simpN' ->
 any string in an attribute   KILLED by 1: '@[deprecated foo "use {x}", norm_num f _] def g := q' -> ['@[nor
 no brackets in an attribute  KILLED by 4: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
@@ -84,7 +90,7 @@ a line comment is plain      KILLED by 1: 'def s := s!"{x}"\n@[simp -- ]\n, norm
 a guillemet is plain         KILLED by 4: '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' ->
 a block comment is plain     KILLED by 1: 'def s := s!"{x}"\n@[simp /- ] -/, norm_num f _] def g := q' -> [
 a quote is plain in an attribute KILLED by 3: 'def s := "{"\n@[simp \']\', norm_num f _] def g := q' -> [] (wan
-no attribute is plain there  KILLED by 28: '@[implemented_by cheat] def f : Nat := 0' -> ['@[unread]@1', 'im
+no attribute is plain there  KILLED by 31: '@[implemented_by cheat] def f : Nat := 0' -> ['@[unread]@1', 'im
 _root_ stays                 KILLED by 1: 'open _root_.Lean\ndef x := _root_.IO.println 1' -> [] (want ['op
 _root_ taken out, not blanked KILLED by 1: 'def a := _root_.f\n@[init]\nIO' -> ['IO@3', '@[init]@3'] (want [
-mutants 123 killed 123 not killed []
+mutants 129 killed 129 not killed []

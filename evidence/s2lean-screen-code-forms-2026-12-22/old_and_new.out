@@ -31,6 +31,10 @@ p24_char_literal_of_a_quote.lean before ADMITS       after ['run_meta@2']
 p25_raw_string_after_a_bracket.lean before ADMITS       after ['run_meta@2']
 p26_raw_string_after_a_bang.lean before ADMITS       after ['run_meta@2']
 p27_guillemets_after_a_brace.lean before ADMITS       after ['«@2', '«@3', 'MetaM@3', 'run_meta@4']
+p28_attr_in_to_additive_unexpander.lean before ADMITS       after ['@[attr]@2', 'Lean.PrettyPrinter@2', 'Unexpander@2']
+p29_attr_in_to_additive_norm_num.lean before ['IO@3']     after ['@[attr]@2', 'Mathlib.Meta@2', 'NormNumExt@2', 'IO@3']
+p30_attr_in_to_additive_delab.lean before ADMITS       after ['@[attr]@2', 'Lean.PrettyPrinter@2']
 p80_native_decide.lean       before ADMITS       after ADMITS
 p81_plausible.lean           before ADMITS       after ADMITS
+p82_config_term.lean         before ADMITS       after ADMITS
 p90_control_simp.lean        before ADMITS       after ADMITS

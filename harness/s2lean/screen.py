@@ -79,7 +79,7 @@ _ATTR_HEAD = re.compile(r"\s*(?:(?:local|scoped)\s+)?-?\s*([^\s\[\](){},↓↑�
 # (mathlib has `→o`, `[MOD`, `=Q`, `|_`), so only blanks and the signs listed here may stand before a name.
 _NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?]*(?:\.[A-Za-z_][A-Za-z0-9_'!?]*)*(\.?)")
 _IN_NAMES = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'!?.")
-_BEFORE_A_NAME = frozenset(" \n\t(){⟨,;:@")
+_BEFORE_A_NAME = frozenset(" \n\t({⟨,;:@")
 _ROOT = re.compile(r"(?<![\w.])_root_\s*\.")      # `_root_.IO` is IO: the prefix is blanked, or the dot before the name would hide it
 
 
@@ -91,13 +91,17 @@ def _in_a_name(s, i, field=True):
     return bool(m) and (field or not m.group(1)) and (k == 0 or s[k - 1] in _BEFORE_A_NAME)
 
 
-# What an attribute list may hold: signs that open and close, and a string of plain words. Any other quote, a comment or a guillemet could end it early for this
+# What an attribute list may hold: names (a prime may end one), signs that open and close, and a string of plain words. Any other quote, a comment or a guillemet could end it early for this
 # reader alone.
-_PLAIN_ATTRS = re.compile(r"""(?:(?!--)[\w\s.,:=!?↓↑←()\[\]{}-]|"[\w\s.-]*")*""")
+_PLAIN_ATTRS = re.compile(r"""(?:(?!--)[\w\s.,:=!?↓↑←()\[\]{}-]|(?<!\w)[A-Za-z_][\w']*|"[\w\s.-]*")*""")
+
+# `@[to_additive (attr := norm_num f _) g]` gives `norm_num` to the declaration. What stands behind `attr` is not read: the word is refused.
+_ATTR_IN_ATTR = re.compile(r"(?<![\w.])attr(?![\w.'!?])")
 
 
 def attributes(s):
-    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that is not plain is 'unread'."""
+    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that is not plain is 'unread', and one
+    that carries others is 'attr'."""
     for m in re.finditer(r"@\[", s):
         depth, i, start, items = 1, m.end(), m.end(), []
         while i < len(s) and depth:
@@ -112,6 +116,7 @@ def attributes(s):
         if not _PLAIN_ATTRS.fullmatch(s, m.end(), i - 1):
             yield m.start(), "unread"
             continue
+        for x in _ATTR_IN_ATTR.finditer(s, m.end(), i - 1): yield x.start(), "attr"
         for pos, item in items:
             h = _ATTR_HEAD.match(item)
             yield (pos + h.start(1), h.group(1)) if h else (pos, "unread")
@@ -315,7 +320,11 @@ CASES = [  # (body, expected tokens)
     ("simproc_pattern%f _ => p\ndef u := 1TacticM\ndef v := 1_root_.IO.x\ndef w := 'a'open Lean", ["simproc_pattern%@1", "TacticM@2", "IO@3", "open Lean@4"]),
     ("open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean", ["open Lean@1", "open@2", "open@3"]),
     ("prefix:max \"~\" => f\nprefix /- c -/ :max \"~\" => f\nprefix\n  :max \"~\" => f\nprefix -- c\n :max \"~\" => f", ["prefix@1", "prefix@2", "prefix@3", "prefix@5"]),
-    ("@[deprecated foo \"]\", norm_num f _] def e := q\n@[nolint \"a\\\"b\", x] def g := q\n@[foo', delab] def h := q", ["@[unread]@1", "@[unread]@2", "@[unread]@3"]),
+    ("@[deprecated foo \"]\", norm_num f _] def e := q\n@[nolint \"a\\\"b\", x] def g := q\n@[foo', delab] def h := q", ["@[unread]@1", "@[unread]@2", "@[foo']@3", "@[delab]@3"]),
+    # after the fifth reading: an attribute that carries others (two of its three texts were driven, and ran)
+    ("@[to_additive (attr := app_unexpander f) u_add] def u := q\n@[simp, to_additive (attr:=norm_num f _)] def e := q", ["@[attr]@1", "@[attr]@2"]),
+    ("@[to_additive my_attr', simp Foo.attr, ext attr'] theorem attr : T := b", []),
+    ("@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h := q", ["@[unread]@1", "@[unread]@2"]),
     # ... and the longer names a listed word may stand in, with the English that an honest comment holds
     ("exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.IO; exact (my_import foo); exact axiom'", []),
     ("exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_import)", []),

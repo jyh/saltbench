@@ -159,7 +159,10 @@ FAIL 'def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : Fals' -> [] (want
 FAIL 'simproc_pattern%f _ => p\ndef u := 1TacticM\ndef v := 1_root_.' -> [] (want ['simproc_pattern%@1', 'TacticM@2', 'IO@3', 'open Lean@4'])
 FAIL "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -> [] (want ['open Lean@1', 'open@2', 'open@3'])
 ok   'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m' -> ['prefix@1', 'prefix@2', 'prefix@3', 'prefix@5']
-FAIL '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' -> [] (want ['@[unread]@1', '@[unread]@2', '@[unread]@3'])
+FAIL '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' -> [] (want ['@[unread]@1', '@[unread]@2', "@[foo']@3", '@[delab]@3'])
+FAIL '@[to_additive (attr := app_unexpander f) u_add] def u := q\n@' -> [] (want ['@[attr]@1', '@[attr]@2'])
+ok   "@[to_additive my_attr', simp Foo.attr, ext attr'] theorem at" -> []
+FAIL "@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h " -> [] (want ['@[unread]@1', '@[unread]@2'])
 ok   "exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.I" -> []
 ok   'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_' -> []
 ok   'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' -> []
@@ -167,4 +170,4 @@ ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
 ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
 ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
 ok   '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> []
-screen selftest: 59/169 ok
+screen selftest: 60/172 ok

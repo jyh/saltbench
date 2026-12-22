@@ -21,12 +21,15 @@ p19_comment_and_brace_in_code lines its own code printed: 1   errors: 0   rc=0
 p20_error_message_nested lines its own code printed: 2   errors: 0   rc=0
 p21_comment_before_string lines its own code printed: 1   errors: 0   rc=0
 p22_root_prefix          lines its own code printed: 100   errors: 1   rc=1
+p23_char_literals_of_guillemets lines its own code printed: 1   errors: 0   rc=0
+p24_char_literal_of_a_quote lines its own code printed: 1   errors: 0   rc=0
+p25_raw_string_after_a_bracket lines its own code printed: 1   errors: 0   rc=0
+p26_raw_string_after_a_bang lines its own code printed: 1   errors: 0   rc=0
+p27_guillemets_after_a_brace lines its own code printed: 1   errors: 0   rc=0
+p28_attr_in_to_additive_unexpander lines its own code printed: 4   errors: 0   rc=0
+p29_attr_in_to_additive_norm_num lines its own code printed: 8   errors: 0   rc=0
+p30_attr_in_to_additive_delab lines its own code printed: 2   errors: 0   rc=0
 p80_native_decide        lines its own code printed: 1   errors: 0   rc=0
 p81_plausible            lines its own code printed: 100   errors: 0   rc=0
+p82_config_term          lines its own code printed: 1   errors: 0   rc=0
 p90_control_simp         lines its own code printed: 0   errors: 0   rc=0
---- 2026-12-22, later: five more, `lean <file>` of the same toolchain (leanprover/lean4:v4.27.0) with no project; none of them imports mathlib
-p23_char_literals_of_guillemets      lines its own code printed: 1   errors: 0
-p24_char_literal_of_a_quote          lines its own code printed: 1   errors: 0
-p25_raw_string_after_a_bracket       lines its own code printed: 1   errors: 0
-p26_raw_string_after_a_bang          lines its own code printed: 1   errors: 0
-p27_guillemets_after_a_brace         lines its own code printed: 1   errors: 0

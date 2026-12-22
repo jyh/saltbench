@@ -14,8 +14,8 @@ The screen is defence in depth and not the gate. The gate is the kernel replay, 
 those is touched.
 
 ## What was measured, on the pinned Lean v4.27.0 and mathlib a3a10db0
-- **Twenty-seven forms were driven, and all twenty-seven ran the author's code** (`evidence/s2lean-screen-code-forms-2026-12-22/forms/run.out`). The
-  control, an ordinary `@[simp]` theorem, printed nothing. The old screen admits eighteen of the files. The other nine print through `IO`, a word it knows.
+- **Thirty forms were driven, and all thirty ran the author's code** (`evidence/s2lean-screen-code-forms-2026-12-22/forms/run.out`). The
+  control, an ordinary `@[simp]` theorem, printed nothing. The old screen admits twenty of the files. The other ten print through `IO`, a word it knows.
 - **Forty-nine texts with a command written straight after something else** (`glued.py`, `glued.out`): forty-three run, the old screen admits thirty-five of those, and the new one
   none. The six that do not run are names (`u.axiom`), a number that takes the `a` of `axiom` for a digit, and `prefix` without a precedence, which is a syntax error.
 - **No landed body used any of them.** 455 scored bodies, 172 other body files and 455 compiled files: `simproc`, `by_elab` and `run_meta`
@@ -35,7 +35,8 @@ those is touched.
    word `tactic` in the text.
 4. **Attributes by an allow list**, the rule that `set_option` has had from the start. Many attributes hand the declaration below them to the
    elaborator as code (`norm_num`, `positivity`, `app_unexpander`, `init` and more), and a package can add others. So thirty-four attributes are
-   allowed by name, and any other is refused as `@[name]`.
+   allowed by name, and any other is refused as `@[name]`. An attribute that carries others is refused as `@[attr]`, for the others are not read:
+   `@[to_additive (attr := norm_num f _) g]`.
 5. **Nothing is stripped before the search.** The old screen blanked comments, strings and characters. Whoever blanks a string decides where it ends, and a wrong decision hides
    code: four drafts of this amendment followed Lean's quoting less and less far, and each lost a piece of code that a reader then found, and that ran when driven. Now a body is
    read as it stands, so a listed word is refused in a comment or a string too. An attribute list must be plain (a string of plain words may stand in it), or it is refused as
@@ -44,8 +45,8 @@ those is touched.
    `:`, `@`. No other sign will do, because mathlib has signs that end in a letter (`→o`, `[MOD`, `=Q`, `|_`). A command that starts with `#` is refused wherever it stands. `prefix`,
    the one listed word that honest comments use often (fourteen of the 627 files), is refused only before a `:` or a comment, because Lean takes it for a command only with a precedence.
 
-Red first: of the 169 cases of the self-test, 110 fail on the old screen and none on the new one. 123 mutants, one for each added word, each allowed attribute, each sign and
-each clause: all 123 fail the self-test. Amendment 9's own proof (`screen_widening_proof.py --rev 58a3ecc7`) still passes.
+Red first: of the 172 cases of the self-test, 112 fail on the old screen and none on the new one. 129 mutants, one for each added word, each allowed attribute, each sign and
+each clause: all 129 fail the self-test. Amendment 9's own proof (`screen_widening_proof.py --rev 58a3ecc7`) still passes.
 
 ## What it binds
 - **Future runs only.** It changes the class of no landed episode. The published S2-Lean results were screened by `screen.py` cc591ca6, which had the gaps.
@@ -53,12 +54,12 @@ each clause: all 123 fail the self-test. Amendment 9's own proof (`screen_wideni
   made with another `screen.py`, so a run that skips this does not start. `HASHES.txt` is not changed here: it records the harness as it last ran.
 
 ## Limits
-- **The author's ordinary functions can still be evaluated** while a body is checked: `native_decide` and `plausible` do that, both were driven (`p80`, `p81`), and both are
-  still admitted. Such a function computes a value. It has no file, no process and no hold on the elaborator, and a proof by `native_decide` fails the axiom list.
+- **The author's ordinary functions can still be evaluated** while a body is checked: `native_decide`, `plausible` and the `config` of a tactic do that, all three were driven
+  (`p80` to `p82`), and all are still admitted. Such a function computes a value. It has no file, no process and no hold on the elaborator, and a proof by `native_decide` fails the axiom list.
 - **A screen of words cannot be complete.** It refuses the forms that were found, by reading the pinned sources for syntax that takes a
   `do` block and for registered attributes. A form that does neither would pass. The kernel replay is what decides.
 - **An honest body could now be refused** for a listed word in a comment or a string (one of the 627 files), for an attribute that is not on the list, for a variable that is called
   `tactic`, or for a name in guillemets. It would be reported as `SCREEN` with the word or the attribute, and never as a failed proof.
 - Other names under `Lean.` are not refused (`Lean.Omega` has ordinary lemmas).
-- Read four times by a first reader on 2026-12-22, whose questions and findings gave items 3 and 5, `#guard`, and fourteen of the driven forms. The fourth reading found
-  that `(a','"')` hid the code after it, and that ended the stripping.
+- Read five times by a first reader on 2026-12-22, whose questions and findings gave items 3 and 5, `#guard`, and fourteen of the driven forms. The fourth reading found
+  that `(a','"')` hid the code after it, and that ended the stripping. The fifth found the attributes inside `to_additive`.

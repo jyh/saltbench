@@ -4,12 +4,12 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 
 | file | what it is |
 |---|---|
-| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | twenty-seven forms (`p01` to `p27`), two ways to evaluate an ordinary function (`p80`, `p81`) and one control (`p90`), elaborated on the pinned Lean and mathlib; each form's own code prints a line |
+| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | thirty forms (`p01` to `p30`), three ways to evaluate an ordinary function (`p80` to `p82`) and one control (`p90`), elaborated on the pinned Lean and mathlib; each form's own code prints a line |
 | `glued.py`, `.out` | forty-nine texts with a command written straight after a number, a character, a name or a sign: what Lean does with each, and which screen sees it (the toolchain alone, no mathlib) |
 | `forms_census.py`, `.out` | what the landed bodies hold: named words, then every attribute and every word at the start of a line |
 | `old_and_new.py`, `.out` | the screen before and after, over every landed body file and over the forms |
-| `mutants.py`, `.out` | 123 mutants of the new screen, each killed by its self-test |
-| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (110 of 169 fail) and on the new one (none) |
+| `mutants.py`, `.out` | 129 mutants of the new screen, each killed by its self-test |
+| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (112 of 172 fail) and on the new one (none) |
 | `metaforms_census.py` | the census of 2026-12-16 for `by_elab` and `run_meta`; the two scripts above use its file walk |
 
 **What the fourth reading changed.** The screen strips nothing any more. `forms_census.py` strips with the old screen, as before, to tell a word in a comment from one in code.
@@ -19,4 +19,4 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 
 **Read with care.** Five probes first printed nothing. Some were aimed at a point that the elaborator never reached, and a message
 logged in a branch that then fails is taken back. They were aimed again, and print through `IO`, which is not taken back. A silent probe is not a form that does not run.
-`p23` to `p27` came from a third reading; they need no mathlib and were run with the toolchain alone.
+`p23` to `p27` came from a third reading and need no mathlib; `p28` to `p30` came from a fifth. `run.out` is one run of all thirty-four files.
