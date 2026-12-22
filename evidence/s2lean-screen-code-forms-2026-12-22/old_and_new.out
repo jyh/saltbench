@@ -1,0 +1,17 @@
+REFUSED BY BOTH ~/bench/o90/state/ep-8c52b963/bodies.json ['iso_helper_lemmas: elab@7', 'iso_helper_lemmas: elab@12']
+body files screened 627 · roots 7 · verdict lists that differ 0 · {'old refuses': 1, 'new refuses': 1} · the word tactic in stripped bodies 0 {}
+--- the driven forms
+p01_simproc_decl.lean        before ADMITS       after ['simproc_decl@2']
+p02_simproc.lean             before ['IO@3']     after ['simproc@2', 'IO@3']
+p03_dsimproc.lean            before ADMITS       after ['dsimproc@2']
+p04_by_elab.lean             before ADMITS       after ['by_elab@1']
+p05_run_meta.lean            before ADMITS       after ['run_meta@1']
+p06_run_conv.lean            before ADMITS       after ['run_conv@2']
+p07_by_elabq.lean            before ADMITS       after ['by_elabq@2']
+p08_attr_norm_num.lean       before ['IO@3']     after ['@[norm_num]@2', 'IO@3']
+p09_attr_positivity.lean     before ADMITS       after ['@[positivity]@2']
+p10_attr_tactic.lean         before ['IO@2']     after ['tactic@1', 'IO@2']
+p11_attr_aesop_tactic.lean   before ['IO@2']     after ['tactic@1', 'IO@2']
+p12_aesop_clause.lean        before ['IO@2']     after ['IO@2', 'tactic@4']
+p13_unexpander.lean          before ADMITS       after ['@[app_unexpander]@2']
+p90_control_simp.lean        before ADMITS       after ADMITS

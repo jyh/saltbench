@@ -1,0 +1,18 @@
+# Forms that run the author's code while a Lean body is checked (2026-12-22)
+
+The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model call. The body files themselves are not public.
+
+| file | what it is |
+|---|---|
+| `forms/*.lean`, `forms/run.sh`, `forms/run.out` | thirteen forms and one control, elaborated on the pinned Lean and mathlib; each form's own code prints a line |
+| `forms_census.py`, `.out` | what the landed bodies hold: named words, then every attribute and every word at the start of a line |
+| `old_and_new.py`, `.out` | the screen before and after, over every landed body file and over the thirteen forms |
+| `mutants.py`, `.out` | 58 mutants of the new screen, each killed by its self-test |
+| `selftest-RED.out`, `selftest-GREEN.out` | the new cases on the old screen (25 fail) and on the new one (none) |
+| `metaforms_census.py` | the census of 2026-12-16 for `by_elab` and `run_meta`; the two scripts above use its file walk |
+
+**To run again.** Put two copies beside the scripts: `git show 788a8ba6:harness/s2lean/screen.py > screen_before.py`, and the present file as
+`screen_after.py`. The census scripts take the run's state directories as arguments. `forms/run.sh` takes a Lean project on the pinned versions.
+
+**Read with care.** Five probes first printed nothing. Some were aimed at a point that the elaborator never reached, and a message
+logged in a branch that then fails is taken back. They were aimed again, and print through `IO`, which is not taken back. A silent probe is not a form that does not run.

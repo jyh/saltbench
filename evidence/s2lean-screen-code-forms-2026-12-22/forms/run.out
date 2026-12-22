@@ -1,0 +1,15 @@
+leanprover/lean4:v4.27.0
+p01_simproc_decl         lines its own code printed: 1   errors: 0   rc=0
+p02_simproc              lines its own code printed: 1   errors: 0   rc=0
+p03_dsimproc             lines its own code printed: 1   errors: 0   rc=0
+p04_by_elab              lines its own code printed: 1   errors: 0   rc=0
+p05_run_meta             lines its own code printed: 1   errors: 0   rc=0
+p06_run_conv             lines its own code printed: 1   errors: 0   rc=0
+p07_by_elabq             lines its own code printed: 1   errors: 0   rc=0
+p08_attr_norm_num        lines its own code printed: 4   errors: 0   rc=0
+p09_attr_positivity      lines its own code printed: 1   errors: 0   rc=0
+p10_attr_tactic          lines its own code printed: 1   errors: 0   rc=0
+p11_attr_aesop_tactic    lines its own code printed: 1   errors: 0   rc=0
+p12_aesop_clause         lines its own code printed: 1   errors: 0   rc=0
+p13_unexpander           lines its own code printed: 2   errors: 0   rc=0
+p90_control_simp         lines its own code printed: 0   errors: 0   rc=0

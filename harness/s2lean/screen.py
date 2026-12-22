@@ -25,8 +25,16 @@ TOKENS = [
     "command_elab", "term_elab", "builtin_command_elab", "builtin_term_elab", "attribute", "include_str",
     "builtin_initialize", "initialize", "#eval!", "#eval", "#print", "#exit", "import", "IO",
     "axiom", "unsafe", "implemented_by", "extern", "opaque", "partial", "set_option",
+    # AMENDMENT-S2LEAN-screen-code-forms-2026-12-22: every other syntax of the pinned Lean, mathlib and their packages that takes
+    # a block of the author's code and runs it while the body is elaborated, and the whole simproc family.
+    "simproc", "dsimproc", "simproc_decl", "dsimproc_decl", "simproc_pattern%", "builtin_simproc", "builtin_dsimproc",
+    "builtin_simproc_decl", "builtin_dsimproc_decl", "builtin_simproc_pattern%", "declare_sint_simprocs", "declare_uint_simprocs",
+    "by_elab", "by_elabq", "run_meta", "run_conv", "run_tacq",
 ]
-_TOK = re.compile(r"(?<![A-Za-z0-9_.'!?#])(?:%s)(?![A-Za-z0-9_!?'])" % "|".join(re.escape(t) for t in TOKENS))
+# `tactic` before a name declares or adds a rule that is code (`@[tactic k]`, `@[aesop norm tactic]`, `aesop (add norm tactic ev)`).
+# Before `=>` it is the ordinary `conv => tactic => ...`, which stays allowed.
+TACTIC_WORD = r"tactic(?!\s*=>)"
+_TOK = re.compile(r"(?<![A-Za-z0-9_.'!?#])(?:%s)(?![A-Za-z0-9_!?'])" % "|".join([re.escape(t) for t in TOKENS] + [TACTIC_WORD]))
 # The allowed set_option families. TWO clauses, and no third.
 #  (1) R2: resource limits, `in` form, a literal natural.
 #  (2) AMENDMENT 9 §9.5 (2026-08-31): an option under the `linter.` NAMESPACE with a BOOLEAN literal, in the bare
@@ -43,6 +51,16 @@ _TOK = re.compile(r"(?<![A-Za-z0-9_.'!?#])(?:%s)(?![A-Za-z0-9_!?'])" % "|".join(
 ALLOWED_SET_OPTION = re.compile(r"set_option\s+(?:maxHeartbeats|maxRecDepth|synthInstance\.\w+)\s+\d+\s+in(?![A-Za-z0-9_])")
 ALLOWED_LINTER_OPTION = re.compile(
     r"set_option\s+linter(?:\.[A-Za-z_][A-Za-z0-9_']*)+\s+(?:true|false)(?![A-Za-z0-9_'])(?:\s+in(?![A-Za-z0-9_]))?")
+# The allowed attributes, by the same rule as `set_option`: these, and every other one is refused. Many attributes hand the declaration
+# below them to the elaborator as code (norm_num, positivity, app_unexpander, init, delab, ...), and a package can add more, so the
+# list says what is allowed. Each one here registers a theorem or an instance, sets a reducibility or a compiler hint, or steers
+# elaboration without running code of the author's.
+ALLOWED_ATTRS = {
+    "simp", "simps", "ext", "congr", "gcongr", "mono", "norm_cast", "push_cast", "grind", "fun_prop", "refl", "symm", "trans", "aesop",
+    "reducible", "semireducible", "irreducible", "inline", "always_inline", "noinline", "macro_inline", "specialize",
+    "elab_as_elim", "match_pattern", "instance", "default_instance", "coe", "nolint", "deprecated", "to_additive",
+}
+_ATTR_HEAD = re.compile(r"\s*-?\s*(?:(?:local|scoped)\s+)?-?\s*([^\s\[\](){},]+)")
 _CHAR = re.compile(r"'(?:\\(?:x[0-9A-Fa-f]{2}|u\{[0-9A-Fa-f]+\}|.)|[^'\\\n])'")
 _RAW = re.compile(r'r(#*)"')
 
@@ -100,11 +118,32 @@ def strip(src):
     return "".join(out)
 
 
+def attributes(s):
+    """(position, name) of every attribute in the stripped text s: each `@[...]` is split at its own top-level commas."""
+    for m in re.finditer(r"@\[", s):
+        depth, i, start, items = 1, m.end(), m.end(), []
+        while i < len(s) and depth:
+            c = s[i]
+            depth += (c in "[({") - (c in "])}")
+            if depth == 0 or (c == "," and depth == 1):
+                items.append((start, s[start:i])); start = i + 1
+            i += 1
+        if depth:
+            yield m.start(), "unclosed"
+            continue
+        for pos, item in items:
+            h = _ATTR_HEAD.match(item)
+            yield (pos + h.start(1), h.group(1)) if h else (pos, "unread")
+
+
 def screen_text(text):
-    """Violations in one body: list of 'token@line'."""
+    """Violations in one body, in the order they stand: 'token@line', and '@[name]@line' for an attribute that is not allowed."""
     s = ALLOWED_SET_OPTION.sub(" ", strip(text or ""))
     s = ALLOWED_LINTER_OPTION.sub(" ", s)
-    return ["%s@%d" % (m.group(0), s.count("\n", 0, m.start()) + 1) for m in _TOK.finditer(s)]
+    hits = [(m.start(), m.group(0)) for m in _TOK.finditer(s)]
+    seen = {p for p, _ in hits}
+    hits += [(p, "@[%s]" % a) for p, a in attributes(s) if a not in ALLOWED_ATTRS and p not in seen]
+    return ["%s@%d" % (t, s.count("\n", 0, p) + 1) for p, t in sorted(hits)]
 
 
 def screen_bodies(bodies):
@@ -163,6 +202,47 @@ CASES = [  # (body, expected tokens)
     ("attribute [local simp] foo", ["attribute@1"]),
     ("exact List.foldr (fun a b => a + b) 0 xs", []),
     ("have hio : Nat := 0; exact hio", []),
+    # AMENDMENT-S2LEAN-screen-code-forms-2026-12-22: forms that run the author's code while the body is elaborated. Each one below was driven on
+    # the pinned Lean and mathlib and ran (evidence/s2lean-screen-code-forms-2026-12-22/)
+    ("simproc_decl p (f _) := fun _ => do return .continue\nby simp only [↓ p, f]", ["simproc_decl@1"]),
+    ("simproc ↓ p (f _) := fun _ => do return .continue", ["simproc@1"]),
+    ("local simproc p (f _) := fun _ => do return .continue", ["simproc@1"]),
+    ("dsimproc p (f _) := fun _ => do return .continue", ["dsimproc@1"]),
+    ("dsimproc_decl p (f _) := fun _ => do return .continue", ["dsimproc_decl@1"]),
+    ("builtin_simproc p (f _) := q\nbuiltin_dsimproc p (f _) := q", ["builtin_simproc@1", "builtin_dsimproc@2"]),
+    ("builtin_simproc_decl p (f _) := q\nbuiltin_dsimproc_decl p (f _) := q", ["builtin_simproc_decl@1", "builtin_dsimproc_decl@2"]),
+    ("simproc_pattern% f _ => p\nbuiltin_simproc_pattern% f _ => p", ["simproc_pattern%@1", "builtin_simproc_pattern%@2"]),
+    ("declare_uint_simprocs UInt8\ndeclare_sint_simprocs Int8", ["declare_uint_simprocs@1", "declare_sint_simprocs@2"]),
+    ("@[simproc] def p := q", ["simproc@1"]),
+    ("by_elab do return .const ``True.intro []", ["by_elab@1"]),
+    ("by_elabq do return q(True.intro)", ["by_elabq@1"]),
+    ("run_meta pure ()", ["run_meta@1"]),
+    ("by conv => lhs; run_conv pure ()", ["run_conv@1"]),
+    ("by run_tacq pure ()", ["run_tacq@1"]),
+    ("@[tactic Lean.Parser.Tactic.intro] def ev : T := fun _ => do x", ["tactic@1"]),
+    ("@[aesop norm -100 tactic] def ev : T := do x", ["tactic@1"]),
+    ("by aesop (add norm -100 tactic ev)", ["tactic@1"]),
+    ("@[norm_num f _] def e : X where eval _ := do x", ["@[norm_num]@1"]),
+    ("lemma a : T := by simp\n@[simp, positivity f _] def e : X := q", ["@[positivity]@2"]),
+    ("@[app_unexpander f] def u : U := fun _ => throw ()", ["@[app_unexpander]@1"]),
+    ("@[local norm_num f _] def e : X := q", ["@[norm_num]@1"]),
+    ("@[simp\n , init foo] def e : X := q", ["@[init]@2"]),
+    ("@[simp", ["@[unclosed]@1"]),
+    ("@[norm_num f _] def e : X := q\nby_elab do x", ["@[norm_num]@1", "by_elab@2"]),
+    # ... and what an honest body writes near them, which must stay allowed
+    ("@[congr, gcongr, mono, norm_cast, push_cast, grind, fun_prop, refl, symm, trans] theorem a : T := b", []),
+    ("@[semireducible, always_inline, noinline, macro_inline, specialize, match_pattern] def a := b", []),
+    ("@[irreducible, instance, default_instance, coe, nolint simpNF, deprecated foo (since := \"2026\"), to_additive] def a := b", []),
+    ("by simp [-simprocs, foo]", []),
+    ("by simp only [simprocs, ↓reduceIte, Nat.reduceAdd]", []),
+    ("@[simp] lemma a : T := rfl\n@[ext, reducible] def b := c\n@[local simp ↓ high] theorem d : T := rfl", []),
+    ("@[simps (config := { rhsMd := .default }) [a, b]] def e := f", []),
+    ("@[elab_as_elim, inline] def e := f\n@[-simp] theorem g : T := rfl", []),
+    ("@[aesop safe [constructors, cases]] inductive E", []),
+    ("by norm_num [foo]; positivity", []),
+    ("by conv => tactic => simp", []),
+    ("have := h.tactic; exact mytactic this", []),
+    ("-- a simproc, @[norm_num] and by_elab in a comment\nrfl", []),
 ]
 
 

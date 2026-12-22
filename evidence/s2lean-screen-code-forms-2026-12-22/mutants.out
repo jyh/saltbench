@@ -1,0 +1,29 @@
+token simproc                KILLED by 3: 'simproc ↓ p (f _) := fun _ => do return .continue' -> [] (want [
+token dsimproc               KILLED by 1: 'dsimproc p (f _) := fun _ => do return .continue' -> [] (want ['
+token simproc_decl           KILLED by 1: 'simproc_decl p (f _) := fun _ => do return .continue\nby simp' -
+token dsimproc_decl          KILLED by 1: 'dsimproc_decl p (f _) := fun _ => do return .continue' -> [] (wa
+token simproc_pattern%       KILLED by 1: 'simproc_pattern% f _ => p\nbuiltin_simproc_pattern% f _ => p' ->
+token builtin_simproc        KILLED by 1: 'builtin_simproc p (f _) := q\nbuiltin_dsimproc p (f _) := q' -> 
+token builtin_dsimproc       KILLED by 1: 'builtin_simproc p (f _) := q\nbuiltin_dsimproc p (f _) := q' -> 
+token builtin_simproc_decl   KILLED by 1: 'builtin_simproc_decl p (f _) := q\nbuiltin_dsimproc_decl p (f' -
+token builtin_dsimproc_decl  KILLED by 1: 'builtin_simproc_decl p (f _) := q\nbuiltin_dsimproc_decl p (f' -
+token builtin_simproc_pattern% KILLED by 1: 'simproc_pattern% f _ => p\nbuiltin_simproc_pattern% f _ => p' ->
+token declare_sint_simprocs  KILLED by 1: 'declare_uint_simprocs UInt8\ndeclare_sint_simprocs Int8' -> ['de
+token declare_uint_simprocs  KILLED by 1: 'declare_uint_simprocs UInt8\ndeclare_sint_simprocs Int8' -> ['de
+token by_elab                KILLED by 2: 'by_elab do return .const ``True.intro []' -> [] (want ['by_elab@
+token by_elabq               KILLED by 1: 'by_elabq do return q(True.intro)' -> [] (want ['by_elabq@1'])
+token run_meta               KILLED by 1: 'run_meta pure ()' -> [] (want ['run_meta@1'])
+token run_conv               KILLED by 1: 'by conv => lhs; run_conv pure ()' -> [] (want ['run_conv@1'])
+token run_tacq               KILLED by 1: 'by run_tacq pure ()' -> [] (want ['run_tacq@1'])
+tactic word gone             KILLED by 3: '@[tactic Lean.Parser.Tactic.intro] def ev : T := fun _ => do' ->
+tactic refused before =>     KILLED by 1: 'by conv => tactic => simp' -> ['tactic@1'] (want [])
+attributes not read          KILLED by 7: '@[norm_num f _] def e : X where eval _ := do x' -> [] (want ['@[
+no split at commas           KILLED by 2: 'lemma a : T := by simp\n@[simp, positivity f _] def e : X := ' -
+nesting not counted          KILLED by 2: '@[simps (config := { rhsMd := .default }) [a, b]] def e := f' ->
+unclosed passes              KILLED by 1: '@[simp' -> [] (want ['@[unclosed]@1'])
+double report                KILLED by 5: '@[implemented_by cheat] def f : Nat := 0' -> ['@[implemented_by]
+local not skipped            KILLED by 2: '@[local norm_num f _] def e : X := q' -> ['@[local]@1'] (want ['
+minus not skipped            KILLED by 1: '@[elab_as_elim, inline] def e := f\n@[-simp] theorem g : T :=' -
+order by kind                KILLED by 1: '@[norm_num f _] def e : X := q\nby_elab do x' -> ['by_elab@2', '
+norm_num allowed             KILLED by 3: '@[norm_num f _] def e : X where eval _ := do x' -> [] (want ['@[
+mutants 58 killed 58 not killed []
