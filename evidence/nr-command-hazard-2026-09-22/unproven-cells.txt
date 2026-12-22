@@ -1,0 +1,5 @@
+('b4', 'plain') {'cells': 2, 'commands': 30, 'marked': 27, 'only the line': 26, 'empty': 3, 'whole cells': 1}
+('l5', 'plain') {'cells': 7, 'commands': 136, 'marked': 129, 'only the line': 129, 'empty': 7, 'whole cells': 7}
+('l6', 'plain') {'cells': 10, 'commands': 222, 'marked': 207, 'only the line': 204, 'empty': 15, 'whole cells': 8}
+('l7', 'plain') {'cells': 1, 'commands': 16, 'marked': 14, 'only the line': 12, 'empty': 2, 'whole cells': 0}
+('s3', 'plain') {'cells': 4, 'commands': 34, 'marked': 29, 'only the line': 28, 'empty': 5, 'whole cells': 3}

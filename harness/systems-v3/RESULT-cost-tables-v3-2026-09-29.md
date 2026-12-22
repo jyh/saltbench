@@ -1153,3 +1153,9 @@ Printed in `evidence/o37-agy-other-record-recut-2026-11-25/` (README: the instru
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 245 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## NOTE 1 (2026-12-21, bench) on the O37 ADDENDUM of 2026-11-15 above (`/tmp/claude`) — appended; no other figure moves
+Its sentence over the complete matrix should read:
+**salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
+The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
+Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.

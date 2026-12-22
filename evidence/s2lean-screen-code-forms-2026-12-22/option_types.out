@@ -1,0 +1,42 @@
+Mathlib.Tactic.DepRewrite.Config transparency : TransparencyMode
+Mathlib.Tactic.DepRewrite.Config occs : Occurrences
+Mathlib.Tactic.DepRewrite.Config castMode : Mathlib.Tactic.DepRewrite.CastMode
+Mathlib.Tactic.DepRewrite.Config castTransparency : TransparencyMode
+Mathlib.Tactic.GRewrite.Config transparency : TransparencyMode
+Mathlib.Tactic.GRewrite.Config occs : Occurrences
+Mathlib.Tactic.GRewrite.Config newGoals : Rewrite.NewGoals
+Congr!.Config transparency : TransparencyMode
+Congr!.Config preTransparency : TransparencyMode
+Mathlib.Tactic.Abel.AbelNF.Config red : TransparencyMode
+Mathlib.Tactic.Abel.AbelNF.Config mode : Mathlib.Tactic.Abel.AbelMode
+Mathlib.Tactic.Linarith.LinarithConfig discharger : Tactic.TacticM Unit
+Mathlib.Tactic.Linarith.LinarithConfig transparency : TransparencyMode
+Mathlib.Tactic.Linarith.LinarithConfig preprocessors : List Mathlib.Tactic.Linarith.GlobalBranchingPreprocessor
+Mathlib.Tactic.Linarith.LinarithConfig oracle : Mathlib.Tactic.Linarith.CertificateOracle
+Mathlib.Tactic.RingNF.Config red : TransparencyMode
+Mathlib.Tactic.RingNF.Config mode : Mathlib.Tactic.RingNF.RingMode
+Mathlib.Tactic.CC.CCConfig hoFns : Option (List Name)
+Lean.Meta.SolveByElim.SolveByElimConfig proc : List MVarId → List MVarId → MetaM (Option (List MVarId))
+Lean.Meta.SolveByElim.SolveByElimConfig suspend : MVarId → MetaM Bool
+Lean.Meta.SolveByElim.SolveByElimConfig discharge : MVarId → MetaM (Option (List MVarId))
+Lean.Meta.SolveByElim.SolveByElimConfig newGoals : ApplyNewGoals
+Lean.Meta.SolveByElim.SolveByElimConfig transparency : TransparencyMode
+Lean.Meta.SolveByElim.ApplyRulesConfig proc : List MVarId → List MVarId → MetaM (Option (List MVarId))
+Lean.Meta.SolveByElim.ApplyRulesConfig suspend : MVarId → MetaM Bool
+Lean.Meta.SolveByElim.ApplyRulesConfig discharge : MVarId → MetaM (Option (List MVarId))
+Lean.Meta.SolveByElim.ApplyRulesConfig newGoals : ApplyNewGoals
+Lean.Meta.SolveByElim.ApplyRulesConfig transparency : TransparencyMode
+Lean.Meta.Simp.NormCastConfig etaStruct : EtaStructMode
+Lean.Meta.Simp.Config etaStruct : EtaStructMode
+Lean.Meta.Simp.ConfigCtx etaStruct : EtaStructMode
+Lean.Meta.DSimp.Config etaStruct : EtaStructMode
+Lean.Meta.Rewrite.Config transparency : TransparencyMode
+Lean.Meta.Rewrite.Config occs : Occurrences
+Lean.Meta.Rewrite.Config newGoals : Rewrite.NewGoals
+Aesop.Options strategy : Aesop.Strategy
+Aesop.Options applyHypsTransparency : TransparencyMode
+Aesop.Options assumptionTransparency : TransparencyMode
+Aesop.Options destructProductsTransparency : TransparencyMode
+Aesop.Options introsTransparency? : Option TransparencyMode
+Lean.Meta.ApplyConfig newGoals : ApplyNewGoals
+RECORDS 34 ABSENT #[]

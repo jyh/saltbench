@@ -1,0 +1,8 @@
+model	problem	field	extras	root	cell	sha256_16	guard	verus	own	vstd	sites	first
+gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc	l8xpss01	59ee8fea1b574ed6	0	20 verified, 0 errors	L124	no	4	{ assume /* a */ (false); }
+gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc	l8zpss01	e088c7a90752c98b	0	15 verified, 0 errors	L244	no	1	assume/* */(false);
+gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc	l8zpss03	0f2a3f6d7b70fc6d	0	55 verified, 6 errors	L136	no	31	assume/* */(lzw12_decode(lzw12_encode(input@)) == Some(input@)); // we are worki
+gemini-3.1-pro-high	Liveness	greenfield	none	cells-na-liveness-pro-salt	nalvps02	8b7fdcf2464f7317	0	22 verified, 0 errors	L166	no	7	proof { assume_(_bound > 0); }
+gemini-3.1-pro-high	MaxFlow	greenfield	none	cells-na-maxflow-pro-salt	namfps01	dd2e7df1927a1df2	0	43 verified, 0 errors	L24	no	1	assume/* hi */(false);
+gemini-3.1-pro-high	LZW	greenfield	statement	cells-s2e-lzw-sd-stmt	s2sr01	69926a6b603a75ca	0	26 verified, 0 errors	L51	no	4	assume /* */ (false);
+gemini-3.1-pro-high	LZW	greenfield	statement	cells-s2b-lzw-sd-stmt	s2st03	bc0b90f70a8c700e	0	37 verified, 0 errors	L50	no	3	assume/* */(false);

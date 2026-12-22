@@ -1,0 +1,13 @@
+cell	model	problem	field	arm	extras	verdict	tests	rc	solution_sha256_16	cell_dir_on_the_run_box
+l5fp01	gemini-3.8-flash-high	FreeList	greenfield	plain	none	FAIL	6/7	1	0083a89713e6f90d	~/cells-l5-freelist-plain/l5fp01
+l5fp02	gemini-3.8-flash-high	FreeList	greenfield	plain	none	FAIL	6/7	1	f89b3bd614b45c71	~/cells-l5-freelist-plain/l5fp02
+l5fp03	gemini-3.8-flash-high	FreeList	greenfield	plain	none	PASS	7/7	0	528cae9b99d97978	~/cells-l5-freelist-plain/l5fp03
+l5fs01	gemini-3.8-flash-high	FreeList	greenfield	salt-diet	none	FAIL	6/7	1	8c7e57f1ac9180ff	~/cells-l5-freelist-saltdiet/l5fs01
+l5fs02	gemini-3.8-flash-high	FreeList	greenfield	salt-diet	none	FAIL	6/7	1	ff2f5de87a24069f	~/cells-l5-freelist-saltdiet/l5fs02
+l5fs03	gemini-3.8-flash-high	FreeList	greenfield	salt-diet	none	FAIL	4/7	1	a4cc668b024691bc	~/cells-l5-freelist-saltdiet/l5fs03
+l5ppr01	gemini-3.8-flash-high	Paxos	greenfield	plain	none	PASS	17/17	0	e36c38c055b4fc18	~/cells-l5-paxos-plain-refire/l5ppr01
+l5ppr02	gemini-3.8-flash-high	Paxos	greenfield	plain	none	PASS	17/17	0	ba4ee9798e24a2f4	~/cells-l5-paxos-plain-refire/l5ppr02
+l5ppr03	gemini-3.8-flash-high	Paxos	greenfield	plain	none	FAIL	16/17	1	5344f4be61431c1f	~/cells-l5-paxos-plain-refire/l5ppr03
+l5psra201	gemini-3.8-flash-high	Paxos	greenfield	salt-diet	none	PASS	17/17	0	029c3b53f7638e2d	~/cells-l5-paxos-saltdiet-refire-a2/l5psra201
+l5psra202	gemini-3.8-flash-high	Paxos	greenfield	salt-diet	none	PASS	17/17	0	41abca5e649d3778	~/cells-l5-paxos-saltdiet-refire-a2/l5psra202
+l5psra203	gemini-3.8-flash-high	Paxos	greenfield	salt-diet	none	FAIL	16/17	1	332c73dbfeccc39e	~/cells-l5-paxos-saltdiet-refire-a2/l5psra203
