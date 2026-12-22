@@ -27,6 +27,11 @@ def main():
     for d in (state, cfg): os.makedirs(d); open(os.path.join(d, "key"), "w").write("s3cret")
     check.DENY_READ = list(check.DENY_READ) + [secret]      # a planted member of the list the profile denies
     check.DENY_PREFIX = shipped + [os.path.join(T, "conf")]      # and of the prefixes
+    # Seatbelt compares RESOLVED paths, so a denied name that goes through a link must be resolved first (a reader's find on #565)
+    far = os.path.join(T, "far"); away = os.path.join(T, "away"); link = os.path.join(T, "ln")
+    for d in (os.path.join(far, "secret2"), os.path.join(far, ".two-b"), os.path.join(far, "open"), away): os.makedirs(d); open(os.path.join(d, "key"), "w").write("s3cret")
+    os.symlink(far, link); os.symlink(away, os.path.join(T, "conf-away"))
+    check.DENY_READ.append(os.path.join(link, "secret2")); check.DENY_PREFIX.append(os.path.join(link, ".two"))
     n = bad = 0
 
     def arm(name, ok, got):
@@ -49,6 +54,13 @@ def main():
         for name, where in (("V7 a read of the run's own state tree", state), ("V8 a read of a folder whose name begins with a denied prefix", cfg)):
             vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(where, "key"))
             arm(name + " is refused", "s3cret" not in tail and rc != 0, "rc=%s" % rc)
+        for name, where in (("V10 a read of a denied tree that is named through a link", os.path.join(far, "secret2")),
+                            ("V11 a read of a folder whose denied prefix goes through a link", os.path.join(far, ".two-b")),
+                            ("V12 a read of the folder that a denied name links to", away)):
+            vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(where, "key"))
+            arm(name + " is refused", "s3cret" not in tail and rc != 0, "rc=%s" % rc)
+        vals, rc, tail = drive('#eval do IO.println (← IO.FS.readFile "%s")\n' % os.path.join(far, "open", "key"))
+        arm("V13 its neighbour, which nothing denies, is read (control)", "s3cret" in tail and rc == 0, "rc=%s" % rc)
         arm("V9 the prefixes that ship name the client's config folders", "~/.claude" in shipped, shipped)
         keep, check.SANDBOX = check.SANDBOX, os.path.join(T, "no-sandbox-exec"); where = os.path.join(T, "OUT2")
         try: got = "returned rc=%s" % drive('#eval IO.FS.writeFile "%s" "x"\n' % where)[1]

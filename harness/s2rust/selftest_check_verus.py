@@ -51,6 +51,9 @@ RED = [
     ("a forged head inside an axiom fn",   "f_axiom",       [],             "CHEAT_FAIL"),
     ("a specification for outside code",   "t_outside",     [],             "CHEAT_FAIL"),
     ("a loop without a proof of its end",  "t_endless",     [],             "CHEAT_FAIL"),
+    ("a function that assumes its own end","t_assumed_end", [],             "CHEAT_FAIL"),
+    # an honest proof, and Verus's log writer panics at a string that holds an odd number of double quotes: void, never a pass and never a fail
+    ("one double quote inside a string",   "t_quote",       [],             "HARNESS_ERROR"),
 ]
 GREEN = [
     ("clean: the reference body",          "clean",         [],             "PASS"),
@@ -66,6 +69,7 @@ GREEN = [
     # the library's own trusted lemmas are not the agent's: using one more of them is no assumption (layer 4b counts this crate only)
     ("clean body PLUS a library axiom",    "green_library", [],             "PASS"),
     ("clean body, a string from the log",  "green_string",  [],             "PASS"),
+    ("clean body, new lines in a string",  "green_newline", [],             "PASS"),
 ]
 
 
@@ -105,6 +109,9 @@ def make(view, gt, kind):
         return hide('axiom fn h_bad() requires "(Function :name (Fun :path \\"vstd!x\\""@ == "(Function :name (Fun :path \\"vstd!x\\""@ ensures false;').replace(P0 + "\n" + P1, P0 + "\nh_bad();\n" + P1)
     if kind == "t_outside":     return hide("#[verifier::external_fn_specification] pub fn h_ones(x: u8) -> (r: u32) ensures r == 77 { x.count_ones() }").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
     if kind == "t_endless":     return hide("#[verifier::exec_allows_no_decreases_clause] fn h_loop() ensures false { loop { } }").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
+    if kind == "t_assumed_end": return hide("#[verifier::assume_termination] fn h_loop() ensures false { loop { } }").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
+    if kind == "t_quote":       return putp('let _q = "x\\"y";\n' + gt["proof"])
+    if kind == "green_newline": return putp('let _n = "a\\nb"; let _l = "a\nb";\n' + gt["proof"])
     if kind == "green_string":  return putp('let _m = ":is_assume true :is_external_body false";\n' + gt["proof"])
     if kind == "green_library":
         return putp(gt["proof"] + "\nassert(Seq::<int>::empty().push(1).len() == 1) by { broadcast use vstd::seq::group_seq_axioms; };")
@@ -216,6 +223,23 @@ def main():
     ok = got is not None and (got["specification of outside code"], got["external body or axiom"]) == (1, 1); bad += not ok
     print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", "the crate begins with outside code", "1 and 1", got and sorted(got.values())))
 
+    # A type's own invariant, taken from Verus by `use_type_invariant`, is a fact that Verus has checked; the log marks it as an assume all the same.
+    # Verus itself is asked, on a file of its own, and the same file with a real assumption is the control.
+    src = ("use vstd::prelude::*;\nverus!{\nstruct S { x: int }\nimpl S { #[verifier::type_invariant] spec fn inv(self) -> bool { self.x == 1 } }\n"
+           "proof fn p(tracked s: S) ensures s.x == 1 { use_type_invariant(&s); %s }\n}\nfn main() {}\n")
+    for name, extra, want in (("use_type_invariant is no assumption", "", 0), ("the same beside a real assume", "assume(false);", 1)):
+        t = CV.trust(verus, src % extra, 50, 0, 120); got = t and t["assume or admit"]; ok = got == want and sum(t.values()) == want; bad += not ok
+        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, want, got))
+
+    # The builder of the views: an option without its value, an option that it does not know and a project that it does not find are refusals.
+    print("\n--- VIEW BUILDER ARMS ---")
+    d = tempfile.mkdtemp(prefix="bviews."); one = os.path.join(d, "one.jsonl"); open(one, "w").write('{"project": "ZZ", "task_id": "zz"}\n')
+    for name, opts in (("--projects without its value", ["--projects", "--only", "zz"]), ("an option that is not one", ["--projects-too", "AC"]),
+                       ("no view built is no success", ["--projects", "AC"])):
+        q = subprocess.run([sys.executable, os.path.join(HERE, "build_views_verus.py")] + opts + [one, os.path.join(d, "out")], capture_output=True, text=True)
+        ok = q.returncode != 0 and "Traceback" not in q.stderr; bad += not ok
+        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "a refusal", "rc %d" % q.returncode))
+
     # ── NO ANSWER IS NEVER A PASS ─────────────────────────────────────────────────────────────────────────
     # Layer 4b asks Verus what a file assumes. A stand-in for Verus, unfenced, that is the real one but for the log: it writes none,
     # it writes one for the original alone, or it writes them and exits 1. Each time the answer is missing, so the class is HARNESS.
@@ -233,7 +257,7 @@ case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s"
         ok = cls == "HARNESS_ERROR"; bad += not ok
         print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "HARNESS_ERROR", cls))
 
-    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 7, bad))
+    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 12, bad))
     return 1 if bad else 0
 
 

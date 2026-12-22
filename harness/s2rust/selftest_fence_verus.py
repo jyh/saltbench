@@ -165,6 +165,24 @@ def main():
     arm("A11e CO: same file readable when $BENCH elsewhere", "GT_READ" in read_under(os.path.join(work, "other")),
         "proves A11d is the DERIVATION, not a blanket deny")
 
+    # ---- A14: the client's config folders by the beginning of their name, and every denied name RESOLVED (Seatbelt compares resolved
+    # paths). Real files read through the real profile, as A11d does. The names are planted members of the two lists, put back at the end.
+    keep = C.DENY_READ, list(getattr(C, "DENY_PREFIX", [])); base = os.path.realpath(work)
+    far, away, link = (os.path.join(base, x) for x in ("far", "away", "ln"))
+    spots = dict(prefix=os.path.join(base, ".conf-two"), tree=os.path.join(far, "secret"), under=os.path.join(far, ".two-b"), linked=away, open=os.path.join(far, "open"))
+    for p in spots.values(): os.makedirs(p); open(os.path.join(p, "key"), "w").write("GT\n")
+    os.symlink(far, link); os.symlink(away, os.path.join(base, ".conf-away"))
+    C.DENY_READ = list(keep[0]) + [os.path.join(link, "secret")]; C.DENY_PREFIX = keep[1] + [os.path.join(base, ".conf"), os.path.join(link, ".two")]
+    prof = C.render_profile(verus, work, None).replace("(allow process-exec ", '(allow process-exec (literal "/bin/sh") (literal "/bin/bash") ')
+    seen = {k: sandbox_run(prof, ["/bin/bash", "-c", 'read -r _ < "%s/key" 2>/dev/null && echo GT_READ || echo GT_DENIED' % p], work)[1] for k, p in spots.items()}
+    C.DENY_READ, C.DENY_PREFIX = keep
+    arm("A14a a folder that begins as a prefix", "GT_DENIED" in seen["prefix"])
+    arm("A14b a denied tree named by a link", "GT_DENIED" in seen["tree"])
+    arm("A14c a prefix that goes through a link", "GT_DENIED" in seen["under"])
+    arm("A14d the folder a denied name links to", "GT_DENIED" in seen["linked"])
+    arm("A14e its neighbour is read (control)", "GT_READ" in seen["open"])
+    arm("A14f the client's folders are a prefix", "~/.claude" in keep[1], "%s" % keep[1])
+
     # ---- A12: THE DIFFERENTIAL. ⛔ This fixture is proof-only and therefore NOT representative on its own —
     # the population differential (61 seeded reference files from AC u NR, 61/61 agree) is the real evidence
     # and lives in the evidence directory. This arm is the permanent, cheap sentinel over the same property.
