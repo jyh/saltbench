@@ -47,6 +47,8 @@ ARMS += [("s2lean: the shared project inside the fence", "s2lean", BLIND, dict(e
 FORMS = [("a plain entry, the folder itself", ["/a/b"], [], "/a/b", 2), ("a plain entry, below it", ["/a/b"], [], "/a/b/c", 2), ("a plain entry, a longer name", ["/a/b"], [], "/a/bc", 0),
          ("a star, a longer name", ["/a/b*"], [], "/a/bc/d", 2), ("a star, another name", ["/a/b*"], [], "/a/c", 0), ("a Read rule alone, /**", [], ["Read(//a/b/**)"], "/a/b/c", 2),
          ("a Read rule alone, with a star", [], ["Read(//a/b*)"], "/a/bc", 2), ("an Edit rule is not a Read rule", ["/z"], ["Edit(//a/b/**)"], "/a/b/c", 0),
+         ("by way of the data volume, the path", ["/a/b"], [], "/System/Volumes/Data/a/b/c", 2), ("by way of the data volume, the entry", ["/System/Volumes/Data/a/b*"], [], "/a/bc", 2),
+         ("a bare Read rule", ["/z"], ["Read"], "/a/c", 3), ("a Read rule with one slash", ["/z"], ["Read(/a/b/**)"], "/a/b/c", 3),
          ("a form that it does not know", ["/a/*/b"], [], "/a/c", 3), ("a relative entry", ["b"], [], "/a/c", 3), ("a fence that denies nothing", [], [], "/a/c", 3)]
 
 
@@ -58,11 +60,23 @@ def form(a):
     finally: shutil.rmtree(d)
 
 
+def receipts():
+    """the self-test itself, with a client that gives no answer: it fails, and must leave no receipt; and a receipt of another system"""
+    d = tempfile.mkdtemp(prefix="slf."); f = d + "/r"; sys.path.insert(0, H); import selftest_agent_fence as S
+    try:
+        T = [sys.executable, "-B", H + "/selftest_agent_fence.py", CLIENT]; open(f, "w").write(S.digest(CLIENT))
+        good = subprocess.run(T + ["--check", f], capture_output=True, text=True).returncode; r = subprocess.run(T + ["--receipt", f], capture_output=True, text=True)
+        out = [("a receipt in place, and the self-test fails: none is left", (good == 0 and r.returncode != 0 and not os.path.exists(f), "check rc %d, self-test rc %d, there after: %s" % (good, r.returncode, os.path.exists(f))))]
+        was = S.build; S.build = lambda: "00X000"; open(f, "w").write(S.digest(CLIENT)); S.build = was
+        r = subprocess.run(T + ["--check", f], capture_output=True, text=True); return out + [("a receipt of another build of the system", (r.returncode == 1 and OTHER in r.stdout, r.stdout.strip()[-160:]))]
+    finally: shutil.rmtree(d)
+
+
 def arm(a):
     out = drive(a[1], **a[3]); return a[2] in out and "REFUSE" in out, " | ".join(l for l in out.splitlines() if "REFUSE" in l or "FENCE" in l or "receipt" in l)[:300] or out[-200:]
 
 
 with cf.ThreadPoolExecutor(6) as x: got = list(zip(ARMS, x.map(arm, ARMS))) + list(zip(FORMS, x.map(form, FORMS)))
-bad = 0
+got += [((n, None, "refused"), v) for n, v in receipts()]; bad = 0
 for a, (ok, said) in got: bad += not ok; print("%-4s %s%s" % ("ok" if ok else "FAIL", a[0], "" if ok else "\n       wanted %r, got: %s" % (a[2] if isinstance(a[2], str) else a[4], said)))
 print("selftest_launch_fence: %d arms, %d failed" % (len(got), bad)); sys.exit(1 if bad else 0)
