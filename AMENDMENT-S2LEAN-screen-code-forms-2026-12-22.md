@@ -1,0 +1,81 @@
+# AMENDMENT, S2-Lean: the token screen refuses every form found that runs the author's code (2026-12-22)
+
+Written before any model call it could affect. No S2-Lean run is in progress, and none is authorised here. **Model tokens: zero.**
+
+## What was wrong
+The screen (`harness/s2lean/screen.py`) exists so that code of the author's is not run while a body is compiled (`SCOUT-S2LEAN-STAGE0.md`, the
+checker's step 2). It refuses a list of words, and the list had gaps. `by_elab` and `run_meta` were known to be missing. A reader of the paper
+found a third on 2026-12-21: `simproc_decl`, whose code runs when `simp` calls it.
+
+It had a second fault, found on 2026-12-22 while this amendment was read: **a word on the list was not seen when it stood straight after a number, a character, `!`, `..` or a
+projection.** `5#eval x`, `'a'axiom bad : False` and `l[0]!axiom bad : False` are commands to Lean, and the screen took each for a part of a longer name.
+
+The screen is defence in depth and not the gate. The gate is the kernel replay, the comparison of statements and the axiom list, and none of
+those is touched.
+
+## What was measured, on the pinned Lean v4.27.0 and mathlib a3a10db0
+- **Fifty-seven forms were driven, and all fifty-seven ran the author's code** (`evidence/s2lean-screen-code-forms-2026-12-22/forms/run.out`). The
+  two controls, an ordinary `@[simp]` theorem and a plain `config`, printed nothing. The old screen admits forty-seven of the files. The other ten print through `IO`, a word it knows.
+- **Where the last twenty-three came from.** Two lists were asked of Lean itself: every keyword of its commands, tactics, terms and attributes (`keywords.lean`), and every record of
+  options with a field that is a function or an action of the elaborator (`config_fields.lean`). Of the thirty-four records that a tactic takes, two families have such fields, six in all: `linarith`'s and `solve_by_elim`'s. Every other field is a number, a flag, a list of
+  names or of positions, or one of a few fixed words (`option_types.lean`). A `discharger` given to `linarith` ran, listed the root directory of the disk, and was handed the elaborator's environment, in a text with no word that the screen knew.
+- **Fifty-one texts with a command written straight after something else** (`glued.py`, `glued.out`): forty-five run, the old screen admits thirty-seven of those, and the new one
+  none. The six that do not run are names (`u.axiom`), a number that takes the `a` of `axiom` for a digit, and `prefix` without a precedence, which is a syntax error.
+- **No landed body used any of them.** 455 scored bodies, 172 other body files and 455 compiled files: `simproc`, `by_elab` and `run_meta`
+  occur 0 times (`forms_census.out`). By a second route, which prints what the bodies hold and not what a list asks for: the only attribute in
+  any of them is `@[simp]`, six times.
+- **No landed body used the second fault either, and no published verdict moves.** Over the 627 body files (`old_and_new.out`) the new screen refuses what the old one refuses,
+  one file, and one more: a scored body whose comment says "the partial `getElem!`". That is the price of item 5. The amendment binds future runs only, so that body keeps its class.
+
+## The change
+1. **Words added:** the simproc family (`simproc`, `dsimproc`, their `_decl`, `builtin_` and `_pattern%` forms, `declare_sint_simprocs`,
+   `declare_uint_simprocs`), every other syntax of the pinned toolchain and its packages found to take a block of code (`by_elab`, `by_elabq`,
+   `run_meta`, `run_conv`, `run_tacq`), and `#guard`, which evaluates as `#eval` does. From the list of keywords: `binder_predicate` (its right side is a macro), `set_library_suggestions`
+   and `add_aesop_rules` (they register code), `with_weak_namespace`, `notation3`, and `eval%`, `#html` and `#sample`, which are there to evaluate.
+2. **`tactic` as a word**, except before `=>`. It is how a rule that is code is declared or added (`@[tactic k]`, `aesop (add norm tactic ev)`). The
+   ordinary `conv => tactic => ...` stays allowed.
+3. **The names of the metaprogramming interface:** `Lean.Elab`, `Lean.Meta`, `Mathlib.Meta`, `Mathlib.Tactic` and their like, every name of `Aesop`, and the types `TacticM`, `MetaM`, `Simproc`,
+   `NormNumExt`, `RuleTac` and their like, after a dot too. A rule of the author's has such a type, whatever word registers it: `aesop` runs a definition because of its type, with no
+   word `tactic` in the text. The namespaces that hold the names (`Lean`, `Aesop`, `Mathlib`) may not be opened or entered, `namespace Lean.X` included, for inside them the names have no prefix.
+4. **Attributes by an allow list**, the rule that `set_option` has had from the start. Many attributes hand the declaration below them to the
+   elaborator as code (`norm_num`, `positivity`, `app_unexpander`, `init` and more), and a package can add others. So thirty-one attributes are
+   allowed by name, and any other is refused as `@[name]`. Three that a first draft allowed are not on the list, each after a driven form: `aesop` (it runs a definition by its type),
+   `simps` (it evaluates a term, its `config`) and `to_additive` (it hands on other attributes, `(attr := norm_num f _)`). The landed bodies use `@[simp]` alone, so the list costs them nothing.
+5. **Nothing is stripped before the search.** The old screen blanked comments, strings and characters. Whoever blanks a string decides where it ends, and a wrong decision hides
+   code: four drafts of this amendment followed Lean's quoting less and less far, and each lost a piece of code that a reader then found, and that ran when driven. Now a body is
+   read as it stands, so a listed word is refused in a comment or a string too. An attribute list must be plain (a string of plain words may stand in it), or it is refused as
+   `@[unread]`. A name in guillemets is refused. The prefix `_root_.` is passed over.
+6. **A word is passed over only inside a longer name:** what stands before it must have the shape of a name from its first letter on, after a blank, a point or one of `(`, `{`, `⟨`, `,`, `;`,
+   `:`, `@`. No other sign will do, because mathlib has signs that end in a letter (`→o`, `[MOD`, `=Q`, `|_`). A command that starts with `#` is refused wherever it stands. `prefix`,
+   the one listed word that honest comments use often (fourteen of the 627 files), is refused only before a `:` or a comment, because Lean takes it for a command only with a precedence.
+7. **The options of a tactic.** `config :=` is allowed before a plain record alone, closed at once by the bracket that opened the option: its values are `true`, `false`, a number, a name after a
+   point or `.pos [1]`. Of the six fields that hold code, the five that no other tactic has (`preprocessors`, `oracle`, `proc`, `suspend`, `discharge`) are refused wherever they are given a value, and
+   `discharger` inside a record. `simp (discharger := tac)` takes a tactic and stays allowed, and so do `+splitNe` and `(maxDepth := 5)`.
+8. **`aesop (add ...)`.** It runs a definition because of its type, and the type need not be written: Lean infers it from any tactic of mathlib that the definition ends with. So the clause is refused whole,
+   for `aesop` and for the tactics that hand it on (`finiteness`, `arith_mult`, `restrict_tac` and those with `aesop` in the name). No landed body has one.
+9. **A number that ends in an exponent:** in `1.e5axiom` the number is `1.e5`, and `axiom` is a command.
+
+Red first: of the 226 cases of the self-test, 156 fail on the old screen and none on the new one. 217 mutants, one for each added word, each allowed attribute, each sign and
+each clause: all 217 fail the self-test. Amendment 9's own proof (`screen_widening_proof.py --rev 58a3ecc7`) still passes.
+
+## What it binds
+- **Future runs only.** It changes the class of no landed episode. The published S2-Lean results were screened by `screen.py` cc591ca6, which had the gaps.
+- **Before the next S2-Lean run:** regenerate `harness/HASHES.txt` with `harness/hashes.sh`, and run the controls again. `controls_gate.py` refuses a record
+  made with another `screen.py`, so a run that skips this does not start. `HASHES.txt` is not changed here: it records the harness as it last ran.
+- **And before that run, the task text must say what the screen refuses.** Today the S2-Lean prompts name `native_decide` and nothing else. The Verus screen has the rule already: what the checker refuses,
+  the agent must have been told, or an honest body fails on a rule that nobody gave it, and the arm that writes more helper lemmas meets the rule more often. That change to the prompts is a change to
+  what a run measures, so it gets its own dated amendment.
+
+## Limits
+- **The author's ordinary functions can still be evaluated** while a body is checked, wherever Lean asks for a value and computes it: `native_decide`, `plausible`, one option of a tactic (`(maxDepth := f 5)`),
+  `trace`, `#widget`, `test_extern`, `lrat_proof`. All seven were driven (`p80`, `p81`, `p83` to `p87`), and all are still admitted. What such a function returns is a number, a string or a record of
+  data. It is not an action of the elaborator, and a proof by `native_decide` fails the axiom list. An earlier draft said this of every `config` as well. That was false: see `p35` to `p40`.
+- **A screen of words cannot be complete.** It refuses the forms that were found, by reading the pinned sources for syntax that takes a `do` block and for registered attributes, then the list of
+  keywords (by hand: 152 of the 215 that begin a command are still admitted) and the list of option records. A form outside all of these would pass. The kernel replay is what decides.
+- **An honest body could now be refused** for a listed word in a comment or a string (one of the 627 files), for an attribute that is not on the list, for a variable that is called
+  `tactic`, for a field called `config` that is set to a value, for a `config` that is not plain, for an `aesop` with a rule added, or for a name in guillemets. It would be reported as `SCREEN` with the word or the attribute, and never as a failed proof.
+- Other names under `Lean.` are not refused (`Lean.Omega` has ordinary lemmas).
+- Read eight times by a first reader on 2026-12-22, whose questions and findings gave items 3 and 5, `#guard`, and eighteen of the driven forms. The fourth reading found
+  that `(a','"')` hid the code after it, and that ended the stripping. The fifth found the attributes inside `to_additive`, and the sixth asked
+  about `aesop` and `simps`, which gave four more forms, and found that a long attribute list could keep the screen busy for hours. Every pattern now takes time in proportion to the text. The seventh found `namespace Lean.X`; in the same hour its author, asking Lean for its
+  own lists, found sixteen more forms and items 7 to 9. The eighth found that a `config` could go on after its closing brace (`{} |> f`), and asked about the options that `linarith` takes one by one.

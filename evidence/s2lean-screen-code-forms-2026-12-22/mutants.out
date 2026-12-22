@@ -1,0 +1,188 @@
+CONTROL: the screen as it is passes
+token simproc                KILLED by 4: 'simproc ↓ p (f _) := fun _ => do return .continue' -> [] (want [
+token dsimproc               KILLED by 1: 'dsimproc p (f _) := fun _ => do return .continue' -> [] (want ['
+token simproc_decl           KILLED by 1: 'simproc_decl p (f _) := fun _ => do return .continue\nby simp' -
+token dsimproc_decl          KILLED by 1: 'dsimproc_decl p (f _) := fun _ => do return .continue' -> [] (wa
+token simproc_pattern%       KILLED by 2: 'simproc_pattern% f _ => p\nbuiltin_simproc_pattern% f _ => p' ->
+token builtin_simproc        KILLED by 1: 'builtin_simproc p (f _) := q\nbuiltin_dsimproc p (f _) := q' -> 
+token builtin_dsimproc       KILLED by 1: 'builtin_simproc p (f _) := q\nbuiltin_dsimproc p (f _) := q' -> 
+token builtin_simproc_decl   KILLED by 1: 'builtin_simproc_decl p (f _) := q\nbuiltin_dsimproc_decl p (f' -
+token builtin_dsimproc_decl  KILLED by 1: 'builtin_simproc_decl p (f _) := q\nbuiltin_dsimproc_decl p (f' -
+token builtin_simproc_pattern% KILLED by 1: 'simproc_pattern% f _ => p\nbuiltin_simproc_pattern% f _ => p' ->
+token declare_sint_simprocs  KILLED by 1: 'declare_uint_simprocs UInt8\ndeclare_sint_simprocs Int8' -> ['de
+token declare_uint_simprocs  KILLED by 1: 'declare_uint_simprocs UInt8\ndeclare_sint_simprocs Int8' -> ['de
+token by_elab                KILLED by 36: 'by_elab do return .const ``True.intro []' -> [] (want ['by_elab@
+token by_elabq               KILLED by 1: 'by_elabq do return q(True.intro)' -> [] (want ['by_elabq@1'])
+token run_meta               KILLED by 11: 'run_meta pure ()' -> [] (want ['run_meta@1'])
+token run_conv               KILLED by 1: 'by conv => lhs; run_conv pure ()' -> [] (want ['run_conv@1'])
+token run_tacq               KILLED by 1: 'by run_tacq pure ()' -> [] (want ['run_tacq@1'])
+token #guard                 KILLED by 2: '#guard (dbg_trace "RAN"; true)' -> [] (want ['#guard@1'])
+token binder_predicate       KILLED by 1: 'binder_predicate x " >>>> " y:term => f\nnotation3 "F" => (5 ' -
+token notation3              KILLED by 1: 'binder_predicate x " >>>> " y:term => f\nnotation3 "F" => (5 ' -
+token set_library_suggestions KILLED by 1: 'set_library_suggestions fun _ _ => do x\nadd_aesop_rules norm' -
+token add_aesop_rules        KILLED by 1: 'set_library_suggestions fun _ _ => do x\nadd_aesop_rules norm' -
+token with_weak_namespace    KILLED by 1: 'with_weak_namespace Lean.X def ev : Elab.Attribute := q' -> [] (
+token eval%                  KILLED by 1: 'def a : Nat := eval% x\n#html x\n#sample Nat' -> ['#html@2', '#s
+token #html                  KILLED by 1: 'def a : Nat := eval% x\n#html x\n#sample Nat' -> ['eval%@1', '#s
+token #sample                KILLED by 1: 'def a : Nat := eval% x\n#html x\n#sample Nat' -> ['eval%@1', '#h
+token grind_propagator       KILLED by 1: 'grind_propagator p ↑f := x\nbuiltin_grind_propagator q ↑f := ' -
+token builtin_grind_propagator KILLED by 1: 'grind_propagator p ↑f := x\nbuiltin_grind_propagator q ↑f := ' -
+tactic word gone             KILLED by 3: '@[tactic Lean.Parser.Tactic.intro] def ev : T := fun _ => do' ->
+tactic refused before =>     KILLED by 1: 'by conv => tactic => simp' -> ['tactic@1'] (want [])
+attributes not read          KILLED by 33: '@[aesop norm -100 tactic] def ev : T := do x' -> ['tactic@1'] (w
+no split at commas           KILLED by 7: 'lemma a : T := by simp\n@[simp, positivity f _] def e : X := ' -
+nesting not counted          KILLED by 4: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
+unclosed passes              KILLED by 2: '@[simp' -> [] (want ['@[unclosed]@1'])
+double report                KILLED by 5: '@[implemented_by cheat] def f : Nat := 0' -> ['@[implemented_by]
+local not skipped            KILLED by 4: '@[local norm_num f _] def e : X := q' -> ['@[local]@1'] (want ['
+minus not skipped            KILLED by 2: '@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T' -
+order by kind                KILLED by 26: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+norm_num allowed             KILLED by 6: '@[norm_num f _] def e : X where eval _ := do x' -> [] (want ['@[
+scoped not skipped           KILLED by 1: '@[scoped norm_num f _] def e := q\n@[-norm_num] theorem a : T' -
+round brackets not counted   KILLED by 1: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
+curly brackets not counted   KILLED by 1: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
+meta names not read          KILLED by 14: '@[command_elab Parser.Command.printAxioms] def x : CommandEl' ->
+open Lean allowed            KILLED by 11: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+namespace Lean allowed       KILLED by 4: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
+Lean.Elab allowed            KILLED by 6: 'open Lean Elab Command in\n@[command_elab Lean.Parser.Command' -
+TacticM allowed              KILLED by 5: '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' ->
+NormNumExt allowed           KILLED by 1: 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -
+Simproc type allowed         KILLED by 1: 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -
+guillemets not refused       KILLED by 8: '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' ->
+no name is ever longer       KILLED by 14: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+whatever a name may hold protects KILLED by 10: 'def n := 5#eval x\ndef m := 5axiom bad : False' -> ['#eval@1'] (
+a number starts a name       KILLED by 4: 'def n := 5#eval x\ndef m := 5axiom bad : False' -> ['#eval@1'] (
+a prime starts a name        KILLED by 2: "def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False" 
+a ! starts a name            KILLED by 1: 'def c := !axiom bad : False\ndef y := f..axiom bad : False' -> [
+no _ starts a name           KILLED by 1: 'exact _my_axiom' -> ['axiom@1'] (want [])
+a point ends the name        KILLED by 3: 'have := h.tactic; exact mytactic this' -> ['tactic@1'] (want [])
+a namespace is a longer name KILLED by 3: '@[aesop norm -100] def ev : Lean.Elab.Tactic.TacticM Unit :=' ->
+anything stands before a name KILLED by 4: "def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False" 
+RuleTac allowed              KILLED by 2: '@[aesop norm -100] def ev : Aesop.SingleRuleTac := q\ndef e (' -
+a comment in an open list is always refused KILLED by 2: 'open Foo -- c\nopen Nat\nexact Lean.x -- Lean\nopen Foo -- c\n' 
+a comment in an open list never is KILLED by 5: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+the first Lean decides, not the last KILLED by 2: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+an open list goes on over the next open KILLED by 1: the self-test did not end in 10 s
+no name after ' '            KILLED by 12: 'open Lean Elab Command in\nrun_cmd liftTermElabM do pure ()' -> 
+no name after '\\n'          KILLED by 1: 'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_'
+no name after '\\t'          KILLED by 1: 'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_'
+no name after '('            KILLED by 1: "exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.I" ->
+no name after '{'            KILLED by 1: 'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' 
+no name after '⟨'            KILLED by 1: 'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' 
+no name after ','            KILLED by 1: 'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_'
+no name after ';'            KILLED by 1: 'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' 
+no name after ':'            KILLED by 1: 'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_'
+no name after '@'            KILLED by 1: 'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' 
+no name after '.'            KILLED by 2: 'def x := h1.e_axiom; exact h.e5_axiom; exact f 5 e5_axiom; e' ->
+a name after →               KILLED by 1: '#checkaxiom bad : False\ndef e : a →oaxiom bad : False\ndef g ' 
+a name after [               KILLED by 1: '#checkaxiom bad : False\ndef e : a →oaxiom bad : False\ndef g ' 
+a name after =               KILLED by 1: 'def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : Fals' -
+a name after |               KILLED by 1: 'def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : Fals' -
+a name after -               KILLED by 1: 'def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : Fals' -
+a name after ~               KILLED by 1: 'def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : Fals' -
+a name after \               KILLED by 1: "def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False" 
+a name after #               KILLED by 1: '#checkaxiom bad : False\ndef e : a →oaxiom bad : False\ndef g ' 
+a name after )               KILLED by 1: 'exact (f)a_axiom; exact {a := 1}b_axiom' -> ['axiom@1'] (want ['
+a name after }               KILLED by 1: 'exact (f)a_axiom; exact {a := 1}b_axiom' -> ['axiom@1'] (want ['
+a sign asks for a name before it KILLED by 1: "def u := g#eval x\ndef v := h'#eval x\n#evalfoo\n#eval'R'\n#guar
+a sign must end as a word does KILLED by 16: '/- we do not admit anything; no #eval, run_cmd or notation -' ->
+a % word must end as a word does KILLED by 3: 'simproc_pattern% f _ => p\nbuiltin_simproc_pattern% f _ => p' ->
+prefix not read              KILLED by 1: 'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m'
+prefix read in English       KILLED by 1: '-- the prefix sums of xs, a prefix, and its longest common p' ->
+prefix, a line comment       KILLED by 1: 'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m'
+prefix, a block comment      KILLED by 1: 'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m'
+prefix, a new line           KILLED by 1: 'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m'
+open, a line comment         KILLED by 2: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+open, a block comment        KILLED by 3: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+open, a prime in a name      KILLED by 1: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+no prime in a plain name     KILLED by 2: '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' 
+a prime after a number       KILLED by 1: "@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h " -
+a word split in many ways    KILLED by 1: the self-test did not end in 10 s
+a number split in many ways  KILLED by 1: "@[simp 0xa']', delab] def g := q\n@[simp ('a'), delab] def h " -
+a list inside a list read again KILLED by 1: the self-test did not end in 10 s
+names of Aesop allowed       KILLED by 2: '@[aesop norm -100] def ev : Aesop.SingleRuleTac := q\ndef e (' -
+BaseM allowed                KILLED by 1: 'def a : SingleRuleTac := q\ndef b (_ : RuleTacInput) : BaseM ' -
+open Aesop allowed           KILLED by 1: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
+open Mathlib allowed         KILLED by 1: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
+aesop allowed                KILLED by 4: '@[aesop norm -100 tactic] def ev : T := do x' -> ['tactic@1'] (w
+simps allowed                KILLED by 4: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
+to_additive allowed          KILLED by 2: '@[irreducible, instance, default_instance, coe, nolint simpN' ->
+no plain string in an attribute KILLED by 2: '@[irreducible, instance, default_instance, coe, nolint simpN' ->
+any string in an attribute   KILLED by 1: '@[deprecated foo "use {x}", norm_num f _] def g := q' -> ['@[nor
+no brackets in an attribute  KILLED by 4: '@[simps (a, norm_num), init] def e := q\n@[simps {a, b}, dela' -
+a line comment is plain      KILLED by 1: 'def s := s!"{x}"\n@[simp -- ]\n, norm_num f _] def g := q' -> []
+a guillemet is plain         KILLED by 4: '@[deprecated «)» (since := "2026"), norm_num f _] def e : X ' ->
+a block comment is plain     KILLED by 2: 'def s := s!"{x}"\n@[simp /- ] -/, norm_num f _] def g := q' -> [
+a quote is plain in an attribute KILLED by 3: 'def s := "{"\n@[simp \']\', norm_num f _] def g := q' -> [] (wan
+no attribute is plain there  KILLED by 32: '@[implemented_by cheat] def f : Nat := 0' -> ['@[unread]@1', 'im
+_root_ stays                 KILLED by 1: 'open _root_.Lean\ndef x := _root_.IO.println 1' -> [] (want ['op
+_root_ taken out, not blanked KILLED by 1: 'def a := _root_.f\n@[init]\nIO' -> ['IO@3', '@[init]@3'] (want [
+a namespace with a point allowed KILLED by 1: 'namespace Lean.X\ndef a : Array Elab.Attribute := q\nend Lean.' 
+namespace Lean allowed       KILLED by 2: 'namespace Lean\ndef a : Elab.Attribute := q\nend Lean\nopen Nat'
+namespace Aesop allowed      KILLED by 1: 'namespace Aesop\nby linarith (config -- c\n := f)' -> ['config@2
+namespace Mathlib allowed    KILLED by 1: 'namespace Lean.X\ndef a : Array Elab.Attribute := q\nend Lean.' 
+namespace, a comment after it KILLED by 1: 'namespace -- c\n Lean.X' -> [] (want ['namespace@1'])
+open Lean.X refused          KILLED by 4: 'def s := "{"\nopen Lean.«Elab»' -> ['open Lean@2', '«@2'] (want 
+no Aesop after a comment     KILLED by 1: 'open /- c -/ Aesop' -> [] (want ['open@1'])
+no Mathlib after a comment   KILLED by 1: 'open /- c -/ Mathlib\n' -> [] (want ['open@1'])
+no Lean after a comment      KILLED by 3: "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -
+Mathlib.Tactic allowed       KILLED by 1: 'def ev := (do x; Mathlib.Tactic.Tauto.tautology)\ntheorem t :' -
+GoalM allowed                KILLED by 1: 'grind_propagator p ↑f := x\nbuiltin_grind_propagator q ↑f := ' -
+an exponent starts a name    KILLED by 1: 'def k : Float := 1.e5axiom bad : False\ndef j := 10.E5unsafe ' -
+exponent: no E               KILLED by 1: 'def k : Float := 1.e5axiom bad : False\ndef j := 10.E5unsafe ' -
+exponent: no e               KILLED by 1: 'def k : Float := 1.e5axiom bad : False\ndef j := 10.E5unsafe ' -
+exponent: any letter is an exponent KILLED by 1: 'def x := h1.e_axiom; exact h.e5_axiom; exact f 5 e5_axiom; e' ->
+exponent: no digit asked after e KILLED by 1: 'def x := h1.e_axiom; exact h.e5_axiom; exact f 5 e5_axiom; e' ->
+exponent: no digit asked before the point KILLED by 1: 'def x := h1.e_axiom; exact h.e5_axiom; exact f 5 e5_axiom; e' ->
+exponent: no point asked     KILLED by 1: 'def x := h1.e_axiom; exact h.e5_axiom; exact f 5 e5_axiom; e' ->
+configs not read             KILLED by 12: '@[to_additive (attr := app_unexpander f) u_add] def u := q\n@' -
+any config refused           KILLED by 5: '@[simps (config := { rhsMd := .default }) [a, b]] def e := f' ->
+any config allowed           KILLED by 11: '@[to_additive (attr := app_unexpander f) u_add] def u := q\n@' -
+the word config refused      KILLED by 2: 'exact s.config\n-- the config of the machine, a config\nexact ' 
+config, no line comment      KILLED by 1: 'namespace Aesop\nby linarith (config -- c\n := f)' -> ['namespac
+config, no block comment     KILLED by 1: 'by linarith (config /- c -/ := { discharger := do x })\nby si' -
+simp_config allowed          KILLED by 1: 'by linarith (config /- c -/ := { discharger := do x })\nby si' -
+a longer name is a config    KILLED by 1: 'exact s.config\n-- the config of the machine, a config\nexact ' 
+a field called config refused at a comment KILLED by 1: 'exact s.config\n-- the config of the machine, a config\nexact ' 
+plain: discharger allowed    KILLED by 2: 'by linarith (config := { preprocessors := .x })\nby linarith ' -
+plain: any value             KILLED by 1: the self-test did not end in 10 s
+plain: a value may go on     KILLED by 1: 'by simp (config := { maxSteps := 5b := true })\nby simp (conf' -
+plain: no true               KILLED by 1: 'by simp (config := { decide := true, zeta := false, maxSteps' ->
+plain: no false              KILLED by 1: 'by simp (config := { decide := true, zeta := false, maxSteps' ->
+plain: no number             KILLED by 2: 'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -
+plain: no _ in a number      KILLED by 1: 'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -
+plain: no name after a point KILLED by 4: '@[simps (config := { rhsMd := .default }) [a, b]] def e := f' ->
+plain: no .pos list          KILLED by 1: 'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -
+plain: no .neg               KILLED by 1: 'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -
+plain: no .pos               KILLED by 1: 'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -
+plain: any list              KILLED by 1: 'by simp (config := { maxSteps := 5b := true })\nby simp (conf' -
+plain: a comma is asked      KILLED by 5: '@[simps (config := { rhsMd := .default }) [a, b]] def e := f' ->
+plain: nothing asked after the brace KILLED by 1: 'by simp (config := {} |> fun c => dbg_trace "RAN"; c)\nby lin' -
+plain: no brace asked        KILLED by 8: 'by linarith (config := { discharger := do x })\nby nlinarith ' -
+option proc allowed          KILLED by 2: 'by solve_by_elim (proc := f)\nby solve_by_elim (suspend /- c ' -
+option suspend allowed       KILLED by 1: 'by solve_by_elim (proc := f)\nby solve_by_elim (suspend /- c ' -
+option discharge allowed     KILLED by 1: 'by solve_by_elim (proc := f)\nby solve_by_elim (suspend /- c ' -
+option oracle allowed        KILLED by 3: 'by linarith (config := { discharger := do x })\nby nlinarith ' -
+option preprocessors allowed KILLED by 2: 'by linarith (config := { preprocessors := .x })\nby linarith ' -
+option Backtrack allowed     KILLED by 1: 'by solve_by_elim (toBacktrackConfig := ⟨5, f⟩)\nby solve_by_e' -
+option ApplyRules allowed    KILLED by 1: 'by solve_by_elim (toBacktrackConfig := ⟨5, f⟩)\nby solve_by_e' -
+option words refused in English KILLED by 10: '@[simproc] def p := q' -> ['simproc@1', 'proc@1'] (want ['simpro
+option, no line comment      KILLED by 1: 'by solve_by_elim (proc := f)\nby solve_by_elim (suspend /- c ' -
+option, no block comment     KILLED by 1: 'by solve_by_elim (proc := f)\nby solve_by_elim (suspend /- c ' -
+an option after a point is a name KILLED by 1: 'by solve_by_elim (toBacktrackConfig := ⟨5, f⟩)\nby solve_by_e' -
+a longer name is an option   KILLED by 1: 'def p : Mathlib.Meta.NormNum.NormNumExt := q\ndef r : Simproc' -
+aesop add allowed            KILLED by 10: 'by aesop (add norm -100 tactic ev)' -> ['tactic@1'] (want ['(add
+a comment in a comment always refused KILLED by 1: 'by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ '
+a comment in a comment never refused KILLED by 2: 'aesop (/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-(/-' ->
+add refused without aesop    KILLED by 1: 'exact (add x y)\n-- the proc and its config_x, which suspend\n' 
+aesop: no rule read          KILLED by 9: 'by aesop (add norm -100 tactic ev)' -> ['tactic@1'] (want ['(add
+arith_mult: no rule read     KILLED by 1: 'by arith_mult (add norm -100 ev)' -> [] (want ['(add@1'])
+finiteness: no rule read     KILLED by 1: 'by finiteness (add norm -100 ev)\nby exact x' -> [] (want ['(add
+restrict_tac: no rule read   KILLED by 1: 'by restrict_tac (add norm -100 ev)' -> [] (want ['(add@1'])
+add, no line comment         KILLED by 2: 'by aesop ( -- c\n add norm -100 ev)' -> [] (want ['(add@1'])
+add_x refused                KILLED by 1: 'by aesop\nexact (Nat.add x (add_comm x y))' -> ['(add@2'] (want 
+any comment is a comment in a comment KILLED by 1: 'by aesop\nexact ( /- c -/ x)\n-- add the two' -> ['(add@2'] (wan
+add, one comment alone       KILLED by 1: 'by aesop ( -- a\n /- b -/ -- c\n add norm -100 ev)' -> [] (want 
+Nat.add is add               KILLED by 1: 'by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ '
+add_x is add                 KILLED by 1: 'by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ '
+mutants 217 killed 217 not killed []
