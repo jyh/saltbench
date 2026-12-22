@@ -11,8 +11,8 @@ The evidence for `AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`. No model ca
 | `glued.py`, `.out` | fifty-one texts with a command written straight after a number, a character, a name or a sign: what Lean does with each, and which screen sees it (the toolchain alone, no mathlib) |
 | `forms_census.py`, `.out` | what the landed bodies hold: named words, then every attribute and every word at the start of a line |
 | `old_and_new.py`, `.out` | the screen before and after, over every landed body file and over the forms |
-| `mutants.py`, `.out` | 217 mutants of the new screen, each killed by its self-test |
-| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (156 of 226 fail) and on the new one (none) |
+| `mutants.py`, `.out` | 222 mutants of the new screen, each killed by its self-test |
+| `selftest-RED.out`, `selftest-GREEN.out` | the cases on the old screen (160 of 232 fail) and on the new one (none) |
 | `metaforms_census.py` | the census of 2026-12-16 for `by_elab` and `run_meta`; the two scripts above use its file walk |
 
 **What the fourth reading changed.** The screen strips nothing any more. `forms_census.py` strips with the old screen, as before, to tell a word in a comment from one in code.

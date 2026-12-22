@@ -206,6 +206,12 @@ ok   'grind_propagator p ↑f := x\nbuiltin_grind_propagator q ↑f := ' -> ['gr
 ok   'open Nat in\nby exact Lean.Omega.foo\nopen Nat in\nby exact Mat' -> []
 ok   'by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ ' -> []
 ok   'by aesop\nexact ( /- c -/ x)\n-- add the two' -> []
+ok   'by aesop (\n-- (\n-- (\n-- (\n-- (\n-- (\n-- (\n-- (\n-- (\n-- (\n-- (' -> []
+ok   'by aesop (\n /- ( -/\n /- ( -/\n /- ( -/\n /- ( -/\n /- ( -/\n /- ' -> ['(add@1']
+ok   'open Nat\n-- the order\nexact Lean.Omega.foo' -> []
+ok   'open Nat -- c\n  Lean\nnamespace -- c\n  Lean.X' -> ['open@1', 'namespace@3']
+ok   'namespace -- c\n  Mathlib.X' -> ['namespace@1']
+ok   'namespace /- c -/ Aesop\n' -> ['namespace@1']
 ok   'exact s.config\n-- the config of the machine, a config\nexact ' -> ['config@3']
 ok   'by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config ' -> []
 ok   'by simp (config := { decide := true, zeta := false, maxSteps' -> []
@@ -224,4 +230,4 @@ ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
 ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
 ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
 ok   '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> ['@[simps]@1']
-screen selftest: 226/226 ok
+screen selftest: 232/232 ok

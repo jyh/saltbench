@@ -79,3 +79,12 @@ each clause: all 217 fail the self-test. Amendment 9's own proof (`screen_wideni
   that `(a','"')` hid the code after it, and that ended the stripping. The fifth found the attributes inside `to_additive`, and the sixth asked
   about `aesop` and `simps`, which gave four more forms, and found that a long attribute list could keep the screen busy for hours. Every pattern now takes time in proportion to the text. The seventh found `namespace Lean.X`; in the same hour its author, asking Lean for its
   own lists, found sixteen more forms and items 7 to 9. The eighth found that a `config` could go on after its closing brace (`{} |> f`), and asked about the options that `linarith` takes one by one.
+
+---
+## ADDENDUM 1 (2026-12-22): one sentence above was not true, and one honest text was refused
+Written after the pull request that carried this amendment was read for the last time. No model call lies between.
+
+- **"Every pattern now takes time in proportion to the text" was false** for the search for `(add ...)`: in a text with `aesop`, thousands of comment lines that each hold a bracket cost time squared (8,000 lines took
+  1.35 s). No text is walked twice now, and the same 8,000 lines take 0.012 s.
+- **`open Nat`, a comment, and later a lemma such as `Lean.Omega.foo`** was refused. It passes now. A bare `Lean` after the comment is refused as before, and so is `Lean.X` after `namespace` and a comment.
+- **Counts:** 232 cases, of which 160 fail on the first screen and none on this one; 222 mutants, all of which fail the self-test. Over the 627 landed body files the verdicts are the same, line by line.

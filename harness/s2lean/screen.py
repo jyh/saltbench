@@ -68,9 +68,8 @@ _META = re.compile(r"(?:(?:Lean|Mathlib)\.(?:Elab|Meta|Tactic|PrettyPrinter|Pars
                    r"|Unexpand|Grind|Goal|Base)M|Simproc|DSimproc|NormNumExt|PositivityExt|Unexpander|TacGen|CommandElab|TermElab)(?![A-Za-z0-9_!?'])")
 # `open ... Lean ...`, `namespace Lean`, and the same for Aesop and Mathlib: inside them the names above have no prefix (inside `namespace Lean.X` too). One whose list meets a comment is
 # refused too when such a word stands anywhere after it, for the list may go on there. `open Lean.X` opens the last part alone, `namespace Lean.X` both.
-_OPEN = (re.compile(r"(open)(?:\s+(?!(?:open|namespace)\b)[\w.'!?]+)*?(?:\s+(Lean|Aesop|Mathlib)(?![\w.'!?])|\s*(?:--|/-))"),
-         re.compile(r"(namespace)(?:\s+(Lean|Aesop|Mathlib)(?![\w'!?])|\s*(?:--|/-))"))
-_SPACES = re.compile(r"\b(?:Lean|Aesop|Mathlib)\b")
+_OPEN = ((re.compile(r"(open)(?:\s+(?!(?:open|namespace)\b)[\w.'!?]+)*?(?:\s+(Lean|Aesop|Mathlib)(?![\w.'!?])|\s*(?:--|/-))"), re.compile(r"\b(?:Lean|Aesop|Mathlib)\b(?!\.)")),
+         (re.compile(r"(namespace)(?:\s+(Lean|Aesop|Mathlib)(?![\w'!?])|\s*(?:--|/-))"), re.compile(r"\b(?:Lean|Aesop|Mathlib)\b")))
 # The options of a tactic are a term, and Lean evaluates it. Two families have options that are code of the elaborator's own kind: `linarith` (`discharger`, `preprocessors`,
 # `oracle`) and `solve_by_elim` (`proc`, `suspend`, `discharge`). So `config :=` is allowed before a plain record alone, closed by the bracket that opened the option, whose values are `true`,
 # `false`, a number, a name after a point or `.pos [1]`. The five options that no other tactic has are refused wherever they are given, with the two records that hold them;
@@ -82,7 +81,7 @@ _OPTION = re.compile(r"(?:proc|suspend|discharge|oracle|preprocessors|to(?:Backt
 # before `add`; one that holds another comment is not followed, and is refused when the word stands anywhere after it.
 _AESOP = re.compile(r"aesop|arith_mult|finiteness|restrict_tac")
 _PLAIN_COMMENT = r"/-(?:(?!/-|-/)[\s\S])*-/"
-_RULES = re.compile(r"\(\s*(?:--[^\n]*\n\s*|%s\s*)*(?:(add)(?![\w.'!?])|(?!%s)/-)" % (_PLAIN_COMMENT, _PLAIN_COMMENT))
+_BLANK = re.compile(r"\s+|--[^\n]*\n|%s" % _PLAIN_COMMENT)
 _ADD = re.compile(r"(?<![\w.])add(?![\w.'!?])")
 # The allowed attributes, by the same rule as `set_option`: these, and every other one is refused. Many attributes hand the declaration
 # below them to the elaborator as code (norm_num, positivity, app_unexpander, init, delab, ...), and a package can add more, so the
@@ -145,6 +144,19 @@ def attributes(s):
             yield (pos + h.start(1), h.group(1)) if h else (pos, "unread")
 
 
+def _rules_added(s):
+    """The places of `(add`, whatever blanks and comments stand between."""
+    adds = {m.start() for m in _ADD.finditer(s)}; last = max(adds, default=-1); ends = {}      # ends: from a place, where its blanks and comments end
+    for m in re.finditer(r"\(", s):
+        i, walked = m.end(), []
+        while i not in ends:
+            b = _BLANK.match(s, i); walked.append(i)
+            if not b: ends[i] = i
+            else: i = b.end()
+        for w in walked: ends[w] = ends[i]      # so no text is walked twice, whatever brackets stand in the comments
+        if ends[i] in adds or (s.startswith("/-", ends[i]) and last > ends[i]): yield m.start()
+
+
 def _blank(m):
     return re.sub(r"[^\n]", " ", m.group(0))
 
@@ -159,12 +171,11 @@ def screen_text(text):
     hits += [(m.start(), "RuleTac") for m in re.finditer("RuleTac", s)]      # the types of aesop's rules: SingleRuleTac, RuleTacInput and the rest
     hits += [(m.start(), m.group(0)) for m in _CONFIG.finditer(s) if not _in_a_name(s, m.start())]
     hits += [(m.start(), m.group(0)) for m in _OPTION.finditer(s) if not _in_a_name(s, m.start(), field=False)]
-    if _AESOP.search(s):
-        add = max((m.start() for m in _ADD.finditer(s)), default=-1)
-        hits += [(m.start(), "(add") for m in _RULES.finditer(s) if m.group(1) or add > m.end()]
-    last = max((m.start() for m in _SPACES.finditer(s)), default=-1)
-    hits += [(m.start(), m.group(1) + (" " + m.group(2) if m.group(2) else "")) for rx in _OPEN for m in rx.finditer(s)
-             if (m.group(2) or last > m.end()) and not _in_a_name(s, m.start(), field=False)]
+    if _AESOP.search(s): hits += [(p, "(add") for p in _rules_added(s)]
+    for rx, spaces in _OPEN:
+        last = max((m.start() for m in spaces.finditer(s)), default=-1)
+        hits += [(m.start(), m.group(1) + (" " + m.group(2) if m.group(2) else "")) for m in rx.finditer(s)
+                 if (m.group(2) or last > m.end()) and not _in_a_name(s, m.start(), field=False)]
     hits += [(m.start(), "«") for m in re.finditer("«", s)]      # `Lean.«Elab»` is Lean.Elab, and what such a name can hold is Lean's lexer's to say
     seen = {p for p, _ in hits}
     hits += [(p, "@[%s]" % a) for p, a in attrs if a not in ALLOWED_ATTRS and p not in seen]
@@ -429,6 +440,13 @@ CASES = [  # (body, expected tokens)
     ("open Nat in\nby exact Lean.Omega.foo\nopen Nat in\nby exact Mathlib.Vector.bar", []),
     ("by aesop\nexact ( -- c\n Nat.add x y)\nexact ( /- c /- d -/ -/ Nat.add x add_comm)", []),
     ("by aesop\nexact ( /- c -/ x)\n-- add the two", []),
+    # after the ninth reading: brackets in many comment lines, and a lemma of Lean's own after an `open` that meets a comment
+    ("by aesop (\n" + "-- (\n" * 30000 + "x)", []),
+    ("by aesop (\n" + " /- ( -/\n" * 30000 + "add norm f)", ["(add@1"]),
+    ("open Nat\n-- the order\nexact Lean.Omega.foo", []),
+    ("open Nat -- c\n  Lean\nnamespace -- c\n  Lean.X", ["open@1", "namespace@3"]),
+    ("namespace -- c\n  Mathlib.X", ["namespace@1"]),
+    ("namespace /- c -/ Aesop\n", ["namespace@1"]),
     ("exact s.config\n-- the config of the machine, a config\nexact { s with config := 5 }", ["config@3"]),      # over-read: a field that is called config
     ("by rw (config := { occs := .pos [1, 2] }) [h]\nby rw (config := { occs := .neg [1] }) [h]\nby simp (config := { maxSteps := 200_000 } )", []),
     # ... and what stays allowed near them

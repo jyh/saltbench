@@ -17,7 +17,7 @@ BASE = open(os.path.join(HERE, "base.md"), encoding="utf-8").read()
 OTHERS = {f: open(f, encoding="utf-8").read() for f in sorted(glob.glob(os.path.join(HERE, "prompt_*.md")) + [os.path.join(HERE, "placebo.md")] + glob.glob(os.path.join(HERE, "..", "arms", "*.md")))}
 # what the patterns hold besides the two tables, read from the patterns themselves
 WORDS = re.findall(r"[A-Za-z_]{4,}", S._OPTION.pattern.split(")(?=")[0].replace("to(?:Backtrack|ApplyRules)Config", "toBacktrackConfig|toApplyRulesConfig") + "|" + S._AESOP.pattern)
-WORDS += re.search(r"\\.\(\?:([\w|]+)\)", S._META.pattern).group(1).split("|") + S._SPACES.pattern[5:-3].split("|")
+WORDS += re.search(r"\\.\(\?:([\w|]+)\)", S._META.pattern).group(1).split("|") + S._OPEN[1][1].pattern[5:-3].split("|")
 
 
 def in_base(base): return base.count(S.rules_text()) == 1
