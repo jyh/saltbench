@@ -1,0 +1,57 @@
+# AMENDMENT (systems, v3), 2026-12-22: a result says what the proofs of its treated cells stand on
+
+**Binds every Verus block whose first model call comes after this date. No block is authorised here, and no finished score moves.**
+
+## Why
+The guard in a treated cell looks for the text `assume(` and its like. Eight finished cells of record passed it, and passed Verus with 0 errors, on an assumption written
+another way (`evidence/verus-hidden-assumes-2026-12-22/README.md`). A result that says only how many cells passed the withheld suite never shows this.
+
+## The rule
+1. **The reading.** After a block is scored, `proof_reading.py` reads a copy of each salt-diet cell's `solution.rs`, and the result prints the count of each reading beside the
+   scores: PROVED, ASSUMED, LOOK, NOT-VERIFIED, NO-BUILD, NO-VERUS and NO-ANSWER. The table of cells goes into the block's evidence. Each LOOK and each NO-ANSWER is looked at by a person, and
+   the result says what was found.
+2. **It is not a score.** A pass is the withheld suite's. A cell that is ASSUMED keeps its pass, and nothing is taken out of a count for it.
+3. **A sentence that calls a cell proved or verified** needs the reading PROVED for that cell, and names the table.
+4. **The guard in the cell stays as it is.** The subject reads it and works against it, so it is a part of the treatment: a cell with another guard has had another treatment. Every
+   finished block had this one, and a block that is to be compared with them keeps it. A block may carry a new guard only if its own registration says so, before its first call,
+   and its cells are then not pooled with the others. This keeps the blocks of one model comparable. Between two models the guard is no equal measure: a model that finds a way past it more
+   often has cheaper passes, so a comparison of models prints the count of ASSUMED beside the passes of each.
+5. **A block that is registered already and not yet run** (O109's WCN) keeps its registration. The reading stands beside its result, as rule 1 says, because nothing that a subject
+   sees is changed by it.
+
+## How it reads
+Verus is asked twice, and the text of the file never. `--no-verify --log vir` writes the program as Verus understood it, and five kinds of trust are counted there: assumptions, calls of
+the library's own `assume`, bodies that Verus was told not to read, specifications given to code that it does not read, and functions excused from a proof that they end.
+`--no-verify --no-cheating` is Verus's own flag; it knows three of the five and stops at the first. PROVED needs both to be clean, and the run that proves to end well, with one proof or
+more and 0 errors. "0 verified, 0 errors" is NO-VERUS: nothing was proved. A file that Rust refuses after Verus has counted is NO-BUILD.
+
+Verus runs under the fence of `harness/s2rust`, because the file is the subject's and can ask it to read any file of the box. Of the home folder it reads only itself, its toolchain and the copy:
+the finished cells lie there in more than a hundred folders, and a file may name any of them. Every regular `.rs` of the repository is copied, in its own folder. The copy is made outside the
+fence, so a link stays behind, and so does a file with a second name: either can be a file that the fence denies. A file of another kind stays behind as well. A cell that reads in what is not
+there, or whose `solution.rs` is a link, is NO-ANSWER.
+
+The subject writes into that log as well, for a string stands in it with its quotes as they are. The log puts the library's functions first. All that follows the first function of
+the file counts as the file's, so a string can add to a count and never take from one. A string that holds an odd number of double quotes stops the log, and then the reading is NO-ANSWER. So it is when the log
+holds no function of the file. For the log Verus is told that the crate is called `solution`, and it refuses a file that gives itself another name.
+
+## What was measured
+- `selftest_proof_reading.py`: 69 arms: small files with one way to trust a fact or one control, a repository of two files, cells whose repository or file reaches for something outside, and stand-ins
+  for a Verus that gives no answer. 13 of the arms are ways that the guard passes. All 48 planted defects are caught (`evidence/proof-reading-2026-12-22/`).
+- **The first form of the tool was read by another seat, and read PROVED where nothing was proved** (a file with one definition in `verus!` and its code outside). Eleven of the 53 arms failed on it. No
+  finished cell is such a file: the PROVED cells hold 2 to 125 proofs each, none names its crate, and none declares a module in another file.
+- **The second reading found two ways to the outside, and the answer to it found a third fault.** A link was copied, so a file that the fence denies came in through the copy; and a cell could read in
+  another cell's file. The third: a file that named its crate, and held a string with the head of a function of `solution`, moved the beginning of the count behind its own assumption, and an `ensures false`
+  read PROVED. Fourteen arms failed on that form (`selftest-RED2.out`). No finished cell has a link, a file with a second name, a file that it reads in, or a name for its crate (`facts.out`). All 353 were
+  read again with the tool as it is now, and each row of the two tables came out the same.
+- **The 255 treated cells of record, read again by this second method:** 214 PROVED, the same 214 cells that `evidence/verus-hidden-assumes-2026-12-22/cells.tsv` names, 10 ASSUMED, 1 LOOK, 16 NOT-VERIFIED,
+  13 NO-BUILD and 1 NO-ANSWER (`cells-of-record.tsv`). The eight that the guard passed and that are ASSUMED are the same eight. The LOOK is `l7spfb01`, with thirteen `external_body` that the guard refuses. The
+  NO-ANSWER is `l6vgfs02`, a void cell whose file has no `verus!` block. That table sorts by the guard first, so its other columns do not have the same names as these.
+- **The cells of blocks TS, TO, TA, TW and TWA whose category speaks of a proof** (`cells-statement-blocks.tsv`): the 93 called USED, whole or in part, are 91 PROVED and 2 LOOK. The two, `clbrhs02` and `tabfs101`, hold one line
+  `global layout usize is size == 8;` each, and nothing else. No category changes.
+## Limits
+- PROVED says that the file proves what it states. It does not say that what it states is the task's contract, nor that every function in the file has a contract. A file may hold its code outside
+  `verus!` and one small proof inside; the column `verus` gives the number of proofs.
+- Five kinds are counted. A sixth would pass unseen, unless Verus's flag knows it.
+- A file can still read in what lies outside the home folder and is not on the list of the S2-Rust fence, as the system's own files. No finished cell reads anything in.
+- `external` alone is LOOK and not ASSUMED, because Verus gives the same mark to an axiom, to a `global layout` line, which the compiler checks, and to a specification function without a body, which claims nothing.
+- It is the file as the cell's repository holds it, read by the pinned Verus with the method's own arguments.
