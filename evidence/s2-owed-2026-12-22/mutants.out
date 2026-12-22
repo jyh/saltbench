@@ -1,26 +1,61 @@
 unplanted: green
-  a file that differs passes                           caught
-  a file that is gone passes                           caught
-  a file with no row passes                            caught
-  only the top folder is looked through                caught
-  the last of two rows wins                            caught
-  no table is a crash                                  caught
-  settings.json's row is looked for by its name        caught
-  every kind of file needs a row                       caught
-  any client will do                                   caught
-  no pinned version is a match                         caught
-  no client is a crash                                 caught
-  a red step does not stop                             caught
-  a step's code is not read                            caught
-  a step that is over its time is green                caught
-  a step that is over its time runs on                 caught
-  the words of a red step are lost                     caught
-  --plan runs the steps                                caught
-  the caller's variables go on                         caught
-  the toolchain's variables are lost                   caught
-  S2-Rust's steps do not find rustup                   caught
-  a box with no client named                           caught
-  S2-Rust with no views named                          caught
-  it does not say what it does not ask                 caught
-  the receipt goes to another place                    caught
-24 of 24 caught
+  a file that differs passes                                                                 caught
+  a file that is gone passes                                                                 caught
+  a file with no row passes                                                                  caught
+  only the top folder is looked through                                                      caught
+  the last of two rows wins                                                                  caught
+  no table is a crash                                                                        caught
+  settings.json's row is looked for by its name                                              caught
+  every kind of file needs a row                                                             caught
+  a stray file of another kind passes in s2lean/ and s2rust/                                 caught
+  s2lean/HASHES.old passes as s2rust's does                                                  caught
+  other settings pass                                                                        caught
+  no settings is a crash                                                                     caught
+  the renderer is not told the config folder                                                 caught
+  the views need not be there                                                                caught
+  the run's folder need not be there                                                         caught
+  the run folder is ~/bench by default                                                       caught
+  the first line does not name the folders                                                   caught
+  another config folder by default                                                           caught
+  Ctrl-C leaves the step running                                                             caught
+  TERM leaves the step running                                                               caught
+  a lost terminal leaves the step running                                                    caught
+  any client will do                                                                         caught
+  no pinned version is a match                                                               caught
+  no client is a crash                                                                       caught
+  a red step does not stop                                                                   caught
+  a step's code is not read                                                                  caught
+  a step that is over its time is green                                                      caught
+  a step that is over its time runs on                                                       caught
+  the words of a red step are lost                                                           caught
+  --plan runs the steps                                                                      caught
+  the caller's variables go on                                                               caught
+  the toolchain's variables are lost                                                         caught
+  S2-Rust's steps do not find rustup                                                         caught
+  a box with no client named                                                                 caught
+  S2-Rust with no views named                                                                caught
+  it does not say what it does not ask                                                       caught
+  the receipt goes to another place                                                          caught
+  a step is lost: the screen's own test                                                      caught
+  a step is lost: the agent is told what the screen refuses                                  caught
+  a step is lost: ground truth on the box is refused                                         caught
+  a step is lost: the agent's settings, in its config folder                                 caught
+  a step is lost: the kit of finished bodies (the controls)                                  caught
+  a step is lost: the folders are there                                                      caught
+  a step is lost: the toolchain is the pinned one                                            caught
+  a step is lost: the agent's settings, in its config folder                                 caught
+  a step is lost: the agent is told what the checker refuses                                 caught
+  a step is lost: the settings as rendered                                                   caught
+  a step is lost: the checker's fence                                                        caught
+  a step is lost: the agent's one command                                                    caught
+  a step is lost: no finished body lies in the run's folder                                  caught
+  a step is lost: nor in the views                                                           caught
+  a step is lost: the run-shaped dry                                                         caught
+  a step is lost: the table names every file as it stands                                    caught
+  a step is lost: the client is the pinned one                                               caught
+  a step is lost: each launcher refuses a blind agent and a missing receipt                  caught
+  a step is lost: the agent's fence, by the pinned client; writes the receipt                caught
+  a step is lost: the controls' record is this checker's, stage A                            caught
+  a step is lost: the controls' record is this checker's, stage B                            caught
+  a step is lost: the controls' record is this checker's, stage C                            caught
+59 of 59 caught

@@ -79,4 +79,4 @@ if [ -n "$dups" ]; then
   exit 2
 fi
 mv "$OUT" HASHES.txt; cat HASHES.txt
-echo "next, for an S2 run: s2_owed.py s2lean|s2rust seat, here; then commit, ship, and s2_owed.py .. box on the run box" >&2
+echo "next, for an S2 run: s2_owed.py s2lean seat, or s2rust seat --views DIR, here; then commit, ship, and on the run box s2_owed.py s2lean box --client PATH, or s2rust box --client PATH --views DIR" >&2
