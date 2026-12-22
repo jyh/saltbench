@@ -200,14 +200,14 @@ DECLARED_RECONCILED = "2026-12-16"   # the two NAS names were added by ruling, n
 def tracked_paths(root=None) -> list[str]:
     """EVERY tracked path -- binaries, symlinks and gitlinks included: the path arm reads names, not contents."""
     out = _git(["ls-files", "-z"], cwd=root or _root(), raw=True)
-    return [rel for rel in out.decode("utf-8").split("\0") if rel]
+    return [rel for rel in dict.fromkeys(out.decode("utf-8").split("\0")) if rel]      # a conflicted index names a path once per stage
 
 
 def tracked_files(root=None) -> list[tuple[str, str]]:
     root = pathlib.Path(root or _root())
     out = _git(["ls-files", "-z"], cwd=root, raw=True)
     rows = []
-    for rel in out.decode("utf-8").split("\0"):
+    for rel in dict.fromkeys(out.decode("utf-8").split("\0")):
         if not rel:
             continue
         p = root / rel
