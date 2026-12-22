@@ -145,8 +145,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   #   NO:  the tag brings commits with it: the range arms below scan them, and a finding in the tag object still refuses the push.
   # A tag that does not lead to a commit (a blob, a tree) is refused: no arm here can read what it would publish.
   # A branch with an empty range is still refused.
+  # The OBJECT decides as well as the name (row 309): a tag object, a blob or a tree pushed to a ref outside refs/tags/ comes here too.
   tagbad=0
-  case "${remote_ref:-}" in
+  KIND=${remote_ref:-}
+  [ "$(git cat-file -t "$local_sha" 2>/dev/null)" = commit ] || KIND=refs/tags/not-a-commit
+  case "$KIND" in
     refs/tags/*)
       TGT=$(git rev-parse --verify --quiet "${local_sha}^{commit}" 2>/dev/null) || TGT=
       if [ -z "$TGT" ]; then
