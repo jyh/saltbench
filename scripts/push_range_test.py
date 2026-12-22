@@ -36,6 +36,7 @@ merge with each decoy, and passes refs/remotes/origin/<base_ref>.
 
 usage: python3 scripts/push_range_test.py [workflow]   (rc 0 all pass, 1 a case failed, 2 the blocks could not be found)
 """
+import hashlib
 import os, re, shutil, subprocess, sys, tempfile
 
 WF = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".github", "workflows", "scrub.yml")
@@ -231,10 +232,61 @@ def scenario(D):
 
 
 
+def digest(d):
+    """every file under d, by path and bytes"""
+    h = hashlib.sha256()
+    for root, ds, fs in os.walk(d):
+        ds.sort()
+        for f in sorted(fs):
+            q = os.path.join(root, f); h.update(os.path.relpath(q, d).encode() + b"\0")
+            with open(q, "rb") as fh:
+                h.update(fh.read())
+    return h.hexdigest()
+
+
 def main():
     # row 300 (kent's MED on row 295): the workflow names no branch (DEF comes from the event), so every case runs for both names a
     #   default branch has in this fleet; a range test written against "main" alone passed a workflow that hardcoded it.
-    rcs = [scenario(D) for D in ("main", "master")]
+    # row 318: git hands a hook GIT_DIR and GIT_INDEX_FILE, and any caller can export them; a git call here that inherits them builds these
+    #   scratch repositories inside the CALLER's. So a repository is planted under those two names, and it must not change.
+    #   The victim's own build could write there as well, so a second repository, `outer`, stands under the two names while it is built.
+    td = tempfile.mkdtemp(prefix="push-range-victim-")
+    try:
+        return planted(td)
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
+
+
+def build(d, env):
+    for a in (["init", "-q", d], ["-C", d, "-c", "user.name=v", "-c", "user.email=v@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.hooksPath=" + os.devnull,
+                                 "-c", "gc.auto=0", "-c", "maintenance.auto=false", "commit", "-q", "--allow-empty", "-m", "the victim's only commit"]):
+        subprocess.run(["git", *a], check=True, env=env, stdout=subprocess.DEVNULL)
+    return digest(d)
+
+
+def planted(td):
+    o, v = os.path.join(td, "outer"), os.path.join(td, "v")
+    outer = build(o, {k: os.environ[k] for k in ("PATH", "HOME", "TMPDIR", "SYSTEMROOT") if k in os.environ})   # nothing of the caller's but these
+    os.environ.update(GIT_DIR=os.path.join(o, ".git"), GIT_INDEX_FILE=os.path.join(o, ".git", "index"))
+    try:
+        before = build(v, {k: x for k, x in os.environ.items() if not k.startswith("GIT_")})
+    except (subprocess.CalledProcessError, OSError) as e:
+        print("FAIL: the victim could not be built under a caller's GIT_DIR:", e)
+        return 1
+    if digest(o) != outer or not os.path.isdir(os.path.join(v, ".git")):
+        print("FAIL: building the victim WROTE to the repository the caller's GIT_DIR named")
+        return 1
+    os.environ.update(GIT_DIR=os.path.join(v, ".git"), GIT_INDEX_FILE=os.path.join(v, ".git", "index"))
+    for k in [k for k in os.environ if k.startswith("GIT_")]:   # THE DROP: every case below sets the GIT_* it needs itself
+        del os.environ[k]
+    try:
+        rcs = [scenario(D) for D in ("main", "master")]
+    except subprocess.CalledProcessError as e:
+        print("FAIL: a git call of a case failed under a caller's GIT_DIR:", e); rcs = [1]
+    if digest(v) != before:
+        print("FAIL: this test WROTE to the repository the caller's GIT_DIR named (the planted victim changed)"); rcs.append(1)
+    else:
+        print("push_range_test: the repository planted in GIT_DIR and GIT_INDEX_FILE is unchanged")
     return 2 if 2 in rcs else (1 if 1 in rcs else 0)
 
 if __name__ == "__main__":
