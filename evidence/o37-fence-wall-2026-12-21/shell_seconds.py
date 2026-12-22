@@ -1,6 +1,7 @@
 """shell_seconds.py CELLS.tsv > shell-seconds.tsv: read-only, run where the finished cells are. For each `cell<TAB>root` line, over the head sessions'
 transcripts of that cell (sub-agent transcripts are not read): how many Bash calls it made, the seconds between each call and its result, summed,
-and the median seconds of the calls that do no work of their own (one ls, cat, head, tail, echo, pwd, wc, sed -n or grep, no pipe and no list).
+and the median seconds of the calls that do no work of their own (a command of ONE LINE:
+one ls, cat, head, tail, echo, pwd, wc, sed -n or grep, no pipe and no list).
 The seconds hold the command's own work and everything the client and the cell's fence add to it. Nothing of a command is printed."""
 import glob
 import json
@@ -11,7 +12,7 @@ import sys
 from datetime import datetime
 
 HOME = os.path.expanduser("~")
-QUICK = re.compile(r"^\s*(?:cd [^;&|]+(?:&&|;)\s*)?(?:ls|cat|head|tail|echo|pwd|wc|sed -n|grep)\b[^;&|]*$")
+QUICK = re.compile(r"\s*(?:cd [^;&|\n]+(?:&&|;) *)?(?:ls|cat|head|tail|echo|pwd|wc|sed -n|grep)\b[^;&|\n]*\s*\Z")
 
 
 def seconds(transcript):

@@ -1,3 +1,2 @@
-011fe22f [('cells-matrix1', [('2026-09-08T18:45:47.937Z', '2026-09-08T19:10:55.313Z')], ['2026-09-08T19:11:19Z', '-']), ('cells-specchange-2', [('2026-09-10T19:03:11.489Z', '2026-09-10T19:20:09.955Z')], ['2026-09-08T19:11:19Z', '2026-09-10T19:20:40Z'])]
-11165871 [('cells-matrix1', [('2026-09-08T18:45:52.402Z', '2026-09-08T19:03:37.018Z')], ['2026-09-08T19:04:22Z', '-']), ('cells-specchange-2', [('2026-09-10T19:03:16.489Z', '2026-09-10T19:32:22.258Z')], ['2026-09-08T19:04:22Z', '2026-09-10T19:32:48Z'])]
-ids in two roots 23 · copy holds phase 2 sessions only and the original phase 1 only: 23 · not so: 0
+ids in two roots 23 · split cleanly 23 · not 0
+seconds from the last session record of the original to its end-1: smallest 9, largest 60

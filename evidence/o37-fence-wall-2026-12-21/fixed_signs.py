@@ -10,15 +10,15 @@ are read from the cell map and left out, as the paper prints them.
 
 Three columns: as printed; minus calls x that cell's median do-nothing command (the fence's own share, an estimate); minus
 ALL time inside shell commands (a bound: it takes out the commands' own work too).
-It REFUSES to print unless its first column reproduces the published W4 sign counts and every published W ratio.
+It REFUSES to print unless its first column reproduces the published W4 sign counts and every published W ratio, mark (≥, ≤, bounds only) included.
 Limits: sub-agents' shell commands are not in SHELL.tsv; the Gemini lane is not in it; a >= mark is kept as it is when time
 is taken out."""
-import collections, importlib.util, os, re, statistics as st, subprocess, sys, tempfile
+import atexit, collections, importlib.util, os, re, shutil, statistics as st, subprocess, sys, tempfile
 
 REPO, REF, SHELL = sys.argv[1:4]
 RES = 'harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md'
 show = lambda p: subprocess.run(['git', '-C', REPO, 'show', f'{REF}:{p}'], capture_output=True, check=True).stdout.decode('utf-8')
-d = tempfile.mkdtemp(); f = os.path.join(d, 'tables_v2.py'); open(f, 'w', encoding='utf-8').write(show('harness/systems-v3/tables_v2.py'))
+d = tempfile.mkdtemp(); atexit.register(shutil.rmtree, d); f = os.path.join(d, 'tables_v2.py'); open(f, 'w', encoding='utf-8').write(show('harness/systems-v3/tables_v2.py'))
 spec = importlib.util.spec_from_file_location('tables_v2', f); v2 = importlib.util.module_from_spec(spec); sys.path.insert(0, d); spec.loader.exec_module(v2)
 
 T = show(RES); body = T.split('## Per-cell figures and their sources', 1)[1].split('\n## ', 1)[0]
@@ -77,10 +77,10 @@ def rat(title, fi, cols):
         c = [x.strip() for x in l.strip().strip('|').split('|')]
         if len(c) == len(cols) + 2 and c[0].startswith('claude-'):
             for x, t in zip(cols, c[2:]):
-                m = re.search(r'\d+\.\d+', t); r = A[0].get((c[0], fi, x), {}).get(c[1])
-                if m:
-                    n += 1; g = None if r is None else f'{r[0]:.2f}'
-                    if g != m.group(0): bad.append((c[0], c[1], fi, x, g, 'published', t))
+                r = A[0].get((c[0], fi, x), {}).get(c[1])
+                if re.search(r'\d+\.\d+', t):   # the WHOLE printed cell is compared, its mark included: '2.57', '≥ 2.57', 'bounds only (2.57)'
+                    n += 1; g = None if r is None else f'{r[1]} ({r[0]:.2f})' if r[1] == 'bounds only' else f'{r[1]} {r[0]:.2f}'.strip()
+                    if g != t: bad.append((c[0], c[1], fi, x, g, 'published', t))
                 elif r is not None: bad.append((c[0], c[1], fi, x, 'a ratio here', 'published', t))
     return n
 n = rat('## W4 ·', 'greenfield', ['none', 'statement', 'spec-change']) + rat('### W brownfield ratios', 'brownfield', ['none', 'statement'])

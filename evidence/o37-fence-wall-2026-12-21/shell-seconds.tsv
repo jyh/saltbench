@@ -105,7 +105,7 @@ cells-clb-sc-lzw-saltdiet	clbczs01	4	90	114.6	1.01
 cells-clb-sc-lzw-saltdiet	clbczs02	4	88	114.3	1.0
 cells-clb-sc-lzw-saltdiet	clbczs03	4	132	195.9	1.02
 cells-clb-sg-crc32-plain	clbgcp01	2	22	29.3	0.92
-cells-clb-sg-crc32-plain	clbgcp02	2	13	13.4	0.94
+cells-clb-sg-crc32-plain	clbgcp02	2	13	13.4	0.93
 cells-clb-sg-crc32-plain	clbgcp03	2	23	29.7	0.94
 cells-clb-sg-crc32-saltdiet	clbgcs01	2	48	59.6	0.94
 cells-clb-sg-crc32-saltdiet	clbgcs02	3	42	56.0	0.97
@@ -161,7 +161,7 @@ cells-clb-o-lzw-plain	clbozp01	2	35	49.1	0.97
 cells-clb-o-lzw-plain	clbozp02	2	59	228.2	1.0
 cells-clb-o-lzw-plain	clbozp03	2	40	58.2	1.0
 cells-clb-o-lzw-saltdiet	clbozs01	2	62	708.0	1.0
-cells-clb-o-lzw-saltdiet	clbozs02	2	74	220.6	0.99
+cells-clb-o-lzw-saltdiet	clbozs02	2	74	220.6	1.0
 cells-clb-o-lzw-saltdiet	clbozs03	2	68	864.0	1.01
 cells-clb-ss-crc32-plain	clbscp01	2	15	21.8	0.98
 cells-clb-ss-crc32-plain	clbscp02	2	20	28.2	-

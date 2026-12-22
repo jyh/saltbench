@@ -1,9 +1,18 @@
-head sessions with a Bash call 1538 of 1636
-month arm sessions calls median_s p90_s | quick calls median_s p90_s | Bash share of wall: pooled, median session, max
-2026-09 plain/other 581 18064 0.75 3.1 | 1687 0.23 1.6 | 19.9% 7.1% 78.4%
-2026-09 salt-diet 326 13730 1.36 2.5 | 1184 1.00 1.6 | 8.6% 5.7% 50.9%
-2026-10 plain/other 76 930 3.12 10.3 | 47 2.62 3.1 | 9.9% 24.0% 68.4%
-2026-10 salt-diet 6 263 1.91 3.2 | 24 1.76 1.8 | 14.2% 16.7% 22.4%
-2026-11 plain/other 236 5311 4.28 6.5 | 653 3.85 4.7 | 17.7% 23.2% 60.0%
-2026-11 salt-diet 227 9525 4.63 6.1 | 863 3.90 4.7 | 17.4% 21.6% 79.6%
-2026-12 plain/other 86 250 6.58 28.5 | 72 6.37 6.6 | 25.4% 71.1% 83.0%
+head sessions with a Bash call 1538 of 1636 · left out: cell directory gone 46 · no ctl/arm 0
+month wave arm sessions | calls median_s | quick calls median_s | Bash share of wall, pooled
+2026-09 clb lean-aeneas 13 | 797 1.72 | 33 1.69 | 28.0%
+2026-09 clb plain 327 | 5361 1.53 | 541 1.01 | 16.3%
+2026-09 clb salt-diet 311 | 12400 1.46 | 1047 1.01 | 8.3%
+2026-09 early placebo 57 | 2908 0.38 | 229 0.21 | 29.0%
+2026-09 early plain 86 | 3981 0.24 | 448 0.20 | 26.6%
+2026-09 early salt 2 | 253 0.23 | 12 0.17 | 3.6%
+2026-09 early salt-diet 71 | 5736 0.36 | 508 0.21 | 12.1%
+2026-10 clb plain 76 | 930 3.12 | 47 2.62 | 9.9%
+2026-10 clb salt-diet 6 | 263 1.91 | 24 1.76 | 14.2%
+2026-11 clb lean-aeneas 12 | 807 3.58 | 59 3.31 | 16.3%
+2026-11 clb plain 224 | 4504 4.40 | 591 3.87 | 18.0%
+2026-11 clb salt-diet 224 | 9522 4.63 | 853 3.90 | 17.4%
+2026-12 clb o90-P 12 | 83 6.37 | 13 6.31 | 9.7%
+2026-12 clb o90-RD 28 | 49 27.60 | 20 6.36 | 70.4%
+2026-12 clb o90-RR 34 | 62 27.70 | 28 6.45 | 70.5%
+2026-12 clb o90-U 9 | 52 6.40 | 9 6.20 | 43.5%
