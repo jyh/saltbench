@@ -27,13 +27,14 @@ file with a second name, because either can be a file that the fence denies. A f
 THE SUBJECT WRITES INTO THE LOG TOO: a string stands there with its quotes as they are and can imitate any text of it. The library's functions come first in the log and this
 file's behind them, so all that follows the first of this file's counts as its own, and a string can add to a count and never take from one. Verus is told
 the crate's name for the log: a file that gives itself another one is refused there, and cannot hide its functions under it and forge a first one of `solution` behind them.
+LIMIT is the time in seconds that each of the three runs of Verus may take (1500). At 170, as it was, four AES cells whose proof takes longer read NO-ANSWER.
 usage also: proof_reading.py --file F: one file that needs no other, as JSON
 """
 import concurrent.futures as cf, hashlib, json, os, re, shutil, signal, stat, subprocess, sys, tempfile
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "s2rust"))
 import check_verus as CV
 H = os.path.expanduser("~/"); VERUS = os.environ.get("VERUS", H + "verus-pin/verus-arm64-macos/verus")
-GUARD = os.environ.get("GUARD"); ENV = dict(os.environ, PATH=H + ".cargo/bin:" + os.environ["PATH"]); BASE = ("--crate-type=lib", "--rlimit", "250", "--smt-option", "smt.random_seed=0")
+GUARD = os.environ.get("GUARD"); LIMIT = int(os.environ.get("LIMIT", "1500")); ENV = dict(os.environ, PATH=H + ".cargo/bin:" + os.environ["PATH"]); BASE = ("--crate-type=lib", "--rlimit", "250", "--smt-option", "smt.random_seed=0")
 FUNCTION, MODULE = re.compile(r'\(Function\s+:name\s+\(Fun\s+:path\s+"([^"]*)"'), re.compile(r':owning_module\s+"([^"]*)"')
 KINDS = (("assumed", re.compile(r"\(>\s+(?!AssertAssumeUserDefinedTypeInvariant\s)\w+\s+:is_assume\s+true")),      # `use_type_invariant` uses what Verus has checked
          ("library", re.compile(r'"vstd!pervasive\.assume\."')),
@@ -71,10 +72,10 @@ def fence(d):
     return CV.SANDBOX, "-p", CV.render_profile(VERUS, d) + '\n(deny file-read* (subpath "%s"))\n(allow file-read* %s)\n' % (os.path.realpath(H), mine)
 
 
-def run(d, *a, timeout=170):
+def run(d, *a):
     p = subprocess.Popen((fence(d) if FENCED else ()) + (VERUS,) + a + ("solution.rs",), cwd=d, env=dict(ENV, TMPDIR=d), stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True,
                          errors="replace", start_new_session=True)
-    try: o, e = p.communicate(timeout=timeout); return p.returncode, o + e
+    try: o, e = p.communicate(timeout=LIMIT); return p.returncode, o + e
     except subprocess.TimeoutExpired:
         try: os.killpg(p.pid, signal.SIGKILL)      # the group: z3 would go on alone
         except (ProcessLookupError, PermissionError): pass
