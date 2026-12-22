@@ -17,6 +17,7 @@ FAULTS = [("the six plain verdicts are no verdicts", every(lambda l: "\tplain\t"
           ("a salt-diet verdict flipped", row("l5psra203", "FAIL\t16/17\t1", "PASS\t17/17\t0")),
           ("two verdicts swapped inside one condition", swap),
           ("every test passed and the exit code is 1", row("l5ppr01", "17/17\t0", "17/17\t1")),
+          ("a test failed and the exit code is 0", row("l5ppr03", "16/17\t1", "16/17\t0")),
           ("a cell's name misspelled", row("l5psra202", "l5psra202", "l5psra202_TYPO")),
           ("a row is missing", T.replace(line("l5fp02") + "\n", "")),
           ("a row is there twice", T.replace(line("l5fp02"), line("l5fp02") + "\n" + line("l5fp02"))),

@@ -37,8 +37,8 @@ have not changed since 2026-09-04, before the cells ran. No cell was written to.
 same: FreeList plain 1 of 3 and salt-diet 0 of 3 (`RESULT-gemini-flash-level5-2026-09-15.md`, §A2); Paxos plain 2 of 3 with
 17/17, 17/17, 16/17, and salt-diet 2 of 3 with 17/17, 17/17, 16/17 (§C1). `signs.py` checks
 the whole table, both arms, before it uses it: a verdict must agree with its own test count and exit code, a cell must stand once and in its
-own condition, and each condition must add up to its count of record. `faults.py` plants thirteen faults and each is refused
-(`faults.out`; the first cut of `signs.py` let twelve of them through, which a first reader of this page found). The first block of `signs.out` reproduces the counts of record.
+own condition, and each condition must add up to its count of record. `faults.py` plants fourteen faults and each is refused
+(`faults.out`; the first cut of `signs.py` let thirteen of them through, which readers of this page found). The first block of `signs.out` reproduces the counts of record.
 
 ## Files
 

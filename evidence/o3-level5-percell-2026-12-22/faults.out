@@ -5,6 +5,7 @@ ok   one plain verdict flipped                      rc 1  REFUSE: percell.tsv: i
 ok   a salt-diet verdict flipped                    rc 1  REFUSE: percell.tsv: it does not add up to the count of record for ('gemini-3.8-flash-high', 'Paxos', 'greenfield', 'salt-diet', 'none')
 ok   two verdicts swapped inside one condition      rc 1  REFUSE: percell.tsv: l5psra202 says FAIL with 17/17 tests and exit code 0
 ok   every test passed and the exit code is 1       rc 1  REFUSE: percell.tsv: l5ppr01 says PASS with 17/17 tests and exit code 1
+ok   a test failed and the exit code is 0           rc 1  REFUSE: percell.tsv: l5ppr03 says FAIL with 16/17 tests and exit code 0
 ok   a cell's name misspelled                       rc 1  REFUSE: percell.tsv: l5psra202_TYPO is not a cell of ('gemini-3.8-flash-high', 'Paxos', 'greenfield', 'salt-diet', 'none') that the record scored by count
 ok   a row is missing                               rc 1  REFUSE: percell.tsv: ('gemini-3.8-flash-high', 'FreeList', 'greenfield', 'plain', 'none') has no row for ['l5fp02']
 ok   a row is there twice                           rc 1  REFUSE: percell.tsv: l5fp02 stands twice
@@ -12,4 +13,4 @@ ok   a cell of no condition here                    rc 1  REFUSE: percell.tsv: l
 ok   a cell in the other arm                        rc 1  REFUSE: percell.tsv: l5fp02 is not a cell of ('gemini-3.8-flash-high', 'FreeList', 'greenfield', 'salt-diet', 'none') that the record scored by count
 ok   two columns of the header changed places       rc 1  REFUSE: percell.tsv: its columns are not cell model problem field arm extras verdict tests rc
 ok   the table holds its header only                rc 1  REFUSE: percell.tsv has no verdicts for ('gemini-3.8-flash-high', 'Paxos', 'greenfield', 'salt-diet', 'none'), which loses l5psra202
-14 of 14 as wanted
+15 of 15 as wanted
