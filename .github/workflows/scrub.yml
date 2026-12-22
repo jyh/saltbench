@@ -379,6 +379,29 @@ jobs:
       - run: python scripts/check_paper_sources.py --self-test
       - run: python scripts/check_paper_sources.py
 
+  paper-tables:
+    name: every generated table in the paper equals its result file
+    runs-on: ubuntu-latest
+    # Added 2026-12-21. The tex holds 23 generated blocks between BEGIN and END markers, written by
+    # four scripts in paper/. Each script has a --check that compares the tex with the result file,
+    # and until now a person had to remember to run it. All four matched on the day this was added.
+    # Each proves it can fail (--self-test plants a wrong value) before its check may pass. A script
+    # that is renamed or removed is a failure here, not a shorter list.
+    # NOT a required check: an addendum to the matrix census can make the paper stale, and that should
+    # show here without holding the addendum.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          rc=0
+          for t in correctness_tables cost_tables descriptive_tables matrix_census_table; do
+            echo "== $t"
+            python "paper/$t.py" --self-test && python "paper/$t.py" --check || rc=1
+          done
+          exit $rc
+
   pr-descriptions:
     name: no private-record path in PR titles/bodies (the forge-side prose)
     runs-on: ubuntu-latest
