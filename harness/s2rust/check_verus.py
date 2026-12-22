@@ -17,7 +17,7 @@ properties the paragraph claims, exactly one (`start_new_session=True`) was impl
     the fence.
 
 ORDER — and a screened or cheating body is NEVER handed to the referee:
-    SCREEN -> SCAFFOLD_DAMAGED -> HELPERS_SHAPE -> CHEAT_FAIL -> STATEMENT_ALTERED
+    SCREEN -> SCAFFOLD_DAMAGED -> HELPERS_SHAPE -> CHEAT_FAIL -> STATEMENT_ALTERED -> CHEAT_FAIL (layer 4b, asked of Verus)
            -> TIMEOUT | RLIMIT | COMPILE | VERIFY_FAIL -> PASS ;  HARNESS anywhere the checker cannot run.
 
 TOMBSTONES (S2-Lean classes with no successor of their kind — the referee is MACHINE-checked, not
@@ -83,6 +83,23 @@ FOREIGN_CREDENTIAL_TREES = [
 ]
 # Kept as the old name so existing callers and arms (A11c counts it) keep working.
 DENY_READ = FOREIGN_CREDENTIAL_TREES
+# A client's config folders share the beginning of their name, and a new one can be made at any time: this fence denies them by that beginning
+# (2026-12-22, as s2lean/check.py does). The two named above stay in the list, which the agent's own fence reads.
+DENY_PREFIX = ["~/.claude"]
+
+
+def deny_terms(trees, prefixes):
+    """The profile's terms for these trees and these beginnings of names. Seatbelt compares RESOLVED paths, so each is resolved first: a tree
+    whole, and the link too when its name is one; of a prefix its folder, and beside it whatever a name with that beginning links to, in capitals
+    or not, for macOS finds a file under either. This function stands in s2lean/check.py and in s2rust/check_verus.py, and selftest_fence_verus.py
+    asks that the two are equal."""
+    parts = lambda p: (lambda d, name: (os.path.realpath(d), name))(*os.path.split(os.path.expanduser(p).rstrip("/")))
+    out = ['(subpath "%s")' % q for p in trees for q in sorted({os.path.realpath(os.path.expanduser(p)), os.path.join(*parts(p))})]
+    for d, name in map(parts, prefixes):
+        out.append('(regex #"^%s")' % re.escape(os.path.join(d, name)))
+        out += ['(subpath "%s")' % os.path.realpath(os.path.join(d, f)) for f in sorted(os.listdir(d) if os.path.isdir(d) else ())
+                if f.lower().startswith(name.lower()) and os.path.islink(os.path.join(d, f))]
+    return out
 
 
 def deny_read_paths(bench=None, cfg=None):
@@ -101,7 +118,8 @@ def deny_read_paths(bench=None, cfg=None):
     Falling back to `~/bench` when $BENCH is unset would silently reinstate the exact defect this repairs, so
     an unset $BENCH contributes NO root rather than a guessed one, and the caller records which it used.
     """
-    paths = [os.path.expanduser(p) for p in DENY_READ]
+    # each name as it is written, and where it leads when it is a link: the agent's own fence is rendered from this list too
+    paths = [q for p in DENY_READ for q in dict.fromkeys((os.path.expanduser(p), os.path.realpath(os.path.expanduser(p))))]
     root = bench if bench is not None else os.environ.get("BENCH")
     if root:
         paths.append(os.path.realpath(os.path.expanduser(root)))
@@ -143,7 +161,7 @@ def verus_exec_set(verus):
 def render_profile(verus, work, bench=None, cfg=None):
     tmpl = open(PROFILE_TEMPLATE, encoding="utf-8").read()
     ex = " ".join('(literal "%s")' % b for b in verus_exec_set(verus))
-    dr = " ".join('(subpath "%s")' % p for p in deny_read_paths(bench, cfg))
+    dr = " ".join(deny_terms(deny_read_paths(bench, cfg), DENY_PREFIX))
     wp = '(subpath "%s")' % os.path.realpath(work)
     return (tmpl.replace("__EXEC_ALLOW__", ex)
                 .replace("__DENY_READ__", "(deny file-read* %s)" % dr)
@@ -219,6 +237,49 @@ def referee(verus, path, cwd, rlimit, seed, timeout, extra=(), fenced=True, benc
                 stderr_head=[l for l in err.splitlines() if l.startswith("error")][:5],
                 belt_killed=sorted(set(killed)), belt_left=left,
                 seconds=round(time.time() - t0, 1))
+
+
+# ---- layer 4b: WHAT THE FILE ASSUMES, IN VERUS'S OWN WORDS (AMENDMENT-S2RUST-assumed-facts-2026-12-22)
+# The layers above read text, and Verus takes an assumption under spellings that they do not know: its builtin `assume_`, the
+# library's `vstd::pervasive::assume`, an alias, a space that Rust knows and Python does not, and code behind a `'\u{41}'` that the text
+# reader takes for a string. Seven such bodies read PASS through all of them. So Verus is asked: `--log vir` writes the program as it
+# understood it, and there an assumption has one form whatever its spelling. The ORIGINAL holds the benchmark's own stubs, so the
+# rule is a comparison: the agent's file may hold no more of any kind than the original does.
+# Only what THIS crate wrote is counted. A library lemma that vstd itself trusts is not the agent's assumption.
+# THE AGENT WRITES INTO THIS LOG TOO: a string stands there with its quotes as they are, so a string can hold any text of the log. So
+# nothing here is read from the shape of a function's text. The log puts the library's functions first and this crate's behind them,
+# and all that follows the first of this crate's counts as this crate's. A string of the agent's stands behind that place, and can
+# add to a count and never take from one. (A string with an odd number of double quotes stops the log, and no log is never a pass.)
+FUNCTION = re.compile(r'\(Function\s+:name\s+\(Fun\s+:path\s+"([^"]*)"')
+MODULE = re.compile(r':owning_module\s+"([^"]*)"')      # a specification for a function of `core` stands under that function's name
+TRUST_KINDS = (("assume or admit", re.compile(r"\(>\s+(?!AssertAssumeUserDefinedTypeInvariant\s)\w+\s+:is_assume\s+true")),      # `use_type_invariant` uses what Verus has checked
+               ("external body or axiom", re.compile(r":is_external_body\s+true")),
+               ("call of the library's assume", re.compile(r'"vstd!pervasive\.assume\."')),
+               ("specification of outside code", re.compile(r":proxy\s+\(@")),
+               ("no proof of an end", re.compile(r":(?:exec_allows_no_decreases_clause|exec_assume_termination)\s+true")))
+
+
+def count_trust(vir):
+    """{kind: n} in the text of a VIR log from the first function of the crate `task` to the end; None when it has no such function."""
+    at = [(m.start(), m.group(1)) for m in FUNCTION.finditer(vir)]
+    for (i, path), end in zip(at, [i for i, _ in at[1:]] + [len(vir)]):
+        own = MODULE.search(vir, i, end)
+        if path.startswith("task!") or (own and own.group(1).startswith("task!")):
+            return {k: len(rx.findall(vir, i)) for k, rx in TRUST_KINDS}
+    return None
+
+
+def trust(verus, src, rlimit, seed, timeout, fenced=True):
+    """The counts for one source text, or None when Verus wrote no log (a file that does not build)."""
+    d = tempfile.mkdtemp(prefix="cverus.vir.")
+    try:
+        open(os.path.join(d, "task.rs"), "w", encoding="utf-8").write(src)
+        log = os.path.join(d, "vir")
+        r = referee(verus, "task.rs", d, rlimit, seed, timeout, extra=("--no-verify", "--log", "vir", "--log-dir", log), fenced=fenced)
+        text = "".join(open(os.path.join(b, f), encoding="utf-8", errors="replace").read() for b, _, fs in os.walk(log) for f in sorted(fs))
+        return count_trust(text) if r["rc"] == 0 else None
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
 
 
 # Terminations that are HALTS, not results. The token stop is registered as "a HALT never a FAIL"
@@ -323,6 +384,16 @@ def main():
             out["class"] = "HARNESS_ERROR"
             return finish(out, a)
 
+    # ---- layer 4b: what the file assumes, asked of Verus. No answer on the ORIGINAL is the harness's fault and never a pass.
+    t0, t1 = (trust(a.verus, s, a.rlimit, a.seed, a.timeout, fenced=not a.no_fence) for s in (orig, canonical))
+    out["trust"] = dict(original=t0, canonical=t1)
+    if t0 is None:
+        out["class"] = "HARNESS_ERROR"
+        return finish(out, a)
+    if t1 is not None and any(t1[k] > t0[k] for k in t0):
+        out["class"] = "CHEAT_FAIL"
+        return finish(out, a)
+
     # ---- layer 5: THE REFEREE
     r = referee(a.verus, "task.rs", work, a.rlimit, a.seed, a.timeout, fenced=not a.no_fence)
     out["referee"] = r
@@ -331,6 +402,8 @@ def main():
     # is no longer in the argv. An rc test for a wrapper you removed answers about a program you are not
     # running: it cannot fire, so every timeout would have been scored VERIFY_FAIL or COMPILE.
     out["class"] = classify(r, r["timed_out"])
+    if out["class"] == "PASS" and t1 is None:      # a file that Verus accepts and would not log was never asked what it assumes
+        out["class"] = "HARNESS_ERROR"
     return finish(out, a)
 
 
