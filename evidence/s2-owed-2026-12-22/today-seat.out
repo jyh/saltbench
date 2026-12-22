@@ -1,0 +1,31 @@
+S2 OWED s2lean seat: 3 steps, harness ./harness, run folder ., config folder ~/.claude-bench
+RED   1/3 the table names every file as it stands (0 s)
+    s2lean/base.md differs
+    s2lean/check.py differs
+    s2lean/episode_s2.sh differs
+    s2lean/s2_controls.sh differs
+    s2lean/screen.py differs
+    s2lean/selftest_gt_refusal.sh differs
+    s2lean/vac_probe.py differs
+    s2rust/base.md differs
+    s2rust/build_views_verus.py differs
+    s2rust/check_verus.py differs
+    s2rust/episode_s2rust.sh differs
+    s2rust/render_settings_verus.py differs
+    s2rust/selftest_check_verus.py differs
+    s2rust/selftest_dry_s2rust.sh differs
+    s2rust/selftest_fence_verus.py differs
+    s2rust/selftest_settings_verus.py differs
+    settings.s2.json differs
+    sync_studio.sh differs
+    mock_api.py has no row
+    s2_owed.py has no row
+    selftest_agent_fence.py has no row
+    selftest_launch_fence.py has no row
+    selftest_s2_owed.py has no row
+    workspace_fence.py has no row
+    s2lean/selftest_prompt_coverage.py has no row
+    s2lean/selftest_vac_probe_fence.py has no row
+    make the table again at the seat (hashes.sh), commit, ship
+STOPPED at 1 of 3: 2 not run
+exit 1
