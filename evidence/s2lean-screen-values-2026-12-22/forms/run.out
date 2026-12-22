@@ -1,0 +1,48 @@
+Lean (version 4.27.0, arm64-apple-darwin24.6.0, commit db93fe1608548721853390a10cd40580fe7d22ae, Release)
+r01_linarith_discharger_option       rc 1 RAN 0  r01_linarith_discharger_option.lean:2:57: error: unexpected token '('; expected command
+r02_linarith_discharger_no_names     rc 1 RAN 0  r02_linarith_discharger_no_names.lean:3:57: error: unexpected token '('; expected command
+r03_nlinarith_discharger             rc 1 RAN 0  r03_nlinarith_discharger.lean:2:58: error: unexpected token '('; expected command
+r04_lint_only                        rc 1 RAN 0  r04_lint_only.lean:4:11: error: not a linter: myl
+r05_test                             rc 0 RAN 100  
+r06_reduce                           rc 0 RAN 0  
+r07_register_option                  rc 0 RAN 0  
+r08_decide_kernel_value              rc 0 RAN 1  
+r09_omega_value                      rc 0 RAN 1  
+r10_rw_value                         rc 0 RAN 1  
+r11_apply_config                     rc 0 RAN 1  
+r12_bv_check                         rc 1 RAN 0  r12_bv_check.lean:2:43: error: cannot compute parent directory of `r12_bv_check.lean`
+r13_exact_question_value             rc 1 RAN 1  r13_exact_question_value.lean:3:37: error: `exact?` could not close the goal.
+r14_dotted_option                    rc 0 RAN 1  
+r15_comment_before_option            rc 0 RAN 1  
+r16_declare_simp_like                rc 1 RAN 0  r16_declare_simp_like.lean:2:59: error: unexpected token 'fun'; expected command
+r17_bv_decide                        rc 0 RAN 0  't' depends on axioms: [propext, Classical.choice, Quot.sound]
+r18_trailing_plain_controls          rc 0 RAN 0  
+r20_bool_after_a_point               rc 0 RAN 1  
+r21_bool_after_a_point_in_config     rc 0 RAN 1  
+r22_nat_after_a_point_in_config      rc 0 RAN 1  
+r23_number_by_an_instance            rc 0 RAN 1  
+r24_number_by_an_instance_option     rc 0 RAN 1  
+r25_true_in_a_namespace              rc 0 RAN 1  
+r26_local_notation_free_let          rc 0 RAN 0  
+r27_occurrences_after_a_point        rc 0 RAN 1  
+r28_plus_option_true_shadowed        rc 0 RAN 0  
+r29_list_literal_instance            rc 0 RAN 0  
+r30_transparency_after_a_point       rc 0 RAN 0  
+r31_natcast_instance                 rc 0 RAN 0  
+r32_coercion                         rc 1 RAN 0  r32_coercion.lean:5:66: error(lean.unknownIdentifier): Unknown constant `Nat.b`
+r33_instance_by_abbrev               rc 0 RAN 1  
+r34_namespace_nat                    rc 0 RAN 1  
+r35_write_by_a_plain_number          rc 1 RAN 0  r35_write_by_a_plain_number.lean:7:36: error: `simp` failed: maximum number of steps exceeded
+r40_plus_blank_native                rc 1 RAN 0  r40_plus_blank_native.lean:3:36: error: expected no space before
+r41_plus_comment_native              rc 1 RAN 0  r41_plus_comment_native.lean:3:42: error: expected no space before
+r42_plus_native                      rc 0 RAN 1  
+r43_native_value                     rc 0 RAN 1  
+r44_linarith_disch_dotted            rc 1 RAN 0  r44_linarith_disch_dotted.lean:3:58: error: Field `discharger` of structure `Mathlib.Tactic.Linarith.LinarithConfig` is not a structure
+r45_comment_then_discharger          rc 1 RAN 0  r45_comment_then_discharger.lean:3:57: error: unexpected token '('; expected command
+r46_option_no_bracket_let            rc 1 RAN 0  r46_option_no_bracket_let.lean:3:41: error: unexpected identifier; expected command
+r47_reduceBool                       rc 1 RAN 0  r47_reduceBool.lean:3:55: error: Application type mismatch: The argument
+r48_exact_reduceBool                 rc 0 RAN 2  
+r49_aesop_simp_config                rc 0 RAN 1  
+r50_algebraize                       rc 0 RAN 1  
+r51_grind_value                      rc 0 RAN 1  
+r52_simp_discharger_config           rc 0 RAN 0  
