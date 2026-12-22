@@ -4,12 +4,13 @@
 Per problem, the NUMBER of cells of class PASS in plain-bare and in salt-diet-bare, then a sign test on the
 per-problem difference, for reading A (all 43 cells) and reading B (the 40 without the three smoke cells: section 2).
 The class is section 3's: a cell whose ctl kind is CAP-COST or FAILED-BOOTS has that class, whatever its suite said.
-A problem with equal counts is left out of the test. Input: the verdicts table beside this file. No model call.
+A problem with equal counts is left out of the test. The line `+capped passes` is counts only: section 4 allows no second analysis,
+so it carries no test. Input: the verdicts table beside this file; a table that is not the 43 cells of record is refused. No model call.
 
 usage: posthoc_registered_count.py              print the block
        posthoc_registered_count.py --check F    exit 0 only if file F holds exactly the block printed now
 """
-import csv, math, os, sys
+import collections, csv, math, os, sys
 from fractions import Fraction
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -23,7 +24,12 @@ def load():
     rows = [r for r in csv.DictReader(open(TSV), delimiter="\t") if r["arm"]]
     for r in rows:
         r["reg"] = {"CAP-COST": "CAP-COST", "FAILED-BOOTS": "FAILED-BOOT"}.get(r["kind"], r["class"])
-    assert {r["task"] for r in rows} == set(PROBLEMS) and {r["arm"] for r in rows} == set(ARMS)
+    seen = lambda k: collections.Counter(r[k] for r in rows)
+    want = {"root": {"matrix-root": 37, "top-up": 3, SMOKE: 3}, "extras": {"none": 37, "statement": 6}, "class": {"PASS": 38, "FAIL": 5},
+            "kind": {"LANDED": 36, "CAP-COST": 3, "FAILED-BOOTS": 4}}
+    bad = [k for k, w in want.items() if seen(k) != w] + [k for k, w in (("task", PROBLEMS), ("arm", ARMS)) if set(seen(k)) != set(w)]
+    if bad:
+        sys.exit("REFUSED: %s is not the table of the 43 cells: %s" % (os.path.basename(TSV), ", ".join("%s %s" % (k, dict(seen(k))) for k in bad)))
     return rows
 
 
@@ -35,14 +41,17 @@ def count(rows, want):
     return {(p, a): sum(1 for r in rows if r["task"] == p and r["arm"] == a and want(r)) for p in PROBLEMS for a in ARMS}
 
 
+def cells(c):
+    return "".join("%-10s" % ("%d / %d" % (c[p, "plain"], c[p, "salt-diet"])) for p in PROBLEMS)
+
+
 def line(name, c):
     d = [c[p, "plain"] - c[p, "salt-diet"] for p in PROBLEMS]
     up, down = sum(x > 0 for x in d), sum(x < 0 for x in d)
     n = up + down
     one = tail(up, n) if n else Fraction(1)
     two = min(Fraction(1), 2 * tail(max(up, down), n)) if n else Fraction(1)
-    cells = "".join("%-10s" % ("%d / %d" % (c[p, "plain"], c[p, "salt-diet"])) for p in PROBLEMS)
-    return "%-18s%s%d plain, %d salt-diet   %.4f     %.4f" % (name, cells, up, down, one, two)
+    return "%-18s%s%d plain, %d salt-diet   %.4f     %.4f" % (name, cells(c), up, down, one, two)
 
 
 def block():
@@ -56,8 +65,8 @@ def block():
         landed = count(rs, lambda r: r["reg"] in ("PASS", "FAIL"))
         out.append("READING %s: %d cells, %d of them on the bare arms" % (name, len(everyone), len(rs)))
         out.append(line("  REGISTERED", count(rs, lambda r: r["reg"] == "PASS")))
-        out.append(line("  +capped passes", count(rs, lambda r: r["reg"] == "PASS" or (r["reg"] == "CAP-COST" and r["class"] == "PASS"))))
-        out.append("%-18s%s" % ("  landed cells", "".join("%-10s" % ("%d / %d" % (landed[p, "plain"], landed[p, "salt-diet"])) for p in PROBLEMS)))
+        out.append("%-18s%s" % ("  +capped passes", cells(count(rs, lambda r: r["reg"] == "PASS" or (r["reg"] == "CAP-COST" and r["class"] == "PASS")))))
+        out.append("%-18s%s" % ("  landed cells", cells(landed)))
         for k in ("CAP-COST", "FAILED-BOOT"):
             t = {a: sum(1 for r in rs if r["arm"] == a and r["reg"] == k) for a in ARMS}
             out.append("  %-16splain %d, salt-diet %d" % (k, t["plain"], t["salt-diet"]))

@@ -80,13 +80,13 @@ PASS cells, plain / salt-diet, bare arms       from RESULT-posthoc-correctness-v
                   Crc32     FreeList  LRU       LZW       Paxos     ahead on               one-sided  two-sided
 READING A: 43 cells, 37 of them on the bare arms
   REGISTERED      3 / 3     4 / 0     4 / 3     3 / 3     4 / 2     3 plain, 0 salt-diet   0.1250     0.2500
-  +capped passes  3 / 3     4 / 2     4 / 3     3 / 3     4 / 3     3 plain, 0 salt-diet   0.1250     0.2500
+  +capped passes  3 / 3     4 / 2     4 / 3     3 / 3     4 / 3
   landed cells    3 / 3     4 / 1     4 / 3     3 / 3     4 / 2
   CAP-COST        plain 0, salt-diet 3
   FAILED-BOOT     plain 1, salt-diet 3
 READING B: 40 cells, 34 of them on the bare arms
   REGISTERED      3 / 3     3 / 0     3 / 3     3 / 3     3 / 2     2 plain, 0 salt-diet   0.2500     0.5000
-  +capped passes  3 / 3     3 / 2     3 / 3     3 / 3     3 / 3     1 plain, 0 salt-diet   0.5000     1.0000
+  +capped passes  3 / 3     3 / 2     3 / 3     3 / 3     3 / 3
   landed cells    3 / 3     3 / 1     3 / 3     3 / 3     3 / 2
   CAP-COST        plain 0, salt-diet 3
   FAILED-BOOT     plain 1, salt-diet 3
@@ -107,7 +107,8 @@ READING B: 40 cells, 34 of them on the bare arms
    counted as a pass. Summed over the problems, `plain` is ahead by 7 passes under A: 3 are the smoke cells, 3 are the capped cells, and
    1 is the one failed cell (`f33c7e65`, FreeList, 6 of 7 tests). Under B it is ahead by 4: the 3 capped cells and that same failure.
 4. **The second line, `+capped passes`, is a companion and not the answer.** It counts a capped cell when its suite passes, and all
-   three do. Section 3 of the pre-specification gives such a cell the class CAP-COST, which is not PASS.
+   three do. Section 3 of the pre-specification gives such a cell the class CAP-COST, which is not PASS, and section 4 allows no second
+   analysis. So the line is counts only and carries no test.
 
 **Four sentences above are false as they stand.**
 
