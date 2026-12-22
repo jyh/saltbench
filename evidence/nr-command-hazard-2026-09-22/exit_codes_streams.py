@@ -16,7 +16,7 @@ def cmdof(p):
     for q in ("': '", "\": \""):
         j = p[i:].find(q)
         if j >= 0:
-            s = p[i:][j + len(q):]; k = s.find(q[1]); return s[:k] if k >= 0 else s
+            s = p[i:][j + len(q):]; k = s.find(q[0]); return s[:k] if k >= 0 else s
     return ""
 R = collections.Counter(); nst = 0
 for root in sorted(glob.glob(sys.argv[1])):

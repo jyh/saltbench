@@ -32,7 +32,8 @@ says that each command's output carried a marked phrase or was empty, not that e
 6's result (its note 2) left open whether its pattern, 10 of 18 plain cells and no salt-diet cell, was behaviour or an artefact of the meter. In those ten cells 204 of the
 207 marks are the cache line alone, and 15 more commands printed nothing (`unproven-cells.txt`): it is the line that makes the pattern.
 Level 5's result (section 6, item 5) prints the same quantity and calls it no pass rate. By the client's own codes, over the cells of record, 2,908 of plain's 3,218
-command results ended with code 0, and 10,826 of salt-diet's 15,255.
+command results ended with code 0, and 10,826 of salt-diet's 15,255: the results that state a code or carry the cache line (12 and 69 of them carry the
+line and state no code). A result with neither is in no count.
 
 ### The blocks this page had not read, over the matrix cells of record
 Six Gemini blocks carry both arms, not three: levels 6, 7 and 8 do as well. The same script, unchanged, gives for `git`:

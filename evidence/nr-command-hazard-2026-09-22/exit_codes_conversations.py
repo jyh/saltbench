@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """exit_codes_conversations.py: in the client's own conversation records of the 272 matrix cells of record, every command result that carries the xcrun cache line,
 by the tool the line names and the exit code the SAME record states. Main and sub-agent conversations. Read-only.
-Beside it, every command result that states an exit code, by arm, whether or not it carries the line."""
+Beside it, by arm, every command result that states an exit code or carries the line. A result with neither is in no count."""
 import collections, glob, importlib.util, json, os, re
 from concurrent.futures import ProcessPoolExecutor
 D = os.path.dirname(os.path.abspath(__file__))
