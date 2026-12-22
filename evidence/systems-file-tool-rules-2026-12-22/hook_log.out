@@ -1,0 +1,13 @@
+cells-matrix1 cells 37 · in the log 33 · not in it 59c93bbe 7fa6c322 823de693 879326db · lines of another shape 0
+    996  ALLOW Edit
+      7  ALLOW Grep
+    251  ALLOW Read
+    391  ALLOW Write
+      3  BLOCK FENCE-HARNESS-PATH
+      3  BLOCK FENCE-OUTSIDE
+cells-n3-topup cells 3 · in the log 3 · not in it none · lines of another shape 0
+     61  ALLOW Edit
+      1  ALLOW Grep
+     27  ALLOW Read
+     24  ALLOW Write
+      2  BLOCK FENCE-OUTSIDE
