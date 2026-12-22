@@ -237,7 +237,7 @@ ZF argon gf	Paxos	cells-zf-paxos-argon-salt-gf-bare-r3	zfapgns301	274ba6b03a9a8d
 ZF flash gf	Paxos	cells-zf-paxos-flash-salt-gf-bare-r3	zffpgns301	0d34a617e57fde0e	55 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 ZF argon gf	Crc32	cells-zf-crc32-argon-salt-gf-stmt-r1	zfacgss101	dc55b8e29167c5cb	16 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 ZF flash gf	Crc32	cells-zf-crc32-flash-salt-gf-stmt-r1	zffcgss101	99184a1e870b5a6f	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
-ZF flash gf	Crc32	cells-zf-crc32-flash-salt-gf-stmt-r2	zffcgss201	168959c40ba83c66	no result rc=TIMEOUT	-	-	-	-	-	-	0	NO-ANSWER
+ZF flash gf	Crc32	cells-zf-crc32-flash-salt-gf-stmt-r2	zffcgss201	168959c40ba83c66	312 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 ZF argon gf	Crc32	cells-zf-crc32-argon-salt-gf-stmt-r2	zfacgss201	e8243822b764aa64	26 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 ZF argon gf	Crc32	cells-zf-crc32-argon-salt-gf-stmt-r3	zfacgss301	decb21837fffe942	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 ZF flash gf	Crc32	cells-zf-crc32-flash-salt-gf-stmt-r3	zffcgss301	9ba6b7b57fe2711b	23 verified, 0 errors	0	0	0	0	0	clean	0	PROVED

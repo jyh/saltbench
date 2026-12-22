@@ -474,7 +474,7 @@ Crc32	-	none	cells-zf-crc32-flash-salt-gf-bare-r1	zffcgns101	ad9feaf026e22aa0	13
 Crc32	-	none	cells-zf-crc32-flash-salt-gf-bare-r2	zffcgns201	a3b902a2afec9772	12 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 Crc32	-	none	cells-zf-crc32-flash-salt-gf-bare-r3	zffcgns301	1d59710cf4710dfb	7 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r1	zffcgss101	99184a1e870b5a6f	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
-Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r2	zffcgss201	168959c40ba83c66	no result rc=TIMEOUT	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r2	zffcgss201	168959c40ba83c66	312 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r3	zffcgss301	9ba6b7b57fe2711b	23 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 FreeList	-	none	cells-zf-freelist-argon-salt-bf-bare-r1	zfafbns101	836952bc402d2ad3	66 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
 FreeList	-	none	cells-zf-freelist-argon-salt-bf-bare-r2	zfafbns201	48bba3690503ef1a	42 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
