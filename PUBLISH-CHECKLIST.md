@@ -1422,6 +1422,10 @@ Written by `paper` 2026-09-09 15:2x, after bench's pass completed at 15:17 and b
 its choices were wrong.** It is corrected here rather than edited away, because the reason it was
 wrong is worth more than the correction.
 
+> ⛔ **CORRECTED 2026-12-22: item (a) below is wrong, and it carried the error into the paper.** A pass COUNT is what section 4 of the
+> pre-specification registered; a comparison of pass rates is what it does not name. The count, under both readings, is in the addendum of
+> `harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md`.
+
 **(a) IT FRAMED THE COLUMN AS A PASS COUNT.** Section 3 above writes the flipped abstract sentence as
 *"reports \<PASS\> of \<SCORABLE\> passing the withheld suites"*. ⛔ **A pass count is not the
 registered reading and cannot be the headline.** The reading is that **four of five problems tie at

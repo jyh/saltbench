@@ -108,7 +108,7 @@ verdict, and that was registered in ADDENDUM 2 before any of them fired.
 **BUDGET STOPS ARE ARM-CORRELATED.** In the pilot all three CAP-COST cells were `salt-diet` and none
 were `plain`; the correctness column scored **18 plain against 12 salt**. The dropped salt cells are the
 ones that ran long enough to hit the cap — **the hard ones** — so **the treatment arm's pass rate is
-biased UP by construction.**
+biased UP by construction.** [2026-12-22: on the pilot's own bare cells it was not: all three capped cells pass when their suites are run; see the addendum of `RESULT-posthoc-correctness-2026-09-09.md`]
 
 ## §7 · ⭐⭐ THE REGISTERED CAP PREDICTION FAILED IN THE OPEN, ON THE FULL n IT DECLARED
 `§3` registered `C1_USD = 37.21` and, against the pilot's own tracked medians, declared **FreeList's
