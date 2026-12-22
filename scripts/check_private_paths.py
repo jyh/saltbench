@@ -810,6 +810,8 @@ def _self_test_inner() -> int:
     message must PASS. The fixtures are the three real instances that were
     measured in this repository after the ruling — not invented shapes."""
     failures = []
+    # The checkout's own accepted lists, as they stand before the first arm. Arm 16 reads them again at the end.
+    own16 = {v: _file_mark(globals()[v]) for v in ("BASELINE", "HIST_BASELINE", "MSG_BASELINE")}
 
     # 1. THE EMPTY SET, FIRST. A scan with nothing in it must not read as clean.
     if scan([]) != []:
@@ -1505,18 +1507,15 @@ def _self_test_inner() -> int:
         #   ⇒ Baseline the scratch repo's own findings, then the same call takes the OK path.
         os.chdir(r5)
         try:
-            hb = HIST_BASELINE
-            saved = open(hb).read() if os.path.exists(hb) else None
+            saved = HIST_BASELINE
+            globals()["HIST_BASELINE"] = os.path.join(tmp5, "history-list.tsv")     # never the checkout's own (arm 16)
             buf2 = io.StringIO()
             with contextlib.redirect_stdout(buf2):
                 history_mode(True)          # write the scratch repo's baseline
                 history_mode(False)         # now clean -> the OK path
             out6 = buf2.getvalue()
         finally:
-            if saved is None:
-                if os.path.exists(hb): os.remove(hb)
-            else:
-                open(hb, "w").write(saved)
+            globals()["HIST_BASELINE"] = saved
             os.chdir(here5)
         if "OK" not in out6 or f"{real5} commits WALKED" not in out6:
             failures.append("--history's OK line must report the COMMITS WALKED too "
@@ -1741,6 +1740,12 @@ def _self_test_inner() -> int:
         shutil.rmtree(tmp15, ignore_errors=True)
 
     mem_receipt = _history_memory_arm(failures)
+
+    # 16. THE SELF-TEST WRITES NOTHING IN ITS OWN CHECKOUT (row 309). The --history arm wrote the tracked history list and put it back:
+    #     two runs at once in one checkout read each other's half (5 of 6 failed), and a run killed between the two left the list changed.
+    for var, mark in own16.items():
+        if _file_mark(globals()[var]) != mark:
+            failures.append(f"the self-test must not write the checkout's own {os.path.basename(globals()[var])}")
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
     if failures:
@@ -1753,6 +1758,15 @@ def _self_test_inner() -> int:
           f"real scratch repo — trichotomy, published-ref precedence in BOTH "
           f"directions, local-only disclosure; every FAIL path NAMES findings; {mem_receipt})")
     return 0
+
+
+def _file_mark(path: str):
+    """What a write changes even when the bytes are put back: the time, the inode, the size. None: no such file."""
+    try:
+        st = os.stat(path)
+    except FileNotFoundError:
+        return None
+    return st.st_mtime_ns, st.st_ino, st.st_size
 
 
 def _peak_rss_bytes(ru_maxrss: int) -> int:

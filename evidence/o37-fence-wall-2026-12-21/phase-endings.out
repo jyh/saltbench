@@ -1,0 +1,4 @@
+end files 2285
+[('LANDED', 2035), ('CAP-COST', 89), ('POKED-OUT', 59), ('PERSIST-INDETERMINATE', 35), ('ARM-NOT-RECEIVED', 16), ('CLIENT-ERROR', 12), ('NO-LANDING', 6), ('FAILED-BOOTS', 5), ('DONE', 5), ('LAUNCH-REFUSED', 5), ('NO-SUBJECT-RAN', 5), ('EXIT-FORCED', 4), ('PERSIST-FAILED', 4), ('DIALOG', 3)]
+wall ends 0
+budgets (W1,W2): [(('144000', '72000'), 1947), (('3600', '3600'), 32), (('1800', '1800'), 26), (('28800', '28800'), 7), (('18000', '18000'), 2)]
