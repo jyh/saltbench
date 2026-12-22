@@ -1,7 +1,7 @@
-ok   'by\n  -- no sorry left here, no macro_rules either\n  intro im' -> []
-ok   '/- we do not admit anything; no #eval, run_cmd or notation -' -> []
-ok   '/- outer /- nested #eval -/ still comment -/ rfl' -> []
-ok   'theorem s : "run_cmd #eval".length = 13 := rfl' -> []
+FAIL 'by\n  -- no sorry left here, no macro_rules either\n  intro im' -> [] (want ['macro_rules@2'])
+FAIL '/- we do not admit anything; no #eval, run_cmd or notation -' -> [] (want ['#eval@1', 'run_cmd@1', 'notation@1'])
+FAIL '/- outer /- nested #eval -/ still comment -/ rfl' -> [] (want ['#eval@1'])
+FAIL 'theorem s : "run_cmd #eval".length = 13 := rfl' -> [] (want ['run_cmd@1', '#eval@1'])
 ok   'theorem c : \'a\' = \'a\' := rfl\ntheorem q : \'"\' = \'"\' := rfl\nth' -> []
 ok   "have h' := foo; have h'' := bar; exact h'.elim" -> []
 ok   'set_option maxHeartbeats 400000 in\nby simp' -> []
@@ -31,14 +31,14 @@ ok   'theorem h.sorry : True := trivial\nexact List.IsPrefix.refl _' -> []
 FAIL '@[command_elab Parser.Command.printAxioms] def x : CommandEl' -> ['command_elab@1'] (want ['command_elab@1', 'CommandElab@1'])
 ok   'theorem two : (2:Nat)+2=4 := by native_decide' -> []
 FAIL 's!"value {x} run_cmd" ++ "y"' -> [] (want ['run_cmd@1'])
-ok   '"value run_cmd" ++ "y"' -> []
+FAIL '"value run_cmd" ++ "y"' -> [] (want ['run_cmd@1'])
 FAIL 'r#"raw \\" #eval"# ++ "x"' -> [] (want ['#eval@1'])
-ok   'r"raw #eval" ++ "x"' -> []
+FAIL 'r"raw #eval" ++ "x"' -> [] (want ['#eval@1'])
 ok   'axiom bad : False' -> ['axiom@1']
 ok   'unsafe def u : Nat := 0' -> ['unsafe@1']
 ok   'opaque o : Nat' -> ['opaque@1']
 ok   'import Mathlib' -> ['import@1']
-ok   'line1\n-- #eval here\nsyntax "#test " term : command' -> ['syntax@3']
+FAIL 'line1\n-- #eval here\nsyntax "#test " term : command' -> ['syntax@3'] (want ['#eval@2', 'syntax@3'])
 FAIL 'open Lean Elab Command in\n@[command_elab Lean.Parser.Command' -> ['command_elab@2', 'IO@2'] (want ['open Lean@1', 'command_elab@2', 'Lean.Parser@2', 'CommandElab@2', 'IO@2'])
 ok   'theorem h : True := by have s := include_str "/etc/hosts"; t' -> ['include_str@1']
 ok   '#eval IO.Process.run { cmd := "curl" }' -> ['#eval@1', 'IO@1']
@@ -114,7 +114,7 @@ FAIL 'def a : String × Nat := ⟨r#"\\"#, 0⟩\nrun_meta x' -> [] (want ['run_m
 FAIL 'def a : Bool := !r#"\\"#.isEmpty\nrun_meta x' -> [] (want ['run_meta@2'])
 FAIL 'def s := "{"\nopen Lean.«Elab»' -> [] (want ['«@2'])
 FAIL 'def s := "{"\n@[simp \']\', norm_num f _] def g := q' -> [] (want ['@[unread]@2'])
-FAIL "@[simp ']', norm_num f _] def g := q" -> [] (want ['@[norm_num]@1'])
+FAIL "@[simp ']', norm_num f _] def g := q" -> [] (want ['@[unread]@1'])
 FAIL 'def a := \'\\\'\'\ndef t := "by_elab"' -> [] (want ['by_elab@2'])
 FAIL 'def a := \'\\"\'\nby_elab x' -> [] (want ['by_elab@2'])
 FAIL 'def a := r#"a"b"#\nby_elab x' -> [] (want ['by_elab@2'])
@@ -123,10 +123,10 @@ FAIL 'def a : Char × Nat := ⟨\'"\', 0⟩\nrun_meta x\ndef b := \'"\'' -> [] (
 FAIL 'def a := r#"a"b"#\nby_elab x\ndef b := "z"' -> [] (want ['by_elab@2'])
 FAIL '/- a\nb -/\nby_elab x' -> [] (want ['by_elab@3'])
 FAIL '/- never closed /- -/\nby_elab x' -> [] (want ['by_elab@2'])
-FAIL '/- a /- b -/ by_elab -/ run_meta x' -> [] (want ['run_meta@1'])
+FAIL '/- a /- b -/ by_elab -/ run_meta x' -> [] (want ['by_elab@1', 'run_meta@1'])
 FAIL '-- it\'s "open\nby_elab x' -> [] (want ['by_elab@2'])
-FAIL "def a' := '-'\ndef b := a'-'-'.toNat -- by_elab\nrun_meta x" -> [] (want ['run_meta@3'])
-ok   'theorem f (a : Nat) : a = a := rfl -- not «a b», which is re' -> []
+FAIL "def a' := '-'\ndef b := a'-'-'.toNat -- by_elab\nrun_meta x" -> [] (want ['by_elab@2', 'run_meta@3'])
+FAIL 'theorem f (a : Nat) : a = a := rfl -- not «a b», which is re' -> [] (want ['«@1'])
 ok   '@[simp↓] theorem a : T := rfl\n@[simp ←] theorem b : T := rfl' -> []
 ok   'by simp [Lean.Omega.foo, Mathlib.Vector.bar]; exact s!"{x} a' -> []
 ok   '@[congr, gcongr, mono, norm_cast, push_cast, grind, fun_prop' -> []
@@ -141,7 +141,30 @@ ok   '@[aesop safe [constructors, cases]] inductive E' -> []
 ok   'by norm_num [foo]; positivity' -> []
 ok   'by conv => tactic => simp' -> []
 ok   'have := h.tactic; exact mytactic this' -> []
-ok   'exact foo\' \'a\' "by_elab" -- run_meta' -> []
-ok   '/-- a doc comment: by_elab "{" -/\ntheorem a : T := b' -> []
-ok   '-- a simproc, @[norm_num] and by_elab in a comment\nrfl' -> []
-screen selftest: 60/146 ok
+FAIL 'exact foo\' \'a\' "by_elab" -- run_meta' -> [] (want ['by_elab@1', 'run_meta@1'])
+FAIL '/-- a doc comment: by_elab "{" -/\ntheorem a : T := b' -> [] (want ['by_elab@1'])
+FAIL '-- a simproc, @[norm_num] and by_elab in a comment\nrfl' -> [] (want ['simproc@1', '@[norm_num]@1', 'by_elab@1'])
+ok   'def a\' : Nat := 1\ndef p : Nat × Char := (a\',\'"\')\naxiom bad :' -> ['axiom@3']
+FAIL 'def a\' : Nat := 1\ndef p := a\'+\'"\'.toNat\nby_elab x\ndef q : Ch' -> [] (want ['by_elab@3'])
+ok   'def a\' : Nat := 1\ndef p := f a\' \'"\'\n#eval x\ndef q : Char := ' -> ['#eval@3']
+FAIL 'def n := 5#eval x\ndef m := 5axiom bad : False' -> [] (want ['#eval@1', 'axiom@2'])
+FAIL 'def n := 0xFFopaque bad : True\ndef m := 1e3axiom bad : False' -> [] (want ['opaque@1', 'axiom@2', 'axiom@3'])
+FAIL "def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False" -> [] (want ['axiom@1', 'axiom@2', 'axiom@3'])
+FAIL 'def b := l[0]!axiom bad : False\ndef c := l[0]?unsafe def x :' -> [] (want ['axiom@1', 'unsafe@2'])
+FAIL 'def y := f ..axiom bad : False\ndef q := p.1axiom bad : False' -> [] (want ['axiom@1', 'axiom@2', 'axiom@3'])
+FAIL 'def c := !axiom bad : False\ndef y := f..axiom bad : False' -> [] (want ['axiom@1', 'axiom@2'])
+FAIL "def u := g#eval x\ndef v := h'#eval x\n#evalfoo\n#eval'R'\n#guar" -> [] (want ['#eval@1', '#eval@2', '#eval@3', '#eval@4', '#guard@5'])
+FAIL '#checkaxiom bad : False\ndef e : a →oaxiom bad : False\ndef g ' -> [] (want ['axiom@1', 'axiom@2', 'axiom@3'])
+FAIL 'def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : Fals' -> [] (want ['axiom@1', 'axiom@2', 'axiom@3', 'axiom@4'])
+FAIL 'simproc_pattern%f _ => p\ndef u := 1TacticM\ndef v := 1_root_.' -> [] (want ['simproc_pattern%@1', 'TacticM@2', 'IO@3', 'open Lean@4'])
+FAIL "open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean" -> [] (want ['open Lean@1', 'open@2', 'open@3'])
+ok   'prefix:max "~" => f\nprefix /- c -/ :max "~" => f\nprefix\n  :m' -> ['prefix@1', 'prefix@2', 'prefix@3', 'prefix@5']
+FAIL '@[deprecated foo "]", norm_num f _] def e := q\n@[nolint "a\\"' -> [] (want ['@[unread]@1', '@[unread]@2', '@[unread]@3'])
+ok   "exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.I" -> []
+ok   'exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_' -> []
+ok   'def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO' -> []
+ok   '-- the prefix sums of xs, a prefix, and its longest common p' -> []
+ok   'open Nat Real\n-- the usual order\ntheorem a : T := b' -> []
+ok   'open Nat in\ntheorem c : T := b -- as in Lean' -> []
+ok   '@[deprecated foo (since := "2026-01-02"), simps (config := {' -> []
+screen selftest: 59/169 ok

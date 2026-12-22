@@ -3,12 +3,12 @@
 Axis 1, needles: the substring `simproc` (every form of the family in Lean v4.27.0 holds it) and other names such code needs, in the
 raw bytes and in the JSON-decoded text of every *bodies.json, and in the bytes of every canonical.lean.
 Axis 2, the bodies describe themselves: every distinct attribute content (`@[...]`), and every distinct word that starts a line at column 0,
-taken from the comment- and string-stripped decoded bodies (the screen's own strip), with counts. No list of ours decides what is printed."""
+taken from the comment- and string-stripped decoded bodies (the strip of the screen before this change; the present one strips nothing), with counts. No list of ours decides what is printed."""
 import collections, importlib.util, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 def mod(n, f):
     s = importlib.util.spec_from_file_location(n, os.path.join(HERE, f)); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
-C = mod("mf", "metaforms_census.py"); SCR = mod("scr", "screen_after.py")
+C = mod("mf", "metaforms_census.py"); SCR = mod("scr", "screen_before.py")
 NEEDLES = ["simproc", "Simproc", "Simp.Step", "by_elab", "run_meta", "NormNumExt", "PositivityExt", "evalTactic", "elabTerm", "eval%", "register_",
            "Lean.", "open Lean", "MetaM", "CoreM", "TacticM", "Elab", "Syntax", "Expr", "polyrith", "bv_decide", "native_decide"]
 def main(bases):

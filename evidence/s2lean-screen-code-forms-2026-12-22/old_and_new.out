@@ -1,6 +1,8 @@
 DIFFERS ~/bench/o90/state/ep-8c52b963/bodies.json ['iso_helper_lemmas: elab@7', 'iso_helper_lemmas: elab@12'] ['iso_helper_lemmas: open Lean@3', 'iso_helper_lemmas: elab@7', 'iso_helper_lemmas: open Lean@10', 'iso_helper_lemmas: elab@12']
 REFUSED BY BOTH ~/bench/o90/state/ep-8c52b963/bodies.json ['iso_helper_lemmas: elab@7', 'iso_helper_lemmas: elab@12']
-body files screened 627 · roots 7 · verdict lists that differ 1 · {'old refuses': 1, 'new refuses': 1} · the word tactic in stripped bodies 0 {}
+DIFFERS ~/bench/o90/state/ep-f8b52ccc/bodies.json [] ['iso_helper_lemmas: partial@2']
+REFUSED BY THE NEW ONE ALONE ~/bench/o90/state/ep-f8b52ccc/bodies.json [('iso_helper_lemmas: partial@2', '`problem_spec` (with the partial `getElem!`) and the `Fin`-indexed one used by')]
+body files screened 627 · roots 7 · verdict lists that differ 2 · {'old refuses': 1, 'new refuses': 2} · the word tactic in the bodies as they stand 0 {}
 --- the driven forms
 p01_simproc_decl.lean        before ADMITS       after ['simproc_decl@2']
 p02_simproc.lean             before ['IO@3']     after ['simproc@2', 'IO@3']

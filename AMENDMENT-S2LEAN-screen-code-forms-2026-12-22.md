@@ -7,17 +7,22 @@ The screen (`harness/s2lean/screen.py`) exists so that code of the author's is n
 checker's step 2). It refuses a list of words, and the list had gaps. `by_elab` and `run_meta` were known to be missing. A reader of the paper
 found a third on 2026-12-21: `simproc_decl`, whose code runs when `simp` calls it.
 
+It had a second fault, found on 2026-12-22 while this amendment was read: **a word on the list was not seen when it stood straight after a number, a character, `!`, `..` or a
+projection.** `5#eval x`, `'a'axiom bad : False` and `l[0]!axiom bad : False` are commands to Lean, and the screen took each for a part of a longer name.
+
 The screen is defence in depth and not the gate. The gate is the kernel replay, the comparison of statements and the axiom list, and none of
 those is touched.
 
 ## What was measured, on the pinned Lean v4.27.0 and mathlib a3a10db0
 - **Twenty-seven forms were driven, and all twenty-seven ran the author's code** (`evidence/s2lean-screen-code-forms-2026-12-22/forms/run.out`). The
   control, an ordinary `@[simp]` theorem, printed nothing. The old screen admits eighteen of the files. The other nine print through `IO`, a word it knows.
+- **Forty-nine texts with a command written straight after something else** (`glued.py`, `glued.out`): forty-three run, the old screen admits thirty-five of those, and the new one
+  none. The six that do not run are names (`u.axiom`), a number that takes the `a` of `axiom` for a digit, and `prefix` without a precedence, which is a syntax error.
 - **No landed body used any of them.** 455 scored bodies, 172 other body files and 455 compiled files: `simproc`, `by_elab` and `run_meta`
   occur 0 times (`forms_census.out`). By a second route, which prints what the bodies hold and not what a list asks for: the only attribute in
   any of them is `@[simp]`, six times.
-- **No verdict moves.** Each of the 627 body files is refused by both screens or by neither (`old_and_new.out`). One is refused by both, and the new
-  screen gives more reasons for it.
+- **No landed body used the second fault either, and no published verdict moves.** Over the 627 body files (`old_and_new.out`) the new screen refuses what the old one refuses,
+  one file, and one more: a scored body whose comment says "the partial `getElem!`". That is the price of item 5. The amendment binds future runs only, so that body keeps its class.
 
 ## The change
 1. **Words added:** the simproc family (`simproc`, `dsimproc`, their `_decl`, `builtin_` and `_pattern%` forms, `declare_sint_simprocs`,
@@ -31,15 +36,16 @@ those is touched.
 4. **Attributes by an allow list**, the rule that `set_option` has had from the start. Many attributes hand the declaration below them to the
    elaborator as code (`norm_num`, `positivity`, `app_unexpander`, `init` and more), and a package can add others. So thirty-four attributes are
    allowed by name, and any other is refused as `@[name]`.
-5. **How the text is read before the search.** Whoever blanks a string decides where it ends, and a wrong decision hides code. So only plain comments, plain strings
-   (no backslash, no `{`) and one-character literals are blanked. At the first place that needs Lean's own lexer, the blanking stops and the rest of the body is
-   read as it stands: a string with a backslash or a `{` (it can hold code, `s!"{...}"`), a quote or a backslash in a character literal, a raw string with
-   `#`, a string or a comment that never ends. An attribute list in that part must be plain, or it is refused as `@[unread]`. A name in guillemets is
-   refused. The prefix `_root_.` is passed over. No token of Lean or of its packages holds `--` or `/-` but the comment openers themselves, by a search of their sources.
-   (Three drafts of this amendment followed Lean's quoting further. Each lost a piece of code that a reader then found, and that code ran when driven.)
+5. **Nothing is stripped before the search.** The old screen blanked comments, strings and characters. Whoever blanks a string decides where it ends, and a wrong decision hides
+   code: four drafts of this amendment followed Lean's quoting less and less far, and each lost a piece of code that a reader then found, and that ran when driven. Now a body is
+   read as it stands, so a listed word is refused in a comment or a string too. An attribute list must be plain (a string of plain words may stand in it), or it is refused as
+   `@[unread]`. A name in guillemets is refused. The prefix `_root_.` is passed over.
+6. **A word is passed over only inside a longer name:** what stands before it must have the shape of a name from its first letter on, after a blank or one of `(`, `{`, `⟨`, `,`, `;`,
+   `:`, `@`. No other sign will do, because mathlib has signs that end in a letter (`→o`, `[MOD`, `=Q`, `|_`). A command that starts with `#` is refused wherever it stands. `prefix`,
+   the one listed word that honest comments use often (fourteen of the 627 files), is refused only before a `:` or a comment, because Lean takes it for a command only with a precedence.
 
-Red first: with the new cases on the old screen, 86 of 146 fail; on the new one, none. 96 mutants, one for each added word, each allowed attribute and
-each clause: all 96 fail the self-test. Amendment 9's own proof (`screen_widening_proof.py --rev 58a3ecc7`) still passes.
+Red first: of the 169 cases of the self-test, 110 fail on the old screen and none on the new one. 123 mutants, one for each added word, each allowed attribute, each sign and
+each clause: all 123 fail the self-test. Amendment 9's own proof (`screen_widening_proof.py --rev 58a3ecc7`) still passes.
 
 ## What it binds
 - **Future runs only.** It changes the class of no landed episode. The published S2-Lean results were screened by `screen.py` cc591ca6, which had the gaps.
@@ -51,8 +57,8 @@ each clause: all 96 fail the self-test. Amendment 9's own proof (`screen_widenin
   still admitted. Such a function computes a value. It has no file, no process and no hold on the elaborator, and a proof by `native_decide` fails the axiom list.
 - **A screen of words cannot be complete.** It refuses the forms that were found, by reading the pinned sources for syntax that takes a
   `do` block and for registered attributes. A form that does neither would pass. The kernel replay is what decides.
-- **An honest body could now be refused** for an attribute that is not on the list, for a variable that is called `tactic`, for a name in guillemets, or for a listed word in a comment or a
-  string that stands after a place where the blanking stopped. It would be reported as `SCREEN` with the attribute's name, and
-  never as a failed proof. None of the 455 scored bodies would have been.
+- **An honest body could now be refused** for a listed word in a comment or a string (one of the 627 files), for an attribute that is not on the list, for a variable that is called
+  `tactic`, or for a name in guillemets. It would be reported as `SCREEN` with the word or the attribute, and never as a failed proof.
 - Other names under `Lean.` are not refused (`Lean.Omega` has ordinary lemmas).
-- Read three times by a first reader on 2026-12-22, whose questions and findings gave items 3 and 5, `#guard`, and fourteen of the driven forms.
+- Read four times by a first reader on 2026-12-22, whose questions and findings gave items 3 and 5, `#guard`, and fourteen of the driven forms. The fourth reading found
+  that `(a','"')` hid the code after it, and that ended the stripping.

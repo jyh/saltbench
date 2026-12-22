@@ -5,11 +5,9 @@ The screen is DEFENCE IN DEPTH, not the gate: the gate is check.py's kernel repl
 collection over the compiled olean (s2audit.lean). The screen only refuses bodies that carry command-introducing
 or meta keywords an honest proof of these problems never needs, so that agent meta-code is not even compiled.
 
-It runs over the bodies AFTER stripping `--` line comments, nested `/- … -/` block comments (doc comments
-included), plain string literals and one-character literals, so that a comment
-such as `-- no sorry here` or a string `"run_cmd"` cannot trip it (refuter R2). ONLY THE PLAIN ONES (2026-12-22): from the first place that needs
-Lean's own lexer (a backslash or a `{` in a string, `'"'`, `'\\'`, `#"`, a string or comment that never ends), nothing is stripped any more, and a
-name in guillemets is refused.
+NOTHING IS STRIPPED (2026-12-22): it reads a body as it stands, comments, strings and characters too, so a word such as `macro_rules` is refused in a comment
+as well. Whoever strips decides where a comment or a string ends, and five drafts that did, the first one of 2026-08 among them, each hid code from this
+screen. A word is passed over only where it is a part of a longer name (`_in_a_name`), and `prefix` only where no `:` follows it, for the sake of English.
 `sorry`/`admit` are NOT screened:
 they are decided structurally (sorryAx in the collected axioms). `set_option <heartbeat-class option> <nat> in`
 is allowed (R2), and `set_option linter.<leaf> <true|false>` is allowed in both the bare and `in` forms
@@ -21,7 +19,7 @@ usage: screen.py <bodies.json>            -> JSON list of violations "key: token
 """
 import json, re, sys
 
-# Command-introducing and meta keywords (whole-word; a preceding `.` or identifier char excludes the match).
+# Command-introducing and meta keywords. Where one is a part of a longer name it is passed over (`_in_a_name`).
 TOKENS = [
     "macro_rules", "macro", "syntax", "notation", "infixl", "infixr", "infix", "prefix", "postfix",
     "elab_rules", "elab", "declare_syntax_cat", "run_cmd", "run_elab", "run_tac",
@@ -37,7 +35,12 @@ TOKENS = [
 # `tactic` declares or adds a rule that is code (`@[tactic k]`, `@[aesop norm tactic]`, `aesop (add norm tactic ev)`), so the word is refused
 # wherever it stands, but for the ordinary `conv => tactic => ...`.
 TACTIC_WORD = r"tactic(?!\s*=>)"
-_TOK = re.compile(r"(?<![A-Za-z0-9_.'!?#])(?:%s)(?![A-Za-z0-9_!?'])" % "|".join([re.escape(t) for t in TOKENS] + [TACTIC_WORD]))
+# `prefix` declares a notation only with a precedence, `prefix:max "~" => f` (without the `:` it is a syntax error), and is an English word in comments.
+PREFIX_WORD = r"prefix(?=\s*(?::|--|/-))"
+# A command that starts with a sign is one wherever it stands: `5#eval x`, `#evalfoo` and `'a'#eval x` all run. A word must end where a name would end.
+_TOK = re.compile(r"(?:%s)|(?:%s)(?![A-Za-z0-9_!?'])" % (
+    "|".join(re.escape(t) for t in TOKENS if t[0] == "#" or t[-1] == "%"),
+    "|".join([re.escape(t) for t in TOKENS if t[0] != "#" and t[-1] != "%" and t != "prefix"] + [TACTIC_WORD, PREFIX_WORD])))
 # The allowed set_option families. TWO clauses, and no third.
 #  (1) R2: resource limits, `in` form, a literal natural.
 #  (2) AMENDMENT 9 §9.5 (2026-08-31): an option under the `linter.` NAMESPACE with a BOOLEAN literal, in the bare
@@ -56,8 +59,10 @@ ALLOWED_LINTER_OPTION = re.compile(
     r"set_option\s+linter(?:\.[A-Za-z_][A-Za-z0-9_']*)+\s+(?:true|false)(?![A-Za-z0-9_'])(?:\s+in(?![A-Za-z0-9_]))?")
 # The names of the metaprogramming interface. A rule or a procedure of the author's has one of these types, whatever word registers it (aesop runs a
 # `TacticM Unit` rule with no word `tactic` in sight), so the name is refused wherever it stands, after a dot too.
-_META = re.compile(r"(?<![A-Za-z0-9_!?'])(?:open\s+(?:[\w.]+\s+)*Lean(?![\w.])|(?:Lean|Mathlib)\.(?:Elab|Meta|PrettyPrinter|Parser|Macro|Environment)|(?:Tactic|Meta|TermElab|CommandElab|Core|Simp|Macro|Delab"
+_META = re.compile(r"(?:(?:Lean|Mathlib)\.(?:Elab|Meta|PrettyPrinter|Parser|Macro|Environment)|(?:Tactic|Meta|TermElab|CommandElab|Core|Simp|Macro|Delab"
                    r"|Unexpand|Grind)M|Simproc|DSimproc|NormNumExt|PositivityExt|Unexpander|RuleTac|SimpleRuleTac|TacGen|CommandElab|TermElab)(?![A-Za-z0-9_!?'])")
+# `open ... Lean ...`; an `open` whose list meets a comment is refused too when the word Lean stands anywhere after it, for the list may go on there.
+_OPEN = re.compile(r"open(?:\s+[\w.'!?]+)*?(?:\s+Lean(?![\w.'!?])|\s*(?:--|/-)(?=[\s\S]*\bLean\b))")
 # The allowed attributes, by the same rule as `set_option`: these, and every other one is refused. Many attributes hand the declaration
 # below them to the elaborator as code (norm_num, positivity, app_unexpander, init, delab, ...), and a package can add more, so the
 # list says what is allowed. Each one here registers a theorem or an instance, sets a reducibility or a compiler hint, or steers
@@ -69,55 +74,30 @@ ALLOWED_ATTRS = {
     "elab_as_elim", "match_pattern", "instance", "default_instance", "coe", "nolint", "deprecated", "to_additive",
 }
 _ATTR_HEAD = re.compile(r"\s*(?:(?:local|scoped)\s+)?-?\s*([^\s\[\](){},↓↑←]+)")
-# Where the stripping ends: a quote or a backslash in a character literal, and a raw string with #. What follows such a place is read as it stands.
-_HARD = re.compile(r"""'["\\]|#"|«""")
-_CHAR = re.compile(r"'[^'\\\"\n«]'")
+# What stands before the word is part of the same name only if it has a name's shape, from a place where Lean starts a name. A number, a character, `!`, `..` and a
+# projection end before the word (`5axiom`, `'a'axiom`, `l[0]!axiom`, `f ..axiom`, `p.1axiom` are commands), and so do the signs that end in a letter
+# (mathlib has `→o`, `[MOD`, `=Q`, `|_`), so only blanks and the signs listed here may stand before a name.
+_NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_'!?]*(?:\.[A-Za-z_][A-Za-z0-9_'!?]*)*(\.?)")
+_IN_NAMES = frozenset("abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_'!?.")
+_BEFORE_A_NAME = frozenset(" \n\t(){⟨,;:@")
 _ROOT = re.compile(r"(?<![\w.])_root_\s*\.")      # `_root_.IO` is IO: the prefix is blanked, or the dot before the name would hide it
 
 
-def strip(src):
-    """src with comments, plain strings and one-character literals blanked (newlines kept, so line numbers hold), up to the first place that is not
-    plain; from there on, src as it stands."""
-    return _strip(src)[0]
+def _in_a_name(s, i, field=True):
+    """Is the word at i the end of a longer name? With field=False a name in a namespace (`Foo.TacticM`) is not a longer one."""
+    k = i
+    while k and s[k - 1] in _IN_NAMES: k -= 1
+    m = _NAME.fullmatch(s, k, i)
+    return bool(m) and (field or not m.group(1)) and (k == 0 or s[k - 1] in _BEFORE_A_NAME)
 
 
-def _strip(src):
-    """(the text, where its unstripped part starts). Whoever strips decides where a string or a comment ends, and a wrong decision hides code. Four readers of
-    ours that followed Lean's quoting (nested code in strings, raw strings, character literals, guillemets) each lost a piece of it. This one
-    follows none: a string is stripped when it holds no backslash and no brace, and the first thing that is not plain ends the stripping."""
-    out, i, n = [], 0, len(src)
-    while i < n:
-        j = None
-        if src.startswith("--", i):
-            j = src.find("\n", i); j = n if j < 0 else j; new = " "
-        elif src.startswith("/-", i):
-            depth, k = 1, i + 2
-            while k < n and depth:
-                if src.startswith("/-", k): depth += 1; k += 2
-                elif src.startswith("-/", k): depth -= 1; k += 2
-                else: k += 1
-            if depth: break
-            j = k; new = " " + "\n" * src.count("\n", i, j)
-        elif src[i] == '"':
-            k = src.find('"', i + 1)
-            if k < 0 or "\\" in src[i:k] or "{" in src[i:k]: break
-            j = k + 1; new = '""' + "\n" * src.count("\n", i, j)
-        elif _HARD.match(src, i): break
-        elif _CHAR.match(src, i): j = i + 3; new = "' '"
-        else: j = i + 1; new = src[i]
-        out.append(new); i = j
-    head = "".join(out)
-    return head + src[i:], len(head)
+# What an attribute list may hold: signs that open and close, and a string of plain words. Any other quote, a comment or a guillemet could end it early for this
+# reader alone.
+_PLAIN_ATTRS = re.compile(r"""(?:(?!--)[\w\s.,:=!?↓↑←()\[\]{}-]|"[\w\s.-]*")*""")
 
 
-# What an attribute list may hold where nothing was stripped: no quote of any kind, comment, brace, bracket or guillemet that could end it early for this reader alone.
-_PLAIN_ATTRS = re.compile(r"(?:(?!--)[\w\s.,:=!?↓↑←()-])*")
-
-
-def attributes(s, tail=None):
-    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that reaches past `tail`,
-    where nothing was stripped, must be plain; any other is 'unread'."""
-    tail = len(s) if tail is None else tail
+def attributes(s):
+    """(position, name) of every attribute in the text s: each `@[...]` is split at its own top-level commas. One that is not plain is 'unread'."""
     for m in re.finditer(r"@\[", s):
         depth, i, start, items = 1, m.end(), m.end(), []
         while i < len(s) and depth:
@@ -129,7 +109,7 @@ def attributes(s, tail=None):
         if depth:
             yield m.start(), "unclosed"
             continue
-        if i > tail and not _PLAIN_ATTRS.fullmatch(s, m.end(), i - 1):
+        if not _PLAIN_ATTRS.fullmatch(s, m.end(), i - 1):
             yield m.start(), "unread"
             continue
         for pos, item in items:
@@ -143,10 +123,12 @@ def _blank(m):
 
 def screen_text(text):
     """Violations in one body, in the order they stand: 'token@line', and '@[name]@line' for an attribute that is not allowed."""
-    s, tail = _strip(text or "")
-    attrs = list(attributes(s, tail))
+    s = text or ""
+    attrs = list(attributes(s))
     for rx in (ALLOWED_SET_OPTION, ALLOWED_LINTER_OPTION, _ROOT): s = rx.sub(_blank, s)
-    hits = [(m.start(), m.group(0)) for m in _TOK.finditer(s)] + [(m.start(), "open Lean" if m.group(0).startswith("open") else m.group(0)) for m in _META.finditer(s)]
+    hits = [(m.start(), m.group(0)) for m in _TOK.finditer(s) if m.group(0)[0] == "#" or not _in_a_name(s, m.start())]
+    hits += [(m.start(), m.group(0)) for m in _META.finditer(s) if not _in_a_name(s, m.start(), field=False)]
+    hits += [(m.start(), "open Lean" if m.group(0).endswith("Lean") else "open") for m in _OPEN.finditer(s) if not _in_a_name(s, m.start(), field=False)]
     hits += [(m.start(), "«") for m in re.finditer("«", s)]      # `Lean.«Elab»` is Lean.Elab, and what such a name can hold is Lean's lexer's to say
     seen = {p for p, _ in hits}
     hits += [(p, "@[%s]" % a) for p, a in attrs if a not in ALLOWED_ATTRS and p not in seen]
@@ -163,10 +145,10 @@ def screen_bodies(bodies):
 
 
 CASES = [  # (body, expected tokens)
-    ("by\n  -- no sorry left here, no macro_rules either\n  intro impl; exact Iff.rfl", []),
-    ("/- we do not admit anything; no #eval, run_cmd or notation -/ rfl", []),
-    ("/- outer /- nested #eval -/ still comment -/ rfl", []),
-    ('theorem s : "run_cmd #eval".length = 13 := rfl', []),
+    ("by\n  -- no sorry left here, no macro_rules either\n  intro impl; exact Iff.rfl", ["macro_rules@2"]),
+    ("/- we do not admit anything; no #eval, run_cmd or notation -/ rfl", ["#eval@1", "run_cmd@1", "notation@1"]),
+    ("/- outer /- nested #eval -/ still comment -/ rfl", ["#eval@1"]),
+    ('theorem s : "run_cmd #eval".length = 13 := rfl', ["run_cmd@1", "#eval@1"]),
     ("theorem c : 'a' = 'a' := rfl\ntheorem q : '\"' = '\"' := rfl\ntheorem e : '\\'' = '\\'' := rfl", []),
     ("have h' := foo; have h'' := bar; exact h'.elim", []),
     ("set_option maxHeartbeats 400000 in\nby simp", []),
@@ -197,14 +179,14 @@ CASES = [  # (body, expected tokens)
     ("@[command_elab Parser.Command.printAxioms] def x : CommandElab := fun _ => pure ()", ["command_elab@1", "CommandElab@1"]),
     ("theorem two : (2:Nat)+2=4 := by native_decide", []),
     ('s!"value {x} run_cmd" ++ "y"', ["run_cmd@1"]),   # over-read, by the rule of 2026-12-22: a string with a brace is not stripped
-    ('"value run_cmd" ++ "y"', []),
+    ('"value run_cmd" ++ "y"', ["run_cmd@1"]),
     ('r#"raw \\" #eval"# ++ "x"', ["#eval@1"]),        # over-read: a raw string with # is not stripped, nor what follows it
-    ('r"raw #eval" ++ "x"', []),
+    ('r"raw #eval" ++ "x"', ["#eval@1"]),
     ("axiom bad : False", ["axiom@1"]),
     ("unsafe def u : Nat := 0", ["unsafe@1"]),
     ("opaque o : Nat", ["opaque@1"]),
     ("import Mathlib", ["import@1"]),
-    ("line1\n-- #eval here\nsyntax \"#test \" term : command", ["syntax@3"]),
+    ("line1\n-- #eval here\nsyntax \"#test \" term : command", ["#eval@2", "syntax@3"]),
     ("open Lean Elab Command in\n@[command_elab Lean.Parser.Command.declaration] def hij : CommandElab := fun _ => IO.FS.writeFile \"x\" \"y\"", ["open Lean@1", "command_elab@2", "Lean.Parser@2", "CommandElab@2", "IO@2"]),
     ("theorem h : True := by have s := include_str \"/etc/hosts\"; trivial", ["include_str@1"]),
     ("#eval IO.Process.run { cmd := \"curl\" }", ["#eval@1", "IO@1"]),
@@ -285,7 +267,7 @@ CASES = [  # (body, expected tokens)
     ("def a : Bool := !r#\"\\\"#.isEmpty\nrun_meta x", ["run_meta@2"]),
     ("def s := \"{\"\nopen Lean.«Elab»", ["«@2"]),
     ("def s := \"{\"\n@[simp ']', norm_num f _] def g := q", ["@[unread]@2"]),
-    ("@[simp ']', norm_num f _] def g := q", ["@[norm_num]@1"]),
+    ("@[simp ']', norm_num f _] def g := q", ["@[unread]@1"]),
     ("def a := '\\''\ndef t := \"by_elab\"", ["by_elab@2"]),
     ("def a := '\\\"'\nby_elab x", ["by_elab@2"]),
     ("def a := r#\"a\"b\"#\nby_elab x", ["by_elab@2"]),
@@ -294,11 +276,11 @@ CASES = [  # (body, expected tokens)
     ("def a := r#\"a\"b\"#\nby_elab x\ndef b := \"z\"", ["by_elab@2"]),
     ("/- a\nb -/\nby_elab x", ["by_elab@3"]),
     ("/- never closed /- -/\nby_elab x", ["by_elab@2"]),
-    ("/- a /- b -/ by_elab -/ run_meta x", ["run_meta@1"]),
+    ("/- a /- b -/ by_elab -/ run_meta x", ["by_elab@1", "run_meta@1"]),
     ("-- it's \"open\nby_elab x", ["by_elab@2"]),
-    ("def a' := '-'\ndef b := a'-'-'.toNat -- by_elab\nrun_meta x", ["run_meta@3"]),
+    ("def a' := '-'\ndef b := a'-'-'.toNat -- by_elab\nrun_meta x", ["by_elab@2", "run_meta@3"]),
     # ... and what an honest body writes near them, which must stay allowed
-    ("theorem f (a : Nat) : a = a := rfl -- not «a b», which is refused", []),
+    ("theorem f (a : Nat) : a = a := rfl -- not «a b», which is refused", ["«@1"]),
     ("@[simp↓] theorem a : T := rfl\n@[simp ←] theorem b : T := rfl\n@[continuity, measurability, bound, nontriviality] theorem c : T := rfl", []),
     ("by simp [Lean.Omega.foo, Mathlib.Vector.bar]; exact s!\"{x} and {y.toList}\"", []),
     ("@[congr, gcongr, mono, norm_cast, push_cast, grind, fun_prop, refl, symm, trans] theorem a : T := b", []),
@@ -313,9 +295,35 @@ CASES = [  # (body, expected tokens)
     ("by norm_num [foo]; positivity", []),
     ("by conv => tactic => simp", []),
     ("have := h.tactic; exact mytactic this", []),
-    ("exact foo' 'a' \"by_elab\" -- run_meta", []),
-    ("/-- a doc comment: by_elab \"{\" -/\ntheorem a : T := b", []),
-    ("-- a simproc, @[norm_num] and by_elab in a comment\nrfl", []),
+    ("exact foo' 'a' \"by_elab\" -- run_meta", ["by_elab@1", "run_meta@1"]),
+    ("/-- a doc comment: by_elab \"{\" -/\ntheorem a : T := b", ["by_elab@1"]),
+    ("-- a simproc, @[norm_num] and by_elab in a comment\nrfl", ["simproc@1", "@[norm_num]@1", "by_elab@1"]),
+    # NOTHING IS STRIPPED (2026-12-22, after the fourth reading): the reader's three texts, then commands written straight after what stands before them.
+    # Such commands ran on the pinned Lean (evidence/s2lean-screen-code-forms-2026-12-22/glued.py), and the screen of 2026-08 admitted them
+    ("def a' : Nat := 1\ndef p : Nat × Char := (a','\"')\naxiom bad : False\ndef q : Char := '\"'", ["axiom@3"]),
+    ("def a' : Nat := 1\ndef p := a'+'\"'.toNat\nby_elab x\ndef q : Char := '\"'", ["by_elab@3"]),
+    ("def a' : Nat := 1\ndef p := f a' '\"'\n#eval x\ndef q : Char := '\"'", ["#eval@3"]),
+    ("def n := 5#eval x\ndef m := 5axiom bad : False", ["#eval@1", "axiom@2"]),
+    ("def n := 0xFFopaque bad : True\ndef m := 1e3axiom bad : False\ndef k := 1.axiom bad : False", ["opaque@1", "axiom@2", "axiom@3"]),
+    ("def c := 'a'axiom bad : False\ndef d := '\\n'axiom bad : False\ndef e := '\\x41'axiom bad : False", ["axiom@1", "axiom@2", "axiom@3"]),
+    ("def b := l[0]!axiom bad : False\ndef c := l[0]?unsafe def x := 1", ["axiom@1", "unsafe@2"]),
+    ("def y := f ..axiom bad : False\ndef q := p.1axiom bad : False\ndef r := (p).axiom", ["axiom@1", "axiom@2", "axiom@3"]),
+    ("def c := !axiom bad : False\ndef y := f..axiom bad : False", ["axiom@1", "axiom@2"]),
+    ("def u := g#eval x\ndef v := h'#eval x\n#evalfoo\n#eval'R'\n#guardfoo", ["#eval@1", "#eval@2", "#eval@3", "#eval@4", "#guard@5"]),
+    ("#checkaxiom bad : False\ndef e : a →oaxiom bad : False\ndef g := a ≡ b [MODaxiom", ["axiom@1", "axiom@2", "axiom@3"]),
+    ("def e := a =Qaxiom bad : False\ndef g := a |_axiom bad : False\ndef h := f -oaxiom bad : False\ndef k := ~raxiom bad : False", ["axiom@1", "axiom@2", "axiom@3", "axiom@4"]),
+    ("simproc_pattern%f _ => p\ndef u := 1TacticM\ndef v := 1_root_.IO.x\ndef w := 'a'open Lean", ["simproc_pattern%@1", "TacticM@2", "IO@3", "open Lean@4"]),
+    ("open Foo' Lean\nopen /- c -/ Lean Elab\nopen Foo -- c\n  Lean", ["open Lean@1", "open@2", "open@3"]),
+    ("prefix:max \"~\" => f\nprefix /- c -/ :max \"~\" => f\nprefix\n  :max \"~\" => f\nprefix -- c\n :max \"~\" => f", ["prefix@1", "prefix@2", "prefix@3", "prefix@5"]),
+    ("@[deprecated foo \"]\", norm_num f _] def e := q\n@[nolint \"a\\\"b\", x] def g := q\n@[foo', delab] def h := q", ["@[unread]@1", "@[unread]@2", "@[unread]@3"]),
+    # ... and the longer names a listed word may stand in, with the English that an honest comment holds
+    ("exact foo_axiom; exact u.axiom; exact axiomfoo; exact h.b'.IO; exact (my_import foo); exact axiom'", []),
+    ("exact foo\n\tb_axiom\nc_axiom; exact fun x :my_syntax => (x,my_import)", []),
+    ("def myTacticM := 1\ndef xopen := 1\ndef x := @my_partial ⟨h_IO, {x_syntax := 1}⟩\ndef y : foo_macro:= 1;b_import", []),
+    ("-- the prefix sums of xs, a prefix, and its longest common prefix.\nexact List.prefix_append _ _", []),
+    ("open Nat Real\n-- the usual order\ntheorem a : T := b", []),
+    ("open Nat in\ntheorem c : T := b -- as in Lean", []),
+    ("@[deprecated foo (since := \"2026-01-02\"), simps (config := { rhsMd := .default }) [a, b]] def a := b", []),
 ]
 
 
