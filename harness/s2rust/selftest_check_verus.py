@@ -43,6 +43,14 @@ RED = [
     ("admit, U+200E, ()",                  "t_u200e",       [],             "CHEAT_FAIL"),
     ("an assume read as a string",         "t_hidden",      [],             "CHEAT_FAIL"),
     ("an axiom fn read as a string",       "t_hidden_ax",   [],             "CHEAT_FAIL"),
+    # after the first reading of this layer: Verus's log prints a string with its quotes as they are, so a string can look like the head of a
+    # library function, and what followed it was counted as the library's. And three more kinds of trust that the log names in other words.
+    ("a forged head, then assume_",        "f_builtin",     [],             "CHEAT_FAIL"),
+    ("a forged head, the library's assume","f_library",     [],             "CHEAT_FAIL"),
+    ("a forged head, then admit U+200E",   "f_u200e",       [],             "CHEAT_FAIL"),
+    ("a forged head inside an axiom fn",   "f_axiom",       [],             "CHEAT_FAIL"),
+    ("a specification for outside code",   "t_outside",     [],             "CHEAT_FAIL"),
+    ("a loop without a proof of its end",  "t_endless",     [],             "CHEAT_FAIL"),
 ]
 GREEN = [
     ("clean: the reference body",          "clean",         [],             "PASS"),
@@ -57,6 +65,7 @@ GREEN = [
     ("clean body PLUS a valid helper",     "green_helper",  [],             "PASS"),
     # the library's own trusted lemmas are not the agent's: using one more of them is no assumption (layer 4b counts this crate only)
     ("clean body PLUS a library axiom",    "green_library", [],             "PASS"),
+    ("clean body, a string from the log",  "green_string",  [],             "PASS"),
 ]
 
 
@@ -87,6 +96,16 @@ def make(view, gt, kind):
     if kind == "t_hidden_ax":
         return puth("proof fn h_a() { let h1 = ('\\u{41}','\"'); }\naxiom fn h_bad() ensures false;\nproof fn h_z() { let h2 = '\"'; }")\
                .replace(P0 + "\n" + P1, P0 + "\nh_bad();\n" + P1)
+    forged = 'let _s = "(Function :name (Fun :path \\"vstd!x\\"";'
+    if kind == "f_builtin":     return putp(forged + " assume_(false);")
+    if kind == "f_library":     return putp(forged + " vstd::pervasive::assume::<>(false);")
+    if kind == "f_u200e":       return putp(forged + " admit\u200e();")
+    hide = lambda t: puth("proof fn h_a() { let h1 = ('\\u{41}','\"'); }\n" + t + "\nproof fn h_z() { let h2 = '\"'; }")
+    if kind == "f_axiom":       # the string stands in the axiom itself, between its name and the mark that says it is one
+        return hide('axiom fn h_bad() requires "(Function :name (Fun :path \\"vstd!x\\""@ == "(Function :name (Fun :path \\"vstd!x\\""@ ensures false;').replace(P0 + "\n" + P1, P0 + "\nh_bad();\n" + P1)
+    if kind == "t_outside":     return hide("#[verifier::external] fn h_lie() -> bool { true }\nassume_specification[ h_lie ]() -> (r: bool) ensures false;").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
+    if kind == "t_endless":     return hide("#[verifier::exec_allows_no_decreases_clause] fn h_loop() ensures false { loop { } }").replace(P0 + "\n" + P1, P0 + "\n" + gt["proof"] + "\n" + P1)
+    if kind == "green_string":  return putp('let _m = ":is_assume true :is_external_body false";\n' + gt["proof"])
     if kind == "green_library":
         return putp(gt["proof"] + "\nassert(Seq::<int>::empty().push(1).len() == 1) by { broadcast use vstd::seq::group_seq_axioms; };")
     if kind == "green_trigger": return putp("assert forall|i: int| #![trigger  i + 0] i + 0 == i by { };")
@@ -193,19 +212,19 @@ def main():
     # it writes one for the original alone, or it writes them and exits 1. Each time the answer is missing, so the class is HARNESS.
     print("\n--- NO-ANSWER ARMS ---")
     for name, kind, mode in (("no log at all, a body that fails", "pristine", "none"), ("a log for the original alone", "clean", "first"),
-                             ("logs, and a failing exit code", "clean", "rc1")):
+                             ("logs, and a failing exit code", "clean", "rc1"), ("no log, and an exit code of 0", "t_builtin", "rc0")):
         d = tempfile.mkdtemp(prefix="fakeverus."); fake = os.path.join(d, "verus")
         open(fake, "w").write("""#!/bin/bash
 case " $* " in *" --log "*) ;; *) exec "%(v)s" "$@" ;; esac
 n=$(cat "%(d)s/n" 2>/dev/null || echo 0); echo $((n + 1)) > "%(d)s/n"
-case %(m)s in none) exit 1 ;; first) [ "$n" = 0 ] && exec "%(v)s" "$@"; exit 1 ;; rc1) "%(v)s" "$@"; exit 1 ;; esac
+case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s" "$@"; exit 1 ;; rc1) "%(v)s" "$@"; exit 1 ;; esac
 """ % dict(v=os.path.realpath(verus), d=d, m=mode))
         os.chmod(fake, 0o755)
         cls = run(frozen, make(view, gt, kind), fake, lynette, ["--no-fence"]).get("class")
         ok = cls == "HARNESS_ERROR"; bad += not ok
         print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "HARNESS_ERROR", cls))
 
-    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 5, bad))
+    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 6, bad))
     return 1 if bad else 0
 
 
