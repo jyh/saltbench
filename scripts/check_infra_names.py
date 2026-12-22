@@ -519,6 +519,7 @@ def _self_test_inner() -> int:
                 failures.append("...and no more: a third copy over two rows is NEW")
         if line_sha(base_line) in finding_line("d.md", 1) or nm in finding_line("d.md", 1):
             failures.append("the finding line must carry neither the digest nor the name")
+    _self_test_stages(failures)
     path_receipt = _self_test_paths(failures)
     mem_receipt = _self_test_history_memory(failures)
     for f in failures:
@@ -593,6 +594,38 @@ def _self_test_history_memory(failures: list) -> str:
 class _FixtureError(Exception):
     """A scratch-repo git step failed. Carries the SUBCOMMAND and rc only: the fixture paths carry declared names,
     and git's own message would print them into a public log."""
+
+
+def _self_test_stages(failures: list) -> None:
+    """A PATH IS READ ONCE, WHATEVER STAGES THE INDEX HOLDS. In a conflicted merge `git ls-files` names the path once for each stage. This gate
+    counts its accepted rows, so one accepted line read three times stood as one accepted and two new, and a correct merge was refused. Driven on a
+    real conflicted merge; the file is read once, and a line that truly stands twice in it is still two."""
+    import os, shutil, subprocess, tempfile
+    tmp = tempfile.mkdtemp(prefix="infra-stage-selftest-")
+    try:
+        def g(*a):
+            return subprocess.run(["git", "-C", tmp, *a], capture_output=True, text=True, encoding="utf-8", errors="replace")
+
+        def w(text):
+            with open(os.path.join(tmp, "both.md"), "w", encoding="utf-8", newline="") as fh:
+                fh.write(text)
+        g("init", "-q", "-b", "trunk")
+        for k, v in (("user.email", "selftest@example.invalid"), ("user.name", "selftest"), ("commit.gpgsign", "false")):
+            g("config", k, v)
+        w("base\n"); g("add", "-A"); g("commit", "-qm", "base")
+        g("checkout", "-qb", "side"); w("side\n"); g("commit", "-qam", "side")
+        g("checkout", "-q", "trunk"); w("trunk\n"); g("commit", "-qam", "trunk")
+        g("merge", "-q", "side"); w("once\ntwice\ntwice\n")
+        stages = g("ls-files", "-z").stdout.split("\0").count("both.md")
+        if stages != 3:
+            failures.append(f"stages: the fixture must hold a conflicted path in 3 stages (it holds {stages})")
+        if tracked_paths(tmp) != ["both.md"]:
+            failures.append(f"stages: tracked_paths must name a conflicted path once (it names {len(tracked_paths(tmp))})")
+        rows = tracked_files(tmp)
+        if len(rows) != 1 or rows[0][1].splitlines() != ["once", "twice", "twice"]:
+            failures.append(f"stages: tracked_files must read a conflicted path once, its own repeated lines kept (it read {len(rows)})")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def _self_test_paths(failures: list) -> str:
