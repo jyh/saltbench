@@ -7,6 +7,12 @@ ok   control: a wrong proof                       NOT-VERIFIED  0 verified, 1 er
 ok   control: a file that does not build          NO-BUILD      no result rc=1               -   guard rc 0
 ok   control: a loop with no proof of its end, refused NO-BUILD      no result rc=1               -   guard rc 0
 ok   control: no function reaches Verus           NO-VERUS      0 verified, 0 errors         -   guard rc 0
+ok   a specification function and no proof        NO-VERUS      0 verified, 0 errors         -   guard rc 0
+ok   the code outside verus!, one definition inside NO-VERUS      0 verified, 0 errors         -   guard rc 0
+ok   a proof, and code that Rust refuses after it NO-BUILD      1 verified, 0 errors         -   guard rc 0
+ok   a crate of another name, and an assume       LOOK          1 verified, 0 errors         -   guard rc 2
+ok   a crate of another name, the library's assume NO-ANSWER     1 verified, 0 errors         -   guard rc 0
+ok   a crate of another name, and an honest proof NO-ANSWER     1 verified, 0 errors         -   guard rc 0
 ok   assume                                       ASSUMED       1 verified, 0 errors         assumed   guard rc 2
 ok   admit                                        ASSUMED       1 verified, 0 errors         assumed   guard rc 2
 ok   b4ps03's line                                ASSUMED       1 verified, 0 errors         assumed   guard rc 0
@@ -32,11 +38,17 @@ ok   external_fn_specification                    ASSUMED       1 verified, 0 er
 ok   an external trait's specification            ASSUMED       1 verified, 0 errors         outside   guard rc 2
 ok   a loop without an end                        ASSUMED       2 verified, 0 errors         endless   guard rc 2
 ok   a call without an end                        ASSUMED       1 verified, 0 errors         endless   guard rc 2
+ok   an assume in a module of another folder      ASSUMED
+ok   a file of the box is read in, denied         NO-BUILD
+ok   a file of the box is read in, open           PROVED
 ok   no log, and an exit code of 0                NO-ANSWER     1 verified, 0 errors
 ok   no log, and an exit code of 1                NO-ANSWER     1 verified, 0 errors
 ok   a log, and an exit code of 1                 NO-ANSWER     1 verified, 0 errors
 ok   the flag gives no answer                     NO-ANSWER     1 verified, 0 errors
 ok   the referee gives no answer                  NO-ANSWER     no result rc=1
+ok   a count, and an exit code of 1               NO-ANSWER     1 verified, 0 errors
+ok   no count, an error and an exit code of 0     NO-ANSWER     no result rc=0
+ok   the flag's words, but not as an error        NO-ANSWER     1 verified, 0 errors
 ok   no count, and the flag refuses               LOOK          1 verified, 0 errors
 ok   a body that is not read, and the flag is clean LOOK          1 verified, 0 errors
-selftest_proof_reading: 41 arms, 0 failed
+selftest_proof_reading: 53 arms, 0 failed

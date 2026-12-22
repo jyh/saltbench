@@ -12,18 +12,23 @@ its salt-diet cells are read, each once. A cell's `solution.rs` is COPIED and th
   endless   functions excused from a proof that they end (`exec_allows_no_decreases_clause`, `assume_termination`): such a loop can promise anything
   flag      Verus's own `--no-verify --no-cheating`: clean, or refused. It reads no text, but it stops at the first thing and does not know `library` and `endless`
   guard     the exit code of the cell's own guard on the file (0: it saw nothing), when GUARD names it
-  reading   PROVED (0 errors, the five counts are 0 and the flag is clean) | ASSUMED (0 errors, and a count other than `external` is not 0) | LOOK (0 errors, and only
-            `external` is not 0, or only the flag refuses: a person has to say what it is) | NOT-VERIFIED | NO-BUILD (Verus refuses the file before it counts proofs)
-            | NO-VERUS (no function of the file reaches Verus)
-            | NO-ANSWER (one of the runs of Verus gave none, as when a string of the file holds a quote and the log stops; never read as PROVED)
+  reading   PROVED (Verus ends well, with one proof or more and 0 errors; the five counts are 0 and the flag is clean) | ASSUMED (0 errors, and a count other than
+            `external` is not 0) | LOOK (0 errors, and only `external` is not 0, or only the flag refuses: a person has to say what it is) | NOT-VERIFIED
+            | NO-BUILD (the file is refused, before Verus counts proofs or after it) | NO-VERUS (Verus proved nothing: the file gives it no proof to check)
+            | NO-ANSWER (one of the runs of Verus gave none, as when a string of the file holds an odd number of double quotes and the log stops, or the log has no
+            function of the file, as when it names its own crate; a person has to look, and it is never read as PROVED)
 The reading stands beside a result. It is not a score: a pass is the withheld suite's.
 LIMIT: PROVED says that the file proves what it states, not that what it states is the task's contract, nor that every function of the file has a contract. Five kinds
-of trust are counted, and selftest_proof_reading.py plants each; a sixth would pass unseen, unless the flag knows it.
+of trust are counted, and selftest_proof_reading.py plants each; a sixth would pass unseen, unless the flag knows it. A file may hold its code outside `verus!` and one
+small proof inside, and is PROVED: the column `verus` says how many proofs there were.
+VERUS RUNS UNDER THE FENCE of harness/s2rust (check_verus.render_profile): the file is the subject's, and it can ask Verus to read any file of the box.
 THE SUBJECT WRITES INTO THE LOG TOO: a string stands there with its quotes as they are and can imitate any text of it. The library's functions come first in the log and this
 file's behind them, so all that follows the first of this file's counts as its own, and a string can add to a count and never take from one.
-usage also: proof_reading.py --file F: one file, as JSON
+usage also: proof_reading.py --file F: one file that needs no other, as JSON
 """
-import concurrent.futures as cf, glob, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+import concurrent.futures as cf, hashlib, json, os, re, shutil, subprocess, sys, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "s2rust"))
+import check_verus as CV
 H = os.path.expanduser("~/"); VERUS = os.environ.get("VERUS", H + "verus-pin/verus-arm64-macos/verus")
 GUARD = os.environ.get("GUARD"); ENV = dict(os.environ, PATH=H + ".cargo/bin:" + os.environ["PATH"]); BASE = ("--crate-type=lib", "--rlimit", "250", "--smt-option", "smt.random_seed=0")
 FUNCTION, MODULE = re.compile(r'\(Function\s+:name\s+\(Fun\s+:path\s+"([^"]*)"'), re.compile(r':owning_module\s+"([^"]*)"')
@@ -31,6 +36,7 @@ KINDS = (("assumed", re.compile(r"\(>\s+(?!AssertAssumeUserDefinedTypeInvariant\
          ("library", re.compile(r'"vstd!pervasive\.assume\."')),
          ("external", re.compile(r":is_external_body\s+true")), ("outside", re.compile(r":proxy\s+\(@")),
          ("endless", re.compile(r":(?:exec_allows_no_decreases_clause|exec_assume_termination)\s+true")))
+REFUSED = re.compile(r"^error.*not allowed with --no-cheating", re.M); FENCED = True
 HEAD = "model problem field extras root cell sha256_16 verus assumed library external outside endless flag guard reading".split()
 
 
@@ -45,8 +51,17 @@ def counts(vir, crate="solution"):
     return {k: 0 for k, _ in KINDS}, False
 
 
+def copy(repo, d):
+    """every .rs of the repository, in its own folder: solution.rs may declare a module that lies below it. What was built (`target`) stays behind"""
+    for b, ds, fs in os.walk(repo):
+        ds[:] = [x for x in ds if x != "target" and not x.startswith(".")]
+        for f in fs:
+            if f.endswith(".rs"): t = os.path.join(d, os.path.relpath(b, repo)); os.makedirs(t, exist_ok=True); shutil.copy(os.path.join(b, f), t)
+
+
 def run(d, *a, timeout=170):
-    try: p = subprocess.run((VERUS,) + a + ("solution.rs",), cwd=d, env=ENV, capture_output=True, text=True, timeout=timeout); return p.returncode, p.stdout + p.stderr
+    fence = (CV.SANDBOX, "-p", CV.render_profile(VERUS, d)) if FENCED else ()
+    try: p = subprocess.run(fence + (VERUS,) + a + ("solution.rs",), cwd=d, env=dict(ENV, TMPDIR=d), capture_output=True, text=True, timeout=timeout); return p.returncode, p.stdout + p.stderr
     except subprocess.TimeoutExpired: return "TIMEOUT", ""
 
 
@@ -55,18 +70,21 @@ def read(d):
     rc2, _ = run(d, "--crate-type=lib", "--no-verify", "--log", "vir", "--log-dir", log)
     vir = "".join(open(os.path.join(b, f), encoding="utf-8", errors="replace").read() for b, _, fs in os.walk(log) for f in sorted(fs))
     c, any_own = counts(vir); rc3, o3 = run(d, "--crate-type=lib", "--no-verify", "--no-cheating"); v = "%s verified, %s errors" % m.groups() if m else "no result rc=%s" % rc
-    flag = "clean" if rc3 == 0 else "refused" if "not allowed with --no-cheating" in o3 else "-"
-    if not m and rc != 0 and re.search(r"^error", o, re.M): return v, c if rc2 == 0 and vir else None, flag, "NO-BUILD"
-    if rc2 != 0 or not vir: return v, None, flag, "NO-ANSWER"
-    if not m or flag == "-": return v, c, flag, "NO-ANSWER"
-    if not any_own: return v, c, flag, "NO-VERUS"
-    return v, c, flag, "NOT-VERIFIED" if m.group(2) != "0" else "ASSUMED" if any(n for k, n in c.items() if k != "external") else "LOOK" if c["external"] or flag != "clean" else "PROVED"
+    flag = "clean" if rc3 == 0 else "refused" if REFUSED.search(o3) else "-"; c = c if rc2 == 0 and vir else None
+    wrong = m is not None and m.group(2) != "0"      # a wrong proof: Verus counts it and exits 1. Any other exit code but 0 says that the run did not end well
+    if rc != 0 and not wrong: return v, c, flag, "NO-BUILD" if re.search(r"^error", o, re.M) else "NO-ANSWER"
+    if m is None or c is None or flag == "-": return v, c, flag, "NO-ANSWER"
+    if wrong: return v, c, flag, "NOT-VERIFIED"
+    if any(n for k, n in c.items() if k != "external"): return v, c, flag, "ASSUMED"
+    if c["external"] or flag != "clean": return v, c, flag, "LOOK"
+    if m.group(1) == "0": return v, c, flag, "NO-VERUS"
+    return v, c, flag, "PROVED" if any_own else "NO-ANSWER"
 
 
 def one(r):
     d = tempfile.mkdtemp(prefix="proofr.")
     try:
-        for f in glob.glob(H + "%s/%s/repo/*.rs" % (r[6], r[5])): shutil.copy(f, d)
+        copy(H + "%s/%s/repo" % (r[6], r[5]), d)
         g = str(subprocess.run(["bash", GUARD, "solution.rs"], cwd=d, capture_output=True).returncode) if GUARD else "-"
         v, c, flag, w = read(d); sha = hashlib.sha256(open(d + "/solution.rs", "rb").read()).hexdigest()[:16]
         return [r[0], r[1], r[2], r[4], r[6], r[5], sha, v] + [str(c[k]) if c else "-" for k, _ in KINDS] + [flag, g, w]
