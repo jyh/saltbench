@@ -1,0 +1,7 @@
+CONTROL the plant is seen on every axis: True
+== BODIES files 627 characters 720501
+WORDS {'#aesop_stats': 0, '#find_syntax': 0, '#widget': 0, 'from_lrat': 0, 'lrat_proof': 0, 'mk_rpc_widget%': 0, 'pi_lower_bound': 0, 'pi_upper_bound': 0, 'plausible': 0, 'show_panel_widgets': 0, 'success_if_fail_with_msg': 0, 'test_extern': 0, 'trace': 0, 'with_panel_widgets': 0, 'native': 2, 'autoParam': 0, 'Syntax': 0}
+OPTIONS AND NAMED ARGUMENTS {'s': 6, 'p': 5, 'a': 5, 'b': 5, 'h': 5, 'l': 4, 'c': 3, 'cs': 2, 'α': 2, 'x': 2, 'd': 2, 'f': 1, 'rest': 1, 'pos': 1, 'r': 1, 'ls': 1, 'n': 1}
+== COMPILED files 455 characters 1167486
+WORDS {'#aesop_stats': 0, '#find_syntax': 0, '#widget': 0, 'from_lrat': 0, 'lrat_proof': 0, 'mk_rpc_widget%': 0, 'pi_lower_bound': 0, 'pi_upper_bound': 0, 'plausible': 0, 'show_panel_widgets': 0, 'success_if_fail_with_msg': 0, 'test_extern': 0, 'trace': 0, 'with_panel_widgets': 0, 'native': 2, 'autoParam': 0, 'Syntax': 0}
+OPTIONS AND NAMED ARGUMENTS {'s': 6, 'p': 5, 'a': 5, 'b': 5, 'h': 5, 'l': 4, 'c': 3, 'cs': 2, 'α': 2, 'x': 2, 'd': 2, 'f': 1, 'rest': 1, 'pos': 1, 'r': 1, 'ls': 1, 'n': 1}
