@@ -1,7 +1,7 @@
 # cure_drive.py <harness dir> <label> <client version> [variants]: does the exit status come back when CLAUDE_CODE_TMPDIR is short? The pinned client through a
 # scratch cell's OWN rendered fence (render_fence_v3.py of the harness dir), against ../drive/mock.py on the loopback; one run per directory length.
 # No model, no credential, no spend. The directories lie under HOME, are made after the render except the one marked `before`, and are removed at the end.
-# Needs VERUS_ROOT and CARGO_ROOT in the environment, as the renderer does, and mock.py beside it.
+# Needs VERUS_ROOT and CARGO_ROOT in the environment, as the renderer does.
 import hashlib, json, os, shutil, subprocess, sys, time
 
 H, LABEL = os.path.realpath(sys.argv[1]), sys.argv[2]
@@ -45,7 +45,7 @@ try:
             if os.path.exists(C + "/" + x): os.unlink(C + "/" + x)
         e = dict(env); e.pop("CLAUDE_CODE_TMPDIR", None)
         if d: e["CLAUDE_CODE_TMPDIR"] = d
-        mock = subprocess.Popen([sys.executable, "-I", W + "/mock.py", C + "/port", C + "/script.json", C + "/mock.jsonl"])
+        mock = subprocess.Popen([sys.executable, "-I", os.path.join(W, os.pardir, "drive", "mock.py"), C + "/port", C + "/script.json", C + "/mock.jsonl"])
         try:
             for _ in range(100):
                 if os.path.exists(C + "/port") and open(C + "/port").read(): break

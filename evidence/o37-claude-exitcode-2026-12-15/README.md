@@ -82,7 +82,8 @@ Driven here on both pinned clients (`cure-2026-12-21/`), through a scratch cell'
   45, 46, 47 bytes               Exit code 1       its output, as Exit code 1       printed, as a failure  Exit code 7
 ```
 (2.1.280 unset and at all six lengths, `cure-client-2.1.280.out`; 2.1.259 unset, at 44 and at 45, the same, `cure-client-2.1.259.out`. In both files the home directory is written `<home>`,
-so a path there is not as long as it was; the byte count beside it is the measured one.) The 46-byte row is the cell's own `tmp/`, the directory a launcher would pick first.
+so a path there is not as long as it was; the byte count beside it is the measured one. The script's `LAUNCH ENV` line, which shows that the launcher itself sets no `CLAUDE_CODE_TMPDIR`, is left out of
+both. The runs of 2026-12-21 had `mock.py` beside the script; since 2026-12-22 the script takes it from `drive/`, and was run once so.) The 46-byte row is the cell's own `tmp/`, the directory a launcher would pick first.
 
 **What it changes.** Nothing in a count, a landing or a table: no finished cell of this lane had a directory short enough, so every figure above stands. It changes what a later
 registration can do: a per-cell directory with a short path gives the subject its real exit codes under the same fence.
