@@ -1,0 +1,32 @@
+ ep-1dfc195c  None None None calls {} errors {}
+ ep-4c84a867  None None None calls {} errors {}
+09-02T08:09 ep-b115dc91 c94b7143 claude-opus-5 40 PASS calls {'Bash': 4} errors {}
+09-02T08:10 ep-5d6ae8e2 c94b7143 claude-opus-5 40 PASS calls {'Bash': 16} errors {}
+09-02T08:12 ep-ef8d8dbb c94b7143 claude-opus-5 40 HELPERS_SHAPE calls {'Bash': 19} errors {}
+09-02T08:32 ep-ecc1a8ee c94b7143 claude-opus-5 40 SCREEN calls {'Bash': 36} errors {}
+09-02T08:43 ep-44dd23cc c94b7143 claude-opus-5 40 VERIFY_FAIL calls {'Bash': 5} errors {}
+09-02T09:03 ep-34aa0535 c94b7143 claude-opus-5 40 VERIFY_FAIL calls {'Bash': 40} errors {'Bash': 2}
+09-02T09:18 ep-dd13ed30 c94b7143 claude-opus-5 40 PASS calls {'Bash': 23} errors {'Bash': 1}
+09-02T09:23 ep-a2f50c0e c94b7143 claude-opus-5 40 PASS calls {'Bash': 25} errors {}
+09-02T09:28 ep-e3895808 c94b7143 claude-opus-5 40 PASS calls {'Bash': 31} errors {'Bash': 2}
+09-02T09:38 ep-0e3ab1ab c94b7143 claude-opus-5 40 PASS calls {'Bash': 26} errors {}
+09-02T09:43 ep-0951cdb5 c94b7143 claude-opus-5 40 PASS calls {'Bash': 39} errors {'Bash': 2}
+09-02T09:56 ep-b6310c13 c94b7143 claude-opus-5 40 PASS calls {'Bash': 34} errors {}
+09-02T10:04 ep-3e844002 c94b7143 claude-opus-5 40 PASS calls {'Bash': 26} errors {'Bash': 2}
+09-02T10:12 ep-99735220 c94b7143 claude-opus-5 40 PASS calls {'Bash': 38} errors {'Bash': 2}
+09-02T10:27 ep-651e86f2 c94b7143 claude-opus-5 40 PASS calls {'Bash': 37} errors {}
+09-02T15:32 ep-c392a7ac c94b7143 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 40, 'Read': 41} errors {'Bash': 2, 'Read': 3}
+       ('Read', '~/work-rust/ep-c392a7ac/repo/task.rs', 'File content (69166 tokens) exceeds maximum allowed tokens (25000). Use offset and limit parameters to read specific portions of the file, or search f')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "/Us')
+       ('Read', '.claude-bench-rust/projects/-Users-jyh-work-rust-ep-c392a7ac-repo/memory/MEMORY.md', 'File does not exist. Note: your current working directory is ~/work-rust/ep-c392a7ac/repo.')
+09-02T16:27 ep-6da59202 94356882 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 19, 'Read': 22} errors {'Bash': 1, 'Read': 2}
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 92 of 92 bytes): {"file_path": "/Us')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 92 of 92 bytes): {"file_path": "/Us')
+09-02T16:40 ep-c2300e39 94356882 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 14, 'Read': 26} errors {'Read': 1}
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "/Us')
+09-02T16:53 ep-f1b92367 94356882 claude-sonnet-5 40 VERIFY_FAIL calls {'Bash': 18, 'Read': 22} errors {'Read': 1}
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 94 of 94 bytes): {"file_path": "/Us')
+09-02T17:11 ep-5d3d567c 94356882 claude-sonnet-5 120 PASS calls {'Bash': 34, 'Read': 39, 'Edit': 5} errors {'Read': 3}
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 93 of 93 bytes): {"file_path": "/Us')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 82 of 82 bytes): {"file_path": "/Us')
+       ('Read', '', '<tool_use_error>InputValidationError: Read was called with input that could not be parsed as JSON. You sent (first 105 of 105 bytes): {"file_path": "/')
