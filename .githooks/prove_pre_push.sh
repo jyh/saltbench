@@ -783,7 +783,7 @@ expect_out red-23f-own-leak "leak23f.txt"
 [ "$(remote_tip ff23e)" = "$TIP23F" ] && printf '       +   red-23f-own-leak: the remote ref did not move\n' || bad "red-23f-own-leak: THE REMOTE REF MOVED"
 git -C "$W" checkout -q main
 # ARM 23g -- the remote's DEFAULT branch was taken back past a leaking commit (a purge) and this clone has not fetched since: its
-#   refs/remotes/origin/main still holds the commit. A push of main would publish it again, so main's own push is always read.
+#   refs/remotes/origin/main still holds the commit. A push of main would publish it again, so main's own push is read.
 note "ARM 23g the remote's main was rewound; a stale clone pushes it  expect 1"
 MAIN23G=$(git -C "$W" rev-parse main)
 git --git-dir="$REMOTE" update-ref refs/heads/main "$(git -C "$W" rev-parse main~1)"
@@ -791,6 +791,42 @@ git --git-dir="$REMOTE" update-ref refs/heads/main "$(git -C "$W" rev-parse main
 run_push 1 red-23g-rewound origin main
 expect_out red-23g-rewound "residue23e.txt"
 git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
+# ARM 23j to 23n (a first reader of #553). A purge does not take the branch back, it REWRITES it: the remote's tip is then no ancestor of this
+#   clone's main, and the push went the other way through the hook, where a stale refs/remotes/origin/main made the leak read as public (23j).
+#   What such a push would bring back cannot be read before a fetch, so it is refused. After one it is read (23k), and a clean forced push
+#   from a clone that has fetched is let through (23l). A default branch that is GONE from the remote is the same case (23m). Any other branch is
+#   judged against the default branch, whatever its own remote tip is (23n).
+note "ARM 23j the remote's main was REWRITTEN; a stale clone forces it   expect 1"
+NEW23J=$(git --git-dir="$REMOTE" -c user.name=t -c user.email=t@example.invalid commit-tree "main~1^{tree}" -p main~1 -m "main: the residue commit rewritten") || NEW23J=
+[ -n "$NEW23J" ] && git --git-dir="$REMOTE" update-ref refs/heads/main "$NEW23J" || bad "ARM 23j fixture: the remote's main was not rewritten"
+if git -C "$W" cat-file -e "$NEW23J" 2>/dev/null || [ "$(git -C "$W" rev-parse refs/remotes/origin/main)" != "$MAIN23G" ]; then bad "ARM 23j fixture: the clone is not stale"; fi
+run_push 1 red-23j-rewritten -f origin main
+expect_out red-23j-rewritten "is not what this clone last fetched"
+[ "$(remote_tip main)" = "$NEW23J" ] && printf '       +   red-23j-rewritten: the remote ref did not move\n' || bad "red-23j-rewritten: THE PURGED COMMIT IS BACK ON THE REMOTE"
+note "ARM 23k the same push after a fetch: it is read                   expect 1"
+git -C "$W" fetch -q origin
+run_push 1 red-23k-fetched -f origin main
+expect_out red-23k-fetched "residue23e.txt"
+note "ARM 23l a forced rewind of main from a clone that has fetched     expect 0"
+run_push 0 green-23l-rewind -f origin "$NEW23J~1:refs/heads/main"
+[ "$(remote_tip main)" = "$(git -C "$W" rev-parse "$NEW23J~1")" ] || bad "green-23l-rewind: the remote ref did not move"
+git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
+git -C "$W" fetch -q origin
+note "ARM 23m main is GONE from the remote; a stale clone pushes it     expect 1"
+git --git-dir="$REMOTE" update-ref -d refs/heads/main
+[ "$(git -C "$W" rev-parse refs/remotes/origin/main)" = "$MAIN23G" ] || bad "ARM 23m fixture: the clone is not stale"
+run_push 1 red-23m-gone origin main
+expect_out red-23m-gone "is not what this clone last fetched"
+[ -z "$(remote_tip main)" ] || bad "red-23m-gone: THE BRANCH IS BACK ON THE REMOTE"
+git --git-dir="$REMOTE" update-ref refs/heads/main "$MAIN23G"
+note "ARM 23n another branch, amended and forced (control)              expect 0"
+git -C "$W" checkout -q -b amend23 main
+commit_file feat23n.txt "nothing wrong with this line" "amend23: first wording"
+git -C "$W" push -q --no-verify origin amend23 2>/dev/null || bad "ARM 23n fixture: amend23 did not reach the remote"
+git -C "$W" commit -q --no-verify --amend -m "amend23: second wording"
+run_push 0 green-23n-amended -f origin amend23
+expect_out green-23n-amended "1 commit(s) scanned"
+git -C "$W" checkout -q main
 # ARM 23h -- the fast-forward of a branch whose NAME carries a refused word: nothing is scanned, and the name is still asked.
 note "ARM 23h a fast-forward under a refused branch name            expect 1"
 git -C "$W" push -q --no-verify origin "main~2:refs/heads/ff-$KIN_WORD" 2>/dev/null || bad "ARM 23h fixture: the branch did not reach the remote"
@@ -1033,7 +1069,14 @@ git -C "$W" tag -f -a tag-26d -m "a clean message, again" HEAD >/dev/null
 run_push 0 green-26d-again -f second refs/tags/tag-26d
 expect_out green-26d-again "present target on the remote pushed to"
 expect_no_out green-26d-again "on origin (public)"
-git -C "$W" checkout -q main
+# ARM 26e -- another remote's main is not origin's: this clone's copy of ORIGIN's main says nothing about how fresh its view of that remote is,
+#   so ARM 23j's refusal is not for it.
+note "ARM 26e origin's default branch forced over another remote's own expect 0"
+D26E=$(git -C "$W" symbolic-ref -q refs/remotes/origin/HEAD 2>/dev/null) || D26E=refs/remotes/origin/main
+D26E=${D26E#refs/remotes/origin/}   # the arms above may have left another default branch than main
+git -C "$W" push -q -f --no-verify second "alien26:refs/heads/$D26E" 2>/dev/null || bad "ARM 26e fixture: the second remote has no $D26E of its own"
+run_push 0 green-26e-other -f second "refs/remotes/origin/$D26E:refs/heads/$D26E"
+expect_out green-26e-other "judged by origin's refs"
 git -C "$W" checkout -q main
 git -C "$W" remote remove second
 git -C "$W" remote remove old
