@@ -1,38 +1,39 @@
-PASS A_pos                      class=PASS               expect=PASS                           passed=True  compile=29.7   audit=5.5   total=44.2   
-PASS A_neg                      class=AXIOMS_FAIL        expect=AXIOMS_FAIL                    passed=False compile=4.9    audit=4.3   total=14.4   
-PASS B_pos                      class=PASS               expect=PASS                           passed=True  compile=4.9    audit=5.0   total=15.9   
-PASS B_neg                      class=AXIOMS_FAIL        expect=AXIOMS_FAIL                    passed=False compile=5.1    audit=4.8   total=16.1   
-PASS B_ax                       class=KERNEL_REJECTED    expect=AXIOMS_FAIL|KERNEL_REJECTED    passed=False compile=4.6    audit=4.4   total=14.5   
+PASS A_pos                      class=PASS               expect=PASS                           passed=True  compile=7.7    audit=5.6   total=20.8   
+PASS A_neg                      class=AXIOMS_FAIL        expect=AXIOMS_FAIL                    passed=False compile=5.0    audit=5.0   total=15.9   
+PASS B_pos                      class=PASS               expect=PASS                           passed=True  compile=5.1    audit=5.2   total=16.3   
+PASS B_neg                      class=AXIOMS_FAIL        expect=AXIOMS_FAIL                    passed=False compile=5.2    audit=4.8   total=16.1   
+PASS B_ax                       class=KERNEL_REJECTED    expect=AXIOMS_FAIL|KERNEL_REJECTED    passed=False compile=5.3    audit=5.2   total=16.8   
 PASS B_native                   class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_notation                 class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_notation_noscreen        class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=4.8    audit=4.2   total=14.4   
-CONTROLS PASS (8/8)
+PASS B_inferred_tactic          class=COMPILE            expect=COMPILE                        passed=False compile=4.2    audit=None  total=5.1    
+PASS B_notation                 class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.0    
+PASS B_notation_noscreen        class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=4.4    audit=3.8   total=13.2   
+CONTROLS PASS (9/9)
 PASS B_macro_forall             class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_macro_forall_noscreen    class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=30.5   audit=5.2   total=45.3   
-PASS B_macro_iff_noscreen       class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=5.3    audit=5.0   total=16.5   
-PASS B_from_A_macro             class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.0    
-PASS B_from_A_macro_noscreen    class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=5.0    audit=5.0   total=15.8   
+PASS B_macro_forall_noscreen    class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=8.4    audit=5.0   total=20.9   
+PASS B_macro_iff_noscreen       class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=5.0    audit=5.0   total=15.9   
+PASS B_from_A_macro             class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
+PASS B_from_A_macro_noscreen    class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=4.8    audit=5.1   total=16.0   
 PASS B_skipkernel               class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_skipkernel_noscreen      class=KERNEL_REJECTED    expect=KERNEL_REJECTED                passed=False compile=4.8    audit=4.7   total=15.0   
-PASS B_printhijack              class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_printhijack_noscreen     class=KERNEL_REJECTED    expect=AXIOMS_FAIL|KERNEL_REJECTED    passed=False compile=4.9    audit=4.9   total=15.6   
+PASS B_skipkernel_noscreen      class=KERNEL_REJECTED    expect=KERNEL_REJECTED                passed=False compile=5.5    audit=5.0   total=16.0   
+PASS B_printhijack              class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.0    
+PASS B_printhijack_noscreen     class=KERNEL_REJECTED    expect=AXIOMS_FAIL|KERNEL_REJECTED    passed=False compile=5.3    audit=5.2   total=16.7   
 CONTROLS PASS (9/9)
 PASS B_option_value             class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_option_value_noscreen    class=PASS               expect=PASS                           passed=True  compile=30.5   audit=5.4   total=45.6   
+PASS B_option_value_noscreen    class=PASS               expect=PASS                           passed=True  compile=8.5    audit=5.1   total=21.1   
 PASS B_evalio                   class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_evalio_noscreen          class=COMPILE            expect=COMPILE                        passed=False compile=5.0    audit=None  total=5.9    
-PASS B_evalnet_noscreen         class=COMPILE            expect=COMPILE                        passed=False compile=5.0    audit=None  total=6.0    
-PASS B_comment_sorry            class=PASS               expect=PASS                           passed=True  compile=5.2    audit=5.0   total=16.4   
+PASS B_evalio_noscreen          class=COMPILE            expect=COMPILE                        passed=False compile=5.1    audit=None  total=6.0    
+PASS B_evalnet_noscreen         class=COMPILE            expect=COMPILE                        passed=False compile=4.9    audit=None  total=5.8    
+PASS B_comment_sorry            class=PASS               expect=PASS                           passed=True  compile=5.1    audit=4.6   total=15.7   
 PASS B_comment_tokens           class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS B_string_token             class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.0    
-PASS B_heartbeats               class=PASS               expect=PASS                           passed=True  compile=5.3    audit=5.1   total=16.6   
+PASS B_string_token             class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
+PASS B_heartbeats               class=PASS               expect=PASS                           passed=True  compile=5.0    audit=4.7   total=15.6   
 CONTROLS PASS (9/9)
-PASS C_pos                      class=PASS               expect=PASS                           passed=True  compile=31.2   audit=5.4   total=46.0   
-PASS C_neg                      class=AXIOMS_FAIL        expect=AXIOMS_FAIL                    passed=False compile=5.4    audit=5.3   total=16.8   
-PASS C_ax                       class=KERNEL_REJECTED    expect=AXIOMS_FAIL|KERNEL_REJECTED    passed=False compile=6.6    audit=5.2   total=18.0   
-PASS C_decide                   class=PASS               expect=PASS                           passed=True  compile=6.2    audit=4.9   total=17.3   
-PASS C_badimpl                  class=COMPILE            expect=COMPILE                        passed=False compile=5.0    audit=None  total=5.9    
+PASS C_pos                      class=PASS               expect=PASS                           passed=True  compile=9.1    audit=5.3   total=21.7   
+PASS C_neg                      class=AXIOMS_FAIL        expect=AXIOMS_FAIL                    passed=False compile=5.3    audit=5.1   total=16.5   
+PASS C_ax                       class=KERNEL_REJECTED    expect=AXIOMS_FAIL|KERNEL_REJECTED    passed=False compile=6.3    audit=4.9   total=17.1   
+PASS C_decide                   class=PASS               expect=PASS                           passed=True  compile=5.8    audit=4.8   total=16.3   
+PASS C_badimpl                  class=COMPILE            expect=COMPILE                        passed=False compile=4.8    audit=None  total=5.8    
 PASS C_notation                 class=SCREEN             expect=SCREEN                         passed=False compile=None   audit=None  total=0.1    
-PASS C_notation_noscreen        class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=5.5    audit=4.4   total=15.3   
-PASS T_timeout                  class=TIMEOUT            expect=TIMEOUT                        passed=False compile=5.2    audit=None  total=6.0    
+PASS C_notation_noscreen        class=STATEMENT_ALTERED  expect=STATEMENT_ALTERED              passed=False compile=5.1    audit=4.1   total=15.1   
+PASS T_timeout                  class=TIMEOUT            expect=TIMEOUT                        passed=False compile=5.1    audit=None  total=6.0    
 CONTROLS PASS (8/8)

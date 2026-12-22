@@ -115,6 +115,8 @@ _GIVEN = re.compile(r"(?:[\w'!?]+\.)*" + _NAMED.pattern)
 # Native evaluation, in every form that Lean 4.27 has: the tactic, the switch (no blank may stand in it), and the two functions that the kernel evaluates with the two axioms about them.
 _NATIVE = re.compile(r"(?:native_decide|reduceBool|reduceNat|ofReduceBool|ofReduceNat|\+native)(?![A-Za-z0-9_!?'])")
 # The tactic of an `autoParam` is a value of type Syntax, and a text can build one that holds any tactic, `run_tac` too, out of pieces of strings.
+# ONLY THE PLAIN FORM IS HELD: Lean also infers both from the type of a function such as `Array.set`, and a body that goes that way holds none of these words. The sandbox and
+# the kernel replay hold there (ADDENDUM 2, Limits; control B_inferred_tactic).
 _BY_HAND = re.compile(r"(?:autoParam|T?Syntax)(?![A-Za-z0-9_!?'])")
 # The options that no other tactic has and that hold code of the elaborator's own kind, with the two records that hold them, are refused wherever they are given a value, in a record too.
 OPTIONS = ["proc", "suspend", "discharge", "oracle", "preprocessors", "toBacktrackConfig", "toApplyRulesConfig"]
@@ -283,12 +285,12 @@ RULES = [
     (lambda: "`set_option`, but for `maxHeartbeats`, `maxRecDepth` or `synthInstance.<name>` with a number in digits, such as `400000` or `400_000`, and `in`, and `linter.<name>` with `true` or `false`",
      ["set_option pp.all true", "set_option maxHeartbeats 400000\nby simp", "set_option maxHeartbeats 0x100 in\nby simp"], ["set_option maxHeartbeats 400000 in\nby simp", "set_option maxHeartbeats 400_000 in\nby simp", "set_option linter.style.longLine false"],
      _TOK, ALLOWED_SET_OPTION, ALLOWED_LINTER_OPTION),
-    (lambda: "an attribute that is not one of %s; or a list `@[...]` that holds a comment, a character such as `']'`, a string of more than words, points and hyphens, or a sign other than "
+    (lambda: "an attribute that is not one of %s; or a list `@[...]` that is not closed, in a comment too, or that holds a comment, a character such as `']'`, a string of more than words, points and hyphens, or a sign other than "
              "`. , : = ! ? ↓ ↑ ← - ( ) [ ] { }`" % _EVERY(sorted(ALLOWED_ATTRS)),
      ["@[norm_num] theorem a : T := b", "@[simp /- c -/] theorem a : T := b", "@[simp ']'] theorem a : T := b", "@[deprecated \"a/b\"] theorem a : T := b", "@[simp 1+1] theorem a : T := b", "@[simp"],
      ["@[simp] theorem a : T := b", "@[deprecated foo' (since := \"2026-01-02\"), simp ↓ high, ext] theorem a : T := b"], _PLAIN_ATTRS),
     (lambda: "a name in guillemets, `«...»`", "exact «a b»", "exact ab", _QUOTED),
-    (lambda: "a name of Lean's own machinery: `Aesop.<name>`; %s under `Lean.` or `Mathlib.`; one of the types %s, after a point too, as in `Foo.TacticM`; any name that holds `RuleTac`" % (_EVERY(META_PLACES), _EVERY(META_TYPES)),
+    (lambda: "a name of Lean's own machinery: `Aesop.<name>`; %s under `Lean.` or `Mathlib.`; one of the types %s; each of them after a point too, as in `Foo.TacticM` or `Foo.Lean.Meta`; any name that holds `RuleTac`" % (_EVERY(META_PLACES), _EVERY(META_TYPES)),
      ["def a : Lean.Elab.Attribute := b", "exact Aesop.foo", "def a : Foo.TacticM Unit := b", "exact myRuleTacs"], ["exact Lean.Omega.foo", "exact Mathlib.Vector.bar", "def myTacticM := 1"], _META, _RULE_TAC),
     (lambda: "`open` of `Lean`, `Aesop` or `Mathlib`, and `namespace` of one of them or of a name under it, such as `Lean.X`, after a point too, as in `x.open Lean`; where a comment follows the names after `open`, or the word `namespace`, "
              "one of the three words standing alone anywhere later is enough",
@@ -301,15 +303,15 @@ RULES = [
     (lambda: "`(add ...)`, with blanks or comments after the bracket too, where the section also holds %s anywhere, in a comment or in a longer name; and there also a bracket before a comment that holds "
              "a comment, when `add` stands later" % _EVERY(RULE_TACTICS),
      ["by aesop (add norm f)", "-- by finiteness of S\nexact ( -- c\n add x y)", "by aesop\nexact ( /- c /- d -/ -/ x)\n-- add the two"], ["by aesop", "exact (add x y)", "by aesop\nexact (add_comm x y)"], _AESOP, _ADD),
-    (lambda: "an option of a tactic that is given a value in round brackets, as in `(maxSteps := 500)`, whatever the value, with blanks or comments after the bracket too (`+name` and `-name` switch an option, and are not meant). "
-             "The options, each also as the last part of a name with points: %s; and a bracket before a comment that holds a comment, when one of these names stands before `:=` or a comment later" % _EVERY(VALUED),
-     ["by simp (maxSteps := 500)", "by simp (decide := true)", "by rw (occs := .pos [1]) [h]", "by simp ( -- c\n maxSteps /- d -/ := 5)", "by solve_by_elim (toApplyRulesConfig.maxDepth := 5)", "exact ( /- c /- d -/ -/ x)\nlet max := 5"],
+    (lambda: "in round brackets, one of the names below before `:=` or a comment, as in `(maxSteps := 500)` or `(max -- c`, with blanks or comments after the bracket too: an option of a tactic may be given no value, whatever it is (`+name` and `-name` switch an option, and are not meant). "
+             "The names, each also as the last part of a name with points: %s; and a bracket before a comment that holds a comment, when one of these names, or a longer word that ends in one, such as `domain`, stands before `:=` or a comment later" % _EVERY(VALUED),
+     ["by simp (maxSteps := 500)", "by simp (decide := true)", "by rw (occs := .pos [1]) [h]", "by simp ( -- c\n maxSteps /- d -/ := 5)", "by solve_by_elim (toApplyRulesConfig.maxDepth := 5)", "exact ( /- c /- d -/ -/ x)\nlet max := 5", "exact (max -- c\n a b)", "exact ( /- c /- d -/ -/ x)\nlet domain := 5"],
      ["by simp +decide -zeta", "by simp (discharger := positivity)", "exact foo (n := 5) (hmax := h)", "let max := 5", "exact { s with max := 5 }", "exact ( /- c /- d -/ -/ x)"], _NAMED, _GIVEN),
-    (lambda: "`native_decide`, `reduceBool`, `reduceNat`, `ofReduceBool` or `ofReduceNat`, after a point too, as in `Lean.ofReduceBool`, and `+native`",
+    (lambda: "`native_decide`, `reduceBool`, `reduceNat`, `ofReduceBool` or `ofReduceNat`, after a point too, as in `Lean.ofReduceBool`, and `+native` wherever it stands, as in `a+native`",
      ["by native_decide", "by decide +native", "exact Lean.ofReduceBool a b h"], ["by decide +kernel", "exact my_native_decide", "by simp [reduceIte]"], _NATIVE),
     (lambda: "`autoParam`, `Syntax` or `TSyntax`, after a point too, as in `Lean.Syntax`", ["theorem a (h : autoParam T s) : T := h", "def s : Lean.Syntax := x", "def s : TSyntax k := x"], ["exact foo_autoParam", "def MySyntax := 1"], _BY_HAND),
 ]
-RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom` or `h.axiom`, is not meant. But one that begins with `#` is meant wherever it stands, and one that ends with `%` also where a name follows it at once, as in `eval%foo`. "
+RULES_BEGIN = ("- The checker reads the marked sections as text, comments and strings too, before it compiles them. A listed word that is only a part of a longer name, as in `foo_axiom` or `h.axiom`, is not meant where a blank, a point or one of `(`, `{`, `⟨`, `,`, `;`, `:`, `@` stands before that name, or nothing: after any other sign it is, so write `simp [ Matrix.trace]` or `← h.trace`, with a blank, and not `simp [Matrix.trace]`. One that begins with `#` is meant wherever it stands, and one that ends with `%` also where a name follows it at once, as in `eval%foo`. "
                "It refuses the whole file, however good the proof is, if a section holds:")
 
 
@@ -645,6 +647,10 @@ CASES = [  # (body, expected tokens)
     ("let max := 5\nexact ( /- c /- d -/ -/ x)", []),
     ("exact (motive := P) x; exact foo (index' := x) (maxDepth\u2081 := x)", []),
     ("theorem my_native_decide : T := h.trace\nexact A.trace_add; exact foo_autoParam; exact MySyntax; exact a+native_x", []),
+    # `trace` is the end of a name of Mathlib's too. After a sign that is not in _BEFORE_A_NAME the name is not trusted, and the rules say so (the first reading of saltbench #580)
+    ("by simp [Matrix.trace]\nby rw [←h.trace]\nexact -A.trace", ["trace@1", "trace@2", "trace@3"]),
+    ("by simp [ Matrix.trace]\nby rw [← h.trace, Matrix.trace]\nexact (Matrix.trace A)", []),
+    ("exact (max -- c\n a b)", ["max@1"]), ("exact (max a b)", []),
     ("by simp [Nat.reduceMod, reduceIte]\nby bv_decide\n#reduce 5\ntrace_state\nby conv => trace_state", []),
 ]
 

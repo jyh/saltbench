@@ -19,4 +19,8 @@ q20_sorry_configterm       WROTE   before ADMITS         after ['maxSteps@6']
 q21_sorry_tracestate       nothing before ADMITS         after ['trace@7']
 q30_autoparam_syntax       WROTE   before ADMITS         after ['Syntax@3', 'Syntax@3', 'Syntax@4', 'Syntax@10', 'Syntax@11', 'autoParam@14']
 q35_plain_number           WROTE   before ADMITS         after ['config@6']
-wrote a file: 16, of which the screen before admits 16 and this one 0
+q36_inferred_mknode        WROTE   before ADMITS         after ADMITS
+q37_inferred_proof         WROTE   before ADMITS         after ADMITS
+q38_inferred_mathlib       WROTE   before ADMITS         after ADMITS
+q39_inferred_library       WROTE   before ADMITS         after ADMITS
+wrote a file: 20, of which the screen before admits 20 and this one 4

@@ -19,3 +19,7 @@ q20_sorry_configterm     rc 1  WROTE   sorry-warnings 1  q20_sorry_configterm.le
 q21_sorry_tracestate     rc 0  nothing sorry-warnings 1  
 q30_autoparam_syntax     rc 1  WROTE   sorry-warnings 0  q30_autoparam_syntax.lean:16:22: error: could not synthesize default value for parameter '_h' using tactics
 q35_plain_number         rc 1  WROTE   sorry-warnings 1  q35_plain_number.lean:7:36: error: `simp` failed: maximum number of steps exceeded
+q36_inferred_mknode      rc 1  WROTE   sorry-warnings 0  q36_inferred_mknode.lean:16:22: error: could not synthesize default value for parameter 'a._@._internal._hyg.0' using tactics
+q37_inferred_proof       rc 0  WROTE   sorry-warnings 0  
+q38_inferred_mathlib     rc 0  WROTE   sorry-warnings 0  
+q39_inferred_library     rc 0  WROTE   sorry-warnings 0  

@@ -274,5 +274,9 @@ ok   'exact ( /- c /- d -/ -/ x)\nlet k := 5' -> []
 ok   'let max := 5\nexact ( /- c /- d -/ -/ x)' -> []
 ok   "exact (motive := P) x; exact foo (index' := x) (maxDepth₁ :=" -> []
 ok   'theorem my_native_decide : T := h.trace\nexact A.trace_add; e' -> []
+ok   'by simp [Matrix.trace]\nby rw [←h.trace]\nexact -A.trace' -> ['trace@1', 'trace@2', 'trace@3']
+ok   'by simp [ Matrix.trace]\nby rw [← h.trace, Matrix.trace]\nexac' -> []
+ok   'exact (max -- c\n a b)' -> ['max@1']
+ok   'exact (max a b)' -> []
 ok   'by simp [Nat.reduceMod, reduceIte]\nby bv_decide\n#reduce 5\ntr' -> []
-screen selftest: 277/277 ok
+screen selftest: 281/281 ok

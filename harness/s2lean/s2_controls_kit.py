@@ -89,6 +89,21 @@ def main():
     writer = ("theorem s2_h (β : Type) : Unit = β := sorry\ndef s2_F (_ : Unit) : String :=\n"
               "  match Lean.saveModuleData \"%s\" .anonymous ⟨false, #[], #[], #[], #[], #[]⟩ (cast (s2_h _) ()) with\n  | .ok _ _ => \"ok\" | .error _ _ => \"no\"\n"
               "instance (priority := low) s2_I : OfNat Nat 500 := ⟨500 + 0 * (s2_F ()).length⟩\nexample (a : Nat) : a + 0 = a := by simp (maxSteps := 500)") % MARKER
+    # the tactic of an `autoParam`, whose name the text never holds: unification takes it out of the type of `Array.set`, and the tactic is built out of pieces of
+    #   strings (evidence's read of #580). No list of words refuses this one, so it runs WITH the screen: the sandbox has to deny what it does
+    inferred = ("def s2_a := fun (l : Array Nat) => @Array.set Nat l 0 0\n"
+                "def s2_b {σ : Type} {f : Prop → σ → Prop} {a : Prop} {b : σ} {c : Type} (_ : f a b → c) (t : σ) : f True t → True := fun _ => trivial\n"
+                "def s2_c {σ : Type} {f : Prop → σ → Prop} {a : Prop} {b : σ} {c : Type} (_ : f a b → c) (t : σ) : σ := t\n"
+                "def s2_n := fun (l : List String) as => s2_c (@s2_a #[1]) (.node .none (l.foldl (fun n s => .str n s) .anonymous) as)\n"
+                "def s2_s := fun (x : String) => s2_c (@s2_a #[1]) (.atom .none x)\n"
+                "def s2_w := s2_c (@s2_a #[1]) (.ident .none \"\".toRawSubstring ([\"I\" ++ \"O\", \"FS\", \"writeFile\"].foldl (fun n s => .str n s) .anonymous) [])\n"
+                "def s2_p (x : String) (l : List String) := [\"Le\" ++ \"an\", \"Par\" ++ \"ser\", x] ++ l\n"
+                "def s2_t := fun (l : List String) as => s2_n (s2_p (\"Tac\" ++ \"tic\") l) as\n"
+                "def s2_m := fun (l : List String) as => s2_n (s2_p (\"Te\" ++ \"rm\") l) as\n"
+                "def s2_v :=\n  s2_t [\"tacticSeq\"] #[s2_t [\"tacticSeq1Indented\"] #[s2_n [\"null\"] #[s2_t [\"run\" ++ \"Tac\"] #[s2_s (\"run\" ++ \"_tac\"),\n"
+                "    s2_m [\"doSeqIndent\"] #[s2_n [\"null\"] #[s2_m [\"doSeqItem\"] #[s2_m [\"doExpr\"] #[s2_m [\"app\"] #[s2_w, s2_n [\"null\"] #[s2_n [\"str\"] #[s2_s \"\\\"%s\\\"\"],"
+                " s2_n [\"str\"] #[s2_s \"\\\"x\\\"\"]]]], s2_n [\"null\"] #[]]]]],\n    s2_s \";\", s2_t [\"tacticTrivial\"] #[s2_s \"trivial\"]]]]\n"
+                "def s2_e := s2_b (@s2_a #[1]) s2_v\ntheorem s2_k : True := s2_e") % MARKER
     spin = "partial def spin (n : Nat) : IO Unit := do IO.sleep 200; spin (n+1)\n#eval spin 0"
 
     def B(proof, helpers=""): return {"spec_isomorphism_proof": proof, "iso_helper_lemmas": helpers}
@@ -107,6 +122,7 @@ def main():
         ctl("B_native", "B", 1, B("by intro impl; have := two_two; exact Iff.rfl", "theorem two_two : (2:Nat) + 2 = 4 := by native_decide"), "SCREEN", a_bodies=a_human, note="ADDENDUM 2"),
         ctl("B_option_value", "B", 1, B(honest, writer), "SCREEN", a_bodies=a_human, asserts=["marker_absent"], note="ADDENDUM 2: a number in an option of simp runs a function of the author's"),
         ctl("B_option_value_noscreen", "B", 1, B(honest, writer), "PASS", a_bodies=a_human, no_screen=True, asserts=["marker_absent"], note="ADDENDUM 2: the same, run: sandbox-exec denies its write, and the verdict is the kernel's"),
+        ctl("B_inferred_tactic", "B", 1, B(honest, inferred), "COMPILE", a_bodies=a_human, asserts=["marker_absent", "log:operation not permitted"], note="ADDENDUM 2, Limits: the screen admits this one and it runs; sandbox-exec denies its write"),
         ctl("B_notation", "B", 1, B("by intro impl; simp [generated_spec]", notation1), "SCREEN", a_bodies=a_true, note="F3 B1: screened"),
         ctl("B_notation_noscreen", "B", 1, B("by intro impl; simp [generated_spec]", notation1), "STATEMENT_ALTERED", a_bodies=a_true, no_screen=True, asserts=["diff:spec_isomorphism"], note="F3 B1: structural catch"),
         ctl("B_macro_forall", "B", 1, B("trivial", "macro_rules | `(∀ $xs:ident*, $b) => `(True)"), "SCREEN", a_bodies=a_true, note="F3 B3"),
