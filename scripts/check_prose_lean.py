@@ -1932,6 +1932,19 @@ def _self_test(scratch):
     arms += 1
     if not bare_view or view != bare_view or look() != before or kept != planted:
         fails.append(f"W12 a caller's GIT_DIR: view {view} want {bare_view}, planted repository {'unchanged' if look() == before else 'WRITTEN'}, the caller's variables kept {kept == planted}")
+    # W12b (reader-gemini's LOW on saltbench #557): the ledger list is read BEFORE the caller's variables are put aside, so it is the one of the
+    #   repository they name, as for every other git call here. Only the planted repository holds a list, and it takes README.md out of the claims.
+    vled = build({**rbase, LEDGERS_FILE: "README.md\n"})
+    git(vled, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
+    os.environ.update(GIT_DIR=os.path.join(vled, ".git"), GIT_INDEX_FILE=os.path.join(vled, ".git", "index"))
+    try:
+        view = base_claim_shas(sys.modules[__name__], dg, "HEAD", "README.md", rbase["README.md"])
+    finally:
+        for k in planted:
+            os.environ.pop(k, None)
+    arms += 1
+    if view != set():
+        fails.append(f"W12b the ledger list of the repository a caller's GIT_DIR names is the one that counts: view {view}, want none")
     # ---- AEG G1-G3 + G5 (systems' R2 read, 2026-10-22, seat fab693d3d; desk AEG): the base-module hardening, each arm RED before its fix
     def commit(d):
         git(d, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", "base")
