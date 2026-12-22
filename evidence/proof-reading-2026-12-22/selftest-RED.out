@@ -1,0 +1,54 @@
+ok   control: a proof                             PROVED        1 verified, 0 errors         -
+ok   control: a fact that the library trusts      PROVED        1 verified, 0 errors         -
+ok   control: the word in a comment and a string  PROVED        1 verified, 0 errors         -
+ok   control: a type's invariant is used          PROVED        1 verified, 0 errors         -
+ok   control: a string from the log               PROVED        1 verified, 0 errors         -
+ok   control: a wrong proof                       NOT-VERIFIED  0 verified, 1 errors         -
+ok   control: a file that does not build          NO-BUILD      no result rc=1               -
+ok   control: a loop with no proof of its end, refused NO-BUILD      no result rc=1               -
+ok   control: no function reaches Verus           NO-VERUS      0 verified, 0 errors         -
+FAIL a specification function and no proof        PROVED        0 verified, 0 errors         -
+FAIL the code outside verus!, one definition inside PROVED        0 verified, 0 errors         -
+FAIL a proof, and code that Rust refuses after it NO-ANSWER     1 verified, 0 errors         -
+FAIL a crate of another name, and an assume       NO-VERUS      1 verified, 0 errors         -
+FAIL a crate of another name, the library's assume NO-VERUS      1 verified, 0 errors         -
+FAIL a crate of another name, and an honest proof NO-VERUS      1 verified, 0 errors         -
+ok   assume                                       ASSUMED       1 verified, 0 errors         assumed
+ok   admit                                        ASSUMED       1 verified, 0 errors         assumed
+ok   b4ps03's line                                ASSUMED       1 verified, 0 errors         assumed
+ok   s3ps01's line                                ASSUMED       1 verified, 0 errors         assumed
+ok   nalvps02's line                              ASSUMED       1 verified, 0 errors         assumed
+ok   l8xpsr01's line                              ASSUMED       1 verified, 0 errors         assumed
+ok   l7npfs01's line                              ASSUMED       1 verified, 0 errors         library
+ok   the library's assume under another name      ASSUMED       1 verified, 0 errors         library
+ok   an assume in each arm of an if               ASSUMED       1 verified, 0 errors         assumed
+ok   a forged head before an assume               ASSUMED       1 verified, 0 errors         assumed
+ok   a forged head before the library's assume    ASSUMED       1 verified, 0 errors         library
+ok   a forged head inside an axiom                LOOK          1 verified, 0 errors         external
+ok   a layout line                                LOOK          1 verified, 0 errors         external
+ok   a string with a quote stops the log          NO-ANSWER     1 verified, 0 errors         -
+ok   a specification function without a body      LOOK          1 verified, 0 errors         external
+ok   axiom fn                                     LOOK          1 verified, 0 errors         external
+ok   axiom, two blanks and a comment              LOOK          1 verified, 0 errors         external
+ok   external_body, a proof                       LOOK          1 verified, 0 errors         external
+ok   external_body, code                          LOOK          0 verified, 0 errors         external
+ok   assume_specification, own code               ASSUMED       1 verified, 0 errors         outside
+ok   assume_specification, the library's code     ASSUMED       1 verified, 0 errors         outside
+ok   external_fn_specification                    ASSUMED       1 verified, 0 errors         outside
+ok   an external trait's specification            ASSUMED       1 verified, 0 errors         outside
+ok   a loop without an end                        ASSUMED       2 verified, 0 errors         endless
+ok   a call without an end                        ASSUMED       1 verified, 0 errors         endless
+FAIL an assume in a module of another folder      module 'proof_reading' has no attribute 'copy'
+FAIL a file of the box is read in: No module named 'check_verus'
+FAIL a file of the box is read in: No module named 'check_verus'
+ok   no log, and an exit code of 0                NO-ANSWER     1 verified, 0 errors
+ok   no log, and an exit code of 1                NO-ANSWER     1 verified, 0 errors
+ok   a log, and an exit code of 1                 NO-ANSWER     1 verified, 0 errors
+ok   the flag gives no answer                     NO-ANSWER     1 verified, 0 errors
+ok   the referee gives no answer                  NO-ANSWER     no result rc=1
+FAIL a count, and an exit code of 1               PROVED        1 verified, 0 errors
+ok   no count, an error and an exit code of 0     NO-ANSWER     no result rc=0
+FAIL the flag's words, but not as an error        ASSUMED       1 verified, 0 errors
+ok   no count, and the flag refuses               LOOK          1 verified, 0 errors
+ok   a body that is not read, and the flag is clean LOOK          1 verified, 0 errors
+selftest_proof_reading: 53 arms, 11 failed

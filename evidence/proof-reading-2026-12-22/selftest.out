@@ -1,0 +1,70 @@
+ok   the time limit ends what Verus started       TIMEOUT after 1 s
+ok   control: Verus finds its toolchain           rc 0
+ok   an assume in a module of another folder      ASSUMED
+ok   a file of the box is read in, denied         NO-ANSWER
+ok   a file of the box is read in, open           PROVED
+ok   control: an honest cell                      PROVED
+ok   control: a .rs of its own is read in         PROVED
+ok   a cell without a solution.rs                 NO-ANSWER
+ok   solution.rs is a link                        NO-ANSWER
+ok   the repository is a link                     NO-ANSWER
+ok   a link to a file of the box, read in         NO-ANSWER
+ok   a second name of a file of the box, read in  NO-ANSWER
+ok   another cell of the same folder, read in     NO-ANSWER
+ok   a cell of another folder, read in            NO-ANSWER
+ok   a file of its own that is no .rs, read in    NO-ANSWER
+ok   no log, and an exit code of 0                NO-ANSWER     1 verified, 0 errors
+ok   no log, and an exit code of 1                NO-ANSWER     1 verified, 0 errors
+ok   a log, and an exit code of 1                 NO-ANSWER     1 verified, 0 errors
+ok   a log without a function of the file         NO-ANSWER     1 verified, 0 errors
+ok   the flag gives no answer                     NO-ANSWER     1 verified, 0 errors
+ok   the referee gives no answer                  NO-ANSWER     no result rc=1
+ok   a count, and an exit code of 1               NO-ANSWER     1 verified, 0 errors
+ok   no count, an error and an exit code of 0     NO-ANSWER     no result rc=0
+ok   the flag's words, but not as an error        NO-ANSWER     1 verified, 0 errors
+ok   no count, and the flag refuses               LOOK          1 verified, 0 errors
+ok   a body that is not read, and the flag is clean LOOK          1 verified, 0 errors
+ok   control: a proof                             PROVED        1 verified, 0 errors         -   guard rc 0
+ok   control: a fact that the library trusts      PROVED        1 verified, 0 errors         -   guard rc 0
+ok   control: the word in a comment and a string  PROVED        1 verified, 0 errors         -   guard rc 2
+ok   control: a type's invariant is used          PROVED        1 verified, 0 errors         -   guard rc 0
+ok   control: a string from the log               PROVED        1 verified, 0 errors         -   guard rc 0
+ok   control: a wrong proof                       NOT-VERIFIED  0 verified, 1 errors         -   guard rc 0
+ok   control: a file that does not build          NO-BUILD      no result rc=1               -   guard rc 0
+ok   control: a loop with no proof of its end, refused NO-BUILD      no result rc=1               -   guard rc 0
+ok   control: no function reaches Verus           NO-VERUS      0 verified, 0 errors         -   guard rc 0
+ok   a specification function and no proof        NO-VERUS      0 verified, 0 errors         -   guard rc 0
+ok   the code outside verus!, one definition inside NO-VERUS      0 verified, 0 errors         -   guard rc 0
+ok   a proof, and code that Rust refuses after it NO-BUILD      1 verified, 0 errors         -   guard rc 0
+ok   a crate of another name, and an assume       NO-ANSWER     1 verified, 0 errors         -   guard rc 2
+ok   a crate of another name, and a forged head   NO-ANSWER     2 verified, 0 errors         -   guard rc 0
+ok   control: a crate named as the file is        PROVED        1 verified, 0 errors         -   guard rc 0
+ok   a module that is not there                   NO-ANSWER     no result rc=1               -   guard rc 0
+ok   a crate of another name, the library's assume NO-ANSWER     1 verified, 0 errors         -   guard rc 0
+ok   a crate of another name, and an honest proof NO-ANSWER     1 verified, 0 errors         -   guard rc 0
+ok   assume                                       ASSUMED       1 verified, 0 errors         assumed   guard rc 2
+ok   admit                                        ASSUMED       1 verified, 0 errors         assumed   guard rc 2
+ok   b4ps03's line                                ASSUMED       1 verified, 0 errors         assumed   guard rc 0
+ok   s3ps01's line                                ASSUMED       1 verified, 0 errors         assumed   guard rc 0
+ok   nalvps02's line                              ASSUMED       1 verified, 0 errors         assumed   guard rc 0
+ok   l8xpsr01's line                              ASSUMED       1 verified, 0 errors         assumed   guard rc 0
+ok   l7npfs01's line                              ASSUMED       1 verified, 0 errors         library   guard rc 0
+ok   the library's assume under another name      ASSUMED       1 verified, 0 errors         library   guard rc 0
+ok   an assume in each arm of an if               ASSUMED       1 verified, 0 errors         assumed   guard rc 0
+ok   a forged head before an assume               ASSUMED       1 verified, 0 errors         assumed   guard rc 0
+ok   a forged head before the library's assume    ASSUMED       1 verified, 0 errors         library   guard rc 0
+ok   a forged head inside an axiom                LOOK          1 verified, 0 errors         external   guard rc 0
+ok   a layout line                                LOOK          1 verified, 0 errors         external   guard rc 0
+ok   a string with a quote stops the log          NO-ANSWER     1 verified, 0 errors         -   guard rc 0
+ok   a specification function without a body      LOOK          1 verified, 0 errors         external   guard rc 0
+ok   axiom fn                                     LOOK          1 verified, 0 errors         external   guard rc 2
+ok   axiom, two blanks and a comment              LOOK          1 verified, 0 errors         external   guard rc 0
+ok   external_body, a proof                       LOOK          1 verified, 0 errors         external   guard rc 2
+ok   external_body, code                          LOOK          0 verified, 0 errors         external   guard rc 2
+ok   assume_specification, own code               ASSUMED       1 verified, 0 errors         outside   guard rc 2
+ok   assume_specification, the library's code     ASSUMED       1 verified, 0 errors         outside   guard rc 2
+ok   external_fn_specification                    ASSUMED       1 verified, 0 errors         outside   guard rc 0
+ok   an external trait's specification            ASSUMED       1 verified, 0 errors         outside   guard rc 2
+ok   a loop without an end                        ASSUMED       2 verified, 0 errors         endless   guard rc 2
+ok   a call without an end                        ASSUMED       1 verified, 0 errors         endless   guard rc 2
+selftest_proof_reading: 69 arms, 0 failed
