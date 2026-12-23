@@ -319,3 +319,9 @@ What does not move: every row, count, score and sign. Found by the seat `paper`,
 
 ## NOTE (2026-12-23, gemini) on section 1, "ZERO substitutions" — appended; no figure above moves
 What is said of the model holds for the main conversation of each cell, and it is the model that the launch asked for: no result of the client names one. The client's own record agrees on the model, and on the high setting as what was sent. The sub-agents had not been asked. In 1 of the 42 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): of §C1's three re-fired conditions two replace conditions of the first run, and `paxos-saltdiet` replaces none. APPENDED; everything above is unchanged, and no count, score or sign moves.
+§C1 says that three re-fired conditions replace conditions of the first run that the server's errors had spoiled. Two do: `lru-saltdiet` and `paxos-plain`. `paxos-saltdiet` was built in the first run
+and never fired: the halt came before it, and it had spent nothing (§5). The mark `(re-fire)` in its row is of the second run: the row is attempt 2 there, and attempt 1 (`l5psr01`, `l5psr02`, `l5psr03`) was discarded on a 503.
+So §C1's nine conditions are two that replace conditions of the first run, one that the first run never fired, and six new ones with the statement. The census counts them so (its ADDENDUM 7, §M1).
+Found by the seat `gemini`; the discarded attempt was missing here until a reader of the seat `kent` asked for it.
