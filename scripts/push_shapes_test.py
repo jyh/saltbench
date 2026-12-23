@@ -431,6 +431,39 @@ def alone_tag_scan(r):
     return Alone(wrong)
 
 
+def removed_name_in_an_evil_merge(r):
+    """A merge brings a new file of its own, and its NAME is the finding."""
+    r.branch("s"); r.add("s.txt"); r.main(); r.add("m.txt"); r.g("merge", "-q", "--no-commit", "--no-ff", "s")
+    f = f"notes-{r.w.name}.txt"; s = r.add(f, msg="merge s"); r.drop(f); return s
+
+
+def clean_merge_of_two_edits_of_one_file(r):
+    """The default branch holds an accepted line; a branch edits the same file and merges it in: the line comes from the second parent."""
+    body = "\n".join("line %d" % i for i in range(9))
+    r.add("a.txt", body); r.publish("main"); r.g("fetch", "-q", "origin"); r.branch("f"); r.add("a.txt", body + "\nmine")
+    r.main(); r.add("a.txt", f"at {r.w.path}\n" + body); r.publish("main"); r.g("fetch", "-q", "origin")
+    r.g("checkout", "-q", "f"); r.g("merge", "-q", "-m", "merge main", "main"); return None, ("origin", "f")
+
+
+def scan_alone(r, rng):
+    p = subprocess.run([sys.executable, ".githooks/gate_scan.py", "push", "--trailers-gate", "scripts/check_commit_trailers.py", "--paths-gate",
+                        "scripts/check_private_paths.py", "--infra-gate", "scripts/check_infra_names.py", rng], cwd=r.W, env=ENV, capture_output=True, text=True)
+    return p.returncode, p.stdout + p.stderr
+
+
+def alone_scan_of_nothing(r):
+    """An empty range, and a blob that is not there: could not look, never clean."""
+    wrong = [] if scan_alone(r, "HEAD..HEAD")[0] == 2 else ["an empty range is not exit 2"]
+    r.add("a.txt"); b = r.g("rev-parse", "HEAD:a.txt"); os.remove(os.path.join(r.W, ".git", "objects", b[:2], b[2:]))
+    return Alone(wrong + ([] if scan_alone(r, "HEAD~1..HEAD")[0] == 2 else ["a missing blob is not exit 2"]))
+
+
+def alone_scan_withholds_the_text(r):
+    """Its words reach a public CI log: a finding in a message, in a line and in a file's name, and none of the three is printed."""
+    r.add(f"notes-{r.w.name}.txt", "at " + r.w.path, f"docs: x\n\nat {r.w.path}\nthe box {r.w.name} ran it"); rc, out = scan_alone(r, "HEAD~1..HEAD")
+    return Alone(([] if rc == 1 else [f"exit {rc}, not 1"]) + [f"a {k} is printed" for k, w in (("path", r.w.path), ("name", r.w.name)) if w in out])
+
+
 CASES = {k: v for k, v in list(globals().items())
          if k.split("_")[0] in ("root", "removed", "tip", "message", "unprinted", "header", "accepted", "clean", "blind", "alone") and "_" in k
          and isinstance(v, types.FunctionType)}
