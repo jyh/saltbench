@@ -28,9 +28,9 @@ word stands, for runs of spaces are one space; and a code block in the forms tha
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
-# a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%`, both ends of `0.529-0.817` and of `6/7`, and the 9 of
-# `rc -9` are figures.
-FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+/\d+(?![\w/\-]|:\d|\.\d)|\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-]|:\d|\.\d)))')
+# a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%`, both ends of `0.529-0.817`, of `6/7` and of `$13.77/11.75M`,
+# and the 9 of `rc -9` are figures.
+FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+(?:,\d{3})*(?:\.\d+)?/\d+(?:,\d{3})*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|(?![\w/\-]|:\d|\.\d))|\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-]|:\d|\.\d)))')
 # a number that is part of a name and counts nothing; more than one only after a plural word. Only heading lines are read with it.
 NAME = re.compile(r'\b(?P<many>ADDENDA|sections|clauses) \d+(?:(?:, | and )\d+(?![\w.-]*\d))*(?![\w.]*\d)|\b(?:AMENDMENT|ERRATUM|ADDENDUM|NOTE|LEVEL|level|PHASE|phase|ITEM|SECTION|Section|[Rr]ule|line|section|clause) \d+(?![\w.]*\d)|\bMATRIX #\d+|\brc=\d+|\bExit code \d+')
 # in a heading, a number that FIG takes for a part of something longer is an error as well: `999-cell`, `30:0`, `66/66/0/0`, `#999`
@@ -252,6 +252,7 @@ def own_test(tmp):
             D.heading(p)
         with contextlib.redirect_stdout(io.StringIO()):
             return D.end() == 1
+    assert figs('$5.36/4.24M 6/7, 1.5/2.5x 1,024/2,048 v/3.1/4.2 3.1/4.2/5 1.5/v2') == '5.36 4.24 6 7 1.5 2.5 1,024 2,048'.split(), 'both ends of a pair'
     assert not title('# T · n=24 · 7 runs', 'n=24', '7 runs') and not title('## AMENDMENT 26, ERRATUM 1, LEVEL 7, clauses 2, 3 and 4, `rc=0`, section 5(b), PHASE 2, 2026-09-21, §4, block-5')
     for bad in (['# T · n=24 · 7 runs'], ['# T · n=24 · 7 runs', 'n=24'], ['# T · n=24', 'n=2'], ['# T · n=24', 'n=25'], ['# T · n=24.5', 'n=24'], ['# T · 1.24 x', '24 x'], ['# T of tables', 'T of table'], ['# T · n=24', 'n=24', 'n=24'], ['## LEVEL 7.5'], ['## LEVEL 7 84 cells'], ['## 7 LEVEL'], ['#### 3 of 3']):
         assert title(*bad), 'green, and it should not be: %s' % bad
