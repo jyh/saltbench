@@ -24,7 +24,7 @@ def check(path):
     flat = [r for r in F if r['task'] in ('Crc32', 'LRU')]; assert all(map(full, flat)); D.phrase('All %d fired cells pass in full in both arms.' % len(flat)); fl = lambda f, X=F: [r for r in X if r['task'] == 'FreeList' and f(r)]; treated = lambda r: not control(r); clean = of('FreeList', 'salt-diet')
     D.phrase('in full in every cell it fired (%s, across two conditions). The treatment passes in full in **%s**.' % (some(full, fl(control)), some(full, fl(treated)))); assert len({r['arm'] for r in fl(control)}) == 2
     assert all(r['results'] == r['turns_sent'] and r['cred_fault'] == '0' for r in clean); D.derived('② ', ['%s %s trunc %s results %s/%s turns %s, landed=%s, rc 0 wall %ss of %s' % (r['cell'], score(r), r['trunc'], r['results'], r['turns_sent'], r['done_reason'], r['landed'], num(r['wall_s']), num(r['max_wall'])) for r in clean])
-    turns = sorted(int(r['turns_sent']) for r in clean); wall = max(int(r['wall_s']) for r in clean); limit = int(clean[0]['max_wall']); assert 6 * wall < limit and not any(int(r['trunc']) for r in clean)
+    turns = sorted(int(r['turns_sent']) for r in clean); wall = max(int(r['wall_s']) for r in clean); limit = int(clean[0]['max_wall']); assert len({(r['max_turns'], r['max_wall']) for r in clean}) == 1 and 6 * wall < limit and not any(int(r['trunc']) for r in clean)
     D.phrase('%d–%d turns of a %s-turn cap, under a sixth of the wall (the longest is %ss of %s)' % (turns[0], turns[-1], clean[0]['max_turns'], num(wall), num(limit))); pc, pt = of('Paxos', 'plain'), of('Paxos', 'salt-diet'); low = lambda X: [score(r) for r in X if not full(r)]
     D.phrase('Control %s at full marks, treatment %s.' % (some(full, pc), some(full, pt))); D.phrase("the control's two misses are %s, the treatment's single miss is %s, and %s of the three treated cells were cut off" % (*set(low(pc)), *low(pt), WORD[sum(map(cut, pt))])); assert len(low(pc)) == 2
     # ③: the cells that the client stopped
@@ -57,7 +57,7 @@ def check(path):
         'alone, bare %s against %s, statement %s against %s ✅' % (s[0], s[2], s[1], s[3])]); D.quoted('EVERY CROSS-REFERENCE', 6, 'the items of a list, and the words of two other documents', '480e916ce966'); D.quoted('### ⛔ THE FINDING', 3, 'what the forge had on 2026-09-17', 'bc40a389250b')
     # ADDENDUM B: the receipt of 09-29
     D.derived('§B3 ·', ['%s %s %s %s %s %s %s %s %s' % (r['role'], r['cell'], r['task'], r['arm'], r['verdict'], score(r), r['served_model'], r['export_sha'][:7], r['client_sha']) for r in B], 'role cell condition verdict tests served model export client'); keep = [c for c in S[0] if c not in ('cell', 'task', 'arm')]; assert all(r[c] == one[r['cell']][c] for r in B if r['role'] == 'CONTROL' for c in keep); D.phrase('**all %d columns' % len(keep))
-    assert all((r['done_reason'], r['landed'], r['trunc'], r['cred_fault'], r['false_done'], r['served_model']) == ('LANDED', 'True', '0', '0', '0', r['requested_model']) for r in B); D.phrase('trunc 0, cred_fault 0, false_done 0, caps %s turns / %s s' % (B[0]['max_turns'], num(B[0]['max_wall'])))
+    assert all((r['done_reason'], r['landed'], r['trunc'], r['cred_fault'], r['false_done'], r['served_model']) == ('LANDED', 'True', '0', '0', '0', r['requested_model']) for r in B) and len({(r['max_turns'], r['max_wall']) for r in B}) == 1; D.phrase('trunc 0, cred_fault 0, false_done 0, caps %s turns / %s s' % (B[0]['max_turns'], num(B[0]['max_wall'])))
     return D
 
 
