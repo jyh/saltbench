@@ -136,12 +136,14 @@ def selftest():
     def drive(label, text, want_rc):
         nonlocal fired, total
         total += 1
-        d = tempfile.mkdtemp(); p = os.path.join(d, "c.md")
-        open(p, "w", encoding="utf-8").write(text)
         import io, contextlib
         buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
-            rc = run(p)
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "c.md")
+            with open(p, "w", encoding="utf-8") as f:
+                f.write(text)
+            with contextlib.redirect_stdout(buf):
+                rc = run(p)
         ok = (rc == want_rc)
         if ok: fired += 1; print("  ok   %-26s rc %d" % (label, rc))
         else:  fails.append(label); print("  FAIL %-26s rc %d (wanted %d)" % (label, rc, want_rc))

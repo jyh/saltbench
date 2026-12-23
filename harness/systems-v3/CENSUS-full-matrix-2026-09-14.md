@@ -2739,16 +2739,18 @@ cell called a sub-agent more often than there are files of sub-agents, and two o
 1 file) and `clbbfs01` (6 calls, 5 files). In both, the call too many is one that the client refused because its `description` was missing: nothing
 started, so no price is missing. The opposite case, a sub-agent without a transcript that another file hides from the meter, is in none of the 245
 cells: their main sessions made 645 calls, 643 have a transcript of their own, 2 were refused, and no transcript is left over. No sub-agent called
-another one. So the figure of `clbbzp01`, the median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. The cost tables print it as
-exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them changes. Found
-afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
+another one; 21 files, all of forks, open with a copy of the call that started them, and a copy starts nothing. So the figure of `clbbzp01`, the
+median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. That a transcript is there does not say that it is whole. The cost tables
+print the figure as exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them
+changes. Found afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
 
 ## ADDENDUM 61, NOTE 2 (2026-12-23, bench) — appended; no count of this census moves
 1. **The heading of ADDENDUM 61 does not hold for block SC, which its table leaves out.** A cell of that block has two phases, and the cap stopped 6 salt-diet cells in the first phase and 3 in the second. The meter has all of them:
    the 9 stopped cells stand at places 7 to 15 of 15, in dollars and in T, and the median of salt-diet is the 8th. The ratios of the medians over all 30 cells, 4.47x in dollars and 7.31x in T, are lower bounds as far as the cap goes.
-2. **The note on the cost convention has 4.99x and 5.10x for block SC. They are of 20 of its 30 cells, 10 in each arm:** the table was taken while the block ran, and one of them, `clbcfs03`, was still running: it stands there at $14.15 and ended at $37.28.
+2. **The note on the cost convention has 4.99x and 5.10x for block SC. They are of 20 of its 30 cells, 10 in each arm:** the table was taken while the block ran, and two of them were not finished: `clbcfs03` stands there at $14.15 and ended at $37.28;
+   `clbczs01` stands there with its first phase and the probe alone, at $23.81, and ended at $24.29. With both at their end the same 20 cells give 6.09x where the table has 4.99x.
    So the shift of +2.2 % is one of that table, and neither ratio is the block's. What the note is there for, that the probe makes the ratios look lower, stands.
 3. **ADDENDUM 18 (§X2) and ADDENDUM 19 (§Y2) say it was measured that a higher first cap gives no result in phase 2.** It was not: no first phase of that block ran under another cap than $37.21. It follows from the rule, for as long as the
-   second cap counts the whole cell and stays below the first; the block's ERRATUM 3 says so (item 2). That the three conditions are DECLARED does not rest on it.
+   second cap counts the whole cell and stays below the first; the block's ERRATUM 3 says so (item 2). §Y2 gives it as the second of two reasons why the three conditions are not OWED: the first, clause 5 of §CLB-R, stands, and it is enough.
 
 Found while the sentences of block SC were put under its checker. `reason_notes.py` derives the figures of the three points; the block has a note of its own.

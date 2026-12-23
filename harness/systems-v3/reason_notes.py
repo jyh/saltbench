@@ -159,11 +159,13 @@ def say_sc_medians():
 def say_sc_census():
     """block SC in the census: the place of its stopped cells, the table of the cost convention, and the cap that nobody tried"""
     R, lost, raw, O = all_sc(); S, P = 'salt-diet', 'plain'; part = [r for r in table('evidence/vx-probe-split-2026-09-22/probe-split.tsv') if r['cells_root'].startswith('cells-clb-sc-')]; whole = lambda r: float(r['cell_COST']) + float(r['probe_COST']); side = lambda a: [r for r in part if r['cells_root'].endswith(a)]
-    late = [r for r in part if abs(whole(r) - float(raw[r['slug']]['COST'])) > 0.5]; assert len(late) == 1 and late[0]['cells_root'] == 'cells-clb-sc-freelist-saltdiet' and len(side('-plain')) == len(side('-saltdiet')) == 10; r, = late; med = lambda a, f: statistics.median(map(f, side(a)))
+    end = lambda r: float(raw[r['slug']]['COST']); late = sorted((r for r in part if int(r['cell_T']) + int(r['probe_T']) != int(raw[r['slug']]['T'])), key=lambda r: whole(r) - end(r)); assert [r['cells_root'] for r in late] == ['cells-clb-sc-freelist-saltdiet', 'cells-clb-sc-lzw-saltdiet'] and len(side('-plain')) == len(side('-saltdiet')) == 10
+    r, z = late; med = lambda a, f: statistics.median(map(f, side(a))); assert z['cell_T'] == one(q['p1_T'] for q in R if q['cell'] == z['slug'])      # its first phase, to the token
     old = med('-saltdiet', whole) / med('-plain', whole), med('-saltdiet', lambda r: float(r['cell_COST'])) / med('-plain', lambda r: float(r['cell_COST'])); cut = O['COST', S][1]; ratio = {u: O[u, S][0][7][0] / O[u, P][0][7][0] for u in ('COST', 'T')}; assert cut == O['T', S][1] and 8 in cut
     return ['the cap stopped %d salt-diet cells in the first phase and %d in the second.' % (len(lost), len(cut) - len(lost)), 'the %d stopped cells stand at places %s of 15, in dollars and in T, and the median of salt-diet is the 8th.' % (len(cut), run_of(cut)),
             'The ratios of the medians over all %d cells, %.2fx in dollars and %.2fx in T, are lower bounds as far as the cap goes.' % (len(raw), ratio['COST'], ratio['T']),
-            'has %.2fx and %.2fx for block SC. They are of %d of its %d cells, 10 in each arm' % (*old, len(part), len(raw)), 'one of them, `%s`, was still running: it stands there at $%.2f and ended at $%.2f.' % (r['slug'], whole(r), float(raw[r['slug']]['COST'])),
+            'has %.2fx and %.2fx for block SC. They are of %d of its %d cells, 10 in each arm' % (*old, len(part), len(raw)), '`%s` stands there at $%.2f and ended at $%.2f;' % (r['slug'], whole(r), end(r)), '`%s` stands there with its first phase and the probe alone, at $%.2f, and ended at $%.2f.' % (z['slug'], whole(z), end(z)),
+            'With both at their end the same %d cells give %.2fx where the table has %.2fx.' % (len(part), med('-saltdiet', end) / med('-plain', end), old[0]),
             'no first phase of that block ran under another cap than $%s' % one(r['p1_cap'] for r in R)]
 
 
@@ -618,7 +620,7 @@ PIN = {
     V + 'RESULT-claude-blockOS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '118c75230606'),
     V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'd4dd4981824c'),
     V + 'RESULT-claude-blockSC-2026-09-21.md#2': ('## NOTE 1 (2026-12-23, bench)', '646f805c2fd3'),
-    V + 'CENSUS-full-matrix-2026-09-14.md#4': ('## ADDENDUM 61, NOTE 2 (2026-12-23, bench)', '3401dfba38bb'),
+    V + 'CENSUS-full-matrix-2026-09-14.md#4': ('## ADDENDUM 61, NOTE 2 (2026-12-23, bench)', 'a5b12a1c4866'),
 }
 
 
