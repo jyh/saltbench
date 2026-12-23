@@ -416,6 +416,16 @@ def say_stepg():
             'So the reach of %s, %s / %s, speaks for %d of its %d cells.' % (row['problem'], lzw['landed'], lzw['with_end1'], mine - 1, mine)]
 
 
+def say_given(block):
+    """for a block that gave a statement: how many of its files keep the given contracts that a body meets which does nothing, which bodies those are, and which file keeps them and says more"""
+    where = {'TO': 'cells-clb-to-', 'TS': 'cells-clb-ts-', 'TWO': 'cells-clb-two-', 'TWS': 'cells-clb-tws-', 'TA': 'cells-ta-', 'TWA': 'cells-twa-'}[block]; E = 'evidence/contract-worth-2026-12-23/'; weak = {(r['root'], r['cell'], r['function']): r for r in table(E + 'read.tsv') if r['kind'] == 'given'}
+    C = [r for r in table('evidence/contract-reading-2026-12-23/cells.tsv') if r['root'].startswith(where)]; hit = {(r['root'], r['cell']): r['problem'] for r in C if any(k[:2] == (r['root'], r['cell']) for k in weak)}; p = one(hit.values()); mine = [r for r in C if r['problem'] == p]
+    fs = [f.split(':')[0] for f in one(r['which'] for r in mine if (r['root'], r['cell']) in hit).split()]; assert all((*k, f) in weak for k in hit for f in fs) or p == 'NTT', (block, p); ref = {r['function'] for r in table(E + 'references.tsv') if (r['problem'], r['field']) == (p, 'G') and r['meets_it'] != '-'}
+    others = {r['problem'] for r in C} - {p}; assert set(fs) <= ref and not {r['problem'] for r in table(E + 'references.tsv') if r['problem'] in others and r['meets_it'] != '-' and r['function'] != 'new'}; n, all_ = len(hit), len(mine); more = [r for r in table(E + 'read.tsv') if r['root'].startswith(where) and r['function'] in fs and r['kind'] == 'refusal']; full = sum(all((*k, f) in weak for f in fs) for k in hit)
+    return ['%d of the %d salt-diet files of %s %s %s.' % (full, all_, p, 'keeps' if full == 1 else 'keep', 'the given contract of `%s`' % fs[0] if len(fs) == 1 else 'the given contracts of all %d functions' % len(fs))] + ['%d more keeps it for some of them.' % (n - full)] * (n > full) + \
+        ['`%s` keeps its %s clauses and adds one' % (r['cell'], one(g['given'] for g in table(E + 'given.tsv') if (g['root'], g['cell'], g['function']) == (r['root'], r['cell'], r['function']) and int(g['clauses']) == int(g['given']) + 1)) for r in more]
+
+
 SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-2026-09-12.md': say_stage3, V + 'RESULT-claude-blockSC-2026-09-21.md': say_sc, V + 'RESULT-claude-blockSB-2026-09-19.md': say_sb,
        V + 'RESULT-matrix-opus-1-2026-09-08.md': say_matrix, V + 'RESULT-n3-topup-2026-09-09.md': say_n3, V + 'RESULT-cost-tables-v3-2026-09-29.md': say_cost, V + 'RESULT-p1-greenfield-2026-09-13.md': say_p1,
        V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5, V + 'RESULT-gemini-level6-2026-09-17.md': say_level6,
@@ -424,6 +434,12 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
        V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': say_walls, 'evidence/token-refusals-2026-12-23/README.md': say_refusals,
        V + 'RESULT-agy-lzw-statement-2026-09-11.md': say_lzw,
+       V + 'RESULT-claude-blockTO-2026-11-22.md': lambda: say_given('TO'),
+       V + 'RESULT-claude-blockTS-2026-11-22.md': lambda: say_given('TS'),
+       V + 'RESULT-claude-blockTWO-2026-11-24.md': lambda: say_given('TWO'),
+       V + 'RESULT-claude-blockTWS-2026-11-24.md': lambda: say_given('TWS'),
+       V + 'RESULT-gemini-blockTA-2026-11-20.md': lambda: say_given('TA'),
+       V + 'RESULT-gemini-blockTWA-2026-11-29.md': lambda: say_given('TWA'),
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share,
        'RESULT-amend16-driver-2026-09-02.md': say_amend16, 'RESULT-DT-sonnet-probe-2026-09-02.md': say_dt, 'RESULT-DY-deepswe-scout-2026-09-02.md': say_dy, 'RESULT-amend11-stageC-2026-09-01.md': say_amend11,
        'RESULT-amend13-AW-2026-09-02.md': say_amend13, 'RESULTS-stage0-2026-08-29.md': say_stage0, 'RESULT-o90-stage1-truth-axis-2026-10-31.md': say_truth, 'RESULT-o90-stage1-rowR-2026-10-28.md': say_row_r,
@@ -449,6 +465,12 @@ PIN = {
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md': ('## NOTE (2026-12-23, bench)', 'bcbf67cc0a5a'),
     V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': ('## NOTE 2 (2026-12-23, bench)', 'e902e92bf9c1'),
+    V + 'RESULT-claude-blockTO-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', 'f66dc8152a06'),
+    V + 'RESULT-claude-blockTS-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', '6807645752b7'),
+    V + 'RESULT-claude-blockTWO-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '99a3598bf8f2'),
+    V + 'RESULT-claude-blockTWS-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '125c7dc3942c'),
+    V + 'RESULT-gemini-blockTA-2026-11-20.md': ('## NOTE 1 (2026-12-23, bench)', '374d83b63ee8'),
+    V + 'RESULT-gemini-blockTWA-2026-11-29.md': ('## NOTE 1 (2026-12-23, bench)', 'ebf7af0ded84'),
     V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '7b879128b2cd'),
     'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', '8cc5de183837'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),

@@ -94,6 +94,7 @@ harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/sy
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
+harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 evidence/agy-meter-tail-2026-12-23/recut.py --check
 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	LOCAL python3 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28-verify.py
 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	python3 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28-prose-verify.py
 harness/systems-v3/RESULT-gemini-blockNCA-argon-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .

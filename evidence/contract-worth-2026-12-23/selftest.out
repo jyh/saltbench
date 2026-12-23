@@ -1,0 +1,59 @@
+ok   the value is said                              [['f', '60', 'passes', '2', '-', '0', '0']]
+ok   a bound alone                                  [['f', '60', 'passes', '1', '0', '0', '0']]
+ok   always true                                    [['f', '60', 'passes', '0', '0 | 1', '0', '0']]
+ok   behind a precondition that is never so         [['f', '60', 'passes', '0', '0 | 1', '0', '0']]
+ok   returns                                        [['f', '60', 'passes', '2', '-', '0', '0']]
+ok   None is always allowed                         [['f', '60', 'passes', '0', 'None', '0', '0']]
+ok   None is said too                               [['f', '60', 'passes', '1', '-', '0', '0']]
+ok   the length alone                               [['f', '60', 'passes', '1', 'zeros like a | a given back', '0', '0']]
+ok   each element                                   [['f', '60', 'passes', '2', 'a given back', '0', '0']]
+ok   a method that changes something                [['f', '60', 'passes', '1', '-', '0', '0']]
+ok   a method of which only the frame is said       [['f', '60', 'passes', '0', 'nothing', '0', '0']]
+ok   a struct, and Self                             [['f', '60', 'passes', '1', '-', '0', '0']]
+ok   a pair                                         [['f', '60', 'passes', '0', '(0, false)', '0', '0']]
+ok   a type that it does not know                   [['f', '60', 'passes', '0', '-', '0', '0']]
+ok   the delivered body does not pass               [['f', '250', 'held', '0', '-', '0', '0']]
+ok   no contract, and one                           [['g', '60', 'passes', '2', '-', '0', '0']]
+ok   a body that does not compile there             [['f', '60', 'passes', '0', 'Vec::new()', '0', '1']]
+ok   given: nothing is given                        ['2', '0', '-']
+ok   given: one clause, in a comment on three lines ['2', '1', 'interface.rs']
+ok   given: all of it                               ['2', '2', 'interface.rs']
+ok   given: of another function                     ['2', '0', '-']
+ok   given: of another function, behind its own name ['2', '1', 'interface.rs']
+ok   given: with the change request                 ['2', '2', 'P1:interface.rs']
+ok   given: in a file of the subject, which lies there at the change request ['2', '0', '-']
+ok   given: what is required is no promise          ['2', '0', '-']
+ok   given: the last one alone                      ['2', '1', 'interface.rs']
+ok   other: the value is said                       [['-', 'zero one', '-']]
+ok   other: a bound alone                           [['zero one', '-', '-']]
+ok   other: one at least, and not that it is the one asked for [['one', 'zero', '-']]
+ok   other: the one asked for                       [['-', 'zero one', '-']]
+ok   other: one entry goes, and not whose           [['zero one', '-', '-']]
+ok   other: one entry goes, and whose               [['-', 'zero one', '-']]
+ok   other: it leans on what is required            [['-', '-', 'zero one']]
+ok   other: a slice, each element                   [['-', 'zero one', '-']]
+ok   other: a slice, a bound on the length          [['zero one', '-', '-']]
+ok   other: nothing is asked                        []
+ok   other: a type that it does not know            []
+ok   other: what it may change stays as it was asked []
+ok   other: the same region for all                 [['zero one same', '-', '-']]
+ok   other: the same region, and the size stands in the second list [['zero one same', '-', '-']]
+ok   other: the region is free                      [['zero one', 'same', '-']]
+ok   the word for: 0 verification results:: 1 verified, passes
+ok   the word for: 1 error: postcondition not satisfied held
+ok   the word for: TIMEOUT                          gave up
+ok   the word for: 1 error: function body check: Resour gave up
+ok   the word for: 1 error[E0308]: mismatched types untyped
+ok   the word for: 0 verification results:: 0 verified, untyped
+ok   the word for: 1 verification results:: 1 verified, untyped
+ok   its word for: 0 verification results::         met
+ok   its word for: 1 error: postcondition n / verification results:: refused
+ok   its word for: 1 error: postcondition n / verification results:: refused
+ok   its word for: 1 error: precondition no / error: postcondition n no_answer
+ok   its word for: 1 error: assertion faile / verification results:: no_answer
+ok   its word for: TIMEOUT                          no_answer
+ok   its word for: 1 error: postcondition n / error: function body c no_answer
+ok   its word for: 1 error[E0308]: mismatch         no_answer
+ok   its word for: 0 verification results::         no_answer
+ok   its word for: 1 verification results::         no_answer
+selftest: 58 arms, 0 failed

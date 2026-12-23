@@ -104,3 +104,8 @@ shown the landing receipt. Over all 57 such sessions in the census, the work aft
 (salt-diet) of their cost. A session that never called it was not examined, and most of the sessions the cost cap stopped are of that kind: the census
 holds 41 phases that ended at the cap from 2026-10-17, and 1 of them is among the sessions read. Whether it moved those ends is not measured, nor is
 its effect on anything else. Source: `evidence/o37-claude-stdout-2026-12-15/` (`limits.py` writes this paragraph from its tables).
+
+## NOTE 1 (2026-12-23, bench): the statement that this block gave says less of NTT than of WHT, and so does USED. APPENDED; everything above is unchanged.
+For NTT the contracts beside `ntt`, `intt` and `cyclic` say how long the answer is and in what range its elements lie. That the elements are those of the transform stands in `op_ok`, by which `check_trace` judges a trace, and not beside the function. A body that returns zeros meets each of them.
+2 of the 3 salt-diet files of NTT keep the given contracts of all 3 functions. 1 more keeps it for some of them. In them USED, and "0 errors" of Verus, say that the given contracts are kept. They do not say that the delivered functions are proved to do what was asked: that is for the withheld suite, and its verdicts stand.
+The signatures are those of our own reference solution, which has the same gap for this problem, and none that our bodies show for WHT. The registration asked that the statement be the reference's, word for word, and it is. No figure above moves. Table and method: `evidence/contract-worth-2026-12-23/`.
