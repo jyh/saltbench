@@ -24,7 +24,7 @@ DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
 # `rc -9` are figures.
 FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+/\d+(?![\w/\-]|:\d|\.\d)|\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-]|:\d|\.\d)))')
 # a number that is part of a name and counts nothing. Only heading lines are read with it.
-NAME = re.compile(r'\b(?:ERRATUM|ADDENDUM|ADDENDA|NOTE|LEVEL|level|PHASE|phase|ITEM|[Rr]ule|line|clauses?) \d+(?:(?:, | and )\d+(?![\w.-]*\d))*(?![\w.]*\d)|\brc=\d+|\bExit code \d+')
+NAME = re.compile(r'\b(?:AMENDMENT|ERRATUM|ADDENDUM|ADDENDA|NOTE|LEVEL|level|PHASE|phase|ITEM|[Rr]ule|line|clauses?) \d+(?:(?:, | and )\d+(?![\w.-]*\d))*(?![\w.]*\d)|\brc=\d+|\bExit code \d+')
 figs = lambda line: [f for m in FIG.findall(DATE.sub('~', line)) for f in m.split('/')]
 norm = lambda s: ' '.join(s.split())
 unnamed = lambda line: NAME.sub(lambda m: '~' * len(m.group()), line)
@@ -142,7 +142,7 @@ def own_test(tmp):
             D.heading(p)
         with contextlib.redirect_stdout(io.StringIO()):
             return D.end() == 1
-    assert not red('# T · n=24 · 7 runs', 'n=24', '7 runs') and not red('## ERRATUM 1, LEVEL 7, clauses 2, 3 and 4, `rc=0`, PHASE 2, 2026-09-21, §4, block-5')
+    assert not red('# T · n=24 · 7 runs', 'n=24', '7 runs') and not red('## AMENDMENT 26, ERRATUM 1, LEVEL 7, clauses 2, 3 and 4, `rc=0`, PHASE 2, 2026-09-21, §4, block-5')
     for bad in (['# T · n=24 · 7 runs'], ['# T · n=24 · 7 runs', 'n=24'], ['# T · n=24', 'n=2'], ['# T · n=24', 'n=25'], ['# T · n=24', 'n=24', 'n=24'], ['## LEVEL 7.5'], ['## LEVEL 7 84 cells'], ['## 7 LEVEL'], ['#### 3 of 3']):
         assert red(*bad), 'green, and it should not be: %s' % bad
     D = Doc(os.path.join(tmp, 'own.md')); D.heading('3 of 3', 'a reason'); assert D.heads[0][3] == 'quoted' and D.notes[0][2] == 2      # the last heading of the list above
