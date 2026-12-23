@@ -1,0 +1,4 @@
+# the two rows of rates.tsv that priced these cells: USD per million tokens, from https://platform.claude.com/docs/en/build-with-claude/prompt-caching.md, read 2026-09-05
+model	input	cache_write_5m	cache_write_1h	cache_read	output
+claude-opus-5	5.00	6.25	10.00	0.50	25.00
+claude-sonnet-5	2.00	2.50	4.00	0.20	10.00

@@ -57,12 +57,12 @@ def own(name, command):
     return bool(named) and not re.search(r'\|\||[;#\n]|(?<!&)&(?!&)', command) and all(PART.fullmatch(p) for p in re.split(r'&&|\|', command.removeprefix('LOCAL ')))
 
 
-def programs(table):
-    """the files that the commands run, as paths from the root; a `cd` before a program counts"""
+def programs(table, local=False):
+    """the files that the commands run, as paths from the root; a `cd` before a program counts. `local`: those of the LOCAL commands too"""
     out = set()
     for _, command in table:
         here = ''
-        for part in re.split(r'&&|\|', command) if command != 'NONE' and not command.startswith('LOCAL ') else []:
+        for part in re.split(r'&&|\|', command.removeprefix('LOCAL ')) if command != 'NONE' and (local or not command.startswith('LOCAL ')) else []:
             if part.strip().startswith('cd '):
                 here = os.path.join(here, part.split()[1])
             else:
@@ -86,9 +86,10 @@ def wrong_marks(table, marks):
 
 
 def unrun(files, table, tracked_files):
-    """the checkers that a RESULT has by their names (its own name, and `verify`) and that no command names"""
-    stems = [os.path.basename(f).removesuffix('.md') for f in files]; commands = ' '.join(c for _, c in table)
-    return ['a checker that no row runs: %s' % f for f in tracked_files if f.endswith('.py') and 'verify' in f and any(os.path.basename(f).startswith(s + '-') for s in stems) and os.path.basename(f) not in commands]
+    """the programs that have a RESULT's name (its own, and no letter or digit after it) and that no command runs, by their paths; a LOCAL command counts. A checker
+    whose name does not say its RESULT is not seen here"""
+    stems = [os.path.basename(f).removesuffix('.md') for f in files]; ran = programs(table, True)
+    return ['a checker that no row runs: %s' % f for f in tracked_files if f.endswith('.py') and f not in ran and any(re.match(re.escape(s) + r'(?![^\W_])', os.path.basename(f)) for s in stems)]
 
 
 def run(command):
@@ -136,6 +137,9 @@ def self_test():
             ('a command with the name of its file', red('python3 %s-verify.py && python3 x.py %s.md' % (stem, stem)), False), ('the checker of another file', red(other[1]), True), ('no checker', red('true'), True), ('a LOCAL command whose program is not there', red('LOCAL python3 harness/no-such.py'), True)]
     arms += [('a command that hides a red with %r' % x, red('python3 %s-verify.py%s' % (stem, x)), True) for x in ('; true', ' || true', ' & true', ' # x', '\ntrue')]
     arms += [('every checker by name has a row', not unrun(files, table, everything()), True), ('a checker that no row runs', unrun(['a/RESULT-x.md'], [('a/RESULT-x.md', 'python3 a/RESULT-x-tables-verify.py')], ['a/RESULT-x-tables-verify.py', 'a/RESULT-x-verify.py', 'a/RESULT-xy-verify.py', 'a/RESULT-x-verify.md']), ['a checker that no row runs: a/RESULT-x-verify.py'])]
+    idle = lambda command, *there: len(unrun(['a/RESULT-x.md'], [('a/RESULT-x.md', command)], there))      # how many of these files no row runs
+    arms += [('a checker of the same name in another folder', idle('python3 a/RESULT-x-verify.py', 'a/RESULT-x-verify.py', 'b/RESULT-x-verify.py'), 1), ('a checker that a command only names', idle('python3 y.py a/RESULT-x-verify.py', 'a/RESULT-x-verify.py'), 1),
+             ('checkers with another ending', idle('NONE', 'a/RESULT-x-check.py', 'a/RESULT-x_verify.py', 'a/RESULT-x.py', 'a/RESULT-x2.py', 'a/RESULT-xy.py'), 3), ('a checker that a LOCAL row runs, behind a cd', idle('LOCAL cd a && python3 RESULT-x-verify.py', 'a/RESULT-x-verify.py'), 0)]
     five = 'harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md'; both = [r for r in table if r[0] == five]; less = [r for r in both if '--recuts' in r[1]]; missing = lambda t: any('no command names' in x for x in wrong_list([five], t))
     arms += [('both rows of a generated file', missing(both), False), ('the row that names it taken out', len(less) == 1 and missing(less), True), ('a LOCAL row that names it does not count', missing(less + [(five, 'LOCAL python3 x.py ' + five)]), True),
              ('the marks of the list', wrong_marks(table, somewhere()), []), ('a mark with a space after it, and one with a slip', somewhere(['# SOMEWHERE a.md ', '# SOMEWHERE a.md x', '# SOMEWHEREa.md', '# of SOMEWHERE b.md']), ['a.md', 'a.md x', 'a.md']), ('a mark on a file with NONE', bool(wrong_marks([('a.md', 'NONE')], ['a.md'])), True), ('a mark on no file', bool(wrong_marks(table, ['b.md'])), True), ('a mark twice', bool(wrong_marks([some], [some[0]] * 2)), True)]
