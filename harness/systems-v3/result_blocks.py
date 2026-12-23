@@ -20,7 +20,7 @@ comparison goes the other way: the lines of the document are the population, and
                                       published file is green; each derived figure, each figure of a heading and each of a phrase changed alone, each
                                       line of a block changed, taken out or doubled, and a line too many of every kind are red without the layout; each
                                       line moved into the next block, or exchanged with a line of it, is red with it.
-                                      `prose` pins the text outside the blocks, headings too, for a published file is only appended to. It says that the text
+                                      `prose` pins the text outside the blocks, headings too, and where the blocks stand in it, for a published file is only appended to. It says that the text
                                       is the one that was published, and not that it is right; an addendum changes it, and the change shows the new pin.
 
 WHAT IT DOES NOT SEE: whether a figure or a word of the prose that no `phrase` names was right on the day it was pinned (the number of the figures is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
@@ -87,6 +87,7 @@ def keyed(rows, *cols):
 
 
 QUOTE = re.compile(r' {0,3}> ?')
+BLOCK = '\x01'      # stands in no text
 FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
 # a table that does not begin with a pipe; a line of HTML, for what stands behind it is read by other rules; a code block that begins in the line of a list's mark, with a fence, with
 # five spaces or more, or in a quotation there. A fence that does not begin its line is refused too, for the block may end with a list's item. Each is an error, and no published file has one
@@ -118,7 +119,7 @@ class Doc:
         self.lines = []                # [line number, heading, text, how it was seen]
         self.heads = []                # [line number, text, what no piece has taken yet, how it was seen, how many of its figures are derived]
         self.fails, self.notes, self.said = [], [], []
-        self.outside = []              # the lines outside the blocks, headings and prose, in their order
+        self.outside = []              # the lines outside the blocks, headings and prose, in their order, and BLOCK where a block stands between them
         self.block, self.call, self.calls = {}, {}, 0      # by line number: the block that it stands in, and the call that took it
         head, fence, deep, b, last, self.prose, text = '(top)', '', 0, 0, 0, 0, 0      # `text`: the last line that was prose
         for n, whole in enumerate(self.text.split('\n'), 1):
@@ -129,11 +130,13 @@ class Doc:
             if fence and m and m[1].startswith(fence) and not m[2].strip():
                 fence = ''
             elif not fence and m and not (m[1][0] == '`' and '`' in m[2]):
-                fence, deep, b = m[1], d, b + 1
+                fence, deep, b = m[1], d, b + 1; self.outside.append(BLOCK)
                 if l[0] == ' ':
                     self.fails.append('line %d opens a code block that does not begin its line, which this check does not read: %s' % (n, l))
             elif fence or re.match(r' {0,3}\||    ', l.expandtabs(4)):
-                b += not fence and last != n - 1; last = n
+                if not fence and last != n - 1:
+                    b += 1; self.outside.append(BLOCK)
+                last = n
                 self.lines.append([n, head, norm(l), None]); self.block[n] = b
             elif re.match(r'#{1,4} ', l):
                 head = l; self.outside.append(norm(l))
@@ -199,7 +202,7 @@ class Doc:
             self.fails.append('the prose says it %d times, not %d: %s' % (n, times, norm(text)))
 
     def told(self):
-        """the pin of the text outside the blocks; a line break is a space"""
+        """the pin of the text outside the blocks, and of the places where the blocks stand in it; a line break is a space"""
         return pin_of([norm(' '.join(self.outside))])
 
     def end(self, layout=None, prose=None):
@@ -390,6 +393,12 @@ def main(check, default, layout, prose):
                 words += 1
                 if told(text[:k - 1] + new + text[k:]) == prose:
                     missed.append('line %d, outside the blocks, %s' % (k, what))
+        for b in sorted(set(first.block.values())):      # the last line in front of each block, put behind it: "the table above" is another table then
+            at = [k for k, x in first.block.items() if x == b]; k = max((x for x in free if x < at[0]), default=0); e = at[-1] + bool(FENCE.match(unquoted(text[at[-1]])[0]) if at[-1] < len(text) else 0)
+            if k and not any(k < x < at[0] for x in first.block):
+                words += 1
+                if told(text[:k - 1] + text[k:e] + ['', text[k - 1], ''] + text[e:]) == prose:
+                    missed.append('line %d, outside the blocks, put behind the block that follows it' % k)
         if not free or not red(text[:free[-1] - 1] + [text[free[-1] - 1] + ' not'] + text[free[-1]:], layout, prose):
             missed.append('a word more in the last line of the prose')
         raw = '\n'.join(text)

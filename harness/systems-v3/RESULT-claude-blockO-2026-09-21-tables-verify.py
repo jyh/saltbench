@@ -37,4 +37,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'e0a7f36bf4c9', '9e409d94c8b7')
+main(check, os.path.join(H, N + '.md'), 'e0a7f36bf4c9', '6a52735699ef')

@@ -58,4 +58,4 @@ def check(path):
     D.phrase('(`%s` in `matrix.tsv`)' % NEWER); D.phrase('the smallest one, %d at `%s`, is the same in both' % least(HERE)); return D
 
 
-main(check, os.path.join(H, N + '.md'), '00df0e235650', 'dae302b44d89')
+main(check, os.path.join(H, N + '.md'), '00df0e235650', '39d0d7890c5a')
