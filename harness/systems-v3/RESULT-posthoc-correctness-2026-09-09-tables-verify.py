@@ -5,7 +5,7 @@ usage, from any folder: python3 RESULT-posthoc-correctness-2026-09-09-tables-ver
 import collections, os, sys
 from fractions import Fraction
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main
+from result_blocks import Doc, main, spelt
 import posthoc_registered_count as reg
 N = 'RESULT-posthoc-correctness-2026-09-09'
 R = reg.load(); BARE = [r for r in R if r['extras'] == 'none']; B = [r for r in BARE if r['root'] != reg.SMOKE]
@@ -43,6 +43,8 @@ def check(path):
                             % (lead(BARE), len(smoke), len(capped), len(failed), f['cell'], f['task'], f['tests'].replace('/', ' of '), lead(B), len(capped)))
     salt = [r for r in landed if r['arm'] == 'salt-diet']; assert all(r['class'] == 'PASS' for r in capped)
     D.phrase('leaving them out LOWERS the `salt-diet` rate, %s in place of %s.' % tuple(of(x).replace('/', ' of ') for x in (salt, salt + capped)))
+    # the numbers that the headings have in words
+    D.heading('ahead on %s problems under reading A and on %s under reading B' % tuple(spelt(a[0]) for a in ahead))
     return D
 
 

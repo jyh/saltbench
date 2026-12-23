@@ -34,6 +34,8 @@ def check(path):
     D.derived('§7 ·', ['cells %d, built from export 283362105d75, staged at ~/bench-dry/clb-score/ and scored as they landed' % n, 'retention retention_decompose.py, --tasks pointed at the BUILD export; %d cells, %d REFUSED' % (len(P), refused),
         "model model_served_v3.py, from each cell's own served-<cell>.out; %d of %d %s" % (n, n, m)])
     D.quoted('§7 ·', 5, 'names of the programs and of the files that the figures were made with', '517bc71d3ecc')
+    # the numbers that the headings have in words
+    assert round(x(tc)) == round(x(mc)) == 2; D.heading('COSTS ABOUT TWICE AS MUCH')
     return D
 
 

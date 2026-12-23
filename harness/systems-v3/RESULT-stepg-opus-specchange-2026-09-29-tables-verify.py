@@ -41,6 +41,8 @@ def check(path):
     T = lambda rs: '{:,}'.format(sum(int(r['final_T']) for r in rs)); capped = [r['cell'] for r in R if r['end2_kind'] == 'CAP-COST']; assert len(capped) == 1
     D.derived('§T ·', ['%s %s %s $ %s · %s T' % (r['cell'], r['task'], r['arm'], money(r), T([r])) for r in R] + ['total %d cells $%.2f · %s T (%s is CAP-COST: its T is a floor, as its dollars are)' % (len(R), sum(float(r['final_COST']) for r in R), T(R), capped[0])])
     D.phrase('SPEND: %d cells, phase 2 only, $%.2f in all' % (len(R), sum(float(r['final_COST']) for r in R)))
+    # the numbers that the headings have in words
+    D.heading('THE %s CELLS' % word[len(R)]); D.heading('TWO VERDICTS', 'the published one and the re-score')
     return D
 
 

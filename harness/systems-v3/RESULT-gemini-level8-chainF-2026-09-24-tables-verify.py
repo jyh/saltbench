@@ -36,6 +36,8 @@ def check(path):
     D.derived('§9 ·', ['per-cell harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-cells.tsv (%d rows; the copy leg Crc32-pro-cp is excluded,' % len(R), 'it is ADDENDUM A of the chain-D result)', 'per-phase evidence/l8-chainF-2026-09-24/phase_facts.json (%d records)' % len(P)])
     D.quoted('§9 ·', 4, 'names of files, and the times in the end markers of the run', '53705ab6f51f')
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    # the numbers that the headings have in words
+    D.heading('ran in three lanes', 'the start of the chain, from logs of the run box'); D.heading('Ten cells reached the limit of a turn', 'the sentence of the erratum below it has the count, from the table of the turns')
     return D
 
 

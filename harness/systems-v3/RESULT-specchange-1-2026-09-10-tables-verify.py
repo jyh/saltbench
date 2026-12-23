@@ -5,7 +5,7 @@ See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-specchange-1-2026-09-10-tables-verify.py [RESULT.md] [--selftest]"""
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, keyed, main, table, spelt
 N, ARMS = 'RESULT-specchange-1-2026-09-10', ('plain', 'salt-diet')
 R = sorted(table(os.path.join(H, 'RESULT-specchange-1-verdicts-2026-09-10.tsv')), key=lambda r: (r['arm'], float(r['cost_usd']))); big = lambda v: '{:,}'.format(int(v))
 ROOTS = keyed([r for r in table(os.path.join(H, '../systems-v3-analysis/RESULT-tokens-table-all-roots-2026-09-10.tsv')) if r['root'] == 'cells-specchange-1'], 'cell')
@@ -43,6 +43,8 @@ def check(path):
     two = [r['cell'] for r in R if ROOTS[r['cell']]['models'] != 'claude-opus-5']; assert two == [cut['cell']] and ROOTS[two[0]]['models'] == 'claude-opus-5+claude-sonnet-5'
     subs = [m for m in METER if (m['cell'], m['lane']) == (two[0], 'exec')]; (other,) = [m for m in subs if m['model'] == 'claude-sonnet-5']
     D.phrase('In `%s` %s of the %s sub-agents ran on `%s`: %s of the cell\'s %s served messages.' % (two[0], WORD[int(other['sessions'])], WORD[sum(int(m['sessions']) for m in subs)], other['model'], other['records'], ROOTS[two[0]]['records']))
+    # the numbers that the headings have in words
+    D.heading('the %s-cell LZW' % spelt(len(R))); D.heading('THE TWO PRIOR RUNS', 'runs 1 and 2, on the run box')
     return D
 
 

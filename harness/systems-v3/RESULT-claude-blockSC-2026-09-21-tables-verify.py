@@ -3,7 +3,7 @@ evidence/claude-lane-blocks-2026-09-21/blockSC-cells.tsv (24 rows, and its EXCLU
 usage, from any folder: python3 RESULT-claude-blockSC-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main, table
+from result_blocks import Doc, main, table, spelt, gate_cells
 import reason_notes
 N = 'RESULT-claude-blockSC-2026-09-21'; T = os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/blockSC-cells.tsv')
 R, med, ARMS = table(T), statistics.median, ('plain', 'salt-diet')
@@ -45,6 +45,9 @@ def check(path):
     money = lambda a, ph: '{:,} T ${:.2f} median ${:.2f}'.format(sum(int(r[ph + '_T']) for r in rows(a)), sum(f(r, ph + '_COST') for r in rows(a)), med(f(r, ph + '_COST') for r in rows(a)))
     D.derived('§6 ·', ['%s n=%d %s %s' % (a, len(rows(a)), money(a, 'p1'), money(a, 'p2')) for a in ARMS], 'phase 1 phase 2')
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    # the numbers that the headings have in words
+    with open(os.path.join(H, 'AMENDMENT-claude-lane-B-2026-09-16.md'), encoding='utf-8') as f: rule = f.read().split('### §CLB-R.2 ', 1)[1].split('\n### ', 1)[0]
+    D.heading('Its %s clauses are' % spelt(len(re.findall(r'(?m)^\d+\. ', rule)))); D.heading('§5 counts %s rows without' % spelt(len(blind))); D.heading('two reasons and one guess', 'the three points of the erratum, sorted by a reader'); D.fails += ['ERRATUM 3 has not three points'] * (D.points('ERRATUM 3') != 3); gate_cells(D)
     return D
 
 

@@ -16,7 +16,7 @@ printed the file. rc 0 the file is the output, 1 not, 2 usage."""
 import contextlib, functools, io, os, re, subprocess, sys, tempfile
 
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, EXTRA, FIG, DATE, ODD, figs, pin_of, unnamed
+from result_blocks import COUNT, Doc, EXTRA, FIG, DATE, ODD, SPELT, counts, figs, gate_cells, pin_of, spelt, unnamed
 EV = os.path.join(H, '..', '..', 'evidence')
 M2, M3 = 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv', 'CELLMAP-correctness-tables-v3-2026-10-01.tsv'
 PROGRAM = {'RESULT-descriptive-tables-v2-2026-09-27.md': ['tables_v2.py', '--map', M2],
@@ -52,7 +52,17 @@ def printed(name):
 
 
 def headings(D, name, want):
-    """the heading lines that the program does not print and that have a figure"""
+    """the heading lines that the program does not print and that have a figure, in digits or in words"""
+    lane = 'ZF' if name.startswith('RESULT-ZF') else 'MATRIX'; its = {r[1] for r in rows(O37 + 'records.tsv') if r[0] == lane}; web = spelt(len({os.path.basename(r[0]) for r in rows(O37 + 'census.tsv')} & its))
+    if lane == 'ZF':
+        D.heading('%s FLASH PAXOS CELLS OF THIS RECORD' % web.upper()); D.heading('THE %s WEB-SERVED FLASH PAXOS CELLS' % web.upper())
+    else:
+        gone = re.findall(r'`(l\d\w+)`', next(h[1] for h in D.heads if 'CONTENT CELLS' in h[1])); gate_cells(D); D.heading('THE %s WEB-SERVED MATRIX CELLS' % web.upper()); D.heading('THE %s CONTENT CELLS' % spelt(len(gone)).upper())
+    if name == RIGHT:
+        D.heading('WITHOUT THE %s CELLS THAT LEAVE' % spelt(SPELT.index(web) + len(gone)).upper()); D.heading('three CENSORED cells', 'the three that the note names')
+    if name == COST:
+        with open(os.path.join(HELD, 'cost-v3-held-moved.txt'), encoding='utf-8') as f: fell = sum(l.startswith('  GONE | gemini-3.1-pro-high |') and ' s |' in l for l in f)
+        D.heading("TIME %s OF PRO'S WALL MEDIANS" % spelt(fell).upper()); D.heading('one share is of two models together', 'the two Gemini models')
     if name.startswith('RESULT-ZF'):
         pop = next(m.group(1) for m in (re.match(r'POPULATION §G1: (\d+) conditions ', l) for l in want) if m); D.heading("on the pilot's %s conditions (desk ZF)" % pop)
         mine = {r[1]: r[3] for r in rows(O37 + 'records.tsv') if r[0] == 'ZF'}; served = {m: sum(int(r[4]) for r in rows(O37 + 'census.tsv') if mine.get(os.path.basename(r[0])) == m) for m in set(mine.values())}
@@ -95,7 +105,7 @@ def check(path, name):
             x[3] = 'derived'
     for x in D.heads:
         if held and start < x[0] <= end:
-            x[2:] = '~', 'derived', len(figs(unnamed(x[1])))
+            x[2:] = '~', 'derived', len(counts(unnamed(x[1])))
     headings(D, name, want)
     if held:                                          # the prose of the output is compared as well: only the rest of it is still nobody's
         tables = {x[0] for x in D.lines}; D.prose -= sum(len(figs(l)) for n, l in enumerate(open(path, encoding='utf-8').read().split('\n')[start:end], start + 1) if n not in tables and not re.match(r'#{1,4} |```', l))
@@ -136,7 +146,12 @@ def selftest():
                     if not red(name, text[:k - 1] + new + text[k:]):
                         missed += 1; print('NOT seen: %s line %d %s' % (name, k, what))
             for k, line, _, how, _ in check(os.path.join(H, name), name).heads:
-                l = text[k - 1]; m = FIG.search(DATE.sub(lambda x: '~' * len(x.group()), unnamed(l)))
+                l = text[k - 1]; m = COUNT.search(unnamed(l))
+                if m and how:      # a number in words: another word in its place
+                    n += 1
+                    if not red(name, text[:k - 1] + [l[:m.start()] + ('ninety' if m.group().islower() else 'NINETY') + l[m.end():]] + text[k:]):
+                        missed += 1; print('NOT seen: %s, the heading in line %d, %s' % (name, k, m.group()))
+                m = FIG.search(DATE.sub(lambda x: '~' * len(x.group()), unnamed(l)))
                 if not m:
                     continue
                 titles += 1

@@ -2,9 +2,9 @@
 …-q2-cells.tsv and l7-retention-decomp.tsv, and (ERRATUM 4) from what the cells' notes claim, evidence/self-declared-2026-12-23/claims.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
 See result_blocks.py for what is derived, what is only pinned to its published text, and what this does not see.
 usage, from any folder: python3 RESULT-gemini-level7-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
-import collections, csv, os, statistics, sys
+import collections, csv, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, keyed, main, table, spelt
 N = 'RESULT-gemini-level7-2026-09-19'
 R = list(csv.DictReader(open(os.path.join(H, N + '-cells.tsv')), delimiter='\t'))
 Q = list(csv.DictReader(open(os.path.join(H, N + '-q2-cells.tsv')), delimiter='\t'))
@@ -129,7 +129,13 @@ def check(path):
     given = lambda r: (lambda n: '%d/%d' % (n - int(G[r['cell']]['given_fails']), n))(int(r['tests'].split('/')[1])); assert all(state(r) == {'same'} and G[r['cell']]['fails'] == G[r['cell']]['both'] == G[r['cell']]['given_fails'] for r in lost) and all(state(r) <= {'other', 'gone'} for r in judged if r not in lost)
     D.heading('the %d cells that fail delivered the defect that they were given, and %d of the %d are called REPAIRED' % (len(lost), sum(r['ret_class'] == 'REPAIRED' for r in lost), len(lost)))
     D.derived(AB, [' '.join([r['cell'], r['arm'], r['ret_task'], r['ret_class'], r['tests'], given(r), '%s of %s' % (G[r['cell']]['both'], G[r['cell']]['fails']), 'the given one']) for r in lost], 'cell arm task class suite the given file fail in both the function with the defect')
+    # the numbers that the headings have in words
+    # section 2's table: a row begins with two spaces, and what runs on stands further in. Its heading counts wrong and stays; ERRATUM 5 has the right number
+    told = [l for l in D.text.partition('  RECEIPT  ')[2].partition('```')[0].split('\n')[1:] if re.match(r'  \S', l)]; there = [l for l in told if 'DOES NOT EXIST' not in l]; D.fails += ['one file that is not there is no receipt, and not %d' % (len(told) - len(there))] * (len(told) - len(there) != 1)
+    D.heading('AND **TEN** RECEIPTS DESCRIBE IT', 'WRONG, and it stays: ERRATUM 5 has the right number'); D.heading("§2's heading says TEN receipts", 'the word that is wrong'); D.heading('and its table has %s.' % spelt(len(there)))
+    D.phrase('The table under that heading has %s rows.' % spelt(len(told))); D.phrase('so %s of them are receipts' % spelt(len(there)))
+    D.heading('AND %s RECEIPTS AGREE' % spelt(len('cells retention end-markers flags given-check token-scan'.split())).upper()); D.heading('%s THINGS THIS RESULT DECLARES' % spelt(D.points('# §8 ')).upper())
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '84ea92c17d9f', 'b6c488531606')
+main(check, os.path.join(H, N + '.md'), '84ea92c17d9f', '0a5479ba8c55')

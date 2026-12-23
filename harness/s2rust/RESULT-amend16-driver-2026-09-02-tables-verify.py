@@ -8,7 +8,7 @@ import json, os, re, sys
 from statistics import mean, median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '../s2lean'), os.path.join(H, '../systems-v3')]
 from episode_manifests import EVIDENCE, episodes
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, keyed, main, table, spelt
 N, E = 'RESULT-amend16-driver-2026-09-02', os.path.join(EVIDENCE, 'amend16-regime-boundary-2026-09-02')
 
 
@@ -80,6 +80,9 @@ def check(path):
     assert (whole['verified'], whole['errors']) == (lost['verified'], lost['errors']) == (str(1 + len(good8)), '1') and lost['metered_sum'] == M[TEN[0]]['metered_sum'] and int(lost['max_turns']) == num(TEN[0], 'calls') and len(helpers) == int(lost['helper_lemmas']) == 8
     W = '## ⚠️ ERRATUM 2'; D.derived(W, ["the %s that verify the task's own lemma, and %d of the %d helper lemmas that the agent wrote" % (whole['verified'], len(good8), len(helpers)), "the %s error the other helper, on which the task's own lemma rests: its body is empty" % whole['errors'], 'the first write call %s of %s' % (lost['first_shell_write_call'], lost['max_turns'])])
     D.heading('the %s of `%s` in §6.1' % (whole['verified'], TEN[0])); D.heading('"plausibly 10/10"', 'the words of §6.1'); D.phrase('`%s verified, %s errors`, as one obligation short' % (whole['verified'], whole['errors'])); D.phrase('so %d of %d is a lower bound' % (len(NINE), len(TEN)))
+    # the numbers that the headings have in words
+    D.heading('%s EPISODES HAD PASSED' % spelt(sum(M[e]['class'] == 'PASS' and M[e]['rt_calls'] == '0' for e in (B1, B2))).upper()); D.heading('%s OF %s REGISTERED PREDICTIONS FAILED' % tuple(spelt(D.points('### The predictions, scored', w)).upper() for w in (r'\| \*\*P\d\*\* .*FAILED', r'\| \*\*P\d\*\* ')))
+    D.heading("two columns of §6's table", 'the first two of the four things that the erratum names')
     return D
 
 

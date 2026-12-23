@@ -672,3 +672,7 @@ REPAIRED is a class of how like the given file the delivered one still is (§6),
 ```
 So what §6 says of `l7spfp03` holds for the other five as well: the suite caught the given defect, and nothing that the subject broke. No cell of this level broke anything that the suite sees. In every cell that passes, the function with the
 defect has another body, or there is none of its name. No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.
+
+## ⚠️ ERRATUM 5 (2026-12-23, bench): §2's heading says TEN receipts, and its table has thirteen. APPENDED; everything above is unchanged.
+The table under that heading has fourteen rows. The last is `ctl/agy-meter-*.json`, a file that was never written, so thirteen of them are receipts that say something of `l7cfss02` and `l7cfss03`.
+What does not move: every row of the table, what §2 says of them, and every figure of this file. Found when the numbers that headings have in words were compared for the first time (`harness/systems-v3/result_blocks.py`).

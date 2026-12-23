@@ -8,7 +8,7 @@ from datetime import datetime
 from statistics import mean, median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import reason_notes
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, keyed, main, table, spelt
 N, E = 'RESULT-gemini-level6-2026-09-17', os.path.join(H, '../../evidence')
 C, S = (keyed(table(os.path.join(E, 'level6-cells-2026-12-22', f)), 'cell') for f in ('cells.tsv', 'scores.tsv')); TURNS = table(os.path.join(E, 'level6-cells-2026-12-22/last-turns.tsv')); RAW = table(os.path.join(E, 'v3-cost-tables-2026-09-28/agy-steps-raw.tsv'))
 num = lambda c, k: float(C[c][k]) if '.' in C[c][k] else int(C[c][k]); big, one = '{:,}'.format, lambda x: '%.1f' % x; ARMS = ('plain', 'salt-diet'); arm = lambda a, cells=None: [c for c in (cells or C) if C[c]['arm'] == a]
@@ -104,6 +104,8 @@ def check(path):
     assert {c for c in C if IDLE[c]} == set(KILLED) - {'l6vbls01'}; D.phrase('where it is more than %s minutes. No other cell has such a time.' % word(LONG // 60)); less = median(num(c, 'wall_s') - IDLE[c] for c in arm('salt-diet')); D.phrase("With these %s walls less that time, §2's salt-diet median would be %s s and not %s s" % (word(sum(map(bool, IDLE.values()))), say(less), say(wall['salt-diet'])))
     D.phrase('each of the %d verdicts' % len(S)); D.phrase('`%s` in the row of `l6vgps02`' % printed['l6vgps02'])
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    # the numbers that the headings have in words
+    D.heading('THE %s' % spelt(len(BACK) + len(VOID)).upper()); D.heading('%s THINGS THIS RESULT DECLARES' % spelt(D.points('# §8 ')).upper()); D.heading('how the %s killed clients ended' % spelt(len(KILLED))); D.heading('a likeness of two files', 'the given file and the delivered one')
     return D
 
 

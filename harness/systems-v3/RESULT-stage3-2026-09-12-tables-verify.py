@@ -6,7 +6,7 @@ usage, from any folder: python3 RESULT-stage3-2026-09-12-tables-verify.py [RESUL
 import csv, os, sys
 from statistics import median as med
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); E = os.path.join(H, '../../evidence/hd-a-freelist-2026-09-17')
-from result_blocks import Doc, main, table
+from result_blocks import Doc, main, table, spelt
 import reason_notes
 N, TASKS = 'RESULT-stage3-2026-09-12', ('Crc32', 'LRU', 'FreeList', 'Paxos'); ARMS = ('plain', 'plain+stmt', 'salt-diet', 'salt-diet+stmt')
 S = table(os.path.join(H, 'RESULT-stage3-cells-2026-09-12.tsv')); B = table(os.path.join(H, 'RESULT-stage3-ADDENDUM-B-cells-2026-09-29.tsv')); AGAIN = table(os.path.join(E, 'rescore.tsv'))
@@ -60,6 +60,9 @@ def check(path):
     D.derived('§B3 ·', ['%s %s %s %s %s %s %s %s %s' % (r['role'], r['cell'], r['task'], r['arm'], r['verdict'], score(r), r['served_model'], r['export_sha'][:7], r['client_sha']) for r in B], 'role cell condition verdict tests served model export client'); keep = [c for c in S[0] if c not in ('cell', 'task', 'arm')]; assert all(r[c] == one[r['cell']][c] for r in B if r['role'] == 'CONTROL' for c in keep); D.phrase('**all %d columns' % len(keep))
     assert all((r['done_reason'], r['landed'], r['trunc'], r['cred_fault'], r['false_done'], r['served_model']) == ('LANDED', 'True', '0', '0', '0', r['requested_model']) for r in B) and len({(r['max_turns'], r['max_wall']) for r in B}) == 1; D.phrase('trunc 0, cred_fault 0, false_done 0, caps %s turns / %s s' % (B[0]['max_turns'], num(B[0]['max_wall'])))
     D.derived('ERRATUM 1 (2026-12-23', reason_notes.block(N)[1:], reason_notes.block(N)[0]); reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    # the numbers that the headings have in words
+    D.heading('THE %s PROBLEMS READ' % spelt(len(TASKS)).upper()); D.heading('supersedes two figures', 'the sentence of §② and the list of §④'); D.heading('THE %s TOP-UPS, SCORED' % spelt(len(top)).upper()); D.heading('THE THREE THAT CARRY', 'items 1 to 3 of the list below it')
+    D.heading('FOR THE %s TOP-UPS, WITH THREE PUBLISHED CONTROLS' % spelt(len(top)).upper()); D.heading('why four cells did not land.', 'the four lines of the erratum'); D.heading('it ended three of the four.', 'the three of them that ended within seconds of the refusal')
     return D
 
 
