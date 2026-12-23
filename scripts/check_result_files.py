@@ -33,7 +33,8 @@ PART = re.compile(r'\s*(?:(?:[A-Z_]+=[\w./-]+ )*python3(?: -[IB]+)* [\w./-]+\.py
 
 
 def own(name, command):
-    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green; and it names its own
+    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green but a setting before
+    a program (`A=b python3 …`), which is allowed and not judged: PYTHONOPTIMIZE=1 would take the program's asserts out. It names its own
     file (a checker's name begins with the file's); what the program itself does is for its reader. A LOCAL command, which
     this check does not run, may be one program for several files, and has to name a program of this repository"""
     programs = re.findall(r'[\w./-]+\.py\b', command)
