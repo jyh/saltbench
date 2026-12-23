@@ -1,0 +1,63 @@
+# Which withheld arms fail on which withheld mutant, 2026-09-09, no model called. sha256 of the raw matrix:
+# 7b0634fb817f084c806fb582b76c09acfcfe613aa5b63e6c36c6df7a61b85522
+# refusal: the arm's name begins with `neg_`. kills: the mutants that the arm fails on, `-` for none. An arm that the RESULT does not name has a number for a name.
+task	arm	refusal	kills
+Crc32	the mutants	-	ComplementedTable HighByteIndex SevenSteps ShortTable UnreflectedPoly
+Crc32	arm-1	no	ComplementedTable HighByteIndex SevenSteps ShortTable UnreflectedPoly
+Crc32	arm-2	no	ComplementedTable HighByteIndex SevenSteps ShortTable UnreflectedPoly
+Crc32	arm-3	no	ComplementedTable HighByteIndex SevenSteps ShortTable UnreflectedPoly
+Crc32	arm-4	no	ComplementedTable HighByteIndex SevenSteps ShortTable UnreflectedPoly
+Crc32	arm-5	no	ComplementedTable HighByteIndex SevenSteps ShortTable UnreflectedPoly
+Crc32	repeatable_and_stateless	no	-
+LRU	the mutants	-	capacity_off_by_one evict_mru get_no_touch put_duplicates
+LRU	capacity_and_empty_start	no	-
+LRU	arm-1	no	capacity_off_by_one
+LRU	arm-2	no	capacity_off_by_one evict_mru get_no_touch
+LRU	arm-3	no	capacity_off_by_one evict_mru get_no_touch
+LRU	arm-4	no	get_no_touch
+LRU	keeps_everything_below_capacity	no	-
+LRU	arm-5	no	capacity_off_by_one evict_mru
+LRU	miss_returns_none	no	-
+LRU	arm-6	no	capacity_off_by_one evict_mru
+LRU	observers_do_not_disturb	no	-
+LRU	arm-7	no	put_duplicates
+LRU	arm-8	no	put_duplicates
+LRU	arm-9	no	capacity_off_by_one evict_mru get_no_touch put_duplicates
+LRU	arm-10	no	capacity_off_by_one put_duplicates
+LRU	arm-11	no	capacity_off_by_one evict_mru get_no_touch put_duplicates
+LRU	arm-12	no	capacity_off_by_one evict_mru get_no_touch
+LZW	the mutants	-	decoder_extends_before_emitting dict_seeded_255 encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-1	no	decoder_extends_before_emitting dict_seeded_255 encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-2	no	decoder_extends_before_emitting encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-3	no	decoder_extends_before_emitting dict_seeded_255 encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-4	no	encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-5	no	decoder_extends_before_emitting dict_seeded_255 encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-6	no	decoder_extends_before_emitting dict_seeded_255 encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-7	no	decoder_extends_before_emitting dict_seeded_255 encoder_extends_before_emitting kwkwk_dropped
+LZW	arm-8	no	decoder_extends_before_emitting encoder_extends_before_emitting
+FreeList	the mutants	-	align_ignored free_leaks header_past_end split_off_by_one trivial
+FreeList	arm-1	no	align_ignored header_past_end split_off_by_one trivial
+FreeList	arm-2	no	align_ignored header_past_end split_off_by_one trivial
+FreeList	exhaust_and_recover	no	free_leaks header_past_end split_off_by_one trivial
+FreeList	arm-3	no	header_past_end split_off_by_one trivial
+FreeList	arm-4	no	header_past_end split_off_by_one trivial
+FreeList	arm-5	no	align_ignored header_past_end split_off_by_one
+FreeList	arm-6	no	header_past_end split_off_by_one trivial
+Paxos	the mutants	-	accept_below_promise forgetful_promise own_value small_quorum
+Paxos	duplicate_accept_after_choice	no	-
+Paxos	arm-1	no	small_quorum
+Paxos	exploration_agreement_and_validity	no	accept_below_promise forgetful_promise own_value small_quorum
+Paxos	arm-2	no	small_quorum
+Paxos	arm-3	no	forgetful_promise
+Paxos	init_nothing_chosen	no	-
+Paxos	arm-4	no	small_quorum
+Paxos	arm-5	yes	accept_below_promise
+Paxos	neg_accept_from_initial	yes	-
+Paxos	neg_promise_without_prepare	yes	-
+Paxos	neg_propose_empty_quorum	yes	-
+Paxos	arm-6	yes	small_quorum
+Paxos	own_value_proposal_is_proposed	no	-
+Paxos	plain_run_chooses_0	no	-
+Paxos	plain_run_chooses_1	no	-
+Paxos	arm-7	no	forgetful_promise small_quorum
+Paxos	arm-8	no	forgetful_promise

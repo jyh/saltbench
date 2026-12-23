@@ -52,7 +52,7 @@ harness/systems-v3/RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md	NONE
 harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	NONE
 harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	NONE
 harness/systems-v3/RESULT-argon-refuter-2026-10-19.md	python3 harness/systems-v3/RESULT-argon-refuter-2026-10-19-verify.py
-harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	NONE
+harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	python3 harness/systems-v3/RESULT-arm-coverage-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04.md	python3 harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04-tables-verify.py
 harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md	python3 harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24-tables-verify.py
 harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md	python3 harness/systems-v3/od_d9_result.py --check harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md
