@@ -3,8 +3,10 @@ the four files of NAMED has is written as `unnamed-1`, `unnamed-2` ...: the muta
 makes no name public. Beside the table it prints, for each name that it lets through, the file and the line where that name stands: read them before the table is published.
 usage, from the root of the repository: python3 evidence/hidden-test-strength-2026-12-23/make_table.py READINGS.json > evidence/hidden-test-strength-2026-12-23/readings.tsv
 with DATE OUTPUTS ONE_TEST.tsv behind it: that date in the header, and from OUTPUTS, the folder of the runner's own outputs, the test behind each mutant that fails exactly one.
-A test whose name no other tracked file has is written as `test-1`, `test-2` ..."""
+A test whose name none of the four files of NAMED has is written as `test-1`, `test-2` ..."""
 import hashlib, json, os, re, subprocess, sys
+if len(sys.argv) not in (2, 5):
+    sys.exit(__doc__)
 with open(sys.argv[1], 'rb') as f:
     raw = f.read()
 D, hidden, tests_hidden, ones = json.loads(raw), [], [], []; DATE, OUT, ONE = sys.argv[2:5] if sys.argv[2:] else ('2026-09-04', None, None)

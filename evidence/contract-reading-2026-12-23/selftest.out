@@ -1,0 +1,43 @@
+ok   a contract                                           f:contract EVERY
+ok   nothing said                                         f:silent NONE
+ok   only a precondition                                  f:silent NONE
+ok   returns                                              f:contract EVERY
+ok   outside                                              f:outside NONE
+ok   not there                                            f:absent LOOK
+ok   one of two                                           f:contract g:silent SOME
+ok   both                                                 f:contract g:contract EVERY
+ok   ensures in a comment                                 f:silent NONE
+ok   ensures of a loop in the body                        f:silent NONE
+ok   a contract taken on trust                            f:external LOOK
+ok   a match before the clause                            f:contract EVERY
+ok   a helper of that name has the contract               f:twice LOOK
+ok   two of one kind                                      f:outside NONE
+ok   a trait has it, and the body beside it               f:twice LOOK
+ok   a specification function of that name                f:absent LOOK
+ok   a string that imitates the log                       f:silent NONE
+ok   the same, and the function outside                   f:outside NONE
+ok   a module that Verus is told to pass over             f:differ LOOK
+ok   two with a contract, and one of them is passed over  f:differ LOOK
+ok   a macro makes the one with the contract              f:differ LOOK
+ok   a specification given to another function behind it  f:silent NONE
+ok   a function that a macro makes                        f:differ LOOK
+ok   a file that does not build                           - NO-ANSWER
+ok   no function in the interface                         - NO-ANSWER
+ok   a name in a comment of the interface                 f:contract EVERY
+ok   the change request is asked                          P1 f:contract g:absent LOOK
+ok   the tenth comes after the ninth                      P10 f:contract g:absent LOOK
+ok   no change request: the first commit                  root f:contract EVERY
+ok   the tags of the subject are not asked                root f:contract g:absent LOOK
+ok   the interface in the folder was changed              root f:contract g:absent LOOK
+ok   the interface was replaced behind the tag            root f:contract g:absent LOOK
+ok   no interface at all                                  root - NO-ANSWER
+ok   solution.rs is a link                                root - NO-ANSWER
+ok   the tally counts the cells that read PROVED          | all | 4 | 1 | 1 | 1 | 1 | 0 |
+ok   the tally by model                                   | m0 | 3 | 1 | 1 | 0 | 1 | 0 |
+ok   another file is refused                              
+ok   a cell too few is refused                            
+ok   a cell twice is refused                              
+ok   two interfaces under one tag                         
+ok   the file after a change request is no finding        
+selftest_contract_reading: 41 arms, 0 failed
+rc 0

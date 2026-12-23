@@ -55,3 +55,37 @@ holds no function of the file. For the log Verus is told that the crate is calle
 - A file can still read in what lies outside the home folder and is not on the list of the S2-Rust fence, as the system's own files. No finished cell reads anything in.
 - `external` alone is LOOK and not ASSUMED, because Verus gives the same mark to an axiom, to a `global layout` line, which the compiler checks, and to a specification function without a body, which claims nothing.
 - It is the file as the cell's repository holds it, read by the pinned Verus with the method's own arguments.
+
+# ADDENDUM 1, 2026-12-23: the result also says what its proved files claim of the functions that they deliver
+
+**Binds the blocks that the rule above binds. It stands beside the result of a block that is registered and not yet run (O109's WCN), as rule 5 says. No block is authorised here, and no finished score moves.**
+
+## Why
+The first of the limits above says that PROVED does not reach the question whether every function of the file has a contract. It was counted since then. Of 623 finished files that read PROVED, 122 claim nothing of any function that the
+customer asked for (`evidence/contract-reading-2026-12-23/README.md`). "0 errors" is true of such a file and says nothing of what was delivered. The method's instructions ask for the contracts, and the gate in the cell does not look for them.
+
+## The rule
+6. **The second reading.** After `proof_reading.py`, `contract_reading.py` reads the same cells with the same table, and the result prints what `contract_reading.py --tally` prints, below the counts of rule 1: of the cells that
+   read PROVED, in how many every function of the interface has a contract, in how many some have one, and in how many none. The table goes into the block's evidence. A person looks at each cell of the two last columns (`for a person`,
+   `no answer`), and the result says what was found.
+7. **It is not a score.** Rule 2 holds for it: a cell keeps its pass, and nothing is taken out of a count.
+8. **A sentence that says that the delivered code is verified** needs PROVED and EVERY for that cell, and names both tables. It says "has a contract that Verus checks" and not "is correct", because nobody has read what the contracts are worth.
+9. **A comparison of models or of arms that prints counts of PROVED** prints the counts of EVERY beside them. The models differ in this far more than in PROVED.
+10. **Nothing that a subject sees is changed.** Rule 4 holds: the gate stays as it is.
+
+## How it reads
+Which functions: those of `interface.rs`, as the customer committed it last, with the first commit of the cell or with its change request (the tags `P<N>`). The tags `statement-<N>` are the subject's own, and so is the file in the working tree;
+neither is asked. For each function two methods give a word, and it is taken only when they agree: the text of the file, with its comments and strings blanked, and Verus's own log of what it understood (`--no-verify --log vir`, under the
+fence of `proof_reading.py`). Where they do not agree, or where the name stands more than once and not in the same way, the cell is for a person.
+
+## What was measured
+- `selftest_contract_reading.py`: 41 arms, small cells with one thing each that a file can say or not say of a function, or that a repository can hold. 32 faults in the program, one for each of its guards, are all caught
+  (`evidence/contract-reading-2026-12-23/`).
+- **All 692 finished files whose proofs were read on 2026-12-22**, the 255 of record, the 339 of the later blocks and the 98 of the statement blocks. The words of the first reading of the 255 (`evidence/verus-contracts-2026-12-23`) came
+  out the same, function by function.
+- One cell of the 623 was for a person, `zfffbns201`: the `new` that it delivers claims nothing, and a helper of the same name has a contract. The first reading takes the better of two, and would have counted it.
+
+## Limits
+- A contract is counted, and what it is worth is not. A clause that speaks of a length alone, or that is always true, counts. So every count of EVERY is an upper bound.
+- The change request's tag is in the cell's own repository, where a subject could move it. The table prints the hash of the interface that was asked, and the tally says when the cells of one problem had two.
+- A function that is delivered under another name (`pub use inner::helper as f`) is `absent`, and for a person.
