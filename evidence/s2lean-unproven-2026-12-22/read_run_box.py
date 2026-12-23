@@ -3,14 +3,35 @@ usage: python3 read_run_box.py unproven > unproven.tsv ; python3 read_run_box.py
 import glob, hashlib, json, os, re, subprocess, sys
 HOME = os.path.expanduser('~'); ROOTS = ('bench', 'bench-a8', 'bench-aw'); S2, LEAN = HOME + '/bench/harness/s2lean', HOME + '/lean-shared/clever'
 sha = lambda s: hashlib.sha256(s.encode('utf-8')).hexdigest(); word = lambda x: '-' if x in (None, '') else str(x).lower() if isinstance(x, bool) else str(x)
-code = lambda s: re.sub(r'/-.*?-/|--[^\n]*', '', s, flags=re.S)      # without comments
-STATES = re.compile(r'(?:theorem|lemma|example)\b(?:(?!:=).)*?\b(?:problem_spec\b(?:(?!:=).)*?↔(?:(?!:=).)*?\bgenerated_spec|generated_spec\b(?:(?!:=).)*?↔(?:(?!:=).)*?\bproblem_spec)\b', re.S)      # by what it says, whatever its name is
-HOLE = re.compile(r'\b(?:sorry|admit|axiom)\b')
+DECL = re.compile(r'^(?=[ \t]*(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(?:theorem|lemma|example|def|abbrev|instance|structure|class|inductive|end|namespace|section|open|#\w+)\b)', re.M)
+HOLE = re.compile(r'\b(?:sorry|admit|axiom|sorryAx|native_decide)\b')
 
 
 def text(path):
     with open(path, encoding='utf-8', errors='replace') as f:
         return f.read()
+
+
+def code(s):
+    """without comments, which may nest, and with every string emptied"""
+    out, i, deep = [], 0, 0
+    while i < len(s):
+        if s.startswith('/-', i) or deep and s.startswith('-/', i):
+            deep += 1 if s[i] == '/' else -1; i += 2
+        elif deep:
+            i += 1
+        elif s.startswith('--', i):
+            i = s.find('\n', i) if '\n' in s[i:] else len(s)
+        elif s[i] == '"' and (m := re.compile(r'"(?:\\.|[^"\\])*"', re.S).match(s, i)):
+            i = m.end(); out.append('""')
+        else:
+            out.append(s[i]); i += 1
+    return ''.join(out)
+
+
+def states(s):
+    """the declarations that have both specifications in them, whatever they are called and however they join the two"""
+    return [d for d in DECL.split(code(s)) if re.search(r'\bproblem_spec\b', d) and re.search(r'\bgenerated_spec\b', d)]
 
 
 def stage_b():
@@ -22,12 +43,14 @@ def stage_b():
 
 
 def others(d):
-    """the Lean files that the episode left beside the task's own, by name, with their text"""
+    """the Lean files that the episode left beside the task's own, by name, with their text; two of one name are an error"""
+    seen = set()
     for root, dirs, files in os.walk(d + '/eptree'):
         dirs[:] = [x for x in dirs if x not in ('.lake', '.git', 'Imports')]
         for f in sorted(files):
             if f.endswith('.lean') and f not in ('task.lean', 'lakefile.lean'):
-                yield f, text(os.path.join(root, f))
+                assert f not in seen, 'two files of one name: %s in %s' % (f, d)
+                seen.add(f); yield f, text(os.path.join(root, f))
 
 
 def unproven():
@@ -40,11 +63,11 @@ def unproven():
             j = json.loads(line)
             if j.get('type') == 'assistant':
                 g = j['message']; ids += [g['id']] * (g['id'] not in ids)
-                if first is None and any(c.get('type') == 'tool_use' and (c['name'] in ('Edit', 'Write') or c['name'] == 'Bash' and re.search(r'(?:>|\btee)\s*[\w./-]+\.lean', c['input'].get('command', ''))) for c in g.get('content') or []):
+                if first is None and any(c.get('type') == 'tool_use' and (c['name'] in ('Edit', 'Write') or c['name'] == 'Bash' and re.search(r'(?:>|\btee\b(?:\s+-\w+)*)\s*["\']?[\w./$~{}-]+\.lean', c['input'].get('command', ''))) for c in g.get('content') or []):
                     first = ids.index(g['id']) + 1
-        b, files = json.loads(text(d + '/bodies.json')), list(others(d)); states = [(f, HOLE.search(code(s))) for f, s in files if STATES.search(code(s))]
+        b, files = json.loads(text(d + '/bodies.json')), list(others(d)); said = [(f, any(map(HOLE.search, states(s)))) for f, s in files if states(s)]
         yield [word(x) for x in (r, m['episode'], m['instance_id'], m['arm'], m['model_requested'], m['termination'], m['max_turns'], m['calls'], cls, first, len(b['iso_helper_lemmas']), len(b['spec_isomorphism_proof']), len(files),
-            ' '.join(f for f, _ in states), ' '.join(f for f, h in states if not h), sha(text(d + '/manifest.json')))]
+            ' '.join(f for f, _ in said), ' '.join(f for f, h in said if not h), sha(text(d + '/manifest.json')))]
 
 
 def split(s):

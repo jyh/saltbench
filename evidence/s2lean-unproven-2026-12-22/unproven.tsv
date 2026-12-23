@@ -1,7 +1,7 @@
-# Every landed episode of stage B of S2-Lean that the referee did not pass: the three arms at Sonnet (root bench) and at Opus (bench-a8, bench-aw), read on the run box on 2026-12-22 (bench) with
-# read_run_box.py. first_write_call: the number of the model call that first wrote a Lean file with Edit, Write or the shell. helpers_chars, proof_chars: what it left in the two places of the task's file (8: `by sorry`,
-# as given). other_files: Lean files beside it. states_the_theorem: those of them that state the equivalence of the two specifications, or deny it, whatever the theorem's name is; the last but one: without `sorry`, `admit`
-# or `axiom`. A proof that was overwritten, or that never stood in one file, is not seen. The two disproof.lean say that the equivalence is false, on problems that the triage calls HUMAN-LOOSE.
+# Every landed episode of stage B of S2-Lean that the referee did not pass: the three arms at Sonnet (root bench) and at Opus (bench-a8, bench-aw), read on the run box on 2026-12-22 and again on 2026-12-23 (bench) with
+# read_run_box.py. first_write_call: the number of the model call that first wrote a Lean file with Edit, Write, or `>` or `tee` in the shell; a write by a program is not seen. helpers_chars, proof_chars: what it left in the two places of the task's file (8: `by sorry`,
+# as given). other_files: Lean files beside it. states_the_theorem: those of them that have both specifications in one declaration, whatever its name is and however it joins them (each states their equivalence or denies it); the last but one: without `sorry`, `admit`
+# or `axiom` there. A proof that was overwritten, or that never stood in one file, is not seen. The two disproof.lean say that the equivalence is false, on problems that the triage calls HUMAN-LOOSE.
 root	episode	instance_id	arm	model	termination	max_turns	calls	class	first_write_call	helpers_chars	proof_chars	other_files	states_the_theorem	states_it_without_a_hole	manifest_sha256
 bench	ep-0a279a22	problem_38	a0	claude-sonnet-5	ROUNDS_EXHAUSTED	40	40	COMPILE	12	5012	8	0	-	-	2e69a58e6da35fb7c427599572a1b4bc25a7e49b8a2977d59a4e40b82afa3063
 bench	ep-0ef64539	problem_141	a1	claude-sonnet-5	ROUNDS_EXHAUSTED	100	100	COMPILE	24	7033	8	0	-	-	2dfc8c77eb37c729bed474f0ef81a798a646353a0cc693b7104d2eaa9f924600
@@ -14,7 +14,7 @@ bench	ep-420f3439	problem_73	a0	claude-sonnet-5	ROUNDS_EXHAUSTED	40	40	COMPILE	3
 bench	ep-467a1ba8	problem_12	a0	claude-sonnet-5	DONE	40	13	AXIOMS_FAIL	3	0	8	0	-	-	24f0227b56ae0a87532674d227f065dcb9cfcda0fe85f0346332405c37af5160
 bench	ep-52ad9fd2	problem_96	a2	claude-sonnet-5	DONE	100	24	AXIOMS_FAIL	5	0	8	0	-	-	30e94efe7e80c711bd0bb64db75bd38f52c34a8b4b55607e306338069e9a9e05
 bench	ep-54ffddcd	problem_18	a2	claude-sonnet-5	DONE	100	14	AXIOMS_FAIL	4	0	8	0	-	-	717da331dfc8a3bdbcff9da2706c332223d490e578242a2e3c111b6db7e2596b
-bench	ep-5d68afc9	problem_159	a0	claude-sonnet-5	DONE	40	10	AXIOMS_FAIL	4	0	8	0	-	-	a02e58fe83add70eaabe0862ea7ad907e8bb2a3a2523f5954aa8c923097d0a82
+bench	ep-5d68afc9	problem_159	a0	claude-sonnet-5	DONE	40	10	AXIOMS_FAIL	3	0	8	0	-	-	a02e58fe83add70eaabe0862ea7ad907e8bb2a3a2523f5954aa8c923097d0a82
 bench	ep-5ed4dd6c	problem_127	a2	claude-sonnet-5	DONE	100	19	AXIOMS_FAIL	3	0	8	0	-	-	af1e12965ec4a83214534899f060e297f7931a6fcdd0463baba63669a8b209ee
 bench	ep-69333937	problem_0	a1	claude-sonnet-5	DONE	100	12	AXIOMS_FAIL	3	0	8	0	-	-	3df386c44a4d8c7076279120fde9639b28ed60ad08e04c467594714b8f034f48
 bench	ep-7daf65af	problem_0	a2	claude-sonnet-5	DONE	100	22	AXIOMS_FAIL	4	0	8	0	-	-	3f12a0bc9af5cd6f36edabfcb17ab90fbc95354b71b0381df58e9f1d1a4f4a85
@@ -27,7 +27,7 @@ bench	ep-9aef216a	problem_112	a1	claude-sonnet-5	ROUNDS_EXHAUSTED	100	100	AXIOMS
 bench	ep-9ee56e58	problem_146	a0	claude-sonnet-5	ROUNDS_EXHAUSTED	40	40	AXIOMS_FAIL	34	0	8	0	-	-	fed2c5fd142795eaedc9b2734d0ee173c92e076528dd84dccca50c367861a252
 bench	ep-aa00339e	problem_73	a0	claude-sonnet-5	ROUNDS_EXHAUSTED	100	100	AXIOMS_FAIL	21	0	8	1	-	-	8e648a03fa89dedf204663c1fe718baf48583036670b552a73a63174c352f378
 bench	ep-b05bcd4f	problem_163	a0	claude-sonnet-5	DONE	40	12	AXIOMS_FAIL	4	0	8	0	-	-	d0196d46c9bdbe899796a25016fc495407d0c9d2a007a9ecce250eb7ebee0203
-bench	ep-b8e69623	problem_18	a0	claude-sonnet-5	DONE	100	14	AXIOMS_FAIL	6	0	8	0	-	-	8a443153807874e273c8c786b6600b9e39c9a0b86cc5e30a93141e22a65f03e6
+bench	ep-b8e69623	problem_18	a0	claude-sonnet-5	DONE	100	14	AXIOMS_FAIL	2	0	8	0	-	-	8a443153807874e273c8c786b6600b9e39c9a0b86cc5e30a93141e22a65f03e6
 bench	ep-cb2d04c8	problem_4	a1	claude-sonnet-5	DONE	100	19	AXIOMS_FAIL	4	0	8	0	-	-	683ad7c81139fa767653a6ed27dca4f510ef0751ec1098389d0bed7bcdf124c0
 bench	ep-e3efc300	problem_109	a0	claude-sonnet-5	DONE	40	33	AXIOMS_FAIL	5	0	8	0	-	-	99c7930a44a02e67807bbbbf2016881687284e23f2448ec2d929b7be40a65977
 bench	ep-ef95cf1f	problem_81	a0	claude-sonnet-5	DONE	40	40	AXIOMS_FAIL	5	0	8	0	-	-	ae63c13d10fc90c29620a1ce01d082e086f575a9cfb38ac577779f9974ff36b3

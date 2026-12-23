@@ -1892,6 +1892,6 @@ two controls). So three sentences above say more than was known:
 - "Not detectable at k = 15" stands for the same reason; one episode is no effect, and the plain arm's two attempts at problem 73 were cut as well, with less written.
 - `sorryAx` in the referee's answer says what the task's file held. It does not say how far an episode was.
 
-**How it was looked for:** all 49 unproven episodes of stage B, every arm, both models, every Lean file that they left, by what a theorem says and not by its name. Five files state the equivalence or deny it. One is this
-proof. One is Opus's (`ep-2714f8d2`, placebo, problem 112) and does not compile. One has two holes. Two are disproofs on problems 96 and 127, which the triage already calls looser than the agent's text. A proof that was
+**How it was looked for:** all 49 unproven episodes of stage B, every arm, both models, every Lean file that they left (20), by what a declaration says and not by its name: both specifications in it, however it joins them. Five files state the equivalence or deny it. One is this
+proof. One is Opus's (`ep-2714f8d2`, placebo, problem 112) and does not compile, neither as it stands (two `rewrite` steps fail) nor in the template. One has two holes. Two are disproofs on problems 96 and 127, which the triage already calls looser than the agent's text. A proof that was
 overwritten, or that never stood in one file, is not seen by this.
