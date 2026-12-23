@@ -42,11 +42,22 @@ def turns():
     return out
 
 
+def of_record():
+    """stage 3's cells of record that ran, with their walls. The table of its result has the re-run of the Crc32 control (`s3cpb`) in the place of the three cells that are of record"""
+    R = {r['cell']: r for r in table('harness/systems-v3/RESULT-stage3-cells-2026-09-12.tsv') if r['tests'] != 'UNFIRED'}; again = {c for c in R if c.startswith('s3cpb')}; first = [r for r in level1() if re.fullmatch(r's3cp\d+', r[0])]; assert len(again) == len(first) == 3
+    return {**{c: r for c, r in R.items() if c not in again}, **{r[0]: {'cell': r[0], 'arm': r[1], 'wall_s': round(float(r[5])), 'landed': str(r[8] == 'LANDED')} for r in first}}
+
+
+def level1():
+    """the rows of stage 3 in the table of level 1, cell by cell"""
+    return [[x.strip().strip('`') for x in l.split('|')[1:-1]] for l in text('harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md').split('\n') if l.startswith('| `s3')]
+
+
 def stage3():
-    R = {r['cell']: r for r in table('harness/systems-v3/RESULT-stage3-cells-2026-09-12.tsv') if r['tests'] != 'UNFIRED'}; T = turns(); F = table('evidence/token-refusals-2026-12-23/refusals.tsv')
+    R = of_record(); T = turns(); F = table('evidence/token-refusals-2026-12-23/refusals.tsv')
     hit = {r['cell']: r for r in F if r['refusals'] != '0'}; assert {(r['cell'], r['phase']) for r in F} == set(T) and set(hit) == {c for c, r in R.items() if r['landed'] != 'True'} and all(R[c]['arm'].startswith('salt-diet') for c in hit)
     assert all((r['stderr'] != '0') == (r['cell'] in hit) for r in F)
-    here = [r for r in F if r['root'].startswith('cells-s3-')]; later = [r for r in F if r not in here]; assert one(r['allowed'] for r in here) == 'no' and one(r['allowed'] for r in later) == 'yes' and not any(r['refusals'] != '0' for r in later)
+    here = [r for r in F if r['root'].startswith('cells-s3-')]; assert {r['cell'] for r in here} == set(R); later = [r for r in F if r not in here]; assert one(r['allowed'] for r in here) == 'no' and one(r['allowed'] for r in later) == 'yes' and not any(r['refusals'] != '0' for r in later)
     return R, T, hit, here, later
 
 
@@ -72,6 +83,14 @@ def say_stage3():
             'nothing in `s3ft02` had taken a step for about %s s when the first refusal came' % big(round(quiet, -2)),
             'All %d cells that were still running %s s after their start were refused, and none of the %d that had ended by then; the longest of these ran %s s.' % (len(hit), big(first), len(ended), big(max(int(R[c]['wall_s']) for c in ended))),
             'The %d cells of the control ran %d to %d s, and the %d treated cells that landed %d to %s s' % (*p, *q[:2], big(q[2]))]
+
+
+def say_refusals():
+    F = table('evidence/token-refusals-2026-12-23/refusals.tsv'); T = turns(); hit = sorted((r for r in F if r['refusals'] != '0'), key=lambda r: r['cell']); on = [r for r in F if r['failed'] != '0' and r['refusals'] == '0']; assert len(on) == 5 and len(F) == len(T)
+    past = {(r['cell'], r['phase']): int(r['log_s']) - sum(x[0] for x in T[r['cell'], r['phase']]) for r in on}; short = sorted(k for k in past if past[k] < 1800); far = sorted(past[k] for k in past if k not in short); first = sorted({int(r['first_s']) for r in hit})
+    assert len({past[k] for k in short}) == 1 and max(int(r['log_s']) - sum(x[0] for x in T[r['cell'], r['phase']]) for r in hit) < 10
+    return ['of the %d phases of record the token endpoint refused the client: %s' % (len(F), ', '.join('`%s`' % r['cell'] for r in hit[:-1]) + ' and `%s`' % hit[-1]['cell']), 'each for the first time %s or %s s after its start' % tuple(map(big, first)),
+            'the client lived on without a network, for %s s in %d of them and for %s and %s s in the other %d' % (big(past[short[0]]), len(short), *map(big, far), len(far))]
 
 
 def say_ss(here='this block'):
@@ -113,9 +132,10 @@ def premiums():
 
 
 def say_matrix():
-    own, a, b = premiums(); reg, ran = .30458, .2468; low = sorted(p for p in own if own[p] < FLOOR(reg)); assert low == sorted(p for p in own if own[p] < FLOOR(ran)) == ['Crc32', 'LRU', 'LZW'] and max(a, b) < FLOOR(ran)
+    own, a, b = premiums(); M = text('harness/systems-v3/RESULT-matrix-opus-1-2026-09-08.md'); H1 = text('harness/systems-v3/PREDICTIONS-HC-stage1-2026-09-13.md'); reg, told = float(re.search(r'sd\(ln cost\) = (0\.\d+)`, `k = 7\.8489`', H1)[1]), re.search(r'At n = 3 the floor is (\d\.\d{4})×', H1)[1]
+    ran = float(re.search(r'pooled sd finished at \*\*(0\.\d+)\*\*', M)[1]); assert abs(FLOOR(reg) - float(told)) < 1e-4; low = sorted(p for p in own if own[p] < FLOOR(reg)); assert low == sorted(p for p in own if own[p] < FLOOR(ran)) == ['Crc32', 'LRU', 'LZW'] and max(a, b) < FLOOR(ran)
     return ['LRU is below the floor too, at %.4fx here and at %.4fx and %.4fx after the top-up: three of the five are.' % (own['LRU'], a, b), 'The registered sd, %.5f, is %.2f times the %.4f of the run.' % (reg, reg / ran, ran),
-            'With the sd of the run the floor would be %.2fx and not 2.0072x, and the same three problems would be below it.' % FLOOR(ran)] + say_n3()
+            'With the sd of the run the floor would be %.2fx and not %sx, and the same three problems would be below it.' % (FLOOR(ran), told)] + say_n3()
 
 
 def say_n3():
@@ -164,11 +184,11 @@ def say_level5():
     P = {r['cell']: r for r in table('evidence/proof-reading-later-2026-12-22/other-cells.tsv') if r['root'] == 'cells-l5-lru-saltdiet'}; out = []; few = [c for c in R if int(R[c][3]) + int(R[c][4]) < 3]; missing = [c for c in R if R[c][10] != 'LANDED']; assert few == missing == ['l5ls01']
     for c in ('l5ls03', 'l5ls02'):
         assert P[c]['reading'] == 'PROVED'; out.append('`%s` has %s tokens and %s commands in the table of section 2, and the proof in its file verifies (%s)' % (c, R[c][7], R[c][9], P[c]['verus']))
-    return out + ['Of the %d cells that ran one did not land' % len(R)]
+    return out + ['Of the %d cells that ran one did not land' % len(R), '`%s` had %d' % (few[0], int(R[few[0]][3]) + int(R[few[0]][4]))]
 
 
 def say_walls():
-    R = [[x.strip().strip('`') for x in l.split('|')[1:-1]] for l in text('harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md').split('\n') if l.startswith('| `s3')]
+    R = level1()
     w = {a: [float(r[5]) for r in R if r[1] == a and r[5] != '-' and r[3] != 'v2' and 'topup' not in r[3]] for a in ARMS}; assert max(w['plain']) < 750 and max(w['salt-diet']) < 13700 and sum(x < max(w['plain']) for x in w['salt-diet']) == 1
     return ['The cells of that wave ran %d to %d s in the plain arm and %d to %s s in the salt-diet arm.' % (*(round(x) for x in (min(w['plain']), max(w['plain']), min(w['salt-diet']))), big(round(max(w['salt-diet'])))),
             'All of the %d treated cells but one ran longer than any plain one' % len(w['salt-diet'])]
@@ -209,7 +229,7 @@ def say_unscored():
 def say_census():
     D = table(CLAUDE + 'blockSBS-retention-decomp.tsv'); B = {r['cell']: r['arm'] for r in table(CLAUDE + 'blockSBS-cells.tsv')}; k = {a: [r for r in D if B[r['cell']] == a] for a in ARMS}
     kept, seed = ({a: sum(int(r[c]) for r in k[a]) for a in ARMS} for c in ('kept', 'seed_lines')); assert seed['plain'] == seed['salt-diet']; m = {a: statistics.median(float(r['surv']) for r in k[a]) for a in ARMS}
-    return say_ss('block SS')[:2] + say_level5()[:2] + ['the salt-diet arm kept %s of the %s seed lines and plain %s; the medians of `surv` are %.3f and %.3f' % (big(kept['salt-diet']), big(seed['plain']), big(kept['plain']), m['salt-diet'], m['plain'])] + say_share()
+    return say_ss('block SS')[:2] + say_level5() + ['the salt-diet arm kept %s of the %s seed lines and plain %s; the medians of `surv` are %.3f and %.3f' % (big(kept['salt-diet']), big(seed['plain']), big(kept['plain']), m['salt-diet'], m['plain'])] + say_share()
 
 
 def say_level6():
@@ -264,11 +284,12 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'RESULT-gemini-level8-chainD-2026-09-24.md': say_chain_d, V + 'RESULT-gemini-level8-chainF-2026-09-24.md': say_chain_f,
        V + 'RESULT-correctness-tables-v3-2026-10-01.md': say_unscored, V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': say_fault,
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
+       V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': say_walls, 'evidence/token-refusals-2026-12-23/README.md': say_refusals,
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
-    V + 'RESULT-stage3-2026-09-12.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '226222110126'),
+    V + 'RESULT-stage3-2026-09-12.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '607bec5a1cb3'),
     V + 'RESULT-claude-blockSC-2026-09-21.md': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'da35601b4646'),
     V + 'RESULT-claude-blockSB-2026-09-19.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'a701f249c932'),
     V + 'RESULT-matrix-opus-1-2026-09-08.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'fe2b6b32238f'),
@@ -281,10 +302,12 @@ PIN = {
     V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f16b28a9cca5'),
     V + 'RESULT-correctness-tables-v3-2026-10-01.md': ('## NOTE 2 (2026-12-23, bench)', '75bac54180fd'),
     V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': ('## NOTE (2026-12-23, bench)', '2b27b67656b0'),
-    V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', '361010422759'),
+    V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', 'cf6701771638'),
     V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': ('## NOTE (2026-12-23, bench)', '16ae0da7461f'),
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md': ('## NOTE (2026-12-23, bench)', 'bcbf67cc0a5a'),
+    V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': ('## NOTE 2 (2026-12-23, bench)', 'e902e92bf9c1'),
+    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', 'faaa18510b2f'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
 }
 
@@ -321,7 +344,7 @@ def selftest():
     """without the pin each figure of each sentence has to be seen; with it any word"""
     lost = []; n = 0
     for path in SAY:
-        whole = text(path); e, = parts(path, whole); assert not wrong(path); told = ''.join(wrong(path, whole.replace(e, e + ' ')))
+        whole = text(path); e, = parts(path, whole); assert not wrong(path), (path, wrong(path)); told = ''.join(wrong(path, whole.replace(e, e + ' ')))
         for s in say(path) + block(path):
             for m in re.finditer(r'\d', s):
                 f = s[:m.start()] + str((int(m[0]) + 1) % 10) + s[m.end():]; at = re.search(r'\s+'.join(map(re.escape, s.split())), e); assert at, s; n += 1

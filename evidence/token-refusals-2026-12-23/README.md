@@ -2,7 +2,7 @@
 
 The cells of the Gemini lane were read again on the run box for ERRATUM 1 of `harness/systems-v3/RESULT-stage3-2026-09-12.md`, which has the findings. No model was called, and nothing was written to a cell.
 
-**In four of the 332 phases of record the token endpoint refused the client: `s3ft02`, `s3ft03`, `s3ps02` and `s3ps03`, each for the first time 3,574 or 3,575 s after its start.** They are the four cells of stage 3 that did not land. The refusal
+**In 4 of the 332 phases of record the token endpoint refused the client: `s3ft02`, `s3ft03`, `s3ps02` and `s3ps03`, each for the first time 3,574 or 3,575 s after its start.** They are the four cells of stage 3 that did not land. The refusal
 came from the cells' own fence: the addresses that it lets a client reach did not include `oauth2.googleapis.com` in stage 3, and do in every later level.
 
 | file | what it is |
@@ -11,8 +11,8 @@ came from the cells' own fence: the addresses that it lets a client reach did no
 | `read_refusals.py` | the program that made it, on the run box; its header says what each column is |
 
 **Two needles.** `refusals` counts the refusal as stage 3 quotes it; `failed` counts every line that says that a token could not be renewed, in any words. The second finds five phases more: `l6vgps02`, `l7npzs03`, `l8xpsr01` (phase 2), and the
-first phases of `l8cpss03` and `l8fpsr02`. There the connection itself was refused, and it began in the second in which the turn loop had ended the phase and its fence with it: the client lived on without a network until its own limit of
-1,800 s. Nothing of the phase is touched by it. `log_s` counts that time too.
+first phases of `l8cpss03` and `l8fpsr02`. There the connection itself was refused, and only after the turn loop had ended the phase and its fence with it (so the logs on the run box; no column has the second): the client lived on without a network,
+for 1,682 s in 3 of them and for 2,882 and 2,883 s in the other 2, `l8xpsr01` and `l8fpsr02`. Nothing of the phase is touched by it. `log_s` counts that time too.
 
 **The other cells of stage 3's folders** were read as well, 55 folders in all: the re-run of the Crc32 control, the four top-ups, and the cells that never started a client. No other has a refusal.
 

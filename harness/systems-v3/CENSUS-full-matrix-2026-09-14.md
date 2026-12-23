@@ -2409,7 +2409,7 @@ Its sentence on who said so should end: in part for **five**, and nowhere for **
 8 requirements PARTIAL in a note without the heading behind which the scorer looks. The sentence should read: **eleven of eleven, zero plain, zero Flash.** The cells that are truncated, indeterminate or false-done are
 ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-declared-2026-12-23/` has the claims of every cell of record.
 
-# ⚖️ ADDENDUM 58 — **NOT A COUNT ADDENDUM: FOUR REASONS THAT THIS FILE COPIED FROM RESULTS ARE CORRECTED THERE, AND HERE. NO CONDITION MOVES.**
+# ⚖️ ADDENDUM 58 — **NOT A COUNT ADDENDUM: SIX REASONS THAT THIS FILE COPIED FROM RESULTS ARE CORRECTED THERE, AND HERE. NO CONDITION MOVES.**
 *bench, 2026-12-23.* The results have their errata of the same day; the figures of all of them come from `harness/systems-v3/reason_notes.py`.
 - **§U2, "the CAP is the common cause, not the treatment"** (blocks SG and SS). In block SS the cap stopped 2 cells, both salt-diet, and neither passes its suite. In block SG it stopped 5, all salt-diet, and 4 of them pass. Neither block can
   separate the cap from the treatment. True is that in both the cap stops cells of the salt-diet arm alone.
@@ -2420,3 +2420,6 @@ ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-
   Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell.
 - **ADDENDUM 5, `l5ls02` and `l5ls03` "did 65 s and 0 s of model work"** (level 5). `l5ls02` has 24,067,847 tokens and 47 commands in the table of section 2, and the proof in its file verifies (17 verified, 0 errors); `l5ls03` has 15,944,363 tokens and 45 commands in the table of section 2, and the proof in its file verifies (22 verified, 0 errors). The seconds count the turns that ended without an error of the server, and not
   the work. So neither pass is that of a cell that did no work.
+- **ADDENDUM 5, the missing cells "were removed by an arm-correlated mechanism"** (level 5). Not shown there. Of the 21 cells that ran one did not land, and that by an error that nobody has explained. That every missing cell was a salt-diet one
+  stands, and so does the reason not to print a comparison of the arms.
+- **The note on the 60 blocked rows, "3-6 turns per cell, across 21 cells"** (level 5, section 6). `l5ls01` had 2. That Flash ends its turns as Pro does stands.

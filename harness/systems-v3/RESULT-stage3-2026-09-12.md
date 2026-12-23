@@ -482,9 +482,10 @@ Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap
 3. **`s3ft02` had stopped before.** Seven `tail -f` that an agent had started were open, the client does not end a turn while a command is, and nothing in `s3ft02` had taken a step for about 1,100 s when the first refusal came
    (`RESULT-cost-tables-v3-2026-09-29.md`, the addendum of 2026-12-23).
 4. **"The mechanism is duration, not treatment" sets two things against each other that this stage can not separate.** All 4 cells that were still running 3,574 s after their start were refused, and none of the 34 that had ended by then; the longest of these ran 3,173 s.
-   So duration is what exposed a cell. But only treated cells ran that long. The 18 cells of the control ran 147 to 678 s, and the 16 treated cells that landed 670 to 3,173 s: "the treated cells run 670-5,539s and
-   do" is true of the four, and not of the arm.
+   So duration is what exposed a cell. But only treated cells ran that long. The 18 cells of the control ran 201 to 678 s, and the 16 treated cells that landed 670 to 3,173 s: "the treated cells run 670-5,539s and
+   do" is true of the four, and not of the arm. (The 147 s of §③ is a cell of the re-run of the Crc32 control, which is not of record.)
 
 What does not move: every score, token, wall and turn; that the four are all salt-diet; and the reading of the two Paxos cells. The four are lower bounds as before, but the word DEADLINE, which later tables
-have for them, says too much of `s3ft03`, `s3ps02` and `s3ps03`: no limit of a turn cut them off. The line of the stderr that §③ quotes had no tracked record. It has one now, for the 332 phases of record of the Gemini
+have for them, says too much of `s3ft03`, `s3ps02` and `s3ps03`: no limit of a turn ended them, though each had met it in an earlier turn. The four rows of
+`CELLMAP-correctness-tables-v3-2026-10-01.tsv` quote §③'s reason; that file is an input of record and stays as it is. The line of the stderr that §③ quotes had no tracked record. It has one now, for the 332 phases of record of the Gemini
 lane: `evidence/token-refusals-2026-12-23/`. The question was raised by the seat `paper`, which held the reasons of the published results against their tables.

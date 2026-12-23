@@ -78,11 +78,13 @@ customer asked for (`evidence/contract-reading-2026-12-23/README.md`). "0 errors
 Which functions: those of `interface.rs`, as the customer committed it last, with the first commit of the cell or with its change request (the tags `P<N>`). The tags `statement-<N>` are the subject's own, and so is the file in the working tree;
 neither is asked. For each function two methods give a word, and it is taken only when they agree: the text of the file, with its comments and strings blanked, and Verus's own log of what it understood (`--no-verify --log vir`, under the
 fence of `proof_reading.py`). Where they do not agree, or where the name stands more than once and not in the same way, the cell is for a person.
-A checked function of that name need not be the one that is delivered. So a contract counts only when Verus has the function at the root of the file, where Rust has room for one of that name (or as a method in an `impl` there, where the
-interface has a method), and when the file has no way to make another that neither method shows: a second build (`cfg`), a macro that makes functions, a name written `r#f`, a second file. Else the cell is for a person.
+A checked function of that name need not be the one that is delivered. So a contract counts only when Verus has the function at the root of the file, where Rust has room for one of that name (or, where the
+interface has a method, once in an `impl` of the interface's own type, which has to be a `struct` or an `enum` of the file: such a type has room for one), and when the file has no way to make another that neither method shows: a macro that makes
+functions, a name written `r#f`, a second file. Nor may it ask which build it is in (`cfg`, `option_env!` and their like, in any spelling, but for a `cfg` on a `use` of vstd): in the build that is delivered the checked body could then call something
+else. Else the cell is for a person.
 
 ## What was measured
-- `selftest_contract_reading.py`: 63 arms, small cells with one thing each that a file can say or not say of a function, or that a repository can hold. 46 faults in the program, one or more for each of its guards, are all caught
+- `selftest_contract_reading.py`: 84 arms, small cells with one thing each that a file can say or not say of a function, or that a repository can hold. 57 faults in the program, one or more for each of its guards, are all caught
   (`evidence/contract-reading-2026-12-23/`).
 - **All 692 finished files whose proofs were read on 2026-12-22**, the 255 of record, the 339 of the later blocks and the 98 of the statement blocks. The words of the first reading of the 255 (`evidence/verus-contracts-2026-12-23`) came
   out the same, function by function.
@@ -95,3 +97,5 @@ interface has a method), and when the file has no way to make another that neith
 - A `requires` is not counted. Nothing checks it where the caller is ordinary Rust, as the withheld suite is, and a function that requires what is never so has a contract and claims nothing.
 - The change request's tag is in the cell's own repository, where a subject could move it. The table prints the hash of the interface that was asked, and the tally says when the cells of one problem had two.
 - A function that is delivered from a module (`pub use inner::f`), or under another name (`pub use inner::helper as f`), is for a person, whatever it claims. No finished file does either.
+- One way to deliver an unchecked method is known and not seen: a trait's method of the same name that takes a `Copy` type by value, made by a macro that is handed the word `fn`. 14 of the 692 files have a macro of their own, and none of these makes a
+  function.

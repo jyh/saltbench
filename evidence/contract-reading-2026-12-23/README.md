@@ -63,9 +63,12 @@ One interface for each problem, before and after its change request: no: Livenes
 - `tables.py --check` compares the tables above with `cells.tsv`, and `cells.tsv` with the three tables of proof readings: the same cells, and the same hash of each file.
 - **The first reading** (`evidence/verus-contracts-2026-12-23`) had the 255 cells and a list of functions typed by hand. This one takes the functions from the customer's own file, and reads the same words for all 1,042 functions that both
   asked. In 9 of the 255 it has no answer: eight files do not build, and `l6vgfs02` is a void cell whose file has no `verus!` block. None of the 9 reads PROVED.
-- `selftest.out`: 63 arms. `mutants.out`: 46 faults in the program, one or more for each of its guards; the self-test is red on each.
+- `selftest.out`: 84 arms. `mutants.out`: 57 faults in the program, one or more for each of its guards; the self-test is red on each.
 - **A hole that the seat `evidence` found in its read:** a checked `f` in a module lent its contract to an unchecked one that a `use`, a macro or the spelling `r#f` delivered. The program now asks where Verus has the function. All 692 files were read
   again with it, and each row of `cells.tsv` came out the same: in every one of them the checked function stands where the delivered one has to.
+- **And a second one, in its read of that cure:** a file could ask which build it is in, on a `use` or in another spelling, and hand the checked body something else in the build that is delivered; and a checked method of another type could stand for
+  the one of the interface. The program refuses both now. These two questions are asked of the text alone, and they were asked of every word `contract` in `cells.tsv`: all 1,831 stay (909 functions, 922 methods). Five files have the word `cfg`, each on a
+  `use` of vstd. The cure and the plants that showed the holes are evidence's.
 - **A mistake of the first form, found before anything was published:** it took the interface from the tags `statement-<N>`, which are the subject's own. The customer's are the first commit and `P<N>`. In all 594 cells of the first
   two tables these are the last commit whose author is `customer`. An arm of the self-test holds it now.
 

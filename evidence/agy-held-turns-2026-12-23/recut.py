@@ -13,7 +13,7 @@ import collections, csv, hashlib, os, re, statistics, subprocess, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..')); V3 = os.path.join(REPO, 'harness', 'systems-v3'); EV = os.path.join(REPO, 'evidence', 'v3-cost-tables-2026-09-28')
 MAP, RESULT, MOVED = 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv', os.path.join(V3, 'RESULT-cost-tables-v3-2026-09-29.md'), 'cost-v3-held-moved.txt'
 DIFF = os.path.join(REPO, 'evidence', 'o37-agy-web-served-2026-11-20', 'recut', 'recut_diff.py'); TITLE = '## ⚖️ ADDENDUM — O37, 2026-12-23: THE GEMINI CLIENT HELD TURNS OPEN'
-VOID, LONG = 'l6vgfs02', 120                      # the cell that is void in level 6: its model never answered, and no command was open; seconds
+VOID, LONG = 'l6vgfs02', 120                      # the cell that is void in level 6: its turns were silent to the limit, and no command was open; seconds
 WORD, WORDS = {2: 'two', 3: 'Three', 6: 'SIX'}, 'de99af15e29c'      # the words of the ADDENDUM that no sentence of compute() makes, by their sha256, 12 characters
 stopped = lambda r: r['ended_by'] == 'end' and int(r['turn_s']) <= LONG + 1      # the turn loop's own wait after its last message
 probed = lambda r: r['ended_by'] == 'end' and LONG + 1 < int(r['turn_s']) < 1799      # it waited for the probe's answer first, and then as long as ever
@@ -98,7 +98,7 @@ def printed(text):
 
 def others(walls, silent):
     """the other results that print medians of these walls: level 6 in its section 2, over all its cells; level 7 in its section 7, over the cells that it pools; chain D of level 8 in its section 2, for the first
-    phases of one condition. `silent`: the seconds of the void cell of level 6 in which its model did not answer"""
+    phases of one condition. `silent`: the seconds of the void cell of level 6 in which nothing moved"""
     less = lambda c, p, w: float(w) - sum(s for (x, _, q), s in walls.items() if (x, q) == (c, p)); R7 = rows(os.path.join(V3, 'RESULT-gemini-level7-2026-09-19-cells.tsv')); pool = [r for r in R7 if r['arm'] == 'salt-diet' and r['verdicts'] not in ('NOT-SCORED', 'INCOMPLETE') and 'TRUNCATED' not in r['verdicts'].split('|')]
     one = lambda f: statistics.median(f(r['cell'], '1', r['wall_s']) for r in pool); D = [r for r in rows(os.path.join(EV, 'agy-steps-raw.tsv')) if r['root'].startswith('cells-l8-crc32-pro-salt-sc') and r['phase'] == '1']; two = lambda f: statistics.median(f(r['cell'], '1', r['wall_s']) for r in D); as_is = lambda c, p, w: float(w)
     read = lambda f: open(os.path.join(V3, f), encoding='utf-8').read(); assert len(D) == 3 and ' %.1f  ' % one(as_is) in read('RESULT-gemini-level7-2026-09-19.md') and ' %.0f s ' % two(as_is) in read('RESULT-gemini-level8-chainD-2026-09-24.md')

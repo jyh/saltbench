@@ -8,8 +8,9 @@ TURNS is evidence/agy-held-turns-2026-12-23/turns.tsv, which names the phases. C
   stderr        lines of the client's stderr that hold the refusal
   allowed       whether the fence of the cell lets the client reach the token endpoint: `yes` or `no`, from the cell's own ctl/srt-settings.json
 The fence refuses the client other addresses too (telemetry, a browser's download); those are not counted. A level 8 cell's first phase was set aside before its second ran.
-In five phases `failed` is not 0 and `refusals` is: there the turn loop had ended the phase and its fence, and the client lived on without a network until its own limit.
-So log_s is longer than the phase in those five."""
+In five phases `failed` is not 0 and `refusals` is: there the turn loop had ended the phase and its fence, and the client lived on without a network for 1,682 to 2,883 s.
+So log_s is longer than the phase in those five.
+A log with no time stamp before its first refusal, or with none at all, is an error (added after the run; no log of the 332 is one)."""
 import csv, json, os, re, sys
 from datetime import datetime
 
@@ -25,7 +26,9 @@ def read(log):
             now = datetime.strptime('2026' + m[1] + m[2], '%Y%m%d%H:%M:%S.%f'); begin = begin or now; end = now
         f += FAILED in line
         if NEEDLE in line:
+            if now is None: sys.exit('a refusal before any time stamp: ' + log)
             n += 1; first = first or now; last = now
+    if end is None: sys.exit('no time stamp in ' + log)
     s = lambda t: '%.0f' % (t - begin).total_seconds()
     return [s(end), str(n), s(first) if n else '-', s(last) if n else '-', str(f)]
 

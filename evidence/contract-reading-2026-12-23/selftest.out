@@ -42,7 +42,28 @@ ok   the method stands in another file                    f:elsewhere LOOK
 ok   the method is included                               f:elsewhere LOOK
 ok   the body asks which build it is in                   f:elsewhere LOOK
 ok   a method, and the interface has one                  f:contract EVERY
-ok   cfg on a use alone                                   f:contract EVERY
+ok   cfg on a use of vstd alone                           f:contract EVERY
+ok   cfg on two uses: the body calls another helper       f:elsewhere LOOK
+ok   cfg, a space and !                                   f:elsewhere LOOK
+ok   cfg under another name                               f:elsewhere LOOK
+ok   a variable of the build                              f:elsewhere LOOK
+ok   a variable that has to be there                      f:elsewhere LOOK
+ok   an attribute that asks for the build                 f:elsewhere LOOK
+ok   the word cfg_select                                  f:elsewhere LOOK
+ok   a file is taken in                                   f:elsewhere LOOK
+ok   a macro that is handed the word fn makes the method  f:elsewhere LOOK
+ok   a macro makes the constant                           f:elsewhere LOOK
+ok   the method is that of a type of the library          len:elsewhere LOOK
+ok   the type is another name for one of the library      new:elsewhere LOOK
+ok   the type is another name for one of the file         f:elsewhere LOOK
+ok   two types of that name                               f:elsewhere LOOK
+ok   two types of that name, a macro makes one            f:elsewhere LOOK
+ok   two types of the interface have it                   f:elsewhere LOOK
+ok   another type has it too                              f:contract EVERY
+ok   the type is an enum                                  f:contract EVERY
+ok   a macro makes the method of a trait                  f:elsewhere LOOK
+ok   r# in the name of the method of a trait              f:elsewhere LOOK
+ok   the trait stands in another file                     f:elsewhere LOOK
 ok   a file that does not build                           - NO-ANSWER
 ok   no function in the interface                         - NO-ANSWER
 ok   a name in a comment of the interface                 f:contract EVERY
@@ -61,4 +82,4 @@ ok   a cell too few is refused
 ok   a cell twice is refused                              
 ok   two interfaces under one tag                         
 ok   the file after a change request is no finding        
-selftest_contract_reading: 63 arms, 0 failed
+selftest_contract_reading: 84 arms, 0 failed
