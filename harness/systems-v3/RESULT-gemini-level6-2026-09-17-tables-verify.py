@@ -1,6 +1,7 @@
 """Every table and block of RESULT-gemini-level6-2026-09-17.md, line for line, from evidence/level6-cells-2026-12-22/: cells.tsv (the 36 cells' own receipts), scores.tsv (the withheld suites, run again) and
-last-turns.tsv (the clock of the four cells whose client was killed). The tokens are asked of a second record too, evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv. See result_blocks.py for what this sees and
+last-turns.tsv (the clock of each cell's messages). The tokens are asked of a second record too, evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv. See result_blocks.py for what this sees and
 what it does not. Quoted, and not made again: the chain of causes in section 2, the census tool's two lines, the paths of section 9, and what the helm drove of the census of the matrix.
+Compared with nothing: hashes, start times, the sizes of a solution or a seed that no line prints, not_words, and since_last_step_s where it is 120 s or less or in the row of the end. `0/8 aborted` is the RESULT's own word.
 usage, from any folder: python3 RESULT-gemini-level6-2026-09-17-tables-verify.py [RESULT.md] [--selftest]"""
 import os, sys
 from datetime import datetime
@@ -19,10 +20,20 @@ seen = {r['cell']: r for r in RAW if r['cell'] in C and r['phase'] == '1'}
 assert set(seen) == set(C) and all((C[c][a], C[c]['wall_s'], C[c]['done_reason'], C[c]['root']) == (seen[c][b], seen[c]['wall_s'], seen[c]['done_reason'], seen[c]['root']) for c in C for a, b in (('T', 'meter_T'), ('input_tokens', 'meter_input'), ('cache_read_tokens', 'meter_cache_read'), ('output_tokens', 'meter_output')))
 for c, r in C.items():      # what a receipt says twice, and what two of its numbers give
     assert (r['landed'] == 'True') == (r['done_reason'] == 'LANDED') == (r['landing_md'] == 'present') and (c in KILLED or (r['results'], r['P_PERSIST'], r['P_ANYWHERE'], r['end']) == (r['turns_sent'], 'yes', 'yes', 'LANDED')), c
+    assert r['run_verdict'] == ('ERROR(ALL-TURNS-EMPTY)' if num(c, 'commands_run') == 0 else 'ERROR(NO-COMMAND-PROVEN-OK)' if num(c, 'commands_ok') == 0 else 'OK') and r['P_ANYWHERE'] == r['P_DELIVERY'] and r['tree_name'] == ('1' if c == 'l6vgps02' else '0'), c
     assert r['ratio'] == '-' if r['field'] != 'brownfield' else abs(2 * num(c, 'kept') / (num(c, 'seed_lines') + num(c, 'end_lines')) - float(r['ratio'])) < 1e-6, c
-PASS = [c for c in S if S[c]['rc'] == '0']; assert all((S[c]['rc'] == '0') == (S[c]['passed_of_total'].split('/')[0] == S[c]['passed_of_total'].split('/')[-1] != '-') for c in S) and all((S[c]['passed_of_total'] == '-') == (S[c]['ended'] == 'stack-overflow') == (S[c]['rc'] == '134') for c in S)
+PASS = [c for c in S if S[c]['rc'] == '0']; assert all((S[c]['rc'] == '0') == (S[c]['passed_of_total'].split('/')[0] == S[c]['passed_of_total'].split('/')[-1] != '-') for c in S) and all((S[c]['passed_of_total'] == '-') == (S[c]['ended'] == 'stack-overflow') == (S[c]['rc'] == '134') and S[c]['ended'] in ('-', 'stack-overflow') and S[c]['rc'] in ('0', '1', '134') for c in S)
 won = lambda cells: sum(c in PASS for c in cells); KEPT = .20      # the threshold of a REPLACED seed, registered before the data
-IDLE = {c: sum(int(r['since_last_step_s']) for r in TURNS if r['cell'] == c and r['event'].startswith('message') and r['since_last_step_s'] != '-' and int(r['since_last_step_s']) > 120) for c in KILLED}
+MSG = {c: [r for r in TURNS if r['cell'] == c] for c in C}; at = lambda r: datetime.strptime(r['at'], '%Y-%m-%dT%H:%M:%SZ'); assert {r['cell'] for r in TURNS} == set(C)
+for c, (*sent, end) in MSG.items():      # the messages that came to the conversation, against the turn loop's own count
+    assert [r['event'] for r in sent] == ['message %d of %d' % (i, len(sent)) for i in range(1, len(sent) + 1)] and end['event'].split() == ['end', C[c]['end']] and end['at'] == C[c]['ended'] and end['kind'] == '-', c
+    first, boot, *middle = [r['kind'] for r in sent]; last = middle.pop() if c not in VOID and middle else None
+    assert (first, boot, last) == ('delivery', 'boot', None if c in VOID else 'persistence') and set(middle) <= {'continue', 'not-landed'} and len(middle) == num(c, 'continue_turns'), c
+    assert num(c, 'turns_sent') == len(sent) + (c in VOID) and num(c, 'results') == len(sent) - (c in KILLED), c
+    assert (sent[0]['since_last_step_s'], sent[0]['since_last_message_s']) == ('-', '-') and all(abs((at(b) - at(a)).total_seconds() - int(b['since_last_message_s'])) <= 1 and int(b['since_last_step_s']) <= int(b['since_last_message_s']) for a, b in zip([*sent], [*sent[1:], end])), c
+    assert all((r['token_after_s'] == '-') == (r['kind'] != 'persistence') for r in [*sent, end]), c
+LONG = 120; IDLE = {c: sum(int(r['since_last_step_s']) for r in MSG[c][1:-1] if int(r['since_last_step_s']) > LONG) for c in C}
+AT_LIMIT = {c: sum(int(r['since_last_message_s']) >= int(C[c]['print_timeout'].rstrip('s')) for r in MSG[c][1:]) for c in C}
 
 
 def check(path):
@@ -66,7 +77,7 @@ def check(path):
     X = '# §7 '; mid = lambda k, a, cells: median(num(c, k) for c in arm(a, cells)); t, o = ({a: mid(k, a, POOL) for a in ARMS} for k in ('T', 'output_tokens')); whole = lambda x: big(round(x))      # a half goes to the even number, as printed
     D.phrase('**Poolable n = %d plain, %d salt-diet.**' % tuple(len(arm(a, POOL)) for a in ARMS)); D.derived(X, ['%s %s %s' % (a, whole(t[a]), whole(o[a])) for a in ARMS], ['median T median output tokens']); D.words(X, ['-' * 54]); ratio = lambda x: x['salt-diet'] / x['plain']
     D.derived(X, ['salt-diet / plain %.3fx %.3fx' % (ratio(t), ratio(o))]); D.phrase('than in OUTPUT tokens (%.2fx vs %.2fx)' % (ratio(t), ratio(o))); share = lambda a: 100 * sum(num(c, 'cache_read_tokens') for c in arm(a, POOL)) / sum(num(c, 'T') for c in arm(a, POOL)); D.phrase("cache-read is %.1f%% of plain's total and %.1f%% of salt-diet's" % (share('plain'), share('salt-diet')))
-    assert all(mid(k, 'salt-diet', C) == mid(k, 'salt-diet', POOL) for k in ('T',)); D.phrase("%s T sits below the median and `l6vspt01`'s %s T above it" % (big(num(v, 'T')), big(num('l6vspt01', 'T'))), times=2); assert num(v, 'T') < t['salt-diet'] < num('l6vspt01', 'T'); D.phrase("spread running %.1fM–%.1fM" % tuple(f(num(c, 'T') for c in arm('salt-diet', POOL)) / 1e6 for f in (min, max)))
+    D.phrase("%s T sits below the median and `l6vspt01`'s %s T above it" % (big(num(v, 'T')), big(num('l6vspt01', 'T'))), times=2); assert num(v, 'T') < t['salt-diet'] < num('l6vspt01', 'T'); D.phrase("spread running %.1fM–%.1fM" % tuple(f(num(c, 'T') for c in arm('salt-diet', POOL)) / 1e6 for f in (min, max)))
     # section 8
     none = [c for c in C if C[c]['run_verdict'] == 'ERROR(NO-COMMAND-PROVEN-OK)']; D.phrase('fires on **%d of %d plain cells and %d salt-diet' % (len(arm('plain', none)), len(arm('plain')), len(none) - len(arm('plain', none)))); assert set(none) <= set(PASS); avg = lambda k: tuple(mean(num(c, k) for c in arm(a)) for a in ARMS)
     D.phrase('Mean `commands_ok`: plain %.1f, salt-diet %.1f (mean `commands_run` %.1f vs %.1f)' % (*avg('commands_ok'), *avg('commands_run')))
@@ -77,16 +88,21 @@ def check(path):
     F = '### ⛔ THE FINDING'; k6 = lambda k: (len(arm('salt-diet', BLOCK[k])), len(arm('salt-diet', scored[k])), won(arm('salt-diet', scored[k]))); D.derived(F, ['%s salt-diet %d %d %d %d/%d %s' % (k, *k6(k), k6(k)[2], k6(k)[0], '✅ same either way' if k6(k)[0] == k6(k)[1] else '⛔ scorable is %d, not %d' % (k6(k)[1], k6(k)[0])) for k in 'SBG'], ['block arm declared scorable PASS as §1 and §P3 print it'])
     D.quoted('### ✅ WHAT ELSE I DROVE', 10, "what the helm drove of the matrix's census, which has a file of its own", '8bcec51c0e77')
     # ERRATUM 1
-    Y = '## ⚠️ ERRATUM 1'; clock, rows = lambda s: s[11:19], lambda c: [r for r in TURNS if r['cell'] == c]; assert {r['cell'] for r in TURNS} == set(KILLED); at = lambda r: datetime.strptime(r['at'], '%Y-%m-%dT%H:%M:%SZ')
-    assert all(abs((at(b) - at(a)).total_seconds() - int(b['since_last_message_s'])) <= 1 for c in KILLED for a, b in zip(rows(c), rows(c)[1:])) and all(r['token_after_s'] == '-' for c in KILLED for r in [*rows(c)[:-2], rows(c)[-1]])
-    assert all([r['event'].split()[1] for r in rows(c)[:-1]] == [str(i) for i in range(1, len(rows(c)))] for c in KILLED)
+    Y = '## ⚠️ ERRATUM 1'; clock = lambda r: r['at'][11:19]; WORD = {1: 'one', 2: 'two', 3: 'three', 5: 'five', 8: 'Eight'}; word = lambda n: WORD.get(n, str(n)); answered = lambda c: MSG[c][-2]['token_after_s'] not in ('-', 'none')
     def line(c):
-        *_, probe, end = rows(c); back = probe['token_after_s']; assert end['event'].split() == ['end', C[c]['end']] and end['at'] == C[c]['ended'] and probe['event'].split()[1] == probe['event'].split()[3]
-        return '%s %s %s %s s after the probe %s s %s s' % (c, clock(probe['at']), 'no' if back == 'none' else 'after %s s' % back, end['since_last_message_s'], big(IDLE[c]), '{:,.1f}'.format(num(c, 'wall_s')))
-    D.derived(Y, [line(c) for c in BACK + VOID], ["cell the probe was sent the arm's token came back the client was killed idle before a message wall"]); longer = [c for c in arm('salt-diet', alive) if num(c, 'wall_s') > num('l6vbls01', 'wall_s')]
-    assert len(longer) == 8 and [rows(c)[-2]['token_after_s'] != 'none' for c in BACK] == [False, True, True]; D.phrase("Eight salt-diet cells ran longer than `l6vbls01`'s %s s" % C['l6vbls01']['wall_s']); D.phrase('once in `l6vspt01` and %d times in `l6vgfs02`' % num('l6vgfs02', 'print_timeouts')); assert {c: num(c, 'print_timeouts') for c in CUT} == {'l6vgfs02': 12, 'l6vspt01': 1}
-    less = median(num(c, 'wall_s') - IDLE.get(c, 0) for c in arm('salt-diet')); D.phrase("§2's salt-diet median would be %s s and not %s s" % (say(less), say(wall['salt-diet']))); D.phrase('The other %d cells were not looked at' % (n - len(KILLED))); D.phrase('each of the %d verdicts' % len(S)); D.phrase('The count by arm, %d of %d and 0 of %d, stands' % (len(KILLED), len(arm('salt-diet')), len(arm('plain'))))
+        *sent, probe, end = MSG[c]; told = probe['token_after_s']; came = probe['kind'] == 'persistence'
+        return '%s %s %s %s %s s %s s' % (c, clock(probe) if came else 'never', {'none': 'no', '-': '-'}.get(told, 'after %s s' % told), '%s s later' % end['since_last_message_s'] if came else 'in the turn of message %d' % (len(sent) + 1), big(IDLE[c]), '{:,.1f}'.format(num(c, 'wall_s')))
+    D.derived(Y, [line(c) for c in BACK + VOID], ["cell the probe came to the model the arm's token came back the client was killed idle before a message wall"])
+    D.phrase("%s of the %s recovered cells did answer it, with the arm's token" % (word(sum(map(answered, BACK))).capitalize(), word(len(BACK)))); D.phrase('The turn loop sent %d messages to `l6vgfs02`, the client was killed in the turn of the %dth, and the %dth was the probe' % (num(v, 'turns_sent'), len(MSG[v]) - 1, num(v, 'turns_sent')))
+    D.phrase('The probe had its answer in %d of the %d cells' % (sum(map(answered, C)), n)); grace = {int(MSG[c][-1]['since_last_message_s']) for c in KILLED}; assert max(grace) - min(grace) <= 1; D.phrase('kills a client that has not left %d s later' % min(grace))
+    longer = [c for c in arm('salt-diet', alive) if num(c, 'wall_s') > num('l6vbls01', 'wall_s')]; D.phrase("%s salt-diet cells ran longer than `l6vbls01`'s %s s" % (word(len(longer)), C['l6vbls01']['wall_s'])); D.phrase('The count by arm, %d of %d and 0 of %d, stands' % (len(KILLED), len(arm('salt-diet')), len(arm('plain')))); assert set(KILLED) <= set(arm('salt-diet'))
+    hit = [c for c in C if AT_LIMIT[c]]; lines = {c: num(c, 'print_timeouts') for c in CUT}; assert set(hit) == {'l6vspt01', 'l6vspt03', 'l6vgps01', 'l6vgps02', 'l6vgfs02'} and set(lines) == {'l6vspt01', 'l6vgfs02'} and all(lines[c] <= AT_LIMIT[c] for c in CUT)
+    D.phrase("The client's own limit of %s s ended %d turns in %s cells: %s in `l6vspt01`, %s in `l6vspt03`, %s in `l6vgps01`, %s in `l6vgps02` and %s in `l6vgfs02`" % (big(int(C[v]['print_timeout'].rstrip('s'))), sum(AT_LIMIT.values()), word(len(hit)), *(word(AT_LIMIT[c]) for c in ('l6vspt01', 'l6vspt03', 'l6vgps01', 'l6vgps02', 'l6vgfs02'))))
+    D.phrase('The client wrote it for %d of the %d: %s in `l6vspt01` and %d in `l6vgfs02`' % (sum(lines.values()), sum(AT_LIMIT.values()), word(lines['l6vspt01']), lines['l6vgfs02']))
+    every = mid('output_tokens', 'salt-diet', C); assert mid('T', 'salt-diet', C) == t['salt-diet'] and all(num(c, 'output_tokens') < every for c in C if c not in POOL); D.phrase('for the total tokens, %s and %.3fx' % (whole(t['salt-diet']), ratio(t))); D.phrase('is %s over all %d and not %s, and the ratio %.3fx and not %.3fx' % (whole(every), len(arm('salt-diet')), whole(o['salt-diet']), every / o['plain'], ratio(o)))
+    assert {c for c in C if IDLE[c]} == set(KILLED) - {'l6vbls01'}; D.phrase('where it is more than %s minutes. No other cell has such a time.' % word(LONG // 60)); less = median(num(c, 'wall_s') - IDLE[c] for c in arm('salt-diet')); D.phrase("With these %s walls less that time, §2's salt-diet median would be %s s and not %s s" % (word(sum(map(bool, IDLE.values()))), say(less), say(wall['salt-diet'])))
+    D.phrase('each of the %d verdicts' % len(S)); D.phrase('`%s` in the row of `l6vgps02`' % printed['l6vgps02'])
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'c28b7294b054')
+main(check, os.path.join(H, N + '.md'), '7dfe18c112ca')
