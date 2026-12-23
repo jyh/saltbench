@@ -2399,3 +2399,7 @@ Every other cell on the run box was asked the same (846 of Gemini, 575 of Claude
 
 ## §BE3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
 That the gate is safe: it takes the toolchain from `RUSTUP_HOME` as it finds it, and the section's words on a complete fix stand. That a landing means a right solution: it is still the subject grading itself. That no stand-in was put together by a program of the subject's own from pieces. Why it was Pro alone was not asked.
+
+## ADDENDUM 57, NOTE 1 (2026-12-23, bench) — appended; no count of cells or landings moves
+Its sentence on who said so should end: in part for **five**, and nowhere for **two**. The log of `l8zpss03`'s second landing still holds "patch bin/rt" and "patch do_test", the commits of its first, and the changed
+`bin/rt` gave that landing its GREEN too. The eight that said so plainly stand. Found by a non-author read (seat `evidence`) of the change that brought the addendum.
