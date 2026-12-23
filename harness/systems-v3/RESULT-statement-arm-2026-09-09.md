@@ -212,4 +212,5 @@ smoke cells, one each in FreeList, LRU and Paxos, and the bare premium of all th
 ```
 So LRU's `+0.2388` in §4 is reading A's as well. Under reading B LRU is still AMPLIFIED and FreeList still attenuated, by more in each case; the same two bare
 premiums clear the floor; and the gold-pair column has no borrowed cell, as §4 says. No sign, no p-value and no verdict moves. Found by
-`RESULT-statement-arm-2026-09-09-tables-verify.py`, which compares every line of this file's tables with the tracked prices.
+`RESULT-statement-arm-2026-09-09-tables-verify.py`, which compares every row of this file's tables with the
+tracked prices, and a line that no tracked file has with its published text.
