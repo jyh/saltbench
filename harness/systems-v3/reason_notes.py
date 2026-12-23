@@ -285,6 +285,15 @@ def say_chain_f():
 
 
 V = 'harness/systems-v3/'
+def say_given(block):
+    """for a block that gave a statement: how many of its files keep the given contracts that a body meets which does nothing, and which bodies those are"""
+    where = {'TO': 'cells-clb-to-', 'TS': 'cells-clb-ts-', 'TWO': 'cells-clb-two-', 'TWS': 'cells-clb-tws-', 'TA': 'cells-ta-', 'TWA': 'cells-twa-'}[block]; E = 'evidence/contract-worth-2026-12-23/'; weak = {(r['root'], r['cell'], r['function']): r for r in table(E + 'read.tsv') if r['kind'] == 'given'}
+    C = [r for r in table('evidence/contract-reading-2026-12-23/cells.tsv') if r['root'].startswith(where)]; hit = {(r['root'], r['cell']): r['problem'] for r in C if any(k[:2] == (r['root'], r['cell']) for k in weak)}; p = one(hit.values()); mine = [r for r in C if r['problem'] == p]
+    fs = [f.split(':')[0] for f in one(r['which'] for r in mine if (r['root'], r['cell']) in hit).split()]; assert all((*k, f) in weak for k in hit for f in fs) or p == 'NTT', (block, p); ref = {r['function'] for r in table(E + 'references.tsv') if (r['problem'], r['field']) == (p, 'G') and r['meets_it'] != '-'}
+    others = {r['problem'] for r in C} - {p}; assert set(fs) <= ref and not {r['problem'] for r in table(E + 'references.tsv') if r['problem'] in others and r['meets_it'] != '-' and r['function'] != 'new'}; n, all_ = len(hit), len(mine); full = sum(all((*k, f) in weak for f in fs) for k in hit)
+    return ['%d of the %d salt-diet files of %s keep %s.' % (full, all_, p, 'the given contract of `%s`' % fs[0] if len(fs) == 1 else 'the given contracts of all %d functions' % len(fs))] + ['%d more keeps it for some of them.' % (n - full)] * (n > full)
+
+
 SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-2026-09-12.md': say_stage3, V + 'RESULT-claude-blockSC-2026-09-21.md': say_sc, V + 'RESULT-claude-blockSB-2026-09-19.md': say_sb,
        V + 'RESULT-matrix-opus-1-2026-09-08.md': say_matrix, V + 'RESULT-n3-topup-2026-09-09.md': say_n3, V + 'RESULT-cost-tables-v3-2026-09-29.md': say_cost, V + 'RESULT-p1-greenfield-2026-09-13.md': say_p1,
        V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5, V + 'RESULT-gemini-level6-2026-09-17.md': say_level6,
@@ -293,6 +302,12 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
        V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': say_walls, 'evidence/token-refusals-2026-12-23/README.md': say_refusals,
        V + 'RESULT-agy-lzw-statement-2026-09-11.md': say_lzw,
+       V + 'RESULT-claude-blockTO-2026-11-22.md': lambda: say_given('TO'),
+       V + 'RESULT-claude-blockTS-2026-11-22.md': lambda: say_given('TS'),
+       V + 'RESULT-claude-blockTWO-2026-11-24.md': lambda: say_given('TWO'),
+       V + 'RESULT-claude-blockTWS-2026-11-24.md': lambda: say_given('TWS'),
+       V + 'RESULT-gemini-blockTA-2026-11-20.md': lambda: say_given('TA'),
+       V + 'RESULT-gemini-blockTWA-2026-11-29.md': lambda: say_given('TWA'),
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
@@ -315,6 +330,12 @@ PIN = {
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md': ('## NOTE (2026-12-23, bench)', 'bcbf67cc0a5a'),
     V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': ('## NOTE 2 (2026-12-23, bench)', 'e902e92bf9c1'),
+    V + 'RESULT-claude-blockTO-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', '6807645752b7'),
+    V + 'RESULT-claude-blockTS-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', '6807645752b7'),
+    V + 'RESULT-claude-blockTWO-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '99a3598bf8f2'),
+    V + 'RESULT-claude-blockTWS-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '125c7dc3942c'),
+    V + 'RESULT-gemini-blockTA-2026-11-20.md': ('## NOTE 1 (2026-12-23, bench)', '374d83b63ee8'),
+    V + 'RESULT-gemini-blockTWA-2026-11-29.md': ('## NOTE 1 (2026-12-23, bench)', 'ebf7af0ded84'),
     V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '5a3ab5e7f832'),
     'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', 'e83270bae3e0'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
