@@ -2,7 +2,8 @@
 """recut.py [--check | --selftest]: the wall times of the cost tables without the time in which the Gemini client held a turn open and no conversation took a step.
 
 turns.tsv has every end of a turn of the lane's 332 phases of record. HELD is a silence of more than 120 s before the end of a turn while a command that an agent had put in the background was open. One wait is
-not HELD: the 120 s after which the turn loop stops a client that does not answer its last message. It is the loop's own, and the clock, which counts whole seconds, makes 120 or 121 of it. The instrument of record, harness/systems-v3/tables_v3.py, runs twice: on its inputs of record (OLD), and on a copy in which the wall of each phase is less by its held seconds (NEW). recut_diff.py of the
+not HELD: the 120 s after which the turn loop stops a client that does not answer its last message. It is the loop's own, and the clock, which counts whole seconds, makes 120 or 121 of it. Where the loop first waited 600 s for a probe's
+answer (level 8's mode F) and then those 120 s, the 120 are taken off the silence. The instrument of record, harness/systems-v3/tables_v3.py, runs twice: on its inputs of record (OLD), and on a copy in which the wall of each phase is less by its held seconds (NEW). recut_diff.py of the
 2026-11-20 re-cut prints the rows that differ. No instrument is changed, and tokens and dollars are not touched.
 
   recut.py              writes cost-v3-held-moved.txt beside itself, and prints the figures that the ADDENDUM and the README state
@@ -13,8 +14,10 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.pat
 MAP, RESULT, MOVED = 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv', os.path.join(V3, 'RESULT-cost-tables-v3-2026-09-29.md'), 'cost-v3-held-moved.txt'
 DIFF = os.path.join(REPO, 'evidence', 'o37-agy-web-served-2026-11-20', 'recut', 'recut_diff.py'); TITLE = '## ⚖️ ADDENDUM — O37, 2026-12-23: THE GEMINI CLIENT HELD TURNS OPEN'
 VOID, LONG = 'l6vgfs02', 120                      # the cell that is void in level 6: its model never answered, and no command was open; seconds
-WORD, WORDS = {2: 'two', 3: 'Three', 6: 'SIX'}, 'fd0f1f6e6136'      # the words of the ADDENDUM that no sentence of compute() makes, by their sha256, 12 characters
+WORD, WORDS = {2: 'two', 3: 'Three', 6: 'SIX'}, 'de99af15e29c'      # the words of the ADDENDUM that no sentence of compute() makes, by their sha256, 12 characters
 stopped = lambda r: r['ended_by'] == 'end' and int(r['turn_s']) <= LONG + 1      # the turn loop's own wait after its last message
+probed = lambda r: r['ended_by'] == 'end' and LONG + 1 < int(r['turn_s']) < 1799      # it waited for the probe's answer first, and then as long as ever
+held_s = lambda r: int(r['silent_s']) - LONG * probed(r)
 rows = lambda p: list(csv.DictReader((l for l in open(p, encoding='utf-8') if not l.startswith('#')), delimiter='\t', quoting=csv.QUOTE_NONE))
 flat = lambda s: ' '.join(s.split()); big = '{:,}'.format
 
@@ -73,8 +76,8 @@ VERDICT = {r['cell']: r['verdicts'] for r in rows(os.path.join(V3, 'RESULT-gemin
 
 
 def facts(T):
-    held = [r for r in T if int(r['commands_open']) and int(r['silent_s']) > LONG and not stopped(r)]; walls = collections.Counter()
-    for r in held: walls[r['cell'], r['root'], r['phase']] += int(r['silent_s'])
+    held = [r for r in T if int(r['commands_open']) and held_s(r) > LONG and not stopped(r)]; walls = collections.Counter()
+    for r in held: walls[r['cell'], r['root'], r['phase']] += held_s(r)
     return held, walls
 
 
@@ -107,7 +110,7 @@ def others(walls, silent):
 def compute(T, old):
     held, walls = facts(T); new = tables(dict(walls)); text = moved(old, new); left = collections.Counter()
     for r in held:
-        if kind(r) == 'left': left[r['cell'], r['root'], r['phase']] += int(r['silent_s'])
+        if kind(r) == 'left': left[r['cell'], r['root'], r['phase']] += held_s(r)
     A, B, L = percell(old), percell(new), percell(tables(dict(left))); mid = lambda P, k: statistics.median(P[k].values()); arm = {c: k[3] for k in A for c in A[k]}; root = lambda r: 'salt-diet' if 'salt' in r['root'] else 'plain'
     assert {r['cell']: root(r) for r in T} == arm, 'the phases are not those of the cells of record'
     go = [k for k in A if mid(A, k) != mid(B, k)]; keep = [k for k in go if mid(L, k) == mid(B, k)]; live = [r for r in T if r['cell'] != VOID]; open_, shut = [r for r in live if int(r['commands_open'])], [r for r in live if not int(r['commands_open'])]
@@ -118,16 +121,16 @@ def compute(T, old):
     A1, B1 = printed(old), printed(new); name = lambda k: '%s %s%s' % (k[1], k[2], {'none': '', 'statement': ', with the statement', 'spec-change': ', spec-change'}[k[4]])
     k0 = next(k for k in A if VOID in A[k]); rest = statistics.median(w for c, w in A[k0].items() if c != VOID); silent = [r for r in T if r['cell'] == VOID and int(r['silent_s']) > LONG]; assert not any(int(r['commands_open']) for r in silent)
     table = ['%s: %s to %s, ratio %s to %s' % (name(k), A1[k][0], B1[k][0], A1[k][1], B1[k][1]) for k in go]; assert all(A1[k] == B1[k] for k in A if k not in go) and all(float(P1[k][1].strip('≥ ')) == round(ratio(P, k) + 1e-9, 2) for P, P1 in ((A, A1), (B, B1)) for k in go); pro = [k for k in A if k[0] == go[0][0] and k[3] == 'salt-diet' and k[2] == 'greenfield']; mid3 = lambda P: '%.2f with the statement, %.2f for a spec-change and %.2f bare' % tuple(statistics.median(ratio(P, k) for k in pro if k[4] == e) for e in ('statement', 'spec-change', 'none'))
-    checks = sorted({r['cell'] for r in held if kind(r) == 'check'}); stop = [r for r in open_ if stopped(r)]; alone = [(k, c) for k in go for c in [cells_ for cells_ in A[k] if cells_ in cells] if len(set(A[k]) & set(cells)) == 1 and VERDICT.get(c) == 'NOT-SCORED']; (ka, ca), = alone
+    checks = sorted({r['cell'] for r in held if kind(r) == 'check'}); stop = [r for r in open_ if stopped(r)]; late = [r for r in open_ if probed(r)]; (wait,) = {int(r['turn_s']) - LONG - 1 for r in late}; alone = [(k, c) for k in go for c in [cells_ for cells_ in A[k] if cells_ in cells] if len(set(A[k]) & set(cells)) == 1 and VERDICT.get(c) == 'NOT-SCORED']; (ka, ca), = alone
     (model,), (arm_,) = {k[0] for k in go}, {k[3] for k in go}; (still,), (spared,) = flagged - killed, [k for k in go if k not in keep]; other = others(walls, sum(int(r['silent_s']) for r in silent)); assert model == 'gemini-3.1-pro-high'
     say = ["WITHOUT THAT TIME %s OF PRO'S WALL MEDIANS ARE LOWER" % WORD[len(go)], 'such a silence lasted more than %s minutes' % WORD[LONG // 60], 'all of Pro and all %s:' % arm_, 'flags; the other is `%s`' % still, "and %s's %s median does not" % (spared[1], spared[4]),
-           'The last turn of %d cells was stopped by the turn loop %d s after its last message' % (len(stop), LONG), '%s other results print medians of these walls' % WORD[len(other)], '%s moves through `%s` alone, which level 7 does not score' % (name(ka), ca),
+           'The last turn of %d cells was stopped by the turn loop %d s after its last message' % (len(stop), LONG), 'In %d more (%s) it had waited %d s for the answer to its probe, and then the same %d s' % (len(late), ', '.join('`%s`' % c for c in sorted(r['cell'] for r in late)), wait, LONG), '%s other results print medians of these walls' % WORD[len(other)], '%s moves through `%s` alone, which level 7 does not score' % (name(ka), ca),
            '**In %d of the %d phases of record** (%d cells, all salt-diet)' % (len(walls), len({(r['cell'], r['phase']) for r in T}), len(cells)), '%s of the %s seconds' % (big(sum(walls.values())), big(round(sum(sum(v.values()) for k, v in A.items() if k[3] == 'salt-diet')))),
            'all %d turns that ended with such a command open ended at a limit: %d at the client\'s 1,800 s' % (len(open_), len(at) + sum(int(r['turn_s']) == 1801 for r in last)), '%d when the turn loop stopped the client' % sum(int(r['turn_s']) != 1801 for r in last),
            'Of the other %s the longest silence is %d s' % (big(len(shut)), max(int(r['silent_s']) for r in shut)), '%d of %d turns in the salt-diet arm and in none of %d in the plain arm' % (len(open_), n('salt-diet'), n('plain')),
            '`%s`, void in level 6, stands in W1 with its %s s' % (VOID, big(A[k0][VOID])), '%d of its %d turns were silent to the limit' % (len(silent), sum(r['cell'] == VOID for r in T)), 'would be %s s without that cell and not %s s' % (big(round(rest, 1)), big(mid(A, k0))),
            '%d medians move' % len(go), "the median of Pro's greenfield ratios is %s, and not %s" % (mid3(B), mid3(A)), 'every ratio stays above 1', '%d of the %d move by the same amount' % (len(keep), len(go)), 'In %d of the cells' % (len(cells) - len(checks)), 'in the other %d (%s)' % (len(checks), ', '.join('`%s`' % c for c in checks)),
-           'The %d cells whose last turn ended so are %d of the %d whose token meter this file flags' % (len(killed), len(killed & flagged), len(flagged))]
+           'The %d cells whose last turn ended with a command open are %d of the %d whose token meter this file flags' % (len(killed), len(killed & flagged), len(flagged))]
     timer = [r for r in shut if int(r['timers_open'])]; readme = [s for s in say if s.startswith('**In ') or ' of the ' in s and s.endswith(' seconds')] + ['%d phases (%s)' % (len({(r['cell'], r['phase']) for r in T}), big(len(T))), 'the %d s after which the turn loop stops' % LONG, 'of the %d turns with a timer open and no command the longest silence is %d s' % (len(timer), max(int(r['silent_s']) for r in timer)), 'what %s ends of turns look like' % big(len(live)), 'none open the longest silence is %d s' % max(int(r['silent_s']) for r in shut), 'the first of its %d' % len(silent)]
     return text, say + other, table, readme
 
@@ -167,6 +170,9 @@ def main(a):
     for j in stop:      # a second more or less in the loop's own wait moves nothing
         n += 1
         if facts(alter(j, silent_s='119'))[1] != facts(alter(j, silent_s='121'))[1]: missed.append('the wait of the loop counts at 121 s, and not at 119')
+    for j in [j for j, r in enumerate(T) if int(r['commands_open']) and probed(r)]:      # the 120 s behind the probe are the loop's
+        n += 1
+        if not check(alter(j, turn_s='1801'), old, result, readme, tracked): missed.append("the loop's 120 s behind the probe of %s may count" % T[j]['cell'])
     for s in say + table:
         for m in re.finditer(r'\d', s):
             n += 1; bad_s = s[:m.start()] + str((int(m[0]) + 1) % 10) + s[m.end():]; where = re.compile(r'\s+'.join(map(re.escape, s.split()))); new, k = where.subn(lambda _: bad_s, result[i:])

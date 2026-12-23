@@ -15,7 +15,7 @@
   OLD  | gemini-3.1-pro-high | Crc32 | 5.93 | ≥ 7.45 | 12.49 |
   NEW  | gemini-3.1-pro-high | Crc32 | 5.93 | ≥ 7.45 | 4.30 |
   OLD  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 11.24 | 6.91 |
-  NEW  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 7.84 | 6.58 |
+  NEW  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 7.84 | 6.79 |
   OLD  | gemini-3.1-pro-high | LZW | 17.46 | 8.69 | 9.13 |
   NEW  | gemini-3.1-pro-high | LZW | 8.20 | 8.69 | 9.13 |
 
@@ -51,7 +51,7 @@
   GONE | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 4863.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-a9-probe-cap-2026-09-24/phase_facts.json, p1 = evidence/l8-chainD-2026-09-24/phase_facts.json |
   GONE | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 6099.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-a9-probe-cap-2026-09-24/phase_facts.json, p1 = evidence/l8-chainD-2026-09-24/phase_facts.json |
   OLD  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 3031.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
-  NEW  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 2322.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  NEW  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 2442.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
   GONE | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 5426.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
   GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 11401.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
 
@@ -65,12 +65,12 @@
 
 ## W3 · spec-change (greenfield only) — median wall seconds per condition
   ADDED | gemini-3.1-pro-high | Crc32 | 389 s | 1,673 s |
-  ADDED | gemini-3.1-pro-high | FreeList | 592 s | 3,894 s |
+  ADDED | gemini-3.1-pro-high | FreeList | 592 s | 4,014 s |
 
 ## Per-cell figures and their sources (every table number derives from these rows)
   ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 2023.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
   ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 1409.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
-  ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 3893.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 4013.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
   ADDED | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 10097.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
 
 #RECUT cost-v3: key width 0; old 905 rows, new 905; moved 16, gone 10, added 10

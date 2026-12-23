@@ -4,7 +4,8 @@ The cells of the Gemini lane were read again on the run box, for the ADDENDUM of
 nothing was written to a cell.
 
 **In 13 of the 332 phases of record** (13 cells, all salt-diet) no conversation of the cell took a step for more than two minutes before a turn ended, while a command that an agent had put in the background
-was still open. That is 34,470 of the 316,195 seconds of the salt-diet arm's walls. One wait is left out of the count: the 120 s after which the turn loop stops a client that does not answer its last message.
+was still open. That is 34,230 of the 316,195 seconds of the salt-diet arm's walls. One wait is left out of the count: the 120 s after which the turn loop stops a client that does not answer its last message.
+In two cells of level 8 the loop waited 600 s for its probe first, and there the 120 s that follow are left out too.
 
 | file | what it is |
 |---|---|
