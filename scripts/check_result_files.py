@@ -111,7 +111,9 @@ def judge(files, table, say=print, local=False, go=run):
         if rc != 0:
             bad.append('RED, rc %s: %s\n     %s\n     %s' % (rc, name, command, '\n     '.join(l[:300] for l in out[-8:])))
     none = [n for n, c in table if c == 'NONE']
-    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command%s' % (len(files), len({n for n, _ in todo}), len(each), len(none), len(kept), '' if local or not kept else ', not run:'))
+    now = {n for n, _ in todo}
+    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command, %d of them among those checked now%s' % (
+        len(files), len(now), len(each), len(none), len(kept), len(now & set(kept)), '' if local or not kept else '; the LOCAL ones are not run:'))
     for n in kept if not local else []:
         say('     ' + n)
     marks = somewhere() if table == rows() else []; bad += wrong_marks(table, marks)
@@ -129,6 +131,7 @@ def self_test():
     small, stem = [some[0]], os.path.basename(some[0]).removesuffix('.md'); other = next(r for r in table if r[1] not in ('', 'NONE') and r[0] != some[0])
     said = []; judge(files, [(files[0], 'false'), (files[1], 'false')], said.append)
     went = []; judge(files, [(files[0], 'false'), (files[1], 'false')], quiet, go=lambda c: went.append(c) or (1, ['']))
+    both_kinds = []; judge(small, [some, (some[0], 'LOCAL ' + some[1])], both_kinds.append)
     red = lambda command: bool(wrong_list(small, [(some[0], command)]))
     one = 'python3 scripts/check_result_files.py --red %s' % stem      # a program that is red, in a command that is allowed
     arms = [('the list as it stands', not wrong_list(files, table), True), ('one command of it, run', judge(small, [some], quiet), True),
@@ -145,7 +148,8 @@ def self_test():
     arms += [('both rows of a generated file', missing(both), False), ('the row that names it taken out', len(less) == 1 and missing(less), True), ('a LOCAL row that names it does not count', missing(less + [(five, 'LOCAL python3 x.py ' + five)]), True),
              ('the marks of the list', wrong_marks(table, somewhere()), []), ('a mark with a space after it, and one with a slip', somewhere(['# SOMEWHERE a.md ', '# SOMEWHERE a.md x', '# SOMEWHEREa.md', '# of SOMEWHERE b.md']), ['a.md', 'a.md x', 'a.md']), ('a mark on a file with NONE', bool(wrong_marks([('a.md', 'NONE')], ['a.md'])), True), ('a mark on no file', bool(wrong_marks(table, ['b.md'])), True), ('a mark twice', bool(wrong_marks([some], [some[0]] * 2)), True)]
     run_by = programs(table); arms += [('a program behind a cd', programs([('x', 'cd a/b && python3 c.py --check d.py'), ('y', 'LOCAL python3 e.py'), ('z', 'NONE')]) == ['a/b/c.py'], True), ('every program of the list is there', bool(run_by) and all(os.path.isfile(os.path.join(ROOT, p)) for p in run_by), True)]
-    arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True), ('and run once', went, ['false'])]
+    arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True), ('and run once', went, ['false']),
+             ('a file with a command of each kind is said to be both', '1 with a LOCAL command, 1 of them among those checked now' in both_kinds[0], True)]
     arms += [('a command that is not a program of Python in a file: %r' % x, red(x % ('harness/%s-verify.py' % stem)), True) for x in
              ('! python3 %s --no-such', 'PYTHONOPTIMIZE=1 python3 %s', 'NEON_RUNS=other python3 %s', 'true %s', 'exit 0 && python3 %s', 'echo %s', 'test -n %s', 'python3 -c "pass" %s', 'python3 -m x %s', 'X="$(python3 %s)"', 'python3 %s | cat', 'trap "exit 0" EXIT && python3 %s')]
     arms += [('allowed: ' + x[:40], red(x), False) for x in (one, one + ' | python3 scripts/check_result_files.py --list', 'cd scripts && ' + one, 'NEON_RUNS=receipts python3 -I -B x.py ' + stem)] + [
