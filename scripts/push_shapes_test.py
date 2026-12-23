@@ -8,9 +8,14 @@ one shape of push, and pushes. The verdict is what ARRIVED at the remote, never 
            push with --no-verify must land that commit, or the refusal says nothing about the hook;
   a clean  push must pass, with the hook's receipt.
 
-WHY IT EXISTS (row 372). The hook read one net diff. At the hook of the day before, 34 of the 43 leaks below landed: a leak in a
-root commit's file, a line added and then removed, and every line that `git diff` does not print as an added line.
+WHY IT EXISTS. The hooks read diffs. With jyh/saltbench's of 2026-12-21 (one net diff) 34 of the leaks below landed: a leak in a
+root commit's file, a line added and then removed, and every line that `git diff` does not print as an added line. The other
+repositories' hooks (one diff per commit) let the last kind through, and a host name added and then removed.
 prove_pre_push.sh drives the hook's ranges, tags and stale clones; this file drives what a commit can CARRY.
+
+  alone_*  no push: a gate by itself over one commit, as CI runs it over the whole history, where no hook stands beside it.
+
+ONE FILE FOR EVERY REPOSITORY THAT HAS THE THREE GATES, as .githooks/gate_scan.py is.
 
 THE FORBIDDEN SHAPES ARE READ OUT OF THE GATES, never typed, and are never printed: a CI log on a public repository is public.
 
@@ -23,13 +28,18 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 import types
 
 ENV = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
 ENV.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1", PYTHONDONTWRITEBYTECODE="1")
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SLOW = 30       # seconds that one push may take
 CLEAN = "nothing wrong with this line"
-HIST = {"paths": "private_paths_history_baseline.tsv", "infra": "infra_names_history_baseline.tsv"}
+# marks that a reader of `git log` has put between two messages, here or in a sibling; a message can hold any of them
+# (one at a time: two marks in one message can undo each other)
+MARKS = ("@@PATHCOMMIT@@", "@@JASCOMMIT@@", "@@GATESCAN@@", "\x1e", "\x1f")
+BASE = {"paths": "private_paths_history_baseline.tsv", "infra": "infra_names_history_baseline.tsv", "tree": "infra_names_baseline.tsv"}
 
 
 def gate(tree, name):
@@ -56,8 +66,12 @@ class Words:
                         (trailers, self.key + ": 0"), (trailers, self.key.lower() + ": 0"), (trailers, self.key + " : 0"),
                         (infra, f"the box {self.name} ran it")):
             assert len(g.scan([("f", line)])) == 1, "a fixture is not exactly one finding of its gate"
-        assert not any(g.scan([("f", CLEAN)]) for g in (paths, trailers, infra))
-        self.secret = sorted((self.path, self.key, host, self.name, self.key.lower()), key=len, reverse=True)
+        assert not any(g.scan([("f", "\n".join((CLEAN, *MARKS)))]) for g in (paths, trailers, infra))
+        subject = gate(tree, "check_pr_descriptions.py")
+        self.lane = next(w for w in subject.lane_words() if subject.subject_scan([("f", f"for {w} only", "body")]))
+        self.infra, self.line_sha, self.keyed = infra, paths.line_sha, hasattr(paths, "history_key")
+        self.path_key = (lambda sha: paths.history_key(sha, "leak.txt", "at " + self.path)) if self.keyed else (lambda sha: (sha[:12], self.what))
+        self.secret = sorted((self.path, self.key, host, self.name, self.key.lower(), self.lane), key=len, reverse=True)
 
     def withheld(self, text):
         for w in self.secret:
@@ -119,14 +133,14 @@ class Repo:
     def publish(self, ref):
         self.g("push", "-q", "--no-verify", "origin", ref)
 
-    def raw(self, text):
+    def raw(self, text):        # text, or the bytes of a commit
         """A commit object with this text, checked out."""
-        sha = self.g("hash-object", "-t", "commit", "-w", "--stdin", inp=text + "\n")
+        sha = self.g("hash-object", "-t", "commit", "-w", "--literally", "--stdin", inp=text + (b"\n" if isinstance(text, bytes) else "\n"))
         self.g("reset", "-q", "--hard", sha)
         return sha
 
     def accept(self, which, *fields):
-        with open(os.path.join(self.W, "scripts", HIST[which]), "a", encoding="utf-8") as fh:
+        with open(os.path.join(self.W, "scripts", BASE[which]), "a", encoding="utf-8") as fh:
             fh.write("\t".join(fields) + "\n")
 
     def push(self, *a):
@@ -138,10 +152,10 @@ class Repo:
 
 
 def git(*a, inp=None):
-    r = subprocess.run(["git", *a], env=ENV, input=inp, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    r = subprocess.run(["git", *a], env=ENV, input=inp.encode() if isinstance(inp, str) else inp, capture_output=True)
     if r.returncode:
         raise RuntimeError(f"fixture: git {' '.join(a[2:4])} exited {r.returncode}")
-    return r.stdout.strip()
+    return r.stdout.decode("utf-8", "replace").strip()
 
 
 # ---- THE CASES. Each takes a Repo and returns the commit that must not land (None: the push is clean), and the push's arguments
@@ -194,6 +208,7 @@ def removed_after_an_evil_octopus(r):
 
 # in the tip, as the plainest push has it
 def tip_path(r): return r.add("leak.txt", "at " + r.w.path)
+def tip_key_behind_a_byte_order_mark(r): return r.add("leak.txt", f"\ufeff{r.w.key}: 0123")
 def tip_url(r): return r.add("leak.txt", "see " + r.w.url)
 def tip_name(r): return r.add("leak.txt", f"the box {r.w.name} ran it")
 def tip_file_name(r): return r.add(f"notes-{r.w.name}.txt")
@@ -210,6 +225,17 @@ def message_session_url(r): return r.add("a.txt", msg="docs: x\n\nsee " + r.w.ur
 def message_chat_url(r): return r.add("a.txt", msg="docs: x\n\nsee " + r.w.chat)
 def message_path(r): return r.add("a.txt", msg="docs: x\n\nat " + r.w.path)
 def message_name(r): return r.add("a.txt", msg=f"docs: x\n\nthe box {r.w.name} ran it")
+def message_url_behind_a_mark(r): return r.add("a.txt", msg=f"docs: x\n\n{MARKS[2]}\nsee {r.w.url}")
+def message_path_behind_a_mark(r): return r.add("a.txt", msg=f"docs: x\n\n{MARKS[0]}\nat {r.w.path}")
+
+
+def message_key_in_mid_line(r): return r.add("a.txt", msg=f"docs: x\n\nmade in {r.w.key}: session_0123456789abcdef")
+def message_url_without_its_scheme(r): return r.add("a.txt", msg="docs: x\n\nsee " + r.w.url.split("//")[1])
+def message_key_behind_a_byte_order_mark(r): return r.add("a.txt", msg=f"docs: x\n\n\ufeff{r.w.key}: 0123")
+
+
+def message_path_behind_a_nul(r):
+    r.add("a.txt"); return r.raw(r.g("cat-file", "commit", "HEAD") + f"\n\0\nat {r.w.path}")
 
 
 # what `git diff` does not print as an added line
@@ -218,6 +244,7 @@ def unprinted_plus_plus_name(r): return r.add("leak.txt", f"++ the box {r.w.name
 def unprinted_nul_path(r): return r.add("leak.txt", f"\0\nat {r.w.path}")
 def unprinted_nul_name(r): return r.add("leak.txt", f"\0\nthe box {r.w.name} ran it")
 def unprinted_utf16_path(r): return r.add("leak.txt", f"at {r.w.path}\n".encode("utf-16"))
+def unprinted_utf16_key_on_line_one(r): return r.add("leak.txt", f"{r.w.key}: 0123\n".encode("utf-16"))
 def unprinted_no_diff_attribute(r): r.add(".gitattributes", "*.txt -diff"); return r.add("leak.txt", "at " + r.w.path)
 def unprinted_external_diff(r): r.g("config", "diff.external", "true"); return r.add("leak.txt", "at " + r.w.path)
 
@@ -244,7 +271,7 @@ def header_other_tagger(r): return tagged_merge(r, "other " + r.w.name, "release
 
 # accepted for ONE commit by a committed history baseline: that commit passes, the next one with the same line does not
 def accepted_path_then_another(r):
-    s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.accept("paths", s[:12], r.w.what)
+    s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.accept("paths", *r.w.path_key(s))
     t = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); return t
 
 
@@ -253,8 +280,32 @@ def accepted_name_then_another(r):
     t = r.add("leak.txt", f"the box {r.w.name} ran it"); r.drop("leak.txt"); return t
 
 
-def clean_accepted_path(r): s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.accept("paths", s[:12], r.w.what)
+def clean_accepted_path(r): s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.accept("paths", *r.w.path_key(s))
 def clean_accepted_name(r): s = r.add("leak.txt", f"the box {r.w.name} ran it"); r.drop("leak.txt"); r.accept("infra", s[:12], "leak.txt", "1")
+
+
+# accepted in the TREE: a line of one file, byte for byte, or a file's name; taken out and put back it is no new occurrence
+def put_back(r, path, text, *row, to=None):
+    r.accept("tree", *row, "residue"); r.add(path, text); r.publish("main"); r.drop(path); r.publish("main"); return r.add(to or path, text)
+
+
+def clean_pinned_line_put_back(r):
+    """A line that a ruling keeps, one of the paths gate's pins: this scratch repository is given one, for its own name and file."""
+    line, full = "at " + r.w.path, os.path.join(r.W, "scripts", "check_private_paths.py")
+    r.add("leak.txt", line); r.publish("main"); r.g("fetch", "-q", "origin")
+    with open(full, encoding="utf-8") as fh:
+        text = fh.read()
+    assert text.count("\nEXEMPT = [") == 1
+    with open(full, "w", encoding="utf-8") as fh:
+        pin = {"repo": "o", "ref": "main", "file": "leak.txt", "sha": r.w.line_sha(line)}
+        fh.write(text.replace("\nEXEMPT = [", f"\nEXEMPT = [\n    {pin},"))
+    r.drop("leak.txt"); r.add("leak.txt", line)
+
+
+def box(r): return f"the box {r.w.name} ran it"
+def clean_accepted_name_put_back(r): put_back(r, "leak.txt", box(r), "leak.txt", r.w.infra.line_sha(box(r)))
+def clean_accepted_file_name_put_back(r): f = f"notes-{r.w.name}.txt"; put_back(r, f, CLEAN, r.w.infra.path_digest(f), r.w.infra.PATH_KIND)
+def accepted_name_in_another_file(r): return put_back(r, "leak.txt", box(r), "leak.txt", r.w.infra.line_sha(box(r)), to="other.txt")
 
 
 # clean pushes: what the arm must NOT refuse
@@ -266,12 +317,35 @@ def clean_binary(r): r.add("a.bin", bytes(range(256)) * 40)
 def clean_name_in_unicode(r): r.add("caf\u00e9 \u2192 x.txt")
 def clean_mode_change(r): r.add("x.sh"); r.g("update-index", "--chmod=+x", "x.sh"); r.commit()
 def clean_removal_of_residue(r): r.add("res.txt", "at " + r.w.path); r.publish("main"); r.drop("res.txt")
+def clean_move_of_residue(r):
+    r.add("res.txt", f"one\nat {r.w.path}\n{box(r)}\ntwo"); r.publish("main"); r.g("mv", "res.txt", "moved.txt"); r.commit("docs: move the note")
+
+
+def removed_beside_a_move(r):
+    r.add("a.txt", "one\ntwo"); r.publish("main"); r.g("mv", "a.txt", "b.txt")
+    s = r.add("b.txt", f"one\nat {r.w.path}\ntwo"); r.drop("b.txt"); return s
+
+
 def clean_edit_beside_residue(r): r.add("res.txt", f"at {r.w.path}\none"); r.publish("main"); r.add("res.txt", f"at {r.w.path}\ntwo")
 def clean_merged_tag_of_the_author(r): tagged_merge(r, r.w.name, "release")
 def clean_rewind(r): r.add("a.txt"); r.publish("main"); r.g("reset", "-q", "--hard", r.A); return None, ("-f", "origin", "main")
 def gitlink(r): r.g("update-index", "--add", "--cacheinfo", "160000," + "1" * 40 + ",sub"); r.commit()
 def clean_submodule(r): gitlink(r)
 def clean_submodule_becomes_a_file(r): gitlink(r); r.g("rm", "-q", "--cached", "sub"); r.add("sub")
+def clean_message_that_names_the_key(r): r.add("a.txt", msg=f"docs: x\n\nno `{r.w.key}:` line and no {r.w.key}: trailer, in any form")
+def clean_message_in_latin_1(r): r.add("a.txt"); r.raw(r.g("cat-file", "commit", "HEAD").encode() + b"\n\ncaf\xe9")
+
+
+def clean_signature_with_four_letters(r):
+    r.add("a.txt"); head, _, body = r.g("cat-file", "commit", "HEAD").partition("\n\n")
+    r.raw(f"{head}\ngpgsig -----BEGIN PGP SIGNATURE-----\n \n iQ{r.w.name}/x\n -----END PGP SIGNATURE-----\n\n{body}")
+
+
+def clean_long_line(r):
+    """One line of 64,000 characters without a space: the paths gate began a path again at each of them, 24 s an arm."""
+    r.add("a.txt", "a.b-" * 16000)
+
+
 def clean_empty_commit(r): r.g("commit", "-q", "--no-verify", "--allow-empty", "-m", "docs: empty")
 
 
@@ -297,7 +371,7 @@ def blind(r, say, name, text):
 CANNOT = "could NOT RUN"
 def blind_scanner_exits_2(r): return blind(r, CANNOT, ".githooks/gate_scan.py", lambda s: "import sys\nsys.exit(2)\n")
 def blind_scanner_does_not_parse(r): return blind(r, "", ".githooks/gate_scan.py", lambda s: "def (\n")
-def blind_paths_gate_lacks_a_function(r): return blind(r, CANNOT, "scripts/check_private_paths.py", lambda s: s.replace("def load_hist_baseline", "def other") + "\n")
+def blind_paths_gate_lacks_a_function(r): return blind(r, CANNOT, "scripts/check_private_paths.py", lambda s: s.replace("def load_history_baseline" if r.w.keyed else "def load_hist_baseline", "def other") + "\n")
 def blind_infra_gate_lacks_a_function(r): return blind(r, CANNOT, "scripts/check_infra_names.py", lambda s: s.replace("def _hist_path_accepted", "def other") + "\n")
 
 
@@ -308,8 +382,57 @@ def blind_scanner_is_missing(r):
     return r.add("a.txt"), ("origin", "HEAD:main"), "is not in this working tree"
 
 
+# a gate alone: a clean message passes with every mark in it, and a leak behind each mark is a finding, as it is without one
+def alone(gate, leak):
+    def case(r):
+        wrong = []
+        for what, want, before in [("a clean message", 0, "\n".join(MARKS)), ("a leak", 1, "")] + [(f"a leak behind {m!a}", 1, m) for m in MARKS]:
+            r.add("a.txt", what, f"docs: x\n\n{before}\n{leak(r.w) if want else CLEAN}")
+            p = subprocess.run([sys.executable, "scripts/" + gate, "--range", "HEAD~1..HEAD"], cwd=r.W, env=ENV, capture_output=True, text=True)
+            if p.returncode != want:
+                wrong.append(f"{what}: exit {p.returncode}, not {want}")
+        return Alone(wrong)
+    return case
+
+
+class Alone(list):
+    """What is wrong with a case that pushes nothing."""
+
+
+alone_paths_gate = alone("check_private_paths.py", lambda w: "at " + w.path)
+alone_trailer_gate = alone("check_commit_trailers.py", lambda w: "see " + w.url)
+alone_infra_gate = alone("check_infra_names.py", lambda w: f"the box {w.name} ran it")
+alone_subject_gate = alone("check_pr_descriptions.py", lambda w: f"for {w.lane} only")
+
+
+def alone_commit_msg_scan(r):
+    """What the commit-msg hook asks: a message that is not UTF-8 is read, and a key behind a byte order mark is found."""
+    wrong = []
+    for want, text in ((0, b"docs: caf\xe9\n"), (1, f"docs: x\n\n\ufeff{r.w.key}: 0123\n".encode())):
+        with open(os.path.join(r.W, "msg"), "wb") as fh:
+            fh.write(text)
+        p = subprocess.run([sys.executable, ".githooks/gate_scan.py", "message", "--trailers-gate", "scripts/check_commit_trailers.py", "msg"],
+                           cwd=r.W, env=ENV, capture_output=True)
+        if p.returncode != want:
+            wrong.append(f"exit {p.returncode}, not {want}")
+    return Alone(wrong)
+
+
+def alone_tag_scan(r):
+    """A tag's own message, with a key on a line behind a byte order mark and without one. prove_pre_push.sh drives the hook's tags."""
+    wrong = []
+    for want, line in ((0, CLEAN), (1, "\ufeff" + r.w.key + ": 0123")):
+        r.g("tag", "-f", "-a", "v", "-F", "-", inp="a release\n\n" + line + "\n")
+        p = subprocess.run([sys.executable, ".githooks/gate_scan.py", "tag", "--trailers-gate", "scripts/check_commit_trailers.py",
+                            "--paths-gate", "scripts/check_private_paths.py", "--subject-gate", "scripts/check_pr_descriptions.py",
+                            "--infra-gate", "scripts/check_infra_names.py", r.g("rev-parse", "v")], cwd=r.W, env=ENV, capture_output=True)
+        if p.returncode != want:
+            wrong.append(f"exit {p.returncode}, not {want}")
+    return Alone(wrong)
+
+
 CASES = {k: v for k, v in list(globals().items())
-         if k.split("_")[0] in ("root", "removed", "tip", "message", "unprinted", "header", "accepted", "clean", "blind") and "_" in k
+         if k.split("_")[0] in ("root", "removed", "tip", "message", "unprinted", "header", "accepted", "clean", "blind", "alone") and "_" in k
          and isinstance(v, types.FunctionType)}
 
 
@@ -319,9 +442,14 @@ def run(tree, words, name):
     try:
         r = Repo(tree, top, words)
         got = CASES[name](r)
+        if isinstance(got, Alone):
+            return list(got)
         leak, args, *say = got if isinstance(got, tuple) else (got, ("origin", "HEAD:main"))
+        start = time.monotonic()
         rc, out = r.push(*args)
-        wrong = []
+        wrong, took = [], time.monotonic() - start
+        if took > SLOW:
+            wrong.append(f"the push took {took:.0f} s")
         if "Traceback" in out:
             wrong.append("a Traceback")
         if leak is None:
@@ -366,8 +494,9 @@ def main(argv):
     for name, wrong in zip(names, results):
         bad += bool(wrong)
         print(("FAIL " if wrong else "ok   ") + name + ("" if not wrong else ": " + "\n".join(wrong)))
-    leaks = sum(not n.startswith("clean") for n in names)
-    print(f"push_shapes_test: {len(names) - bad} of {len(names)} as stated ({leaks} pushes that must be refused, {len(names) - leaks} clean)")
+    clean, solo = (sum(n.startswith(p) for n in names) for p in ("clean", "alone"))
+    print(f"push_shapes_test: {len(names) - bad} of {len(names)} as stated ({len(names) - clean - solo} pushes that must be refused, "
+          f"{clean} clean, {solo} scans alone)")
     return 1 if bad else 0
 
 
