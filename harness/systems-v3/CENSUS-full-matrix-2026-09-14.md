@@ -2739,6 +2739,7 @@ cell called a sub-agent more often than there are files of sub-agents, and two o
 1 file) and `clbbfs01` (6 calls, 5 files). In both, the call too many is one that the client refused because its `description` was missing: nothing
 started, so no price is missing. The opposite case, a sub-agent without a transcript that another file hides from the meter, is in none of the 245
 cells: their main sessions made 645 calls, 643 have a transcript of their own, 2 were refused, and no transcript is left over. No sub-agent called
-another one. So the figure of `clbbzp01`, the median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. The cost tables print it as
-exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them changes. Found
-afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
+another one; 21 files, all of forks, open with a copy of the call that started them, and a copy starts nothing. So the figure of `clbbzp01`, the
+median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. That a transcript is there does not say that it is whole. The cost tables
+print the figure as exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them
+changes. Found afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
