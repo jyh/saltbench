@@ -104,3 +104,8 @@ Reading: every Gemini change raises the salt-diet arm or bounds a cell. Ratios g
 | **NEW**  gemini-3.8-flash-high | LRU | 3.93 | 4.25 |
 | OLD  gemini-3.8-flash-high | LZW | 2.67 | 2.24 |
 | **NEW**  gemini-3.8-flash-high | LZW | 2.76 | 2.24 |
+
+## NOTE (2026-12-23, bench) — appended; the rows above are those of 2026-10-13 and stay
+The line on `bounds only (x)` says that the first phase of the 60 level-8 cells "left no record". It did leave one: O57's program looked past it.
+With them the share is 40.6 % for `gemini-3.1-pro-high`, 4.4 % for `gemini-3.8-flash-high`, and 17.4 % for the two together.
+The 9 ratios that were bounds only have a sign again, and each is above 1. `evidence/agy-meter-tail-2026-12-23/` and the last addendum of `RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md` have the figures.

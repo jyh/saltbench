@@ -146,3 +146,12 @@ ADDENDUM 10's R (19.4315 USD/pt as the driver printed it, `read2-run.log`), agai
 Its 7 sentences are 7 of the 11 that read 2 left UNSCORED, so they are in no denominator, and their artifact is one of the 6 that are UNSCORED (Limit 2).
 Source: `claude-meter.tsv` and `flaglog.tsv`. Found by `harness/s2lean/RESULT-o90-stage1-truth-axis-2026-10-31-tables-verify.py`, which makes the decision again from
 the rows of the sentences: every figure in the tables above came out as printed.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): which way the confirmer's errors can push, and a reason given for the split reads. APPENDED; everything above is unchanged.
+1. **Limit 4, "Noise can only lower a5's count, which raises p": true of its false confirmations alone.** The calibration above has the other error as well: it
+   confirmed 38 of the 42 sentences that were made false on purpose, so it misses some, and it confirmed 1 of the 45 true ones. With both rates at those values the
+   100 sentences that it scored hold about 42 false ones and not 39, and p is 0.17 and not 0.19. The test would need 54 of 915. So the decision does not move.
+2. **"Since a split read sees one sentence where a chunk read sees up to 7, this is the shift": not shown as an effect of the form.** Only a chunk that ended in the
+   print timeout is split (ADDENDUM 9, A9.3), so the 34 of 98 and the 69 of 830 are of different sentences, and which chunks time out is not left to chance. What
+   stands is that every split read is of a5, and that those reads flagged more.
+Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

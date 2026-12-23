@@ -6,6 +6,7 @@ usage, from any folder: python3 RESULTS-stage0-2026-08-29-tables-verify.py [RESU
 import json, math, os, re, statistics, subprocess, sys, tempfile, time
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, '..'); sys.path.insert(0, os.path.join(H, 'systems-v3'))
 from result_blocks import Doc, keyed, main, spelt, table
+import reason_notes
 E = os.path.join(ROOT, 'evidence/stage0-2026-12-22'); big = '{:,}'.format; CUT = 0.80; ARMS = ('a0', 'a1'); NAME = {'a0': 'plain', 'a1': 'placebo'}; HAIKU = 920
 R, T, S = table(os.path.join(E, 'episodes.tsv')), keyed(table(os.path.join(E, 'tasks.tsv')), 'instance_id'), table(os.path.join(E, 'strings.tsv'))
 with open(os.path.join(ROOT, 'TASKLIST.json'), encoding='utf-8') as f:
@@ -104,7 +105,8 @@ def check(path):
     D.phrase('The %d manifests name one commit, `%s`' % (len(R), one('freeze_commit'))); D.phrase("the cap rule's %s, INDETERMINATE" % big(p90))
     # the numbers that the headings have in words
     D.heading('%s sentences of the prose' % spelt(D.points('four sentences of the prose') - 1))
+    reason_notes.stand(D, 'RESULTS-stage0-2026-08-29')      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb', '91f65a2a5f69')
+main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb', '892b3a057bc2')

@@ -2423,3 +2423,8 @@ ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-
 - **ADDENDUM 5, the missing cells "were removed by an arm-correlated mechanism"** (level 5). Not shown there. Of the 21 cells that ran one did not land, and that by an error that nobody has explained. That every missing cell was a salt-diet one
   stands, and so does the reason not to print a comparison of the arms.
 - **The note on the 60 blocked rows, "3-6 turns per cell, across 21 cells"** (level 5, section 6). `l5ls01` had 2. That Flash ends its turns as Pro does stands.
+
+## ADDENDUM 58, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+The two shares of ADDENDUM 35's point above are of a list that lacked the first phases of the sixty level-8 cells. O57's program had not found their records, and they were there.
+With them the share is 40.6 % for `gemini-3.1-pro-high`, 4.4 % for `gemini-3.8-flash-high`, and 17.4 % for the two together.
+The 9 ratios that were bounds only have a sign again, and each is above 1. `evidence/agy-meter-tail-2026-12-23/` and the last addendum of `RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md` have the figures. The "≥ 15.2 %" of ADDENDUM 35 stands as a bound.

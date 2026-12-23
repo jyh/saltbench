@@ -565,3 +565,6 @@ substrate at this tier. Recorded in `RESULTS-stage0-2026-08-29.md`. Nothing else
 
 **Amendment 1, addendum 9 (2026-12-22 — a correction to addendum 7; nothing measured again):** two of the five byte-identical pairs are LOW to
 gold, not one: `sympy-22914` (0.107) and `scikit-learn-14894` (0.128). The reading does not move. ERRATUM 1 of `RESULTS-stage0-2026-08-29.md` has this and three more.
+
+**Amendment 1, addendum 10 (2026-12-23 — a correction to addendum 7; nothing measured again):** "a different change from upstream's" is not what a LOW similarity shows: the proxy
+compares characters. The reading does not move. ERRATUM 2 of `RESULTS-stage0-2026-08-29.md` has the reasons.
