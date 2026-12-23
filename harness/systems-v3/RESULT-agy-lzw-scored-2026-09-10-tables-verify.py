@@ -1,6 +1,6 @@
 """The table of RESULT-agy-lzw-scored-2026-09-10.md, its counts, its headings and its three errata. The table beside it (.tsv) and the document from evidence/agy-lzw-nine-2026-12-23/: cells.tsv (the receipts of the nine
 cells, read again on 2026-12-23) and suite.out (the runner of record on copies of the nine files, the same day). What two receipts of a cell both say has to agree.
-Compared with nothing: the four steps of av07 in ERRATUM 1 and the words of `ctl/plumbing-only` in ERRATUM 2 (the cells are not public), the 46 records of §4, and what is said of other wrong readings and their causes.
+Compared with nothing: the four steps of av07 in ERRATUM 1 and the words of `ctl/plumbing-only` in ERRATUM 2 (the cells are not public), the 28 and the 18 of the 46 in §4 (they stand in the logs of another wave), what the subject was shown after its `bin/bus BOOTED`, and what is said of other wrong readings and their causes.
 usage, from any folder: python3 RESULT-agy-lzw-scored-2026-09-10-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -70,8 +70,11 @@ def check(path):
     D.phrase('That is %d of %d turns. The transcripts hold %d tool calls.' % (empty, turns, total('tool calls'))); D.phrase('says "0 of %d shell commands ran". It is 0 of %d. The %d `fence_denials`' % (nested, shell, empty)); D.phrase('asked to leave the sandbox are %d.' % left)
     D.derived(E3, ['| refused by the nested sandbox, exit 65 | %d |' % nested, '| refused by the client before the start: a folder that does not exist, and twice an argument of the wrong type | %d |' % refused, '| asked to leave the sandbox, and have no result | %d |' % left,
         '| any other result | %d |' % other], ['| what became of the shell calls | calls |', '|---|---|'])
-    D.phrase('The nine meters hold %d, one for each turn.' % total('meter.records')); D.phrase('`%s` started a sub-agent, and its meter counts one conversation of the two. So its T, %s, and the total, %s, are lower bounds.' % (bad, big(num(bad, 'meter.T')), big(tokens)))
+    named, void, was = total('stream, shell calls refused by name for leaving the sandbox'), total('stream, shell calls DONE with no output'), [w for c in CELLS for w in C[c]['stream, what those calls were'].split(', ') if w != 'none']
+    assert named + void == left and len(was) == void and collections.Counter(was) == {'bin/rt check': void - 1, 'bin/bus BOOTED': 1} and total('files .seat/rt.* in repo') == 0
+    D.phrase('says more of the %d. It refused %d by name, and %d end as DONE with no output and no error. Of the %d, %d are `bin/rt check`' % (left, named, void, void, void - 1))
+    D.phrase('the model asked for is the pinned one in %s, and their meters hold %d records, one for each turn.' % (yes('model_requested', 'gemini-3.1-pro-high'), total('meter.records'))); D.phrase('`%s` started a sub-agent, and its meter counts one conversation of the two. So its T, %s, and the total, %s, are lower bounds.' % (bad, big(num(bad, 'meter.T')), big(tokens)))
     f, of = RAN['stub'][2].split('/'); assert f == '0'; D.phrase('the untouched interface file fails all %s tests' % of); D.phrase('at HEAD each of the %s repositories still has that interface file' % NINE); return D
 
 
-main(check, os.path.join(H, N + '.md'), '7659d0d4c946', '336b0601530d')
+main(check, os.path.join(H, N + '.md'), '7659d0d4c946', 'fa58abcc7fa3')

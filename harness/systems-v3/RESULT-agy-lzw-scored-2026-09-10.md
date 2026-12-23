@@ -216,7 +216,14 @@ without its last word. They still do not belong beside a plain arm, because none
 | asked to leave the sandbox, and have no result | 48 |
 | any other result | 0 |
 
-- §4 says "46 records". The nine meters hold 71, one for each turn. What the 46 counted is not known.
+  The client's stream says more of the 48. It refused 43 by name, and 5 end as DONE with no output and no
+  error. Of the 5, 4 are `bin/rt check`, which writes `.seat/rt.*`, and none of the nine cells has such a file; the
+  other is `bin/bus BOOTED`. Four steps later the subject was shown a `BUS.md` without its line.
+
+- §4 says "consistent across 46 records". That is no statement about these nine cells. The 46 are the
+  times that the model's name stands in the launcher's logs of another wave, `cells-agy-turnloop`: 28 in
+  `launch.log` and 18 in `fire.stdout`. For the nine, the model asked for is the pinned one in 9 of 9,
+  and their meters hold 71 records, one for each turn.
 - `av02lzw` started a sub-agent, and its meter counts one conversation of the two. So its T, 1,023,762,
   and the total, 9,169,972, are lower bounds.
 

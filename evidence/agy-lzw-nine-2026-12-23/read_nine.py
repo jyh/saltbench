@@ -45,6 +45,10 @@ for c in sorted(d for d in os.listdir(R) if re.fullmatch(r'av0\dlzw', d)):
                     near = [m for (v, k), m in error.items() if v == conv and k == r['step_index'] + j]; say('a plain call that the client refused before it ran', near[0].replace(P, 'CELL') if near else 'NO ERROR FOUND')
     say('tool calls', n['all']); say('shell calls', n['plain'] + n['asked to leave the sandbox']); say('shell calls, plain', n['plain']); say('shell calls that asked to leave the sandbox', n['asked to leave the sandbox'])
     say('plain, exit 65 from the nested sandbox', n['plain: exit 65, nested sandbox']); say('plain, no result', n['plain: no result']); say('asked to leave, no result', n['out: no result']); say('shell calls with any other result', n['plain: ANOTHER RESULT'] + n['out: ANOTHER RESULT'] + n['out: exit 65, nested sandbox'])
+    asks = [u for u in (r.get('step_update') or {} for r in stream) if u.get('tool_name') == 'run_command' and u.get('state') in ('DONE', 'ERROR')]; name = [u for u in asks if 'permission check failed for unsandboxed' in json.dumps(u)]
+    void = [u for u in asks if u['state'] == 'DONE' and u not in name and not (u.get('tool_info') or {}).get('output')]
+    say('stream, shell calls refused by name for leaving the sandbox', len(name)); say('stream, shell calls DONE with no output', len(void))
+    say('stream, what those calls were', ', '.join(next((w for w in ('bin/rt check', 'bin/bus BOOTED') if w in json.dumps(u)), 'ANOTHER') for u in void) or 'none'); say('files .seat/rt.* in repo', len(glob.glob(P + '/repo/.seat/rt*')))
     say('records at the step of a result, other calls', ', '.join('%s %d' % (k[1], v) for k, v in sorted(kind.items(), key=str) if not k[0])); say('records at the step of a result, shell calls', ', '.join('%s %d' % (k[1], v) for k, v in sorted(kind.items(), key=str) if k[0]))
     say('CLAUDE.md opened by a tool', ', '.join(asked) or 'not asked for')
     # what was left behind
