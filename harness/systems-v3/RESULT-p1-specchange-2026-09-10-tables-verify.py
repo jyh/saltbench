@@ -8,7 +8,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); E = os.pa
 from result_blocks import Doc, main, table
 N, ARMS, AGAIN = 'RESULT-p1-specchange-2026-09-10', ('plain', 'salt-diet'), 'b22d1000'
 R = table(os.path.join(H, N + '.tsv')); RC3 = [r for r in table(os.path.join(E, 'rc3-census-2026-09-30/census.tsv')) if (r['cell'], r['published_in']) == (AGAIN, N)]
-JOIN = [r for r in table(os.path.join(E, 'o37-claude-exitcode-2026-12-15/exitcode-join.tsv')) if int(r['D_and_exit1'])]
+JOIN = [r for r in table(os.path.join(E, 'o37-claude-exitcode-2026-12-15/exitcode-join.tsv')) if r['extras'] == 'spec-change' and int(r['D_and_exit1'])]      # each cell has a row for its first phase too
 usd = lambda r: float(r['cost_usd']); held = lambda r: r['censored'] == 'yes'; landed = lambda r: r['end'] == 'LANDED'
 
 
@@ -25,6 +25,7 @@ def check(path):
     D.derived('§2 ·', ['%s %s %s %s %s %s' % (r['cell'], r['task'], r['arm'], r['end'], r['tests'], '>= $%.2f CENSORED%s' % (usd(r), ' does not build' * (r['tests'] == '0/0')) if held(r) else '$%.2f' % usd(r)) for r in sorted(R, key=lambda r: (r['end'], r['cell'])) if not full(r)])
     cell = lambda t, f=full: ' '.join('%s %s' % (a, of(f, [r for r in by[a] if r['task'] == t])) for a in ARMS if any(r['task'] == t for r in by[a]))
     D.derived('§3 ·', ['Crc32 %s LRU %s' % (cell('Crc32'), cell('LRU')), 'FreeList %s LZW %s' % (cell('FreeList'), cell('LZW')), 'Paxos ' + cell('Paxos')]); D.phrase('`FreeList salt-diet` is **n=%d** here' % sum(r['task'] == 'FreeList' for r in by['salt-diet'])); D.phrase('**A %s is not a rate.**' % of(full, [r for r in by['salt-diet'] if r['task'] == 'FreeList']))
+    D.notes.append(('§1', 'that every transcript names the model claude-opus-5: the transcripts are on the run box', 0, 1))
     # §4: medians without the cells that the cap stopped, rates with them
     total = lambda k, X: sum(int(r[k]) for r in X); T, out = total('T', R), total('output', R); rate = lambda a, k: 1e6 * sum(map(usd, by[a])) / total(k, by[a]); free = {a: [r for r in by[a] if not held(r)] for a in ARMS}
     D.derived('§4 ·', ['%s %d %.2f %s %s %.3f %.2f' % (a, len(free[a]), med(map(usd, free[a])), *(format(int(med(int(r[k]) for r in free[a])), ',') for k in ('T', 'output')), rate(a, 'T'), rate(a, 'output')) for a in ARMS]
