@@ -11,4 +11,6 @@ For the ADDENDUM of 2026-12-23 on these cells in `harness/systems-v3/RESULT-cost
 
 **The control.** Every other phase of record is priced from the client's record by the same function, and has to come to the dollars that the instrument reads from the stream.
 
+**One of the three is void.** `l7cpbs03` never received its arm (VOID(NO-BRIEFING), level 7 and census §Q4). The tables of cost count it, and the addendum has the median and the ratio of its condition with it and without it.
+
 **What this does not show.** The client is the only source of the requests that the stream lost. The sub-agents of these cells, and of all others, have no price here.
