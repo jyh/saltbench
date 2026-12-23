@@ -223,13 +223,13 @@ def say_unscored():
         if k['moved']: out.append('%s %s%s would read %d / %d (%s) and not %d / %d (+%d censored)' % (p, arm, '' if extra == 'none' else ' with the ' + extra, k['PASS'], k['PASS'] + k['FAIL'],
             ', '.join('+%d %s' % (k[w], w.lower()) for w in ('CENSORED', 'UNSCORABLE') if k[w]), k['PASS'], k['PASS'] + k['FAIL'], k['CENSORED'] + k['UNSCORABLE']))
     assert len(out) == 2; S = {r['cell']: (int(r['tests']), int(r['N'])) for r in table('harness/systems-v3/RESULT-stage3-cells-2026-09-12.tsv') if r['cell'] in hit}; assert set(S) == hit
-    other = []; sign = lambda k, open_, plain: '+' if k > plain else '−' if k + open_ < plain else '=' if not open_ else '?'      # §P4, of three cells an arm, none of plain's open
+    other, third = [], []; sign = lambda k, open_, plain: '+' if k > plain else '−' if k + open_ < plain else '=' if not open_ else '?'      # §P4, of three cells an arm, none of plain's open
     for (m, p, field, arm, extra), k in sorted(cond.items(), key=lambda kv: kv[0][1]):
         if not k['moved']: continue
         mine = [S[c] for c in sorted(hit) if ('ps' in c) == (p == 'Paxos')]; won = sum(a == b for a, b in mine); q = cond[m, p, field, 'plain', extra]; assert len(mine) == k['moved'] and sum(q[w] for w in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE')) == sum(k[w] for w in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE')) == 3 and q['PASS'] + q['FAIL'] == 3
         had = sign(k['PASS'], k['CENSORED'] + k['UNSCORABLE'], q['PASS']); has = sign(k['PASS'] + won, k['CENSORED'], q['PASS']); assert had == '?' and has in '+−'
-        other.append('%s %d / %d%s against %d / 3 for plain, a `%s` in the place of its `?`' % (p, k['PASS'] + won, k['PASS'] + k['FAIL'] + len(mine), ' (+%d censored)' % k['CENSORED'] if k['CENSORED'] else '', q['PASS'], has))
-    out += [', '.join('`%s` %d/%d' % (c, *S[c]) for c in sorted(hit))] + other
+        other.append('%s %d / %d%s against %d / 3 for plain, a `%s` in the place of its `?`' % (p, k['PASS'] + won, k['PASS'] + k['FAIL'] + len(mine), ' (+%d censored)' % k['CENSORED'] if k['CENSORED'] else '', q['PASS'], has)); third.append('%s a `%s`' % (p, sign(k['PASS'] + won, k['CENSORED'] + len(mine) - won, q['PASS'])))
+    out += [', '.join('`%s` %d/%d' % (c, *S[c]) for c in sorted(hit))] + other + [' and '.join(third)]
     return say_fault() + out + ['the file would count %d cells as CENSORED and not %d, and %d as UNSCORABLE and not %d' % (n['CENSORED'] - len(hit), n['CENSORED'], n['UNSCORABLE'] + len(hit), n['UNSCORABLE'])]
 
 
@@ -308,7 +308,7 @@ PIN = {
     V + 'RESULT-gemini-level6-2026-09-17.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '0f21164d0af8'),
     V + 'RESULT-gemini-level8-chainD-2026-09-24.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7b8a1d75d120'),
     V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f16b28a9cca5'),
-    V + 'RESULT-correctness-tables-v3-2026-10-01.md': ('## NOTE 2 (2026-12-23, bench)', '75bac54180fd'),
+    V + 'RESULT-correctness-tables-v3-2026-10-01.md': ('## NOTE 2 (2026-12-23, bench)', 'a1d2c615bfba'),
     V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': ('## NOTE (2026-12-23, bench)', '2b27b67656b0'),
     V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', 'cf6701771638'),
     V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': ('## NOTE (2026-12-23, bench)', '16ae0da7461f'),
