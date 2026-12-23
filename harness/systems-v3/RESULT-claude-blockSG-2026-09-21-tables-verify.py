@@ -1,4 +1,5 @@
-"""Every table of RESULT-claude-blockSG-2026-09-21.md, line for line, from the tracked tables that it names: blockSG-cells.tsv in
+"""The tables of RESULT-claude-blockSG-2026-09-21.md, line for line: derived from the tracked tables that it names, or held to its published text
+(each run prints those lines' count and the reason). The tables: blockSG-cells.tsv in
 evidence/claude-lane-blocks-2026-09-21/ (29 rows), and for ADDENDUM A's one cell the receipts in addendumA-clbglp01-2026-09-29/ beside it;
 blockO-cells.tsv for the one ratio of block O that it quotes.
 See result_blocks.py for what this sees and what it does not.
@@ -26,9 +27,11 @@ def late(D):
     served = {c: read(f) for c, f in (('clbglp01', 'served-clbglp01.out'), ('clbglp02', 'served-clbglp02-control.out'))}; sha = {re.search(r'sha256/16=(\w+)', s).group(1) for s in served.values()}; assert len(sha) == 1
     who = dict(re.findall(r'^  served (head|sidechain) +(\S+=\d+)$', served['clbglp01'], re.M)); (m,), s = table(A + 'post-end-1-clbglp01.tsv'), score['clbglp01']; assert m['kind'] == 'LANDED'
     twin, c = next(r for r in R if r['cell'] == 'clbglp02'), score['clbglp02']; assert (twin['suite'], twin['tests']) == (c['suite'], c['tests'])
-    D.derived('ADDENDUM A', ['clbglp01 %s / %s %s %s %s %s %s %s %s %s' % (who['head'], who['sidechain'], re.match(r'served_models: (\w+)', served['clbglp01']).group(1), s['suite'], s['tests'], m['final_T'], m['final_COST'], m['cap_unit'], m['cap'], 'yes' if float(m['final_COST']) >= float(m['cap']) else 'no'),
-        "control clbglp02: the re-derived receipt equals the harvest's receipt line for line, except the root table's PATH (its sha",
-        "%s is identical); its re-score reproduces the table's %s %s." % (sha.pop(), c['suite'], c['tests'])], 'cell served (head / sidechain) verdict suite tests final_T final_COST cap_unit cap capped')
+    assert set(re.findall(r'^  served (?:head|sidechain) +(\S+)=\d+$', served['clbglp02'], re.M)) == {twin['model_served']}
+    D.derived('ADDENDUM A', ['clbglp01 %s / %s %s %s %s %s %s %s %s %s' % (who['head'], who['sidechain'], re.match(r'served_models: (\w+)', served['clbglp01']).group(1), s['suite'], s['tests'], m['final_T'], m['final_COST'], m['cap_unit'], m['cap'], 'yes' if float(m['final_COST']) >= float(m['cap']) else 'no')], 'cell served (head / sidechain) verdict suite tests final_T final_COST cap_unit cap capped')
+    own = "%s is identical); its re-score reproduces the table's %s %s." % (sha.pop(), c['suite'], c['tests'])
+    if own not in [x[2] for x in D.under('ADDENDUM A')]: D.fails.append('ADDENDUM A: the sha and the score of the control are not those of its tracked receipts: %s' % own)
+    D.quoted('ADDENDUM A', 2, "the harvest's own receipt of the control is not in this repository; the sha, the score and the served model are compared with what is", 'a46b026698c8', "equals the harvest's receipt|is identical")
     reps = [r for r in R if (r['problem'], r['arm']) == (s['problem'], s['arm'])]; assert {(r['suite'], r['tests']) for r in reps} == {(s['suite'], s['tests'])}
     D.phrase('now stands at n = %d of record:** `clbglp01` · %s, all %s %s.' % (len(reps) + 1, ' · '.join('`%s`' % r['cell'] for r in reps), s['suite'], s['tests']))
 
