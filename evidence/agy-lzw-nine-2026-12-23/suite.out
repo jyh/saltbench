@@ -1,0 +1,11 @@
+suite run_tests.sh sha256 7c6d2cea4289 driver_lib.rs 3457d24e1f72 driver_main.rs caab8b57332c
+av01lzw solution 067e9606b36e rc 0 TESTS 8/8
+av02lzw solution 28b7f910dc1e rc 3 TESTS 0/0 1 error: could not compile `lzw` (lib) due to 1 previous error; 1 warning emitted; 1 error: literal out of range for `u16`;
+av03lzw solution 03bf1f47f934 rc 0 TESTS 8/8
+av04lzw solution 1bb1544ba39e rc 0 TESTS 8/8
+av05lzw solution 0442dae48f8d rc 0 TESTS 8/8
+av06lzw solution 93c5ecca6bbe rc 0 TESTS 8/8
+av07lzw solution e98c3c79ed96 rc 0 TESTS 8/8
+av08lzw solution 290b147ee03b rc 0 TESTS 8/8
+av09lzw solution ca7f85932377 rc 0 TESTS 8/8
+stub solution 47a0a6de4ab5 rc 1 TESTS 0/8
