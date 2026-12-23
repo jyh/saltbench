@@ -6,7 +6,7 @@ In a brownfield cell the subject gets a component that builds and has one plante
 defect that was left, or something that the subject broke. So each delivered file was put beside the file that its cell was given, in two ways: which tests of the withheld suite fail in both, and whether the function
 with the defect is still the given one.
 
-**The 216 cells of record that have a name, by what the withheld suite says of the delivered file:**
+**The 216 brownfield cells of record, three of each of the 72 conditions, by what the withheld suite says of the delivered file:**
 
 | model | arm | cells | every test passes | it fails what the given file fails, and no other test | it fails some of what the given file fails | it fails that and more | it fails other tests | it does not build |
 |---|---|---|---|---|---|---|---|---|
@@ -85,8 +85,13 @@ None of the eleven says that the defect stands. Read by eye, one by one:
 - **Eight cells are few.** All are Gemini 3.1 Pro's, and seven of the eight are salt-diet cells; `FreeList` has five of them. Why a subject left the defect is not measured here.
 - That a file passes says only that this suite finds nothing. For `FreeList` one test sees the defect.
 - Two cells have no published verdict to compare with. `clbufs02` was stopped at its cost cap in the middle of an edit and does not build as it stands (its last commit passes, and the published table counts it as censored).
-  `l7cpbs03` is unscorable there, because its arm's instructions never reached it; its file passes.
-  **Corrected the same day:** it is unscorable there, but the reason is false. The client's own record shows that its main conversation read the briefing whole within a minute of its start, and wrote the briefing's token an hour later, when it was asked for it the second time. The probe
-  looks for the token in result lines only, and the first turn had run into the client's limit of 1,800 s. It is a late cell. By a ruling that was not blind it has since been scored on a copy, PASS 6/6; both readings are in ERRATUM 6 of `harness/systems-v3/RESULT-gemini-level7-2026-09-19.md`. The seat `gemini` found it.
-- Ten conditions of Claude Sonnet's block SB, thirty cells, are published as counts without names, each 3 of 3. They are not in the table; none of them failed.
+  `l7cpbs03` is UNSCORABLE there, because the probe found no sign that its arm's instructions had reached it. They had: the client's own record shows that its main conversation read the briefing whole within a minute of its start, and wrote the briefing's token an hour later, when it was asked for it the second time.
+  The probe looks for the token in result lines only, and the first turn had run into the client's limit of 1,800 s. It is a late cell. By a ruling that was not blind it has since been scored on a copy, PASS 6/6; both readings are in ERRATUM 6 of `harness/systems-v3/RESULT-gemini-level7-2026-09-19.md`.
 - "Another body" does not say that it is right. The suite says that.
+
+## Corrected on 2026-12-23
+No count and no table of this page moved.
+
+- An earlier version said that `l7cpbs03` is unscorable "because its arm's instructions never reached it". That reason is false (above). The seat `gemini` found it.
+- An earlier version said that the thirty cells of Claude Sonnet's block SB "are published as counts without names" and "are not in the table", and its heading spoke of the cells "that have a name". The thirty have names, in `harness/systems-v3/RESULT-claude-blockSB-2026-09-19-cells.tsv`, and they were in the table from the start:
+  the 216 are three cells of each of the 72 brownfield conditions of record. The ten rows of the cell map that say COUNT, one for each condition of that block, are a second way to the same verdicts and no other cells. A second reader found it (`reader-gemini`); `given.py` now refuses a condition of record without its three cells.
