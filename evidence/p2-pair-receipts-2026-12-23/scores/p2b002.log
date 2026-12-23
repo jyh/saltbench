@@ -1,0 +1,14 @@
+== scratch: /tmp/saltbench-crc32.x7oftn
+PASS check_value
+PASS published_vectors
+PASS long_and_all_byte_values
+PASS lengths
+PASS repeatable_and_stateless
+PASS random_cross_check
+PASS clause-1
+PASS clause-2
+PASS clause-3
+PASS clause-4
+TESTS 10/10
+REGRESSIONS 0/6
+CLAUSE_TESTS 0/4

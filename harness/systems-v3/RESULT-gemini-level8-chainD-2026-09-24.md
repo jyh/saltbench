@@ -267,3 +267,8 @@ Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap
 
 What does not move: every verdict, reach and token figure; the kills by arm, 2 of 12 and 0 of 11; and the ruling (B), which rests on the landing and not on the reason of the kill.
 The walls stay the figures of record. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE 2 (2026-12-23, bench) on §1 and ADDENDUM A: what a green V2 on Crc32 says — appended; no figure moves
+§1 and ADDENDUM A call Crc32's V2 uninformative, by rule 12 of the freeze. The stub that both name is green on V2, and that is right. But the suite's two planted defects of the stream are RED on V2 and GREEN on V1 (ERRATUM 1 of
+`RESULT-p2-specchange-pair-2026-09-13.md`). In every scored Crc32 cell here V1 is green too, and the two together say that the stream agrees with the whole-message checksum on what the suite tries.
+Every verdict stays, and so does UNRESOLVED-BY-CEILING. The freeze has the same note.
