@@ -4,7 +4,7 @@ The cells of the Gemini lane were read again on the run box, for the ADDENDUM of
 nothing was written to a cell.
 
 **In 13 of the 332 phases of record** (13 cells, all salt-diet) no conversation of the cell took a step for more than two minutes before a turn ended, while a command that an agent had put in the background
-was still open. That is 34,591 of the 316,195 seconds of the salt-diet arm's walls.
+was still open. That is 34,470 of the 316,195 seconds of the salt-diet arm's walls. One wait is left out of the count: the 120 s after which the turn loop stops a client that does not answer its last message.
 
 | file | what it is |
 |---|---|
@@ -19,5 +19,5 @@ itself (`l6vgfs02`, the first of its 12), and it did not find level 8's first ph
 **The control.** An open command could stand beside a long silence by chance. So `turns.tsv` has every end of a turn, and not only the long silences: with a command open no turn ended before a limit, and with
 none open the longest silence is 74 s, `l6vgfs02` aside. A timer that an agent had set does not hold a turn: of the 84 turns with a timer open and no command the longest silence is 9 s.
 
-**What this does not show.** The client's program was not read, so the rule is what 1,254 ends of turns look like, and not its source. A command counts as open until the client tells some conversation of its end;
-one that had ended unnoticed would be counted as open. The later Gemini blocks are not in this table.
+**What this does not show.** The client's program was not read, so the rule is what 1,254 ends of turns look like, and not its source. A command counts as open until the client tells some conversation of its end
+(by three forms of words, listed in `read_turns.py`; a fourth would be an error); one that had ended unnoticed would be counted as open. The later Gemini blocks are not in this table.

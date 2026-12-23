@@ -1165,7 +1165,8 @@ Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap
 stopped and such a command has not, the client waits, up to its own limit of 1,800 s for one turn, and the wall counts the wait.
 
 **In 13 of the 332 phases of record** (13 cells, all salt-diet) such a silence lasted more than two minutes. Together that is
-34,591 of the 316,195 seconds of the salt-diet arm's Gemini walls. Tokens, dollars and verdicts are not touched.
+34,470 of the 316,195 seconds of the salt-diet arm's Gemini walls. Tokens, dollars and verdicts are not touched. The last turn of 7 cells was
+stopped by the turn loop 120 s after its last message, with a command open: that wait is the loop's own, and is not counted.
 
 - **That the open command is the reason:** all 43 turns that ended with such a command open ended at a limit: 34 at the client's 1,800 s,
   9 when the turn loop stopped the client. Of the other 1,211 the longest silence is 74 s. It is 43 of 697 turns in the salt-diet arm and
@@ -1183,7 +1184,8 @@ Without that time 6 medians move, all of Pro and all salt-diet:
 
 After it every ratio stays above 1, and the median of Pro's greenfield ratios is 7.64 with the statement, 5.72 for a spec-change and
 6.60 bare, and not 8.07 with the statement, 6.91 for a spec-change and 6.60 bare. If the time is taken out only where a search or a
-`tail -f` was open, 5 of the 6 move by the same amount, and FreeList's spec-change median does not.
+`tail -f` was open, 5 of the 6 move by the same amount, and FreeList's spec-change median does not. Crc32 brownfield moves through `l7cpbs03`
+alone, which level 7 does not score.
 
 **How to read it.** The walls above stay the figures of record: they are the registered measure, and the wait is part of what the
 treatment cost as it ran with this client. They overstate the time in which the agents worked, and only in the salt-diet arm.
@@ -1192,8 +1194,9 @@ treatment cost as it ran with this client. They overstate the time in which the 
 - The 10 cells whose last turn ended so are 10 of the 11 whose token meter this file flags; the other is `l6vbls01`.
 - `l6vgfs02`, void in level 6, stands in W1 with its 21,723.8 s. No command was open there: 12 of its 13 turns were silent to the limit
   because the model did not answer. The median of its condition would be 994.7 s without that cell and not 1,155.6 s.
-- Two other results print medians of these walls. For the same reason level 7's section 7 has 966.2 s for the salt-diet arm, and would
-  have 922.6 s; chain D of level 8 has 3,781 s in its section 2 for the first phase of Crc32 on Pro, and would have 833 s.
+- Three other results print medians of these walls. For the same reason level 6's section 2 has 882.5 s for the salt-diet arm, and would have
+  882.5 s, or 852.9 s with the silent turns of `l6vgfs02` out as well; level 7's section 7 has 966.2 s for the salt-diet arm, and would have
+  922.6 s; chain D of level 8 has 3,781 s in its section 2 for the first phase of Crc32 on Pro, and would have 941 s.
 
 **Limits.** Silences of up to two minutes stay in. The clock is the client's own record, to the second. Nobody judged whether a search or a
 `tail -f` was still wanted. The Claude lane is not measured by it. Source: `evidence/agy-held-turns-2026-12-23/` (README: method, control).
@@ -1270,7 +1273,7 @@ treatment cost as it ran with this client. They overstate the time in which the 
   ADDED | gemini-3.1-pro-high | FreeList | 592 s | 3,894 s |
 
 ## Per-cell figures and their sources (every table number derives from these rows)
-  ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 1902.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 2023.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
   ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 1409.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
   ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 3893.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
   ADDED | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 10097.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s |

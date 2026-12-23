@@ -11,7 +11,10 @@ import datetime as D
 from concurrent.futures import ProcessPoolExecutor
 H = os.path.expanduser('~'); z = lambda s: D.datetime.fromisoformat(re.sub(r'(\.\d{1,6})\d*', r'\1', s).replace('Z', '+00:00')).timestamp()
 STARTED = re.compile(r'background task with task id: (\S+)\s+Task Description: (.*?)\s*Task logs are', re.S); TASK = r'([0-9a-f-]{36}/task-\d+)'
-ENDED = [re.compile(p) for p in (r'Task id "([^"]+)"', r'(?:[Kk]illed|[Tt]erminated|[Cc]ancell?ed|[Ss]topped) [^\n]{0,40}?' + TASK, TASK + r'[^\n]{0,60}(?:killed|terminated|cancell?ed|stopped)')]
+# how the client says that a command has ended. In the 332 phases of record: 616 times `Task id "..." finished with result:`, 26 times `... was canceled with result:`, and 200 times `Task: ...`, `Status: DONE`
+# to an agent that asked (63 times `RUNNING`, which is no end). Another word of the client about a task is an error here, and is not passed over
+ENDED = [re.compile(p) for p in (r'Task id \\?"([^"\\]+)\\?" (?:finished|was cancell?ed) with result', r'Task: ' + TASK + r'\s+Status: (?!RUNNING\b)\w+')]
+OTHER = re.compile(r'Task id "[^"]+"(?! (?:finished|was cancell?ed) with result)[^\n]{0,60}')
 
 
 def turns(cell, root, phase):
@@ -28,8 +31,8 @@ def turns(cell, root, phase):
             if (r.get('source'), r.get('type')) == ('USER_EXPLICIT', 'USER_INPUT'):
                 if p[len(brain):].split('/')[0] in parent: sent.append(t)
                 continue
-            m = STARTED.search(text)
-            if m: begun[m[1]] = (t, ' '.join(m[2].split()))
+            if r.get('source') == 'SYSTEM' and (m := OTHER.search(text)): raise ValueError('a word about a task that is not known here: ' + m[0])
+            for m in STARTED.finditer(text): begun[m[1]] = (t, ' '.join(m[2].split()))
             for i in {i for e in ENDED for i in e.findall(text)}: told[i] = min(t, told.get(i, t))
     sent.sort()
     if not sent: raise ValueError('no message of the turn loop')
