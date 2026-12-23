@@ -96,7 +96,15 @@ def check(path):
         'the quota at a cap of 40, printed %.2fx %s' % (paired / QPT, at(paired)), 'the quota at a cap of %s, printed %.2fx %s' % (L['max_turns'], quota, at(ratio)), 'cache reads in the tokens that the constant was read from sonnet %.2f%%, opus %.2f%%' % (share(side('sonnet')), share(side('opus')))],
         'at the cut, or at the end characters written: proof, helpers the referee'); assert paired / span[0] < dt_quote.G1_MULT < ratio / span[0]
     D.phrase('is an incomplete proof, and reports %s.' % R[PAIR[PROBE[0]]]['verified']); D.phrase('Two complete proofs of one task say %s and %s, with %s and %s helpers' % (R[first]['verified'], L['verified'], R[first]['helper_lemmas'], L['helper_lemmas'])); D.phrase('for the first time at call %s, so at call %s it' % (L['first_edit_call'], R[SHORT]['max_turns']))
-    D.phrase('**%.2f× is %.2f×.**' % (rounded, ratio)); D.phrase('a rounded %.2f million gives' % (EACH / 1e6)); D.phrase('(%d points for Sonnet, %d for Opus' % (S, O)); return D
+    D.phrase('**%.2f× is %.2f×.**' % (rounded, ratio)); D.phrase('a rounded %.2f million gives' % (EACH / 1e6)); D.phrase('(%d points for Sonnet, %d for Opus' % (S, O))
+    # ERRATUM 2: the one unfinished proof with a line above zero, function by function
+    Y = '## ⚠️ ERRATUM 2'; e = PAIR[PROBE[0]]; T = table(os.path.join(E, 'functions-%s.tsv' % e)); of = lambda k: [f for f in T if f['kind'] == k]; add = lambda fs: '%d verified, %d errors' % tuple(sum(int(f[k]) for f in fs) for k in ('verified', 'errors'))
+    (mine,), (whole,), helpers = of('own'), of('whole'), of('helper'); (bad,), good = ([f for f in helpers if (f['errors'] != '0') == x] for x in (True, False)); line_of = [q for q in R if R[q]['task_id'].startswith('AC__') and R[q]['verified'] != '-']
+    assert [q for q in read if R[q]['errors'] != '0'] == [e] and R[e]['task_id'].endswith('__' + mine['function']) and len(helpers) == num(e, 'helper_lemmas') and add([whole]) == ref(e) == add([mine, *helpers]) and bad['function'] in mine['calls'].split() and all(int(f['body_chars']) for f in (mine, *good))
+    assert all(num(q, 'verified') + num(q, 'errors') == num(q, 'helper_lemmas') + 1 for q in line_of) and set(own) < set(line_of); D.heading('what the %s of `%s` counted' % (R[e]['verified'], e))
+    D.derived(Y, ["the task's own lemma " + add([mine]), "the helper with the inductive step %s its body has %s characters; the task's own lemma calls it" % (add([bad]), bad['body_chars']), 'the %d other helpers %s' % (len(good), add(good)), 'the whole file ' + add([whole]),
+        'verified + errors = the helper lemmas + 1 in each of the %d episodes on the tasks named AC that have a line of the referee' % len(line_of)], "the verifier on that episode's file, each function by itself")
+    D.phrase('`%s` wrote %d helpers and reads %s, so' % (e, len(helpers), R[e]['verified'])); D.phrase('a helper, `%s`, whose body is empty' % bad['function']); return D
 
 
-main(check, os.path.join(ROOT, N + '.md'), '927efa488321')
+main(check, os.path.join(ROOT, N + '.md'), '670647102a52')

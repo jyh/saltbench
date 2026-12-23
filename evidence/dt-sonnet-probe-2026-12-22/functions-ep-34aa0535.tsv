@@ -1,0 +1,15 @@
+# The unfinished proof of the folder that reads above zero, asked again on 2026-12-23 (bench), function by function, with by_function.py on a copy of its agent_task.rs. Its line of the
+# referee is in episodes.tsv. kind: the task's own lemma, or a helper that the agent wrote. body_chars: the body without white space and comments. calls: the helpers that it names.
+# ep-34aa0535.rs, sha256 572b88f93c4fd6387800bf7933118578ef8d5f361179d233f0d0babc555129c2
+# the verifier, sha256 7a7b319b170692d33ef3b9f526112f3a29003a7f60313f6e11f97ef34c9ffb36
+function	kind	body_chars	calls	verified	errors
+lemma_always_each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs	own	3055	lemma_each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs_inductive	1	0
+lemma_each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs_inductive	helper	0	-	0	1
+lemma_controller_action_choice	helper	148	-	1	0
+lemma_pod_monkey_action_choice	helper	128	-	1	0
+lemma_builtin_controllers_action_choice	helper	146	-	1	0
+lemma_external_action_choice	helper	130	-	1	0
+lemma_api_server_action_choice	helper	143	-	1	0
+lemma_non_api_server_step_frame	helper	2711	lemma_controller_action_choice lemma_pod_monkey_action_choice lemma_builtin_controllers_action_choice lemma_external_action_choice	1	0
+lemma_ongoing_reconciles_frame	helper	175	-	1	0
+the whole file	whole	-	-	8	1
