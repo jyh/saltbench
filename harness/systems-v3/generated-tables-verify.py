@@ -6,7 +6,8 @@ moves a line of the output.
 
 What was appended later is no part of that output. A code block there has to be, but for blank lines at its ends, the one tracked file that this RESULT has for that
 addendum, and the line above it has to name that file; that those files come out of their own programs is what --recuts asks:
-evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py. Any other line of a table or a code
+evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py; the third of the cost tables, evidence/agy-held-turns-2026-12-23/recut.py --check, has
+a row of its own in the list of checkers. Any other line of a table or a code
 block is an error, above the output or after it, and the lines above the output are pinned as published. See result_blocks.py for the count of figures.
 
 WHAT IT DOES NOT SEE: the prose of the addenda (the number of its figures is printed), their headings (not counted), and an error in the program or in its inputs: the same program
@@ -24,9 +25,11 @@ PROGRAM = {'RESULT-descriptive-tables-v2-2026-09-27.md': ['tables_v2.py', '--map
            'RESULT-ZF-gemini4-argon-2026-10-25.md': ['zf_result.py', '--print']}
 RECUT = [os.path.join(EV, 'o37-agy-web-served-2026-11-20', 'recut'), os.path.join(EV, 'o37-agy-other-record-recut-2026-11-25')]
 V2, O57, COST, RIGHT, ZF = PROGRAM
+HELD = os.path.join(EV, 'agy-held-turns-2026-12-23')      # its recut.py --check has a row of its own in the list of checkers
 # the files of the code blocks after the output, in the order of the addenda, as the line above each block names them; the Gemini 4 set has the first only
 BLOCKS = {name: [(RECUT[0], 'recut/%s-moved.txt' % s), (RECUT[1], '%s-moved-vs-ruled.txt' % s)][:1 if name == ZF else 2]
           for name, s in ((V2, 'descriptive-v2'), (O57, 'descriptive-v2-O57'), (COST, 'cost-v3'), (RIGHT, 'correctness-v3'), (ZF, 'ZF'))}
+BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt'))
 ABOVE = {O57: '804483437fd3', ZF: '1b1e484eb26b'}      # what stands above the output, by its sha256, 12 characters: in the others nothing does
 O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
 AT_HEAD = re.compile(r'(?<=at repo head `)\w{12}(?=`)')
