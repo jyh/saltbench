@@ -475,7 +475,7 @@ def alone_public_by_the_callers_word(r):
     for tip, want in ((s, 0), (r.A, 1), (None, 1)):
         if tip == r.A:
             r.publish("HEAD:main")
-        with open(f, "w", encoding="utf-8") as fh:
+        with open(f, "w", encoding="utf-8", newline="") as fh:
             fh.write(f"^{tip}\n" if tip else "")
         got = scan_alone(r, r.A + "..HEAD", "--public", f)[0]; wrong += [] if got == want else [f"exit {got}, not {want}, where origin has {'the commit' if tip == s else 'its parent' if tip else 'nothing'}"]
     return Alone(wrong + ([] if scan_alone(r, r.A + "..HEAD", "--public", f + ".gone")[0] == 2 else ["a file that is not there is not exit 2"]))
@@ -643,7 +643,7 @@ def scan_alone(r, rng, *more):
 
 def alone_tree_without_a_word(r):
     """This program, asked for another checkout and not told which: a refusal, and no traceback."""
-    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--tree"], capture_output=True, text=True)
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--tree"], capture_output=True, text=True, encoding="utf-8")
     return Alone([] if p.returncode == 2 and "Traceback" not in p.stderr else [f"exit {p.returncode}, not 2, or a traceback"])
 
 
