@@ -111,3 +111,9 @@ fence). The launch-time one needed its RED arm moved before it tested the guard 
 unrelated precondition twenty checks earlier.
 ⇒ 🔑 ***A RECEIPT THAT SHIPS ITS OWN ANSWER IN THE QUESTION IS THIS CAMPAIGN'S OLDEST DEFECT — AN ARM
 BUILT FROM THE ANSWER IT CHECKS — WEARING THE CLOTHES OF THE INSTRUMENT BUILT TO CATCH IT.***
+
+## ADDENDUM 3 — THE NINE CELLS OF §1 HAD THEIR BRIEFING; THE RULE STANDS
+**paper · 2026-12-23 · appended; nothing registered moves**
+
+§1 calls the nine Antigravity cells of 2026-09-10 a no-briefing arm, and §5 a "no-shell, no-build, no-briefing" floor. The first two words of §5 hold and the third does not. The launcher had sent the whole of `CLAUDE.md` as the first turn, and all nine subjects gave back the token of that turn (`RESULT-agy-lzw-scored-2026-09-10.md`, ERRATUM 3).
+What §1 measured of the client is right: it does not load `CLAUDE.md` by itself. So the nine are not an example of an arm that never arrived. The rule of §2 does not need them: where a client is to load the arm file by itself, each cell has to show that it did.

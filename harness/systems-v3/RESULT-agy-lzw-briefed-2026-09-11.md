@@ -18,6 +18,7 @@ before the suite.
 its briefing PROVEN to have reached it in every one.**
 
 ## §2 · WHY THIS IS NOT THE PUBLISHED NINE AGAIN
+*(2026-12-23: the earlier nine did have their briefing. See the note at the foot.)*
 The 2026-09-07 wave scored 8/9 and its own `ctl/plumbing-only` said it was **NO-SHELL, NO-BUILD,
 NO-BRIEFING** (see that result's ERRATUM 1 and 2). Every one of those conditions is now removed:
 ```
@@ -139,3 +140,8 @@ usage query. **Every one of those readings was true.**
 📌 **Burstiness, not budget, is what earns a 429.** Firing a wave's first cell ALONE before widening
 removes the simultaneous first-contact that produces them — added here for a credential-refresh race
 and it appears to help this too.
+
+## NOTE (2026-12-23, paper) on the second line and on §2: the earlier nine had their briefing — appended; no figure of this wave moves
+§2 says that the earlier nine had their briefing "present, never read". They had it: the launcher sent the whole of `CLAUDE.md` as the first turn, and all nine gave back the token of that turn (`RESULT-agy-lzw-scored-2026-09-10.md`, ERRATUM 3).
+So this wave restored two conditions, the shell and the build. What is new in its briefing is that the client loads the file by itself, under the name `AGENTS.md`.
+Two smaller things in §2: the earlier nine ran on 2026-09-10 (UTC), not on 2026-09-07, and none of their 91 shell calls ran, where §2 counts the 40 that ended with exit 65.
