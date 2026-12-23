@@ -94,7 +94,11 @@ def fits(cls, expect):
 
 
 def make_record(rows, hdir, verus, lynette, rlimit, seed):
-    """What the kit writes. The toolchain is measured at the files that it ran, never copied from HASHES.txt."""
+    """What the kit writes. The toolchain is measured at the files that it ran, never copied from HASHES.txt. A ValueError when the arms that ran
+    are not the ones that the tables name: such a record would say that the kit is green, and the kit is not whole."""
+    asked, ran = sorted(required(hdir)), sorted(str(r["name"]) for r in rows)
+    if ran != asked:
+        raise ValueError("no record: %d arms ran, and they are not the ones that the tables name (%d): %s" % (len(ran), len(asked), sorted(set(ran) ^ set(asked))[:6]))
     root = os.path.dirname(os.path.realpath(verus)); n_ok = sum(1 for r in rows if r["ok"] is True)
     tool = {"verus-sha": sha_f(verus), "rust_verify-sha": sha_f(os.path.join(root, "rust_verify")), "z3-sha": sha_f(os.path.join(root, "z3")),
             "vstd-sha": sha_f(os.path.join(root, "libvstd.rlib")), "lynette-sha": sha_f(lynette), "verus-rlimit": str(rlimit), "verus-seed": str(seed)}

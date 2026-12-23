@@ -1,4 +1,4 @@
-"""mutants.py: planted faults in five files, each on its own copy of the harness, each judged by the fast suites (no Verus): the gate's self-test, the launch fence's, s2_owed's.
+"""mutants.py: planted faults in six files, each on its own copy of the harness, each judged by the fast suites (no Verus): the gate's self-test, the launch fence's, s2_owed's.
 It wants the harness copy h/ and retable.py in the folder that MUT_BASE names"""
 import concurrent.futures as cf, os, shutil, subprocess, sys
 B=os.environ['MUT_BASE']; G='s2rust/controls_gate_verus.py'; K='s2rust/selftest_check_verus.py'; E='s2rust/episode_s2rust.sh'; O='s2_owed.py'
@@ -42,6 +42,9 @@ M=[(G,'pins from s2rust/ again','os.path.join(hdir, os.pardir, "HASHES.txt")','o
 (G,'lynette is taken from verus','"lynette-sha": sha_f(lynette)','"lynette-sha": sha_f(verus)'),
 (G,'z3 is not measured','"z3-sha": sha_f(os.path.join(root, "z3"))','"z3-sha": None'),
 (G,'a record is green whatever its rows say','controls_pass=bool(rows) and n_ok == len(rows)','controls_pass=True'),
+(G,'a kit that is not whole makes a record','    if ran != asked:','    if False:'),
+(G,'an arm that ran twice ran once','asked, ran = sorted(required(hdir)), sorted(str(r["name"]) for r in rows)','asked, ran = sorted(required(hdir)), sorted({str(r["name"]) for r in rows})'),
+(G,'the command: a limit of no hour is no limit','            age = float(a.split("=", 1)[1])','            age = float(a.split("=", 1)[1]) or None'),
 (K,'the old record stays','        os.unlink(record)\n','        pass\n'),
 (K,'an unknown option is passed over',' or not set(opts) <= {"task", "record"}',''),
 (K,'an empty value will do',' or not all(opts.values())',''),
@@ -56,6 +59,10 @@ M=[(G,'pins from s2rust/ again','os.path.join(hdir, os.pardir, "HASHES.txt")','o
 ('s2lean/episode_s2.sh','S2-Lean, the fence receipt: it asks and goes on','refuse "no receipt of the agent fence','echo "no receipt of the agent fence'),
 (E,'a blind agent: it says so and goes on','refuse "a folder that the agent needs','echo "a folder that the agent needs'),
 ('s2lean/episode_s2.sh','S2-Lean, a blind agent: it says so and goes on','refuse "a folder that the agent needs','echo "a folder that the agent needs'),
+('s2lean/episode_s2.sh','S2-Lean, any word is a stub','{ [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; }','[ -n "${CLAUDE_BIN:-}" ]'),
+('s2lean/episode_s2.sh','S2-Lean, a stub need not be named','{ [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; }','[ "$CLAUDE_BIN_STUB" = 1 ]'),
+('episode.sh','S1, any word is a stub','{ [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; }','[ -n "${CLAUDE_BIN:-}" ]'),
+('episode.sh','S1, a stub need not be named','{ [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; }','[ "$CLAUDE_BIN_STUB" = 1 ]'),
 (O,'the last words do not name the record','    if (a.regime, a.place) == ("s2rust", "seat"): print(','    if False: print('),
 (O,'the record goes to the default place','os.path.abspath(a.record or ','os.path.abspath("" or '),
 (O,'the box step is gone','("the controls\' record is this checker\'s", py("s2rust/controls_gate_verus.py", os.path.join(a.bench, "state", "s2rust-controls.json"), os.path.join(H, "s2rust"))), ',''),

@@ -8,6 +8,9 @@ ok   s2lean: no receipt
 ok   s2lean: a receipt of another client
 ok   s2lean: a dry run needs no receipt
 ok   s2lean: ... and is still asked for its folder
+ok   s2lean: a stub needs neither receipt nor record
+ok   s2lean: CLAUDE_BIN_STUB=0 is no stub
+ok   s2lean: a stub run that names no stub
 ok   s2rust: the usual folder, ~/work: let through
 ok   s2rust: a folder in this run's root
 ok   s2rust: a folder in another ~/bench-..
@@ -18,14 +21,14 @@ ok   s2rust: no receipt
 ok   s2rust: a receipt of another client
 ok   s2rust: a dry run needs no receipt
 ok   s2rust: ... and is still asked for its folder
+ok   s2rust: a stub needs neither receipt nor record
+ok   s2rust: CLAUDE_BIN_STUB=0 is no stub
+ok   s2rust: a stub run that names no stub
 ok   s2lean: the shared project inside the fence
 ok   s2rust: the toolchain inside the fence
 ok   s2rust: no record of the checker's controls
 ok   s2rust: a record of another checker
 ok   s2rust: a dry run needs no record
-ok   s2rust: a stub needs neither receipt nor record
-ok   s2rust: CLAUDE_BIN_STUB=0 is no stub
-ok   s2rust: a stub run that names no stub
 ok   a plain entry, the folder itself
 ok   a plain entry, below it
 ok   a plain entry, a longer name
@@ -43,4 +46,7 @@ ok   a relative entry
 ok   a fence that denies nothing
 ok   a receipt in place, and the self-test fails: none is left
 ok   a receipt of another build of the system
-selftest_launch_fence: 45 arms, 0 failed
+ok   s1: a stub that is named goes on
+ok   s1: CLAUDE_BIN_STUB=0 is no stub
+ok   s1: a stub run that names no stub
+selftest_launch_fence: 51 arms, 0 failed

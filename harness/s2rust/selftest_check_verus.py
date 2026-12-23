@@ -271,13 +271,15 @@ case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s"
     if sorted(names) != sorted(G.required(HERE)):
         print("FAIL the arms that ran are not the ones that the tables name: %s" % sorted(set(names) ^ set(G.required(HERE)))); bad += 1
     if record:
-        if sorted(names) != sorted(G.required(HERE)):
-            print("FAIL no record: it would say that the kit is green, and the kit is not whole"); return 1
         limits = [k for k in ran if None not in k]      # as the checker reports them: an arm that is refused before Verus runs has none
         if len(limits) != 1 or before != {f: G.sha_f(os.path.join(HERE, f)) for f in G.checker_files(HERE)}:
             print("FAIL no record: the arms ran under %d pairs of rlimit and seed, or a file of the checker changed while they ran" % len(limits)); return 1
+        try:
+            rec = G.make_record(ROWS, HERE, verus, lynette, *limits[0])
+        except ValueError as e:
+            print("FAIL %s" % e); return 1
         with open(record + ".part", "w", encoding="utf-8") as f:
-            json.dump(G.make_record(ROWS, HERE, verus, lynette, *limits[0]), f, indent=1); f.write("\n")
+            json.dump(rec, f, indent=1); f.write("\n")
         os.replace(record + ".part", record); print("RECORD %s: controls_pass %s" % (record, not bad))
     return 1 if bad else 0
 
