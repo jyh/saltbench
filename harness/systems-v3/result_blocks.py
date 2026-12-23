@@ -20,8 +20,9 @@ comparison goes the other way: the lines of the document are the population, and
                                       published file is green; each derived figure, each figure of a heading and each of a phrase changed alone, each
                                       line of a block changed, taken out or doubled, and a line too many of every kind are red without the layout; each
                                       line moved into the next block, or exchanged with a line of it, is red with it.
-                                      `prose` pins the text outside the blocks, headings too, and where the blocks stand in it, for a published file is only appended to. It says that the text
-                                      is the one that was published, and not that it is right; an addendum changes it, and the change shows the new pin.
+                                      `prose` pins the whole file, byte for byte, for a published file is only appended to: what a derived line or a
+                                      phrase does not hold is held by it, words, marks and places alike. It says that the file is the one that was
+                                      published, and not that it is right; an addendum changes it, and the RED line shows the new pin.
 
 WHAT IT DOES NOT SEE: whether a figure or a word of the prose that no `phrase` names was right on the day it was pinned (the number of the figures is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
 `rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), and a number written as a word, unless a piece has it; a figure that is
@@ -87,7 +88,6 @@ def keyed(rows, *cols):
 
 
 QUOTE = re.compile(r' {0,3}> ?')
-BLOCK = '\x01'      # stands in no text
 FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
 # a table that does not begin with a pipe; a line of HTML, for what stands behind it is read by other rules; a code block that begins in the line of a list's mark, with a fence, with
 # five spaces or more, or in a quotation there. A fence that does not begin its line is refused too, for the block may end with a list's item. Each is an error, and no published file has one
@@ -114,12 +114,13 @@ def alone(text):
 
 class Doc:
     def __init__(self, path):
-        self.text = open(path, encoding='utf-8').read()
+        with open(path, 'rb') as f:
+            self.raw = f.read()
+        self.text = self.raw.decode('utf-8').replace('\r\n', '\n')
         self.flat = norm(re.sub(r'\n>? ?', '\n', self.text))
         self.lines = []                # [line number, heading, text, how it was seen]
         self.heads = []                # [line number, text, what no piece has taken yet, how it was seen, how many of its figures are derived]
         self.fails, self.notes, self.said = [], [], []
-        self.outside = []              # the lines outside the blocks, headings and prose, in their order, and BLOCK where a block stands between them
         self.block, self.call, self.calls = {}, {}, 0      # by line number: the block that it stands in, and the call that took it
         head, fence, deep, b, last, self.prose, text = '(top)', '', 0, 0, 0, 0, 0      # `text`: the last line that was prose
         for n, whole in enumerate(self.text.split('\n'), 1):
@@ -130,19 +131,17 @@ class Doc:
             if fence and m and m[1].startswith(fence) and not m[2].strip():
                 fence = ''
             elif not fence and m and not (m[1][0] == '`' and '`' in m[2]):
-                fence, deep, b = m[1], d, b + 1; self.outside.append(BLOCK)
+                fence, deep, b = m[1], d, b + 1
                 if l[0] == ' ':
                     self.fails.append('line %d opens a code block that does not begin its line, which this check does not read: %s' % (n, l))
             elif fence or re.match(r' {0,3}\||    ', l.expandtabs(4)):
-                if not fence and last != n - 1:
-                    b += 1; self.outside.append(BLOCK)
-                last = n
+                b += not fence and last != n - 1; last = n
                 self.lines.append([n, head, norm(l), None]); self.block[n] = b
             elif re.match(r'#{1,4} ', l):
-                head = l; self.outside.append(norm(l))
+                head = l
                 self.heads.append([n, norm(l), unnamed(norm(l)), None, 0])
             else:
-                self.prose += len(figs(l)); self.outside.append(norm(l))
+                self.prose += len(figs(l))
                 if HEAD.match(l) or UNDER.match(l) and text == n - 1:
                     self.fails.append('line %d is of a heading in a form that this check does not read: %s' % (n, l))
                 text = n if l.strip() else text
@@ -202,8 +201,8 @@ class Doc:
             self.fails.append('the prose says it %d times, not %d: %s' % (n, times, norm(text)))
 
     def told(self):
-        """the pin of the text outside the blocks, and of the places where the blocks stand in it; a line break is a space"""
-        return pin_of([norm(' '.join(self.outside))])
+        """the pin of the whole file, byte for byte"""
+        return hashlib.sha256(self.raw).hexdigest()[:12]
 
     def end(self, layout=None, prose=None):
         for n, h, l, how in self.lines:
@@ -217,12 +216,12 @@ class Doc:
         if layout is not None and layout != is_:
             self.fails.append('a line stands in another block or in another place than in the published file: the layout is %s, not %s' % (is_, layout))
         if prose is not None and prose != self.told():
-            self.fails.append('the text outside the blocks is not the published one: its pin is %s, not %s' % (self.told(), prose))
+            self.fails.append('the file is not the published one, byte for byte: its pin is %s, not %s' % (self.told(), prose))
         fig = lambda how: sum(len(figs(l)) for _, _, l, h in self.lines if h == how); many = lambda how: sum(x[3] == how for x in self.lines)
         print('derived: %d lines, %d figures; the words of the tables: %d lines' % (many('derived'), fig('derived'), many('words')))
         for where, why, k, n in self.notes:
             print('NOT derived, %s: %d figures in %d lines, pinned as published: %s' % (where, k, n, why))
-        print('prose: %d sentences derived; the prose has %d figures, and only the pin of the whole text holds the others' % (len(self.said), self.prose))
+        print('prose: %d sentences derived; the prose has %d figures, and only the pin of the whole file holds the others' % (len(self.said), self.prose))
         for f in self.fails:
             print('RED  ' + f)
         print('FAILS: %s' % (len(self.fails) or 'NONE'))
@@ -383,24 +382,12 @@ def main(check, default, layout, prose):
         for x, rest in ((['> ```', 'plain 999,999', '> ```'], text[inside - 1:]), (['> ' + text[inside - 1]], text[inside:])) if inside else ():
             if not red(text[:inside - 1] + x + rest):
                 missed.append('in a code block: %s' % x)
-        def told(lines):
-            with open(copy, 'w', encoding='utf-8') as f:
-                f.write('\n'.join(lines))
-            return Doc(copy).told()
-        words = 0; free = [k for k, l in enumerate(text, 1) if k not in first.block and re.search(r'\w', l) and not FENCE.match(unquoted(l)[0])]
-        for k in free:      # each line outside the blocks: its last word made another, and the line taken out
-            for what, new in (('with a word changed', [re.sub(r'\w+(?=\W*$)', lambda m: m.group() + 'x', text[k - 1], count=1)]), ('taken out', [])):
-                words += 1
-                if told(text[:k - 1] + new + text[k:]) == prose:
-                    missed.append('line %d, outside the blocks, %s' % (k, what))
-        for b in sorted(set(first.block.values())):      # the last line in front of each block, put behind it: "the table above" is another table then
-            at = [k for k, x in first.block.items() if x == b]; k = max((x for x in free if x < at[0]), default=0); e = at[-1] + bool(FENCE.match(unquoted(text[at[-1]])[0]) if at[-1] < len(text) else 0)
-            if k and not any(k < x < at[0] for x in first.block):
-                words += 1
-                if told(text[:k - 1] + text[k:e] + ['', text[k - 1], ''] + text[e:]) == prose:
-                    missed.append('line %d, outside the blocks, put behind the block that follows it' % k)
-        if not free or not red(text[:free[-1] - 1] + [text[free[-1] - 1] + ' not'] + text[free[-1]:], layout, prose):
-            missed.append('a word more in the last line of the prose')
+        fence = [k for k, l in enumerate(text) if FENCE.match(unquoted(l)[0])][:1]; whole = [('a word at its end', text + ['not']), ('a space behind its first line', [text[0] + ' '] + text[1:]), ('an empty line more', text[:1] + [''] + text[1:]),
+            ('the last line as a quotation', [l if k != max(i for i, x in enumerate(text) if x.strip()) else '> ' + l for k, l in enumerate(text)]), ('another end of its lines', [l + '\r' for l in text[:-1]] + text[-1:])]
+        whole += [('a word behind the mark of a code block', text[:k] + [text[k] + 'mermaid'] + text[k + 1:]) for k in fence]
+        for what, lines in whole:      # none of these changes a figure: the pin of the whole file alone sees them
+            if not red(lines, layout, prose):
+                missed.append('the file with ' + what)
         raw = '\n'.join(text)
         for p in first.said:
             for m in re.finditer(r'(?:\s|\n>)+'.join(map(re.escape, p.split(' '))), raw):
@@ -411,6 +398,6 @@ def main(check, default, layout, prose):
         for x in EXTRA + ODD:
             if not red(text + ['', '## one more', ''] + x):
                 missed.append('one more: %s' % x)
-    print('the text outside the blocks: %d changes, each of another pin' % words)
+    print('the whole file: %d changes that move no figure, each red' % len(whole))
     print('self-test: %d derived figures, %d in the headings and %d numbers of %d sentences changed one at a time; each of the %d lines of the blocks changed, taken out and doubled (%d of them words or quoted); %d times a line put into another block; %d lines too many; NOT seen: %s' % (n, titles, said, len(first.said), sum(bool(x[2]) for x in first.lines), named, moved, len(EXTRA) + len(ODD) + 2, missed or 'none'))
     sys.exit(1 if missed or not n else 0)

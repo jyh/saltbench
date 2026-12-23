@@ -80,4 +80,4 @@ def check(path):
     D.heading('72 minutes younger', 'the time between two commits that are in no public tree'); return D
 
 
-main(check, os.path.join(H, N + '.md'), '4b0774f2ad0b', '588740ef1675')
+main(check, os.path.join(H, N + '.md'), '4b0774f2ad0b', 'a3ac8c17db45')
