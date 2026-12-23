@@ -25,6 +25,9 @@ Council 09/02: "DT both arms at Sonnet". Helm gates, as RE-CUT 08:37 on this sea
    it transfers exactly insofar as the class mix matches. MEASURED: S2-Rust/Opus here is 93.20% cache_read;
    S2-Lean/Sonnet was 93.2%. The mixes agree to two decimals, so the weighting is the same and what remains
    is the tiers' per-class price ratio -- a property of the models, not of the substrate.
+   [2026-12-22, bench: two corrections. The x0.53 is x0.24 times 2.19 (SCOUT-S2LEAN-STAGE0.md), so the quotient above says nothing about 2.19: that
+   comes from two readings of the 5-hour meter, 9 points for 15 Sonnet episodes of stage B and 6 for 30 Opus episodes of stage A, 1.64 to 2.88 with a
+   point either way. And the test of the mix never looked at the constant's Opus side: 88.53% cache reads. RESULT-DT-sonnet-probe-2026-09-02.md, ERRATUM 1.]
    ⛔ It is still an import. The report prints the gate's verdict at 2.19 AND the sensitivity band, so a
    reader who rejects the constant can still read the answer off the table.
 """

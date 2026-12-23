@@ -1,0 +1,55 @@
+"""read_run_box.py: made the two tables of this folder on the run box, where the episodes' folders are. It reads only, and prints one table.
+usage: python3 read_run_box.py episodes > episodes.tsv ; python3 read_run_box.py constant > quota-constant-episodes.tsv"""
+import collections, glob, hashlib, json, os, sys
+CLASSES = ('cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens', 'input_tokens')
+sha = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
+word = lambda x: '-' if x is None else str(x).lower() if isinstance(x, bool) else str(x)
+count = lambda x: str(len(x)) if isinstance(x, list) else '-'
+
+
+def load(path):
+    with open(path, encoding='utf-8') as f:
+        return json.load(f)
+
+
+def session(path):
+    """the lines of the assistant by the model that served them, and the number of the model call that first used a file tool to write"""
+    served, ids, edit = collections.Counter(), [], None
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            j = json.loads(line)
+            if j.get('type') != 'assistant':
+                continue
+            m = j['message']; served[m['model']] += 1
+            if m['id'] not in ids:
+                ids.append(m['id'])
+            if edit is None and any(c.get('type') == 'tool_use' and c['name'] in ('Edit', 'Write') for c in m.get('content') or []):
+                edit = ids.index(m['id']) + 1
+    return ' '.join('%s=%d' % x for x in sorted(served.items())), edit
+
+
+def episodes():
+    yield 'episode start_utc max_turns cache_read cache_creation output input metered_sum served verified errors results_line lynette_rc rlimit passed void screen helpers_shape escape_unblocked count_guard proof_chars helpers_chars first_edit_call manifest_sha256 session_sha256'.split()
+    for d in sorted(glob.glob(os.path.expanduser('~/bench-rust/state/ep-*'))):
+        if not os.path.exists(d + '/manifest.json'):      # two episodes that were killed before they landed
+            continue
+        m, b, (served, edit) = load(d + '/manifest.json'), load(d + '/bodies.json'), session(d + '/session.jsonl'); r = m.get('check_referee') or {}
+        yield [m['episode'], word(m['start_utc']), word(m['max_turns']), *(word(m['metered_classes'][k]) for k in CLASSES), word(m['metered_sum']), served, word(r.get('verified')), word(r.get('errors')), word(r.get('results_line')),
+               word(m.get('check_lynette_rc')), word(m.get('check_rlimit')), word(m['check_passed']), word(m['void']), count(m.get('check_screen_violations')), count(m.get('check_helpers_shape_violations')), count(m.get('escape_unblocked')),
+               json.dumps(m['check_count_guard']) if m.get('check_count_guard') else '-', str(len(b['proof'])), str(len(b['helpers'])), word(edit), sha(d + '/manifest.json'), sha(d + '/session.jsonl')]
+
+
+def constant():
+    """the two sides of the quota constant: Sonnet's stage B at a cap of 40 calls (2026-08-29), and Opus's stage A (2026-08-31)"""
+    yield 'side episode instance_id arm cache_read cache_creation output input metered_sum metered_sum_governing calls meter_sha256'.split()
+    for side, root, want in (('sonnet', '~/bench/state', ('B', 'a0', 40, 'claude-sonnet-5')), ('opus', '~/bench-a8/state', ('A', None, 100, 'claude-opus-5'))):
+        for d in sorted(glob.glob(os.path.expanduser(root + '/ep-*'))):
+            m = load(d + '/manifest.json')
+            if any(w is not None and m.get(k) != w for k, w in zip(('stage', 'arm', 'max_turns', 'model_requested'), want)):
+                continue
+            t = load(d + '/meter.json')
+            yield [side, m['episode'], m['instance_id'], m['arm'], *(word(t['classes'][k]) for k in CLASSES), word(t['metered_sum']), word(m['metered_sum_governing']), word(t['calls']), sha(d + '/meter.json')]
+
+
+for row in {'episodes': episodes, 'constant': constant}[sys.argv[1]]():
+    print('\t'.join(row))

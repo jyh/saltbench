@@ -2,7 +2,7 @@
 # (--local runs those too), and refuses a RESULT that is not here and a RESULT's checker that no row runs. More than one row for a file: every command has to be green. Commands run from the root of the repository.
 # LOCAL before a command: it also reads receipts of the runs that are not in this repository, so a clone alone can not repeat it.
 result	command
-RESULT-DT-sonnet-probe-2026-09-02.md	NONE
+RESULT-DT-sonnet-probe-2026-09-02.md	python3 harness/s2rust/RESULT-DT-sonnet-probe-2026-09-02-tables-verify.py
 RESULT-DY-deepswe-scout-2026-09-02.md	NONE
 RESULT-amend11-stageC-2026-09-01.md	python3 harness/s2lean/RESULT-amend11-stageC-2026-09-01-tables-verify.py
 RESULT-amend13-AW-2026-09-02.md	python3 harness/s2lean/RESULT-amend13-AW-2026-09-02-tables-verify.py
