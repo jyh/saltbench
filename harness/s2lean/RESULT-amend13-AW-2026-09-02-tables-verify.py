@@ -32,7 +32,7 @@ cap = lambda rows: {p: max((r for r in rows if r['pid'] == p), key=lambda r: r['
 Q1, Q2, Q0 = low(LOWER, 'a1'), low(LOWER, 'a2'), low(episodes('u15-read-2026-08-30/manifests-amend3.json', 'f3-read-2026-08-29/ep-*/manifest.json'), 'a0')
 big, m = '{:,}'.format, lambda x: x / 1e6; TA, TB = (sorted(r['gov'] for r in X) for X in (A, B)); sa, sb = sum(TA), sum(TB); one = max(B, key=lambda r: r['gov'])
 at = lambda word: datetime.strptime(next(l for l in LOG.splitlines() if word in l)[:20], '%Y-%m-%dT%H:%M:%SZ'); starts = [datetime.strptime(l[:20], '%Y-%m-%dT%H:%M:%SZ') for l in LOG.splitlines() if 'SMOKE GATE OK' in l]
-mins = [(at('S2 STAGE %s DRIVER DONE' % s) - t).seconds / 60 for s, t in zip('AB', starts)]; POLL = [int(x) for x in re.findall(r'POLL tok=(\d+)/35000000', WATCH)]
+mins = [(at('S2 STAGE %s DRIVER DONE' % s) - t).total_seconds() / 60 for s, t in zip('AB', starts)]; POLL = [int(x) for x, _ in re.findall(r'POLL tok=(\d+)/(\d+)', WATCH)]; assert {x for x in re.findall(r'POLL tok=\d+/(\d+)', WATCH)} == {'35000000'} and len(POLL) == WATCH.count('POLL ')
 
 
 def check(path):
@@ -59,12 +59,13 @@ def check(path):
     D.phrase('Stage A came in at **%.0f %%** of estimate' % (100 * sa / 4e6)); corner = int(re.search(r'p90\(a2@Opus, ([\d,]+)\)', rd(H, '../../AMENDMENT-13-AW-2026-09-01.md')).group(1).replace(',', '')); assert corner == sorted(r['gov'] for r in pick(OPUS, 'a2', 'B'))[13]
     D.phrase("`problem_%d` at **%s tokens, %.0f %% of stage B's entire total, and %.1f× the p90" % (one['pid'], big(one['gov']), 100 * one['gov'] / sb, one['gov'] / corner)); D.phrase('Excluding it, stage B is %.2fM and the run lands at %.1fM' % (m(sb - one['gov']), m(sa + sb - one['gov'])))
     # the integrity section
-    D.phrase('**%d manifests considered, %d scored, 0 dropped**' % (len(ROWS), len(ROWS))); D.phrase('**Recall instrument, `a1`: %d passes, suspect 0.** Stage A **%d/%d PASS**' % (len(P1), len(A), n)); assert '(arm a1 [placebo], for information: passes 9, suspect 0)' in rd(E, 'morning_line_AW_READ.txt')
+    D.phrase('**%d manifests considered, %d scored, 0 dropped**' % (len(ROWS), len(ROWS))); D.phrase('**Recall instrument, `a1`: %d passes, suspect 0.** Stage A **%d/%d PASS**' % (len(P1), len(A), n)); assert '(arm a1 [placebo], for information: passes %d, suspect 0)' % len(P1) in rd(E, 'morning_line_AW_READ.txt')
     # ERRATUM 1: the enforcer's highest reading, and when the kept receipt of the content gate was made
     X = '## ⚠️ ERRATUM 1'; D.phrase('peak `tok=%s / 35,000,000` = **%.0f %%**' % (big(POLL[-2]), 100 * POLL[-2] / 35e6)); assert POLL[-1] == max(POLL) == sum(r['tok'] for r in B)
     gate = re.findall(r'green problem_(\d+)/a1 +(ep-\w+) +end_utc=(\d+) \(([\d.]+) h ago\)', rd(E, 'bc_gate_PASS.txt')); assert [int(g[0]) for g in gate] == IDS and all(EP[g[1]]['end'] == int(g[2]) for g in gate); ages = [float(g[3]) for g in gate]
     lo, hi = max(int(g[2]) + 3600 * (float(g[3]) - .05) for g in gate), min(int(g[2]) + 3600 * (float(g[3]) + .05) for g in gate); done = at('S2 STAGE B DRIVER DONE').replace(tzinfo=timezone.utc).timestamp(); assert done < lo < hi
     D.derived(X, ['the highest reading of the enforcer %s of 35,000,000, %.0f %% (printed %s, %.0f %%)' % (big(POLL[-1]), 100 * POLL[-1] / 35e6, big(POLL[-2]), 100 * POLL[-2] / 35e6), "the ages of stage A's cells in the kept receipt %.1f to %.1f h (printed 0.0 to 0.5 h)" % (min(ages), max(ages))])
+    D.phrase('every cell 0.0–0.5 h old'); D.phrase('with every cell 0.0 to 0.5 h old')      # what section 6 printed, and the ERRATUM's quote of it
     D.phrase('made between %s and %s UTC on 2026-09-02, after stage B had ended at %s' % (*(datetime.fromtimestamp(x, timezone.utc).strftime('%H:%M') for x in (lo, hi)), at('S2 STAGE B DRIVER DONE').strftime('%X')))
     return D
 
