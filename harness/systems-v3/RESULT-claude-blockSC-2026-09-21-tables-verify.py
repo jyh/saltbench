@@ -20,26 +20,24 @@ def check(path):
     D.derived('§1 ·', ["rows in the table n=%d each row is ONE cell's TWO phases, metered and scored APART" % n, 'model %s, derived per cell from its own served-*.out, %d of %d' % (one('model_served'), n, n),
         'phase 1 run state %s phase 2 run state %s' % (state('p1'), state('p2')), suites('p1 suite', 'p2 suite'), 'w1_fenced `%s` for all %d — GREENFIELD HAS NO SEED, so there is no W1 witness to fence' % (one('p1_w1_fenced'), n)])
     reach = lambda a, p: '%d/%d' % (len(rows(a, p)), ran(a, p)); gone = lambda p: ' ⛔ a whole condition with NO phase-2 data' * any(not rows(a, p) for a in ARMS)
-    D.derived('§2 ·', ['%s %s %s%s' % (p, *(reach(a, p) for a in ARMS), gone(p)) for p in ('LRU', 'Paxos', 'FreeList', 'LZW', 'Crc32')] + ['TOTAL plain n=%d salt-diet n=%d' % tuple(len(rows(a)) for a in ARMS)])
+    D.derived('§2 ·', ['%s %s %s%s' % (p, *(reach(a, p) for a in ARMS), gone(p)) for p in ('LRU', 'Paxos', 'FreeList', 'LZW', 'Crc32')] + ['TOTAL plain n=%d salt-diet n=%d' % tuple(len(rows(a)) for a in ARMS)], 'plain salt-diet')
     c1, c2 = float(one('p1_cap')), float(one('p2_cap')); assert {x[3] for x in OUT} == {one('p1_cap')}
     D.derived('§3 ·', ['cell problem arm phase-1 end cost vs cap %.2f ITS OWN withheld suite' % c1] + ['%s %s %s %s %s %s' % (x[0], *kind(x[0]), x[1], x[2], x[4]) for x in OUT]
         + ['incidence: %d of %d salt-diet · %d of %d plain' % (len(lost('salt-diet')), ran('salt-diet'), len(lost('plain')), ran('plain'))])
     over = [r for r in R if r['p2_capped'] == 'yes']; f = lambda r, x: float(r[x]); band = lambda a: '%d of %d' % (sum(c2 <= f(r, 'p1_COST') < c1 for r in rows(a)), len(rows(a))); top = max(f(r, 'p1_COST') for r in rows('plain'))
     D.derived('§4 ·', ['%s %.2f %.2f %s %.2f %s' % (r['cell'], f(r, 'p1_COST'), f(r, 'p2_COST'), r['cell_COST_at_end2'], c2, 'ALREADY over C2 on entering phase 2' if f(r, 'p1_COST') >= c2 else 'crossed DURING phase 2, after real work') for r in over]
-        + ['cells in the band [%.2f, %.2f) salt-diet %s · plain %s' % (c2, c1, band('salt-diet'), band('plain')), 'highest PLAIN phase-1 spend in the entire block: $%.2f — not within $%d of the band' % (top, int(c2 - top))])
+        + ['cells in the band [%.2f, %.2f) salt-diet %s · plain %s' % (c2, c1, band('salt-diet'), band('plain')), 'highest PLAIN phase-1 spend in the entire block: $%.2f — not within $%d of the band' % (top, int(c2 - top))], 'cell p1_COST p2_COST CUMULATIVE at end-2 cap what actually happened')
     D.derived('§4.1 ·', ['CAP-COST cost %s of %.2f USD (overrun printed, never clipped; T %s read beside it, never the cap)' % (over[0]['cell_COST_at_end2'], c2, over[0]['cell_T_at_end2'])])
     bf = lambda p: ' (%d of the %d are the BUILD-FAILs of §4)' % (sum(r['p2_suite'] == 'BUILD-FAIL' for r in rows('salt-diet', p)), len(rows('salt-diet', p)))
     p2 = lambda a, p: '%d/%d' % (ok(rows(a, p), 'p2'), len(rows(a, p))) if rows(a, p) else '— (REACH %s)' % reach(a, p)
     blind = [r for r in R if r['p2_regressions'] == 'ABSENT']; back = [r for r in R if r not in blind and not r['p2_regressions'].startswith('0/')]; assert {(r['problem'], r['arm']) for r in back} == {('FreeList', 'plain')} and len({r['p2_regressions'] for r in back}) == 1
     assert {(r['problem'], r['arm'], r['p2_suite']) for r in blind} == {('LZW', 'salt-diet', 'BUILD-FAIL')}; name = lambda rs: ' and '.join(r['cell'] for r in rs)
-    D.quoted('§5 ·', 1, 'the heading of a list', r'over cells that REACHED phase 2:$')
-    D.derived('§5 ·', [suites('phase 1', 'phase 2')] + ['%s %s %s%s' % (p, p2('plain', p), p2('salt-diet', p), bf(p) if any(r['p2_suite'] == 'BUILD-FAIL' for r in rows('salt-diet', p)) else '') for p in ('LRU', 'Paxos', 'FreeList', 'LZW', 'Crc32')]
+    D.derived('§5 ·', [suites('phase 1', 'phase 2'), 'phase-2 suite PASS, per problem x arm, over cells that REACHED phase 2:', 'plain salt-diet'] + ['%s %s %s%s' % (p, p2('plain', p), p2('salt-diet', p), bf(p) if any(r['p2_suite'] == 'BUILD-FAIL' for r in rows('salt-diet', p)) else '') for p in ('LRU', 'Paxos', 'FreeList', 'LZW', 'Crc32')]
         + ['phase-2 verdicts V1 %s V2 %s' % (verdict('p2_V1'), verdict('p2_V2')), 'phase-2 regressions 0 on %d of %d rows; `%s` on %s (both FreeList PLAIN)' % (n - len(back), n, back[0]['p2_regressions'], name(back))])
     # that last line counts the rows with NO reading as zeros; it stays, and ERRATUM 1 has the right one
     D.derived('ERRATUM 1', ['phase-2 regressions 0 on %d of %d rows; `%s` on %s (both FreeList PLAIN); no reading on %s (both LZW SALT-DIET)' % (n - len(back) - len(blind), n, back[0]['p2_regressions'], name(back), name(blind))])
-    D.quoted('§6 ·', 1, 'the heading of the columns', r'^phase 1 phase 2$')
     money = lambda a, ph: '{:,} T ${:.2f} median ${:.2f}'.format(sum(int(r[ph + '_T']) for r in rows(a)), sum(f(r, ph + '_COST') for r in rows(a)), med(f(r, ph + '_COST') for r in rows(a)))
-    D.derived('§6 ·', ['%s n=%d %s %s' % (a, len(rows(a)), money(a, 'p1'), money(a, 'p2')) for a in ARMS])
+    D.derived('§6 ·', ['%s n=%d %s %s' % (a, len(rows(a)), money(a, 'p1'), money(a, 'p2')) for a in ARMS], 'phase 1 phase 2')
     return D
 
 

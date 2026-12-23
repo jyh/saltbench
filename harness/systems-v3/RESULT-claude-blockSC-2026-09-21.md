@@ -138,4 +138,4 @@ nothing was read there. §5's last line counts them among the rows with 0. It sh
 ```
 Both rows are in one arm, so the slip flattered salt-diet. §5's next sentence, on the only MEASURED regressions, holds as it stands, and so does
 the suite table, where the two cells count as failures. Found by `RESULT-claude-blockSC-2026-09-21-tables-verify.py`, which compares every
-line of this file's tables with the tracked table.
+row of this file's tables with the tracked table, and their headings and labels with the words that stand in the check.
