@@ -17,6 +17,7 @@ def check(path):
     D = Doc(path); money = lambda r: '%.2f' % float(r['final_COST'])
     D.derived('§1 ·', [' '.join([r['cell'], r['task'], r['arm'], r['end2_kind'], r['suite'], r['tests'], r['regressions_failed'], r['clause_failed'], money(r), r['served_head'], r['source']]) for r in R])
     D.derived('§2 ·', ['%s %s %s / %s %s' % (r['task'], r['arm'], r['landed'], r['with_end1'], r['not_landed_kinds'].strip() or '-') for r in REACH])
+    word = {6: 'SIX', 7: 'SEVEN'}; D.heading('STEP g: %s OPUS SPEC-CHANGE CELLS; %s CONDITIONS REACH n = 3 OF RECORD' % (word[len(R)], word[len(WAS)])); D.heading('THE %s CONDITIONS AT n = 3 OF RECORD' % word[len(WAS)])
     reach = {(r['task'], r['arm']): '%s / %s' % (r['landed'], r['with_end1']) for r in REACH}
     for (t, a), ids in WAS.items():
         out, full, open_ = [], 0, 0
@@ -29,6 +30,8 @@ def check(path):
         for r in R:
             if (r['task'], r['arm']) == (t, a):
                 ok = r['suite'] == 'PASS' and whole(r['tests']); full += ok; out.append(' '.join([r['cell']] + [r['end2_kind']] * (r['end2_kind'] != 'LANDED' or not ok) + [r['tests'] if r['suite'] == 'PASS' else r['suite']]))
+        if open_:
+            assert AGAIN[0]['class'] == 'PASS' and whole(AGAIN[0]['tests']); D.heading('%s × %s reads %d of %d.' % (t, a, full + open_, len(out)))
         assert len(out) == 3; D.derived('§3 ·', ['%s × %s %s %s of 3 %s' % (t, a, ' · '.join(out), '%d or %d' % (full, full + open_) if open_ else full, reach[t, a])])
     b, a = OLD['b22d1000'], AGAIN[0]; assert len(AGAIN) == 1
     D.derived('§4 ·', ['published RESULT-p1-specchange-2026-09-10.md §2: %s %s, "does not build"' % (b['end'], b['tests']), "the code solution.rs sha256/16 %s, byte-identical to the 09-10 harvest's" % a['sol_sha16'],

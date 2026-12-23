@@ -17,6 +17,11 @@ state = lambda ph: ' · '.join('%s %d' % kv for kv in collections.Counter(r[ph +
 def check(path):
     D, n = Doc(path), len(R)
     suites = lambda a, b: '%s p1 PASS %d of %d %s p2 PASS %d of %d' % (a, ok(R, 'p1'), n, b, ok(R, 'p2'), n)
+    empty = {(r['problem'], a) for r in R for a in ARMS} - set(KIND.values()) | {kind(x[0]) for x in OUT} - set(KIND.values()); assert {a for _, a in empty} == {'salt-diet'} and len(OUT) == 6; word = {2: 'two', 6: 'SIX'}
+    D.heading('block SC · `%s` × %s × spec-change × n=%d PAIRS (+%d declared REACH losses)' % (one('model_served'), one('field'), n, len(OUT))); D.heading('%s whole conditions produced no phase-2 data at all, and both are salt-diet' % word[len(empty)])
+    # line 3 counts the columns of the table's first version; it stays, and ERRATUM 2 has the right number
+    D.heading('blockSC-cells.tsv` (%d rows, 29 columns, + %s declared exclusions in its header)' % (n, word[len(OUT)])); D.derived('ERRATUM 2', ['blockSC-cells.tsv %d rows, %d columns, + %s declared exclusions in its header' % (n, len(R[0]), word[len(OUT)])])
+    D.heading('the table has %d columns, and line 3 says 29.' % len(R[0])); D.heading('THE %s LOSSES ARE DECLARED PER CELL' % word[len(OUT)]); D.heading('CORRECTNESS OVER THE %d PAIRS THAT EXIST' % n)
     D.derived('§1 ·', ["rows in the table n=%d each row is ONE cell's TWO phases, metered and scored APART" % n, 'model %s, derived per cell from its own served-*.out, %d of %d' % (one('model_served'), n, n),
         'phase 1 run state %s phase 2 run state %s' % (state('p1'), state('p2')), suites('p1 suite', 'p2 suite'), 'w1_fenced `%s` for all %d — GREENFIELD HAS NO SEED, so there is no W1 witness to fence' % (one('p1_w1_fenced'), n)])
     reach = lambda a, p: '%d/%d' % (len(rows(a, p)), ran(a, p)); gone = lambda p: ' ⛔ a whole condition with NO phase-2 data' * any(not rows(a, p) for a in ARMS)

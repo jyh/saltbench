@@ -22,7 +22,9 @@ PROGRAM = {'RESULT-descriptive-tables-v2-2026-09-27.md': ['tables_v2.py', '--map
            'RESULT-correctness-tables-v3-2026-10-01.md': ['tables_correctness_v3.py', '--map', M3],
            'RESULT-ZF-gemini4-argon-2026-10-25.md': ['zf_result.py', '--print']}
 RECUT = [os.path.join(EV, 'o37-agy-web-served-2026-11-20', 'recut'), os.path.join(EV, 'o37-agy-other-record-recut-2026-11-25')]      # in the order of the addenda; the Gemini 4 set has the first only
+O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
 AT_HEAD = re.compile(r'(?<=at repo head `)\w{12}(?=`)')
+rows = lambda p: [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if not l.startswith('#')]
 anyhead = lambda s: AT_HEAD.sub('~', s)
 
 
@@ -36,6 +38,17 @@ def printed(name):
         if text.count('\n') < 50:
             sys.exit('%s printed %d lines, rc %d: %s' % (PROGRAM[name][0], text.count('\n'), r.returncode, r.stderr[-400:]))
         return tuple(anyhead(text).rstrip('\n').split('\n'))
+
+
+def headings(D, name, want):
+    """the heading lines that the program does not print and that have a figure"""
+    if name.startswith('RESULT-ZF'):
+        pop = next(m.group(1) for m in (re.match(r'POPULATION §G1: (\d+) conditions ', l) for l in want) if m); D.heading("on the pilot's %s conditions (desk ZF)" % pop)
+        mine = {r[1]: r[3] for r in rows(O37 + 'records.tsv') if r[0] == 'ZF'}; served = {m: sum(int(r[4]) for r in rows(O37 + 'census.tsv') if mine.get(os.path.basename(r[0])) == m) for m in set(mine.values())}
+        flash, argon = served['flash'], served['argon']; D.heading('(WEB-SERVED), %d RESULTS; ARGON %d. APPENDED;' % (flash, argon))
+    if 'O57' in name:
+        floor = [r for r in rows(os.path.join(EV, 'o57-agy-subagent-unmetered-2026-10-13', 'addT.tsv')) if r[2] == '1']; assert all(r[0].startswith('l8') for r in floor); D.heading('left no db (%d level-8 cells) is a FLOOR' % len(floor))
+        D.heading("2609.11076 v4's TABLES T1–T4, on the Captain's word \"yes\" to one replacement (council 2026-10-14, ruling 4). Versions 1–3 printed", 'numbers of versions, of tables and of a ruling')
 
 
 def check(path, name):
@@ -68,6 +81,10 @@ def check(path, name):
     for x in D.lines:
         if held and start < x[0] <= end or x[0] in block:
             x[3] = 'derived'
+    for x in D.heads:
+        if held and start < x[0] <= end:
+            x[2:] = '~', 'derived'
+    headings(D, name, want)
     if held:                                          # the prose of the output is compared as well: only the rest of it is still nobody's
         tables = {x[0] for x in D.lines}; D.prose -= sum(len(figs(l)) for n, l in enumerate(open(path, encoding='utf-8').read().split('\n')[start:end], start + 1) if n not in tables and not re.match(r'#{1,4} |```', l))
         print('%s: its %d lines are lines %d to %d of the file' % (PROGRAM[name][0], len(want), start + 1, end))

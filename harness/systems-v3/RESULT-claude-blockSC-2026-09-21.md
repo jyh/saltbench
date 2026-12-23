@@ -139,3 +139,11 @@ nothing was read there. §5's last line counts them among the rows with 0. It sh
 Both rows are in one arm, so the slip flattered salt-diet. §5's next sentence, on the only MEASURED regressions, holds as it stands, and so does
 the suite table, where the two cells count as failures. Found by `RESULT-claude-blockSC-2026-09-21-tables-verify.py`, which compares every
 line of this file's tables with the tracked table.
+
+## ⚠️ ERRATUM 2 (2026-12-22, bench): the table has 30 columns, and line 3 says 29. APPENDED; everything above is unchanged.
+Line 3 was right when this file was first committed (`75c67820`, 2026-09-22). The next change of the table, `7bec92e6` on the same day, added the
+column `end2_scope`, and line 3 was not changed with it. No figure of any table moves. It should read:
+```
+  blockSC-cells.tsv   24 rows, 30 columns, + SIX declared exclusions in its header
+```
+Found by a second reader. `RESULT-claude-blockSC-2026-09-21-tables-verify.py` now compares the figures of the title and of every heading as well.

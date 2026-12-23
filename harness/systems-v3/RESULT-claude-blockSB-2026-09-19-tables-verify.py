@@ -1,9 +1,9 @@
 """Every table of RESULT-claude-blockSB-2026-09-19.md, line for line, from the tracked tables that it names:
 RESULT-claude-blockSB-2026-09-19-cells.tsv and sb-retention-decomp.tsv. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSB-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
-import collections, os, re, statistics, sys
+import collections, csv, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main, table
+from result_blocks import Doc, conditions, main, table
 N = 'RESULT-claude-blockSB-2026-09-19'; R, P = table(os.path.join(H, N + '-cells.tsv')), {r['cell']: r for r in table(os.path.join(H, 'sb-retention-decomp.tsv'))}
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
 arm = lambda a, p=None: [r for r in R if r['arm'] == a and p in (None, r['problem'])]
@@ -19,6 +19,11 @@ WORD = {4: 'four', 10: 'ten'}
 
 def check(path):
     D, n = Doc(path), len(R); C = capped(R); cap = {r['cap'] for r in R}; assert len(cap) == 1; x = lambda c, p=None: total('salt-diet', c, p) / total('plain', c, p); full = sum(len(set(r['V1_bugs_fixed'].split(' of '))) == 1 for r in R)
+    k, whole = conditions(R), sum(not {'', '?', 'ABSENT', 'UNMEASURED', 'REFUSED'} & set(r.values()) for r in R); sha = '283362105d75d4ca68336875aa358049748fe019'
+    D.heading('%d conditions · %d cells · %d of %d scorable on EVERY column.' % (k, n, whole, n)); D.heading('Cells built from export `%s` ("%s"), one sha across all %d.' % (sha, sha[:7], n))
+    D.heading('`%s-cells.tsv` (%d rows, %d columns)' % (N, n, len(R[0]))); D.heading('POPULATION — %d CONDITIONS, %d CELLS, %d OF %d EVERYWHERE' % (k, n, n / k, n / k))
+    first = open(os.path.join(H, 'sb-score1-pinned-tree.tsv'), encoding='utf-8').read(); first = list(csv.DictReader(first[first.index('cell\t'):].split('\n'), delimiter='\t')); first = {r['cell']: r['class'] or '' for r in first}; assert set(first) >= {r['cell'] for r in R}
+    D.heading('%d OF %d CELLS WERE FIRST SCORED AGAINST THE WRONG SEED TREE' % (sum(first[r['cell']].startswith('REFUSED') for r in R), n))
     cond = {(r['problem'], r['arm']): 0 for r in R}
     for r in R: cond[r['problem'], r['arm']] += r['suite'] == 'PASS'
     each = {len(arm(a, p)) for p, a in cond}; assert each == {3} and set(cond.values()) == {3}; k = collections.Counter(r['V1_bugs_fixed'] for r in R); dis = lambda c: sum(apart(c, p) for p in PROB)
