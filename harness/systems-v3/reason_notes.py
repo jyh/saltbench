@@ -10,7 +10,7 @@ sentences, block(FILE) the lines of a code block, each made from tracked tables.
   reason_notes.py --selftest        each figure of each sentence changed, a word more, the erratum gone or there twice: each has to be red
 
 WHAT IT DOES NOT SEE: whether a reason is the right one. It says that the figures under it are those of the tables."""
-import collections, csv, hashlib, math, os, re, statistics, sys
+import collections, csv, hashlib, json, math, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 ARMS, CLAUDE = ('plain', 'salt-diet'), 'evidence/claude-lane-blocks-2026-09-21/'
@@ -35,10 +35,10 @@ def one(rows):
 
 
 def turns():
-    """by phase of record of the Gemini lane: its turns in seconds, the seconds without a step before the end of each, and the commands still open at the end"""
+    """by phase of record of the Gemini lane: its turns in seconds, the seconds without a step before the end of each, the commands still open at the end, and whether the turn loop ended it"""
     out = collections.defaultdict(list)
     for r in table('evidence/agy-held-turns-2026-12-23/turns.tsv'):
-        out[r['cell'], r['phase']].append((int(r['turn_s']), int(r['silent_s']), int(r['commands_open'])))
+        out[r['cell'], r['phase']].append((int(r['turn_s']), int(r['silent_s']), int(r['commands_open']), r['ended_by'] == 'end'))
     return out
 
 
@@ -185,10 +185,56 @@ def say_census():
     return say_ss('block SS')[:2] + say_level5()[:2] + ['the salt-diet arm kept %s of the %s seed lines and plain %s; the medians of `surv` are %.3f and %.3f' % (big(kept['salt-diet']), big(seed['plain']), big(kept['plain']), m['salt-diet'], m['plain'])] + say_share()
 
 
+def say_level6():
+    R = [r for r in table('evidence/level6-cells-2026-12-22/cells.tsv') if r['field'] == 'brownfield']; n = lambda r, k: int(r[k]); assert len(R) == 12; out, grown = [], []
+    for p in ('Paxos', 'LRU'):
+        k = {a: [r for r in R if r['problem'] == p and r['arm'] == a] for a in ARMS}; seed = one(n(r, 'seed_lines') for r in R if r['problem'] == p); kept = {a: [n(r, 'kept') for r in k[a]] for a in ARMS}; assert all(len(k[a]) == 3 for a in ARMS)
+        assert max(kept['salt-diet']) > min(kept['plain']) and min(n(r, 'end_lines') for r in k['salt-diet']) > max(n(r, 'end_lines') for r in k['plain']) and all(round(2 * n(r, 'kept') / (seed + n(r, 'end_lines')), 3) == round(float(r['ratio']), 3) for a in ARMS for r in k[a])
+        out.append('of the %d given lines of %s the plain cells keep %d, %d and %d and the salt-diet cells %d, %d and %d' % (seed, p, *kept['plain'], *kept['salt-diet']))
+        grown.append('%d to %d lines against %d to %d on %s' % (*(f(n(r, 'end_lines') for r in k[a]) for a in ('salt-diet', 'plain') for f in (min, max)), p))
+    few, = [r for r in R if n(r, 'kept') < n(r, 'seed_lines') / 2]; assert few['arm'] == 'salt-diet'
+    return out + ['The files that salt-diet delivered are the longer ones: %s.' % ', and '.join(grown), 'One cell of the twelve kept less than half of what it was given, `%s` with %d of %d' % (few['cell'], n(few, 'kept'), n(few, 'seed_lines'))]
+
+
+LIMIT, STOP = 1800, 120      # seconds: the client's own limit of a turn, and the wait after which the turn loop stops a client
+
+
+def chain(which):
+    """the phases of one chain of level 8 that ran, (cell, phase) -> its facts; their turns; and the turns that the client's own limit ended"""
+    P = {(r['id'], str(r['phase'])): r for r in json.loads(text('evidence/l8-chain%s-2026-09-24/phase_facts.json' % which)) if 'rc' in r}; T = turns(); assert set(P) <= set(T)
+    return P, {k: T[k] for k in P}, [(k, t) for k in P for t in T[k] if t[0] >= LIMIT - 1]
+
+
+def held(ts):
+    """the seconds in which a command was open and nothing had moved for more than two minutes, without the turn loop's own wait at the end: the rule of evidence/agy-held-turns-2026-12-23/recut.py"""
+    assert not any(end and STOP + 1 < t < LIMIT - 1 and o for t, s, o, end in ts), 'a probe: recut.py takes the 120 s off'
+    return sum(s for t, s, o, end in ts if o and s > STOP and not (end and t <= STOP + 1))
+
+
+def say_chain_d():
+    P, T, cut = chain('D'); open_ = sorted({k for k in P if any(t[2] for t in T[k])}); killed = sorted(k for k in P if P[k]['rc'] == -9); assert open_ == killed == [('l8cpss01', '1'), ('l8cpss03', '1')] and all(T[k][-1][2] for k in killed) and {k for k, _ in cut} == set(killed)
+    ran = table('evidence/agy-held-turns-2026-12-23/turns.tsv'); what = lambda c: one(r['commands'].split()[0] for r in ran if r['cell'] == c and r['phase'] == '1' and r['commands_open'] != '0'); assert [what(c) for c, _ in killed] == ['tail', 'find']
+    w = {k: P[k]['wall_seconds'] for k in P}; less = {k: w[k] - held(T[k]) for k in killed}; arm = {r['id']: r['arm'] for r in table('harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24-cells.tsv')}; longer = [k for k in P if k[1] == '1' and k not in killed and w[k] > max(less.values())]; assert {arm[c] for c, _ in longer} == {'salt-diet'}
+    third = 'l8cpss02', '1'; three = [w[k] for k in (killed[0], third, killed[1])]; med = statistics.median(three); assert med == w[killed[0]]
+    return ['`l8cpss01` had a `tail -f` of its own open when it was killed, and `l8cpss03` a `find /`; in the %d other phases of the chain no turn ended with a command open.' % (len(P) - len(killed)),
+            'Without the time in which such a command held a turn open their walls are %.0f and %.0f s, and %d first phases, all salt-diet, ran longer than that, up to %s s, without being killed.' % (*(less[k] for k in killed), len(longer), big(round(max(w[k] for k in longer)))),
+            'The three walls are %s, %s and %s s' % tuple('{:,.1f}'.format(x) for x in three), '%s s of the first and %s s of the third are such time' % tuple(big(held(T[k])) for k in killed), 'without it the median is %.0f s and not %s s' % (statistics.median([*less.values(), w[third]]), big(round(med))),
+            'ended %d turns of the chain, all in these two cells' % len(cut)]
+
+
+def say_chain_f():
+    P, T, cut = chain('F'); C = {r['id']: r for r in table('harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-cells.tsv')}; cells = sorted({k[0] for k, _ in cut}); assert one(C[c]['arm'] for c in cells) == 'salt-diet' and 'l8xpsr01' in cells
+    still = [t for _, t in cut if t[1] > STOP]; busy = [t for _, t in cut if t[1] <= STOP]; assert all(t[2] for t in still); G = collections.defaultdict(list); [G[C[c]['served'], C[c]['problem'], ph, C[c]['arm']].append(P[c, ph]['T']) for c, ph in P]
+    pairs = [(G[k], G[k[:3] + ('salt-diet',)]) for k in list(G) if k[3] == 'plain']; assert all(min(s) > max(p) for p, s in pairs)
+    return ['ended %d turns in %d cells, all salt-diet' % (len(cut), len(cells)), 'In %d of the %d an agent had taken a step in the last %d s. In the other %d nothing had moved for %d to %d s, and a command was open.' % (len(busy), len(cut), max(t[1] for t in busy), len(still), min(t[1] for t in still), max(t[1] for t in still)),
+            'in each of the %d comparisons every salt-diet cell, cut or not, has more T than every plain one' % len(pairs)]
+
+
 V = 'harness/systems-v3/'
 SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-2026-09-12.md': say_stage3, V + 'RESULT-claude-blockSC-2026-09-21.md': say_sc, V + 'RESULT-claude-blockSB-2026-09-19.md': say_sb,
        V + 'RESULT-matrix-opus-1-2026-09-08.md': say_matrix, V + 'RESULT-n3-topup-2026-09-09.md': say_n3, V + 'RESULT-cost-tables-v3-2026-09-29.md': say_cost, V + 'RESULT-p1-greenfield-2026-09-13.md': say_p1,
-       V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5,
+       V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5, V + 'RESULT-gemini-level6-2026-09-17.md': say_level6,
+       V + 'RESULT-gemini-level8-chainD-2026-09-24.md': say_chain_d, V + 'RESULT-gemini-level8-chainF-2026-09-24.md': say_chain_f,
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
@@ -202,6 +248,9 @@ PIN = {
     V + 'RESULT-cost-tables-v3-2026-09-29.md': ('## NOTE 1 (2026-12-23, bench)', '6320db450573'),
     V + 'RESULT-p1-greenfield-2026-09-13.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '6b16e94ad0b7'),
     V + 'RESULT-gemini-flash-level5-2026-09-15.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'a232a79fa97d'),
+    V + 'RESULT-gemini-level6-2026-09-17.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '0f21164d0af8'),
+    V + 'RESULT-gemini-level8-chainD-2026-09-24.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7b8a1d75d120'),
+    V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f16b28a9cca5'),
     V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', '361010422759'),
     V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': ('## NOTE (2026-12-23, bench)', '16ae0da7461f'),
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),

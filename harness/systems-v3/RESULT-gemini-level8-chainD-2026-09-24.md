@@ -255,3 +255,15 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): §2 gives the length of the cells as the reason of the two kills. It was a command that each had left open. APPENDED; everything above is unchanged.
+1. **§2: "The probe is censored on long cells, and salt-diet cells are the long ones".** What the two killed cells have in common is not their length. `l8cpss01` had a `tail -f` of its own open when it was killed, and `l8cpss03` a `find /`; in the 42 other phases of the chain no turn ended with a command open.
+   In the whole lane no turn with such a command open ended before a limit (`evidence/agy-held-turns-2026-12-23/`, THE CONTROL).
+   Without the time in which such a command held a turn open their walls are 941 and 833 s, and 8 first phases, all salt-diet, ran longer than that, up to 1,626 s, without being killed.
+   The two walls are long because the client waited.
+2. **§2's table has 3781 s for Crc32, Pro, salt-diet.** The three walls are 3,780.7, 1,292.3 and 5,523.2 s; 2,840 s of the first and 4,690 s of the third are such time, and without it the median is 941 s and not 3,781 s
+   (the rule, and this figure, are those of the addendum of 2026-12-23 in `RESULT-cost-tables-v3-2026-09-29.md`).
+3. **§3 is true of the two caps that it names.** The third of §M5 of the freeze, the client's own limit of 1,800 s for a turn, ended 5 turns of the chain, all in these two cells.
+
+What does not move: every verdict, reach and token figure; the kills by arm, 2 of 12 and 0 of 11; and the ruling (B), which rests on the landing and not on the reason of the kill.
+The walls stay the figures of record. Found by the seat `paper`, which held the reasons of the published results against their tables.

@@ -404,3 +404,15 @@ l6vgfs02   never                         -                           in the turn
 
 Idle: the time between the last step of any conversation of the cell and the next message, where it is more than two minutes. No other cell has such a time. With these three walls less that time, §2's
 salt-diet median would be 852.9 s and not 882.5 s. `0/8 aborted` in the row of `l6vgps02`: the suite aborts before it prints a total, as it does for `l6vsft02`, whose field is empty.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): §6 reads a likeness of two files as a share of the given lines. APPENDED; everything above is unchanged.
+§6 says that "the salt-diet arm rewrites far more of the seed tree on both problems". The figures above that sentence are `retained`: twice the lines that the given and the delivered file have in common, over
+the lines of both. It falls when lines go, and it falls when lines are added. The given lines that still stand are counted in `evidence/level6-cells-2026-12-22/cells.tsv` (`kept`), and there the two arms
+overlap on both problems: of the 377 given lines of Paxos the plain cells keep 370, 371 and 371 and the salt-diet cells 372, 355 and 96;
+of the 102 given lines of LRU the plain cells keep 100, 82 and 100 and the salt-diet cells 91, 72 and 91.
+The files that salt-diet delivered are the longer ones: 586 to 678 lines against 382 to 387 on Paxos, and 421 to 470 lines against 108 to 114 on LRU.
+One cell of the twelve kept less than half of what it was given, `l6vbps03` with 96 of 377, and that is the one that §6 calls REPLACED. The sentence should read:
+
+> On both problems the salt-diet arm's files are far less like the given ones, mostly because they are longer. One salt-diet cell, `l6vbps03`, replaced most of the given lines.
+
+What does not move: every figure of `retained`, each class, and the comparison with level 4, which is of the same measure. Found by the seat `paper`, which held the reasons of the published results against their tables.

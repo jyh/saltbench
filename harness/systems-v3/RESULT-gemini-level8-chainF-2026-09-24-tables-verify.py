@@ -3,6 +3,7 @@ RESULT-gemini-level8-chainF-2026-09-24-cells.tsv and evidence/l8-chainF-2026-09-
 usage, from any folder: python3 RESULT-gemini-level8-chainF-2026-09-24-tables-verify.py [RESULT.md] [--selftest]"""
 import json, os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, main, table
 N, E = 'RESULT-gemini-level8-chainF-2026-09-24', os.path.join(H, '../../evidence/l8-chainF-2026-09-24/'); R = table(os.path.join(H, N + '-cells.tsv'))
 P = {(x['id'], x['phase']): x for x in json.load(open(E + 'phase_facts.json'))}; ARMS, med = ('plain', 'salt-diet'), statistics.median
@@ -34,7 +35,8 @@ def check(path):
     D.derived('§5 ·', [' '.join([NAME[m], p] + [T(m, p, a, ph) for ph in (1, 2) for a in ARMS]) for m in ('3.1-pro-high', '3.8-flash-high') for p in ('Paxos', 'FreeList', 'LZW')], 'model problem p1 plain p1 salt-diet p2 plain p2 salt-diet')
     D.derived('§9 ·', ['per-cell harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-cells.tsv (%d rows; the copy leg Crc32-pro-cp is excluded,' % len(R), 'it is ADDENDUM A of the chain-D result)', 'per-phase evidence/l8-chainF-2026-09-24/phase_facts.json (%d records)' % len(P)])
     D.quoted('§9 ·', 4, 'names of files, and the times in the end markers of the run', '53705ab6f51f')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '5fda9019cf4a', '240a0083948f')
+main(check, os.path.join(H, N + '.md'), '5fda9019cf4a', '67e87913c6f8')
