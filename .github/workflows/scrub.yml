@@ -452,7 +452,7 @@ jobs:
             n=$((n + 1))
           done
           echo "self-tests run: $n"
-          [ "$n" -ge 30 ] || { echo "FAIL: 30 verifiers had a self-test when this number was last raised (2026-12-22)"; exit 1; }
+          [ "$n" -eq 35 ] || { echo "FAIL: 35 self-tests have to run, not $n: one was lost, or one is new and this number has to say so"; exit 1; }
       - name: every published RESULT is on the list of checkers, and the checkers are green on their own files
         # The step above asks whether a verifier CAN fail; nothing asked whether it passes on the file that it is about.
         # A new RESULT needs a row in harness/RESULT-CHECKERS.tsv: a command, or NONE.
