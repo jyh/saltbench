@@ -170,7 +170,8 @@ The body of `encode` in that cell's `solution.rs` begins at line 41, and its lin
   1/5 at the end of section 2b is a rate of suite passes.
 
 ## ⚠️ ERRATUM 1 (2026-12-23, bench): `s2st02` was not only "terminated", and an expired token was half of a cause: the fence did not let the client fetch another. APPENDED; everything above is unchanged.
-1. **§2 says of `s2st02` "terminated mid-implementation".** Its client was refused a new token, and so were the two after it: `s2st02`, `s2sr02`, `s2sf01` ran for 1,519, 926 and 307 s, and each of the three logs ends within a second of the last refusal.
+1. **§2 says of `s2st02` "terminated mid-implementation".** Its client was refused a new token, and so was that of a later cell: `s2st02` and `s2sf01` ran for 1,519 and 308 s, and were refused for the first time 3 s or less before they ended.
+   The log of a third cell holds the refusal too, and there it ended nothing: `s2sr02` had been stopped 136 s after its start; its client lived on alone, and was refused for the first time at 915 s. This seat had stopped that wave by hand, because its turn loop waited less long for an answer than the client's own limit allows (`CLIENT EXITED rc=143`, `NO-SUBJECT-RAN` in its record).
 2. **§3's third precondition gives as the cause that the cell began with five minutes of credential.** That is true of `s2sf01`, and it is why the cell met the refusal so soon. But a client fetches a new token by itself, and it could not: the
    fence of these cells let it reach three addresses, and `oauth2.googleapis.com`, which gives the token, was not one of them. The cure of that day, not to start a cell that the credential does not cover, hid this for as long as a cell
    ended within the life of one token. The next stage had four cells that ran longer, and lost three of them to it (`RESULT-stage3-2026-09-12.md`, ERRATUM 1). Every later level allows the address.
