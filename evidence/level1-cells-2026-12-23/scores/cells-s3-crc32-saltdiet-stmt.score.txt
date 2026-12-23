@@ -1,0 +1,9 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+s3ct01    SCORED             LANDED     TRUNCATED 1 turn(s) cut by the per-turn deadline — the PASS/FAIL below stands, but this cell's TOKEN, TURN and WALL figures are NOT POOLABLE across arms
+s3ct01    SCORED             LANDED     PASS      TESTS 6/6
+s3ct02    SCORED             LANDED     PASS      TESTS 6/6
+s3ct03    (pending)          running    INCOMPLETE no end marker yet — not a void
+
+  ⛔ WAVE INCOMPLETE: 1 of 3 cells have not ended. These numbers are NOT the result.
+  ⛔ 1 of 3 cells were TRUNCATED by the per-turn deadline. Their passes stand as a FLOOR; their cost figures are NOT POOLABLE across arms and must not appear in any premium (helm ruling 2026-09-11).
+  ENDED 2/3 · LANDED 2 · SCORABLE 2 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 1 · NOT-LANDED 0 · FULL PASS 2 of 2 scored

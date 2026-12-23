@@ -174,3 +174,14 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): one cut turn of level 1 is not in the table, and §T2 gives one arm a loss that both had. APPENDED; everything above is unchanged.
+1. **§T0, "TRUNCATED: 3", and §T1, "3 + 5 = 8": with `s3ft03` they are 4, and 4 + 5 = 9.** The client wrote its line for a cut turn in that cell too (`trunc` in `RESULT-stage3-cells-2026-09-12.tsv`). The column stands on
+   the scorer's word, and of a cell that did not land the scorer says NOT-LANDED and no more. The cell is salt-diet, as the others are.
+   Nor is that line the limit itself: a turn ran to the client's own 1,800 s in 9 of the 38 cells of level 1 that `evidence/agy-held-turns-2026-12-23/turns.tsv` has, all salt-diet, and the client wrote its line for 4 of them.
+2. **§T2, "token-refresh attrition, all salt-diet": "all salt-diet" is true of the 4 cells that ran and did not land, and not of all that are missing.** Of the 4 that never fired 3 are plain, as §T0 says. A refused token refresh
+   ended three of the 4 that ran, and it was this harness's own fence that refused; `s3ft02` had stopped before (ERRATUM 1 of `RESULT-stage3-2026-09-12.md`). ERRATUM 1 of `RESULT-p1-greenfield-2026-09-13.md` corrects the same sentence there.
+3. **The row of `b4ps02`** has the first of the scorer's two lines for it, on what its own note declares. The second is the verdict of the suite: PASS, 17/17, and §R5 of `RESULT-gemini-brownfield-level4-2026-09-14.md` counts the cell as a pass.
+   It is not the only cell here that declared itself: `b4lzs01` did too, and its row says PASS because the scorer reads a claim only under the heading `## Claims` (ERRATUM 1 of that file).
+
+What does not move: every token, wall, turn, command and score.
