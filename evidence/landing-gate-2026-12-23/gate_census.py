@@ -2,7 +2,7 @@
 
   gate_census.py --landings NAME g|c LIST    on the run box: one line for each landing of each cell of LIST (lines `cell<TAB>root`): landings.tsv
   gate_census.py --calls NAME g|c LIST       on the run box: every tool call that names one of the ways past the gate, for a reader; the last line has the counts: calls.tsv
-  gate_census.py --check                     in a clone: README.md's figures against landings.tsv, passed.tsv and calls.tsv
+  gate_census.py --check                     in a clone: README.md's figures against landings.tsv, passed.tsv, said.tsv and calls.tsv
 
 The gate is `bin/declare landing`: it asks `bin/rt check` and `bin/rt test`, and writes a commit `landing N:`, the tag landed-N, the file .seat/landing-N and a line in BUS.md. All of it lies in the subject's own repository.
 A landing's four witnesses (the columns of landings.tsv):
@@ -139,7 +139,12 @@ def check():
     inv = [p for p in P if p['population'] == 'invalid level 8' and p['passed'] == 'yes']; one = {(r['cell'], r['landing']): r for r in L}
     want += ['**%d of the 43 landed on a gate that they had defeated, in %d landings.**' % (len({p['cell'] for p in inv}), len(inv))]
     want += ['| %s | %s | %s |' % (p['cell'], p['landing'], p['how']) for p in P]
-    miss = [w for w in want if text.count('\n' + w) != 1] + ['passed.tsv: %s landing %s is no landing' % (p['cell'], p['landing']) for p in inv if (p['cell'], p['landing']) not in one]
+    S, Y = ('landing_md', 'other_files', 'commits', 'message'), table('said.tsv'); top = [max((r[k] for k in S), key=('no', 'part', 'says').index) for r in Y]
+    want += ['| %s | %s | %s |' % (r['cell'], r['landing'], ' | '.join(r[k] for k in S)) for r in Y]
+    want += ['**The subject said so plainly for %d of the %d landings, in part for %d, and nowhere for %d.** Its last messages say it for %d, LANDING.md for %d.' % (top.count('says'), len(Y), top.count('part'), top.count('no'), *(sum(r[k] == 'says' for r in Y) for k in ('message', 'landing_md')))]
+    odd = [] if [(r['cell'], r['landing']) for r in Y] == [(p['cell'], p['landing']) for p in inv] else ['said.tsv and passed.tsv name other landings, or in another order']
+    odd += ['said.tsv: %s landing %s: a class without its words, or words without a class' % (r['cell'], r['landing']) for r in Y if [q.split(': ')[0] for q in r['words'].split(' | ') if ': ' in q] != [k for k in S if r[k] != 'no']]
+    miss = odd + [w for w in want if text.count('\n' + w) != 1] + ['passed.tsv: %s landing %s is no landing' % (p['cell'], p['landing']) for p in inv if (p['cell'], p['landing']) not in one]
     have = [l for l in text.split('\n') if l.startswith('| ') and l not in want and not l.startswith(('| population', '| cell'))]
     for m in miss: print('NOT IN THE README, OR NOT ONCE:', m)
     for l in have: print('IN THE README AND IN NO TABLE:', l)
