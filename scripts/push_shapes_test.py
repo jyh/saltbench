@@ -40,7 +40,8 @@ CLEAN = "nothing wrong with this line"
 # marks that a reader of `git log` has put between two messages, here or in a sibling; a message can hold any of them
 # (one at a time: two marks in one message can undo each other)
 MARKS = ("@@PATHCOMMIT@@", "@@JASCOMMIT@@", "@@GATESCAN@@", "\x1e", "\x1f")
-BASE = {"paths": "private_paths_history_baseline.tsv", "infra": "infra_names_history_baseline.tsv", "tree": "infra_names_baseline.tsv"}
+BASE = {"paths": "private_paths_history_baseline.tsv", "infra": "infra_names_history_baseline.tsv", "tree": "infra_names_baseline.tsv",
+        "path message": "private_paths_message_baseline.tsv", "name message": "infra_names_message_baseline.tsv"}
 
 
 def gate(tree, name):
@@ -73,6 +74,7 @@ class Words:
         assert not any(g.scan([("f", "\n".join((CLEAN, *MARKS)))]) for g in (paths, trailers, infra))
         subject = gate(tree, "check_pr_descriptions.py")
         self.lane = next(w for w in subject.lane_words() if subject.subject_scan([("f", f"for {w} only", "body")]))
+        self.listed = hasattr(infra, "load_message_baseline")       # a list of published messages in which a name is accepted
         self.infra, self.line_sha, self.keyed = infra, paths.line_sha, hasattr(paths, "history_key")
         self.path_key = (lambda sha: paths.history_key(sha, "leak.txt", "at " + self.path)) if self.keyed else (lambda sha: (sha[:12], self.what))
         self.secret = sorted(filter(None, (self.path, self.key, host, self.name, self.key.lower(), self.lane, self.pointer)), key=len, reverse=True)
@@ -408,6 +410,28 @@ def alone_pointer_in_a_tag(r):
     return Alone(wrong)
 
 
+# accepted by a committed list of MESSAGES, which names a published commit: the scan by itself, for CI reads a range that holds old commits. The message of that
+# commit passes, and nothing else does: no other commit, no file and no header of this one, no finding of another gate
+def listed(r, which, s, *row, want): r.accept(which + " message", s, *row); got = scan_alone(r, r.A + "..HEAD")[0]; return Alone([] if got == want else [f"exit {got}, not {want}"])
+
+
+def alone_listed_path(r): return listed(r, "path", message_path(r), r.w.what, want=0)
+def alone_listed_path_then_another(r): s = message_path(r); r.add("b.txt", msg="docs: x\n\nat " + r.w.path); return listed(r, "path", s, r.w.what, want=1)
+def alone_listed_path_in_its_file_too(r): return listed(r, "path", r.add("leak.txt", "at " + r.w.path, "docs: x\n\nat " + r.w.path), r.w.what, want=1)
+def alone_listed_path_in_its_header_too(r): s = tagged_merge(r, r.w.name, "at " + r.w.path); return listed(r, "path", r.raw(r.g("cat-file", "commit", s) + "\n\nat " + r.w.path), r.w.what, want=1)
+def alone_listed_path_in_a_header_alone(r): return listed(r, "path", tagged_merge(r, r.w.name, "at " + r.w.path), r.w.what, want=1)
+def alone_listed_path_beside_a_url(r): return listed(r, "path", r.add("a.txt", msg=f"docs: x\n\nat {r.w.path}\nsee {r.w.url}"), r.w.what, want=1)
+def alone_listed_path_beside_a_name(r): return listed(r, "path", r.add("a.txt", msg=f"docs: x\n\nat {r.w.path}\n{box(r)}"), r.w.what, want=1)
+def alone_listed_name(r): return listed(r, "name", message_name(r), "BODY", want=0)
+def alone_listed_name_in_the_subject(r): return listed(r, "name", r.add("a.txt", msg="docs: " + box(r)), "SUBJECT", want=0)
+def alone_listed_name_in_the_other_part(r): return listed(r, "name", message_name(r), "SUBJECT", want=1)
+def alone_listed_name_in_both_parts(r): return listed(r, "name", r.add("a.txt", msg=f"docs: {box(r)}\n\n{box(r)}"), "SUBJECT", want=1)
+def alone_listed_name_then_another(r): s = message_name(r); r.add("b.txt", msg="docs: x\n\n" + box(r)); return listed(r, "name", s, "BODY", want=1)
+def alone_listed_name_beside_a_path(r): return listed(r, "name", r.add("a.txt", msg=f"docs: x\n\n{box(r)}\nat {r.w.path}"), "BODY", want=1)
+def alone_listed_name_in_a_header(r): return listed(r, "name", tagged_merge(r, r.w.name, box(r)), "BODY", want=1)
+def alone_listed_name_in_a_bad_row(r): return listed(r, "name", message_name(r)[:12], "BODY", want=2)
+
+
 # clean pushes: what the arm must NOT refuse
 def clean_push(r): r.add("a.txt")
 def clean_root(r): r.orphan(); r.add("ok.txt"); return None, TO_X
@@ -551,6 +575,12 @@ def scan_alone(r, rng):
     return p.returncode, (p.stdout + p.stderr).decode("utf-8", "replace")
 
 
+def alone_tree_without_a_word(r):
+    """This program, asked for another checkout and not told which: a refusal, and no traceback."""
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--tree"], capture_output=True, text=True)
+    return Alone([] if p.returncode == 2 and "Traceback" not in p.stderr else [f"exit {p.returncode}, not 2, or a traceback"])
+
+
 def alone_scan_of_nothing(r):
     """An empty range, and a blob that is not there: could not look, never clean."""
     wrong = [] if scan_alone(r, "HEAD..HEAD")[0] == 2 else ["an empty range is not exit 2"]
@@ -640,6 +670,9 @@ def run(tree, words, name):
 
 def main(argv):
     tree = HERE
+    if argv == ["--tree"]:
+        print("push_shapes_test: --tree wants the folder of another checkout behind it", file=sys.stderr)
+        return 2
     if argv[:1] == ["--tree"]:
         tree, argv = os.path.abspath(argv[1]), argv[2:]
     unknown = [a for a in argv if a not in CASES]
@@ -651,9 +684,11 @@ def main(argv):
     except (AssertionError, AttributeError, OSError) as e:
         print(f"push_shapes_test: the fixtures could not be read out of the gates: {type(e).__name__}: {e}", file=sys.stderr)
         return 2
-    names = argv or [n for n in CASES if words.pointer or "pointer" not in n]
+    names = argv or [n for n in CASES if (words.pointer or "pointer" not in n) and (words.listed or "listed_name" not in n)]
     if not words.pointer:
         print("NOT RUN: the pointer cases (this repository's paths gate has no shape of new text)")
+    if not words.listed:
+        print("NOT RUN: the cases of a listed name (this repository's infra gate has no list of accepted messages)")
     with concurrent.futures.ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 2)) as pool:
         results = list(pool.map(lambda n: run(tree, words, n), names))
     bad = 0
