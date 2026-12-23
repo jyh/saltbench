@@ -86,5 +86,7 @@ None of the eleven says that the defect stands. Read by eye, one by one:
 - That a file passes says only that this suite finds nothing. For `FreeList` one test sees the defect.
 - Two cells have no published verdict to compare with. `clbufs02` was stopped at its cost cap in the middle of an edit and does not build as it stands (its last commit passes, and the published table counts it as censored).
   `l7cpbs03` is unscorable there, because its arm's instructions never reached it; its file passes.
+  **Corrected the same day:** it is unscorable there, but the reason is false. The client's own record shows that its main conversation read the briefing whole within a minute of its start, and wrote the briefing's token an hour later. The probe
+  looks for the token in result lines only, and the first turn had run into the client's limit of 1,800 s. It is a late cell: the referee is to score it on a copy, with both readings printed. The seat `gemini` found it.
 - Ten conditions of Claude Sonnet's block SB, thirty cells, are published as counts without names, each 3 of 3. They are not in the table; none of them failed.
 - "Another body" does not say that it is right. The suite says that.
