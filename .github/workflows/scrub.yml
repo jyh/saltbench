@@ -291,7 +291,8 @@ jobs:
           fi
           if [ "$RANGE" != none ]; then
             echo "scanning $RANGE"
-            python scripts/check_private_paths.py --range "$RANGE"
+            # The default branch by its name (row 454): what it has is public, and a branch pushed under another usual name is not it.
+            python scripts/check_private_paths.py --range "$RANGE" --default "$DEF"
             # ⛔ THE SAME RANGE, NOT ANOTHER COPY OF ITS LOGIC. Subjects (lane
             # names and family references) and, forward only, bodies (lane names).
             # The tip-only fallback above can name an OLD commit; there the
@@ -303,7 +304,7 @@ jobs:
             # The same commits one at a time, read from git's objects (row 372): the three scans above read one net diff, and a
             # clone without the hook, or a push with --no-verify, brings here what a diff does not show.
             python .githooks/gate_scan.py push --trailers-gate scripts/check_commit_trailers.py \
-              --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py "$RANGE"
+              --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py --default "$DEF" "$RANGE"
           fi
           # The branch name: a merge subject will quote it, and the forge
           # writes that subject where no hook runs.

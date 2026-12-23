@@ -54,7 +54,7 @@ harness/systems-v3/RESULT-ZF-gemini4-argon-2026-10-25.md	cd harness/systems-v3/ 
 harness/systems-v3/RESULT-ZF-gemini4-argon-2026-10-25.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-agy-lzw-briefed-2026-09-11.md	NONE
 harness/systems-v3/RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md	NONE
-harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	NONE
+harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	python3 harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md
 harness/systems-v3/RESULT-argon-refuter-2026-10-19.md	python3 harness/systems-v3/RESULT-argon-refuter-2026-10-19-verify.py
 harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	python3 harness/systems-v3/RESULT-arm-coverage-2026-09-10-tables-verify.py
