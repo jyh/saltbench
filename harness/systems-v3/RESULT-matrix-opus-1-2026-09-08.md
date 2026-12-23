@@ -299,4 +299,5 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 ```
 The rest of the file has both figures right: the scoring section says 37 cells, "THE ANSWER" 33 priced, and the end of "THE PREDICTION" 0.2468. The
 registered 0.30458 gates the test, not this figure, so no premium, no sign and no p-value moves. Found by
-`RESULT-matrix-opus-1-2026-09-08-tables-verify.py`, which compares every line of this file's tables with the tracked prices.
+`RESULT-matrix-opus-1-2026-09-08-tables-verify.py`, which compares every row of this file's tables with the
+tracked prices, and a line that no tracked file has with its published text.
