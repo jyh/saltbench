@@ -23,8 +23,8 @@ comparison goes the other way: the lines of the document are the population, and
 
 WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed); a wrong number in a NAME of a heading (`ERRATUM 1`, `LEVEL 7`,
 `rc=0`, `O37`), and one written there as a word, unless a piece has it; a figure that is wrong in the tracked tables too; an error that a quoted line had on
-the day it was published, for a pin says that the line is the same and not that it is right; that the layout was right on that day; and where in its line a
-word stands, for runs of spaces are one space."""
+the day it was published, for a pin says that the line is the same and not that it is right; that the layout was right on that day; where in its line a
+word stands, for runs of spaces are one space; and a code block in the forms that the note at BARE lists, which a later addendum could have."""
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d[\dx](?::\d\d)?Z?\b')      # `01:3x` is an hour too, its last digit not written
@@ -72,7 +72,10 @@ def keyed(rows, *cols):
 
 QUOTE = re.compile(r' {0,3}> ?')
 FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
-# a table that does not begin with a pipe; one in HTML; a code block that begins in the line of a list's mark
+# a table that does not begin with a pipe; one in HTML; a code block that begins in the line of a list's mark. Not every code block of a list is seen: a fence
+# in the second line of an item, closed at the margin; a quotation in an item (`- > `) with a fence in it; text five spaces or more after the mark; a line that
+# begins with spaces and then a tab; a fence behind an open HTML block. A page shows those as code and this check reads them as prose, or the reverse. No
+# published file has one.
 BARE = re.compile(r'\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre|h[1-6])\b|\s*(?:[-*+]|\d+[.)])\s+(?:`{3,}|~{3,})', re.I)
 # a heading in a form that this check does not read: five marks or more, spaces before them, a tab after them, or a line of = or - under a line of text
 HEAD, UNDER = re.compile(r' {0,3}#{1,6}(?:\s|$)'), re.compile(r' {0,3}(?:=+|-+)\s*$')
