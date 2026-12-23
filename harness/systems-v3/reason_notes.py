@@ -96,8 +96,10 @@ def say_refusals():
 
 def say_lzw():
     O = table('evidence/token-refusals-2026-12-23/others.tsv'); assert {r['allowed'] for r in O} == {'no'} and 'yes' not in {r['landed'] for r in O}; ran = [r for r in O if int(r['log_s'])]; dead = [r for r in O if r not in ran]
-    assert [r['cell'] for r in ran] == ['s2st02', 's2sr02', 's2sf01'] and all(int(r['log_s']) - int(r['last_s']) < 2 for r in ran)
-    return ['%s ran for %s, %s and %s s, and each of the three logs ends within a second of the last refusal' % (', '.join('`%s`' % r['cell'] for r in ran), *(big(int(r['log_s'])) for r in ran)), '%d more clients of those days were refused in their first second (%s)' % (len(dead), ', '.join('`%s`' % r['cell'] for r in dead))]
+    ended = [r for r in ran if int(r['last_s']) <= int(r['ran_s'])]; after = [r for r in ran if int(r['first_s']) > int(r['ran_s'])]; assert [r['cell'] for r in ended] == ['s2st02', 's2sf01'] and [r['cell'] for r in after] == ['s2sr02'] == [r['cell'] for r in O if r['landed'] == '-']; third, = after
+    return ['%s ran for %s and %s s, and were refused for the first time %d s or less before they ended' % (' and '.join('`%s`' % r['cell'] for r in ended), *(big(int(r['ran_s'])) for r in ended), max(int(r['ran_s']) - int(r['first_s']) for r in ended)),
+            '`%s` had been stopped %s s after its start; its client lived on alone, and was refused for the first time at %s s' % (third['cell'], big(int(third['ran_s'])), big(int(third['first_s']))),
+            '%d more clients of those days were refused in their first second (%s)' % (len(dead), ', '.join('`%s`' % r['cell'] for r in dead))]
 
 
 def say_ss(here='this block'):
@@ -210,6 +212,7 @@ def say_fault():
     """the three cells that a refused token ended, and what the tables of tokens and of cost have for them"""
     said, = say_level4(); cells = re.findall(r'`(s3\w+)`', said); assert len(cells) == 3; F = text('harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md').split('\n## ⚖️ ADDENDUM')[0]
     rows = [l for l in F.split('\n') if l.startswith('| ') and any('| %s |' % c in l for c in cells)]; assert len(rows) == 3 and all('| DEADLINE |' in l and l.count('≥') == 2 for l in rows)
+    assert [r['done_reason'] for r in table('evidence/token-refusals-2026-12-23/refusals.tsv') if r['cell'] in cells] == ['TURN-TIMEOUT'] * 3
     return [said]
 
 
@@ -280,7 +283,9 @@ def say_chain_f():
     P, T, cut = chain('F'); C = {r['id']: r for r in table('harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-cells.tsv')}; cells = sorted({k[0] for k, _ in cut}); assert one(C[c]['arm'] for c in cells) == 'salt-diet' and 'l8xpsr01' in cells
     still = [t for _, t in cut if t[1] > STOP]; busy = [t for _, t in cut if t[1] <= STOP]; assert all(t[2] for t in still); G = collections.defaultdict(list); [G[C[c]['served'], C[c]['problem'], ph, C[c]['arm']].append(P[c, ph]['T']) for c, ph in P]
     pairs = [(G[k], G[k[:3] + ('salt-diet',)]) for k in list(G) if k[3] == 'plain']; assert all(min(s) > max(p) for p, s in pairs)
-    return ['ended %d turns in %d cells, all salt-diet' % (len(cut), len(cells)), 'In %d of the %d an agent had taken a step in the last %d s. In the other %d nothing had moved for %d to %d s, and a command was open.' % (len(busy), len(cut), max(t[1] for t in busy), len(still), min(t[1] for t in still), max(t[1] for t in still)),
+    ph = [k for k, _ in cut]; two = sorted({c for c, p in ph if p == '2'}); arms = collections.Counter(r['arm'] for r in C.values()); assert set(arms) == set(ARMS) and {c for c, _ in P} == set(C) and len(set(ph) & {(c, '2') for c in two}) == len(two)
+    return ['ended %d turns in %d cells, all salt-diet' % (len(cut), len(cells)), '%d of the turns were in a first phase and %d in a second (%s)' % (sum(p == '1' for _, p in ph), sum(p == '2' for _, p in ph), ', '.join('`%s`' % c for c in two)),
+            'it was met by %d of the %d salt-diet cells and by none of the %d plain ones' % (len(cells), arms['salt-diet'], arms['plain']), 'In %d of the %d an agent had taken a step in the last %d s. In the other %d nothing had moved for %d to %d s, and a command was open.' % (len(busy), len(cut), max(t[1] for t in busy), len(still), min(t[1] for t in still), max(t[1] for t in still)),
             'in each of the %d comparisons every salt-diet cell, cut or not, has more T than every plain one' % len(pairs)]
 
 
@@ -322,9 +327,9 @@ PIN = {
     V + 'RESULT-gemini-flash-level5-2026-09-15.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'a232a79fa97d'),
     V + 'RESULT-gemini-level6-2026-09-17.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '0f21164d0af8'),
     V + 'RESULT-gemini-level8-chainD-2026-09-24.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7b8a1d75d120'),
-    V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f16b28a9cca5'),
+    V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '9fecae4f58b1'),
     V + 'RESULT-correctness-tables-v3-2026-10-01.md': ('## NOTE 2 (2026-12-23, bench)', 'a1d2c615bfba'),
-    V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': ('## NOTE (2026-12-23, bench)', '2b27b67656b0'),
+    V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': ('## NOTE (2026-12-23, bench)', '9132eeb8bdee'),
     V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', 'cf6701771638'),
     V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': ('## NOTE (2026-12-23, bench)', '16ae0da7461f'),
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
@@ -336,8 +341,8 @@ PIN = {
     V + 'RESULT-claude-blockTWS-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '125c7dc3942c'),
     V + 'RESULT-gemini-blockTA-2026-11-20.md': ('## NOTE 1 (2026-12-23, bench)', '374d83b63ee8'),
     V + 'RESULT-gemini-blockTWA-2026-11-29.md': ('## NOTE 1 (2026-12-23, bench)', 'ebf7af0ded84'),
-    V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '5a3ab5e7f832'),
-    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', 'e83270bae3e0'),
+    V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '7b879128b2cd'),
+    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', '8cc5de183837'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
 }
 
