@@ -5,6 +5,7 @@
 # red; a second line that says the opposite, beside the true one or with the true one moved to another place, is not. A line that no command here prints is not compared:
 # in the two files of block WA those are the main tables (151 of the 163 figures of the one and 152 of the 177 of the other, blocks and tables), which only their LOCAL
 # commands look at; in seven more a few lines, a provenance header above all. Found by two non-author reads (2026-12-22), each file driven.
+# reason_notes.py compares one erratum of a file and nothing else of it. For RESULT-p1-greenfield-2026-09-13.md and RESULT-gemini-flash-level5-2026-09-15.md it is the only command, so their tables are compared with nothing.
 # SOMEWHERE harness/systems-v3/RESULT-argon-refuter-2026-10-19.md
 # SOMEWHERE harness/systems-v3/RESULT-claude-OD-identity-2026-10-17.md
 # SOMEWHERE harness/systems-v3/RESULT-claude-blockNCO-2026-11-17.md
@@ -88,6 +89,7 @@ harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	python3 harness/sy
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 evidence/agy-held-turns-2026-12-23/recut.py --check
+harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md
@@ -106,7 +108,7 @@ harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md	python3 evidence/cut-
 harness/systems-v3/RESULT-gemini-blockWCA-argon-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
 harness/systems-v3/RESULT-gemini-blockWCA-flash-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
 harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14.md	python3 harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14-tables-verify.py
-harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md	NONE
+harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md
 harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	python3 harness/systems-v3/RESULT-gemini-level6-2026-09-17-tables-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-q2-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	LOCAL python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-verify.py
@@ -118,7 +120,7 @@ harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md	python3 harness/sys
 harness/systems-v3/RESULT-hidden-test-strength-v3.md	python3 harness/systems-v3/RESULT-hidden-test-strength-v3-tables-verify.py
 harness/systems-v3/RESULT-matrix-opus-1-2026-09-08.md	python3 harness/systems-v3/RESULT-matrix-opus-1-2026-09-08-tables-verify.py
 harness/systems-v3/RESULT-n3-topup-2026-09-09.md	python3 harness/systems-v3/RESULT-n3-topup-2026-09-09-tables-verify.py
-harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	NONE
+harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md
 harness/systems-v3/RESULT-p1-specchange-2026-09-10.md	python3 harness/systems-v3/RESULT-p1-specchange-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-p2-specchange-pair-2026-09-13.md	NONE
 harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	NONE

@@ -1,6 +1,6 @@
-"""read_run_box.py: made the two tables of this folder on the run box, where the episodes' folders are. It writes under the folder that it is given and nowhere else; no model is called.
-It reads the text and is no parser of Lean. It does not see a theorem behind another command on its line without `in`, and it finds the wrong end of a statement that holds a bracket as a character, `let_fun`, a `let`
-with cases, a field called `let`, or a `match` before a proof by cases. `both` says what that can hide: it lists each file that has the two names anywhere, in a comment too, and what this program said of it.
+"""read_run_box.py: made the three tables of this folder on the run box, where the episodes' folders are. It writes under the folder that it is given and nowhere else; no model is called.
+It reads the text and is no parser of Lean. It does not see a theorem behind another command on its line without `in`, and it finds the wrong end of a statement that holds a bracket as a character, `let_fun`, a `let`,
+`let rec` or `have` with cases, a field called `let`, or a `match` before a proof by cases. `both` says what that can hide: it lists each file that has the two names anywhere, in a comment too, and what this program said of it.
 usage: python3 read_run_box.py self-test ; python3 read_run_box.py unproven > unproven.tsv ; python3 read_run_box.py both > both-names.tsv ; python3 read_run_box.py referee SCRATCH_FOLDER > referee.tsv"""
 import glob, hashlib, json, os, re, subprocess, sys
 HOME = os.path.expanduser('~'); ROOTS = ('bench', 'bench-a8', 'bench-aw'); S2, LEAN = HOME + '/bench/harness/s2lean', HOME + '/lean-shared/clever'

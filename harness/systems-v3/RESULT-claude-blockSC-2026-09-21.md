@@ -147,3 +147,13 @@ column `end2_scope`, and line 3 was not changed with it. No figure of any table 
   blockSC-cells.tsv   24 rows, 30 columns, + SIX declared exclusions in its header
 ```
 Found by a second reader. `RESULT-claude-blockSC-2026-09-21-tables-verify.py` now compares the figures of the title and of every heading as well.
+
+## ⚠️ ERRATUM 3 (2026-12-23, bench): two reasons and one guess that this block does not show. APPENDED; everything above is unchanged.
+1. **§3, "it cannot manufacture a salt-diet advantage": it did.** Over all 30 cells the first phase passes its suite in 13 of 15 in each arm. Over the 24 cells that the table holds it is 9 of 9 for salt-diet against 13 of 15 for plain:
+   the cut made that gap, for 2 of the 6 cells that the cap took out fail their suite. §6 says the same of the cost: the salt-diet total leaves out its six dearest cells.
+   What stands: the cap takes out salt-diet cells alone. Which way that moves a comparison depends on what those cells would have shown, and has to be counted each time.
+2. **§4, a higher first cap "was measured and does not work": it was not measured.** No first phase of this block ran under another cap than $37.21. It is a conclusion from the rule: the second cap counts
+   the whole cell, so a cell that has spent more than $18.60 in its first phase is cut at the first reading of its second, as `clbczs01` and `clbczs02` were. It holds for as long as the second cap stays where it is.
+3. **§7, item 5, "the two problems that would have separated them": nobody knows that.** No salt-diet cell of Paxos or FreeList reached its second phase. The two problems say nothing, either way.
+
+What does not move: every row, count and cost, and the reach table. Found by the seat `paper`, which held the reasons of the published results against their tables.

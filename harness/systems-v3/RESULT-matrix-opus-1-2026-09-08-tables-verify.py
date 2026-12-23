@@ -5,6 +5,7 @@ usage, from any folder: python3 RESULT-matrix-opus-1-2026-09-08-tables-verify.py
 import collections, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main
+import reason_notes
 from matrix1_prices import CELL, FLOOR, SIGMA, TASKS, key, med, of, prices, reading, sources, tail
 N, LAST = 'RESULT-matrix-opus-1-2026-09-08', 'd6b53ee4'      # the cell that decided the sign test; the file was begun before it landed
 PRICE = prices()[0]
@@ -49,7 +50,8 @@ def check(path):
     D.derived('CORRECTNESS: **N = 0.**', ['PASS %d · FAIL %d · CAP-COST %d · FAILED-BOOT %d of %d LANDED cells, %d pass' % (end['LANDED', True], end['LANDED', False], kinds['CAP-COST'], kinds['FAILED-BOOTS'], landed, end['LANDED', True]),
         'four of five problems TIE at 100%% on both bare arms ⇒ the instrument did not separate them [2026-12-22: these are pass RATES. The registered COUNT is not equal on %s problems (reading A) or %s (B): see the addendum of the reading named below]' % tuple(word[a] for a in ahead), 'all six +stmt cells PASS 8/8, both arms'])
     D.heading('`plain` is ahead of `salt-diet` on %s of five problems under reading A and on %s under reading B, and `salt-diet` on none (one-sided p = %s and %s)' % (*(word[a] for a in ahead), *('%g' % tail(a, a) for a in ahead)))
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '552a0a20f9de', 'fddefbfd9f86')
+main(check, os.path.join(H, N + '.md'), '552a0a20f9de', 'a0d0e87def69')

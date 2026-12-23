@@ -2408,3 +2408,15 @@ Its sentence on who said so should end: in part for **five**, and nowhere for **
 §Q4's standing confound names "all ten TRUNCATED / SELF-NOT / PERSIST-INDETERMINATE / false_done cells in level 7 ... ten of ten". By the cells' own notes there are eleven: `l7spfb01` (Pro, salt-diet) declares each of its
 8 requirements PARTIAL in a note without the heading behind which the scorer looks. The sentence should read: **eleven of eleven, zero plain, zero Flash.** The cells that are truncated, indeterminate or false-done are
 ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-declared-2026-12-23/` has the claims of every cell of record.
+
+# ⚖️ ADDENDUM 58 — **NOT A COUNT ADDENDUM: FOUR REASONS THAT THIS FILE COPIED FROM RESULTS ARE CORRECTED THERE, AND HERE. NO CONDITION MOVES.**
+*bench, 2026-12-23.* The results have their errata of the same day; the figures of all of them come from `harness/systems-v3/reason_notes.py`.
+- **§U2, "the CAP is the common cause, not the treatment"** (blocks SG and SS). In block SS the cap stopped 2 cells, both salt-diet, and neither passes its suite. In block SG it stopped 5, all salt-diet, and 4 of them pass. Neither block can
+  separate the cap from the treatment. True is that in both the cap stops cells of the salt-diet arm alone.
+- **§V2, the arm that the classifier calls rewritten "is the arm that preserved more of the seed"** (block SBS). It compares the lowest `surv` of each arm, and the two are of different problems. Over the block
+  the salt-diet arm kept 1,027 of the 1,332 seed lines and plain 1,228; the medians of `surv` are 0.810 and 0.980. The result says so since 2026-10-19 (its §C). The line under it, that the true gap "can only
+  move further in salt-diet's favour", does not follow either: `surv` is a lower bound in both arms. What stands: what puts `retained` into disjoint bands is growth.
+- **ADDENDUM 35, the ratios "are biased LOW ... by at least that"** (15.2 %). By model it is 35.8 % for `gemini-3.1-pro-high` and 3.7 % for `gemini-3.8-flash-high`; 15.2 % is the two together.
+  Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell.
+- **ADDENDUM 5, `l5ls02` and `l5ls03` "did 65 s and 0 s of model work"** (level 5). `l5ls02` has 24,067,847 tokens and 47 commands in the table of section 2, and the proof in its file verifies (17 verified, 0 errors); `l5ls03` has 15,944,363 tokens and 45 commands in the table of section 2, and the proof in its file verifies (22 verified, 0 errors). The seconds count the turns that ended without an error of the server, and not
+  the work. So neither pass is that of a cell that did no work.

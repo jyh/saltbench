@@ -1281,3 +1281,12 @@ treatment cost as it ran with this client. They overstate the time in which the 
 
 #RECUT cost-v3: key width 0; old 905 rows, new 905; moved 16, gone 10, added 10
 ```
+
+## NOTE 1 (2026-12-23, bench) on the addenda of 2026-10-13 and 2026-12-23: one share is of two models together, and one reason is not known — appended; no figure of the tables moves
+1. **The addendum on sub-agents says that the salt-diet ÷ plain ratios of both Gemini models are "biased LOW ... by at least that", the 15.2 %.** That is not so of each ratio. By model it is 35.8 % for `gemini-3.1-pro-high` and 3.7 % for `gemini-3.8-flash-high`; 15.2 % is the two together.
+   Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell (`RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md`, T4).
+   These are ratios of tokens; the dollars of this file were not priced again. What stands: where a ratio moves it rises, so what the meter did not see made salt-diet look cheaper than it was.
+2. **The addendum on held turns says that 12 turns of `l6vgfs02` were silent "because the model did not answer".** The silence is on record, its reason is not. The meter of `l6vgfs02` holds 6,195 output tokens, so its model did answer something.
+   `AMENDMENT-ZF-gemini4-argon-2026-10-13.md` counts the cell among four that wedged, and says that the cause is unmeasured. No command was open in it, so it is still none of the 13.
+
+Found by the seat `paper`, which held the reasons of the published results against their tables.

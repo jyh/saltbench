@@ -305,3 +305,14 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): no cell of this wave landed "having done no work at all", and four smaller sentences. APPENDED; everything above is unchanged.
+1. **Section 3, "a cell can land having done no work at all", and §A2, "a full pass by a cell that did no work": false.** `l5ls03` has 15,944,363 tokens and 45 commands in the table of section 2, and the proof in its file verifies (22 verified, 0 errors). `clean_s` = 0 says that none of its
+   turns ended without an error of the server: the work was done before each error came. The same holds for the 65 s of the other one: `l5ls02` has 24,067,847 tokens and 47 commands in the table of section 2, and the proof in its file verifies (17 verified, 0 errors).
+2. **Section 3, "all three capacity-hit": two.** The one error of `l5ls01` is the 400, which section 6 says is not the capacity risk.
+3. **§A2, the missing cell was removed "by a mechanism whose incidence is itself arm-correlated": not shown here.** Of the 21 cells that ran one did not land, and that by an error that nobody has explained. One cell shows no incidence.
+4. **Section 6, "3-6 turns per cell": `l5ls01` had 2.**
+5. **§C2, the instrument "cannot produce a difference between arms on these tasks", and "no increase in n lifts it": not shown.** What was seen is that every statement cell passed. The section says itself that the
+   difficulty of the tasks is not measured.
+
+What does not move: every row, count, score and sign. Found by the seat `paper`, which held the reasons of the published results against their tables.

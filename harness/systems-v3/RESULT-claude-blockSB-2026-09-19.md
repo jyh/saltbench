@@ -294,3 +294,10 @@ another way, and whether any outcome or cost above moved, is NOT read; its sign 
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 30 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): not every premium of §7 is a lower bound. APPENDED; everything above is unchanged.
+§6 says that the capped cells make "every premium in §7" a lower bound. The cap stopped two cells of FreeList and two cells of Paxos. No cell of Crc32, LRU or LZW met it, and every one of them landed,
+so their premiums are what was measured and no bound: 5.68x for Crc32, 8.05x for LRU, 11.49x for LZW in dollars, and the token premiums beside them. The premiums of FreeList and Paxos are lower bounds, and so are the two totals, as the
+headline and the end of §7 say.
+
+What does not move: every figure. Found by the seat `paper`, which held the reasons of the published results against their tables.

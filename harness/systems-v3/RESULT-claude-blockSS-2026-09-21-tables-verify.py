@@ -5,6 +5,7 @@ usage, from any folder: python3 RESULT-claude-blockSS-2026-09-21-tables-verify.p
 import os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, block_title, conditions, main, table
+import reason_notes
 N, E = 'RESULT-claude-blockSS-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, ARMS, med = table(E + 'blockSS-cells.tsv'), ('plain', 'salt-diet'), statistics.median
 arm = lambda a: [r for r in R if r['arm'] == a]
@@ -39,7 +40,8 @@ def check(path):
     D.derived('§5 ·', ['cells %d, staged at ~/bench-dry/clb-score/ and scored as they landed' % n, "meter each cell's own ctl/post-end-1.tsv model model_served_v3.py, %d of %d %s" % (n, n, m)])
     D.quoted('§5 ·', 5, 'names of the programs and of the files that the figures were made with', '7f28ff3204aa')
     D.derived('§T ·', ['%s n=%d median $%.2f · %s T total $%.2f · %s T' % (a, len(arm(a)), mc[a], big(mt[a]), tc[a], big(tt[a])) for a in ARMS])
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'b38e2733a357', '6312269404a8')
+main(check, os.path.join(H, N + '.md'), 'b38e2733a357', 'efec9187d77c')

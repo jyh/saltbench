@@ -4,6 +4,7 @@ usage, from any folder: python3 RESULT-claude-blockSB-2026-09-19-tables-verify.p
 import collections, csv, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, conditions, keyed, main, table
+import reason_notes
 N = 'RESULT-claude-blockSB-2026-09-19'; R, P = table(os.path.join(H, N + '-cells.tsv')), keyed(table(os.path.join(H, 'sb-retention-decomp.tsv')), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
 arm = lambda a, p=None: [r for r in R if r['arm'] == a and p in (None, r['problem'])]
@@ -50,7 +51,8 @@ def check(path):
     assert set(P) == {r['cell'] for r in R} and all(P[r['cell']][c] == r[c] for r in R for c in ('retained', 'surv', 'growth', 'class'))
     D.derived('§9 ·', ['cells %d, built from export %s, on the run box' % (n, sha), '--tasks pointed at the composed export (§2b), --declared a %d-line file, never a glob,' % n, 'receipts RESULT-claude-blockSB-2026-09-19-cells.tsv the table of record, %d rows' % n])
     D.quoted('§9 ·', 14, 'names of passes and of files of the run', 'ba9f241d1ab6'); D.quoted('§E1.1 ·', 10, 'counts over the served files of the run and over an amendment, taken on the day', '7155b1d0b96b'); D.quoted('§E1.4 ·', 5, 'a census of this repository on the day of the erratum', 'ba2aa477a4c4')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '607a31f9fb3b', 'd7d9f026fd6d')
+main(check, os.path.join(H, N + '.md'), '607a31f9fb3b', '793cfd85e546')

@@ -466,3 +466,25 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): §③ on why four cells did not land. The refusal came from the fence of the cells, and it ended three of the four. APPENDED; everything above is unchanged.
+```
+  cell     wall       first refusal   from there to the last one   its turns, in seconds          commands still open
+  s3ft02   5,539 s    at 3,574 s      1,965 s                      136 · 1,800 · 1,800 · 1,801    7
+  s3ft03   3,598 s    at 3,574 s      23 s                         1,800 · 1,795 · 0              0
+  s3ps02   3,577 s    at 3,574 s      3 s                          64 · 1,800 · 1,710 · 0         0
+  s3ps03   3,582 s    at 3,575 s      7 s                          94 · 1,801 · 1,684 · 0         0
+```
+1. **Who refused.** §③ calls it "a refused credential refresh". It was this harness that refused. The fence of the 38 phases of record of this stage did not let the client reach the address that gives a new token; the fence of the 294 phases of the later levels does.
+   21 of those 294 ran for more than 3,574 s, and none was refused a token. So three of the four were lost to a defect of the harness, and not to the client or to its vendor; the fourth is item 3.
+2. **"After which the client sat until the 1800s per-turn print timeout expired" is true of `s3ft02` alone.** The three others ended within seconds of the refusal. That is why their walls
+   are shorter than two turns of 1,800 s, though two of the turns that they were sent have no answer.
+3. **`s3ft02` had stopped before.** Seven `tail -f` that an agent had started were open, the client does not end a turn while a command is, and nothing in `s3ft02` had taken a step for about 1,100 s when the first refusal came
+   (`RESULT-cost-tables-v3-2026-09-29.md`, the addendum of 2026-12-23).
+4. **"The mechanism is duration, not treatment" sets two things against each other that this stage can not separate.** All 4 cells that were still running 3,574 s after their start were refused, and none of the 34 that had ended by then; the longest of these ran 3,173 s.
+   So duration is what exposed a cell. But only treated cells ran that long. The 18 cells of the control ran 147 to 678 s, and the 16 treated cells that landed 670 to 3,173 s: "the treated cells run 670-5,539s and
+   do" is true of the four, and not of the arm.
+
+What does not move: every score, token, wall and turn; that the four are all salt-diet; and the reading of the two Paxos cells. The four are lower bounds as before, but the word DEADLINE, which later tables
+have for them, says too much of `s3ft03`, `s3ps02` and `s3ps03`: no limit of a turn cut them off. The line of the stderr that §③ quotes had no tracked record. It has one now, for the 332 phases of record of the Gemini
+lane: `evidence/token-refusals-2026-12-23/`. The question was raised by the seat `paper`, which held the reasons of the published results against their tables.
