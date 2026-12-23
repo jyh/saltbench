@@ -1,4 +1,5 @@
-"""Every table of RESULT-claude-blockSS-2026-09-21.md, line for line, from the tracked table that it names:
+"""The tables of RESULT-claude-blockSS-2026-09-21.md, line for line: derived from the tracked table that it names, or held to its published text
+(each run prints those lines' count and the reason). The table:
 evidence/claude-lane-blocks-2026-09-21/blockSS-cells.tsv, and blockSG-cells.tsv for the one ratio of block SG that it quotes. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import os, statistics, sys
@@ -41,4 +42,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'))
+main(check, os.path.join(H, N + '.md'), 'b38e2733a357')

@@ -13,6 +13,7 @@ arms = lambda C, t: (C[t, 'plain', 'none'], C[t, 'salt-diet', 'none']); up = lam
 
 def check(path):
     D = Doc(path); M, S = of('matrix-root'), of('smoke-SS12'); C, P, gold, sd = reading([r for r in CELL if r['root'] != 'top-up'], PRICE); A, B = (reading([r for r in CELL if r['root'] != x], PRICE)[1] for x in ('', 'smoke-SS12'))
+    D.heading('(2026-09-09 01:0x)', 'an hour, its last digit not written')
     cost = lambda k: ' '.join('$%.2f' % c for c in C[k]); p5 = 'p = %.4f' % tail(up(P), 5); same = [t for t in TASKS if '%.4f' % A[t] == '%.4f' % B[t]]
     D.derived('THE SCOREBOARD', ['%s $%.2f $%.2f %.4fx' % (t, *map(med, arms(C, t)), P[t]) for t in ('Crc32', 'FreeList', 'LZW', 'Paxos', 'LRU')] + ['GOLD PAIR (LZW only) plain+stmt %s diet+stmt %s' % (cost(('LZW', 'plain', 'statement')), cost(('LZW', 'salt-diet', 'statement'))), 'premium %.4fx · k=1 · p=%.4f · NO VERDICT' % (gold, tail(1, 1))], 'problem plain median diet median premium')
     D.heading('`%s` landed at $%.2f; LRU\'s median is $%.2f and its premium %.4fx.' % (LAST, PRICE[LAST][0], med(C['LRU', 'salt-diet', 'none']), P['LRU'])); D.phrase('**%d of 5 problems show a cost premium for the salt-diet arm, %s.**' % (up(P), p5))
@@ -52,4 +53,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'))
+main(check, os.path.join(H, N + '.md'), '552a0a20f9de')
