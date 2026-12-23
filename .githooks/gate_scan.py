@@ -8,8 +8,8 @@ caller names, and a gate that cannot be loaded is a refusal (exit 2), never a pa
     push      what .githooks/pre-push asks of the commits a push sends, ONE COMMIT AT A TIME
     tag       what it asks of a pushed tag object, which no commit holds
 
-WHY `push` READS OBJECTS AND NOT A DIFF (row 372; scripts/push_shapes_test.py drives it: 34 of its 43 leaks landed before)
----------------------------------------------------------------------------------------------------------------------
+WHY `push` READS OBJECTS AND NOT A DIFF (scripts/push_shapes_test.py drives it, by real pushes)
+---------------------------------------------------------------------------------------------
 The `--range A..B` arms scan the added lines of one NET diff. Three things are then never read, and all are pushed:
   - a commit of the push's own ROOT: no two-dot range holds it, so its files were not read at all;
   - a line that one commit adds and a later one removes: it is in neither endpoint;
@@ -22,9 +22,13 @@ parent carries, so a merge that only brings a branch in is charged for nothing, 
 The commit object is read too (its message and every header but the two identities), and the NAME of each file that
 no parent has. Each row goes to all three gates: session trailers, private paths, infrastructure names.
 
-ACCEPTED: a finding that a committed history baseline names for that very commit, as CI's --history accepts it.
-NOT SEEN: text inside a compressed file (a PDF, an archive); the author and committer identities; a second copy of a
-line inside a file that already had it.
+The message is read from the object as well: `git log` with a mark of our own between two messages ends one early where the
+mark stands in its text, and git itself prints a message only as far as its first NUL.
+
+ACCEPTED: a finding that a committed history baseline names for that very commit, as CI's --history accepts it; and a line or a
+file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does.
+NOT SEEN: text inside a compressed file (a PDF, an archive); the author and committer identities; a commit's signature; a second
+copy of a line inside a file that already had it; a line that a commit takes out with one file and brings in with a new one.
 
 The findings name the commit, the file and the line, and withhold the text: this output reaches a public CI log.
 
@@ -34,7 +38,8 @@ USAGE (the hooks are the callers; the repo root is the working directory)
     gate_scan.py tag --trailers-gate T --paths-gate P --subject-gate S [--infra-gate I] TAGSHA
 exit 0 clean, 1 finding (named on stderr), 2 could not look (refuse).
 
-`load_gate`, `message` and `tag` are jyh/saltworks' .githooks/gate_scan.py; `push` is this repository's.
+ONE FILE FOR EVERY REPOSITORY THAT HAS THE THREE GATES: a change here is a change in each of them, and their copies are equal
+byte for byte. `load_gate`, `message` and `tag` began in jyh/saltworks, `push` in jyh/saltbench.
 This file is 100644 on purpose: the hooks invoke it as "$PY" gate_scan.py after choosing an interpreter by execution.
 """
 import argparse
@@ -90,9 +95,9 @@ def show(rows, verb: str) -> None:
 
 def message_mode(trailers, msgfile: str) -> int:
     try:
-        with open(msgfile, encoding="utf-8") as fh:
-            body = fh.read()
-    except (OSError, UnicodeDecodeError) as e:
+        with open(msgfile, "rb") as fh:
+            body = text_of(fh.read())
+    except OSError as e:
         print(f"gate_scan: cannot read the message file: {e}", file=sys.stderr)
         return 2
     found = trailers.scan([("message", body)])
@@ -120,10 +125,17 @@ class Objects:
         return data[:-1]
 
 
+def text_of(data: bytes) -> str:
+    """The text of an object, whatever git calls it. The NULs go first: they are what makes a file `binary`, and what stands
+    between the letters of UTF-16. A byte order mark goes too: behind it a pattern that wants the start of a line finds none."""
+    data = data.replace(b"\0", b"")
+    if data.startswith((b"\xff\xfe", b"\xfe\xff")):
+        data = data[2:]
+    return data.decode("utf-8", "replace").replace("\ufeff", "")
+
+
 def lines_of(data: bytes) -> list:
-    """The lines of a blob, whatever git calls it. The NULs go first: they are what makes a file `binary`, and what
-    stands between the letters of UTF-16."""
-    return data.replace(b"\0", b"").decode("utf-8", "replace").splitlines()
+    return text_of(data).splitlines()
 
 
 def changes(sha: str, parents: list) -> list:
@@ -142,17 +154,24 @@ def changes(sha: str, parents: list) -> list:
 
 
 def introduced(objs, sha: str, parents: list):
-    """(path, line number, line) for each line that no parent has at that path, and (path, 0, path) for a new name."""
-    for path, mode, blob, olds in changes(sha, parents):
+    """(path, line number, line) for each line that no parent has at that path, and (path, 0, path) for a new name.
+    A new file is read against the files that the same commit takes away: a file that is moved brings no line."""
+    rows, gone = changes(sha, parents), None
+    for path, mode, blob, olds in rows:
         if not blob.strip("0"):
             continue                       # deleted: leaving is the repair
         olds = [(m, o) for m, o in olds if o.strip("0")]
-        if not olds:
+        new = not olds
+        if new:
             yield path, 0, path
         olds = [o for m, o in olds if m != "160000"]
         if mode == "160000" or blob in olds:
             continue                       # a submodule's commit is not in this repository; or only the mode changed
-        had = set()
+        if new and gone is None:
+            gone = set()
+            for o in {o for _, _, b, was in rows if not b.strip("0") for m, o in was if o.strip("0") and m != "160000"}:
+                gone.update(lines_of(objs.read(o)))
+        had = set(gone) if new else set()
         for o in olds:
             had.update(lines_of(objs.read(o)))
         for i, line in enumerate(lines_of(objs.read(blob)), 1):
@@ -161,14 +180,50 @@ def introduced(objs, sha: str, parents: list):
 
 
 def commit_text(objs, sha: str) -> str:
-    """The commit object without its two identities, which every public commit carries: the message, and any other header
-    (a merged tag's own message stands in one). The merged tag's tagger is left out too when it is one of the two."""
-    head, sep, body = objs.read(sha).decode("utf-8", "replace").partition("\n\n")
+    """The commit object without its two identities, which every public commit carries, and without its signature, in which any
+    four letters can stand: the message, and any other header (a merged tag's own message stands in one). The merged tag's
+    tagger is left out too when it is one of the two."""
+    head, sep, body = text_of(objs.read(sha)).partition("\n\n")
     lines = head.split("\n")
     own = {_identity(l) for l in lines if l.startswith(("author ", "committer "))}
-    kept = [l for l in lines if not l.startswith(("author ", "committer "))
-            and not (l.startswith(" tagger ") and _identity(l.strip()) in own)]
+    kept, out = [], False
+    for l in lines:
+        if not l.startswith(" "):       # a line that begins with a space goes on with the header above it
+            out = l.startswith(("author ", "committer ", "gpgsig"))
+        if not out and not (l.startswith(" tagger ") and _identity(l.strip()) in own):
+            kept.append(l)
     return "\n".join(kept) + sep + body
+
+
+def accepted_paths(paths):
+    """(commit, path, line, shape) -> is it in the private-paths gate's own history baseline? Asked in the gate's own form:
+    (commit, file, digest of the line) where the gate has `history_key`, (commit, shape) in jyh/saltbench. Or is it a line that
+    a ruling keeps in this repository, one of the gate's pins?"""
+    pins = paths.active_exemptions()
+    if hasattr(paths, "history_key"):
+        base = paths.load_history_baseline() or set()
+
+        def listed(sha, path, line, what):
+            return paths.history_key(sha, path, line) in base
+    else:
+        base = paths.load_hist_baseline()
+
+        def listed(sha, path, line, what):
+            return (sha[:12], what) in base
+    return lambda sha, path, line, what: listed(sha, path, line, what) or not paths.partition([(path, what, line)], pins)[0]
+
+
+def accepted_names(infra):
+    """(commit, path, line; None for the file's name) -> does the infrastructure-name gate accept it? By either of its lists: the
+    residue of that very commit, or the residue of the TREE, which is a line of one file, byte for byte, or a file's name. A line
+    of that list taken out and put back is no new occurrence, and the gate's own --range says the same."""
+    hist, tree = infra.load_hist_baseline(), infra.load_tree_baseline() or set()
+
+    def ask(sha, path, line):
+        if line is None:
+            return infra._hist_path_accepted(hist, sha[:12], path) or infra._path_row_accepts(tree, path) is not None
+        return infra._hist_line_accepted(hist, sha[:12], path) or infra._line_row_accepts(tree, path, infra.line_sha(line)) is not None
+    return ask
 
 
 def push_mode(trailers, paths, infra, rev_range: str) -> int:
@@ -178,11 +233,11 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
         print(f"gate_scan: ZERO commits in '{rev_range}' -- refusing to call that clean.", file=sys.stderr)
         return 2
     objs = Objects()
-    pbase, ibase = paths.load_hist_baseline(), infra.load_hist_baseline()
+    accepted, accepted_name = accepted_paths(paths), accepted_names(infra)
     msg_bad, line_bad = [], []
     nlines = nnames = nbase = 0
     for sha, *parents in commits:
-        short, sha12 = sha[:10], sha[:12]
+        short = sha[:10]
         text = [(short, commit_text(objs, sha))]
         msg_bad += [(short, what, ln) for _, what, ln in trailers.scan(text)]
         msg_bad += [(short, what, "") for _, what, _ in paths.scan(text)]
@@ -191,13 +246,13 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
             nlines, nnames = nlines + (i > 0), nnames + (i == 0)
             row = [(path, line)]
             whats = [w for _, w, _ in trailers.scan(row)]
-            for _, w, _ in paths.scan(row):
-                if i and (sha12, w) in pbase:
+            for _, w, hit in paths.scan(row):
+                if i and accepted(sha, path, hit, w):
                     nbase += 1
                 else:
                     whats.append(w)
             if infra.scan(row):
-                if (infra._hist_line_accepted if i else infra._hist_path_accepted)(ibase, sha12, path):
+                if accepted_name(sha, path, line if i else None):
                     nbase += 1
                 else:
                     whats.append("an infrastructure name")
@@ -219,7 +274,7 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
         return 1
     print(f"gate_scan OK: {len(commits)} commit(s) one at a time -- each commit object, {nlines} introduced line(s) and "
           f"{nnames} new file name(s) vs {len(trailers.FORBIDDEN)} trailer shape(s), {len(paths.FORBIDDEN)} path shape(s) "
-          f"and the infra-name list" + (f"; {nbase} accepted by a history baseline" if nbase else "") + ".")
+          f"and the infra-name list" + (f"; {nbase} accepted by a committed baseline" if nbase else "") + ".")
     return 0
 
 
@@ -257,7 +312,7 @@ def tag_mode(trailers, paths, subject, infra, tag_sha: str) -> int:
             print(f"gate_scan: {obj[:10]} is a {typ}, not an annotated tag chain ending at a commit -- refusing.",
                   file=sys.stderr)
             return 2
-        raw = git("cat-file", "tag", obj)
+        raw = text_of(git("cat-file", "tag", obj).encode())
         if not raw.strip():
             print(f"gate_scan: tag object {obj[:10]} read EMPTY -- refusing to call that clean.", file=sys.stderr)
             return 2
@@ -350,8 +405,9 @@ def main(argv) -> int:
     if args.mode == "message":
         return message_mode(trailers, args.msgfile)
     if args.mode == "push":
-        paths = gate("paths", "FORBIDDEN", "scan", "load_hist_baseline")
-        infra = gate("infra", "FORBIDDEN", "scan", "load_hist_baseline", "_hist_line_accepted", "_hist_path_accepted")
+        paths = gate("paths", "FORBIDDEN", "scan")
+        infra = gate("infra", "FORBIDDEN", "scan", "load_hist_baseline", "_hist_line_accepted", "_hist_path_accepted",
+                     "load_tree_baseline", "_line_row_accepts", "_path_row_accepts", "line_sha")
         return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range)
     paths = gate("paths", "FORBIDDEN", "scan")
     subject = gate("subject", "subject_scan", "message_rows")
@@ -364,9 +420,9 @@ def main(argv) -> int:
 if __name__ == "__main__":
     try:
         sys.exit(main(sys.argv[1:]))
-    except (subprocess.CalledProcessError, LookupError, OSError) as e:
+    except (subprocess.CalledProcessError, LookupError, AttributeError, OSError) as e:
         # "Could not look" must not read as a finding (1) any more than as a pass (0).
         why = (e.stderr or "") if isinstance(e, subprocess.CalledProcessError) else str(e)
         why = why.decode("utf-8", "replace") if isinstance(why, bytes) else why
-        print(f"gate_scan: git failed mid-scan: {why.strip() or e}", file=sys.stderr)
+        print(f"gate_scan: could not look: {why.strip() or e}", file=sys.stderr)
         sys.exit(2)
