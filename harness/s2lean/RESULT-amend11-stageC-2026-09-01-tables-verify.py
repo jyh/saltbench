@@ -18,7 +18,7 @@ def rd(*path):
         return f.read()
 
 
-ROWS = episodes('amend11-stageC-step1-2026-09-01/episode-records.tar'); C = pick(ROWS, 'a0', 'C'); assert len(C) == len(ROWS)
+ROWS = episodes('amend11-stageC-step1-2026-09-01/episode-records.tar'); C = pick(ROWS, 'a0', 'C'); assert len(C) == len(ROWS) and len({r['cap'] for r in C}) == 1
 B = pick(episodes('opus-reach-read-2026-08-31/07-all-60-manifests.json'), 'a0', 'B'); S = pick([r for r in episodes('u15-read-2026-08-30/manifests-amend3.json', 'f3-read-2026-08-29/ep-*/manifest.json') if r['cap'] == 100], 'a0', 'B')
 VAC, LOG, WATCH, LAND = json.loads(rd(E, 'vac_probe.json')), rd(E, 'logs-run_s2_stage0.log'), rd(E, 'logs-halt_watch.log'), [l.split() for l in rd(E, 'logs-s2-landings.log').splitlines()]
 # the registered twelve, in the order of the draw: the driver's list, the landing log, the instrument's line and the manifests name the same ones
