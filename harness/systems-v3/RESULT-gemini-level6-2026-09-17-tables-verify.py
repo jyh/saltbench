@@ -7,6 +7,7 @@ import os, sys
 from datetime import datetime
 from statistics import mean, median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, keyed, main, table
 N, E = 'RESULT-gemini-level6-2026-09-17', os.path.join(H, '../../evidence')
 C, S = (keyed(table(os.path.join(E, 'level6-cells-2026-12-22', f)), 'cell') for f in ('cells.tsv', 'scores.tsv')); TURNS = table(os.path.join(E, 'level6-cells-2026-12-22/last-turns.tsv')); RAW = table(os.path.join(E, 'v3-cost-tables-2026-09-28/agy-steps-raw.tsv'))
@@ -102,7 +103,8 @@ def check(path):
     every = mid('output_tokens', 'salt-diet', C); assert mid('T', 'salt-diet', C) == t['salt-diet'] and all(num(c, 'output_tokens') < every for c in C if c not in POOL); D.phrase('for the total tokens, %s and %.3fx' % (whole(t['salt-diet']), ratio(t))); D.phrase('is %s over all %d and not %s, and the ratio %.3fx and not %.3fx' % (whole(every), len(arm('salt-diet')), whole(o['salt-diet']), every / o['plain'], ratio(o)))
     assert {c for c in C if IDLE[c]} == set(KILLED) - {'l6vbls01'}; D.phrase('where it is more than %s minutes. No other cell has such a time.' % word(LONG // 60)); less = median(num(c, 'wall_s') - IDLE[c] for c in arm('salt-diet')); D.phrase("With these %s walls less that time, §2's salt-diet median would be %s s and not %s s" % (word(sum(map(bool, IDLE.values()))), say(less), say(wall['salt-diet'])))
     D.phrase('each of the %d verdicts' % len(S)); D.phrase('`%s` in the row of `l6vgps02`' % printed['l6vgps02'])
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '7dfe18c112ca', '892f6422a698')
+main(check, os.path.join(H, N + '.md'), '7dfe18c112ca', 'be41943fb5e3')

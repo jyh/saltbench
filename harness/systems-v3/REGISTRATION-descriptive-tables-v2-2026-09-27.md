@@ -128,3 +128,11 @@ census, not a result.
 under the cell, including subordinate worker sessions on another model. Most Opus matrix-1 and statement cells record
 `claude-opus-5+claude-sonnet-5` in the all-roots table. The row's model is the cell's SUBJECT model. The result file's header now
 says so.
+
+## NOTE (2026-12-23, bench) on ADDENDUM 2: three of the four cells were not cut off by the deadline of a turn. APPENDED; nothing above is edited, and no figure moves.
+ADDENDUM 2 says that `s3ps02`, `s3ps03`, `s3ft02` and `s3ft03` "were cut off by the per-turn deadline". That is so of `s3ft02`, and not of the three others.
+What ended them was a refused token, and the refusal came from the fence of the cells (`RESULT-stage3-2026-09-12.md`, ERRATUM 1; `evidence/token-refusals-2026-12-23/`): `s3ft03`, `s3ps02`, `s3ps03` ended within 23 s of the first refusal, 3,574 s after their start.
+- **The mark `≥` stays.** A1.2 gives a figure that mark for three reasons (the cap on cost, the floor of a meter, a registered deadline), each as the cell's record has it, and a refused token is none of the three. The figures keep it because the
+  record of these cells says TURN-TIMEOUT, which is the class that A1.2 goes by, and because each is a lower bound in fact: its cell was cut off before it finished. The word DEADLINE beside them, in the two files of token tables and in the cost tables, which take A1.2 over, names the wrong reason.
+- **The three are not taken out as faults of the harness.** Stage 3 registered no such rule, and the one that level 6 wrote for a fault of its tools does not reach back (`AMENDMENT-gemini-level6-2026-09-16.md`, A3.2). All three are salt-diet cells,
+  so a rule made now would take lower bounds from one arm only, which is what ADDENDUM 2 undid. What the three would have cost, or shown, without the fault is not measured.

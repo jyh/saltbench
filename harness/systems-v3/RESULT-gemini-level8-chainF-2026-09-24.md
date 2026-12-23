@@ -185,3 +185,13 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): §4 says that no cell reached a registered cap. Ten cells reached the limit of a turn. APPENDED; everything above is unchanged.
+§M5 of the freeze registers four: 40 turns, 21,600 s for a phase, 1,800 s for a turn (the client's own limit) and the time that the turn loop waits for an answer. §4 compares the first two, and of
+those it is true. The last one is what ended the two cells of its table (600 s for the probe, by ADDENDUM 9 of the freeze). The limit of 1,800 s
+ended 20 turns in 10 cells, all salt-diet (`evidence/agy-held-turns-2026-12-23/turns.tsv`), and §3 has one of them, in `l8xpsr01`.
+§M5 asks for the split by phase and by arm: 17 of the turns were in a first phase and 3 in a second (`l8xfs201`, `l8xpsr01`, `l8zpsr03`), and it was met by 10 of the 18 salt-diet cells and by none of the 18 plain ones.
+In 16 of the 20 an agent had taken a step in the last 26 s. In the other 4 nothing had moved for 169 to 823 s, and a command was open.
+The turn loop sends its next message after such a turn, and the cell goes on. But it was met in one arm only, and §4, which is there to split the caps by arm, should have said so.
+
+What does not move: every verdict, reach and token figure, and the kills by arm. Nor does the sign that §5 reads: in each of the 12 comparisons every salt-diet cell, cut or not, has more T than every plain one. Found by the seat `paper`, which held the reasons of the published results against their tables.

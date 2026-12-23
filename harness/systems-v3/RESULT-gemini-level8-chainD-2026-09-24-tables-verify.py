@@ -4,6 +4,7 @@ evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv. See result_blocks.py for w
 usage, from any folder: python3 RESULT-gemini-level8-chainD-2026-09-24-tables-verify.py [RESULT.md] [--selftest]"""
 import json, os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, main, table
 N, E = 'RESULT-gemini-level8-chainD-2026-09-24', os.path.join(H, '../../evidence/l8-chainD-2026-09-24/'); R = table(os.path.join(H, N + '-cells.tsv'))
 P = {(x['id'], x['phase']): x for x in json.load(open(E + 'phase_facts.json'))}; ARMS, med = ('plain', 'salt-diet'), statistics.median
@@ -38,7 +39,8 @@ def check(path):
         'gemini-3.1-pro-high × … × Crc32 × salt-diet REACH %s closes when l8cpss01/03 run phase 2 on COPIES under ADDENDUM 9\'s export (his (B), minute 439e23040)' % of(reach(s), s)])
     D.quoted('§8 ·', 8, 'names of the files that the tables were made from', '3b9819744064'); D.quoted('§E1 ·', 2, 'exit codes of git on the day', 'e19191764ab4'); D.quoted('§E3 ·', 8, 'a re-score on the run box, whose receipts are not in this repository', 'e903d57ef263')
     [D.phrase('phase %s: T %s · wall %s s ·' % (ph, *STEPS[ph])) for ph in '12']; D.quoted('§E6 ·', 8, "the tripwire cell's own receipts, not in this repository (its tokens and walls are the step table's)", 'e30b2abacc03'); D.quoted('## bench, 2026-09-24', 9, 'the two copied cells, scored on the run box; not in the cells table', '84c0763b50d6')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '92007282e485', '0c4a87e0cd8f')
+main(check, os.path.join(H, N + '.md'), '92007282e485', 'ba358ca0f3b3')

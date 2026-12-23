@@ -5,7 +5,7 @@
 # red; a second line that says the opposite, beside the true one or with the true one moved to another place, is not. A line that no command here prints is not compared:
 # in the two files of block WA those are the main tables (151 of the 163 figures of the one and 152 of the 177 of the other, blocks and tables), which only their LOCAL
 # commands look at; in seven more a few lines, a provenance header above all. Found by two non-author reads (2026-12-22), each file driven.
-# reason_notes.py compares one erratum of a file and nothing else of it. For RESULT-p1-greenfield-2026-09-13.md and RESULT-gemini-flash-level5-2026-09-15.md it is the only command, so their tables are compared with nothing.
+# reason_notes.py compares one erratum of a file and nothing else of it. For RESULT-p1-greenfield-2026-09-13.md, RESULT-gemini-flash-level5-2026-09-15.md and RESULT-agy-lzw-statement-2026-09-11.md it is the only command, so their tables are compared with nothing.
 # SOMEWHERE harness/systems-v3/RESULT-argon-refuter-2026-10-19.md
 # SOMEWHERE harness/systems-v3/RESULT-claude-OD-identity-2026-10-17.md
 # SOMEWHERE harness/systems-v3/RESULT-claude-blockNCO-2026-11-17.md
@@ -51,7 +51,7 @@ harness/systems-v3/RESULT-ZF-gemini4-argon-2026-10-25.md	python3 harness/systems
 harness/systems-v3/RESULT-agy-lzw-briefed-2026-09-11.md	NONE
 harness/systems-v3/RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md	NONE
 harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	NONE
-harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	NONE
+harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md
 harness/systems-v3/RESULT-argon-refuter-2026-10-19.md	python3 harness/systems-v3/RESULT-argon-refuter-2026-10-19-verify.py
 harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	python3 harness/systems-v3/RESULT-arm-coverage-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04.md	python3 harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04-tables-verify.py

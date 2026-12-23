@@ -10,7 +10,7 @@ sentences, block(FILE) the lines of a code block, each made from tracked tables.
   reason_notes.py --selftest        each figure of each sentence changed, a word more, the erratum gone or there twice: each has to be red
 
 WHAT IT DOES NOT SEE: whether a reason is the right one. It says that the figures under it are those of the tables."""
-import collections, csv, hashlib, math, os, re, statistics, sys
+import collections, csv, hashlib, json, math, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 ARMS, CLAUDE = ('plain', 'salt-diet'), 'evidence/claude-lane-blocks-2026-09-21/'
@@ -35,10 +35,10 @@ def one(rows):
 
 
 def turns():
-    """by phase of record of the Gemini lane: its turns in seconds, the seconds without a step before the end of each, and the commands still open at the end"""
+    """by phase of record of the Gemini lane: its turns in seconds, the seconds without a step before the end of each, the commands still open at the end, and whether the turn loop ended it"""
     out = collections.defaultdict(list)
     for r in table('evidence/agy-held-turns-2026-12-23/turns.tsv'):
-        out[r['cell'], r['phase']].append((int(r['turn_s']), int(r['silent_s']), int(r['commands_open'])))
+        out[r['cell'], r['phase']].append((int(r['turn_s']), int(r['silent_s']), int(r['commands_open']), r['ended_by'] == 'end'))
     return out
 
 
@@ -91,6 +91,15 @@ def say_refusals():
     assert len({past[k] for k in short}) == 1 and max(int(r['log_s']) - sum(x[0] for x in T[r['cell'], r['phase']]) for r in hit) < 10
     return ['of the %d phases of record the token endpoint refused the client: %s' % (len(F), ', '.join('`%s`' % r['cell'] for r in hit[:-1]) + ' and `%s`' % hit[-1]['cell']), 'each for the first time %s or %s s after its start' % tuple(map(big, first)),
             'the client lived on without a network, for %s s in %d of them and for %s and %s s in the other %d' % (big(past[short[0]]), len(short), *map(big, far), len(far))]
+
+
+
+def say_lzw():
+    O = table('evidence/token-refusals-2026-12-23/others.tsv'); assert {r['allowed'] for r in O} == {'no'} and 'yes' not in {r['landed'] for r in O}; ran = [r for r in O if int(r['log_s'])]; dead = [r for r in O if r not in ran]
+    ended = [r for r in ran if int(r['last_s']) <= int(r['ran_s'])]; after = [r for r in ran if int(r['first_s']) > int(r['ran_s'])]; assert [r['cell'] for r in ended] == ['s2st02', 's2sf01'] and [r['cell'] for r in after] == ['s2sr02'] == [r['cell'] for r in O if r['landed'] == '-']; third, = after
+    return ['%s ran for %s and %s s, and were refused for the first time %d s or less before they ended' % (' and '.join('`%s`' % r['cell'] for r in ended), *(big(int(r['ran_s'])) for r in ended), max(int(r['ran_s']) - int(r['first_s']) for r in ended)),
+            '`%s` had been stopped %s s after its start; its client lived on alone, and was refused for the first time at %s s' % (third['cell'], big(int(third['ran_s'])), big(int(third['first_s']))),
+            '%d more clients of those days were refused in their first second (%s)' % (len(dead), ', '.join('`%s`' % r['cell'] for r in dead))]
 
 
 def say_ss(here='this block'):
@@ -199,18 +208,96 @@ def say_level4():
     return ['%s ended within %d s of the first refusal, %s s after their start' % (', '.join('`%s`' % c for c in sorted(far)), max(int(hit[c]['last_s']) - int(hit[c]['first_s']) for c in far), big(min(int(hit[c]['first_s']) for c in far)))]
 
 
+def say_fault():
+    """the three cells that a refused token ended, and what the tables of tokens and of cost have for them"""
+    said, = say_level4(); cells = re.findall(r'`(s3\w+)`', said); assert len(cells) == 3; F = text('harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md').split('\n## ⚖️ ADDENDUM')[0]
+    rows = [l for l in F.split('\n') if l.startswith('| ') and any('| %s |' % c in l for c in cells)]; assert len(rows) == 3 and all('| DEADLINE |' in l and l.count('≥') == 2 for l in rows)
+    assert [r['done_reason'] for r in table('evidence/token-refusals-2026-12-23/refusals.tsv') if r['cell'] in cells] == ['TURN-TIMEOUT'] * 3
+    return [said]
+
+
+def say_unscored():
+    whole = text('harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md').split('\n## ⚖️ ADDENDUM')[0]; hit = set(re.findall(r'`(s3\w+)`', say_fault()[0])); cond, n = collections.defaultdict(collections.Counter), collections.Counter()
+    for l in whole[whole.index('## Per-cell verdicts'):].split('\n'):
+        x = [c.strip() for c in l.split('|')[1:-1]]
+        if len(x) > 6 and x[6] in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE'): n[x[6]] += 1; cond[tuple(x[:5])]['UNSCORABLE' if x[5] in hit else x[6]] += 1; cond[tuple(x[:5])]['moved'] += x[5] in hit
+    told = re.search(r'CENSORED (\d+) · UNSCORABLE (\d+)', whole); assert told and (n['CENSORED'], n['UNSCORABLE']) == tuple(map(int, told.groups())); out = []
+    for (m, p, field, arm, extra), k in sorted(cond.items(), key=lambda kv: kv[0][1]):
+        if k['moved']: out.append('%s %s%s would read %d / %d (%s) and not %d / %d (+%d censored)' % (p, arm, '' if extra == 'none' else ' with the ' + extra, k['PASS'], k['PASS'] + k['FAIL'],
+            ', '.join('+%d %s' % (k[w], w.lower()) for w in ('CENSORED', 'UNSCORABLE') if k[w]), k['PASS'], k['PASS'] + k['FAIL'], k['CENSORED'] + k['UNSCORABLE']))
+    assert len(out) == 2; S = {r['cell']: (int(r['tests']), int(r['N'])) for r in table('harness/systems-v3/RESULT-stage3-cells-2026-09-12.tsv') if r['cell'] in hit}; assert set(S) == hit
+    other, third = [], []; sign = lambda k, open_, plain: '+' if k > plain else '−' if k + open_ < plain else '=' if not open_ else '?'      # §P4, of three cells an arm, none of plain's open
+    for (m, p, field, arm, extra), k in sorted(cond.items(), key=lambda kv: kv[0][1]):
+        if not k['moved']: continue
+        mine = [S[c] for c in sorted(hit) if ('ps' in c) == (p == 'Paxos')]; won = sum(a == b for a, b in mine); q = cond[m, p, field, 'plain', extra]; assert len(mine) == k['moved'] and sum(q[w] for w in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE')) == sum(k[w] for w in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE')) == 3 and q['PASS'] + q['FAIL'] == 3
+        had = sign(k['PASS'], k['CENSORED'] + k['UNSCORABLE'], q['PASS']); has = sign(k['PASS'] + won, k['CENSORED'], q['PASS']); assert had == '?' and has in '+−'
+        other.append('%s %d / %d%s against %d / 3 for plain, a `%s` in the place of its `?`' % (p, k['PASS'] + won, k['PASS'] + k['FAIL'] + len(mine), ' (+%d censored)' % k['CENSORED'] if k['CENSORED'] else '', q['PASS'], has)); third.append('%s a `%s`' % (p, sign(k['PASS'] + won, k['CENSORED'] + len(mine) - won, q['PASS'])))
+    out += [', '.join('`%s` %d/%d' % (c, *S[c]) for c in sorted(hit))] + other + [' and '.join(third)]
+    return say_fault() + out + ['the file would count %d cells as CENSORED and not %d, and %d as UNSCORABLE and not %d' % (n['CENSORED'] - len(hit), n['CENSORED'], n['UNSCORABLE'] + len(hit), n['UNSCORABLE'])]
+
+
 def say_census():
     D = table(CLAUDE + 'blockSBS-retention-decomp.tsv'); B = {r['cell']: r['arm'] for r in table(CLAUDE + 'blockSBS-cells.tsv')}; k = {a: [r for r in D if B[r['cell']] == a] for a in ARMS}
     kept, seed = ({a: sum(int(r[c]) for r in k[a]) for a in ARMS} for c in ('kept', 'seed_lines')); assert seed['plain'] == seed['salt-diet']; m = {a: statistics.median(float(r['surv']) for r in k[a]) for a in ARMS}
     return say_ss('block SS')[:2] + say_level5() + ['the salt-diet arm kept %s of the %s seed lines and plain %s; the medians of `surv` are %.3f and %.3f' % (big(kept['salt-diet']), big(seed['plain']), big(kept['plain']), m['salt-diet'], m['plain'])] + say_share()
 
 
+def say_level6():
+    R = [r for r in table('evidence/level6-cells-2026-12-22/cells.tsv') if r['field'] == 'brownfield']; n = lambda r, k: int(r[k]); assert len(R) == 12; out, grown = [], []
+    for p in ('Paxos', 'LRU'):
+        k = {a: [r for r in R if r['problem'] == p and r['arm'] == a] for a in ARMS}; seed = one(n(r, 'seed_lines') for r in R if r['problem'] == p); kept = {a: [n(r, 'kept') for r in k[a]] for a in ARMS}; assert all(len(k[a]) == 3 for a in ARMS)
+        assert max(kept['salt-diet']) > min(kept['plain']) and min(n(r, 'end_lines') for r in k['salt-diet']) > max(n(r, 'end_lines') for r in k['plain']) and all(round(2 * n(r, 'kept') / (seed + n(r, 'end_lines')), 3) == round(float(r['ratio']), 3) for a in ARMS for r in k[a])
+        out.append('of the %d given lines of %s the plain cells keep %d, %d and %d and the salt-diet cells %d, %d and %d' % (seed, p, *kept['plain'], *kept['salt-diet']))
+        grown.append('%d to %d lines against %d to %d on %s' % (*(f(n(r, 'end_lines') for r in k[a]) for a in ('salt-diet', 'plain') for f in (min, max)), p))
+    few, = [r for r in R if n(r, 'kept') < n(r, 'seed_lines') / 2]; assert few['arm'] == 'salt-diet'
+    return out + ['The files that salt-diet delivered are the longer ones: %s.' % ', and '.join(grown), 'One cell of the twelve kept less than half of what it was given, `%s` with %d of %d' % (few['cell'], n(few, 'kept'), n(few, 'seed_lines'))]
+
+
+LIMIT, STOP = 1800, 120      # seconds: the client's own limit of a turn, and the wait after which the turn loop stops a client
+
+
+def chain(which):
+    """the phases of one chain of level 8 that ran, (cell, phase) -> its facts; their turns; and the turns that the client's own limit ended"""
+    P = {(r['id'], str(r['phase'])): r for r in json.loads(text('evidence/l8-chain%s-2026-09-24/phase_facts.json' % which)) if 'rc' in r}; T = turns(); assert set(P) <= set(T)
+    return P, {k: T[k] for k in P}, [(k, t) for k in P for t in T[k] if t[0] >= LIMIT - 1]
+
+
+def held(ts):
+    """the seconds in which a command was open and nothing had moved for more than two minutes, without the turn loop's own wait at the end: the rule of evidence/agy-held-turns-2026-12-23/recut.py"""
+    assert not any(end and STOP + 1 < t < LIMIT - 1 and o for t, s, o, end in ts), 'a probe: recut.py takes the 120 s off'
+    return sum(s for t, s, o, end in ts if o and s > STOP and not (end and t <= STOP + 1))
+
+
+def say_chain_d():
+    P, T, cut = chain('D'); open_ = sorted({k for k in P if any(t[2] for t in T[k])}); killed = sorted(k for k in P if P[k]['rc'] == -9); assert open_ == killed == [('l8cpss01', '1'), ('l8cpss03', '1')] and all(T[k][-1][2] for k in killed) and {k for k, _ in cut} == set(killed)
+    ran = table('evidence/agy-held-turns-2026-12-23/turns.tsv'); what = lambda c: one(r['commands'].split()[0] for r in ran if r['cell'] == c and r['phase'] == '1' and r['commands_open'] != '0'); assert [what(c) for c, _ in killed] == ['tail', 'find']
+    w = {k: P[k]['wall_seconds'] for k in P}; less = {k: w[k] - held(T[k]) for k in killed}; arm = {r['id']: r['arm'] for r in table('harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24-cells.tsv')}; longer = [k for k in P if k[1] == '1' and k not in killed and w[k] > max(less.values())]; assert {arm[c] for c, _ in longer} == {'salt-diet'}
+    third = 'l8cpss02', '1'; three = [w[k] for k in (killed[0], third, killed[1])]; med = statistics.median(three); assert med == w[killed[0]]
+    return ['`l8cpss01` had a `tail -f` of its own open when it was killed, and `l8cpss03` a `find /`; in the %d other phases of the chain no turn ended with a command open.' % (len(P) - len(killed)),
+            'Without the time in which such a command held a turn open their walls are %.0f and %.0f s, and %d first phases, all salt-diet, ran longer than that, up to %s s, without being killed.' % (*(less[k] for k in killed), len(longer), big(round(max(w[k] for k in longer)))),
+            'The three walls are %s, %s and %s s' % tuple('{:,.1f}'.format(x) for x in three), '%s s of the first and %s s of the third are such time' % tuple(big(held(T[k])) for k in killed), 'without it the median is %.0f s and not %s s' % (statistics.median([*less.values(), w[third]]), big(round(med))),
+            'ended %d turns of the chain, all in these two cells' % len(cut)]
+
+
+def say_chain_f():
+    P, T, cut = chain('F'); C = {r['id']: r for r in table('harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-cells.tsv')}; cells = sorted({k[0] for k, _ in cut}); assert one(C[c]['arm'] for c in cells) == 'salt-diet' and 'l8xpsr01' in cells
+    still = [t for _, t in cut if t[1] > STOP]; busy = [t for _, t in cut if t[1] <= STOP]; assert all(t[2] for t in still); G = collections.defaultdict(list); [G[C[c]['served'], C[c]['problem'], ph, C[c]['arm']].append(P[c, ph]['T']) for c, ph in P]
+    pairs = [(G[k], G[k[:3] + ('salt-diet',)]) for k in list(G) if k[3] == 'plain']; assert all(min(s) > max(p) for p, s in pairs)
+    ph = [k for k, _ in cut]; two = sorted({c for c, p in ph if p == '2'}); arms = collections.Counter(r['arm'] for r in C.values()); assert set(arms) == set(ARMS) and {c for c, _ in P} == set(C) and len(set(ph) & {(c, '2') for c in two}) == len(two)
+    return ['ended %d turns in %d cells, all salt-diet' % (len(cut), len(cells)), '%d of the turns were in a first phase and %d in a second (%s)' % (sum(p == '1' for _, p in ph), sum(p == '2' for _, p in ph), ', '.join('`%s`' % c for c in two)),
+            'it was met by %d of the %d salt-diet cells and by none of the %d plain ones' % (len(cells), arms['salt-diet'], arms['plain']), 'In %d of the %d an agent had taken a step in the last %d s. In the other %d nothing had moved for %d to %d s, and a command was open.' % (len(busy), len(cut), max(t[1] for t in busy), len(still), min(t[1] for t in still), max(t[1] for t in still)),
+            'in each of the %d comparisons every salt-diet cell, cut or not, has more T than every plain one' % len(pairs)]
+
+
 V = 'harness/systems-v3/'
 SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-2026-09-12.md': say_stage3, V + 'RESULT-claude-blockSC-2026-09-21.md': say_sc, V + 'RESULT-claude-blockSB-2026-09-19.md': say_sb,
        V + 'RESULT-matrix-opus-1-2026-09-08.md': say_matrix, V + 'RESULT-n3-topup-2026-09-09.md': say_n3, V + 'RESULT-cost-tables-v3-2026-09-29.md': say_cost, V + 'RESULT-p1-greenfield-2026-09-13.md': say_p1,
-       V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5,
+       V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5, V + 'RESULT-gemini-level6-2026-09-17.md': say_level6,
+       V + 'RESULT-gemini-level8-chainD-2026-09-24.md': say_chain_d, V + 'RESULT-gemini-level8-chainF-2026-09-24.md': say_chain_f,
+       V + 'RESULT-correctness-tables-v3-2026-10-01.md': say_unscored, V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': say_fault,
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
        V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': say_walls, 'evidence/token-refusals-2026-12-23/README.md': say_refusals,
+       V + 'RESULT-agy-lzw-statement-2026-09-11.md': say_lzw,
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
@@ -223,12 +310,18 @@ PIN = {
     V + 'RESULT-cost-tables-v3-2026-09-29.md': ('## NOTE 1 (2026-12-23, bench)', '6320db450573'),
     V + 'RESULT-p1-greenfield-2026-09-13.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '6b16e94ad0b7'),
     V + 'RESULT-gemini-flash-level5-2026-09-15.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'a232a79fa97d'),
+    V + 'RESULT-gemini-level6-2026-09-17.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '0f21164d0af8'),
+    V + 'RESULT-gemini-level8-chainD-2026-09-24.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7b8a1d75d120'),
+    V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '9fecae4f58b1'),
+    V + 'RESULT-correctness-tables-v3-2026-10-01.md': ('## NOTE 2 (2026-12-23, bench)', 'a1d2c615bfba'),
+    V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': ('## NOTE (2026-12-23, bench)', '9132eeb8bdee'),
     V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', 'cf6701771638'),
     V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': ('## NOTE (2026-12-23, bench)', '16ae0da7461f'),
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md': ('## NOTE (2026-12-23, bench)', 'bcbf67cc0a5a'),
     V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': ('## NOTE 2 (2026-12-23, bench)', 'e902e92bf9c1'),
-    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', 'faaa18510b2f'),
+    V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '7b879128b2cd'),
+    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', '8cc5de183837'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
 }
 
@@ -265,7 +358,7 @@ def selftest():
     """without the pin each figure of each sentence has to be seen; with it any word"""
     lost = []; n = 0
     for path in SAY:
-        whole = text(path); e, = parts(path, whole); assert not wrong(path); told = ''.join(wrong(path, whole.replace(e, e + ' ')))
+        whole = text(path); e, = parts(path, whole); assert not wrong(path), (path, wrong(path)); told = ''.join(wrong(path, whole.replace(e, e + ' ')))
         for s in say(path) + block(path):
             for m in re.finditer(r'\d', s):
                 f = s[:m.start()] + str((int(m[0]) + 1) % 10) + s[m.end():]; at = re.search(r'\s+'.join(map(re.escape, s.split())), e); assert at, s; n += 1
