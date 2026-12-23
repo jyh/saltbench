@@ -7,9 +7,9 @@ usage, from any folder: python3 RESULT-statement-arm-2026-09-09-tables-verify.py
 import collections, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); E = os.path.join(H, '../../evidence')
 from result_blocks import Doc, main, table
-from matrix1_prices import CELL, FLOOR, RAW, SIGMA, TASKS, key, med, prices, reading, tail
+from matrix1_prices import CELL, FLOOR, RAW, SIGMA, TASKS, key, med, prices, reading, sources, tail
 N, ARMS = 'RESULT-statement-arm-2026-09-09', ('plain', 'salt-diet')
-MAP = table(os.path.join(H, 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv')); PRICE = prices(open(os.path.join(H, 'RESULT-n3-topup-2026-09-09.md'), encoding='utf-8').read())[0]
+MAP = table(os.path.join(H, 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv')); PRICE = prices()[0]
 STMT = [r for r in MAP if (r['model'], r['field'], r['extras']) == ('claude-opus-5', 'greenfield', 'statement') and r['problem'] in TASKS and r['cell'] in RAW]
 END = {(r['root'], r['cell']): r['end_kind'] for r in table(os.path.join(E, 'v3-cost-tables-2026-09-28/claude-wall-raw.tsv')) if r['phase'] == '1'}
 V1 = table(os.path.join(H, N.replace('arm-', 'arm-verdicts-') + '.tsv')); KS = table(os.path.join(E, 'ks-tokens-2026-10-01/statement_arm.tsv'))
@@ -20,7 +20,7 @@ cents = lambda r: round(float(RAW[r['cell']]['COST']), 2); diff = lambda a, b: r
 
 
 def check(path):
-    D = Doc(path); C = collections.defaultdict(list); W = collections.defaultdict(list)
+    D = Doc(path); D.fails += sources(); C = collections.defaultdict(list); W = collections.defaultdict(list)
     for r in sorted(STMT, key=cents): C[r['problem'], r['arm']].append(r); W[wave(r)].append(r)
     G = {t: med(map(cents, C[t, 'salt-diet'])) / med(map(cents, C[t, 'plain'])) for t in TASKS if (t, 'plain') in C}; new = W['1'] + W['2']; size = collections.Counter(r['problem'] for r in new)
     (CA, A, _, _), (_, B, _, _) = (reading([r for r in CELL if r['root'] != x], PRICE) for x in ('', 'smoke-SS12')); assert {len(v) for v in C.values()} == {3} and len(C) == 2 * len(G); lzw, lru, free = G['LZW'], G['LRU'], G['FreeList']

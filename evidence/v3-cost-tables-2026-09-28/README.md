@@ -64,3 +64,9 @@ against `cellroots.tsv`.
 `claude-cost-raw.tsv` (cell_meter over all 245 Claude cells, each cell's own caps; `claude-cost-raw.sh`), `claude-wall-raw-allroots.tsv`
 (step d's extraction over every CLAUDE (cell, root) pair in the inventory; `claude-wall-raw-list.sh`), and `agy-steps-raw.tsv` as re-run
 with per-tier sums, each phase's wall cap and turn timeout, and level 8's phase 1 read from its `_aside` directory.
+
+## The three smoke cells of matrix #1, added 2026-12-23: `claude-cost-raw-smoke.tsv`, produced on the run box by `claude-cost-raw-smoke.sh`
+`ae304f63`, `a69e9131` and `b7537006` (the root `cells`) are in readings A of matrix #1 and of its n=3 top-up, and `claude-cost-raw.tsv` does not have them: it
+holds the 245 cells of the cost tables. Same meter (export `9d873183acab`), same columns, COST to seven decimals; `final_T` and `final_COST` are a second source, what
+the harness wrote into the cell's `ctl/post-end-1.tsv` when it ended on 2026-09-08. The two agree: T exactly, COST to the four decimals that the second one has.
+Two of the three carry the meter's lower-bound mark, the same two that `harness/systems-v3/RECEIPT-ol-lower-bound-cells-2026-09-16.txt` names. No cost table reads this file.

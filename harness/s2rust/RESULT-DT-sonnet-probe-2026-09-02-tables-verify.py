@@ -1,7 +1,8 @@
 """Every line of the blocks and tables of RESULT-DT-sonnet-probe-2026-09-02.md (in the root of the repository), and the figures of its verdict. The first block is
 made again: ../s2rust-analysis/dt_quote.py runs on evidence/dt-sonnet-probe-2026-12-22/episodes.tsv, and what it prints has to stand there, line for line. The numbers
 that are typed into that program (the ten Opus episodes, the shares of cache reads, the quota constant and its anchor) are compared with the tables first.
-See ../systems-v3/result_blocks.py for what this sees and what it does not. The two readings of the quota meter are in SCOUT-S2LEAN-STAGE0.md and nowhere else.
+See ../systems-v3/result_blocks.py for what this sees and what it does not. Nor does it see tokens moved from one class to another of the 45 episodes behind the
+quota constant (their older manifests have the sum alone), nor the characters written by an episode that the RESULT does not show. The two readings of the quota meter are in SCOUT-S2LEAN-STAGE0.md and nowhere else.
 usage, from any folder: python3 RESULT-DT-sonnet-probe-2026-09-02-tables-verify.py [RESULT.md] [--selftest]"""
 import contextlib, io, json, os, re, sys, tempfile
 from unittest import mock
@@ -18,8 +19,12 @@ assert {e for e in M if M[e]['kept'] == 'state'} == set(R)
 for e in R:
     assert (R[e]['manifest_sha256'], R[e]['metered_sum']) == (M[e]['manifest_sha256'], M[e]['metered_sum']) and sum(int(R[e][k]) for k in CLASSES) == int(R[e]['metered_sum']), e
     r = R[e] = {**M[e], **R[e]}; guard = json.loads(r['count_guard']) if r['count_guard'] != '-' else {}
-    assert r['served'].startswith(r['model'] + '=') and (r['passed'] == 'true') == (r['class'] == 'PASS') and (r['void'] == 'true') == r['termination'].startswith('VOID') and all(a == b for a, b in guard.values()), e
+    assert re.fullmatch(re.escape(r['model']) + r'=\d+', r['served']) and (r['passed'] == 'true') == (r['class'] == 'PASS') and (r['void'] == 'true') == r['termination'].startswith('VOID') and all(a == b for a, b in guard.values()), e
     assert r['results_line'] == ('-' if r['verified'] == '-' else 'verification results:: %(verified)s verified, %(errors)s errors' % r) and (r['class'] != 'PASS' or (r['errors'], r['screen'], r['helpers_shape'], r['lynette_rc']) == ('0',) * 4), e
+    assert (r['escape_unblocked'] != '0') == (r['void'] == 'true') and all(v == [0, 0] for k, v in guard.items() if 'external_body' not in k) and (guard or r['class'] != 'PASS'), e      # only an axiom of the task may count
+    assert r['first_edit_call'] == r['first_shell_write_call'] == '-' or (r['proof_chars'], r['helpers_chars']) != ('0', '0') or r['void'] == 'true' and r['first_edit_call'] == '-', e
+    assert (r['proof_chars'], r['helpers_chars']) == ('0', '0') or (r['first_edit_call'], r['first_shell_write_call']) != ('-', '-'), e
+assert len({r['rlimit'] for r in R.values()}) == 1 and all(len({q['count_guard'] for q in R.values() if q['task_id'] == r['task_id'] and q['count_guard'] != '-'}) < 2 for r in R.values())
 num = lambda e, k: int(R[e][k]); tok = lambda e: num(e, 'metered_sum'); share = lambda rows: 100 * sum(int(r['cache_read']) for r in rows) / sum(int(r[k]) for r in rows for k in CLASSES)
 by_time = lambda es: sorted(es, key=lambda e: num(e, 'start_utc')); OPUS = [o[1] for o in dt_quote.OPUS_READ]
 LONG, = [e for e in R if R[e]['max_turns'] == '120']; PROBE = by_time(e for e in R if R[e]['model'] == 'claude-sonnet-5' and R[e]['max_turns'] == '40' and R[e]['void'] == 'false')
@@ -85,7 +90,7 @@ def check(path):
     # ERRATUM 1
     Z = '## ⚠️ ERRATUM 1'; empty = [e for e in R if (R[e]['proof_chars'], R[e]['helpers_chars']) == ('0', '0')]; read = [e for e in R if e not in empty and R[e]['verified'] != '-']; seen = sorted(num(e, 'verified') for e in read); own = [e for e in R if R[e]['class'] == 'PASS' and R[e]['task_id'].startswith('AC__')]; assert all(num(e, 'verified') == num(e, 'helper_lemmas') + 1 for e in own) and {first, LONG} < set(own)
     wrote = lambda who, e: '%s@%s %s %s %s %s' % (who, R[e]['max_turns'], e, big(num(e, 'proof_chars')), big(num(e, 'helpers_chars')), ref(e)); assert {ref(e) for e in empty} == {ref(SHORT)} and set(PROBE) < set(empty) and 'claude-opus-5' in {R[e]['model'] for e in empty}
-    span = [constant(S + a, O - a) for a in (1, -1)]; paired = sum(map(tok, PROBE)) / sum(map(tok, PAIR.values())); at = lambda r: '%.2fx to %.2fx' % (r / span[1], r / span[0]); assert all(R[e]['first_edit_call'] == '-' for e in PROBE) and num(LONG, 'first_edit_call') > 40
+    span = [constant(S + a, O - a) for a in (1, -1)]; paired = sum(map(tok, PROBE)) / sum(map(tok, PAIR.values())); at = lambda r: '%.2fx to %.2fx' % (r / span[1], r / span[0]); assert all(R[e]['first_edit_call'] == R[e]['first_shell_write_call'] == '-' for e in PROBE) and L['first_shell_write_call'] == '-' and num(LONG, 'first_edit_call') > 40
     D.derived(Z, [*(wrote('sonnet', e) for e in PROBE), wrote('opus ', PAIR[PROBE[0]]), wrote('sonnet', LONG) + ' first written at call %s of %s' % (L['first_edit_call'], L['calls']), 'the %d episodes of the folder: %d wrote nothing, and each of them says %s' % (len(R), len(empty), ref(SHORT)),
         '%d wrote and have a line of the referee: %d to %d verified' % (len(read), seen[0], seen[-1]), "verified = the helper lemmas that the agent wrote + 1 in each of the %d passes on the tasks named AC" % len(own), "tokens against Opus's, an episode %s / %s = %.2fx (printed %.2fx)" % (big(tok(LONG)), big(round(EACH)), ratio, rounded), 'the constant %.2f, each of its two readings a point either way %.2f to %.2f' % (QPT, *span),
         'the quota at a cap of 40, printed %.2fx %s' % (paired / QPT, at(paired)), 'the quota at a cap of %s, printed %.2fx %s' % (L['max_turns'], quota, at(ratio)), 'cache reads in the tokens that the constant was read from sonnet %.2f%%, opus %.2f%%' % (share(side('sonnet')), share(side('opus')))],
