@@ -134,7 +134,7 @@ def check(path):
     told = [l for l in D.text.partition('  RECEIPT  ')[2].partition('```')[0].split('\n')[1:] if re.match(r'  \S', l)]; there = [l for l in told if 'DOES NOT EXIST' not in l]; D.fails += ['one file that is not there is no receipt, and not %d' % (len(told) - len(there))] * (len(told) - len(there) != 1)
     D.heading('AND **TEN** RECEIPTS DESCRIBE IT', 'WRONG, and it stays: ERRATUM 5 has the right number'); D.heading("§2's heading says TEN receipts", 'the word that is wrong'); D.heading('and its table has %s.' % spelt(len(there)))
     D.phrase('The table under that heading has %s rows.' % spelt(len(told))); D.phrase('so %s of them are receipts' % spelt(len(there)))
-    D.heading('AND %s RECEIPTS AGREE' % spelt(len('cells retention end-markers flags given-check token-scan'.split())).upper()); D.heading('%s THINGS THIS RESULT DECLARES' % spelt(D.points('# §8 ')).upper())
+    head = next((l.split() for l in D.text.split('\n') if l.split()[:2] == ['leg', 'conds']), []); D.heading('AND %s RECEIPTS AGREE' % spelt(len(head[2:])).upper()); D.heading('%s THINGS THIS RESULT DECLARES' % spelt(D.points('# §8 ')).upper())
     return D
 
 

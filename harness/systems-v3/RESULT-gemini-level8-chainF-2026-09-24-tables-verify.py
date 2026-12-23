@@ -1,10 +1,10 @@
 """Every table of RESULT-gemini-level8-chainF-2026-09-24.md, line for line, from the tracked tables that it names:
 RESULT-gemini-level8-chainF-2026-09-24-cells.tsv and evidence/l8-chainF-2026-09-24/ (phase_facts.json, attempts.tsv, leg_exports.tsv). See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-gemini-level8-chainF-2026-09-24-tables-verify.py [RESULT.md] [--selftest]"""
-import json, os, statistics, sys
+import json, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import reason_notes
-from result_blocks import Doc, main, table
+from result_blocks import Doc, main, spelt, table
 N, E = 'RESULT-gemini-level8-chainF-2026-09-24', os.path.join(H, '../../evidence/l8-chainF-2026-09-24/'); R = table(os.path.join(H, N + '-cells.tsv'))
 P = {(x['id'], x['phase']): x for x in json.load(open(E + 'phase_facts.json'))}; ARMS, med = ('plain', 'salt-diet'), statistics.median
 model = lambda r: r['served'].replace('gemini-', ''); arm = lambda a: [r for r in R if r['arm'] == a]; NAME = {'3.1-pro-high': 'Pro', '3.8-flash-high': 'Flash'}
@@ -37,7 +37,7 @@ def check(path):
     D.quoted('§9 ·', 4, 'names of files, and the times in the end markers of the run', '53705ab6f51f')
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
-    D.heading('ran in three lanes', 'the start of the chain, from logs of the run box'); D.heading('Ten cells reached the limit of a turn', 'the sentence of the erratum below it has the count, from the table of the turns')
+    D.heading('ran in three lanes', 'the start of the chain, from logs of the run box'); D.heading('%s cells reached the limit of a turn' % spelt(int(re.search(r'turns in (\d+) cells', reason_notes.say_chain_f()[0])[1])).capitalize())
     return D
 
 

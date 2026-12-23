@@ -41,7 +41,7 @@ def check(path):
     [D.phrase('phase %s: T %s · wall %s s ·' % (ph, *STEPS[ph])) for ph in '12']; D.quoted('§E6 ·', 8, "the tripwire cell's own receipts, not in this repository (its tokens and walls are the step table's)", 'e30b2abacc03'); D.quoted('## bench, 2026-09-24', 9, 'the two copied cells, scored on the run box; not in the cells table', '84c0763b50d6')
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
-    D.heading('IS DESCRIBED BY TWO.', 'the sha of the harness and the sha of the suites'); D.heading('THE %s LANDED-AND-REFUSED CELLS' % spelt(len(lost)).upper()); D.heading('the reason of the %s kills' % spelt(len(lost)))
+    D.heading('IS DESCRIBED BY TWO.', 'the sha of the export that ran the cells and the sha of the scorer, by its section E1'); D.heading('THE %s LANDED-AND-REFUSED CELLS' % spelt(len(lost)).upper()); D.heading('the reason of the %s kills' % spelt(len(lost)))
     return D
 
 

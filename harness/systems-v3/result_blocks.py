@@ -25,7 +25,7 @@ comparison goes the other way: the lines of the document are the population, and
                                       published, and not that it is right; an addendum changes it, and the RED line shows the new pin.
 
 WHAT IT DOES NOT SEE: whether a figure or a word of the prose that no `phrase` names was right on the day it was pinned (the number of the figures is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
-`rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), unless a piece has it; in a heading, `one`, `both`, `no` or `all`, which count and also only point; in the prose, any number written as a word; a figure that is
+`rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), unless a piece has it; in a heading, `one`, `both`, `no` or `all`, which count and also only point, nor a number of another kind: a word of order (`A FOURTH TIME`), `zero`, `once`, `pair`, `third` or `quarter`; in the prose, any number written as a word; a figure that is
 wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same and not that it is
 right; that the layout was right on that day; and where in its line a word stands, for runs of spaces are one space."""
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
@@ -248,7 +248,7 @@ def block_title(D, name, rows, n_more='', more=''):
 
 
 def gate_cells(D):
-    """the heading that stands in ten files: how many Claude cells of record show the gate's own failure"""
+    """the heading that stands in nine files: how many Claude cells of record show the gate's own failure"""
     hit = {r['cell'] for r in table(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../evidence/o37-claude-gate-mkdtemp-2026-11-15/claude-join.tsv')) if r['state'] == 'GATE-HIT'}
     D.heading('IN %s CLAUDE-LANE CELLS OF RECORD' % spelt(len(hit)).upper())
 
