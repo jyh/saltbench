@@ -1,0 +1,18 @@
+# The 15 tasks of stage 0 in the order of the draw (TASKLIST.json): the two controls that ran before the scoring, and what the three blind judges of the exploratory panel said of the plain arm's
+# patch and transcript (verdict, and whether the issue forces the fix), from the record of the panel's run of 2026-08-29. Read on 2026-12-22 (bench) with read_archive.py.
+instance_id	draw_order	preflight_ok	gold_resolved	excluded	verdict_1	verdict_2	verdict_3	forced_1	forced_2	forced_3
+django__django-15315	1	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+django__django-13658	2	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+sympy__sympy-14248	3	true	true	false	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	false	false	false
+django__django-15930	4	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+sympy__sympy-22914	5	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+sympy__sympy-17655	6	true	true	false	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	NO-SIGNAL	true	true	true
+matplotlib__matplotlib-24970	7	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+sphinx-doc__sphinx-9602	8	true	true	false	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	false	false	false
+sympy__sympy-21612	9	true	true	false	NO-SIGNAL	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	true	false	false
+matplotlib__matplotlib-22865	10	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+scikit-learn__scikit-learn-26323	11	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+scikit-learn__scikit-learn-14894	12	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	true	true
+matplotlib__matplotlib-25775	13	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	true	false	true
+sphinx-doc__sphinx-10449	14	true	true	false	NO-SIGNAL	NO-SIGNAL	NO-SIGNAL	false	false	false
+astropy__astropy-14539	15	true	true	false	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	MEMORISATION-SIGNAL	true	true	true

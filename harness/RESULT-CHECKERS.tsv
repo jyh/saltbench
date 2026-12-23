@@ -10,7 +10,7 @@ RESULT-amend15-stage0-2026-09-01.md	NONE
 RESULT-amend16-driver-2026-09-02.md	python3 harness/s2rust/RESULT-amend16-driver-2026-09-02-tables-verify.py
 RESULT-o90-stage1-rowR-2026-10-28.md	python3 harness/s2lean/RESULT-o90-stage1-rowR-2026-10-28-tables-verify.py
 RESULT-o90-stage1-truth-axis-2026-10-31.md	python3 harness/s2lean/RESULT-o90-stage1-truth-axis-2026-10-31-tables-verify.py
-RESULTS-stage0-2026-08-29.md	NONE
+RESULTS-stage0-2026-08-29.md	python3 harness/RESULTS-stage0-2026-08-29-tables-verify.py
 harness/systems-v3/RESULT-HC1-crc32-2026-09-15.md	NONE
 harness/systems-v3/RESULT-HC1-freelist-2026-09-16.md	NONE
 harness/systems-v3/RESULT-HC1-lru-2026-09-16.md	NONE
