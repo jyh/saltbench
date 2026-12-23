@@ -1,0 +1,31 @@
+# The four cells of level 6 whose client was killed: when the turn loop sent each message, and when the cell ended, by the client's own conversation record. Read on the run box on 2026-12-23 (bench) with
+# last_turns.py, whose head says what each column is.
+cell	event	at	since_last_step_s	since_last_message_s	token_after_s
+l6vbls01	message 1 of 3	2026-09-17T06:58:07Z	-	-	-
+l6vbls01	message 2 of 3	2026-09-17T07:07:46Z	3	579	-
+l6vbls01	message 3 of 3	2026-09-17T07:09:15Z	3	89	none
+l6vbls01	end PERSIST-FAILED	2026-09-17T07:11:15Z	0	120	-
+l6vgps01	message 1 of 4	2026-09-17T11:31:05Z	-	-	-
+l6vgps01	message 2 of 4	2026-09-17T11:32:28Z	15	83	-
+l6vgps01	message 3 of 4	2026-09-17T12:02:28Z	731	1800	-
+l6vgps01	message 4 of 4	2026-09-17T12:32:28Z	1800	1800	10
+l6vgps01	end PERSIST-FAILED	2026-09-17T12:34:28Z	110	120	-
+l6vgps02	message 1 of 4	2026-09-17T12:35:03Z	-	-	-
+l6vgps02	message 2 of 4	2026-09-17T13:05:03Z	12	1800	-
+l6vgps02	message 3 of 4	2026-09-17T13:35:03Z	1044	1800	-
+l6vgps02	message 4 of 4	2026-09-17T14:05:03Z	1800	1800	43
+l6vgps02	end PERSIST-FAILED	2026-09-17T14:07:04Z	78	121	-
+l6vgfs02	message 1 of 13	2026-09-17T15:59:30Z	-	-	-
+l6vgfs02	message 2 of 13	2026-09-17T16:29:30Z	1762	1800	-
+l6vgfs02	message 3 of 13	2026-09-17T16:59:30Z	1800	1800	-
+l6vgfs02	message 4 of 13	2026-09-17T17:29:30Z	1800	1800	-
+l6vgfs02	message 5 of 13	2026-09-17T17:59:30Z	1800	1800	-
+l6vgfs02	message 6 of 13	2026-09-17T18:29:30Z	1800	1800	-
+l6vgfs02	message 7 of 13	2026-09-17T18:59:30Z	1800	1800	-
+l6vgfs02	message 8 of 13	2026-09-17T19:29:30Z	1800	1800	-
+l6vgfs02	message 9 of 13	2026-09-17T19:59:30Z	1800	1800	-
+l6vgfs02	message 10 of 13	2026-09-17T20:29:30Z	1800	1800	-
+l6vgfs02	message 11 of 13	2026-09-17T20:59:31Z	1801	1801	-
+l6vgfs02	message 12 of 13	2026-09-17T21:29:31Z	1800	1800	-
+l6vgfs02	message 13 of 13	2026-09-17T21:59:31Z	1800	1800	none
+l6vgfs02	end ARM-NOT-RECEIVED	2026-09-17T22:01:31Z	0	120	-

@@ -106,7 +106,7 @@ harness/systems-v3/RESULT-gemini-blockWCA-argon-2026-11-28.md	LOCAL python3 evid
 harness/systems-v3/RESULT-gemini-blockWCA-flash-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
 harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14.md	NONE
 harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md	NONE
-harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	NONE
+harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	python3 harness/systems-v3/RESULT-gemini-level6-2026-09-17-tables-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-q2-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	LOCAL python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-tables-verify.py
