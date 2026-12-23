@@ -24,7 +24,8 @@ def table(path):
 
 
 def text(path):
-    with open(os.path.join(REPO, path), encoding='utf-8') as f:
+    """the file; a second note in one file has the key path#2 in SAY and PIN"""
+    with open(os.path.join(REPO, path.split('#')[0]), encoding='utf-8') as f:
         return f.read()
 
 
@@ -171,6 +172,14 @@ def moved():
 def say_share():
     return ['By model it is %s %% for `%s` and %s %% for `%s`; %s %% is the two together.' % (share(PRO)['salt-diet'], PRO, share(FLASH)['salt-diet'], FLASH, share()['salt-diet']),
             'Of the %d greenfield ratios that were metered again %d rose, %d stand where they were, and %d are now printed as bounds only; none fell' % moved()]
+
+
+def say_tail():
+    """the same shares with the first phases of level 8, which O57's program did not see, from the list request by request; and the ratios that were bounds only"""
+    R = table('evidence/agy-meter-tail-2026-12-23/requests.tsv'); served = {r['cell']: r['served'] for r in table('evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv')}
+    pct = lambda m: '%.1f' % (100 * sum(int(r['sub_T']) for r in R if r['arm'] == 'salt-diet' and m in (None, served[r['cell']])) / sum(int(r['meter_T']) for r in R if r['arm'] == 'salt-diet' and m in (None, served[r['cell']])))
+    now = [l.split('|')[-2].strip() for l in text('evidence/agy-meter-tail-2026-12-23/descriptive-v2-O57-tail-moved.txt').split('\n') if re.match(r'  ADDED \| gemini-\S+ \| (?!bare|statement|spec-change)', l)]; assert len(now) == moved()[3] and all(float(x.strip('≥ ')) > 1 for x in now)
+    return ['With them the share is %s %% for `%s`, %s %% for `%s`, and %s %% for the two together.' % (pct(PRO), PRO, pct(FLASH), FLASH, pct(None)), 'The %d ratios that were bounds only have a sign again, and each is above 1' % len(now)]
 
 
 def say_cost():
@@ -443,7 +452,8 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share,
        'RESULT-amend16-driver-2026-09-02.md': say_amend16, 'RESULT-DT-sonnet-probe-2026-09-02.md': say_dt, 'RESULT-DY-deepswe-scout-2026-09-02.md': say_dy, 'RESULT-amend11-stageC-2026-09-01.md': say_amend11,
        'RESULT-amend13-AW-2026-09-02.md': say_amend13, 'RESULTS-stage0-2026-08-29.md': say_stage0, 'RESULT-o90-stage1-truth-axis-2026-10-31.md': say_truth, 'RESULT-o90-stage1-rowR-2026-10-28.md': say_row_r,
-       V + 'RESULT-statement-arm-2026-09-09.md': say_statement, V + 'RESULT-stepg-opus-specchange-2026-09-29.md': say_stepg}
+       V + 'RESULT-statement-arm-2026-09-09.md': say_statement, V + 'RESULT-stepg-opus-specchange-2026-09-29.md': say_stepg,
+       V + 'CENSUS-full-matrix-2026-09-14.md#2': say_tail, V + 'DIFF-O57-remeter-2026-10-13.md': say_tail}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
@@ -484,6 +494,8 @@ PIN = {
     'RESULT-o90-stage1-rowR-2026-10-28.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'cee1f335fdd0'),
     V + 'RESULT-statement-arm-2026-09-09.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '9b321132012d'),
     V + 'RESULT-stepg-opus-specchange-2026-09-29.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'e069ce0c3a87'),
+    V + 'CENSUS-full-matrix-2026-09-14.md#2': ('## ADDENDUM 58, NOTE 1 (2026-12-23, bench)', '3cf6675d8346'),
+    V + 'DIFF-O57-remeter-2026-10-13.md': ('## NOTE (2026-12-23, bench)', '56c09dee5eb1'),
 }
 
 
@@ -532,7 +544,7 @@ def selftest():
 if __name__ == '__main__':
     if '--selftest' in sys.argv: sys.exit(selftest())
     if '--check' in sys.argv:
-        asked = [os.path.relpath(os.path.abspath(a), REPO) for a in sys.argv[sys.argv.index('--check') + 1:]] or list(SAY); bad = [(p, b) for p in asked for b in wrong(p)]
+        named = [os.path.relpath(os.path.abspath(a), REPO) for a in sys.argv[sys.argv.index('--check') + 1:]]; assert set(named) <= {p.split('#')[0] for p in SAY}, named; asked = [p for p in SAY if not named or p.split('#')[0] in named]; bad = [(p, b) for p in asked for b in wrong(p)]
         for p, b in bad: print('RED %s: %s' % (p, b))
         print('reason_notes: %d errata, FAILS: %s' % (len(asked), len(bad) or 'NONE')); print('  NOT compared: the rest of these files; whether a reason is the right one'); sys.exit(1 if bad else 0)
     for path in SAY:
