@@ -15,7 +15,7 @@ cell = lambda p, a, rows: [r for r in rows if r['task'] == p and r['arm'] == a]
 
 
 def check(path):
-    D, secs = Doc(path), sum(int(r['secs']) for r in R); D.heading('OVER MATRIX #1', 'the name of the matrix')
+    D, secs = Doc(path), sum(int(r['secs']) for r in R)
     D.quoted('## PROVENANCE', 5, 'the programs of the run, and how it was kept blind', '4b1cd6bc2624', r'^(?!spend)')
     D.derived('## PROVENANCE', ['spend ZERO model tokens. %d cells, %ds total, mean %.1fs/cell.' % (len(R), secs, secs / len(R))])
     kinds = collections.Counter(r['reg'] for r in R); D.derived('§1 ·', ['%s %d' % k for k in kinds.most_common()])

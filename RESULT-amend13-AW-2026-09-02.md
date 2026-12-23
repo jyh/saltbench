@@ -175,3 +175,16 @@ it fires it reports the content's name · a pairwise line computed at a root tha
 artifact of an unrun arm, not a comparison · a corner built from order statistics assumes the tail it is
 trying to bound, and a per-stage stop cannot bind a per-episode tail · an interval registered to contain its
 own extremes is the cheapest correction available to a forecaster, and it worked on the first try.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): the enforcer's peak in §5, and a receipt that §6 does not have. APPENDED; everything above is unchanged.
+```
+  the highest reading of the enforcer                  14,407,313 of 35,000,000, 41 %   (printed 14,164,874, 40 %)
+  the ages of stage A's cells in the kept receipt      1.7 to 2.2 h                     (printed 0.0 to 0.5 h)
+```
+1. §5's peak is the last reading but one (`logs-halt_watch.log`). The last one, with all fifteen cells landed, is the highest. The stop was at 35M and was never near.
+2. §6 says that `bc_gate.py` passed 15 of 15 before stage B ran, with every cell 0.0 to 0.5 h old. The receipt in the repository, `bc_gate_PASS.txt`, was
+   made between 00:35 and 00:36 UTC on 2026-09-02, after stage B had ended at 00:31:59. It says 15 of 15 too, by content. No file here shows the run
+   before stage B, so that sentence rests on its author's word. The evidence folder's README says the same of both, and is not changed.
+
+What does not move: every count, every class, both arms' sets, every token of the price and the read. Found by
+`harness/s2lean/RESULT-amend13-AW-2026-09-02-tables-verify.py`.

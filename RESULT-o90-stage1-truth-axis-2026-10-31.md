@@ -140,3 +140,9 @@ ADDENDUM 10's R (19.4315 USD/pt as the driver printed it, `read2-run.log`), agai
   The addenda quote no verdict of it, and the change holds for both arms alike; that nobody looked at its verdicts is our word and not a record. The split form fires on a5 alone (above, "the flag rate split by k"), and
   read 1's like-flag-rate condition fails; that failure is printed above and its direction is towards firing. Read 2, with another model, ran as one set, paused
   after its first two reads as its rule says (ADDENDUM 10; `read2-run.log`).
+
+## NOTE 1 (2026-12-22, bench): one chunk of read 2 has no read. APPENDED; no figure above moves.
+"The sets as run" gives read 2 as 153 chunks, DONE. One of read 2's 153 chunks, `31/a5/ep-f9653fae#4`, failed at both of its 2 attempts and was never read.
+Its 7 sentences are 7 of the 11 that read 2 left UNSCORED, so they are in no denominator, and their artifact is one of the 6 that are UNSCORED (Limit 2).
+Source: `claude-meter.tsv` and `flaglog.tsv`. Found by `harness/s2lean/RESULT-o90-stage1-truth-axis-2026-10-31-tables-verify.py`, which makes the decision again from
+the rows of the sentences: every figure in the tables above came out as printed.

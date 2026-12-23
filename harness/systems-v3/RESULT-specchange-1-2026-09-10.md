@@ -84,3 +84,10 @@ where I made the landing rate the primary comparison.
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 4 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## NOTE 1 (2026-12-22, bench) on "one model" in §3. APPENDED; everything above is unchanged, and no figure moves.
+§3 says that the one model, `claude-opus-5`, was verified in all four transcripts. That is so for the main session of each cell. In
+`6d58f1ec` two of the four sub-agents ran on `claude-sonnet-5`: 14 of the cell's 170 served messages. The token table of all roots
+(`harness/systems-v3-analysis/RESULT-tokens-table-all-roots-2026-09-10.tsv`) names both models for that cell, and `claude-opus-5` alone
+for the other three. The tokens and the dollars of `6d58f1ec` above include those two sub-agents. How the 14 are divided was counted in
+the transcripts on the run box on 2026-12-22; they are not in this repository.
