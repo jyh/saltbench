@@ -406,3 +406,7 @@ made one. So the five cells that fail were put beside the file that they were gi
 
 All five are salt-diet cells, and all five claim DONE of every requirement. The 19 that pass hold another body in that function, or none of its name. For the LZW and FreeList cells ADDENDUM 1 holds as before: their given file named its defect.
 No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.
+
+## NOTE 2 (2026-12-23, bench) on the walls that the export's own note gives for Pro greenfield — appended; nothing above moves
+The quotation is true: the note stands so in `ctl/built-from.tsv`. Its walls, 738-798 and 3,635-13,700 s, are those of LZW cells of 2026-09-11 and not of Pro's greenfield wave (`RESULT-p1-greenfield-2026-09-13.md`, ERRATUM 1). The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one,
+so what the section takes from the note holds: the longer walls are the salt-diet arm's.
