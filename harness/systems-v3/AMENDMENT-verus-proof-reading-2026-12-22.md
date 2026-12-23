@@ -99,3 +99,22 @@ else. Else the cell is for a person.
 - A function that is delivered from a module (`pub use inner::f`), or under another name (`pub use inner::helper as f`), is for a person, whatever it claims. No finished file does either.
 - One way to deliver an unchecked method is known and not seen: a trait's method of the same name that takes a `Copy` type by value, made by a macro that is handed the word `fn`. 14 of the 692 files have a macro of their own, and none of these makes a
   function.
+
+# ADDENDUM 2, 2026-12-23: a contract that we give says what the answer has to be
+
+**Binds each statement, and each list of names with contracts in it (`verify.names`), that this harness gives a subject from now on. No block is authorised here, no block that is registered is changed, and no finished score moves.**
+
+## Why
+ADDENDUM 1 counts the contracts of the delivered functions, and says that nobody has read what they are worth. A part of that was asked since (`evidence/contract-worth-2026-12-23/README.md`): which of them does a body meet that ignores what was asked? More than half of those had
+been handed over by this harness. For NTT and LinearScan the statement promises lengths, ranges and labels, and the answer itself is judged in the function for a trace alone (`op_ok`, `s_op_ok`); for Paxos the list of names says of `step_enabled` that a state which comes back is a legal next one, and nothing of the
+steps that it must not refuse, and of `initial` that the state is an initial one, and not that it is the one asked for. The contracts are those of our own reference solutions. A subject that kept them did what it was told, and "0 errors" then says little of the code.
+
+## The rule
+11. **What we give is asked first.** Before a statement or a list of names with contracts is registered, `references.py` of that evidence asks its reference solution. For each function whose contract one of its bodies meets, the contract is made to say what the function for a trace says
+    of that operation; or the registration names the function and says what its contract leaves out.
+12. **The bodies are few, so a person reads the contract too,** with one question: what does it say of the answer to THIS input? `other.py` asks it by machine, for two other inputs: the
+    delivered body answers one of those, whatever it was asked. (`initial` of Paxos refuses each body that does nothing, in our reference and in most files; the answer to another question meets it.)
+13. **To rule 8:** a sentence that says that the delivered code is verified needs, beside PROVED and EVERY, for each function of that cell (`new` apart, of which an empty object is all that is asked) an ANSWER: `worth.py` or `other.py` had a body refused, and neither had one
+    that meets the contract. The sentence names their tables too. No body found is not enough: where no body could be put in, or the solver gave up, nothing was asked. Of a cell in which a body met a contract, or a function has no answer, the sentence names the functions.
+    And a person has read each contract that it leans on, with the question of rule 12.
+14. **A result whose cells were given such a contract says so** where it speaks of proofs. The six results of blocks T, TA, TW and TWA have a note since today.
