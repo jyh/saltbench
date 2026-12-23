@@ -48,7 +48,7 @@ def headings(D, name, want):
         flash, argon = served['flash'], served['argon']; D.heading('(WEB-SERVED), %d RESULTS; ARGON %d. APPENDED;' % (flash, argon))
     if 'O57' in name:
         floor = [r for r in rows(os.path.join(EV, 'o57-agy-subagent-unmetered-2026-10-13', 'addT.tsv')) if r[2] == '1']; assert all(r[0].startswith('l8') for r in floor); D.heading('left no db (%d level-8 cells) is a FLOOR' % len(floor))
-        D.heading("2609.11076 v4's TABLES T1–T4, on the Captain's word \"yes\" to one replacement (council 2026-10-14, ruling 4). Versions 1–3 printed", 'numbers of versions, of tables and of a ruling')
+        D.heading("arXiv:2609.11076 v4's TABLES T1–T4, on the Captain's word \"yes\" to one replacement (council 2026-10-14, ruling 4). Versions 1–3 printed", 'numbers of versions, of tables and of a ruling')
 
 
 def check(path, name):
