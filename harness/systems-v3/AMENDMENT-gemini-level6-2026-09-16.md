@@ -1026,3 +1026,6 @@ The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in t
 
 ## NOTE (2026-12-23, gemini) on row 1 of §H6, the served model — appended; nothing registered moves
 Row 1 was read of the main conversation of each cell, and from the model that the launch asked for, because no result of the client names one. There it holds for all of them. The client's own record agrees on the model, and on the high setting as what was sent. Row 1 had not been asked of the sub-agents. In 4 of the 36 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in three of those on the other model of the pair (`l6vgfs03`, `l6vgps03`, `l6vspt03`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## NOTE (2026-12-23, paper) on the nine LZW cells "with no briefing" — appended; nothing registered moves
+Two places above take the words NO SHELL, NO BUILD and NO BRIEFING from the errata of `RESULT-agy-lzw-scored-2026-09-10.md`: the row of priors that keeps its 8/9 out, and the line "the 8/9 exclusion". The third is wrong, and that file has an ERRATUM 3 of today: the nine cells were given their briefing as the first turn. The exclusion stands on the other two.
