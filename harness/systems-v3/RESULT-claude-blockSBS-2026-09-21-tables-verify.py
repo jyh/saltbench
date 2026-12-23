@@ -1,9 +1,10 @@
 """Every table of RESULT-claude-blockSBS-2026-09-21.md, line for line, from the tracked tables that it names:
-evidence/claude-lane-blocks-2026-09-21/blockSBS-cells.tsv and blockSBS-retention-decomp.tsv. See result_blocks.py for what this sees and what it does not.
+evidence/claude-lane-blocks-2026-09-21/blockSBS-cells.tsv and blockSBS-retention-decomp.tsv.
+ERRATUM 1 is derived from the tables of blocks O, OS, SB, SC, SG and SS as well. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSBS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, block_title, conditions, keyed, main, table
+from result_blocks import Doc, block_title, conditions, exit_codes, keyed, main, table
 N, E = 'RESULT-claude-blockSBS-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockSBS-cells.tsv'), keyed(table(E + 'blockSBS-retention-decomp.tsv'), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
@@ -36,7 +37,29 @@ def check(path):
         "retained ASSERTED equal against the scorer's own values at join time, all %d agreed" % agree, "meter each cell's own ctl/post-end-1.tsv model model_served_v3.py, %d of %d %s" % (n, n, m)])
     D.quoted('§6 ·', 4, 'names of the programs and of the files that the figures were made with', '4ca069b94353')
     D.derived('§T ·', ['%s n=%d median $%.2f · %s T total $%.2f · %s T' % (a, len(arm(a)), mc[a], '{:,}'.format(int(mt[a])), tc[a], '{:,}'.format(int(tt[a]))) for a in ARMS])
+    # the sentences
+    S, L = 'salt-diet', 'plain'; lo, hi = (lambda a, c, rows=R: min(col([r for r in rows if r['arm'] == a], c))), (lambda a, c, rows=R: max(col([r for r in rows if r['arm'] == a], c))); big = '{:,}'.format; pr = PROB[:4]
+    assert {r['problem'] for r in R} == set(pr); D.phrase('`%s` × **brownfield** × **statement** × {%s} × {%s} × 3 reps = **%d conditions / %d cells**, every condition at full n=3.' % (m, ', '.join(pr), ', '.join(ARMS), conditions(R), n)); D.phrase('%d problems by design' % len(pr))
+    inside = lambda rows: lo(L, 'surv', rows) < lo(S, 'surv', rows) and hi(S, 'surv', rows) < hi(L, 'surv', rows); two = lambda c: [sum(r['class'] == c for r in arm(a)) for a in (L, S)]; word = {6: 'six'}
+    assert inside(R); D.phrase("WORST SURVIVAL (%.3f) IS HIGHER THAN THE PLAIN ARM'S WORST (%.3f), AND ITS ENTIRE `surv` RANGE SITS INSIDE PLAIN'S" % (lo(S, 'surv'), lo(L, 'surv'))); D.phrase('CLASSES %s OF ITS CELLS `REPLACED`' % word[two('REPLACED')[1]].upper())
+    D.phrase("write **%.2f×–%.2f×** as much code around it — `end_lines` up to **%s** against plain's ceiling of **%d**" % (lo(S, 'growth'), hi(S, 'growth'), big(int(hi(S, 'end_lines'))), hi(L, 'end_lines')))
+    a, b = two('REPAIRED'), two('REPLACED'); assert b[0] == 0; D.phrase('plain is %d/%d `REPAIRED`, salt-diet splits %d `REPAIRED` / %d `REPLACED`. **Those %s' % (a[0], len(arm(L)), a[1], b[1], word[b[1]]))
+    D.phrase('**%d of %d salt-diet, %d of %d plain.**' % (len(capped(arm(S))), len(arm(S)), len(capped(arm(L))), len(arm(L)))); bad, = [r for r in R if r['suite'] != 'PASS']; assert bad in C; D.phrase('The single non-PASS, `%s`, is a CAPPED cell reading `%s`' % (bad['cell'], bad['tests']))
+    un, = [r for r in R if r['V1_bugs_fixed'] == 'UNMEASURED']; assert un['problem'] == 'FreeList'; D.phrase('ONE `V1_bugs_fixed` READS `UNMEASURED`'); D.phrase('**`%s` is in no correctness denominator**; %d/%d is over %d scorable cells.' % (bad['cell'], passed(R), n, n - 1)); exit_codes(D, N)
+    kept = lambda a: total(a, 'kept'); seed, = {total(a, 'seed_lines') for a in ARMS}
+    D.phrase("median `surv` %.3f against plain's %.3f, and total `kept` %d against %d of %d seed lines each" % (med(col(arm(S), 'surv')), med(col(arm(L), 'surv')), kept(S), kept(L), seed)); D.phrase("salt-diet's worst `surv` (%.3f) is above plain's worst (%.3f)" % (lo(S, 'surv'), lo(L, 'surv')))
+    # ERRATUM 1: beside the other blocks
+    X = {k: table(E + 'block%s-cells.tsv' % k) for k in ('O', 'OS', 'SG', 'SS')}; X['SBS'] = R; sb = table(os.path.join(H, 'sb-retention-decomp.tsv')); X['SB'] = table(os.path.join(H, 'RESULT-claude-blockSB-2026-09-19-cells.tsv'))
+    gone = lambda rows: max(col([r for r in rows if r['arm'] == S], 'retained')) < min(col([r for r in rows if r['arm'] == L], 'retained')); assert all(inside(X[k]) and gone(X[k]) for k in ('O', 'OS', 'SBS')) and gone(sb) and not inside(sb); D.phrase('in each of the four `retained` separates the arms without overlap')
+    far = lambda rows: lo(S, 'surv', rows) - lo(L, 'surv', rows); rng = lambda a, rows: '%.3f–%.3f' % (lo(a, 'surv', rows), hi(a, 'surv', rows)); same = X['O'], X['OS']
+    D.phrase("salt-diet's `surv` (%s) lies inside plain's (%s), with a floor that is %.3f higher; here it is %.3f higher." % (rng(S, same[0]), rng(L, same[0]), far(same[0]), far(R))); D.phrase('has the same shape (%s inside %s)' % (rng(S, same[1]), rng(L, same[1])))
+    D.phrase("%s beside plain's %s" % (rng(S, sb), rng(L, sb))); cut = lambda k, a: (sum('CAP' in r['run_state'] for r in X[k] if r['arm'] == a), sum(r['arm'] == a for r in X[k]))
+    # every Claude block of the matrix that has a result here; the cells of SC that the cap stopped have no second phase and no row in its table: the line that its own checker derives has them
+    sc = re.search(r'incidence: (\d+) of (\d+) salt-diet · (\d+) of (\d+) plain', open(os.path.join(H, 'RESULT-claude-blockSC-2026-09-21.md'), encoding='utf-8').read()); hit = {k: (cut(k, S), cut(k, L)) for k in X}; hit['SC'] = tuple(map(int, sc.groups()[:2])), tuple(map(int, sc.groups()[2:]))
+    here = {m[1] for f in os.listdir(H) for m in [re.fullmatch(r'RESULT-claude-block([A-Z]+)-2026-09-(?:19|21)\.md', f)] if m}; assert here == set(hit) and len(hit) == 7 and not any(p[0] for _, p in hit.values()) and [k for k in hit if not hit[k][0][0]] == ['OS']
+    assert not any('yes' in (r['p1_capped'], r['p2_capped']) for r in table(E + 'blockSC-cells.tsv') if r['arm'] == L)
+    D.phrase('Of the seven Claude blocks of the matrix six have salt-diet cells that the cap stopped: ' + ', '.join('%s %d of %d' % (k, *hit[k][0]) for k in ('SB', 'O', 'SG', 'SS', 'SBS')) + ', and SC %d of %d in its first phase. Block OS has none.' % hit['SC'][0]); D.phrase('should read %d/%d' % (passed(R), n - 1))
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', 'cf9bb72742b7')
+main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', '4d0a949f92f0')

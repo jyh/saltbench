@@ -139,3 +139,7 @@ These two cells are Opus. For Opus the greenfield record is 3 of 3 in each arm (
 
 **3. §6, two points on the receipts.** `ctl/account.tsv` is not empty in the two cells: there is no such file. And of the nine records that were moved in `p2b002`, `watch.log` alone
 was split at the time of the copy. `launch.log` was moved whole, so the launch of phase 2 (12 of its 20 lines) stands in `ctl/phase1/launch.log`, and `ctl/launch.log` does not exist there.
+
+## ⚖️ ERRATUM 2 — 2026-12-23: THE HEAD OF THIS FILE SAYS IT TOO. APPENDED; everything above is unchanged.
+*bench, on paper's read of ERRATUM 1.* The warning above §1 says that a verdict column "carries no information on this problem". That is the sentence of §4 that ERRATUM 1 corrects in its point 1, and what is
+said there holds for it: `CLAUSE_TESTS` is GREEN on the stub, and RED on the planted defects of the stream, which `REGRESSIONS` does not see.

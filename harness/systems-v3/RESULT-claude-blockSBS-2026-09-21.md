@@ -96,3 +96,13 @@ Three defects in this file were found by a non-author refuter pass (Argon, objec
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚖️ ERRATUM 1 — 2026-12-23: HOW THIS BLOCK STANDS BESIDE THE OTHERS, AND A DENOMINATOR. APPENDED; everything above is unchanged.
+*bench, when the sentences of this file were derived from the tables, which its checker does now. No figure of a table moves, and no verdict.*
+1. **§2's "In the first two `surv` overlapped; here it is strictly contained and its floor is higher" is wrong for block O, and "THE STRONGEST FORM" falls with it.** In block O
+   too salt-diet's `surv` (0.360–0.755) lies inside plain's (0.305–0.958), with a floor that is 0.055 higher; here it is 0.056 higher. Block OS, which came after this
+   one, has the same shape (0.360–0.873 inside 0.300–0.951). Of block SB alone the sentence is true: 0.419–0.995 beside plain's 0.420–0.990. The title's "SHARPEST
+   EVIDENCE YET" rests on the same comparison. What stands: in each of the four `retained` separates the arms without overlap, and `surv` does not.
+2. **§3's "for the THIRD time (blocks SG, SS, and here)" is a count that left out blocks.** Of the seven Claude blocks of the matrix six have salt-diet cells that the cap stopped:
+   SB 4 of 15, O 1 of 15, SG 5 of 15, SS 2 of 12, SBS 3 of 12, and SC 6 of 15 in its first phase. Block OS has none. No plain cell of the seven was stopped by it.
+3. **§5 item 3's "23/24 is over 23 scorable cells" should read 23/23.** The 24 counts `clbufs02`, the cell that the same sentence leaves out.

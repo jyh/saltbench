@@ -253,6 +253,13 @@ def gate_cells(D):
     D.heading('IN %s CLAUDE-LANE CELLS OF RECORD' % spelt(len(hit)).upper())
 
 
+def exit_codes(D, name):
+    """the addendum of 2026-12-15 on `Exit code 1`: how many affected cells the file names or holds, by the map that the addendum was made from"""
+    with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../evidence/o37-claude-exitcode-2026-12-15/result-files-map.tsv'), encoding='utf-8') as f:
+        held = [n for p, n in (l.rstrip('\n').split('\t')[:2] for l in f if '\t' in l) if os.path.basename(p) == name + '.md']
+    assert len(held) == 1, (name, held); D.phrase('this file names or holds %s affected cells' % held[0])
+
+
 def conditions(rows, reps=3):
     """how many conditions these rows are, each of them `reps` cells"""
     seen = [(r['problem'], r['arm']) for r in rows]

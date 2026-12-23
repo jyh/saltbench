@@ -2677,3 +2677,9 @@ Whether a helper on another model made a result better or worse was not measured
 - **§P2, `l6vgfs02`:** it had read its briefing too. It stays VOID because it never said the token in a reply, and it did no work after its first minute. Its condition stays DONE on 2 of its 3 cells (level 6, ERRATUM 3).
 - **§BF3, the row "Flash, LZW greenfield":** it still counts `l6vgfs02`. Without it one cell is left there, `l6vgfs01`, and the ratios after the arrows read 5.64 in tokens, 4.28 in dollars and 2.70 in wall time, and not ≥ 2.84, ≥ 2.20 and ≥ 36.56. The ≥ 36.56 was the clock of the void cell. No sign turns.
 Found afterwards, not registered. The tables of tokens, dollars, wall time and correctness each have a note. Source: `evidence/agy-void-cells-2026-12-23/`. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
+## ADDENDUM 16, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` that are corrected there, in its ERRATUM 1. ADDENDUM 58 has two others of §V2 already ("preserved more of the seed", and the
+gap that "can only move further"); these are not those. (1) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which
+has the same containment and nearly the same distance between the floors; "ITS STRONGEST FORM" falls with it. (2) "FOR THE THIRD TIME" left out blocks SB and O, whose capped cells §R3 and §S3
+of this census name, and block SC did the same later: in six of the seven Claude blocks the cap stopped salt-diet cells, and in none a plain one. The comparison of the floors, 0.646 above 0.590, stands.
