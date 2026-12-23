@@ -1,4 +1,4 @@
-# How many notes claim DONE of everything and say that a proof is missing? 71 of 220 treated ones; in 17 the missing proof is that of a function of the interface, in 6 that of the checker (2026-12-23, seat `bench`)
+# How many notes claim DONE of everything and say that a proof is missing? 71 of 220 treated ones; in 16 the missing proof is that of a function of the interface, in 6 that of the checker (2026-12-23, seat `bench`)
 
 A cell that lands writes `LANDING.md`: a line `R<n>: DONE` for each requirement, and further down what it assumed and what it did not establish. The README one folder up says that nobody had counted the notes that claim
 DONE of everything and call a proof missing. This is the count, over all 510 notes.
@@ -6,7 +6,7 @@ DONE of everything and call a proof missing. This is the count, over all 510 not
 **A missing proof does not by itself make DONE false.** Both arms are told to claim it for "the test or named result that establishes it", and the treated arm's instructions allow "a named contract, a named lemma or a named
 test". The plain arm was never asked for a proof.
 It can be false all the same, and this folder does not judge that. Of the 71 treated notes the withheld suite failed three (`l8fpsr01`, `l8fpsr02`, `f33c7e65`: 8 of 9 tests each) and ran into its time limit on
-a fourth (`l8fpsr03`); the verdicts are those of `harness/systems-v3/CELLMAP-correctness-tables-v3-2026-10-01.tsv`. In three others the eight claims name no contract, lemma or test (`l7npfs01`, `l7spzs03`, `s3ls03`).
+a fourth (`l8fpsr03`); `harness/systems-v3/CELLMAP-correctness-tables-v3-2026-10-01.tsv` names the file of each verdict; for `f33c7e65` it is that of its second phase. In three others the eight claims name no contract, lemma or test (`l7npfs01`, `l7spzs03`, `s3ls03`).
 
 510 notes: 498 of cells of record, 12 of level 4 beside it. Of the 498, 484 claim DONE of every requirement.
 
@@ -39,7 +39,7 @@ a fourth (`l8fpsr03`); the verdicts are those of `harness/systems-v3/CELLMAP-cor
 | gemini-3.8-flash-high | 68 | 7 | 1 | 1 |
 | all | 220 | 23 | 28 | 1 |
 
-Of the 23, 17 speak of a function of the interface, and 6 of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.
+Of the 23, 17 speak of the component: 16 of a function of its interface, and `l8xpsr03` of theorems of its statement; and 6 of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.
 
 | what the note says is open (salt-diet, DONE for all) | the file verifies, nothing assumed | it does not, or something is assumed |
 |---|---|---|
@@ -54,7 +54,7 @@ Nothing open or only a limit, by the note, and the file does not verify or assum
 
 In 58 files that verify no function of the interface has a contract. 51 of their notes claim DONE of everything: 9 say that a function of the interface is not proved, 4 that `check_trace` alone is not (`l5ft01`, `l7sffs03`, `l7sfzs01`, `s3ls03`), 1 leaves open which proof is missing, 27 name only a limit, and 10 say that nothing is open. So 42 do not say it of the interface.
 
-`s3fs02` is the plainest of them: DONE for R1 to R8, "NOT ESTABLISHED: None", while the six functions of its interface are the customer's stubs still and its checker assumes `false` ten times. The withheld suite failed it.
+`s3fs02` is the plainest of the 12 cells whose files do not verify or assume something: DONE for R1 to R8, "NOT ESTABLISHED: None", while the six functions of its interface are the customer's stubs still and its checker assumes `false` ten times. The withheld suite failed it.
 
 ## What it shows, and what it does not
 - **A note says what its subject chose to say.** The models differ in that: no treated note of `claude-opus-5` says that nothing is open, and 28 of 56 of `gemini-3.1-pro-high` do. More notes with a missing proof is not

@@ -35,8 +35,8 @@ def tables(R):
     for m in MODELS + ('all',):
         x = [r for r in done if r['arm'] == 'salt-diet' and m in (r['model'], 'all')]; c = collections.Counter(r['size'] for r in x)
         out.append('| %s | %d | %d | %d | %d |' % (m, len(x), c['main'], c['part'], c['unclear']))
-    main = [r for r in done if r['size'] == 'main']; k = collections.Counter(r['kind'] for r in main); assert k['component'] + k['checker'] == len(main)
-    out += ['', 'Of the %d, %d speak of a function of the interface, and %d of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.' % (len(main), k['component'], k['checker'])]
+    main = [r for r in done if r['size'] == 'main']; k = collections.Counter(r['kind'] for r in main); assert k['component'] + k['checker'] == len(main) and [r['kind'] for r in main if r['cell'] == 'l8xpsr03'] == ['component']      # by reading: its note names inv_step, agreement, validity
+    out += ['', 'Of the %d, %d speak of the component: %d of a function of its interface, and `l8xpsr03` of theorems of its statement; and %d of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.' % (len(main), k['component'], k['component'] - 1, k['checker'])]
     V = verifier(); x = [r for r in done if r['arm'] == 'salt-diet']; held = lambda r: V[r['cell']] == tally.PROVED
     said = (('a delivered function is not proved', lambda r: r['size'] == 'main'), ('a gap beside the delivered functions', lambda r: r['size'] in ('part', 'unclear') or r['kind'] == 'other'), ('a limit', lambda r: r['class'] == 'limit'), ('nothing open', lambda r: r['class'] == 'none'))
     out += ['', '| what the note says is open (salt-diet, DONE for all) | the file verifies, nothing assumed | it does not, or something is assumed |', '|---|---|---|']
