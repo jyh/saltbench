@@ -114,7 +114,16 @@ def check(path):
     D.phrase('differ by %s in wall clock, where §R4 says 36%%** (%.1f s and %.1f s;' % (more('wall_s'), num(y, 'wall_s'), num(x, 'wall_s')))
     open_ = ('b4lzsb02', 'b4lzsb01', 'b4fs01'); assert not set(open_) & set(DECLARED) and set(open_) <= set(arm(s)); D.phrase('`%s` (%s), `%s` (%s) and `%s` (%s) do' % tuple(v for c in open_ for v in (c, TESTS[c])))      # which three they are is read from the notes, by eye
     D.phrase('All %d rows of §R1 came out equal' % n)
+    # ADDENDUM 2: the cells that fail, beside the file that each was given
+    A2 = '## ⚠️ ADDENDUM 2'; G = {r['cell']: r for r in table(os.path.join(E, 'brownfield-given-defect-2026-12-23/given.tsv')) if 'level4' in r['list']}; lost = sorted(set(C) - PASS, key=lambda c: (c in GONE, G[c]['functions'].count('empty'), c)); fixed = [c for c in C if c not in GONE]
+    assert set(G) == set(C) and all((G[c]['sha256'], G[c]['given_sha256'], G[c]['tests'], G[c]['root'], G[c]['problem']) == (C[c]['solution_sha256'], C[c]['seed_sha256'], TESTS[c], C[c]['root'], C[c]['problem']) for c in C)
+    HOME = {'same': 'the given one', 'empty': 'empty', 'grown other': 'one of two is the given one, behind an assumption'}; home = lambda c: HOME[' '.join(sorted({x.split(':')[1] for x in G[c]['functions'].split()}))]
+    given = lambda c: (lambda n: '%d/%d' % (n - int(G[c]['given_fails']), n))(int(TESTS[c].split('/')[1])); assert all(int(TESTS[c].split('/')[1]) - int(TESTS[c].split('/')[0]) == int(G[c]['fails']) for c in C)
+    D.heading('%d of the %d REPAIRED cells fail' % (len(set(lost) & set(fixed)), len(fixed))); D.phrase('at least %.2f of the given file' % KEPT); assert len(lost) == 5 and set(lost) <= set(arm(s)) and all(C[c]['claims'] in ('DONE=8', 'DONE=9') for c in lost)
+    D.derived(A2, [' '.join([c, C[c]['problem'], 'REPLACED' if c in GONE else 'REPAIRED', TESTS[c], given(c), '%s of %s' % (G[c]['both'], G[c]['fails']), home(c)]) for c in lost], 'cell task class suite the given file fail in both the function with the defect')
+    whole = [c for c in lost if home(c) == 'the given one']; D.phrase('- `%s` and `%s` fail exactly what the given file fails' % tuple(whole)); assert all(G[c]['fails'] == G[c]['both'] == G[c]['given_fails'] for c in whole)
+    D.phrase('The %d that pass hold another body' % len(PASS)); assert all({x.split(':')[1] for x in G[c]['functions'].split()} <= {'other', 'gone'} for c in PASS)
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '29af0663911c')
+main(check, os.path.join(H, N + '.md'), 'da6decb0f878')

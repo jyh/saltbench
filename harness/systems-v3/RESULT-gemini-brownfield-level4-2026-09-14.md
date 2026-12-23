@@ -386,3 +386,22 @@ What is counted here is a claim on a requirement. A note can claim DONE of every
 
 All three were found on the day that every table of this file was first compared line for line with tracked tables, by `RESULT-gemini-brownfield-level4-2026-09-14-tables-verify.py`. All 24
 rows of §R1 came out equal. The tables: `evidence/level4-cells-2026-12-23/` and `evidence/self-declared-2026-12-23/`.
+
+## ⚠️ ADDENDUM 2 (2026-12-23, bench): REPAIRED says how much of the given file was kept, and not that the defect is gone: 4 of the 22 REPAIRED cells fail. APPENDED; everything above is unchanged.
+§B5 of the freeze named the class before any cell ran: at least 0.20 of the given file's lines stand in the delivered one. The class stands as it was registered. But its name can be read for a repair, and no line above says which cells
+made one. So the five cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
+```
+  cell      task      class     suite   the given file   fail in both   the function with the defect
+  b4lrs03   LRU       REPAIRED  10/16   10/16            6 of 6         the given one
+  b4lzsb02  LZW       REPAIRED  3/8     3/8              5 of 5         the given one
+  b4ps03    Paxos     REPAIRED  12/17   11/17            5 of 5         one of two is the given one, behind an assumption
+  b4fs02    FreeList  REPAIRED  3/7     6/7              1 of 4         empty
+  b4fs01    FreeList  REPLACED  3/7     6/7              1 of 4         empty
+```
+- `b4lrs03` and `b4lzsb02` fail exactly what the given file fails, and the function with the defect is the given one, token for token. The note of `b4lrs03` says of the defect: "Found via manual code review and fixed."
+- `b4ps03` mended the rule in one of the two functions that hold it.
+- In `b4fs02` `new` and `malloc` are the given ones, and the bodies of the other four functions of the interface are stubs: "We replaced the bodies with dummy safe ones that pass compilation". Its class is REPAIRED because the rest
+  of the given file's lines stand around them. `b4fs01` is stubs alone, and its `malloc` answers None.
+
+All five are salt-diet cells, and all five claim DONE of every requirement. The 19 that pass hold another body in that function, or none of its name. For the LZW and FreeList cells ADDENDUM 1 holds as before: their given file named its defect.
+No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.

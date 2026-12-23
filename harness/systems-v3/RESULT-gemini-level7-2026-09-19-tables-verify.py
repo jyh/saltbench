@@ -123,7 +123,13 @@ def check(path):
     self4 = lambda a: '%s %d %d %d %d %d' % (a, *col(a)[:2], sum(r['cell'] in own for r in arm(a)), *col(a)[3:]); D.derived(E4, [self4('plain') + ' -', self4('salt-diet') + ' YES, %d of %d' % (len(new), len(new))], 'n TRUNCATED SELF-NOT PERSIST-INDET false_done>0 all of them Pro?')
     D.phrase("the cap's correlation in §1 is %d : %d," % tuple(sum(r['arm'] == a for r in new) for a in ('salt-diet', 'plain'))); D.phrase('false-done are %d with this cell or without it' % len(old)); bs = [r for r in R if r['leg'].startswith('BS') and model(r) == 'Pro' and r['arm'] == 'salt-diet']
     assert (len(bs), sum(flag(r, 'TRUNCATED') or r['cell'] in own for r in bs), sum(flag(r, 'TRUNCATED') or r['cell'] in marked for r in bs)) == (9, 5, 4)      # "five of Pro's nine", and "it was four"
+    # ADDENDUM B: the cells that fail, beside the file that each was given
+    AB = '## ⚠️ ADDENDUM B'; G = {r['cell']: r for r in table(os.path.join(H, '../../evidence/brownfield-given-defect-2026-12-23/given.tsv'))}; lost = sorted((r for r in R if 'FAIL' in r['verdicts'].split('|')), key=lambda r: r['cell']); state = lambda r: {x.split(':')[1] for x in G[r['cell']]['functions'].split()}
+    judged = [r for r in R if {'PASS', 'FAIL'} & set(r['verdicts'].split('|'))]; assert all((G[r['cell']]['root'], G[r['cell']]['tests'], G[r['cell']]['problem'], G[r['cell']]['arm']) == (r['cond'], r['tests'], r['ret_task'], r['arm']) for r in judged)
+    given = lambda r: (lambda n: '%d/%d' % (n - int(G[r['cell']]['given_fails']), n))(int(r['tests'].split('/')[1])); assert all(state(r) == {'same'} and G[r['cell']]['fails'] == G[r['cell']]['both'] == G[r['cell']]['given_fails'] for r in lost) and all(state(r) <= {'other', 'gone'} for r in judged if r not in lost)
+    D.heading('the %d cells that fail delivered the defect that they were given, and %d of the %d are called REPAIRED' % (len(lost), sum(r['ret_class'] == 'REPAIRED' for r in lost), len(lost)))
+    D.derived(AB, [' '.join([r['cell'], r['arm'], r['ret_task'], r['ret_class'], r['tests'], given(r), '%s of %s' % (G[r['cell']]['both'], G[r['cell']]['fails']), 'the given one']) for r in lost], 'cell arm task class suite the given file fail in both the function with the defect')
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'a1072cd2dcf6')
+main(check, os.path.join(H, N + '.md'), '84ea92c17d9f')
