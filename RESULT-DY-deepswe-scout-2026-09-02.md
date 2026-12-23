@@ -128,3 +128,16 @@ partition. Correcting for the first would not have touched it.
    different harness, different scoring; their "cost" is API dollars and their "steps" are their agent's,
    neither of which is our quota or Claude Code turns. It is citable as external evidence for the
    weaker-model hypothesis and for nothing else.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): four figures of the table in §5. APPENDED; everything above is unchanged.
+```
+  oxvg-structural-selector-preservation      crates          1 printed,   2 are
+  oxvg-structural-selector-preservation      added lines   819 printed, 816 are
+  oxvg-structural-selector-preservation      Cell<           1 printed,   0 are      1 RefCell
+  boa-hierarchical-evaluation-cancellation   Cell<           6 printed,   1 are      8 RefCell
+```
+- The files of the oxvg patch are in two crates, `oxvg_ast` and `oxvg_optimiser`. 819 counts the three lines of the patch that begin with `+++` and name a file.
+- `Cell<` was counted wherever it stands, and it stands in `RefCell<`. That is the slip that §2 of this file warns of, a substring where an exact word was meant, in the table three sections further down.
+
+**No clause and no verdict moves.** Both tasks fail S4 by the markers that remain (`RefCell` in both; in boa `async`, `unsafe` and `Rc<` as well), and the answer never rested on the screen: 5 Rust tasks are
+fewer than 8. The counts are in `evidence/dy-deepswe-2026-12-23/`, with the program that takes them from a clone of the public corpus.
