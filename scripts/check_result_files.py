@@ -12,7 +12,8 @@ A RESULT is a tracked file RESULT*.md. A new one is a red mark on its change unt
 is a decision that a reader of the change can see; whether a red mark stops a merge is a setting of the forge, and on the day of writing it did not. NONE says that no command compares the file with its tables; it does not say that a figure in it is wrong.
 LOCAL says that nobody can repeat the comparison from a clone alone.
 WHAT GREEN MEANS is each checker's own business: many look for some of the figures only (the *-tables-verify.py files say which they leave out), and those that the
-list marks SOMEWHERE do not see a second line that contradicts the true one; how many is printed. A row that is taken out is seen here only if no other command names its file."""
+list marks SOMEWHERE do not see a second line that contradicts the true one, nor a line that their program does not print; how many files is printed. A row that is taken
+out is seen here only if no other command of a clone names its file: the change that takes it out shows it."""
 import csv, os, re, subprocess, sys
 from concurrent.futures import ThreadPoolExecutor
 
@@ -34,10 +35,13 @@ def rows():
         return [(r['result'], (r['command'] or '').strip()) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')]
 
 
-def somewhere():
-    """the files that the list marks: their commands ask only whether a line is somewhere in the file"""
-    with open(LIST, encoding='utf-8') as f:
-        return [l.split()[2] for l in f if re.match(r'# SOMEWHERE \S+\.md$', l)]
+def somewhere(lines=None):
+    """the files that the list marks: their commands ask only whether a line is somewhere in the file. Every line that begins with the mark is one, so that a
+    mark with a slip in it is a mark on no file, and red"""
+    if lines is None:
+        with open(LIST, encoding='utf-8') as f:
+            lines = f.read().split('\n')
+    return [l.removeprefix('# SOMEWHERE').strip() for l in lines if l.startswith('# SOMEWHERE')]
 
 
 PART = re.compile(r'\s*(?:(?:[A-Z_]+=[\w./-]+ )*python3(?: -[IB]+)* [\w./-]+\.py(?: .*)?|cd [\w./-]+)\s*')      # what a command is made of, joined by && and |
@@ -134,7 +138,7 @@ def self_test():
     arms += [('every checker by name has a row', not unrun(files, table, everything()), True), ('a checker that no row runs', unrun(['a/RESULT-x.md'], [('a/RESULT-x.md', 'python3 a/RESULT-x-tables-verify.py')], ['a/RESULT-x-tables-verify.py', 'a/RESULT-x-verify.py', 'a/RESULT-xy-verify.py', 'a/RESULT-x-verify.md']), ['a checker that no row runs: a/RESULT-x-verify.py'])]
     five = 'harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md'; both = [r for r in table if r[0] == five]; less = [r for r in both if '--recuts' in r[1]]; missing = lambda t: any('no command names' in x for x in wrong_list([five], t))
     arms += [('both rows of a generated file', missing(both), False), ('the row that names it taken out', len(less) == 1 and missing(less), True), ('a LOCAL row that names it does not count', missing(less + [(five, 'LOCAL python3 x.py ' + five)]), True),
-             ('the marks of the list', bool(somewhere()) and not wrong_marks(table, somewhere()), True), ('a mark on a file with NONE', bool(wrong_marks([('a.md', 'NONE')], ['a.md'])), True), ('a mark on no file', bool(wrong_marks(table, ['b.md'])), True), ('a mark twice', bool(wrong_marks([some], [some[0]] * 2)), True)]
+             ('the marks of the list', wrong_marks(table, somewhere()), []), ('a mark with a space after it, and one with a slip', somewhere(['# SOMEWHERE a.md ', '# SOMEWHERE a.md x', '# SOMEWHEREa.md', '# of SOMEWHERE b.md']), ['a.md', 'a.md x', 'a.md']), ('a mark on a file with NONE', bool(wrong_marks([('a.md', 'NONE')], ['a.md'])), True), ('a mark on no file', bool(wrong_marks(table, ['b.md'])), True), ('a mark twice', bool(wrong_marks([some], [some[0]] * 2)), True)]
     run_by = programs(table); arms += [('a program behind a cd', programs([('x', 'cd a/b && python3 c.py --check d.py'), ('y', 'LOCAL python3 e.py'), ('z', 'NONE')]) == ['a/b/c.py'], True), ('every program of the list is there', bool(run_by) and all(os.path.isfile(os.path.join(ROOT, p)) for p in run_by), True)]
     arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True)]
     arms += [('a command that is not a program of Python in a file: %r' % x, red(x % ('harness/%s-verify.py' % stem)), True) for x in
