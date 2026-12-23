@@ -1,4 +1,4 @@
-"""items.py SEED SHARDS: the 510 notes as numbered items without the cell's name, shuffled, in SHARDS files items-K.txt; key.tsv has item, cell, root. The parts are whole; ELSEWHERE is by needle."""
+"""make_items.py SEED SHARDS, as it was run on 2026-12-23 beside a copy of the notes in the folder D, which a clone does not have: the 510 notes as numbered items without the cell's name, shuffled, in SHARDS files items-K.txt; key.tsv has item, cell, root. The parts are whole; ELSEWHERE is by needle."""
 import glob, os, random, re, sys
 D = os.path.expanduser('~/bench-dry/r381'); sys.path.insert(0, D)
 PROOF = r'(?:prov(?:e|ed|en|es|ing)\b|proofs?\b|verif(?:y|ied|ies|ication|ier)\b|verus|lemma|theorem|induction|external_body|\badmit|\bassume\b|axiom|formal)'
