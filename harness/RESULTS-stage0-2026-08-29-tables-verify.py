@@ -104,4 +104,4 @@ def check(path):
     D.phrase('The %d manifests name one commit, `%s`' % (len(R), one('freeze_commit'))); D.phrase("the cap rule's %s, INDETERMINATE" % big(p90)); return D
 
 
-main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb')
+main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb', '2b6a65097c87')

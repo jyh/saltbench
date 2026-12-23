@@ -73,4 +73,4 @@ def check(path):
     D.phrase('**The set is %d U2 reads short** of the %d drawn' % (len(left), m)); return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '8566bef86d45')
+main(check, os.path.join(H, '../..', N + '.md'), '8566bef86d45', '2f556e73ec96')

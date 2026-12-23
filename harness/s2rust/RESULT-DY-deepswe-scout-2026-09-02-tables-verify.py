@@ -44,4 +44,4 @@ def check(path):
     D.derived('## ⚠️ ERRATUM 1', ['%s crates %s printed, %s are' % (oxvg, old(oxvg, 'crates'), R[oxvg]['crates']), '%s added lines %s printed, %s are' % (oxvg, old(oxvg, 'added'), R[oxvg]['added']), *('%s Cell< %s printed, %s are %s RefCell' % (t, old(t, 'Cell'), R[t]['Cell'], R[t]['RefCell']) for t in (oxvg, boa))]); return D
 
 
-main(check, os.path.join(ROOT, N + '.md'), '461827b396d0')
+main(check, os.path.join(ROOT, N + '.md'), '461827b396d0', '07928646c93e')

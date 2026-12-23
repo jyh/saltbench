@@ -76,4 +76,4 @@ def check(path):
     D.phrase('`ep-3fba0475` used its tools %d times in %s calls' % (sum(map(int, use.values())), M[B2]['calls'])); return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '9ea98f64f82c')
+main(check, os.path.join(H, '../..', N + '.md'), '9ea98f64f82c', '5952ca79455b')

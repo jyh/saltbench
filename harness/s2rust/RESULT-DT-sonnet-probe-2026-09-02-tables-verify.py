@@ -99,4 +99,4 @@ def check(path):
     D.phrase('**%.2f× is %.2f×.**' % (rounded, ratio)); D.phrase('a rounded %.2f million gives' % (EACH / 1e6)); D.phrase('(%d points for Sonnet, %d for Opus' % (S, O)); return D
 
 
-main(check, os.path.join(ROOT, N + '.md'), '927efa488321')
+main(check, os.path.join(ROOT, N + '.md'), '927efa488321', 'bca37d7c8be5')
