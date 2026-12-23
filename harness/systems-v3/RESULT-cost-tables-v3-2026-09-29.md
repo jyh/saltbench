@@ -1323,3 +1323,12 @@ The three, all Pro and salt-diet (a list and not a table, because the checkers o
 From the state that census ADDENDUM 52 ruled, and without the eight MODEL-SEAM cells of ADDENDUM 59, no sign turns either. The medians and ratios of point 2 are the same there.
 
 **5. What this does not show.** These are dollars of the main conversations, as in all the tables above. The three cells also had 12 sub-agents (1 in `l7cpbs03`, 7 in `s3ft02`, 4 in `l8fpsr02`), and nobody has priced those. The client is the only source of the requests that the stream lost.
+
+## NOTE (2026-12-23, gemini) on `l6vgfs02`, a void cell that these tables count — appended; the tables above stay as they are printed
+`l6vgfs02` (Flash, LZW greenfield, salt-diet) is void: level 6, §3 and its ERRATUM 3. Its briefing did reach it, and that it never did is wrong: the agent had the file whole in its first minute. It never said the token of the briefing in a reply, so by rule 4 of `AMENDMENT-briefing-receipt-2026-09-10.md` §2 it is void, and it did no work after that minute. **These tables count it, because the registration says so:** its §V1 takes the population of v2 and drops no cell. The VOID(UNDERSTATED) of its §V3 is a void meter and not a void cell. The tables above stay the ones of record. What follows was found afterwards and is not registered.
+**Without the cell no sign turns and no other condition moves.** The row of LZW greenfield on Flash, salt-diet:
+- Dollars: median ≥ $3.81 → $4.64, salt-diet ÷ plain ≥ 4.28 → 5.22
+- Wall time: median 1,156 s → 995 s, salt-diet ÷ plain 3.75 → 3.22
+The median rests on two cells then. From the state of census ADDENDUM 52 the same figures come out. Without the eight MODEL-SEAM cells of ADDENDUM 59 as well one cell is left (`l6vgfs01`): dollars, median ≥ $1.96 → $3.81, salt-diet ÷ plain ≥ 2.20 → 4.28; wall, median ≥ 11,279 s → 834 s, salt-diet ÷ plain ≥ 36.56 → 2.70.
+Every row that moves: `evidence/agy-void-cells-2026-12-23/moved.txt`.
+`l7cpbs03` (Pro, Crc32 brownfield, salt-diet), which level 7 had void for the same reason, stays in these tables rightly: it is scored now (level 7, ERRATUM 6). So of the two figures that the addendum on the three Pro cells gives for its condition, the one with the cell is the one to read. NOTE 1 says of `l6vgfs02` that its reason is not on record. That stands: why its last request had no answer for six hours is not known.
