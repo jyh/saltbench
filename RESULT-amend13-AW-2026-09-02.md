@@ -190,10 +190,11 @@ What does not move: every count, every class, both arms' sets, every token of th
 `harness/s2lean/RESULT-amend13-AW-2026-09-02-tables-verify.py`.
 
 ## ⚠️ ERRATUM 2 (2026-12-23, bench): sentences of §1 and §2 that are wider than one problem. APPENDED; everything above is unchanged.
-1. **§1, "THE +2 IS A PROPERTY OF THE TIER, NOT OF PROMPT CONTENT".** The placebo rose by 1 and each of the two other arms by 2, over 15 problems with one run each.
+1. **§1, "THE +2 IS A PROPERTY OF THE TIER, NOT OF PROMPT CONTENT".** The placebo rose by 1 and each of the two other arms by 2, over 15 problems with one counted run each.
+   Three of `a0`'s at the lower tier are second runs, at a higher cap (`38`, `73` and `146`).
    It shows that a prompt without salt content can rise with the tier. It does not show that the whole rise of the other two is the tier's. The last paragraph of §1
    has the right width: arm-independent at the registered resolution, by one problem's margin.
 2. **§2, "The tier did not merely lift both arms; it made them agree".** At the lower tier `a0` and `a1` part on 2 problems (`4` and `73`), and here on 1 (`112`).
-   That is one problem less, with one run of each.
+   That is one problem less, with one counted run of each, and `73` is one of the three with a second run.
 The registered reading, ARM-INDEPENDENT, does not move, and no count does. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this
 erratum.

@@ -109,4 +109,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb', 'bc25d26c2e2d')
+main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb', '892b3a057bc2')

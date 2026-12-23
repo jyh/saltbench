@@ -192,8 +192,8 @@ What does not move: the prediction fails on the sign, as it says; every count, e
 ## ⚠️ ERRATUM 2 (2026-12-23, bench): comparisons of §3 that change more than one thing, and a sentence of §2. APPENDED; everything above is unchanged.
 1. **§3, item 3: stage C is cheaper than stage B, because it "is the easier half".** The medians printed there, and in ERRATUM 1, are of two different sets of
    problems. Made on the same ones the comparison holds. The 12 problems of this run are all among the 15 of stage B. On those 12 the median is 273,953 tokens at
-   stage C and 392,634 at stage B, 0.70 times, and stage C is the cheaper of the two on 8. The plain arm passed 8 of the 12 at stage B and 12 at stage C. That is one
-   run of each problem; why it is so was not measured.
+   stage C and 392,634 at stage B, 0.70 times, and stage C is the cheaper of the two on 8. The plain arm passed 8 of the 12 at stage B and 12 at stage C.
+   On the 8 that passed at both, stage C is 0.81 times stage B, and the cheaper on 5. That is one run of each problem; why it is so was not measured.
 2. **§3, item 4: `141` as "the 08/31 law measured a second time and harder": not by that comparison.** It sets stage B at the lower tier against stage C at this one,
    so the tier and the task change together, and §5 says that the stages are not comparable. The comparison at one stage was in the record: this tier did pass `141`
    at stage B, with 180,396 tokens in 9 calls: a 65th of the lower tier's 11,757,659, at the same stage. The law holds there. Stage C took 5.1 times as much of it on

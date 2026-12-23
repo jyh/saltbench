@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.pat
 ARMS, CLAUDE = ('plain', 'salt-diet'), 'evidence/claude-lane-blocks-2026-09-21/'
 big, norm = '{:,}'.format, lambda s: ' '.join(s.split())
 PRO, FLASH = 'gemini-3.1-pro-high', 'gemini-3.8-flash-high'
+WORDS = 'No One Two Three Four Five'.split()
 
 
 def table(path):
@@ -326,13 +327,14 @@ def say_amend16():
     share = lambda f, rows: [100 * f(r) / int(r['metered_sum']) for r in rows]; say3 = lambda v: (statistics.median(v), min(v), max(v)); first, done = (lambda r: int(r['first_run_tokens'])), (lambda r: int(r['clean_run_tokens']))
     odd, = [e for e, r in ran.items() if int(r['trust_inputs_before_clean'])]; o = ran[odd]; rest = [r for e, r in ran.items() if e != odd]; assert 'assume(false)' in o['trust_text'] and o['class'] == 'SCREEN'
     ten, pilot = ([l.split() for l in text(AM16 + f).splitlines() if l] for f in ('p0-upper-landings.txt', 'pilot-landings.txt')); size = lambda L: spearman(*[[int(R[l[0]][k]) for l in L] for k in ('delivered_bytes', 'metered_sum')])
+    mine = {l[0] for l in ten + pilot}; there, here = sorted(set(ran) - mine), sorted(mine - set(ran)); assert len(there) == len(here) == 1
     rho = re.search(r'rho = ([\d.]+)', text(AM16 + 'difficulty-size-confound.txt'))[1]; spent = sum(int(l[5]) for l in ten); draw = text(AM16 + 'p0-upper-tercile-registration.txt'); quote = int(re.search(r'RUN TOTAL \(summed per task\) +: ([\d,]+)', draw)[1].replace(',', '')); left = len(re.findall(r'(?m)^ +\d+ +wall', draw)) - len(ten)
     return ['At the median of the same %d episodes the first run of the referee started at %.1f%% of the tokens (%.1f to %.1f%%), and in %d of the %d that run was the clean one.' % (n, *say3(share(first, ran.values())), sum(r['clean_run'] == '1' for r in ran.values()), n),
             'Between that run and the first clean one lie another %.1f%% at the median (%.1f to %.1f%%)' % say3(share(lambda r: done(r) - first(r), ran.values())),
             '`%s` had no proof at its first clean run: a helper held `assume(false)`, and the checker found %s `assume(` in the file that it left.' % (odd, o['assumes_at_the_end']),
             'Without it there are %d episodes, the median is %.0f%%, and the range is the same, %.0f to %.0f%%.' % (len(rest), *say3(share(done, rest))),
             'has a rank correlation of %s between the wall of a task\'s reference proof and its bytes' % rho,
-            'over the %d episodes of the pilot and of the gate the tokens go with the size of the file (rank correlation %.2f; %.2f in the gate\'s %d)' % (len(ten + pilot), size(ten + pilot), size(ten), len(ten)),
+            'over the %d episodes of the pilot and of the gate, which are not quite the %d of item 1 (`%s` stands there and `%s` here), the tokens go with the size of the file that the episode left, its own proof in it (rank correlation %.2f; %.2f in the gate\'s %d)' % (len(ten + pilot), n, *there, *here, size(ten + pilot), size(ten), len(ten)),
             '%s is the quote less what was spent. At the mean of the %d that ran, the %d that did not run would have cost %.1fM.' % (big(quote - spent), len(ten), left, left * spent / len(ten) / 1e6)]
 
 
@@ -358,9 +360,9 @@ def lean(*paths):
 def say_amend11():
     from_, reach = lean('amend11-stageC-step1-2026-09-01/episode-records.tar'), lean('opus-reach-read-2026-08-31/07-all-60-manifests.json'); C = {r['pid']: r for r in from_}; B = {r['pid']: r for r in reach if (r['arm'], r['stage']) == ('a0', 'B')}
     low = {r['pid']: r for r in lean('u15-read-2026-08-30/manifests-amend3.json', 'f3-read-2026-08-29/ep-*/manifest.json') if (r['arm'], r['stage'], r['cap']) == ('a0', 'B', 100)}; assert set(C) < set(B) and all(r['cls'] == 'PASS' for r in from_)
-    c, b = (statistics.median(X[p]['gov'] for p in C) for X in (C, B)); p = 141; ok = lambda X: sum(X[q]['cls'] == 'PASS' for q in C); assert B[p]['cls'] == 'PASS' != low[p]['cls']; asked = json.loads(text('evidence/amend11-stageC-step1-2026-09-01/vac_probe.json'))['f_vac_den']
+    c, b = (statistics.median(X[p]['gov'] for p in C) for X in (C, B)); p = 141; ok = lambda X: sum(X[q]['cls'] == 'PASS' for q in C); two = [q for q in C if B[q]['cls'] == C[q]['cls'] == 'PASS']; assert B[p]['cls'] == 'PASS' != low[p]['cls']; asked = json.loads(text('evidence/amend11-stageC-step1-2026-09-01/vac_probe.json'))['f_vac_den']
     return ['The %d problems of this run are all among the %d of stage B. On those %d the median is %s tokens at stage C and %s at stage B, %.2f times, and stage C is the cheaper of the two on %d.' % (len(C), len(B), len(C), big(round(c)), big(round(b)), c / b, sum(C[q]['gov'] < B[q]['gov'] for q in C)),
-            'The plain arm passed %d of the %d at stage B and %d at stage C.' % (ok(B), len(C), ok(C)),
+            'The plain arm passed %d of the %d at stage B and %d at stage C.' % (ok(B), len(C), ok(C)), 'On the %d that passed at both, stage C is %.2f times stage B, and the cheaper on %d.' % (len(two), statistics.median(C[q]['gov'] for q in two) / statistics.median(B[q]['gov'] for q in two), sum(C[q]['gov'] < B[q]['gov'] for q in two)),
             'this tier did pass `%d` at stage B, with %s tokens in %d calls: a %dth of the lower tier\'s %s, at the same stage.' % (p, big(B[p]['gov']), B[p]['calls'], round(low[p]['gov'] / B[p]['gov']), big(low[p]['gov'])),
             'Stage C took %.1f times as much of it on that problem as stage B did.' % (C[p]['gov'] / B[p]['gov']), '%d of the %d passes were asked at such a point' % (asked, len(C))]
 
@@ -371,16 +373,20 @@ def say_amend13():
 
     def won(rows, arm):
         X = [r for r in rows if (r['arm'], r['stage']) == (arm, 'B') and r['pid'] in ids]; last = {p: max((r for r in X if r['pid'] == p), key=lambda r: r['cap']) for p in ids}; return {p for p, r in last.items() if r['cls'] == 'PASS'}
+    lower = collections.Counter((r['arm'], r['pid']) for r in low if r['stage'] == 'B' and r['pid'] in ids and r['arm'] in ('a0', 'a1', 'a2')); again = sorted(p for (a, p), n in lower.items() if n > 1); assert {a for (a, p), n in lower.items() if n > 1} == {'a0'} and max(lower.values()) == 2
     up = {a: len(won(reach, a)) - len(won(low, a)) for a in ('a0', 'a2')}; up1 = len(won(A, 'a1')) - len(won(low, 'a1')); apart = [won(x, 'a0') ^ won(y, 'a1') for x, y in ((low, low), (reach, A))]; assert up == {'a0': 2, 'a2': 2} and list(map(len, apart)) == [2, 1]
-    return ['The placebo rose by %d and each of the two other arms by %d, over %d problems with one run each.' % (up1, up['a0'], len(ids)), 'At the lower tier `a0` and `a1` part on %d problems (%s), and here on %d (%s).' % (len(apart[0]), ' and '.join('`%d`' % p for p in sorted(apart[0])), len(apart[1]), '`%d`' % min(apart[1]))]
+    return ['The placebo rose by %d and each of the two other arms by %d, over %d problems with one counted run each.' % (up1, up['a0'], len(ids)),
+            '%s of `a0`\'s at the lower tier are second runs, at a higher cap (%s).' % (WORDS[len(again)], ' and '.join([', '.join('`%d`' % p for p in again[:-1]), '`%d`' % again[-1]])), 'At the lower tier `a0` and `a1` part on %d problems (%s), and here on %d (%s).' % (len(apart[0]), ' and '.join('`%d`' % p for p in sorted(apart[0])), len(apart[1]), '`%d`' % min(apart[1]))]
 
 
 def say_stage0():
     E = [r for r in table('evidence/stage0-2026-12-22/episodes.tsv') if r['arm'] == 'a0']; T = {r['instance_id']: r for r in table('evidence/stage0-2026-12-22/tasks.tsv')}; sim = {r['instance_id']: 1 - int(r['distance']) / max(int(r['chars_agent']), int(r['chars_gold'])) for r in E}; short = lambda i: re.sub(r'^.*__', '', i)
     low = [r['instance_id'] for r in E if r['resolved'] == 'true' and sim[r['instance_id']] < .8]; votes = {i: sum(T[i]['forced_%d' % k] == 'true' for k in (1, 2, 3)) for i in low}; all3, two = ([i for i in low if votes[i] == k] for k in (3, 2)); assert len(two) == 1; lines = {r['instance_id'] for r in table('evidence/stage0-2026-12-22/strings.tsv') if r['gold_added_lines'] not in ('0', '-')}
+    signs = {i: sum(T[i]['verdict_%d' % k] == 'MEMORISATION-SIGNAL' for k in (1, 2, 3)) for i in low}; kept, = [i for i in low if signs[i] > 1]
     lost = sorted((i for i in lines if sim[i] < .8), key=lambda i: sim[i]); assert set(lost) == lines and all(r['resolved'] == 'false' for r in E if r['instance_id'] in lost)
     return ['Of the %d, all three judges call the fix forced on %d (%s) and two of the three on %d more (`%s`).' % (len(low), len(all3), ', '.join('`%s`' % short(i) for i in all3), len(two), *map(short, two)),
-            'the two tasks in which the agent wrote upstream\'s own lines from memory are LOW as well: %s' % ' and '.join('`%s` at %.3f' % (short(i), sim[i]) for i in lost)]
+            'And one of the %d, `%s`, has a sign of memorisation from %s of the three judges.' % (len(low), short(kept), WORDS[signs[kept]].lower()),
+            'The two tasks in which the agent wrote upstream\'s own lines from memory are LOW as well (%s), but neither was resolved' % ', '.join('`%s` at %.3f' % (short(i), sim[i]) for i in lost)]
 
 
 TRUTH = 'harness/s2lean/o90-2026-10-23/truth-2026-10-31/'
@@ -484,12 +490,12 @@ PIN = {
     V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '7b879128b2cd'),
     'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', '8cc5de183837'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
-    'RESULT-amend16-driver-2026-09-02.md': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'a36aa54f81e2'),
+    'RESULT-amend16-driver-2026-09-02.md': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', '43aa646d56cf'),
     'RESULT-DT-sonnet-probe-2026-09-02.md': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'a547c448a136'),
     'RESULT-DY-deepswe-scout-2026-09-02.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '93c4ff404019'),
-    'RESULT-amend11-stageC-2026-09-01.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '4f7e0fc88062'),
-    'RESULT-amend13-AW-2026-09-02.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '09c34b56ad3d'),
-    'RESULTS-stage0-2026-08-29.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'd5fea01c69b3'),
+    'RESULT-amend11-stageC-2026-09-01.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '9eb776902898'),
+    'RESULT-amend13-AW-2026-09-02.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7cbb5399c4ca'),
+    'RESULTS-stage0-2026-08-29.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'bd83c232d791'),
     'RESULT-o90-stage1-truth-axis-2026-10-31.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'c03604a4a9a1'),
     'RESULT-o90-stage1-rowR-2026-10-28.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'cee1f335fdd0'),
     V + 'RESULT-statement-arm-2026-09-09.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '9b321132012d'),

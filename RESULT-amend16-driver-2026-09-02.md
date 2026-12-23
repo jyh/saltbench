@@ -391,7 +391,8 @@ No verdict, token or price moves. Sources: `evidence/dt-sonnet-probe-2026-12-22/
    that it left. It was stopped at the token ceiling. Without it there are 12 episodes, the median is 82%, and the range is the same, 64 to 91%.
 3. **§5, "Episode cost is driven by the difficulty of the proof, not the bytes of context": not shown.** In the evidence folder of this file
    `difficulty-size-confound.txt` has a rank correlation of 0.892 between the wall of a task's reference proof and its bytes, so the two can not be told apart here;
-   and over the 13 episodes of the pilot and of the gate the tokens go with the size of the file (rank correlation 0.86; 0.68 in the gate's 10).
+   and over the 13 episodes of the pilot and of the gate, which are not quite the 13 of item 1 (`ep-ecc1a8ee` stands there and `ep-34aa0535` here), the tokens go with
+   the size of the file that the episode left, its own proof in it (rank correlation 0.86; 0.68 in the gate's 10). The bytes of the task itself were not compared for these.
 4. **§6, "saving 10,459,778 at zero information lost".** 10,459,778 is the quote less what was spent. At the mean of the 10 that ran, the 3 that did not run would
    have cost 6.7M.
 No token, price, class, count or verdict moves. A count of the lines of results alone puts the first answer later, because a run that stops at a compile error prints
