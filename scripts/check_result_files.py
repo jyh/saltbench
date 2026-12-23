@@ -36,25 +36,26 @@ def wrong_list(files, table):
             + ['NONE beside a command: %s' % n for n, c in table if c == 'NONE' and names.count(n) > 1])
 
 
-def run(row):
-    name, command = row
+def run(command):
     try:
         r = subprocess.run(['bash', '-c', 'set -o pipefail; ' + command], cwd=ROOT, capture_output=True, text=True, timeout=LIMIT, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
-        return row, r.returncode, (r.stdout + r.stderr).strip().split('\n')
+        return r.returncode, (r.stdout + r.stderr).strip().split('\n')
     except subprocess.TimeoutExpired:
-        return row, 'no end in %d s' % LIMIT, ['']
+        return 'no end in %d s' % LIMIT, ['']
 
 
 def judge(files, table, say=print, local=False):
     bad = wrong_list(files, table)
     kept = sorted({n for n, c in table if c.startswith('LOCAL ')})
     with ThreadPoolExecutor(min(8, os.cpu_count() or 2)) as ex:
-        done = list(ex.map(run, sorted({(n, c.removeprefix('LOCAL ')) for n, c in table if c and c != 'NONE' and (local or not c.startswith('LOCAL '))})))
-    for (name, command), rc, out in done:
+        todo = sorted({(n, c.removeprefix('LOCAL ')) for n, c in table if c and c != 'NONE' and (local or not c.startswith('LOCAL '))}); each = sorted({c for _, c in todo})
+        ended = dict(zip(each, ex.map(run, each)))      # a command that stands under more than one file runs once
+    for name, command in todo:
+        rc, out = ended[command]
         if rc != 0:
             bad.append('RED, rc %s: %s\n     %s\n     %s' % (rc, name, command, '\n     '.join(l[:300] for l in out[-8:])))
     none = [n for n, c in table if c == 'NONE']
-    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command%s' % (len(files), len({n for (n, _), _, _ in done}), len(done), len(none), len(kept), '' if local or not kept else ', not run:'))
+    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command%s' % (len(files), len({n for n, _ in todo}), len(each), len(none), len(kept), '' if local or not kept else ', not run:'))
     for n in kept if not local else []:
         say('     ' + n)
     for b in bad:
@@ -67,12 +68,13 @@ def self_test():
     quiet = lambda *_: None
     some = next(r for r in table if r[1] not in ('', 'NONE'))
     small = [some[0]]
+    said = []; judge(files, [(files[0], 'false'), (files[1], 'false')], said.append)
     arms = [('the list as it stands', not wrong_list(files, table), True), ('one command of it, run', judge(small, [some], quiet), True),
             ('a file that is not on the list', bool(wrong_list(files + ['harness/RESULT-new.md'], table)), True), ('a row without its file', bool(wrong_list(files, table + [('harness/RESULT-gone.md', 'NONE')])), True),
             ('a row written twice', bool(wrong_list(files, table + [table[0]])), True), ('no command and no NONE', bool(wrong_list(small, [(some[0], '')])), True),
             ('NONE beside a command', bool(wrong_list(small, [some, (some[0], 'NONE')])), True), ('a LOCAL command, not run', judge(small, [(some[0], 'LOCAL false')], quiet), True), ('a LOCAL command, run', judge(small, [(some[0], 'LOCAL false')], quiet, True), False),
             ('a red checker', judge(small, [(some[0], 'python3 -c "raise SystemExit(1)"')], quiet), False),
-            ('a checker that is not there', judge(small, [(some[0], 'python3 harness/no-such-verify.py')], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], 'false | cat')], quiet), False)]
+            ('one red command under two files, both named', sum('RED' in x for x in said) == 2, True), ('a checker that is not there', judge(small, [(some[0], 'python3 harness/no-such-verify.py')], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], 'false | cat')], quiet), False)]
     bad = [n for n, got, want in arms if got != want]
     print('self-test: %d arms, not as they should be: %s' % (len(arms), bad or 'none'))
     return not bad
