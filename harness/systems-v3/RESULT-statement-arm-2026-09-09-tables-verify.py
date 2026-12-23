@@ -7,6 +7,7 @@ usage, from any folder: python3 RESULT-statement-arm-2026-09-09-tables-verify.py
 import collections, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); E = os.path.join(H, '../../evidence')
 from result_blocks import Doc, main, table
+import reason_notes
 from matrix1_prices import CELL, FLOOR, RAW, SIGMA, TASKS, key, med, prices, reading, sources, tail
 N, ARMS = 'RESULT-statement-arm-2026-09-09', ('plain', 'salt-diet')
 MAP = table(os.path.join(H, 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv')); PRICE = prices()[0]
@@ -61,7 +62,8 @@ def check(path):
     # ERRATUM 1: which bare premiums move when the borrowed smoke cells go
     moved = [t for t in sorted(G) if '%.4f' % A[t] != '%.4f' % B[t]]; assert moved == ['FreeList', 'LRU'] and [t for t in sorted(A) if '%.4f' % A[t] != '%.4f' % B[t]] == moved + ['Paxos'] and all((G[t] > A[t]) == (G[t] > B[t]) for t in G) and clear(A) == clear(B)
     D.derived('ERRATUM 1', ['%s %.4fx %.4fx %+.4f %+.4f' % (t, A[t], B[t], diff(G[t], A[t]), diff(G[t], B[t])) for t in moved] + ['Paxos %.4fx %.4fx (no statement pair)' % (A['Paxos'], B['Paxos'])], 'problem bare, reading A bare, reading B change under A change under B'); D.heading('ERRATUM 1 (2026-12-22, bench): three bare premiums move between the readings, not one')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '6906e8668668', 'af3ef63ea5a0')
+main(check, os.path.join(H, N + '.md'), '6906e8668668', '46511d030acb')

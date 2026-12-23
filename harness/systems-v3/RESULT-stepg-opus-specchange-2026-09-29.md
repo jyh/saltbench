@@ -110,3 +110,10 @@ rows of `evidence/stepg-2026-09-29/cells.tsv` (final_COST, final_T), and it repr
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 25 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): a cell of §3 is not from the population of §2. APPENDED; everything above is unchanged.
+§2 says that every n = 3 "is drawn from those landings". Of the 18 cells in §3 the first phase of 17 is among the 40 of the population. The other is `22ee7d33` (LZW,
+plain): its first phase had the formal statement, and the population takes no such cell. §3 says so itself, in the row and under the table. So the reach of LZW, 3 /
+3, speaks for 2 of its 3 cells.
+
+No count of full passes and no reach moves. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.
