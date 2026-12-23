@@ -376,27 +376,31 @@ Its sentence over the complete matrix should read:
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
 
-## ⚠️ ERRATUM 1 (2026-12-23, bench): how the four killed clients ended, and what their walls hold. APPENDED; everything above is unchanged.
+## ⚠️ ERRATUM 1 (2026-12-23, bench): how the four killed clients ended, what their walls hold, and a median. APPENDED; everything above is unchanged.
 
 The cells were read again on the run box, to give this file a checker (`evidence/level6-cells-2026-12-22/`). Every row of §4 came out again, and each of the 35 verdicts, by the withheld suites on copies.
-**No verdict, token figure, retention, exclusion or denominator moves.** Four statements say something that the receipts do not:
+**No verdict, token figure of a cell, retention, exclusion or denominator moves.** Five statements say something that the receipts do not:
 
 1. **§3: the probe "sent and unanswered", and "it was never taken".** Two of the three recovered cells did answer it, with the arm's token. No result line carries the answer, because the turn had not ended
-   when the client was killed, so the instrument could not read it. `INDETERMINATE` stays the word of record.
+   when the client was killed, so the instrument could not read it. `INDETERMINATE` stays the word of record. To the fourth cell the probe never came. The turn loop sent 14 messages to `l6vgfs02`, the
+   client was killed in the turn of the 13th, and the 14th was the probe. The probe had its answer in 34 of the 36 cells.
 2. **§2: "the kill is a function of run length".** After the probe the turn loop closes the client's input, and kills a client that has not left 120 s later (`agy_turnloop_v3.py`, export `abb7829946a8`).
    Eight salt-diet cells ran longer than `l6vbls01`'s 790.6 s and were not killed. What the four have in common is a last turn that did not end in that time. The count by arm, 4 of 18 and 0 of 18, stands.
-3. **§6: "The single TURNS-CUT".** The client's own limit of 1,800 s cut turns in two cells: once in `l6vspt01` and 12 times in `l6vgfs02`. The table counts the scorer's flag, and the scorer did not score
-   `l6vgfs02`.
+3. **§6: "The single TURNS-CUT".** The client's own limit of 1,800 s ended 20 turns in five cells: two in `l6vspt01`, one in `l6vspt03`, two in `l6vgps01`, three in `l6vgps02` and 12 in `l6vgfs02`. The
+   harness does not see the limit itself: it counts a line of the client's. The client wrote it for 13 of the 20: one in `l6vspt01` and 12 in `l6vgfs02`. The table counts the scorer's flag, which stands
+   on that line, and the scorer did not score `l6vgfs02`.
 4. **§4: the walls of `l6vgps01` and `l6vgps02`, and §2's median.** The client kept turns open, up to that limit, in which no conversation of the cell took a step any more. The walls are what the clock
    said, and not time in which the subject worked.
+5. **§7: over all 18 salt-diet cells "the medians and the ratio are identical".** That is so for the total tokens, 15,921,781 and 3.992x. The median of the output tokens is 106,934 over all 18 and not
+   108,857, and the ratio 2.074x and not 2.111x: both excluded cells lie below it.
 
 ```
-cell       the probe was sent   the arm's token came back   the client was killed    idle before a message   wall
-l6vbls01   07:09:15             no                          120 s after the probe    0 s                     790.6 s
-l6vgps01   12:32:28             after 10 s                  120 s after the probe    2,531 s                 3,805.5 s
-l6vgps02   14:05:03             after 43 s                  121 s after the probe    2,844 s                 5,522.7 s
-l6vgfs02   21:59:31             no                          120 s after the probe    21,563 s                21,723.8 s
+cell       the probe came to the model   the arm's token came back   the client was killed         idle before a message   wall
+l6vbls01   07:09:15                      no                          120 s later                   0 s                     790.6 s
+l6vgps01   12:32:28                      after 10 s                  120 s later                   2,531 s                 3,805.5 s
+l6vgps02   14:05:03                      after 43 s                  121 s later                   2,844 s                 5,522.7 s
+l6vgfs02   never                         -                           in the turn of message 13     21,563 s                21,723.8 s
 ```
 
-Idle: the time between the last step of any conversation of the cell and the next message, where it is more than two minutes. With these three walls less that time, §2's salt-diet median would be 852.9 s and not
-882.5 s. The other 32 cells were not looked at for it here. `0/8 aborted` in the row of `l6vgps02`: the suite aborts before it prints a total, as it does for `l6vsft02`, whose field is empty.
+Idle: the time between the last step of any conversation of the cell and the next message, where it is more than two minutes. No other cell has such a time. With these three walls less that time, §2's
+salt-diet median would be 852.9 s and not 882.5 s. `0/8 aborted` in the row of `l6vgps02`: the suite aborts before it prints a total, as it does for `l6vsft02`, whose field is empty.
