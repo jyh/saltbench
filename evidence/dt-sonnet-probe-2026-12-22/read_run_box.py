@@ -1,6 +1,6 @@
 """read_run_box.py: made the two tables of this folder on the run box, where the episodes' folders are. It reads only, and prints one table.
 usage: python3 read_run_box.py episodes > episodes.tsv ; python3 read_run_box.py constant > quota-constant-episodes.tsv"""
-import collections, glob, hashlib, json, os, sys
+import collections, glob, hashlib, json, os, re, sys
 CLASSES = ('cache_read_input_tokens', 'cache_creation_input_tokens', 'output_tokens', 'input_tokens')
 sha = lambda path: hashlib.sha256(open(path, 'rb').read()).hexdigest()
 word = lambda x: '-' if x is None else str(x).lower() if isinstance(x, bool) else str(x)
@@ -29,14 +29,14 @@ def session(path):
 
 
 def episodes():
-    yield 'episode start_utc max_turns cache_read cache_creation output input metered_sum served verified errors results_line lynette_rc rlimit passed void screen helpers_shape escape_unblocked count_guard proof_chars helpers_chars first_edit_call manifest_sha256 session_sha256'.split()
+    yield 'episode start_utc max_turns cache_read cache_creation output input metered_sum served verified errors results_line lynette_rc rlimit passed void screen helpers_shape escape_unblocked count_guard proof_chars helpers_chars helper_lemmas first_edit_call manifest_sha256 session_sha256'.split()
     for d in sorted(glob.glob(os.path.expanduser('~/bench-rust/state/ep-*'))):
         if not os.path.exists(d + '/manifest.json'):      # two episodes that were killed before they landed
             continue
         m, b, (served, edit) = load(d + '/manifest.json'), load(d + '/bodies.json'), session(d + '/session.jsonl'); r = m.get('check_referee') or {}
         yield [m['episode'], word(m['start_utc']), word(m['max_turns']), *(word(m['metered_classes'][k]) for k in CLASSES), word(m['metered_sum']), served, word(r.get('verified')), word(r.get('errors')), word(r.get('results_line')),
                word(m.get('check_lynette_rc')), word(m.get('check_rlimit')), word(m['check_passed']), word(m['void']), count(m.get('check_screen_violations')), count(m.get('check_helpers_shape_violations')), count(m.get('escape_unblocked')),
-               json.dumps(m['check_count_guard']) if m.get('check_count_guard') else '-', str(len(b['proof'])), str(len(b['helpers'])), word(edit), sha(d + '/manifest.json'), sha(d + '/session.jsonl')]
+               json.dumps(m['check_count_guard']) if m.get('check_count_guard') else '-', str(len(b['proof'])), str(len(b['helpers'])), str(len(re.findall(r'\bfn\s+\w+', re.sub(r'//[^\n]*', '', b['helpers'])))), word(edit), sha(d + '/manifest.json'), sha(d + '/session.jsonl')]
 
 
 def constant():

@@ -182,6 +182,7 @@ cheapest observed outcome is not a price.*
      sonnet@120 ep-5d3d567c         567    18,941     10 verified, 0 errors     first written at call 64 of 79
   the 20 episodes of the folder:  5 wrote nothing, and each of them says 0 verified, 1 errors
                                  13 wrote and have a line of the referee: 2 to 13 verified
+  verified = the helper lemmas that the agent wrote + 1       in each of the 10 passes on the tasks named AC
   tokens against Opus's, an episode                    8,375,623 / 2,242,489 = 3.73x     (printed 3.74x)
   the constant 2.19, each of its two readings a point either way              1.64 to 2.88
      the quota at a cap of 40, printed 0.71x                                  0.54x to 0.94x
@@ -190,8 +191,8 @@ cheapest observed outcome is not a price.*
 ```
 1. **What "0 verified, 1 errors" was.** The three capped episodes had written nothing, neither proof nor helpers. The line is the referee's answer to the task as it
    was given. So the rule printed above, that an incomplete proof "reports 0 until the moment it reports all of them", is not what happened here; the Opus
-   episode beside them is an incomplete proof, and reports 8. Nor is 8 a distance: two complete proofs of one task say 9 and 10, because the number grows with
-   the helpers that an agent writes. What an episode had written when it was cut stood in its folder all along, and this file did not look.
+   episode beside them is an incomplete proof, and reports 8. Nor is 8 a distance: the number counts the helper lemmas that an agent chose to write, and one
+   more for the task's own. Two complete proofs of one task say 9 and 10, with 8 and 9 helpers. What an episode had written when it was cut stood in its folder all along, and this file did not look.
 2. **What the longer episode shows.** It is a fresh episode of the same task, not the first one continued. It wrote for the first time at call 64, so at call 40 it
    had nothing either: cut there, it would have looked like the three. That is what "the cap was binding" rests on. "Three that had not started succeeding" was
    true, and said nothing about how they would have ended.
