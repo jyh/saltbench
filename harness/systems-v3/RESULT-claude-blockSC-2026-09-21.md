@@ -129,3 +129,13 @@ another way, and whether any outcome or cost above moved, is NOT read; its sign 
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 30 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): §5 counts two rows without a regression reading as zeros. APPENDED; everything above is unchanged.
+`blockSC-cells.tsv` has `ABSENT` for the regressions of the two LZW salt-diet cells whose phase-2 code did not build: their suites never ran, so
+nothing was read there. §5's last line counts them among the rows with 0. It should read:
+```
+  phase-2 regressions   0 on 20 of 24 rows; `1/7` on clbcfp01 and clbcfp02 (both FreeList PLAIN); no reading on clbczs01 and clbczs02 (both LZW SALT-DIET)
+```
+Both rows are in one arm, so the slip flattered salt-diet. §5's next sentence, on the only MEASURED regressions, holds as it stands, and so does
+the suite table, where the two cells count as failures. Found by `RESULT-claude-blockSC-2026-09-21-tables-verify.py`, which compares every
+row of this file's tables with the tracked table, and their headings and labels with the words that stand in the check.
