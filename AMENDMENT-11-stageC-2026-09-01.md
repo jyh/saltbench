@@ -397,3 +397,6 @@ Recorded here so the freeze is not mistaken for a start. **No model token is spe
 5. **§8's permissive-oracle diagnostic**, over the landed artifacts, at zero model tokens, reported BESIDE the
    number and never against it.
 6. Then §9's branches, and nothing else.
+
+**NOTE (2026-12-22, bench) on prediction 4, appended; the prediction stands as it was registered.** The "7,033–8,086 characters of lemmas" are not Opus's. They are of the two Sonnet episodes on problem 141, `ep-0ef64539`
+(placebo) and `ep-2442d918` (treatment), as `TRIAGE-B-failures-2026-09-01.md` has them. No episode of Opus's stage B in the plain and the treatment arm ran out of rounds: all 30 ended by themselves.
