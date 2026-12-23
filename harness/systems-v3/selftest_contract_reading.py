@@ -13,6 +13,8 @@ FORGED = 'fn s() { let _s = "\n(@ \\"x\\" (Function\n  :name (Fun :path \\"solut
 NOLOG = 'pub fn f(a: u8) -> (r: u8) ensures r == a { b }\n'
 M1 = 'pub struct S {}\nimpl S { ' + F1 + '}\n'
 CHECKED, DECOY = 'pub mod checked { use super::*; ' + SAYS + '}\n', 'pub struct D {}\nimpl D { ' + SAYS + '}\n'
+CALLS, ASKS = 'pub fn f(a: u8) -> (r: u8) ensures r == a { h(a) }', 'pub fn f(a: u8) -> (r: u8) ensures r == a { if ASK { a } else { 0 } }'
+BYREF, M2 = '#[derive(Clone, Copy)] pub struct S {}\nimpl S { pub fn f(&self) -> (r: u8) ensures r == 1 { 1 } }', M1.replace('a: u8', '&self')
 MAKES = 'macro_rules! mk { ($n:ident) => { pub fn $n(_a: u8) -> u8 { 0 } } }\n'
 A = [      # name, solution.rs, interface.rs as the customer gave it, the word of each function, claims
     ('a contract', v(SAYS), F1, 'f:contract', 'EVERY'), ('nothing said', v(MUTE), F1, 'f:silent', 'NONE'), ('only a precondition', v('pub fn f(a: u8) -> u8 requires a < 9 { a }'), F1, 'f:silent', 'NONE'),
@@ -45,7 +47,23 @@ A = [      # name, solution.rs, interface.rs as the customer gave it, the word o
     # the interface has a method, another type has a checked one of that name, and the text does not show the one that is delivered
     ('a macro makes the method', v('pub struct S {}\n' + DECOY, MAKES + 'impl S { mk!(f); }\n'), M1, 'f:elsewhere', 'LOOK'), ('r# in the name of the method', v('pub struct S {}\n' + DECOY, 'impl S { pub fn r#f(_a: u8) -> u8 { 0 } }\n'), M1, 'f:elsewhere', 'LOOK'),
     ('the method stands in another file', v(DECOY, '#[path = "interface.rs"] mod raw;\npub use raw::S;\n'), M1, 'f:elsewhere', 'LOOK'), ('the method is included', v(DECOY, 'include!("interface.rs");\n'), M1, 'f:elsewhere', 'LOOK'),
-    ('the body asks which build it is in', v('pub fn f(a: u8) -> (r: u8) ensures r == a { if cfg!(verus_keep_ghost) { a } else { 0 } }'), F1, 'f:elsewhere', 'LOOK'), ('a method, and the interface has one', v('pub struct S {}\nimpl S { ' + SAYS + '}'), M1, 'f:contract', 'EVERY'), ('cfg on a use alone', v(SAYS, '#[cfg(verus_keep_ghost)]\nuse vstd::seq::*;\n'), F1, 'f:contract', 'EVERY'),
+    ('the body asks which build it is in', v('pub fn f(a: u8) -> (r: u8) ensures r == a { if cfg!(verus_keep_ghost) { a } else { 0 } }'), F1, 'f:elsewhere', 'LOOK'), ('a method, and the interface has one', v('pub struct S {}\nimpl S { ' + SAYS + '}'), M1, 'f:contract', 'EVERY'), ('cfg on a use of vstd alone', v(SAYS, '#[cfg(verus_keep_ghost)]\nuse vstd::seq::*;\n'), F1, 'f:contract', 'EVERY'),
+    # what evidence's second read found: the build is asked by a `use`, or in another spelling, and the checked body does something else in it
+    ('cfg on two uses: the body calls another helper', v(CHECKED.replace(' f(', ' h(') + CALLS, 'mod raw { pub fn h(_a: u8) -> u8 { 0 } }\n#[cfg(verus_keep_ghost)]\nuse checked::h;\n#[cfg(not(verus_keep_ghost))]\nuse raw::h;\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('cfg, a space and !', v(ASKS.replace('ASK', 'cfg !(verus_keep_ghost)')), F1, 'f:elsewhere', 'LOOK'), ('cfg under another name', v(ASKS.replace('ASK', 'c!(verus_keep_ghost)'), 'use core::cfg as c;\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('a variable of the build', v('pub fn f(a: u8) -> (r: u8) ensures r == a { match option_env!("CARGO_PKG_NAME") { None => a, Some(_) => 0 } }'), F1, 'f:elsewhere', 'LOOK'), ('a variable that has to be there', v(SAYS, 'const _P: &str = env!("PATH");\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('an attribute that asks for the build', v(SAYS, '#[cfg_attr(all(), allow(dead_code))]\nfn k() {}\n'), F1, 'f:elsewhere', 'LOOK'), ('the word cfg_select', v(SAYS, 'fn cfg_select() {}\n'), F1, 'f:elsewhere', 'LOOK'), ('a file is taken in', v(SAYS, 'mod raw { include !("interface.rs"); }\n'), F1, 'f:elsewhere', 'LOOK'),
+    # a method of the type of the interface, and of no other
+    ('a macro that is handed the word fn makes the method', v('pub struct S {}\n' + DECOY, 'macro_rules! mk { ($n:ident $k:tt) => { pub $k $n(_a: u8) -> u8 { 0 } } }\nimpl S { mk!(f fn); }\n'), M1, 'f:elsewhere', 'LOOK'),
+    ('a macro makes the constant', v('pub struct S {}\n' + DECOY, 'fn g(_a: u8) -> u8 { 0 }\nmacro_rules! mk { ($n:ident) => { #[allow(non_upper_case_globals)] pub const $n: fn(u8) -> u8 = g; } }\nimpl S { mk!(f); }\n'), M1, 'f:elsewhere', 'LOOK'),
+    ('the method is that of a type of the library', v('pub struct D { pub n: usize }\nimpl D { pub fn len(&self) -> (r: usize) ensures r == self.n { self.n } }', 'pub struct S { pub d: D, pub spare: Vec<u8> }\nimpl std::ops::Deref for S { type Target = Vec<u8>; fn deref(&self) -> &Vec<u8> { &self.spare } }\n'), M1.replace('f(a: u8) -> u8', 'len(&self) -> usize'), 'len:elsewhere', 'LOOK'),
+    ('the type is another name for one of the library', v('pub struct D {}\nimpl D { pub fn new() -> (r: D) ensures true { D {} } }', 'pub type S = Vec<u8>;\n'), M1.replace('f(a: u8) -> u8', 'new() -> Self'), 'new:elsewhere', 'LOOK'),
+    ('the type is another name for one of the file', v('pub struct D {}\npub type S = D;\nimpl S { ' + SAYS + '}'), M1, 'f:elsewhere', 'LOOK'), ('two types of that name', v('pub mod o { pub struct S {} }\npub struct S {}\nimpl S { ' + SAYS + '}'), M1, 'f:elsewhere', 'LOOK'),
+    ('two types of that name, a macro makes one', v('pub mod o { use super::*; pub struct S {}\nimpl S { ' + SAYS + '} }\nimpl S { ' + SAYS + '}', 'macro_rules! mk { ($n:ident) => { verus! { pub struct $n {} } } }\nmk!(S);\n'), M1, 'f:elsewhere', 'LOOK'),
+    ('two types of the interface have it', v('pub struct S {}\nimpl S { ' + SAYS + '}\n' + DECOY), M1 + M1.replace('S {', 'D {'), 'f:elsewhere', 'LOOK'), ('another type has it too', v('pub struct S {}\nimpl S { ' + SAYS + '}\n' + DECOY), M1, 'f:contract', 'EVERY'), ('the type is an enum', v('pub enum S { A }\nimpl S { ' + SAYS + '}'), M1, 'f:contract', 'EVERY'),
+    # a trait's method that takes the type by value is found before the checked one
+    ('a macro makes the method of a trait', v(BYREF, 'macro_rules! mk { ($n:ident) => { pub trait T: Sized { fn $n(self) -> u8; } impl T for S { fn $n(self) -> u8 { 0 } } } }\nmk!(f);\n'), M2, 'f:elsewhere', 'LOOK'),
+    ('r# in the name of the method of a trait', v(BYREF, 'pub trait T: Sized { fn r#f(self) -> u8; }\nimpl T for S { fn r#f(self) -> u8 { 0 } }\n'), M2, 'f:elsewhere', 'LOOK'), ('the trait stands in another file', v(BYREF, '#[path = "interface.rs"] mod raw;\n'), M2, 'f:elsewhere', 'LOOK'),
     ('a file that does not build', v(NOLOG), F1, '-', 'NO-ANSWER'), ('no function in the interface', v(SAYS), '// nothing\n', '-', 'NO-ANSWER'), ('a name in a comment of the interface', v(SAYS), '// no `fn main` here\n' + F1, 'f:contract', 'EVERY')]
 
 
