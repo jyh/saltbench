@@ -660,7 +660,7 @@ No verdict, retention or token figure moves: §7 leaves out the truncated cells 
 `evidence/self-declared-2026-12-23/claims.tsv`.
 
 ## ⚠️ ADDENDUM B (2026-12-23, bench): the 6 cells that fail delivered the defect that they were given, and 5 of the 6 are called REPAIRED. APPENDED; everything above is unchanged.
-REPAIRED is a class of the lines that were kept (§6), and it does not say that the defect is gone. The six cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
+REPAIRED is a class of how like the given file the delivered one still is (§6), and it does not say that the defect is gone. The six cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
 ```
   cell         arm        task      class      suite   the given file   fail in both   the function with the defect
   l7npfs02     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
