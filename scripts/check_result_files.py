@@ -44,12 +44,12 @@ def somewhere(lines=None):
     return [l.removeprefix('# SOMEWHERE').strip() for l in lines if l.startswith('# SOMEWHERE')]
 
 
-PART = re.compile(r'\s*(?:(?:[A-Z_]+=[\w./-]+ )*python3(?: -[IB]+)* [\w./-]+\.py(?: .*)?|cd [\w./-]+)\s*')      # what a command is made of, joined by && and |
+PART = re.compile(r'\s*(?:(?:NEON_RUNS=receipts )?python3(?: -[IB]+)* [\w./-]+\.py(?: .*)?|cd [\w./-]+)\s*')      # what a command is made of, joined by && and |
 
 
 def own(name, command):
-    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green but a setting before
-    a program (`A=b python3 …`), which is allowed and not judged: PYTHONOPTIMIZE=1 would take the program's asserts out. It names its own
+    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green. One setting may
+    stand before a program, the one that a row has; no other, for PYTHONOPTIMIZE=1 would take the program's asserts out. It names its own
     file (a checker's name begins with the file's), or runs a program that names it; what the program itself does is for its reader. A LOCAL
     command, which this check does not run, may be one program for several files, and has to name a program of this repository"""
     stem, programs = os.path.basename(name).removesuffix('.md'), [os.path.join(ROOT, p) for p in re.findall(r'[\w./-]+\.py\b', command)]; there = programs and all(map(os.path.isfile, programs))
@@ -146,8 +146,8 @@ def self_test():
     run_by = programs(table); arms += [('a program behind a cd', programs([('x', 'cd a/b && python3 c.py --check d.py'), ('y', 'LOCAL python3 e.py'), ('z', 'NONE')]) == ['a/b/c.py'], True), ('every program of the list is there', bool(run_by) and all(os.path.isfile(os.path.join(ROOT, p)) for p in run_by), True)]
     arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True)]
     arms += [('a command that is not a program of Python in a file: %r' % x, red(x % ('harness/%s-verify.py' % stem)), True) for x in
-             ('! python3 %s --no-such', 'true %s', 'exit 0 && python3 %s', 'echo %s', 'test -n %s', 'python3 -c "pass" %s', 'python3 -m x %s', 'X="$(python3 %s)"', 'python3 %s | cat', 'trap "exit 0" EXIT && python3 %s')]
-    arms += [('allowed: ' + x[:40], red(x), False) for x in (one, one + ' | python3 scripts/check_result_files.py --list', 'cd scripts && ' + one, 'A=b python3 -I -B x.py ' + stem)] + [
+             ('! python3 %s --no-such', 'PYTHONOPTIMIZE=1 python3 %s', 'NEON_RUNS=other python3 %s', 'true %s', 'exit 0 && python3 %s', 'echo %s', 'test -n %s', 'python3 -c "pass" %s', 'python3 -m x %s', 'X="$(python3 %s)"', 'python3 %s | cat', 'trap "exit 0" EXIT && python3 %s')]
+    arms += [('allowed: ' + x[:40], red(x), False) for x in (one, one + ' | python3 scripts/check_result_files.py --list', 'cd scripts && ' + one, 'NEON_RUNS=receipts python3 -I -B x.py ' + stem)] + [
             ('a red checker', judge(small, [(some[0], one)], quiet), False),
             ('a checker that is not there', judge(small, [(some[0], 'python3 harness/%s-no-such-verify.py' % stem)], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], one + ' | python3 scripts/check_result_files.py --list')], quiet), False)]
     bad = [n for n, got, want in arms if got != want]

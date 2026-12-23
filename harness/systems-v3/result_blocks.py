@@ -22,10 +22,9 @@ comparison goes the other way: the lines of the document are the population, and
                                       line moved into the next block, or exchanged with a line of it, is red with it.
 
 WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
-`rc=0`), a date, a section number (`§4`, `①`), a sha, a path or a word (`O37`, `block-5`), and a number written as a word, unless a piece has it; a figure that is
+`rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), and a number written as a word, unless a piece has it; a figure that is
 wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same and not that it is
-right; that the layout was right on that day; where in its line a word stands, for runs of spaces are one space; and a code block in the forms that the
-note at BARE lists, which a later addendum could have."""
+right; that the layout was right on that day; and where in its line a word stands, for runs of spaces are one space."""
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d[\dx](?::\d\d)?Z?\b')      # `01:3x` is an hour too, its last digit not written
@@ -35,12 +34,17 @@ FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+(?:,\d{3})*(?:
 # a number that is part of a name and counts nothing; more than one only after a plural word. Only heading lines are read with it.
 NAME = re.compile(r'\b(?P<many>ADDENDA|sections|clauses) \d+(?:(?:, | and )\d+(?![\w.-]*\d))*(?![\w.]*\d)|\b(?:AMENDMENT|ERRATUM|ADDENDUM|NOTE|LEVEL|level|PHASE|phase|ITEM|SECTION|Section|[Rr]ule|line|section|clause) \d+(?![\w.]*\d)|\bMATRIX #\d+|\b\d+(?:st|nd|rd|th) head\b|\brc=\d+|\bExit code \d+')
 # what may stand behind the number of a name; anything else makes it a count: `NOTE 24 cells`, `LEVEL 999%`. The words are those of the published headings
-TAIL = re.compile(r"[*_`]*(?:$|[(),:;.'’–—…]|\s+(?:$|[(\[§—–…·]|\d{4}-\d\d-\d\d|[A-Z]\d|(?i:above|and|carries|chain-done|committed|compares|for|is|on|re-fires|rule|says|step|tripwire-hold)\b))")
+TAIL = re.compile(r"[*_`]*(?:$|[(),:;.!?\"”\]'’–—…]|\s+(?:$|[(\[§—–…·]|\d{4}-\d\d-\d\d|[A-Z]\d|(?i:above|and|carries|chain-done|committed|compares|for|is|on|re-fires|rule|says|to|tripwire-hold)\b))")
+# an addendum, an erratum and an amendment are numbered and seldom counted: any word may follow, but none of what is counted, at once or after one word more
+PIECE, NOUN = re.compile('ADDENDUM|ERRATUM|AMENDMENT'), 'block|cell|condition|day|figure|file|hour|landing|minute|pair|problem|row|run|second|task|time|token|turn'
+OWN_TAIL = re.compile(TAIL.pattern + r'|[*_`]*\s+(?!of\b)(?!(?:[\w*_`-]+\s+)?[*_`]*(?:%s)s?\b)\S' % NOUN)
 # in a heading every other number that begins a word is an error as well, whatever runs on behind it: `999-cell`, `30:0`, `66/66/0/0`, `#999`, `999h`, `12K`,
-# `.999`, `5x999`, `_999_`, and a fraction or a power in one character. A sha is none: seven hex digits or more, a letter among them. A time of day
+# `.999`, `5x999`, `_999_`, `cells/999`, and a fraction or a power in one character, but for the one behind a letter (`R²`, `H₂O`). A sha is none: seven hex digits or more with
+# a letter before a digit or two letters together (`1234567b` is a number that runs on). A path in backticks that begins with a letter is none, nor is `sha256/16`. A time of day
 # stands behind its date or the word `ruled`, or before its zone; alone it may be a ratio (`66:34`)
-LOOSE = re.compile(r'(?<![^\W_])(?<![^\W_][_.\-])(?<![)\]`]-)(?<![§/])\d[\w.,:/]*|[²³¹¼-¾⁰-₉⅐-ↈ]')
-SHA = re.compile(r'(?=\d*[a-f])[0-9a-f]{7,40}')
+LOOSE = re.compile(r'(?<![^\W_])(?<![^\W_][_.\-])(?<![)\]`]-)(?<!§)\d[\w.,:/]*|(?<![^\W\d_])[²³¹⁰-₉]|[¼-¾⅐-ↈ]')
+SHA = re.compile(r'(?=\d*[a-f](?:[0-9a-f]*\d|[a-f]))[0-9a-f]{7,40}')
+PATH = re.compile(r'`[A-Za-z.…~][\w.…~*-]*/[\w.…~*/-]*`|\bsha256/16\b')
 HOUR = r'(?:[01]\d|2[0-3]):[0-5][\dx](?::[0-5]\d)?'
 WHEN = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z| %s\b)?|(?<=\bruled )%s\b|\b%s(?:Z\b|(?= (?:PDT|PST|UTC)\b))' % (HOUR, HOUR, HOUR))
 figs = lambda line: [f for m in FIG.findall(DATE.sub('~', line)) for f in m.split('/')]
@@ -53,7 +57,7 @@ def unnamed(line):
         have = list(re.finditer(r'\d+', m.group())); ends = [x.end() for x in have] if m['many'] else [len(m.group())]; k = 1
         while k < len(ends) and int(have[k].group()) == int(have[k - 1].group()) + 1:
             k += 1
-        while k and not TAIL.match(line, m.start() + ends[k - 1]):
+        while k and not (OWN_TAIL if PIECE.match(m.group()) else TAIL).match(line, m.start() + ends[k - 1]):
             k -= 1
         cut = ends[k - 1] if k else 0; return '~' * cut + m.group()[cut:]
     return NAME.sub(gone, line)
@@ -61,7 +65,7 @@ def unnamed(line):
 
 def open_figs(rest):
     """the figures of a heading that no piece has taken"""
-    return figs(rest) or [x for x in LOOSE.findall(WHEN.sub('~', rest)) if not SHA.fullmatch(x.strip('.,:/'))]
+    return figs(rest) or [x for x in LOOSE.findall(PATH.sub('~', WHEN.sub('~', rest))) if not SHA.fullmatch(x.strip('.,:/'))]
 
 
 def table(path):
@@ -82,13 +86,11 @@ def keyed(rows, *cols):
 
 QUOTE = re.compile(r' {0,3}> ?')
 FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
-# a table that does not begin with a pipe; one in HTML; a code block that begins in the line of a list's mark. Not every code block of a list is seen: a fence
-# in the second line of an item, closed at the margin; a quotation in an item (`- > `) with a fence in it; text five spaces or more after the mark; a line that
-# begins with spaces and then a tab; a fence behind an open HTML block. A page shows those as code and this check reads them as prose, or the reverse. No
-# published file has one.
-BARE = re.compile(r'\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre|h[1-6])\b|\s*(?:[-*+]|\d+[.)])\s+(?:`{3,}|~{3,})', re.I)
-# a heading in a form that this check does not read: five marks or more, spaces before them, a tab after them, one in an item of a list, or a line of = or - under a line of text
-HEAD, UNDER = re.compile(r' {0,3}(?:(?:[-*+]|\d+[.)])\s+|>\s*)*#{1,6}(?:\s|$)'), re.compile(r' {0,3}(?:=+|-+)\s*$')
+# a table that does not begin with a pipe; a line of HTML, for what stands behind it is read by other rules; a code block that begins in the line of a list's mark, with a fence, with
+# five spaces or more, or in a quotation there. A fence that does not begin its line is refused too, for the block may end with a list's item. Each is an error, and no published file has one
+BARE = re.compile(r'\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre|h[1-6])\b|\s*<(?!https?:|mailto:)[a-z/!?]|\s*(?:[-*+]|\d+[.)])(?:\s+(?:`{3,}|~{3,}|>)| {5,}\S| *\t\s*\S)', re.I)
+# a heading in a form that this check does not read: five marks or more, spaces before them, a tab after them, one in an item of a list (in a quotation there, BARE has it), or a line of = or - under a line of text
+HEAD, UNDER = re.compile(r' {0,3}(?:(?:[-*+]|\d+[.)])\s+)*#{1,6}(?:\s|$)'), re.compile(r' {0,3}(?:=+|-+)\s*$')
 pin_of = lambda lines: hashlib.sha256('\n'.join(lines).encode()).hexdigest()[:12]
 
 
@@ -125,7 +127,9 @@ class Doc:
                 fence = ''
             elif not fence and m and not (m[1][0] == '`' and '`' in m[2]):
                 fence, deep, b = m[1], d, b + 1
-            elif fence or re.match(r' {0,3}\||    |\t', l):
+                if l[0] == ' ':
+                    self.fails.append('line %d opens a code block that does not begin its line, which this check does not read: %s' % (n, l))
+            elif fence or re.match(r' {0,3}\||    ', l.expandtabs(4)):
                 b += not fence and last != n - 1; last = n
                 self.lines.append([n, head, norm(l), None]); self.block[n] = b
             elif re.match(r'#{1,4} ', l):
@@ -230,7 +234,7 @@ def conditions(rows, reps=3):
 # a line too many, of every kind: with no figure, with fractions alone, and in each form of a table that the published files do not use
 EXTRA = [['```', x, '```'] for x in ('plain and salt-diet, exchanged', 'LRU 0/3 0/3', 'medians 8.88/1.67', '999,999')] + [
     ['~~~', 'plain', '~~~'], ['```', '~~~', 'plain', '~~~', '```'], ['```'], ['   ```', 'plain', '   ```'], ['> ```', '> plain', '> ```'], ['````', '```', '````'], ['| plain |'], ['  | plain |'], ['> | plain |'], ['    plain'], ['\tplain'],
-    ['plain | salt-diet', '--- | ---', 'a | b'], ['plain | salt-diet |', '--- | --- |', 'a | b |'], ['plain | salt-diet', '---\t| ---', 'a | b'], ['- ```', '  plain 999,999', '  ```', '', '```'], ['> ```', '```', 'plain 999,999', '```', '```'],
+    ['plain | salt-diet', '--- | ---', 'a | b'], ['plain | salt-diet |', '--- | --- |', 'a | b |'], ['plain | salt-diet', '---\t| ---', 'a | b'], ['- ```', '  plain 999,999', '  ```', '', '```'], ['- item', '  ```', '```', 'plain 999,999', '```', '```'], ['- > ```', '  > plain 999,999', '  > ```', '', 'end'], ['-     plain 999,999'], ['  \tplain 999,999'], ['-\t\tplain 999,999'], ['<div>', '```', '', '```', 'plain 999,999', '```', '```'], ['> ```', '```', 'plain 999,999', '```', '```'],
     ['<table><tr><td>plain</td></tr></table>'], ['<table><caption>plain</caption></table>']]
 
 # a heading too many: with a count that is no name, and in each form that is not read
@@ -239,9 +243,9 @@ ODD = [[x] for x in ('## 999 cells', '## plain costs 24x', '## a 999-cell block'
 
 # numbers of a heading that count, though something runs on behind them or a name's word stands before them; and numbers that count nothing
 COUNTS = ('999min', 'the 90th head cells', '12K tokens', '999GiB', 'the 999th cell', '999_000 tokens', '5x999', '_999 cells_', '(999h)', 'a -999h', '999µs', '10²', 'salt 12:34 plain', '9999999h', 'ADDENDA 1, 2 cells', 'clauses 2, 3, 4 and 5 cells', 'line 999 cells',
-          'AT LEVEL 999 cells', 'NOTE 24%', 'NOTE 24-cell', 'NOTE 24 **cells**', '**NOTE 24** cells', 'NOTE 24 of them', 'rc=3 cells', 'LEVEL 8 × 999h', 'LEVEL 24 × as many', '9999999days', '240ba', '66:34 PDT')
+          'AT LEVEL 999 cells', 'NOTE 24%', 'NOTE 24-cell', 'NOTE 24 **cells**', '**NOTE 24** cells', 'NOTE 24 of them', 'rc=3 cells', 'LEVEL 8 × 999h', 'LEVEL 24 × as many', '9999999days', '240ba', '66:34 PDT', '9999999 cells', '1234567b tokens', '5000000e cells', 'cells /999', '88.8%/999% of them', '`24/30`', 'ADDENDUM 24 cells', 'ADDENDUM 24 more cells', 'ERRATUM 24 of them', 'AMENDMENT 24%', 'ERRATUM 1 cell', 'NOTE 24 things', '² cells', '`999/x`', 'cells/999')
 NAMES = ('ADDENDUM 2', 'the 90th head)', 'MATRIX #1 CARRIES A REFUSAL', '**ADDENDUM 2** (x)', 'ADDENDUM 2 A1.4', 'LEVEL 8 IS IT', 'rc=0 2026-09-24', '(2026-09-17 17:50)', '`a/3b.tsv`', 'ERRATUM 1 (2026-12-22, x)', 'LEVEL 8, CHAIN D', 'NOTE 1 — plain', 'line 3 says so', 'ADDENDA 1 and 2 for it', 'rc=0 … CHAIN-DONE', '2026-09-17 17:50 PDT', '17:50Z', 'ruled 01:30', '2026-09-24T15:01:02Z', '(`7da02bb`)', '…437ea70`',
-         '1a39b0678d7d.', '§1–§9b, §E1.2, §2a, §1.5', 'P4, T1–T4, A2.3, v3, l8fpsr03, phase-2, rc-3', '`x/2026-09-24/a_3.tsv`', '§①')
+         '1a39b0678d7d.', '§1–§9b, §E1.2, §2a, §1.5', 'P4, T1–T4, A2.3, v3, l8fpsr03, phase-2, rc-3', '`x/2026-09-24/a_3.tsv`', '§①', 'ADDENDUM 2 replaces §3', 'NOTE 2 A1.4', 'a_3 and b_17c', '`6934175bc`', 'ERRATUM 2 adds a row', 'AMENDMENT 2 - the re-score', 'why NOTE 2?', 'LEVEL 7 and the rest', 'the R² of H₂O and O(n²)', 'sha256/16', '(x)-3, `run`-2', 'ADDENDA 1 and 2 to it')
 
 
 def own_test(tmp):
@@ -277,7 +281,7 @@ def own_test(tmp):
     D = Doc(os.path.join(tmp, 'own.md')); D.heading('3 of 3', 'a reason'); assert D.heads[0][3:] == ['quoted', 0] and D.notes[0][2] == 2, 'a quoted piece counts as derived'      # the last heading of the list above
     for first, second in ((('24 runs',), ('7 days', 'a reason')), (('7 days', 'a reason'), ('24 runs',))):
         title('# 24 runs · 7 days'); D = Doc(os.path.join(tmp, 'own.md')); D.heading(*first); D.heading(*second); assert D.heads[0][3:] == ['derived', 1], 'a quoted piece hides a derived one'
-    assert unnamed('ADDENDA 9, 10 and 11, clauses 2, 3, 4') == '~' * 20 + ', ' + '~' * 15 and unnamed('ADDENDA 1, 2 cells') == '~' * 9 + ', 2 cells' and not title('a line\n\n---\n\nanother'), 'a list of names, or a rule under an empty line, is not read as one'
+    assert unnamed('ADDENDA 9, 10 and 11, clauses 2, 3, 4') == '~' * 20 + ', ' + '~' * 15 and unnamed('ADDENDA 1, 2 cells') == '~' * 9 + ', 2 cells' and not title('a line\n\n---\n\nanother') and not title('<https://example.org> says'), 'a list of names, a rule under an empty line or a link is not read as one'
     row = {'problem': 'p', 'arm': 'a'}; assert conditions([row] * 3) == 1
     try:
         conditions([row] * 2)
