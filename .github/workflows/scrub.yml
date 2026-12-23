@@ -442,8 +442,11 @@ jobs:
           python-version: "3.12"
       - run: |
           # Nothing ran these, and one went stale unseen: its planted error named a count that the result had outgrown (row 348).
+          # The verifiers by their name, and every program that the list of checkers runs, whatever its name is.
           n=0
-          for f in $(git ls-files 'harness/*verify*.py'); do
+          git ls-files 'harness/*verify*.py' > /tmp/verifiers
+          python scripts/check_result_files.py --programs >> /tmp/verifiers
+          for f in $(sort -u /tmp/verifiers); do
             grep -q -e '--selftest' "$f" || continue
             python "$f" --selftest > /tmp/selftest.out 2>&1 || { echo "FAIL: $f --selftest"; cat /tmp/selftest.out; exit 1; }
             n=$((n + 1))

@@ -29,7 +29,8 @@ harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	NONE
 harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	NONE
 harness/systems-v3/RESULT-argon-refuter-2026-10-19.md	python3 harness/systems-v3/RESULT-argon-refuter-2026-10-19-verify.py
 harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	NONE
-harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04.md	NONE
+harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04.md	python3 harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04-tables-verify.py
+harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md	python3 harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24-tables-verify.py
 harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md	python3 harness/systems-v3/od_d9_result.py --check harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md
 harness/systems-v3/RESULT-claude-OD-identity-2026-10-17.md	python3 harness/systems-v3/RESULT-claude-OD-identity-2026-10-17-verify.py
 harness/systems-v3/RESULT-claude-blockNCO-2026-11-17.md	cd harness/systems-v3/ && python3 RESULT-claude-blockNC-2026-11-17-verify.py --block NCO --check RESULT-claude-blockNCO-2026-11-17.md
@@ -74,7 +75,9 @@ harness/systems-v3/RESULT-gemini-blockNCN-neon-2026-12-03.md	cd evidence/blockO1
 harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md	python3 evidence/blockTA-result-2026-11-20/ta_result_gen.py --check harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md
 harness/systems-v3/RESULT-gemini-blockTWA-2026-11-29.md	python3 evidence/blockTWA-result-2026-11-28/twa_result_gen.py --check harness/systems-v3/RESULT-gemini-blockTWA-2026-11-29.md
 harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md	LOCAL python3 evidence/blockWA-2026-11-14/wa_cells_gen.py --check harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md
+harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md	python3 evidence/cut-turns-unit-2026-11-20/cut_unit_gen.py --check harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md
 harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md	LOCAL python3 evidence/blockWA-pro-2026-11-15/wa_pro_cells_gen.py --check harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md
+harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md	python3 evidence/cut-turns-unit-2026-11-20/cut_unit_gen.py --check harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md
 harness/systems-v3/RESULT-gemini-blockWCA-argon-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
 harness/systems-v3/RESULT-gemini-blockWCA-flash-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
 harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14.md	NONE
@@ -93,7 +96,7 @@ harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	NONE
 harness/systems-v3/RESULT-p1-specchange-2026-09-10.md	python3 harness/systems-v3/RESULT-p1-specchange-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-p2-specchange-pair-2026-09-13.md	NONE
 harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	NONE
-harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md	python3 harness/systems-v3/posthoc_registered_count.py --check harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md
+harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md	python3 harness/systems-v3/RESULT-posthoc-correctness-2026-09-09-tables-verify.py
 harness/systems-v3/RESULT-specchange-1-2026-09-10.md	NONE
 harness/systems-v3/RESULT-stage3-2026-09-12.md	python3 harness/systems-v3/RESULT-stage3-2026-09-12-tables-verify.py
 harness/systems-v3/RESULT-statement-arm-2026-09-09.md	python3 harness/systems-v3/RESULT-statement-arm-2026-09-09-tables-verify.py
