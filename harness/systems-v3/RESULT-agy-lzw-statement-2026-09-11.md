@@ -168,3 +168,12 @@ The body of `encode` in that cell's `solution.rs` begins at line 41, and its lin
   proves it" and "do not ship unproven code" (section 2b). No other cell here is recorded as having proved its `encode`.
 - **STANDS:** its 8/8 on the withheld suite, which never read the proof, and every other score, count and token figure here. The "verified rate" of
   1/5 at the end of section 2b is a rate of suite passes.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): `s2st02` was not only "terminated", and an expired token was half of a cause: the fence did not let the client fetch another. APPENDED; everything above is unchanged.
+1. **§2 says of `s2st02` "terminated mid-implementation".** Its client was refused a new token, and so were the two after it: `s2st02`, `s2sr02`, `s2sf01` ran for 1,519, 926 and 307 s, and each of the three logs ends within a second of the last refusal.
+2. **§3's third precondition gives as the cause that the cell began with five minutes of credential.** That is true of `s2sf01`, and it is why the cell met the refusal so soon. But a client fetches a new token by itself, and it could not: the
+   fence of these cells let it reach three addresses, and `oauth2.googleapis.com`, which gives the token, was not one of them. The cure of that day, not to start a cell that the credential does not cover, hid this for as long as a cell
+   ended within the life of one token. The next stage had four cells that ran longer, and lost three of them to it (`RESULT-stage3-2026-09-12.md`, ERRATUM 1). Every later level allows the address.
+3. 8 more clients of those days were refused in their first second (`w1crc03`, `w1crc04`, `w1crc05`, `s2ps02`, `s2ps03`, `s2ss01`, `s2ss02`, `s2ss03`). None of them ran, and no table counts them.
+
+What does not move: every score, count and token figure; `s2st02` stays in no denominator. The rows: `evidence/token-refusals-2026-12-23/others.tsv`. Found by the seat `evidence`, at the raw logs.

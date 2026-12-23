@@ -9,6 +9,8 @@ came from the cells' own fence: the addresses that it lets a client reach did no
 |---|---|
 | `refusals.tsv` | one row for each of the 332 phases of record: how it ended, how long the client's log runs, the refusals of the token endpoint in it, and whether the fence of the cell allowed that address |
 | `read_refusals.py` | the program that made it, on the run box; its header says what each column is |
+| `others.tsv` | the 11 other client logs on the run box that hold the refusal, of 1,350 that were read: all from before stage 3, in LZW cells and in a wave of Crc32 that no result counts |
+| `read_others.py` | the program that made it |
 
 **Two needles.** `refusals` counts the refusal as stage 3 quotes it; `failed` counts every line that says that a token could not be renewed, in any words. The second finds five phases more: `l6vgps02`, `l7npzs03`, `l8xpsr01` (phase 2), and the
 first phases of `l8cpss03` and `l8fpsr02`. There the connection itself was refused, and only after the turn loop had ended the phase and its fence with it (so the logs on the run box; no column has the second): the client lived on without a network,

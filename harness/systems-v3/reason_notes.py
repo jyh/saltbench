@@ -93,6 +93,13 @@ def say_refusals():
             'the client lived on without a network, for %s s in %d of them and for %s and %s s in the other %d' % (big(past[short[0]]), len(short), *map(big, far), len(far))]
 
 
+
+def say_lzw():
+    O = table('evidence/token-refusals-2026-12-23/others.tsv'); assert {r['allowed'] for r in O} == {'no'} and 'yes' not in {r['landed'] for r in O}; ran = [r for r in O if int(r['log_s'])]; dead = [r for r in O if r not in ran]
+    assert [r['cell'] for r in ran] == ['s2st02', 's2sr02', 's2sf01'] and all(int(r['log_s']) - int(r['last_s']) < 2 for r in ran)
+    return ['%s ran for %s, %s and %s s, and each of the three logs ends within a second of the last refusal' % (', '.join('`%s`' % r['cell'] for r in ran), *(big(int(r['log_s'])) for r in ran)), '%d more clients of those days were refused in their first second (%s)' % (len(dead), ', '.join('`%s`' % r['cell'] for r in dead))]
+
+
 def say_ss(here='this block'):
     R, G = table(CLAUDE + 'blockSS-cells.tsv'), table(CLAUDE + 'blockSG-cells.tsv'); cut = lambda rows: [r for r in rows if r['capped'].lower() == 'yes']; good = lambda rows: sum(r['suite'] == 'PASS' for r in rows)
     assert {r['arm'] for r in cut(R) + cut(G)} == {'salt-diet'} and one(r['cap'] for r in R + G) == '37.21' and good(cut(R)) == 0
@@ -285,6 +292,7 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'RESULT-correctness-tables-v3-2026-10-01.md': say_unscored, V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': say_fault,
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
        V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': say_walls, 'evidence/token-refusals-2026-12-23/README.md': say_refusals,
+       V + 'RESULT-agy-lzw-statement-2026-09-11.md': say_lzw,
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
@@ -307,7 +315,8 @@ PIN = {
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md': ('## NOTE (2026-12-23, bench)', 'bcbf67cc0a5a'),
     V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': ('## NOTE 2 (2026-12-23, bench)', 'e902e92bf9c1'),
-    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', 'faaa18510b2f'),
+    V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '5a3ab5e7f832'),
+    'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', 'e83270bae3e0'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
 }
 

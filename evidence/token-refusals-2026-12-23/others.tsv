@@ -1,0 +1,13 @@
+cell	folder	phase	log_s	refusals	first_s	last_s	failed	landed	allowed
+w1crc03	cells-agy-widen-crc32	1	0	2	0	0	1	no	no
+w1crc04	cells-agy-widen-crc32	1	0	2	0	0	1	no	no
+w1crc05	cells-agy-widen-crc32	1	0	2	0	0	1	no	no
+s2ps02	cells-s2-lzw-plain-stmt	1	0	2	0	0	1	no	no
+s2ps03	cells-s2-lzw-plain-stmt	1	0	2	0	0	1	no	no
+s2ss01	cells-s2-lzw-sd-stmt	1	0	2	0	0	1	no	no
+s2ss02	cells-s2-lzw-sd-stmt	1	0	2	0	0	1	no	no
+s2ss03	cells-s2-lzw-sd-stmt	1	0	2	0	0	1	no	no
+s2st02	cells-s2b-lzw-sd-stmt	1	1519	25	1519	1519	9	no	no
+s2sr02	cells-s2e-lzw-sd-stmt	1	926	45	915	926	17	-	no
+s2sf01	cells-s2f-lzw-sd-stmt	1	307	273	305	307	56	no	no
+# 1350 logs read, 272 of them phases of refusals.tsv
