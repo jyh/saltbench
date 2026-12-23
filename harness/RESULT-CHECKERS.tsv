@@ -1,8 +1,10 @@
 # Every published RESULT and the command that compares it with its tables, or NONE. scripts/check_result_files.py runs them, all but those marked LOCAL
 # (--local runs those too), and refuses a RESULT that is not here and a RESULT's checker that no row runs. More than one row for a file: every command has to be green. Commands run from the root of the repository.
 # LOCAL before a command: it also reads receipts of the runs that are not in this repository, so a clone alone can not repeat it.
-# SOMEWHERE and a file: its commands ask only whether each line that its program prints stands somewhere in the file. A figure changed in its place is red; a second line
-# that says the opposite, beside the true one or with the true one moved to another place, is not. Found by a non-author read (2026-12-22), each file driven.
+# A mark `SOMEWHERE` with a file, below: its commands ask only whether each line that its program prints stands somewhere in the file. A figure changed on such a line is
+# red; a second line that says the opposite, beside the true one or with the true one moved to another place, is not. A line that no command here prints is not compared:
+# in the two files of block WA those are the main tables (151 of the 163 figures of the one and 152 of the 177 of the other, blocks and tables), which only their LOCAL
+# commands look at; in seven more a few lines, a provenance header above all. Found by two non-author reads (2026-12-22), each file driven.
 # SOMEWHERE harness/systems-v3/RESULT-argon-refuter-2026-10-19.md
 # SOMEWHERE harness/systems-v3/RESULT-claude-OD-identity-2026-10-17.md
 # SOMEWHERE harness/systems-v3/RESULT-claude-blockNCO-2026-11-17.md

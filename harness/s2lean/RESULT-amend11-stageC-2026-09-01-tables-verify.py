@@ -27,7 +27,7 @@ assert [int(l[1][8:]) for l in LAND] == IDS and set(BY) == set(IDS) == set(map(i
 assert {r['regime'] for r in C} == {(100, 10800, 20000000, 'claude-opus-5', 'high')} and all(r['models'] == {'claude-opus-5'} for r in C) and {a for r in C for v in r['axioms'].values() for a in v} <= {'propext', 'Classical.choice', 'Quot.sound'}
 P0 = sum(r['cls'] == 'PASS' for r in C); GOV, TOK = (sorted(r[k] for r in C) for k in ('gov', 'tok')); total = sum(GOV); big = '{:,}'.format
 at = lambda word, text=LOG, last=False: [datetime.strptime(l[:20], '%Y-%m-%dT%H:%M:%SZ') for l in text.splitlines() if word in l][-1 if last else 0]
-wall = (at('S2 STAGE C DRIVER DONE') - at('SMOKE GATE OK')).seconds; peak = max(int(t) for t in re.findall(r'POLL tok=(\d+)/50000000', WATCH))
+wall = int((at('S2 STAGE C DRIVER DONE') - at('SMOKE GATE OK')).total_seconds()); POLL = [(int(a), int(b)) for a, b in re.findall(r'POLL tok=(\d+)/(\d+)', WATCH)]; peak = max(a for a, _ in POLL); assert {b for _, b in POLL} == {50000000} and len(POLL) == WATCH.count('POLL ')
 # AMENDMENT 11 section 6: the mean and the p90 (here the fourteenth of fifteen) of stage B at the same tier, on `metered_sum`
 MEAN, MED, P90 = (int(x.replace(',', '')) for x in re.search(r'\| stage B `a0` \| 15 \| [\d,]+ \| \*\*([\d,]+)\*\* \| ([\d,]+) \| ([\d,]+) \|', rd(H, '../../AMENDMENT-11-stageC-2026-09-01.md')).groups()); b = sorted(r['tok'] for r in B)
 assert (round(sum(b) / 15), median(b), b[math.ceil(.9 * 15) - 1]) == (MEAN, MED, P90); mid, corner = n * MEAN * 2, n * P90 * 3
@@ -39,7 +39,7 @@ def check(path):
     D.words(G, ["REGISTERED POPULATION UC = U ∖ c_dead (amendment 11's gate is a COUNT over THIS set, not a rate over"]); D.derived(G, ['the 22 above) n=%d ids [%s]: a0 proven %d/%d = %.1f%%' % (n, ', '.join(map(str, IDS)), P0, n, 100 * P0 / n)])
     D.phrase('`P0` = %d lies in 8–12' % P0); D.phrase('At `P0 = %d` that is **`c ≤ %d`**' % (P0, n - P0)); D.phrase('**%d rows and only %d**' % (len(LAND), n)); D.phrase('Classes: `{\'PASS\': %d}`. Terminations: `{\'DONE\': %d}`' % (P0, sum(r['term'] == 'DONE' for r in C)))
     calls = sorted(r['calls'] for r in C); D.phrase('`claude-opus-5` in all %d episodes, %d–%d calls each' % (n, calls[0], calls[-1])); D.phrase('Dispatch** 2026-09-01T%sZ · **DRIVER DONE** %sZ' % (at('SMOKE GATE OK').strftime('%X'), at('S2 STAGE C DRIVER DONE').strftime('%X')))
-    D.phrase('ARMED %sZ, **%d s before the first episode**' % (at('ARMED', WATCH).strftime('%X'), (at('CLAUDE started') - at('ARMED', WATCH)).seconds)); D.phrase('at `tok=%d landed=%d`' % (peak, n))
+    D.phrase('ARMED %sZ, **%d s before the first episode**' % (at('ARMED', WATCH).strftime('%X'), (at('CLAUDE started') - at('ARMED', WATCH)).total_seconds())); D.phrase('at `tok=%d landed=%d`' % (peak, n))
     # section 2: the values at the frozen probe points
     W = '## §2 '; V = {r['problem']: r for r in VAC['rows']}; bad = sum(not r['correct_at_probe'] for r in V.values()); hard = [r for r in V.values() if not r['soft']]; assert len(V) == VAC['f_vac_den'] and bad == VAC['f_vac_num'] and all(r['episode'] == BY[p]['ep'] and r['class'] == BY[p]['cls'] == 'PASS' for p, r in V.items())
     say = lambda p: ('CORRECT' if V[p]['correct_at_probe'] else 'WRONG') + (' **[soft cell]**' if V[p]['soft'] else ''); v = lambda p, k: V[p]['values'][k]
