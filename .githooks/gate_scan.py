@@ -29,7 +29,8 @@ ACCEPTED: a finding that a committed history baseline names for that very commit
 file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does; and
 a finding in the MESSAGE of a commit that a list of published messages names, where the gate has such a list and ORIGIN HAS THE COMMIT:
 the lists are read from the working tree, so a push could bring, or merely hold, the row that accepts its own new message. What origin has
-is what the caller's --public says (the hook asks origin), else this clone's refs/remotes/origin/*, which a purge leaves behind.
+is what the caller's --public says (the hook asks origin). With no such word it is what the default branch has, origin/main or origin/master
+of this clone: in CI the pushed branch is a ref of origin already, so "origin has it" is true of every commit that a branch brings.
 NOT SEEN: text inside a compressed file (a PDF, an archive); the author and committer identities; a commit's signature; a second
 copy of a line inside a file that already had it; a line that a commit takes out with one file and brings in with a new one.
 
@@ -231,8 +232,10 @@ def accepted_names(infra):
 
 
 def at_origin(tips):
-    """commit -> does origin have it? `tips` is a file of the caller's, `^<sha>` a line; None: this clone's copy of origin's refs."""
-    have = ["--remotes=origin"]
+    """commit -> did origin have it before this push? `tips` is a file of the caller's, `^<sha>` a line. None: does the default branch have
+    it, by this clone's copy of that ref? No other branch is asked, for the pushed one may be among them; no such ref: no commit is public."""
+    default = ("refs/remotes/origin/main", "refs/remotes/origin/master")     # git takes each as a folder too: a branch master/x is no default branch
+    have = [f for f in git("for-each-ref", "--format=%(refname)", *default).split() if f in default] if tips is None else []
     if tips is not None:
         with open(tips, encoding="utf-8") as fh:
             have = [l.strip().lstrip("^") for l in fh if l.strip()]
