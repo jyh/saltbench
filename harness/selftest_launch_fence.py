@@ -31,6 +31,7 @@ def drive(regime, eproot, receipt="good", dry=False, extra=None, link=None, cont
         for d in ("/bench-x/state", "/cfg", "/bench-z", "/elsewhere"): os.makedirs(home + d)
         if link: os.symlink(home + link[1], home + link[0])
         open(home + "/stub", "w").write(STUB_TEXT); os.chmod(home + "/stub", 0o755)
+        open(home + "/true", "w").write(STUB_TEXT)      # a stub's text under the client's bare name, in the folder that the launcher starts in; nobody can run it
         env = {"HOME": home, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin:/opt/homebrew/bin", "BENCH": bench, "H": H, "CFG": home + "/cfg", "EPROOT": home + eproot, "CLAUDE_BIN": CLIENT, "TMPDIR": top, "PYTHONDONTWRITEBYTECODE": "1"}
         env.update({k: v.replace("@", home) for k, v in (extra or {}).items()})
         if regime == "s2lean": shutil.copy(H + "/settings.s2.json", home + "/cfg/settings.json"); cmd = ["bash", H + "/s2lean/episode_s2.sh", "31", "A"]
@@ -66,6 +67,10 @@ for g in ("s2lean", "s2rust"):
              ("%s: an empty CLAUDE_BIN_STUB is no stub, and needs its receipt" % g, g, NONE, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "", "CLAUDE_BIN": "@/stub"})),
              ("%s: a last word that is not --dry" % g, g, WORD, dict(eproot="/work", words=["--drv"])),
              ("%s: a word after --dry" % g, g, WORD, dict(eproot="/work", dry=True, words=["--dry"])),
+             ("%s: an empty last word" % g, g, WORD, dict(eproot="/work", words=[""])),
+             ("%s: ... after --dry" % g, g, WORD, dict(eproot="/work", dry=True, words=[""])),
+             ("%s: a stub that nobody can run" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": "@/true"})),
+             ("%s: a stub by a path that is not absolute" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": "./stub"})),
              ("%s: a stub run that names no stub" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}))]
 ARMS += [("s2lean: the shared project inside the fence", "s2lean", BLIND, dict(eproot="/work", extra={"LEANPROJ": "@/bench-z/clever"})),
          ("s2rust: the toolchain inside the fence", "s2rust", BLIND, dict(eproot="/work", extra={"VERUS_ROOT": "@/bench-src/verus"})),
@@ -107,11 +112,13 @@ def first_launcher():
     out = []
     S = {"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": "@/stub"}
     for name, extra, words, want in (("a stub that is named goes on", S, [], S1_LATER), ("... the harness's own", dict(S, CLAUDE_BIN=H + OWN["s1"]), [], S1_LATER), ("... with --dry too", S, ["--dry"], S1_LATER), ("CLAUDE_BIN_STUB=0 is no stub", dict(S, CLAUDE_BIN_STUB="0"), [], STUB), ("a stub run that names no stub", dict(S, CLAUDE_BIN=""), [], STUB),
-                                     ("a stub run that names the client", {"CLAUDE_BIN_STUB": "1"}, [], STUB), ("a last word that is not --dry", {}, ["--drv"], WORD), ("a word after --dry", {}, ["--dry", "--dry"], WORD)):
+                                     ("a stub run that names the client", {"CLAUDE_BIN_STUB": "1"}, [], STUB), ("a last word that is not --dry", {}, ["--drv"], WORD), ("a word after --dry", {}, ["--dry", "--dry"], WORD),
+                                     ("an empty last word", {}, [""], WORD), ("... after --dry", {}, ["--dry", ""], WORD), ("a stub run that names the client by its bare word", dict(S, CLAUDE_BIN="true"), [], STUB),
+                                     ("a stub that nobody can run", dict(S, CLAUDE_BIN="@/true"), [], STUB), ("a stub by a path that is not absolute", dict(S, CLAUDE_BIN="./stub"), [], STUB)):
         top = os.path.realpath(tempfile.mkdtemp(prefix="slf."))
         try:
             env = {"HOME": top, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "BENCH": top + "/bench-x", "H": H, "CFG": top + "/cfg", "EPROOT": top + "/work", "CLAUDE_BIN": CLIENT, "TMPDIR": top, **{k: v.replace("@", top) for k, v in extra.items()}}
-            open(top + "/stub", "w").write(STUB_TEXT); os.chmod(top + "/stub", 0o755)
+            open(top + "/stub", "w").write(STUB_TEXT); os.chmod(top + "/stub", 0o755); open(top + "/true", "w").write(STUB_TEXT)
             r = subprocess.run(["bash", H + "/episode.sh", "no__such-1"] + words, input="a0\n", env=env, cwd=top, capture_output=True, text=True, timeout=120); said = r.stdout + r.stderr
             out.append(("s1: " + name, (want in said and (want == S1_LATER or S1_LATER not in said), said.strip()[-200:])))
         finally: shutil.rmtree(top, ignore_errors=True)

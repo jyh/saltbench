@@ -16,13 +16,25 @@ What changes for a run: the second note at the end of `AMENDMENT-S2RUST-assumed-
 | file | what it is |
 |---|---|
 | `kit.out` | the kit on the pinned toolchain, 49 arms, none fails, and the gate on its record: PASS. On a test copy whose `HASHES.txt` names the files as they stand |
-| `gate-selftest.out` | `s2rust/controls_gate_verus.py --selftest`: 63 arms (55 before) |
-| `launch-fence.out` | `selftest_launch_fence.py`: 70 arms (51 before) |
+| `gate-selftest.out` | `s2rust/controls_gate_verus.py --selftest`: 63 arms (55 before), after the second reader |
+| `launch-fence.out` | `selftest_launch_fence.py`: 83 arms (51 before, 70 at the first form of this change) |
 | `two-faults.sh`, `two-faults.out` | with the real Verus: a checker's file changes while the kit runs, and no record is left; a checker whose layer 4b counts nothing, and its record is refused |
-| `mutants.py`, `retable.py`, `mutants.out` | 101 planted defects, each caught by the suite that answers for its file: the 66 of before and 35 new ones, five of the reader's six among them |
+| `mutants.py`, `retable.py`, `mutants.out` | 113 planted defects, each caught by the suite that answers for its file: the 66 of before, 35 of the first form of this change (five of the reader's six among them), and 12 of the second reader's findings |
 | `dry.out` | the run-shaped dry on the run box with the harness's own stub, 7 arms, on a test copy whose table names the `rustup` that the box has now |
 
 Also run, not filed: `selftest_s2_owed.py`, 102 arms, and `s2lean/selftest_gt_refusal.sh`, 62 arms; none fails.
+
+## A second reader (the same day): two gaps in rows 1 and 5, and four small ones
+| | what was found | what is there now |
+|---|---|---|
+| MED 1 | an empty last word passed for none, and the episode started | no further word, or `--dry`; two arms at each launcher |
+| MED 2 | a bare `CLAUDE_BIN` was read in the current folder and run from the `PATH`: a file `claude` there that says it is a stub let the real client through | the stub's absolute path, and a file that can be run; arms for the bare word, a relative path, and a file that nobody can run |
+| LOW 1 | the gate took a date in the future when no limit in hours was set | refused with or without one |
+| LOW 2 | the stand-in kit broke in a folder with an apostrophe in its name | quoted, and the self-test runs in such a folder |
+| LOW 3 | the five stand-in binaries were the same bytes, so a digest under a wrong name could not be seen | each has bytes of its own, and the self-test compares the five digests |
+| LOW 4 | the comment on a stub in `s2lean/episode_s2.sh` left out the fence's receipt | it names it |
+
+The twelve new arms were red on the launchers as they were, and the other 71 green. `kit.out`, `two-faults.out` and `dry.out` are from before this second change: the real Verus and the run box were not asked again.
 
 ## What it found
 - **The reader's sixth mutant cannot be told from the launcher any more.** It asked for the record unless there was any last word at all. There is `--dry` now or there is none, so both forms

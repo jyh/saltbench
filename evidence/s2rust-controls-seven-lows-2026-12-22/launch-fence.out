@@ -16,6 +16,10 @@ ok   s2lean: ... by its bare word
 ok   s2lean: an empty CLAUDE_BIN_STUB is no stub, and needs its receipt
 ok   s2lean: a last word that is not --dry
 ok   s2lean: a word after --dry
+ok   s2lean: an empty last word
+ok   s2lean: ... after --dry
+ok   s2lean: a stub that nobody can run
+ok   s2lean: a stub by a path that is not absolute
 ok   s2lean: a stub run that names no stub
 ok   s2rust: the usual folder, ~/work: let through
 ok   s2rust: a folder in this run's root
@@ -35,6 +39,10 @@ ok   s2rust: ... by its bare word
 ok   s2rust: an empty CLAUDE_BIN_STUB is no stub, and needs its receipt
 ok   s2rust: a last word that is not --dry
 ok   s2rust: a word after --dry
+ok   s2rust: an empty last word
+ok   s2rust: ... after --dry
+ok   s2rust: a stub that nobody can run
+ok   s2rust: a stub by a path that is not absolute
 ok   s2rust: a stub run that names no stub
 ok   s2lean: the shared project inside the fence
 ok   s2rust: the toolchain inside the fence
@@ -68,5 +76,9 @@ ok   s1: a stub run that names no stub
 ok   s1: a stub run that names the client
 ok   s1: a last word that is not --dry
 ok   s1: a word after --dry
-selftest_launch_fence: 70 arms, 0 failed
-rc=0 14s
+ok   s1: an empty last word
+ok   s1: ... after --dry
+ok   s1: a stub run that names the client by its bare word
+ok   s1: a stub that nobody can run
+ok   s1: a stub by a path that is not absolute
+selftest_launch_fence: 83 arms, 0 failed

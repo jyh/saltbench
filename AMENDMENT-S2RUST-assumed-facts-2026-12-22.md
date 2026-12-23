@@ -105,3 +105,9 @@ it authorises no run.
   that answers nothing, and asks the record what each arm gave.
 
 Evidence: `evidence/s2rust-controls-seven-lows-2026-12-22/`. A record made before this note is refused, for it names no table; none was made for a run.
+
+**Third note, 2026-12-22, bench: two gaps in the two launcher rules above, found by a reader and closed at all three launchers. It authorises no run.**
+- An EMPTY last word passed for none: `episode_s2rust.sh "$TASK" "$FLAG"` with `FLAG` not set started the episode. Now there is no further word at all, or it is `--dry`.
+- The stub was read in the folder that the launcher starts in and run from the `PATH`: with a file `claude` in that folder that says `CLAUDE_BIN_STUB`, `CLAUDE_BIN=claude` started
+  the real client past the checks. A stub is named by its absolute path now, and has to be a file that can be run.
+- The gate refuses a record with a date in the future whether or not a limit in hours is set; before, only with one.

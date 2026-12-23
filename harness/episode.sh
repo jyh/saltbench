@@ -13,16 +13,16 @@
 #    tool call is audited post hoc (meter.py) and an escape VOIDs. Any abnormal exit still lands (EXIT trap).
 set -u
 IID="${1:?instance_id}"; DRY="${2:-}"
-# --dry or nothing: another word there was no dry run and no refusal, and the real client started
-[ $# -le 2 ] && { [ -z "$DRY" ] || [ "$DRY" = "--dry" ]; } || { echo "REFUSE: after the instance comes --dry or nothing"; exit 4; }
+# --dry or nothing: another word there, or an empty one ("$FLAG" with FLAG not set), was no dry run and no refusal, and the real client started
+[ $# = 1 ] || { [ $# = 2 ] && [ "$DRY" = "--dry" ]; } || { echo "REFUSE: after the instance comes --dry or nothing"; exit 4; }
 read -r arm || true; [ -n "${arm:-}" ] || { echo "REFUSE: the arm must arrive on stdin"; exit 4; }
 case "$arm" in a[0-9]|a[0-9][0-9]|s[0-9]) ;; *) echo "REFUSE: bad arm id '$arm'"; exit 4 ;; esac
 BENCH="${BENCH:-$HOME/bench}"; H="${H:-$BENCH/harness}"; CFG="${CFG:-$HOME/.claude-bench}"; EPROOT="${EPROOT:-$HOME/work}"
 MODEL="${MODEL:-claude-sonnet-5}"; EFFORT="${EFFORT:-high}"; MAX_TURNS="${MAX_TURNS:-40}"
 WALL_S="${WALL_S:-5400}"; TOKEN_CEILING="${TOKEN_CEILING:-8000000}"; LANDINGS="${LANDINGS:-landings.log}"
 PROMPT_OVERRIDE="${PROMPT_OVERRIDE:-}"; REAL_HOME="$HOME"
-# a stub run skips the client's pinned version, so the stub says itself that it is one: CLAUDE_BIN_STUB=0, no CLAUDE_BIN, or CLAUDE_BIN=claude would start the real client past it
-[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "${CLAUDE_BIN_STUB}" = 1 ] && head -c 4000 "${CLAUDE_BIN:-}" 2>/dev/null | LC_ALL=C grep -q CLAUDE_BIN_STUB; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>, a file that says CLAUDE_BIN_STUB in its first lines"; exit 4; }
+# a stub run skips the client's pinned version, so the stub says itself that it is one: CLAUDE_BIN_STUB=0, no CLAUDE_BIN, or CLAUDE_BIN=claude would start the real client past it. By its absolute path: a bare name is read in this folder and run from the PATH
+[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "${CLAUDE_BIN_STUB}" = 1 ] && head -c 4000 "${CLAUDE_BIN:-}" 2>/dev/null | LC_ALL=C grep -q CLAUDE_BIN_STUB && [[ "$CLAUDE_BIN" = /* ]] && [ -x "$CLAUDE_BIN" ]; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub, by its absolute path>, a file that can be run and says CLAUDE_BIN_STUB in its first lines"; exit 4; }
 # a stub-driven run can never land where the driver reads (refuter RI3-F1): it is typed DRYEXEC(...) and logged apart
 [ -n "${CLAUDE_BIN_STUB:-}" ] && LANDINGS="dryexec.log"
 ep="ep-$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n')"
