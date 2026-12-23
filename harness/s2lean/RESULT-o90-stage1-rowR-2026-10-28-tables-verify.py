@@ -8,6 +8,7 @@ import collections, hashlib, json, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, 'o90-2026-10-23'), os.path.join(H, '../systems-v3')]
 from o90_rowr_score import score
 from result_blocks import Doc, keyed, main, table
+import reason_notes
 N, Q = 'RESULT-o90-stage1-rowR-2026-10-28', os.path.join(H, 'o90-2026-10-23/rowR-2026-10-28')
 
 
@@ -70,7 +71,9 @@ def check(path):
     L = only('POOL readings'); D.derived('## Spend', [L, only('A6.5 named reading')]); pool = [int(x) for x in re.findall(r'\d\d:\d\d (?:START|POOL) (\d+)%', L)]; drops = sum(max(0, a - b) for a, b in zip(pool, pool[1:])); D.phrase('The Gemini pool fell from %d %% to %d %% across the set. S, the sum of drops and an upper bound, is %d points. D, the net, is %d.' % (pool[0], pool[-1], drops, pool[0] - pool[-1])); D.phrase('`score.out` lists all %d pool readings' % len(pool))
     # the record
     R = '## The record'; D.derived(R, ['| `reads.tsv` | %d read rows (sha256/16 %s, as `score.out`\'s inputs line prints) |' % (n, hashlib.sha256(raw(Q, 'reads.tsv')).hexdigest()[:16]), '| `out/read-*.FAIL-*.json` | the failed-attempt records (%d), from which the scorer reads UNSCORED causes |' % len(FAILED)], ['| file | what it is |', '|---|---|']); D.quoted(R, 5, 'what each file is, in words', '84d3379ab519')
-    D.phrase('**The set is %d U2 reads short** of the %d drawn' % (len(left), m)); return D
+    D.phrase('**The set is %d U2 reads short** of the %d drawn' % (len(left), m))
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
+    return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '8566bef86d45', 'ff08eb8fa90d')
+main(check, os.path.join(H, '../..', N + '.md'), '8566bef86d45', 'ec200e2e525e')

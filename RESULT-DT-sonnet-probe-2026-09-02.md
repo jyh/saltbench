@@ -219,3 +219,12 @@ read from. `ep-34aa0535` wrote 8 helpers and reads 8, so one of its nine is not 
 a helper, `lemma_each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs_inductive`, whose body is empty, and the task's own lemma rests on it. The agent had moved the
 part that it had not proved into a helper. So a line with one error does not say that the task's own lemma is the one that is open, nor how much is left. Raised by the
 seat `gemini`, in a read for the paper, who took the eight for the helpers; the verifier says which. No class, verdict, token or gate moves.
+
+## ⚠️ ERRATUM 3 (2026-12-23, bench): what a proof that is not finished reports. APPENDED; everything above is unchanged.
+The file says that an incomplete proof "reports 0 until the moment it reports all of them", and ERRATUM 1 says that this is not what happened in the episodes that
+were cut. It is no rule of this referee at all. Of the 18 plain episodes that ran the referee, 12 were shown a line with an error. In 7 of these such a line had
+counted something as verified already, and in 5 every such line said 0. `ep-0951cdb5` was shown 0, 1, 2, 4, 5, 6, 7 and 8 verified, each with 1 error, before its 9
+verified, 0 errors. The count goes up with each lemma that verifies by itself. A count above zero is still no distance (ERRATUM 2).
+
+No class, verdict, token or gate moves. Raised by the seat `paper`. The table, with every line of results that each episode was shown, is in
+`evidence/amend16-first-run-2026-12-23/`; it holds the episodes of both tiers. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

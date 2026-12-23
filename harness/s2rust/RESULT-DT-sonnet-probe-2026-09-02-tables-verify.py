@@ -10,6 +10,7 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, 
 import dt_quote
 from episode_manifests import episodes
 from result_blocks import Doc, keyed, main, table
+import reason_notes
 N, ROOT = 'RESULT-DT-sonnet-probe-2026-09-02', os.path.join(H, '../..'); E = os.path.join(ROOT, 'evidence/dt-sonnet-probe-2026-12-22'); big = '{:,}'.format
 CLASSES = {'cache_read': 'cache_read_input_tokens', 'cache_creation': 'cache_creation_input_tokens', 'output': 'output_tokens', 'input': 'input_tokens'}
 
@@ -104,7 +105,9 @@ def check(path):
     assert all(num(q, 'verified') + num(q, 'errors') == num(q, 'helper_lemmas') + 1 for q in line_of) and set(own) < set(line_of); D.heading('what the %s of `%s` counted' % (R[e]['verified'], e))
     D.derived(Y, ["the task's own lemma " + add([mine]), "the helper with the inductive step %s its body has %s characters; the task's own lemma calls it" % (add([bad]), bad['body_chars']), 'the %d other helpers %s' % (len(good), add(good)), 'the whole file ' + add([whole]),
         'verified + errors = the helper lemmas + 1 in each of the %d episodes on the tasks named AC that have a line of the referee' % len(line_of)], "the verifier on that episode's file, each function by itself")
-    D.phrase('`%s` wrote %d helpers and reads %s, so' % (e, len(helpers), R[e]['verified'])); D.phrase('a helper, `%s`, whose body is empty' % bad['function']); return D
+    D.phrase('`%s` wrote %d helpers and reads %s, so' % (e, len(helpers), R[e]['verified'])); D.phrase('a helper, `%s`, whose body is empty' % bad['function'])
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
+    return D
 
 
-main(check, os.path.join(ROOT, N + '.md'), '670647102a52', '02aa4510a9ce')
+main(check, os.path.join(ROOT, N + '.md'), '670647102a52', 'ad0f65920ad5')

@@ -11,6 +11,7 @@ from statistics import median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '../systems-v3')]
 from episode_manifests import EVIDENCE, episodes, floor90, pick
 from result_blocks import Doc, main, spelt
+import reason_notes
 N, E = 'RESULT-amend13-AW-2026-09-02', os.path.join(EVIDENCE, 'amend13-AW-2026-09-02')
 
 
@@ -69,7 +70,8 @@ def check(path):
     D.phrase('made between %s and %s UTC on 2026-09-02, after stage B had ended at %s' % (*(datetime.fromtimestamp(x, timezone.utc).strftime('%H:%M') for x in (lo, hi)), at('S2 STAGE B DRIVER DONE').strftime('%X')))
     # the numbers that the headings have in words
     D.heading('**%s HELD, ONE FAILED**' % spelt(D.points('## §4 ') - 1).upper()); D.fails += ['not one failed'] * (D.points('## §4 ', r'\d+\. ⛔') != 1)
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '1b5165c49fd8', '374f9ad018e3')
+main(check, os.path.join(H, '../..', N + '.md'), '1b5165c49fd8', 'a5d8bb011079')

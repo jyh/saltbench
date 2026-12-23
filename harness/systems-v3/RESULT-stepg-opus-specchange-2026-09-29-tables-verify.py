@@ -5,6 +5,7 @@ usage, from any folder: python3 RESULT-stepg-opus-specchange-2026-09-29-tables-v
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, keyed, main, table
+import reason_notes
 N, E = 'RESULT-stepg-opus-specchange-2026-09-29', os.path.join(H, '../../evidence/')
 R, REACH = table(E + 'stepg-2026-09-29/cells.tsv'), table(E + 'stepg-2026-09-29/reach.tsv'); OLD = keyed(table(os.path.join(H, 'RESULT-p1-specchange-2026-09-10.tsv')), 'cell')
 LZW = re.findall(r'(\w{8}) plain (\d+/\d+)', open(os.path.join(H, 'RESULT-specchange-1-2026-09-10.md'), encoding='utf-8').read()); AGAIN = [r for r in table(E + 'rc3-census-2026-09-30/census.tsv') if r['cell'] == 'b22d1000']
@@ -43,7 +44,8 @@ def check(path):
     D.phrase('SPEND: %d cells, phase 2 only, $%.2f in all' % (len(R), sum(float(r['final_COST']) for r in R)))
     # the numbers that the headings have in words
     D.heading('THE %s CELLS' % word[len(R)]); D.heading('TWO VERDICTS', 'the published one and the re-score')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'd6081e4d3e65', 'a7cd5f5fc6fd')
+main(check, os.path.join(H, N + '.md'), 'd6081e4d3e65', 'a01f66911428')
