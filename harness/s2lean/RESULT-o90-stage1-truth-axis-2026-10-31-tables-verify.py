@@ -86,6 +86,8 @@ def check(path):
     (unit, two), = ((k, v) for k, v in tried.items() if not any(r['ok'] == 'yes' for r in v)); lone = [r for r in FLAG if r['reader'] in {x['session'] for x in two}]; assert all(r['verdict'] == 'UNSCORED' for r in lone); unread = sum(r['verdict'] == 'UNSCORED' for r in FLAG if r['mechanism'] == 'claude')
     D.phrase('One of read 2\'s %d chunks, `%s`, failed at both of its %d attempts and was never read. Its %d sentences are %d of the %d that read 2 left UNSCORED' % (read2, unit.split(':')[1], len(two), len(lone), len(lone), unread)); assert AE['a5', 'UNSCORED'] == 6 and len(lone) == len({SENT(r) for r in lone}) and all(verdict([r for r in FLAG if SENT(r) == s], False) == 'UNSCORED' for s in map(SENT, lone))
     D.heading("ADDENDA 3–10", 'the numbers of addenda'); D.heading('O90 stage 1,', 'the name of the stage'); D.heading("READ 1'S SET", 'the name of the read'); D.heading('one chunk of read 2 has no read', 'the name of the read')
+    # the numbers that the headings have in words
+    D.heading('WAS STARTED TWICE', 'the start that was stopped, o90-read1-stopped-2026-10-29, and the one that is scored')
     return D
 
 

@@ -244,3 +244,8 @@ the Statement's `throughput(flow, s) == set_capacity(cap, cut)`. That is a quote
 **Not read:** the other 29 plain cells and every salt-diet cell. The 29 are outside the reach by label or by count: 22 hold more Statement
 names than the threshold, and 7 are at or under it but labelled NO TRACE or WEAK TRACE, which the rule cannot move down (`tamfp101`,
 `tamfp2a201`, `tamfp301`, `tabfp301` NO TRACE; `tabfp101`, `tabfp201`, `tabap201` WEAK TRACE; corrected on the non-author read, bus offset 108,945,262).
+
+## NOTE 1 (2026-12-23, bench): the statement that this block gave says less of LinearScan than of the five others, and so does USED. APPENDED; everything above is unchanged.
+For LinearScan the contract beside `allocate` says where a value may lie, that the output has no entry or as many as the program has blocks, and their labels. That the output computes what the program computes stands in `s_op_ok`, by which `check_trace` judges a trace, and not beside the function. A body that returns an empty answer meets it.
+5 of the 6 salt-diet files of LinearScan keep the given contract of `allocate`. In them USED, and "0 errors" of Verus, say that the given contracts are kept. They do not say that the delivered function is proved to do what was asked: that is for the withheld suite, and its verdicts stand.
+The signatures are those of our own reference solution, which has the same gap for this problem, and none that our bodies show for the five others. The registration asked that the statement be the reference's, word for word, and it is. No figure above moves. Table and method: `evidence/contract-worth-2026-12-23/`.

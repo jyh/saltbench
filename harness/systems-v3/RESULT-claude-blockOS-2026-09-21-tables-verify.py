@@ -49,6 +49,8 @@ def check(path):
         "§2, the next line plain's median COST is $%.2f (printed $%.2f: the median of the %d plain cells without them)" % (mc['plain'], old['plain'], len(arm('plain', first))),
         '§5, the cells %d of %d fired and landed; retention %d cells, %d REFUSED, class and retained equal on all %d; %s on %d of %d' % (count('run_state', 'ENDED: LANDED'), n, len(P), refused, same, m, n, n)])
     D.phrase('What the sentences say holds with %.2fx:' % x(mc)); D.phrase('The census has had %.2fx since its ADDENDUM 18' % x(mc))
+    # the numbers that the headings have in words
+    D.heading('IN THE FIVE BLOCKS', 'the five of RUNBOOK-claude-lane-remaining-blocks-2026-09-21.md: SG, SS, SBS, SC and this one'); D.heading("the two sentences under §2's table", 'the first two lines of the erratum')
     return D
 
 

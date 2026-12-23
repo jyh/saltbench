@@ -5,7 +5,7 @@ the two sentences on the time of the scoring.
 usage, from any folder: python3 RESULTS-stage0-2026-08-29-tables-verify.py [RESULT.md] [--selftest]"""
 import json, math, os, re, statistics, subprocess, sys, tempfile, time
 H = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.join(H, '..'); sys.path.insert(0, os.path.join(H, 'systems-v3'))
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, keyed, main, spelt, table
 E = os.path.join(ROOT, 'evidence/stage0-2026-12-22'); big = '{:,}'.format; CUT = 0.80; ARMS = ('a0', 'a1'); NAME = {'a0': 'plain', 'a1': 'placebo'}; HAIKU = 920
 R, T, S = table(os.path.join(E, 'episodes.tsv')), keyed(table(os.path.join(E, 'tasks.tsv')), 'instance_id'), table(os.path.join(E, 'strings.tsv'))
 with open(os.path.join(ROOT, 'TASKLIST.json'), encoding='utf-8') as f:
@@ -101,7 +101,10 @@ def check(path):
     assert [s['in_final_patch'] for s in S if s['gold_added_lines'] == '1'] == ['0', '0', '1', '0'], 'both lines rewritten on the first task; the comment kept, and the call changed, on the second'
     D.phrase('Both arms hit it on `%s`, which neither resolved, and on `%s`, which both resolved. On `%s` only the plain arm hit it: the placebo arm said that it was done at call %d' % (short(FAILED[0]), short(other), short(stop), e['calls'])); D.phrase('So %d of %d is a lower bound' % (n, K))
     lows = [i for i in SAME if not B[i, 'a0']['high']]; assert len(lows) == 2 and len(SMALL) == 5 and max(titles) > min(titles) > HAIKU; D.phrase('`%s` (%.3f) as well as `%s`' % (short(lows[1]), sim(lows[1]), short(lows[0]))); D.phrase('and %d/%d is computed from five' % (sum(i in HIGH['a0'] for i in BIG['a0']), len(BIG['a0'])))
-    D.phrase('The %d manifests name one commit, `%s`' % (len(R), one('freeze_commit'))); D.phrase("the cap rule's %s, INDETERMINATE" % big(p90)); return D
+    D.phrase('The %d manifests name one commit, `%s`' % (len(R), one('freeze_commit'))); D.phrase("the cap rule's %s, INDETERMINATE" % big(p90))
+    # the numbers that the headings have in words
+    D.heading('%s sentences of the prose' % spelt(D.points('four sentences of the prose') - 1))
+    return D
 
 
 main(check, os.path.join(ROOT, 'RESULTS-stage0-2026-08-29.md'), '7b8bb3fe41eb', '91f65a2a5f69')

@@ -73,7 +73,7 @@ One interface for each problem, before and after its change request: no: Livenes
   two tables these are the last commit whose author is `customer`. An arm of the self-test holds it now.
 
 ## What it does not say
-- **A contract is counted, and what it is worth is not.** A clause that speaks of a length alone, or that is always true, counts. So every count of "every function" is an upper bound for what `harness/systems-v3/proof_reading.py` can say of the delivered code.
+- **A contract is counted, and what it is worth is not.** A clause that speaks of a length alone, or that is always true, counts. `evidence/contract-worth-2026-12-23` asks a part of it: in 60 of the 491 files a body that ignores what was asked meets one of them. So every count of "every function" is an upper bound for what `harness/systems-v3/proof_reading.py` can say of the delivered code.
   Eight of the 491 files claim of each delivered function nothing but the length of what it returns, one of them the labels too: `wawfs101`, `wawfs201` and `wawfs301`, each before and after its change request, `ncalsas01` of
   `cells-nca-linearscan-argon-salt-r1`, and `ncalsasa201`. The seat `evidence` found them in its read; the files are as it says.
 - **A file "with no contract" may have a proof of what it delivers.** A function that only hands its arguments to a checked one is silent, and Verus did check that one. In two of the 121 files every delivered function does so: `clbnvs02`

@@ -9,7 +9,7 @@ from datetime import datetime
 from statistics import median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '../systems-v3')]
 from episode_manifests import EVIDENCE, episodes, floor90, pick
-from result_blocks import Doc, main
+from result_blocks import Doc, main, spelt
 N, E = 'RESULT-amend11-stageC-2026-09-01', os.path.join(EVIDENCE, 'amend11-stageC-step1-2026-09-01')
 
 
@@ -62,6 +62,8 @@ def check(path):
     X = '## ⚠️ ERRATUM 1'; g = sorted(r['gov'] for r in B); near = {'%.2f' % (median(x) / median(y)) for x, y in ((GOV, g), (TOK, b))}; assert len(near) == 1 and median(b) == MED
     D.heading("`m_C` is %s on either meter" % near.pop()); D.derived(X, ['%s %s %s %.2f' % (m, big(int(median(x))), big(median(y)), median(x) / median(y)) for m, x, y in (('metered_sum_governing', GOV, g), ('metered_sum', TOK, b))], 'meter stage C median stage B median m_C')
     top = math.ceil(.9 * n); D.phrase('Its p90, %s, is the tenth of twelve; the instrument\'s own line (`morning_line_GATE_READ.txt`) takes the eleventh, %s.' % (big(floor90(GOV)), big(GOV[top - 1]))); assert GOV.index(floor90(GOV)) == 9 and top == 11 and 'p90=%d ' % GOV[10] in rd(E, 'morning_line_GATE_READ.txt')
+    # the numbers that the headings have in words
+    D.heading('THE %s THINGS IT IS NOT' % spelt(D.points('## §5 ', r'\*\*IT IS NOT ')).upper()); D.heading('the two medians of §3 are one meter read twice', 'the seventh and the sixth of twelve values of one meter, as the erratum says')
     return D
 
 
