@@ -83,5 +83,5 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 
 ## ⚠️ ERRATUM 1 (2026-12-23, bench): the cap does not make the ratio of the medians in §4 a lower bound. APPENDED; everything above is unchanged.
 §4 says that `clbofs02`, which ended at the cap, makes the true ratio "*at least* 1.89×". 1.89x is the ratio of the medians. The median of salt-diet is at place 8 of 15, and the one cell that the cap stopped is at place 15 in dollars and at place 10 in T. Whatever it would have cost more, the median stays: the cap is no reason to call 1.89x a lower bound, nor 2.41x, the ratio of the medians in T. As far as the cap goes, the ratio of the totals, 1.90x, is one.
-The meter also marks a cell in which a turn was interrupted: the client writes no usage for such a turn, so the cell cost more than the meter has, and how much more is not measured. In block O no cell at or below a median of this block has that mark.
+The meter also marks a cell in which a turn was interrupted: the client stops writing the usage of such a turn where the interrupt lands, so the cell cost more than the meter has, and how much more is not measured. In block O no cell at or below a median of this block has that mark.
 No count, cost or ratio moves. Found by the seat `paper`.

@@ -116,7 +116,7 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 
 ## ⚠️ ERRATUM 1 (2026-12-23, bench): the cap does not make the ratio of the medians in §4 a lower bound. APPENDED; everything above is unchanged.
 §4 says that all three of its ratios are lower bounds, for the five cells that the cap stopped. As far as the cap goes, that is right for the two ratios of totals and not for the median. The median of salt-diet is at place 8 of 15, and the 5 cells that the cap stopped are at places 11, 12, 13, 14 and 15 in dollars and in T. Whatever they would have cost more, the median stays: the cap is no reason to call 8.29x a lower bound, nor 14.66x, the ratio of the medians in T.
-It is not exact either. The meter also marks a cell in which a turn was interrupted: the client writes no usage for such a turn, so the cell cost more than the meter has, and how much more is not measured. Such cells stand at or below a median here.
+It is not exact either. The meter also marks a cell in which a turn was interrupted: the client stops writing the usage of such a turn where the interrupt lands, so the cell cost more than the meter has, and how much more is not measured. Such cells stand at or below a median here.
 In dollars: `clbglp03` (plain, place 1 of 14, x1.899) and `clbgls01` (salt-diet, place 5 of 15, x2.501).
 In T: `clbglp03` (plain, place 1 of 14, x1.867), `clbgls01` (salt-diet, place 5 of 15, x2.662) and `clbgzs01` (salt-diet, place 7 of 15, x1.011). (After the x: how many times the meter's own figure for the cell the median is. The mark matters only if the cell cost that much.)
 One of them is plain, so the true ratio of the medians can be higher or lower than the printed one.

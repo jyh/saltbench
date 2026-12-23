@@ -569,12 +569,12 @@ PIN = {
     V + 'RESULT-stepg-opus-specchange-2026-09-29.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'e069ce0c3a87'),
     V + 'CENSUS-full-matrix-2026-09-14.md#2': ('## ADDENDUM 58, NOTE 1 (2026-12-23, bench)', '3cf6675d8346'),
     V + 'DIFF-O57-remeter-2026-10-13.md': ('## NOTE (2026-12-23, bench)', '56c09dee5eb1'),
-    V + 'RESULT-claude-blockO-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'a40780b2ead7'),
-    V + 'RESULT-claude-blockSG-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'e377ad3d3508'),
-    V + 'RESULT-claude-blockSS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '6a4f879cc5a9'),
-    V + 'RESULT-claude-blockSBS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '1b32731c4c37'),
-    V + 'RESULT-claude-blockOS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'bff03898823b'),
-    V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'bfab11a7ac18'),
+    V + 'RESULT-claude-blockO-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '62803a915ca4'),
+    V + 'RESULT-claude-blockSG-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '8a5810704f80'),
+    V + 'RESULT-claude-blockSS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'a772eee42054'),
+    V + 'RESULT-claude-blockSBS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '851dcbdb82a3'),
+    V + 'RESULT-claude-blockOS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '118c75230606'),
+    V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'd4dd4981824c'),
 }
 
 
