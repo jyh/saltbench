@@ -958,3 +958,15 @@ signs are **9** `−` and 2 `+` without the three web-served cells, and the same
 record print 8, 2 and 5. Flash × Paxos × greenfield, `=` of record, becomes `−`: the web-served cell was one of salt-diet's two passes, so 1 of 2
 stands against plain's 2 of 3. Flash × FreeList × greenfield stays `−`: 0 of 2 against 1 of 3. Both signs of the Paxos row turn on that one cell. No test, and
 nothing here says whether the method makes code more or less correct. Source: `evidence/o3-level5-percell-2026-12-22/`.
+
+## NOTE 2 (2026-12-23, bench): three CENSORED cells did not halt at a registered budget — appended; the tables stand as registered, and no class is changed here
+§P2 of the registration calls a cell CENSORED when it halted at a registered budget, and §P2 and its ADDENDUM 3 (a) read `TURN-TIMEOUT` as one, the deadline of a turn. For three of the cells no deadline was the reason.
+What ended them was a refused token, and the refusal came from the fence of the cells (`RESULT-stage3-2026-09-12.md`, ERRATUM 1; `evidence/token-refusals-2026-12-23/`): `s3ft03`, `s3ps02`, `s3ps03` ended within 23 s of the first refusal, 3,574 s after their start. `s3ft02`, the fourth, stays what it is: its last turn ended at the limit.
+
+What the three are instead, the registration does not settle. Both readings are given, because they differ:
+1. **UNSCORABLE**, "an end state the record says was not scored": the record of these classes has no verdict of the suite for them. Then FreeList salt-diet with the statement would read 1 / 1 (+1 censored, +1 unscorable) and not 1 / 1 (+2 censored);
+   Paxos salt-diet would read 0 / 1 (+2 unscorable) and not 0 / 1 (+2 censored); and the file would count 7 cells as CENSORED and not 10, and 7 as UNSCORABLE and not 4. Neither class enters k or n, and §P4's interval takes the two together, so no rate and no sign would move.
+2. **By the score that another file prints**, `RESULT-stage3-cells-2026-09-12.tsv`: `s3ft03` 3/7, `s3ps02` 17/17, `s3ps03` 17/17. ADDENDUM 3 (a) keeps such a score out for a cell whose end is a registered halt, and has no word for one that ended otherwise. With the scores the two rows would be
+   FreeList 1 / 2 (+1 censored) against 3 / 3 for plain, a `−` in the place of its `?`, and Paxos 2 / 3 against 1 / 3 for plain, a `+` in the place of its `?`.
+
+The rule was fixed before any table was read, and the reason of the three ends was found after it, so the tables are not cut again. The two signs of reading 2 go opposite ways. The question was raised by the seat `paper`.

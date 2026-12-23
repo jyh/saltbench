@@ -179,6 +179,33 @@ def say_level4():
     return ['%s ended within %d s of the first refusal, %s s after their start' % (', '.join('`%s`' % c for c in sorted(far)), max(int(hit[c]['last_s']) - int(hit[c]['first_s']) for c in far), big(min(int(hit[c]['first_s']) for c in far)))]
 
 
+def say_fault():
+    """the three cells that a refused token ended, and what the tables of tokens and of cost have for them"""
+    said, = say_level4(); cells = re.findall(r'`(s3\w+)`', said); assert len(cells) == 3; F = text('harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md').split('\n## ⚖️ ADDENDUM')[0]
+    rows = [l for l in F.split('\n') if l.startswith('| ') and any('| %s |' % c in l for c in cells)]; assert len(rows) == 3 and all('| DEADLINE |' in l and l.count('≥') == 2 for l in rows)
+    return [said]
+
+
+def say_unscored():
+    whole = text('harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md').split('\n## ⚖️ ADDENDUM')[0]; hit = set(re.findall(r'`(s3\w+)`', say_fault()[0])); cond, n = collections.defaultdict(collections.Counter), collections.Counter()
+    for l in whole[whole.index('## Per-cell verdicts'):].split('\n'):
+        x = [c.strip() for c in l.split('|')[1:-1]]
+        if len(x) > 6 and x[6] in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE'): n[x[6]] += 1; cond[tuple(x[:5])]['UNSCORABLE' if x[5] in hit else x[6]] += 1; cond[tuple(x[:5])]['moved'] += x[5] in hit
+    told = re.search(r'CENSORED (\d+) · UNSCORABLE (\d+)', whole); assert told and (n['CENSORED'], n['UNSCORABLE']) == tuple(map(int, told.groups())); out = []
+    for (m, p, field, arm, extra), k in sorted(cond.items(), key=lambda kv: kv[0][1]):
+        if k['moved']: out.append('%s %s%s would read %d / %d (%s) and not %d / %d (+%d censored)' % (p, arm, '' if extra == 'none' else ' with the ' + extra, k['PASS'], k['PASS'] + k['FAIL'],
+            ', '.join('+%d %s' % (k[w], w.lower()) for w in ('CENSORED', 'UNSCORABLE') if k[w]), k['PASS'], k['PASS'] + k['FAIL'], k['CENSORED'] + k['UNSCORABLE']))
+    assert len(out) == 2; S = {r['cell']: (int(r['tests']), int(r['N'])) for r in table('harness/systems-v3/RESULT-stage3-cells-2026-09-12.tsv') if r['cell'] in hit}; assert set(S) == hit
+    other = []; sign = lambda k, open_, plain: '+' if k > plain else '−' if k + open_ < plain else '=' if not open_ else '?'      # §P4, of three cells an arm, none of plain's open
+    for (m, p, field, arm, extra), k in sorted(cond.items(), key=lambda kv: kv[0][1]):
+        if not k['moved']: continue
+        mine = [S[c] for c in sorted(hit) if ('ps' in c) == (p == 'Paxos')]; won = sum(a == b for a, b in mine); q = cond[m, p, field, 'plain', extra]; assert len(mine) == k['moved'] and sum(q[w] for w in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE')) == sum(k[w] for w in ('PASS', 'FAIL', 'CENSORED', 'UNSCORABLE')) == 3 and q['PASS'] + q['FAIL'] == 3
+        had = sign(k['PASS'], k['CENSORED'] + k['UNSCORABLE'], q['PASS']); has = sign(k['PASS'] + won, k['CENSORED'], q['PASS']); assert had == '?' and has in '+−'
+        other.append('%s %d / %d%s against %d / 3 for plain, a `%s` in the place of its `?`' % (p, k['PASS'] + won, k['PASS'] + k['FAIL'] + len(mine), ' (+%d censored)' % k['CENSORED'] if k['CENSORED'] else '', q['PASS'], has))
+    out += [', '.join('`%s` %d/%d' % (c, *S[c]) for c in sorted(hit))] + other
+    return say_fault() + out + ['the file would count %d cells as CENSORED and not %d, and %d as UNSCORABLE and not %d' % (n['CENSORED'] - len(hit), n['CENSORED'], n['UNSCORABLE'] + len(hit), n['UNSCORABLE'])]
+
+
 def say_census():
     D = table(CLAUDE + 'blockSBS-retention-decomp.tsv'); B = {r['cell']: r['arm'] for r in table(CLAUDE + 'blockSBS-cells.tsv')}; k = {a: [r for r in D if B[r['cell']] == a] for a in ARMS}
     kept, seed = ({a: sum(int(r[c]) for r in k[a]) for a in ARMS} for c in ('kept', 'seed_lines')); assert seed['plain'] == seed['salt-diet']; m = {a: statistics.median(float(r['surv']) for r in k[a]) for a in ARMS}
@@ -235,6 +262,7 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'RESULT-matrix-opus-1-2026-09-08.md': say_matrix, V + 'RESULT-n3-topup-2026-09-09.md': say_n3, V + 'RESULT-cost-tables-v3-2026-09-29.md': say_cost, V + 'RESULT-p1-greenfield-2026-09-13.md': say_p1,
        V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5, V + 'RESULT-gemini-level6-2026-09-17.md': say_level6,
        V + 'RESULT-gemini-level8-chainD-2026-09-24.md': say_chain_d, V + 'RESULT-gemini-level8-chainF-2026-09-24.md': say_chain_f,
+       V + 'RESULT-correctness-tables-v3-2026-10-01.md': say_unscored, V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': say_fault,
        V + 'CENSUS-full-matrix-2026-09-14.md': say_census, V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': say_level4, V + 'AMENDMENT-gemini-level6-2026-09-16.md': say_walls, V + 'AMENDMENT-gemini-level8-2026-09-16.md': say_walls,
        'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
@@ -251,6 +279,8 @@ PIN = {
     V + 'RESULT-gemini-level6-2026-09-17.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '0f21164d0af8'),
     V + 'RESULT-gemini-level8-chainD-2026-09-24.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7b8a1d75d120'),
     V + 'RESULT-gemini-level8-chainF-2026-09-24.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f16b28a9cca5'),
+    V + 'RESULT-correctness-tables-v3-2026-10-01.md': ('## NOTE 2 (2026-12-23, bench)', '75bac54180fd'),
+    V + 'REGISTRATION-descriptive-tables-v2-2026-09-27.md': ('## NOTE (2026-12-23, bench)', '2b27b67656b0'),
     V + 'CENSUS-full-matrix-2026-09-14.md': ('# ⚖️ ADDENDUM 58', '361010422759'),
     V + 'AMENDMENT-gemini-brownfield-level4-2026-09-13.md': ('## NOTE (2026-12-23, bench)', '16ae0da7461f'),
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
