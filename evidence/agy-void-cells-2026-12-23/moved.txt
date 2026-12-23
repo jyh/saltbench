@@ -1,0 +1,191 @@
+##### descriptive-v2 without l6vgfs02, from the state: as printed
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  GONE | none | - | every cell of record is in its condition |
+
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.8-flash-high | LZW | 4,244,069 | ≥ 23,941,795 | 5,147,496 | 18,215,862 |
+  NEW  | gemini-3.8-flash-high | LZW | 4,244,069 | 29,747,896 | 5,147,496 | 18,215,862 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | 3.97 |
+  NEW  | gemini-3.8-flash-high | LZW | 7.01 | 3.54 | 3.97 |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.72 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.72 | 0 |
+
+## Per-condition medians of OUTPUT tokens (same rule; not in the tables)
+  OLD  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 3 | unmeasured | - |
+  NEW  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 2 | unmeasured | - |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs02 | 172,717 | - | DEADLINE | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 field 5 |
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  ADDED | gemini-3.8-flash-high / LZW / greenfield / salt-diet / none | l6vgfs02 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138 fields T=4 output=6; DEADLINE: harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 done_reason TURN-TIMEOUT (also VOID, arm never delivered, harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138); cond: l6vgfs02 VOID (arm never delivered; DONE on 2 of 3; T present but out of cost pool) |
+
+#RECUT descriptive-v2: key width 0; old 854 rows, new 853; moved 4, gone 2, added 1
+##### descriptive-v2 without l6vgfs02, from the state: ADDENDUM 52 and 59
+
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.8-flash-high | LZW | 4,244,069 | ≥ 12,057,256 | 5,147,496 | 18,215,862 |
+  NEW  | gemini-3.8-flash-high | LZW | 4,244,069 | 23,941,795 | 5,147,496 | 18,215,862 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 2.84 | 3.54 | 3.97 |
+  NEW  | gemini-3.8-flash-high | LZW | 5.64 | 3.54 | 3.97 |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.8-flash-high | bare | 3 of 3 | none | 2.84 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.03 | 0 |
+
+## Per-condition medians of OUTPUT tokens (same rule; not in the tables)
+  OLD  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 2 | unmeasured | - |
+  NEW  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 1 | unmeasured | - |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs02 | 172,717 | - | DEADLINE | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 field 5 |
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  ADDED | gemini-3.8-flash-high / LZW / greenfield / salt-diet / none | l6vgfs02 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138 fields T=4 output=6; DEADLINE: harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 done_reason TURN-TIMEOUT (also VOID, arm never delivered, harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138); cond: l6vgfs02 VOID (arm never delivered; DONE on 2 of 3; T present but out of cost pool) |
+
+#RECUT descriptive-v2: key width 0; old 853 rows, new 853; moved 4, gone 1, added 1
+##### descriptive-v2-O57 without l6vgfs02, from the state: as printed
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  GONE | none | - | every cell of record is in its condition |
+
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.8-flash-high | LZW | 4,244,069 | ≥ 23,941,795 | 5,147,496 | 18,215,862 |
+  NEW  | gemini-3.8-flash-high | LZW | 4,244,069 | 31,710,158 | 5,147,496 | 18,215,862 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | bounds only (3.97) |
+  NEW  | gemini-3.8-flash-high | LZW | 7.47 | 3.54 | bounds only (3.97) |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.72 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.72 | 0 |
+
+## Per-condition medians of OUTPUT tokens (same rule; not in the tables)
+  OLD  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 3 | unmeasured | - |
+  NEW  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 2 | unmeasured | - |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs02 | 172,717 | - | DEADLINE | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 field 5 + O57 sub-agent T 0 |
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  ADDED | gemini-3.8-flash-high / LZW / greenfield / salt-diet / none | l6vgfs02 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138 fields T=4 output=6; DEADLINE: harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 done_reason TURN-TIMEOUT (also VOID, arm never delivered, harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138); cond: l6vgfs02 VOID (arm never delivered; DONE on 2 of 3; T present but out of cost pool) |
+
+#RECUT descriptive-v2-O57: key width 0; old 854 rows, new 853; moved 4, gone 2, added 1
+##### descriptive-v2-O57 without l6vgfs02, from the state: ADDENDUM 52 and 59
+
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.8-flash-high | LZW | 4,244,069 | ≥ 12,057,256 | 5,147,496 | 18,215,862 |
+  NEW  | gemini-3.8-flash-high | LZW | 4,244,069 | 23,941,795 | 5,147,496 | 18,215,862 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 2.84 | 3.54 | bounds only (3.97) |
+  NEW  | gemini-3.8-flash-high | LZW | 5.64 | 3.54 | bounds only (3.97) |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.8-flash-high | bare | 3 of 3 | none | 2.84 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.03 | 0 |
+
+## Per-condition medians of OUTPUT tokens (same rule; not in the tables)
+  OLD  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 2 | unmeasured | - |
+  NEW  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 1 | unmeasured | - |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs02 | 172,717 | - | DEADLINE | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 field 5 + O57 sub-agent T 0 |
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  ADDED | gemini-3.8-flash-high / LZW / greenfield / salt-diet / none | l6vgfs02 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138 fields T=4 output=6; DEADLINE: harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:134 done_reason TURN-TIMEOUT (also VOID, arm never delivered, harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:138); cond: l6vgfs02 VOID (arm never delivered; DONE on 2 of 3; T present but out of cost pool) |
+
+#RECUT descriptive-v2-O57: key width 0; old 853 rows, new 853; moved 4, gone 1, added 1
+##### cost-v3 without l6vgfs02, from the state: as printed
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  GONE | gemini-3.8-flash-high | LZW | $0.89 | ≥ $3.81 | $1.12 | $3.08 |
+
+## $4 · salt-diet ÷ plain, greenfield, modelled list-price dollars (v2 §D4's rule)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 4.28 | 2.75 | 2.98 |
+  NEW  | gemini-3.8-flash-high | LZW | 5.22 | 2.75 | 2.98 |
+
+### $4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.96 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.96 | 0 |
+
+## W1 · greenfield — median wall seconds per condition
+  GONE | gemini-3.8-flash-high | LZW | 308 s | 1,156 s | 339 s | 739 s |
+
+## W4 · salt-diet ÷ plain, greenfield, wall seconds (v2 §D4's rule)
+  OLD  | gemini-3.8-flash-high | LZW | 3.75 | 2.18 | 2.61 |
+  NEW  | gemini-3.8-flash-high | LZW | 3.22 | 2.18 | 2.61 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs02 | ≥ 0.1097 | ≥ 21723.8 | DEADLINE | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  ADDED | gemini-3.8-flash-high | LZW | $0.89 | $4.64 | $1.12 | $3.08 |
+
+## W1 · greenfield — median wall seconds per condition
+  ADDED | gemini-3.8-flash-high | LZW | 308 s | 995 s | 339 s | 739 s |
+
+#RECUT cost-v3: key width 0; old 905 rows, new 904; moved 3, gone 3, added 2
+##### cost-v3 without l6vgfs02, from the state: ADDENDUM 52 and 59
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  GONE | gemini-3.8-flash-high | LZW | $0.89 | ≥ $1.96 | $1.12 | $3.08 |
+
+## $4 · salt-diet ÷ plain, greenfield, modelled list-price dollars (v2 §D4's rule)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 2.20 | 2.75 | 2.98 |
+  NEW  | gemini-3.8-flash-high | LZW | 4.28 | 2.75 | 2.98 |
+
+### $4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.42 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.61 | 0 |
+
+## W1 · greenfield — median wall seconds per condition
+  GONE | gemini-3.8-flash-high | LZW | 308 s | ≥ 11,279 s | 339 s | 739 s |
+
+## W4 · salt-diet ÷ plain, greenfield, wall seconds (v2 §D4's rule)
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 36.56 | 2.18 | 2.61 |
+  NEW  | gemini-3.8-flash-high | LZW | 2.70 | 2.18 | 2.61 |
+
+### W4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.19 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.19 | 0 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs02 | ≥ 0.1097 | ≥ 21723.8 | DEADLINE | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  ADDED | gemini-3.8-flash-high | LZW | $0.89 | $3.81 | $1.12 | $3.08 |
+
+## W1 · greenfield — median wall seconds per condition
+  ADDED | gemini-3.8-flash-high | LZW | 308 s | 834 s | 339 s | 739 s |
+
+#RECUT cost-v3: key width 0; old 892 rows, new 891; moved 4, gone 3, added 2
+##### correctness-v3 with the verdict of l7cpbs03, from the state: as printed
+
+## P2 · brownfield — full passes k / n per condition
+  GONE | gemini-3.1-pro-high | Crc32 | 3 / 3 | 2 / 2 (+1 unscorable) | 3 / 3 | 3 / 3 |
+
+### Brownfield signs, by the same rule (in the file, not in P4)
+  GONE | gemini-3.1-pro-high | Crc32 | ? | = |
+
+## Per-cell verdicts and their sources (every table entry derives from these rows)
+  GONE | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | UNSCORABLE | NOT-SCORED | - | NO-FIRST-RESULT | harness/systems-v3/RESULT-gemini-level7-2026-09-19.md:312 |
+
+## P2 · brownfield — full passes k / n per condition
+  ADDED | gemini-3.1-pro-high | Crc32 | 3 / 3 | 3 / 3 | 3 / 3 | 3 / 3 |
+
+### Brownfield signs, by the same rule (in the file, not in P4)
+  ADDED | gemini-3.1-pro-high | Crc32 | = | = |
+
+## Per-cell verdicts and their sources (every table entry derives from these rows)
+  ADDED | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | PASS | PASS | 6/6 | LANDED | evidence/agy-void-cells-2026-12-23/score.tsv [cell=l7cpbs03] |
+
+#RECUT correctness-v3: key width 0; old 770 rows, new 770; moved 0, gone 3, added 3

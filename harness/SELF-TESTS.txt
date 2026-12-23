@@ -4,6 +4,7 @@ evidence/agy-meter-tail-2026-12-23/recut.py
 evidence/agy-subagent-models-2026-12-23/seam.py
 evidence/agy-subagent-models-later-2026-12-23/later.py
 evidence/agy-three-cells-priced-2026-12-23/price.py
+evidence/agy-void-cells-2026-12-23/void_cells.py
 harness/RESULTS-stage0-2026-08-29-tables-verify.py
 harness/s2lean/RESULT-amend11-stageC-2026-09-01-tables-verify.py
 harness/s2lean/RESULT-amend13-AW-2026-09-02-tables-verify.py
