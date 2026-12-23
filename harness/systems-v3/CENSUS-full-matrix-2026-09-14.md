@@ -2732,3 +2732,13 @@ transcripts did not look at.
 The limit itself, every figure of the results and every other line of this census stand. `evidence/o37-exitcode-holds-2026-12-23/holds.py` derives the
 counts from `populations.tsv`, which says for every RESULT file whose cells it rests on, and refuses a file that is not there, a count that is not so,
 and the addendum in a file that owes none.
+
+## ADDENDUM 61, NOTE 1 (2026-12-23, bench) — appended; no count of this census and no figure moves
+ADDENDUM 61 left open whether a sub-agent of `clbbzp01` ran without being counted. None did. The meter sets the mark `VOID(UNMETERED-EXECUTOR)` when a
+cell called a sub-agent more often than there are files of sub-agents, and two of the 245 Claude cells of the cost table have it: `clbbzp01` (2 calls,
+1 file) and `clbbfs01` (6 calls, 5 files). In both, the call too many is one that the client refused because its `description` was missing: nothing
+started, so no price is missing. The opposite case, a sub-agent without a transcript that another file hides from the meter, is in none of the 245
+cells: their main sessions made 645 calls, 643 have a transcript of their own, 2 were refused, and no transcript is left over. No sub-agent called
+another one. So the figure of `clbbzp01`, the median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. The cost tables print it as
+exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them changes. Found
+afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
