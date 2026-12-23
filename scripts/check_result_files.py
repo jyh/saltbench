@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Every published RESULT stands in harness/RESULT-CHECKERS.tsv with the command that compares it with its tables, or with NONE.
+
+  check_result_files.py              run every command, side by side, from the repository's root: each has to return 0
+  check_result_files.py --local      the commands marked LOCAL too: they also read receipts of the runs that are not in this repository
+  check_result_files.py --list       the files that have NONE
+  check_result_files.py --self-test  a file that is not on the list, a row without its file, a double row, an empty command and a red
+                                     checker are each refused, and the list as it stands is accepted
+
+A RESULT is a tracked file RESULT*.md. A new one is refused until somebody writes its row, so a result without a checker is a decision that a
+reader of the change can see. NONE says that no command compares the file with its tables; it does not say that a figure in it is wrong.
+LOCAL says that nobody can repeat the comparison from a clone alone.
+WHAT GREEN MEANS is each checker's own business: many look for some of the figures only (the *-tables-verify.py files say which they leave out)."""
+import csv, os, subprocess, sys
+from concurrent.futures import ThreadPoolExecutor
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LIST = os.path.join(ROOT, 'harness', 'RESULT-CHECKERS.tsv')
+LIMIT = 120                            # seconds for one command; the slowest took 6 on the day this was written
+
+
+def tracked():
+    out = subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout.split('\0')
+    return [f for f in out if os.path.basename(f).startswith('RESULT') and f.endswith('.md')]
+
+
+def rows():
+    with open(LIST, encoding='utf-8') as f:
+        return [(r['result'], (r['command'] or '').strip()) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')]
+
+
+def wrong_list(files, table):
+    names = [n for n, _ in table]
+    return (['not on the list: %s' % f for f in files if f not in names] + ['on the list, and not in the repository: %s' % n for n in names if n not in files]
+            + ['on the list twice: %s with %r' % r for r in sorted(set(table)) if table.count(r) > 1] + ['no command and no NONE: %s' % n for n, c in table if not c]
+            + ['NONE beside a command: %s' % n for n, c in table if c == 'NONE' and names.count(n) > 1])
+
+
+def run(row):
+    name, command = row
+    try:
+        r = subprocess.run(['bash', '-c', 'set -o pipefail; ' + command], cwd=ROOT, capture_output=True, text=True, timeout=LIMIT, env=dict(os.environ, PYTHONDONTWRITEBYTECODE='1'))
+        return row, r.returncode, (r.stdout + r.stderr).strip().split('\n')
+    except subprocess.TimeoutExpired:
+        return row, 'no end in %d s' % LIMIT, ['']
+
+
+def judge(files, table, say=print, local=False):
+    bad = wrong_list(files, table)
+    kept = sorted({n for n, c in table if c.startswith('LOCAL ')})
+    with ThreadPoolExecutor(min(8, os.cpu_count() or 2)) as ex:
+        done = list(ex.map(run, sorted({(n, c.removeprefix('LOCAL ')) for n, c in table if c and c != 'NONE' and (local or not c.startswith('LOCAL '))})))
+    for (name, command), rc, out in done:
+        if rc != 0:
+            bad.append('RED, rc %s: %s\n     %s\n     %s' % (rc, name, command, '\n     '.join(l[:300] for l in out[-8:])))
+    none = [n for n, c in table if c == 'NONE']
+    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command%s' % (len(files), len({n for (n, _), _, _ in done}), len(done), len(none), len(kept), '' if local or not kept else ', not run:'))
+    for n in kept if not local else []:
+        say('     ' + n)
+    for b in bad:
+        say('FAIL ' + b)
+    return not bad
+
+
+def self_test():
+    files, table = tracked(), rows()
+    quiet = lambda *_: None
+    some = next(r for r in table if r[1] not in ('', 'NONE'))
+    small = [some[0]]
+    arms = [('the list as it stands', not wrong_list(files, table), True), ('one command of it, run', judge(small, [some], quiet), True),
+            ('a file that is not on the list', bool(wrong_list(files + ['harness/RESULT-new.md'], table)), True), ('a row without its file', bool(wrong_list(files, table + [('harness/RESULT-gone.md', 'NONE')])), True),
+            ('a row written twice', bool(wrong_list(files, table + [table[0]])), True), ('no command and no NONE', bool(wrong_list(small, [(some[0], '')])), True),
+            ('NONE beside a command', bool(wrong_list(small, [some, (some[0], 'NONE')])), True), ('a LOCAL command, not run', judge(small, [(some[0], 'LOCAL false')], quiet), True), ('a LOCAL command, run', judge(small, [(some[0], 'LOCAL false')], quiet, True), False),
+            ('a red checker', judge(small, [(some[0], 'python3 -c "raise SystemExit(1)"')], quiet), False),
+            ('a checker that is not there', judge(small, [(some[0], 'python3 harness/no-such-verify.py')], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], 'false | cat')], quiet), False)]
+    bad = [n for n, got, want in arms if got != want]
+    print('self-test: %d arms, not as they should be: %s' % (len(arms), bad or 'none'))
+    return not bad
+
+
+if __name__ == '__main__':
+    if '--self-test' in sys.argv:
+        sys.exit(0 if self_test() else 1)
+    if '--list' in sys.argv:
+        print('\n'.join(n for n, c in rows() if c == 'NONE'))
+        sys.exit(0)
+    sys.exit(0 if judge(tracked(), rows(), local='--local' in sys.argv) else 1)
