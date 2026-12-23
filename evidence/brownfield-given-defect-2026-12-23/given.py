@@ -184,7 +184,23 @@ def self_test():
     if home(given, right) != ['free']: bad.append(('the home of the defect', home(given, right)))
     if home(given, given): bad.append(('no defect, and a home', home(given, given)))
     if home(given, right.replace('fn other() { 1 }', '')) != ['free', 'other']: bad.append(('a function that the reference has not', home(given, right.replace('fn other() { 1 }', ''))))
-    print('self-test: %d arms, not as they should be: %s' % (len(arms) + 3, bad or 'none')); return not bad
+    more = population_arms(); bad += [x for x in more if x[1] != x[2]]
+    print('self-test: %d arms, not as they should be: %s' % (len(arms) + 3 + len(more), bad or 'none')); return not bad
+
+
+def population_arms():
+    """(what, what population() says, what it should say) for the list of cells as it stands and with one fault in a table"""
+    real = globals()['rows']; M, L4 = 'harness/systems-v3/CELLMAP-correctness-tables-v3-2026-10-01.tsv', 'evidence/level4-cells-2026-12-23/cells.tsv'; out = []; key = lambda r: (r['model'], r['problem'], r['arm'], r['extras'])
+    B, F = real(M), real(L4); mine = [r for r in B if r['field'] == 'brownfield' and r['status'] == 'DONE']; one = next(r for r in mine if r['cell'] != 'COUNT'); both = next(r for r in mine if r['cell'] == 'COUNT'); named = {r['cell'] for r in mine}; four = next(r for r in F if r['cell'] in named)
+    three = 'a condition of record without its three cells'
+    for what, table, want in (('as it stands', {}, 'accepted'), ('a cell of record gone', {M: [r for r in B if r is not one]}, three), ('a condition with its COUNT row alone', {M: [r for r in B if r not in mine or r['cell'] == 'COUNT' or key(r) != key(both)]}, three),
+                              ('a fourth cell', {M: B + [dict(one, cell='x')]}, three), ('a cell twice', {M: B + [one]}, one['cell']), ('level 4 has a cell in another arm', {L4: [dict(r, arm='x') if r is four else r for r in F]}, four['cell'])):
+        globals()['rows'] = lambda p, table=table: table[p] if p in table else real(p)
+        try: population(); got = 'accepted'
+        except AssertionError as e: got = e.args[0][0] if isinstance(e.args[0], tuple) else e.args[0]
+        finally: globals()['rows'] = real
+        out.append((what, got, want))
+    return out
 
 
 if __name__ == '__main__':
