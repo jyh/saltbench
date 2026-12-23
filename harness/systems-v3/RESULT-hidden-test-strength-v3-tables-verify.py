@@ -1,15 +1,17 @@
-"""Both tables of RESULT-hidden-test-strength-v3.md and its ERRATUM, line for line, and the figures of its prose that name a mutant or a count, from evidence/hidden-test-strength-2026-12-23/readings.tsv.
+"""Both tables of RESULT-hidden-test-strength-v3.md, its ERRATUM and its ADDENDUM, line for line, and the figures of its prose that name a mutant or a count, from evidence/hidden-test-strength-2026-12-23/: readings.tsv is
+the packet of 2026-09-04, readings-later-suites.tsv and one-test-kills.tsv the suites that came after it. The greenfield counts of the later ones are compared with evidence/arm-coverage-2026-12-23/matrix.tsv, a second instrument.
 The counts of the greenfield mutants are compared with ADDENDUM 3 of AMENDMENT-brownfield-2026-09-13.md too; that was cut from the same readings, so it is a second copy and no second measurement.
 Compared with nothing: that a mutant is a real fault, and the instrument itself, which runs withheld tests and is in no public tree. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-hidden-test-strength-v3-tables-verify.py [RESULT.md] [--selftest]"""
-import os, re, sys
+import collections, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main, table
-N = 'RESULT-hidden-test-strength-v3'; ROWS = table(os.path.join(H, '../../evidence/hidden-test-strength-2026-12-23/readings.tsv')); TASKS = ('Crc32', 'LRU', 'LZW', 'FreeList', 'Paxos')
+N = 'RESULT-hidden-test-strength-v3'; tracked = lambda name: table(os.path.join(H, '../../evidence', name)); ROWS, LATER = (tracked('hidden-test-strength-2026-12-23/%s.tsv' % x) for x in ('readings', 'readings-later-suites')); TASKS = ('Crc32', 'LRU', 'LZW', 'FreeList', 'Paxos')
 CELLS = [t + '/' + r for t in TASKS for r in 'GB']; REF = {r['cell']: r for r in ROWS if r['kind'] == 'reference'}; MUT = {c: [r for r in ROWS if r['cell'] == c and r['kind'] == 'mutant'] for c in CELLS}
-WORD = {1: 'one', 3: 'three', 4: 'four', 5: 'five', 7: 'seven', 24: 'twenty-four'}; ALL = [m for c in CELLS for m in MUT[c]]; num = lambda r, k: int(r[k]); left = lambda r: num(r, 'tests') - num(r, 'passed')
-assert list(REF) == CELLS and len(ROWS) == len(CELLS) + len(ALL) and len({(r['cell'], r['name']) for r in ROWS}) == len(ROWS)
-for r in ROWS:
+WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 7: 'seven', 24: 'twenty-four'}; ALL = [m for c in CELLS for m in MUT[c]]; num = lambda r, k: int(r[k]); left = lambda r: num(r, 'tests') - num(r, 'passed')
+for rows in (ROWS, LATER):
+    assert [r['cell'] for r in rows if r['kind'] == 'reference'] == CELLS and {r['kind'] for r in rows} == {'reference', 'mutant'} and len({(r['cell'], r['name']) for r in rows}) == len(rows)
+for r in ROWS + LATER:      # no card got a test more, so both tables have the references' totals of the first
     assert num(r, 'tests') == num(REF[r['cell']], 'tests') and (r['rc'] == '0') == (left(r) == 0) and r['reading'] in ('measured', 'KILLED', 'SURVIVED', 'NOT MEASURED') and (r['reading'] == 'KILLED') == (r['rc'] == '1'), r
     if r['cell'].endswith('/G'):
         assert {r[k] for k in ('regressions_failed', 'regressions', 'clause_failed', 'clause_tests')} == {'-'}, r
@@ -28,6 +30,10 @@ for l in block.strip('\n').split('\n'):
             SECOND[cell, n] = (int(a), int(b))
 FIRST = {(m['cell'], m['name']): (left(m), num(m, 'tests')) for m in ALL if m['cell'].endswith('/G')}; short = lambda k: k if k in FIRST else next((x for x in FIRST if x[0] == k[0] and x[1].startswith(k[1] + '_')), None)      # it cuts two names short
 assert {short(k): v for k, v in SECOND.items()} == FIRST and len(SECOND) == len(FIRST), 'ADDENDUM 3 has other counts'
+
+# the later suites, the test behind each mutant that fails one, and the count of tests per mutant in the other instrument's matrix
+SINCE = [r for r in LATER if r['kind'] == 'mutant']; ONE = tracked('hidden-test-strength-2026-12-23/one-test-kills.tsv'); at1 = lambda rows: [(m['cell'], m['name']) for m in rows if left(m) == 1]; assert [(o['cell'], o['mutant']) for o in ONE] == at1(SINCE)
+ARMS = collections.Counter((r['task'] + '/G', m) for r in tracked('arm-coverage-2026-12-23/matrix.tsv') if r['arm'] != 'the mutants' for m in r['kills'].split() if m != '-')
 
 
 def check(path):
@@ -58,7 +64,20 @@ def check(path):
     D.derived(Z, ['tests not passed = the two failed counts added in each of the %d readings of the %s B cards' % (len(B), WORD[len(b)]), 'clause tests that the %s references pass %s (%s)' % (WORD[len(b)], ' · '.join('%d/%s' % (num(r, 'clause_tests') - num(r, 'clause_failed'), r['clause_tests']) for r in b), ', '.join(TASKS)),
         'what fails on the %d mutants of the B cards clause tests alone %d · regressions alone %d · both %d' % (len(killers), *map(killers.count, ((False, True), (True, False), (True, True))))])
     unnamed = [m for m in ALL if m['name'].startswith('unnamed-')]; D.phrase('%s mutants of %s stand there without their names' % (WORD[len(unnamed)].capitalize(), *{m['cell'] for m in unnamed})); assert all(left(m) > LEAST[m['cell']] for m in unnamed); D.phrase('which were never public; none of them is at a margin that this file prints')
-    D.phrase('What does not move: the %d, every reading, score, margin and verdict' % len(ALL)); assert clause == '0'; D.phrase('and the base does not implement it". That is wrong.'); D.phrase('None of the clause tests fails: the reference of a B card implements the change'); return D
+    D.phrase('What does not move: the %d, every reading, score, margin and verdict' % len(ALL)); assert clause == '0'; D.phrase('and the base does not implement it". That is wrong.'); D.phrase('None of the clause tests fails: the reference of a B card implements the change')
+    # ADDENDUM 1
+    Z = '## ADDENDUM 1'; old = {(m['cell'], m['name']): m for m in ALL}; new = {(m['cell'], m['name']): m for m in SINCE}; assert set(old) <= set(new) and all(r['rc'] == '0' for r in LATER if r['kind'] == 'reference'); of = lambda m: '%d of %s' % (left(m), m['tests']) if m else 'no such mutant'
+    kills = [sum(m['reading'] == k for m in SINCE) for k in ('KILLED', 'SURVIVED', 'NOT MEASURED')]; moved = [k for k in new if new[k] != old.get(k)]; came = [k for k in moved if k not in old]; many = lambda rows: '%d mutants in %d cells' % (len(at1(rows)), len({c for c, _ in at1(rows)}))
+    tests = sorted({o['test'] for o in ONE}, key=lambda t: (-sum(o['test'] == t for o in ONE), t)); per = {t: sum(o['test'] == t for o in ONE) for t in tests}; same = lambda rows: '%d of %d' % (sum(left(m) == ARMS[m['cell'], m['name']] for m in rows if m['cell'].endswith('/G')), len(ARMS))
+    D.derived(Z, ['the later suites, run on 2026-12-23 %d cells %d KILLED %d SURVIVED %d NOT MEASURED score %.3f' % (len({m['cell'] for m in SINCE}), *kills, kills[0] / len(SINCE))])
+    D.derived(Z, ['%s %s %s %s' % (*k, of(old.get(k)), of(new[k])) for k in moved], 'cell mutant tests that fail: the packet the later suites')
+    D.derived(Z, ['killed by a single test %s %s' % (many(ALL), many(SINCE)), 'the test behind these %d of the later suites %s' % (len(ONE), ' · '.join('%s %d' % (t, per[t]) for t in tests)),
+        'greenfield mutants whose count is that of the arm-coverage matrix, a second instrument %s, now %s' % (same(ALL), same(SINCE))])
+    least = lambda rows: {c: min(left(m) for m in rows if m['cell'] == c) for c in CELLS}; assert least(SINCE) == LEAST and set(ARMS) == {k for k in new if k[0].endswith('/G')} and len(came) == 1 and came[0] in at1(SINCE)
+    gone = set(at1(ALL)) - set(at1(SINCE)); (cell, name), = gone; top = [o for o in ONE if o['test'] == tests[0]]; assert set(at1(SINCE)) - set(at1(ALL)) == set(came) and {o['cell'][:5] for o in top} == {'Paxos'} and came[0][1] in {o['mutant'] for o in top}
+    D.phrase('`%s` fails %s tests now, so %s has %s mutant at a single test and not %s; the mutant that came to %s is at a single test too' % (name, WORD[left(new[cell, name])], cell, *(WORD[sum(c == cell for c, _ in at1(rows))] for rows in (SINCE, ALL)), came[0][0]))
+    D.phrase('**%s of the %s rest on one test**' % (WORD[len(top)].capitalize(), WORD[len(ONE)])); D.phrase('than it does in the %s others' % WORD[len(ONE) - len(top)])
+    D.heading('72 minutes younger', 'the time between two commits that are in no public tree'); return D
 
 
-main(check, os.path.join(H, N + '.md'), '23b59b4fe231')
+main(check, os.path.join(H, N + '.md'), '4b0774f2ad0b')
