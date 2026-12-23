@@ -14,13 +14,19 @@ comparison goes the other way: the lines of the document are the population, and
 
 WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed), a figure that is wrong in the tracked tables too, and
 the order of the lines in a block."""
-import contextlib, io, os, re, sys, tempfile
+import contextlib, csv, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
 # a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%` and both ends of `0.529-0.817` are figures.
 FIG = re.compile(r'(?<![\w.#@/:§])(?<!\D-)(?<!^-)\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-:]|\.\d))')
 figs = lambda line: FIG.findall(DATE.sub('~', line))
 norm = lambda s: ' '.join(s.split())
+
+
+def table(path):
+    """the rows of a tab-separated table; lines that begin with # are its notes"""
+    with open(path, encoding='utf-8') as f:
+        return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
 
 
 class Doc:
