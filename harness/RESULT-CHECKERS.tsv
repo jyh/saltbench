@@ -96,7 +96,7 @@ harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	NONE
 harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md	python3 harness/systems-v3/posthoc_registered_count.py --check harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md
 harness/systems-v3/RESULT-specchange-1-2026-09-10.md	NONE
 harness/systems-v3/RESULT-stage3-2026-09-12.md	NONE
-harness/systems-v3/RESULT-statement-arm-2026-09-09.md	NONE
+harness/systems-v3/RESULT-statement-arm-2026-09-09.md	python3 harness/systems-v3/RESULT-statement-arm-2026-09-09-tables-verify.py
 harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29.md	python3 harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29-verify.py
 harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29.md	python3 harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29-tables-verify.py
 harness/systems-x86/RESULT-O60-scalar-population-2026-10-13.md	NONE
