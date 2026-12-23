@@ -73,7 +73,14 @@ def check(path):
     D.derived(Y, ['the share of the tokens before the first clean run, rows 2-10 %s, median %.0f%% (printed %s)' % (share % (min(nine), max(nine)), median(nine), share % (min(CLEAN.values()), max(CLEAN.values()))),
         'the referee call of the first clean run, by the wrapper\'s log %s' % ' · '.join(map(str, real)), 'median %d, p90 %d' % (median(real), at90(real)), 'the same as printed: runs that got as far as a result line %s' % ' · '.join(map(str, seen)), 'median %d, p90 %d' % (median(seen), at90(seen))]); assert min(CLEAN, key=CLEAN.get) == SEEN and SEEN in ps
     later = [b - a for a, b in zip(seen, real) if a != b]; assert (len(later), min(later), max(later)) == (6, 1, 3) and set(CLEAN) == {*NINE, *ps, 'ep-ecc1a8ee'}
-    D.phrase('`ep-3fba0475` used its tools %d times in %s calls' % (sum(map(int, use.values())), M[B2]['calls'])); return D
+    D.phrase('`ep-3fba0475` used its tools %d times in %s calls' % (sum(map(int, use.values())), M[B2]['calls']))
+    # ERRATUM 2: what the 8 of the one failure counts
+    P = os.path.join(EVIDENCE, 'dt-sonnet-probe-2026-12-22'); F, lost = table(os.path.join(P, 'functions-%s.tsv' % TEN[0])), keyed(table(os.path.join(P, 'episodes.tsv')), 'episode')[TEN[0]]; own, = [r for r in F if r['kind'] == 'own']; helpers = [r for r in F if r['kind'] == 'helper']; whole, = [r for r in F if r['kind'] == 'whole']
+    good8 = [r for r in helpers if (r['verified'], r['errors']) == ('1', '0')]; empty, = [r for r in helpers if r not in good8]; assert (own['verified'], own['errors']) == ('1', '0') and (empty['verified'], empty['errors'], empty['body_chars']) == ('0', '1', '0') and own['calls'].split() == [empty['function']]
+    assert (whole['verified'], whole['errors']) == (lost['verified'], lost['errors']) == (str(1 + len(good8)), '1') and lost['metered_sum'] == M[TEN[0]]['metered_sum'] and int(lost['max_turns']) == num(TEN[0], 'calls') and len(helpers) == int(lost['helper_lemmas']) == 8
+    W = '## ⚠️ ERRATUM 2'; D.derived(W, ["the %s that verify the task's own lemma, and %d of the %d helper lemmas that the agent wrote" % (whole['verified'], len(good8), len(helpers)), "the %s error the other helper, on which the task's own lemma rests: its body is empty" % whole['errors'], 'the first write call %s of %s' % (lost['first_shell_write_call'], lost['max_turns'])])
+    D.heading('the %s of `%s` in §6.1' % (whole['verified'], TEN[0])); D.heading('"plausibly 10/10"', 'the words of §6.1'); D.phrase('`%s verified, %s errors`, as one obligation short' % (whole['verified'], whole['errors'])); D.phrase('so %d of %d is a lower bound' % (len(NINE), len(TEN)))
+    return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '9ea98f64f82c')
+main(check, os.path.join(H, '../..', N + '.md'), 'b68f967dfa40')

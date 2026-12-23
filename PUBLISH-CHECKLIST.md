@@ -1581,3 +1581,8 @@ declines to bound the unrecorded part**, so it is a declared bias with a known s
 size, never a correction.
 📌 **The scorer's floor report names each cell's ARM** for exactly this reason: an exclusion is a claim
 about a population, and a list of bare cell ids cannot be checked for skew.
+
+## NOTE (2026-12-23, bench): two sentences above read a partial count of the verifier as a distance, and it is none
+Item 8 of the list that ends with the SWE-bench caveat calls the failure at 40 of 40 "one obligation short", and the row on instrument finding 1 says that "a partial count is a distance". Neither holds. The number counts the lemmas that the
+agent chose to write beside the open step, and in that episode the step on which the proof rests was empty. The lower bound for the 9 passes stands, because a higher cap can only add passes. See ERRATUM 2 of
+`RESULT-amend16-driver-2026-09-02.md` and ERRATUM 2 of `RESULT-DT-sonnet-probe-2026-09-02.md`.
