@@ -175,3 +175,16 @@ measure · a stage's cost multiplier cannot be reasoned out from an adjacent sta
 measured it · a vacuous-region probe refutes and does not certify · the false-positive direction of a checker
 is invisible unless the fixture drives it · a fence that protects a run can destroy one, and which it does
 depends only on WHEN you touch it.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): the two medians of §3 are one meter read twice, and `m_C` is 0.68 on either meter. APPENDED; everything above is unchanged.
+§3's third point gives 284,716 as the median on the governing meter and 263,190 as the median on `metered_sum`. Both are of the governing meter: they are the
+seventh and the sixth of its twelve values. Both were divided by stage B's 399,454, which is on `metered_sum`. With one meter on both sides, and the mean of
+the two middle values as the median of twelve:
+```
+  meter                   stage C median   stage B median   m_C
+  metered_sum_governing          273,953          400,478   0.68
+  metered_sum                    272,876          399,454   0.68
+```
+§4's p50 is the same 284,716. Its p90, 333,730, is the tenth of twelve; the instrument's own line (`morning_line_GATE_READ.txt`) takes the eleventh, 912,687.
+What does not move: the prediction fails on the sign, as it says; every count, every class, the total, the gate and `f_vac`. Found by
+`harness/s2lean/RESULT-amend11-stageC-2026-09-01-tables-verify.py`, which computes the medians from the twelve manifests.

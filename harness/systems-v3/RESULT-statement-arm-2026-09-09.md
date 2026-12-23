@@ -200,3 +200,17 @@ the data, and it is fixed in the script, which now matches over every row.
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): three bare premiums move between the readings, not one. APPENDED; everything above is unchanged.
+§4 says under its first table that FreeList's bare premium is "the one figure that moves between readings". It is not. Reading B leaves out the three borrowed
+smoke cells, one each in FreeList, LRU and Paxos, and the bare premium of all three moves:
+```
+  problem    bare, reading A   bare, reading B   change under A   change under B
+  FreeList   2.8070x           2.8879x           -1.2824          -1.3633
+  LRU        1.2826x           1.1521x           +0.2388          +0.3693
+  Paxos      2.4306x           2.2437x           (no statement pair)
+```
+So LRU's `+0.2388` in §4 is reading A's as well. Under reading B LRU is still AMPLIFIED and FreeList still attenuated, by more in each case; the same two bare
+premiums clear the floor; and the gold-pair column has no borrowed cell, as §4 says. No sign, no p-value and no verdict moves. Found by
+`RESULT-statement-arm-2026-09-09-tables-verify.py`, which compares every row of this file's tables with the
+tracked prices, and a line that no tracked file has with its published text.

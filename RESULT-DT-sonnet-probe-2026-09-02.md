@@ -171,3 +171,36 @@ scepticism as the conclusion.*
 episode that **PASSED at 79 of 120 calls**, on the task **Opus found easiest of the three** (23 calls). An
 episode that runs to 120 costs more, and the band's harder tasks cost more again. *A price taken from the
 cheapest observed outcome is not a price.*
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): what the zero was, one ratio, and how far the quota constant carries. APPENDED; everything above is unchanged.
+```
+  at the cut, or at the end       characters written: proof, helpers     the referee
+     sonnet@40  ep-6da59202           0         0      0 verified, 1 errors
+     sonnet@40  ep-c2300e39           0         0      0 verified, 1 errors
+     sonnet@40  ep-f1b92367           0         0      0 verified, 1 errors
+     opus  @40  ep-34aa0535       3,492    10,243      8 verified, 1 errors
+     sonnet@120 ep-5d3d567c         567    18,941     10 verified, 0 errors     first written at call 64 of 79
+  the 20 episodes of the folder:  5 wrote nothing, and each of them says 0 verified, 1 errors
+                                 13 wrote and have a line of the referee: 2 to 13 verified
+  verified = the helper lemmas that the agent wrote + 1       in each of the 10 passes on the tasks named AC
+  tokens against Opus's, an episode                    8,375,623 / 2,242,489 = 3.73x     (printed 3.74x)
+  the constant 2.19, each of its two readings a point either way              1.64 to 2.88
+     the quota at a cap of 40, printed 0.71x                                  0.54x to 0.94x
+     the quota at a cap of 120, printed 1.71x                                 1.30x to 2.27x
+  cache reads in the tokens that the constant was read from                   sonnet 93.22%, opus 88.53%
+```
+1. **What "0 verified, 1 errors" was.** The three capped episodes had written nothing, neither proof nor helpers. The line is the referee's answer to the task as it
+   was given. So the rule printed above, that an incomplete proof "reports 0 until the moment it reports all of them", is not what happened here; the Opus
+   episode beside them is an incomplete proof, and reports 8. Nor is 8 a distance: the number counts the helper lemmas that an agent chose to write, and one
+   more for the task's own. Two complete proofs of one task say 9 and 10, with 8 and 9 helpers. What an episode had written when it was cut stood in its folder all along, and this file did not look.
+2. **What the longer episode shows.** It is a fresh episode of the same task, not the first one continued. It wrote for the first time at call 64, so at call 40 it
+   had nothing either: cut there, it would have looked like the three. That is what "the cap was binding" rests on. "Three that had not started succeeding" was
+   true, and said nothing about how they would have ended.
+3. **3.74× is 3.73×.** The printed ratio is what a division by a rounded 2.24 million gives.
+4. **The constant 2.19 is two readings of a meter that shows whole points** (9 points for Sonnet, 6 for Opus: `SCOUT-S2LEAN-STAGE0.md`). G1 at a cap of 40 passes over the
+   whole range. "Still inside G1's 2.0×" at a cap of 120 does not hold over it. And the transfer test above compares this probe with the constant's Sonnet
+   side and with S2-Rust's Opus; it never looked at the constant's own Opus side, whose tokens have fewer cache reads. What that does to the ratio is not measured.
+   The weekly points rest on one single point of the weekly meter.
+
+What does not move: every token, call, class and verdict, G1 and G2 at a cap of 40, and the decision that the read of 26 episodes at 40 calls does not run. The
+tables are in `evidence/dt-sonnet-probe-2026-12-22/`, read from the run box, where the episodes still are. Found by `harness/s2rust/RESULT-DT-sonnet-probe-2026-09-02-tables-verify.py`.

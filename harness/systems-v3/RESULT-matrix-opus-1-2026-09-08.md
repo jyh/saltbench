@@ -290,3 +290,14 @@ another way, and whether any outcome or cost above moved, is NOT read; its sign 
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 5 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): two lines are the state before the last cell. APPENDED; everything above is unchanged.
+"WHAT IS TRUE UNDER EITHER HEADLINE" was written before `d6b53ee4` landed, and its first and its fourth point were not brought up to date. With that cell:
+```
+  the census        37 cells · 33 priced · 4 VOID   (printed 36 · 32 · 4)
+  the pooled sd     0.2468                          (printed 0.2536)
+```
+The rest of the file has both figures right: the scoring section says 37 cells, "THE ANSWER" 33 priced, and the end of "THE PREDICTION" 0.2468. The
+registered 0.30458 gates the test, not this figure, so no premium, no sign and no p-value moves. Found by
+`RESULT-matrix-opus-1-2026-09-08-tables-verify.py`, which compares every row of this file's tables with the
+tracked prices, and a line that no tracked file has with its published text.
