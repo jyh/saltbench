@@ -1,18 +1,18 @@
-"""Every table of RESULT-matrix-opus-1-2026-09-08.md, line for line, from the tracked prices of the cells (matrix1_prices.py says which files; the three
-smoke cells come out of RESULT-n3-topup-2026-09-09.md). The scoreboard is the state before the top-up: the matrix root and the three smoke cells.
+"""Every table of RESULT-matrix-opus-1-2026-09-08.md, line for line, from the tracked prices of the cells (matrix1_prices.py says which files, and
+holds them against each other). The scoreboard is the state before the top-up: the matrix root and the three smoke cells.
 See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-matrix-opus-1-2026-09-08-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main
-from matrix1_prices import CELL, FLOOR, SIGMA, TASKS, key, med, of, prices, reading, tail
+from matrix1_prices import CELL, FLOOR, SIGMA, TASKS, key, med, of, prices, reading, sources, tail
 N, LAST = 'RESULT-matrix-opus-1-2026-09-08', 'd6b53ee4'      # the cell that decided the sign test; the file was begun before it landed
-PRICE, SMOKE = prices(open(os.path.join(H, 'RESULT-n3-topup-2026-09-09.md'), encoding='utf-8').read()); assert set(SMOKE.values()) <= set(PRICE)
+PRICE = prices()[0]
 arms = lambda C, t: (C[t, 'plain', 'none'], C[t, 'salt-diet', 'none']); up = lambda P: sum(v > 1 for v in P.values())
 
 
 def check(path):
-    D = Doc(path); M, S = of('matrix-root'), of('smoke-SS12'); C, P, gold, sd = reading([r for r in CELL if r['root'] != 'top-up'], PRICE); A, B = (reading([r for r in CELL if r['root'] != x], PRICE)[1] for x in ('', 'smoke-SS12'))
+    D = Doc(path); D.fails += sources(); M, S = of('matrix-root'), of('smoke-SS12'); C, P, gold, sd = reading([r for r in CELL if r['root'] != 'top-up'], PRICE); A, B = (reading([r for r in CELL if r['root'] != x], PRICE)[1] for x in ('', 'smoke-SS12'))
     cost = lambda k: ' '.join('$%.2f' % c for c in C[k]); p5 = 'p = %.4f' % tail(up(P), 5); same = [t for t in TASKS if '%.4f' % A[t] == '%.4f' % B[t]]
     D.derived('THE SCOREBOARD', ['%s $%.2f $%.2f %.4fx' % (t, *map(med, arms(C, t)), P[t]) for t in ('Crc32', 'FreeList', 'LZW', 'Paxos', 'LRU')] + ['GOLD PAIR (LZW only) plain+stmt %s diet+stmt %s' % (cost(('LZW', 'plain', 'statement')), cost(('LZW', 'salt-diet', 'statement'))), 'premium %.4fx · k=1 · p=%.4f · NO VERDICT' % (gold, tail(1, 1))], 'problem plain median diet median premium')
     D.heading('`%s` landed at $%.2f; LRU\'s median is $%.2f and its premium %.4fx.' % (LAST, PRICE[LAST][0], med(C['LRU', 'salt-diet', 'none']), P['LRU'])); D.phrase('**%d of 5 problems show a cost premium for the salt-diet arm, %s.**' % (up(P), p5))
