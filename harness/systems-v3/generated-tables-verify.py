@@ -58,7 +58,7 @@ def headings(D, name, want):
     if lane == 'ZF':
         D.heading('%s FLASH PAXOS CELLS OF THIS RECORD' % web.upper()); D.heading('THE %s WEB-SERVED FLASH PAXOS CELLS' % web.upper())
     else:
-        gone = re.findall(r'`(l\d\w+)`', next(h[1] for h in D.heads if 'CONTENT CELLS' in h[1])); gate_cells(D); D.heading('THE %s WEB-SERVED MATRIX CELLS' % web.upper()); D.heading('THE %s CONTENT CELLS' % spelt(len(gone)).upper())
+        gone = re.findall(r'`(l\d\w+)`', next(h[1] for h in D.heads if 'CONTENT CELLS' in h[1])); gate_cells(D, name[:-3]); D.heading('THE %s WEB-SERVED MATRIX CELLS' % web.upper()); D.heading('THE %s CONTENT CELLS' % spelt(len(gone)).upper())
     if name == RIGHT:
         D.heading('WITHOUT THE %s CELLS THAT LEAVE' % spelt(SPELT.index(web) + len(gone)).upper()); D.heading('three CENSORED cells', 'the three that the note names')
     if name == COST:

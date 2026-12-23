@@ -52,7 +52,7 @@ def check(path):
     D.heading('`plain` is ahead of `salt-diet` on %s of five problems under reading A and on %s under reading B, and `salt-diet` on none (one-sided p = %s and %s)' % (*(word[a] for a in ahead), *('%g' % tail(a, a) for a in ahead)))
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
-    D.heading('CONTAINS TWO HEADLINES', 'the one that was struck and the one that was kept'); D.heading('%s OF THE PRICED CELLS WERE CAPPED' % spelt(kind['CAP-COST']).upper()); D.heading('%s problems are below the floor' % spelt(len(low))); D.heading('not two', 'what the text above says, twice: Crc32 and LZW'); D.heading('and %s remarks' % spelt(D.points('and two remarks') - 1)); gate_cells(D)
+    D.heading('CONTAINS TWO HEADLINES', 'the one that was struck and the one that was kept'); D.heading('%s OF THE PRICED CELLS WERE CAPPED' % spelt(kind['CAP-COST']).upper()); D.heading('%s problems are below the floor' % spelt(len(low))); D.heading('not two', 'what the text above says, twice: Crc32 and LZW'); D.heading('and %s remarks' % spelt(D.points('and two remarks') - 1)); gate_cells(D, N)
     return D
 
 

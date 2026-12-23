@@ -59,7 +59,7 @@ def check(path):
     D.quoted('§6 ·', 6, 'names of the programs and of the files that the figures were made with', '2a11b2c8d194')
     late(D)
     # the numbers that the headings have in words
-    gate_cells(D)
+    gate_cells(D, N)
     return D
 
 

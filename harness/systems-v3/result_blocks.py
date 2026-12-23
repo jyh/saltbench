@@ -247,10 +247,15 @@ def block_title(D, name, rows, n_more='', more=''):
     D.heading('/block%s-cells.tsv` (%d rows, %d columns%s)' % (name, len(rows), len(rows[0]), more))
 
 
-def gate_cells(D):
-    """the heading that stands in nine files: how many Claude cells of record show the gate's own failure"""
-    hit = {r['cell'] for r in table(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../evidence/o37-claude-gate-mkdtemp-2026-11-15/claude-join.tsv')) if r['state'] == 'GATE-HIT'}
-    D.heading('IN %s CLAUDE-LANE CELLS OF RECORD' % spelt(len(hit)).upper())
+def gate_cells(D, name):
+    """the addendum that stands in nine files: how many Claude cells of record show the gate's own failure, over which rows, and which of them the file names or holds"""
+    E = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../evidence/o37-claude-gate-mkdtemp-2026-11-15/'); rows = table(E + 'claude-join.tsv')
+    hit = [r for r in rows if r['state'] == 'GATE-HIT']; of = lambda a, some: sum(r['arm'] == a for r in some)
+    D.heading('IN %s CLAUDE-LANE CELLS OF RECORD' % spelt(len({r['cell'] for r in hit})).upper())
+    D.phrase('**salt-diet %d of %d condition-rows (%d distinct cells), plain %d of %d**' % (of('salt-diet', hit), of('salt-diet', rows), len({r['cell'] for r in hit}), of('plain', hit), of('plain', rows)))
+    with open(E + 'result-files-map.tsv', encoding='utf-8') as f:
+        held = [c.split() for p, c in (l.rstrip('\n').split('\t') for l in f if l.count('\t') == 1) if os.path.basename(p) == name + '.md']
+    assert len(held) == 1 and set(held[0]) <= {r['cell'] for r in hit}, (name, held); D.phrase('Cells this file names or holds that show it: %s.' % ', '.join(held[0]))
 
 
 def exit_codes(D, name):

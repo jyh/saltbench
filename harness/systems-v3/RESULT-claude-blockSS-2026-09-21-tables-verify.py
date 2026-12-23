@@ -42,7 +42,7 @@ def check(path):
     D.derived('§T ·', ['%s n=%d median $%.2f · %s T total $%.2f · %s T' % (a, len(arm(a)), mc[a], big(mt[a]), tc[a], big(tt[a])) for a in ARMS])
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
-    D.heading('that the two blocks do not show', 'this block and block SG'); gate_cells(D)
+    D.heading('that the two blocks do not show', 'this block and block SG'); gate_cells(D, N)
     return D
 
 
