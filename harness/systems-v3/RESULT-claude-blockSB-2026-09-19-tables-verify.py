@@ -3,7 +3,7 @@ RESULT-claude-blockSB-2026-09-19-cells.tsv, sb-retention-decomp.tsv and sb-score
 usage, from any folder: python3 RESULT-claude-blockSB-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, csv, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, conditions, keyed, main, table
+from result_blocks import Doc, conditions, keyed, main, table, spelt, gate_cells
 import reason_notes
 N = 'RESULT-claude-blockSB-2026-09-19'; R, P = table(os.path.join(H, N + '-cells.tsv')), keyed(table(os.path.join(H, 'sb-retention-decomp.tsv')), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
@@ -52,6 +52,9 @@ def check(path):
     D.derived('§9 ·', ['cells %d, built from export %s, on the run box' % (n, sha), '--tasks pointed at the composed export (§2b), --declared a %d-line file, never a glob,' % n, 'receipts RESULT-claude-blockSB-2026-09-19-cells.tsv the table of record, %d rows' % n])
     D.quoted('§9 ·', 14, 'names of passes and of files of the run', 'ba9f241d1ab6'); D.quoted('§E1.1 ·', 10, 'counts over the served files of the run and over an amendment, taken on the day', '7155b1d0b96b'); D.quoted('§E1.4 ·', 5, 'a census of this repository on the day of the erratum', 'ba2aa477a4c4')
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    # the numbers that the headings have in words
+    D.heading('IT IS %s THINGS: %s CEILINGS' % (spelt(D.points('# §1 ·', r'  [①②③④]')).upper(), spelt((passed(R) == n) + (full == n)).upper()))
+    D.heading('THE TWO EXPORTS ARE', 'files of two exports that are not in this repository'); D.heading('ALL %s PASSED' % spelt(D.points('ALL THREE PASSED', r' +\d  \S')).upper()); gate_cells(D)
     return D
 
 

@@ -5,7 +5,7 @@ each task fails, and that a text without a marker is a functional property. See 
 usage, from any folder: python3 RESULT-DY-deepswe-scout-2026-09-02-tables-verify.py [RESULT.md] [--selftest]"""
 import os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '../systems-v3'))
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, keyed, main, table, spelt
 N, ROOT = 'RESULT-DY-deepswe-scout-2026-09-02', os.path.join(H, '../..'); E = os.path.join(ROOT, 'evidence/dy-deepswe-2026-12-23')
 L, R = table(os.path.join(E, 'languages.tsv')), keyed(table(os.path.join(E, 'rust.tsv')), 'task'); by = lambda s: {r['what']: int(r['n']) for r in L if r['source'] == s}
 ENTRY, A, B = by('entries'), by('manifest.json'), by('task.toml'); ALL = ENTRY['directories']; RUST = A['rust']; FLOOR = 8      # the registered threshold
@@ -41,7 +41,10 @@ def check(path):
     if len(board) == 2 and all(len(b) == 5 for b in board):
         (p, _, c, _, s), (q, _, d, _, u) = [list(map(float, b)) for b in board]; D.phrase('**The lower tier scores %d points lower AND costs %.1f× more AND takes %.1f× the steps.**' % (p - q, d / c, u / s)); D.phrase('(their %d vs %d;' % (q, p)); D.phrase('DeepSWE lets it run to %d steps' % u)
     # ERRATUM 1
-    D.derived('## ⚠️ ERRATUM 1', ['%s crates %s printed, %s are' % (oxvg, old(oxvg, 'crates'), R[oxvg]['crates']), '%s added lines %s printed, %s are' % (oxvg, old(oxvg, 'added'), R[oxvg]['added']), *('%s Cell< %s printed, %s are %s RefCell' % (t, old(t, 'Cell'), R[t]['Cell'], R[t]['RefCell']) for t in (oxvg, boa))]); return D
+    D.derived('## ⚠️ ERRATUM 1', ['%s crates %s printed, %s are' % (oxvg, old(oxvg, 'crates'), R[oxvg]['crates']), '%s added lines %s printed, %s are' % (oxvg, old(oxvg, 'added'), R[oxvg]['added']), *('%s Cell< %s printed, %s are %s RefCell' % (t, old(t, 'Cell'), R[t]['Cell'], R[t]['RefCell']) for t in (oxvg, boa))])
+    # the numbers that the headings have in words
+    D.heading('%s INDEPENDENT DERIVATIONS' % spelt(D.points('## §3 ', 'SOURCE [AB] ')).upper()); D.heading('%s figures of the table in §5' % spelt(len(PRINTED)))
+    return D
 
 
 main(check, os.path.join(ROOT, N + '.md'), '461827b396d0', '5874d22d5fbf')

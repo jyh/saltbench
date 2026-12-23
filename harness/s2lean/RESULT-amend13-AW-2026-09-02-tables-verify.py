@@ -10,7 +10,7 @@ from datetime import datetime, timezone
 from statistics import median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '../systems-v3')]
 from episode_manifests import EVIDENCE, episodes, floor90, pick
-from result_blocks import Doc, main
+from result_blocks import Doc, main, spelt
 N, E = 'RESULT-amend13-AW-2026-09-02', os.path.join(EVIDENCE, 'amend13-AW-2026-09-02')
 
 
@@ -67,6 +67,8 @@ def check(path):
     D.derived(X, ['the highest reading of the enforcer %s of 35,000,000, %.0f %% (printed %s, %.0f %%)' % (big(POLL[-1]), 100 * POLL[-1] / 35e6, big(POLL[-2]), 100 * POLL[-2] / 35e6), "the ages of stage A's cells in the kept receipt %.1f to %.1f h (printed 0.0 to 0.5 h)" % (min(ages), max(ages))])
     D.phrase('every cell 0.0–0.5 h old'); D.phrase('with every cell 0.0 to 0.5 h old')      # what section 6 printed, and the ERRATUM's quote of it
     D.phrase('made between %s and %s UTC on 2026-09-02, after stage B had ended at %s' % (*(datetime.fromtimestamp(x, timezone.utc).strftime('%H:%M') for x in (lo, hi)), at('S2 STAGE B DRIVER DONE').strftime('%X')))
+    # the numbers that the headings have in words
+    D.heading('**%s HELD, ONE FAILED**' % spelt(D.points('## §4 ') - 1).upper()); D.fails += ['not one failed'] * (D.points('## §4 ', r'\d+\. ⛔') != 1)
     return D
 
 

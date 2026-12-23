@@ -5,7 +5,7 @@ See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-n3-topup-2026-09-09-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, hashlib, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main
+from result_blocks import Doc, main, spelt
 import reason_notes
 from matrix1_prices import CELL, FLOOR, POWER, RAW, SIGMA, TASKS, key, med, of, prices, reading, sources, tail
 N = 'RESULT-n3-topup-2026-09-09'
@@ -50,6 +50,8 @@ def check(path):
     flag = {r['cell'] for r in A if RAW.get(r['cell'], {}).get('void', '-') != '-'}; arm = collections.Counter(r['arm'] for r in A if r['cell'] in flag); D.quoted('§A4 ·', 1, 'superseded: the note above it has the right count', 'ed154af51769')
     D.phrase('does not reproduce (%d over the §A3 table, plain %d · diet %d)' % (len(flag), arm['plain'], arm['salt-diet']))
     D.heading('closest to 1.0', 'the words of §5'); reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    # the numbers that the headings have in words
+    k = spelt(len(grace)).upper(); D.heading('§1 — THE %s CELLS' % k); D.heading('%s FOR %s ON A' % (k, spelt(len(span)).upper())); D.heading('SPAN TWO ACCOUNTS', 'which account ran a cell stands in its transcripts, on the run box')
     return D
 
 

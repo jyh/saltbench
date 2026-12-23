@@ -128,6 +128,8 @@ def check(path):
     whole = [c for c in lost if home(c) == 'the given one']; D.phrase('- `%s` and `%s` fail exactly what the given file fails' % tuple(whole)); assert all(G[c]['fails'] == G[c]['both'] == G[c]['given_fails'] for c in whole)
     D.phrase('The %d that pass hold another body' % len(PASS)); assert all({x.split(':')[1] for x in G[c]['functions'].split()} <= {'other', 'gone'} for c in PASS)
     reason_notes.stand(D, N)      # the figures of the note of 2026-12-23
+    # the numbers that the headings have in words
+    D.heading('TWO RATES, NEVER ONE NUMBER', 'the two columns that the rule keeps apart'); D.heading('AT TWO DIFFERENT OBJECTS BY THREE PARTIES', 'the export and the first commit of each cell; gemini, systems and bench'); D.heading('and three last digits', 'the two means of point 2 and the share of point 3 of the erratum')
     return D
 
 

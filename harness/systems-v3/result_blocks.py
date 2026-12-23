@@ -25,7 +25,7 @@ comparison goes the other way: the lines of the document are the population, and
                                       published, and not that it is right; an addendum changes it, and the RED line shows the new pin.
 
 WHAT IT DOES NOT SEE: whether a figure or a word of the prose that no `phrase` names was right on the day it was pinned (the number of the figures is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
-`rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), and a number written as a word, unless a piece has it; a figure that is
+`rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), unless a piece has it; in a heading, `one`, `both`, `no` or `all`, which count and also only point, nor a number of another kind: a word of order (`A FOURTH TIME`), `zero`, `once`, `pair`, `third` or `quarter`; in the prose, any number written as a word; a figure that is
 wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same and not that it is
 right; that the layout was right on that day; and where in its line a word stands, for runs of spaces are one space."""
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
@@ -50,8 +50,13 @@ SHA = re.compile(r'(?=\d*[a-f](?:[0-9a-f]*\d|[a-f]))[0-9a-f]{7,40}')
 PATH = re.compile(r'`[A-Za-z.…~][\w.…~*-]*/[\w.…~*/-]*`|\bsha256/16\b')
 HOUR = r'(?:[01]\d|2[0-3]):[0-5][\dx](?::[0-5]\d)?'
 WHEN = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z| %s\b)?|(?<=\bruled )%s\b|\b%s(?:Z\b|(?= (?:PDT|PST|UTC)\b))' % (HOUR, HOUR, HOUR))
+# in a heading a number from two on may be a word, and has to be derived or named as well: `TEN RECEIPTS`, `the four-cell pilot`, `TWICE`
+SPELT = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty'.split()
+COUNT = re.compile(r'(?<![^\W_])(?:%s|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundreds?|thousands?|dozens?|twice|thrice|half)(?![^\W_]|-sided)' % '|'.join(SPELT[2:]), re.I)
 figs = lambda line: [f for m in FIG.findall(DATE.sub('~', line)) for f in m.split('/')]
 norm = lambda s: ' '.join(s.split())
+spelt = lambda n: SPELT[n]                                # `.upper()` where the heading shouts
+counts = lambda line: figs(line) + COUNT.findall(line)      # the figures of a heading, in digits or in words
 
 
 def unnamed(line):
@@ -68,7 +73,7 @@ def unnamed(line):
 
 def open_figs(rest):
     """the figures of a heading that no piece has taken"""
-    return figs(rest) or [x for x in LOOSE.findall(PATH.sub('~', WHEN.sub('~', rest))) if not SHA.fullmatch(x.strip('.,:/'))]
+    return counts(rest) or [x for x in LOOSE.findall(PATH.sub('~', WHEN.sub('~', rest))) if not SHA.fullmatch(x.strip('.,:/'))]
 
 
 def table(path):
@@ -191,14 +196,21 @@ class Doc:
             self.fails.append('no heading line says: %s' % whole)
             return
         hit[2] = re.sub(alone(text), '~', hit[2], count=1)
-        hit[3] = 'quoted' if why and hit[3] != 'derived' else 'derived'; hit[4] += 0 if why else len(figs(text))
+        hit[3] = 'quoted' if why and hit[3] != 'derived' else 'derived'; hit[4] += 0 if why else len(counts(text))
         if why:
-            self.notes.append(('the heading in line %d' % hit[0], why, len(figs(text)), 1))
+            self.notes.append(('the heading in line %d' % hit[0], why, len(counts(text)), 1))
 
     def phrase(self, text, times=1):
         self.said.append(norm(text)); n = len(re.findall(alone(norm(text)), self.flat))
         if n != times:
             self.fails.append('the prose says it %d times, not %d: %s' % (n, times, norm(text)))
+
+    def points(self, where, point=r'\d+\. '):
+        """how many lines under the one heading with `where` in it, up to the next heading, begin with `point`: what a heading like `FOUR THINGS` counts"""
+        L = self.text.split('\n'); at = [n for n, l, *_ in self.heads if where in l]
+        if len(at) != 1:
+            self.fails.append('%d headings, not one, have %r' % (len(at), where)); return 0
+        return sum(bool(re.match(point, l)) for l in L[at[0]:min([n for n, *_ in self.heads if n > at[0]] or [len(L) + 1]) - 1])
 
     def told(self):
         """the pin of the whole file, byte for byte"""
@@ -235,6 +247,12 @@ def block_title(D, name, rows, n_more='', more=''):
     D.heading('/block%s-cells.tsv` (%d rows, %d columns%s)' % (name, len(rows), len(rows[0]), more))
 
 
+def gate_cells(D):
+    """the heading that stands in nine files: how many Claude cells of record show the gate's own failure"""
+    hit = {r['cell'] for r in table(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../evidence/o37-claude-gate-mkdtemp-2026-11-15/claude-join.tsv')) if r['state'] == 'GATE-HIT'}
+    D.heading('IN %s CLAUDE-LANE CELLS OF RECORD' % spelt(len(hit)).upper())
+
+
 def conditions(rows, reps=3):
     """how many conditions these rows are, each of them `reps` cells"""
     seen = [(r['problem'], r['arm']) for r in rows]
@@ -249,7 +267,7 @@ EXTRA = [['- -     plain 999,999'], ['a', ':-:', '999'], ['1. - 2)     plain 999
     ['<table><tr><td>plain</td></tr></table>'], ['<table><caption>plain</caption></table>']]
 
 # a heading too many: with a count that is no name, and in each form that is not read
-ODD = [[x] for x in ('## 999 cells', '## plain costs 24x', '## a 999-cell block', '## 30:0', '## 66/66/0/0', '## #999', '## ADDENDUM 1, 999 cells', '## LEVEL 8, 999 CELLS, CHAIN D', '## ERRATUM 1 and 999 cells', '## clauses 2, 3, 999 cells', '## it ran 999h', '## .999', '## 66:34', '## NOTE 24 cells', '## ½ of it', '- ## plain won', '1. ## 999 cells',
+ODD = [[x] for x in ('## 999 cells', '## plain costs 24x', '## a 999-cell block', '## 30:0', '## 66/66/0/0', '## #999', '## ADDENDUM 1, 999 cells', '## LEVEL 8, 999 CELLS, CHAIN D', '## ERRATUM 1 and 999 cells', '## clauses 2, 3, 999 cells', '## it ran 999h', '## .999', '## 66:34', '## NOTE 24 cells', '## ½ of it', '## NINETY cells', '## a ninety-cell block', '## it cost twice as much', '- ## plain won', '1. ## 999 cells',
                      '##### plain won', '###### plain won', ' # plain won', '#\tplain won', '> ##### plain won', '<h2>plain won</h2>')] + [['plain won', '==='], ['plain won', '---'], ['> plain won', '> ===']]
 
 # numbers of a heading that count, though something runs on behind them or a name's word stands before them; and numbers that count nothing
@@ -289,6 +307,10 @@ def own_test(tmp):
     assert not title('\n'.join('## ' + x for x in NAMES)), 'a name, a date or a sha is read as a count'
     for told, piece, sees in (('line 9 says 29.', 'line 3 says 29.', False), ('line 3 says 29.', 'line 3 says 29.', True), ('clauses 2, 9 and 24 runs', 'clauses 2, 3 and 24 runs', False)):      # a name that a piece says is held too
         title('# ' + told); D = Doc(os.path.join(tmp, 'own.md')); D.heading(piece); assert (not D.fails) == sees, 'a name that a piece says is not held: %s' % told
+    assert not title('# T · TEN RECEIPTS, the four-cell pilot', 'TEN RECEIPTS', 'four-cell') and not title('# ONE rule for BOTH, two-sided, and none of the twosomes · often'), 'a number word that a piece has, or a word that counts nothing, is red'
+    for told, piece in (('TEN RECEIPTS', None), ('NINETY RECEIPTS', 'TEN RECEIPTS'), ('ten of TEN', 'ten of'), ('a four-cell pilot', 'cell pilot'), ('ERRATUM 1: three rows', 'ERRATUM 1'), ('half of it', None), ('Twice', None), ('some hundreds', None), ('two', None), ('rows/two', None), ('level-two', None), ('**two**', None), ('_two_', None)):
+        assert title('# T · ' + told, *[piece] * bool(piece)), 'green, and it should not be: %s' % told
+    assert [w for w in SPELT[2:] if not title('# T · %s runs' % w) or not title('# T · %s runs' % w.upper())] == [] and [spelt(n) for n in (2, 10, 20)] == ['two', 'ten', 'twenty'], 'a number word is not seen'
     for bad in (['# T · n=24 · 7 runs'], ['# T · n=24 · 7 runs', 'n=24'], ['# T · n=24', 'n=2'], ['# T · n=24', 'n=25'], ['# T · n=24.5', 'n=24'], ['# T · 1.24 x', '24 x'], ['# T of tables', 'T of table'], ['# T · n=24', 'n=24', 'n=24'], ['## LEVEL 7.5'], ['## LEVEL 7 84 cells'], ['## 7 LEVEL'], *(['## ' + x] for x in COUNTS), ['- - # plain'], ['- > # plain'], ['#### 3 of 3']):
         assert title(*bad), 'green, and it should not be: %s' % bad
     D = Doc(os.path.join(tmp, 'own.md')); D.heading('3 of 3', 'a reason'); assert D.heads[0][3:] == ['quoted', 0] and D.notes[0][2] == 2, 'a quoted piece counts as derived'      # the last heading of the list above
@@ -362,11 +384,15 @@ def main(check, default, layout, prose):
                     own += 1
                     if not red(text[:k - 1] + [up(l, m.start() + part.start() + max(i for i, c in enumerate(part.group()) if c.isdigit()))] + text[k:]):
                         missed.append('line %d, %s' % (k, m.group()))
+            for m in COUNT.finditer(unnamed(l)):
+                own += 1; other = 'ninety' if m.group().islower() else 'NINETY'
+                if not red(text[:k - 1] + [l[:m.start()] + other + l[m.end():]] + text[k:]):
+                    missed.append('line %d, the word %s' % (k, m.group()))
             titles += own
             for what, new in (('taken out', []), ('twice', [l, l]))[:2 if own else 1]:      # a heading of words alone may stand twice
                 if not red(text[:k - 1] + new + text[k:]):
                     missed.append('the heading in line %d %s' % (k, what))
-        if titles != sum(len(figs(unnamed(x[1]))) for x in first.heads if x[3]):
+        if titles != sum(len(counts(unnamed(x[1]))) for x in first.heads if x[3]):
             missed.append('a figure of a heading that was never changed')
         full = [(k, first.block[k], l) for k, _, l, _ in first.lines if l]; blocks = sorted({b for _, b, _ in full})
         for k, b, l in full:

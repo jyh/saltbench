@@ -5,7 +5,7 @@ Compared with nothing: that a mutant is a real fault, and the instrument itself,
 usage, from any folder: python3 RESULT-hidden-test-strength-v3-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main, table
+from result_blocks import Doc, main, table, spelt
 N = 'RESULT-hidden-test-strength-v3'; tracked = lambda name: table(os.path.join(H, '../../evidence', name)); ROWS, LATER = (tracked('hidden-test-strength-2026-12-23/%s.tsv' % x) for x in ('readings', 'readings-later-suites')); TASKS = ('Crc32', 'LRU', 'LZW', 'FreeList', 'Paxos')
 CELLS = [t + '/' + r for t in TASKS for r in 'GB']; REF = {r['cell']: r for r in ROWS if r['kind'] == 'reference'}; MUT = {c: [r for r in ROWS if r['cell'] == c and r['kind'] == 'mutant'] for c in CELLS}
 WORD = {1: 'one', 2: 'two', 3: 'three', 4: 'four', 5: 'five', 7: 'seven', 24: 'twenty-four'}; ALL = [m for c in CELLS for m in MUT[c]]; num = lambda r, k: int(r[k]); left = lambda r: num(r, 'tests') - num(r, 'passed')
@@ -77,7 +77,10 @@ def check(path):
     gone = set(at1(ALL)) - set(at1(SINCE)); (cell, name), = gone; top = [o for o in ONE if o['test'] == tests[0]]; assert set(at1(SINCE)) - set(at1(ALL)) == set(came) and {o['cell'][:5] for o in top} == {'Paxos'} and came[0][1] in {o['mutant'] for o in top}
     D.phrase('`%s` fails %s tests now, so %s has %s mutant at a single test and not %s; the mutant that came to %s is at a single test too' % (name, WORD[left(new[cell, name])], cell, *(WORD[sum(c == cell for c, _ in at1(rows))] for rows in (SINCE, ALL)), came[0][0]))
     D.phrase('**%s of the %s rest on one test**' % (WORD[len(top)].capitalize(), WORD[len(ONE)])); D.phrase('than it does in the %s others' % WORD[len(ONE) - len(top)])
-    D.heading('72 minutes younger', 'the time between two commits that are in no public tree'); return D
+    D.heading('72 minutes younger', 'the time between two commits that are in no public tree')
+    # the numbers that the headings have in words
+    D.heading('over the %s cards' % spelt(len(TASKS)))
+    return D
 
 
 main(check, os.path.join(H, N + '.md'), '4b0774f2ad0b', 'a3ac8c17db45')

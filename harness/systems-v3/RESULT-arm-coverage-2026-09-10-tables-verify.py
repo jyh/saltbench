@@ -7,7 +7,7 @@ import contextlib, io, json, os, re, sys, tempfile
 from unittest import mock
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 import arm_coverage_report
-from result_blocks import Doc, main, table
+from result_blocks import Doc, main, table, spelt
 N, E = 'RESULT-arm-coverage-2026-09-10', os.path.join(H, '../../evidence'); ROWS = table(os.path.join(E, 'arm-coverage-2026-12-23/matrix.tsv')); WORD = {5: 'five'}
 TASKS = list(dict.fromkeys(r['task'] for r in ROWS)); MUT = {r['task']: r['kills'].split() for r in ROWS if r['arm'] == 'the mutants'}; ARMS = {t: [r for r in ROWS if r['task'] == t and r['arm'] != 'the mutants'] for t in TASKS}
 kills = lambda r: [] if r['kills'] == '-' else r['kills'].split(); RAW = []
@@ -55,7 +55,10 @@ def check(path):
     D.quoted('## §8', 7, "the tool's self-test, the sources and the wrecked reference of that day", '3f6b3978f24e')
     Z = '## ADDENDUM 1'; least = lambda X: min((v[0], m) for (c, m), v in X.items() if c == 'LZW/G'); assert least(HERE) == least(OTHER)
     D.derived(Z, ['%d of the %d mutants the same number' % (len(HERE) - len(MOVED), len(HERE)), *('%s / %s %d of %d, then %d of %d' % (c.split('/')[0], m, *OTHER[c, m], *HERE[c, m]) for c, m in MOVED)], 'the withheld tests that fail on a mutant, 2026-09-04 and 2026-09-09')
-    D.phrase('(`%s` in `matrix.tsv`)' % NEWER); D.phrase('the smallest one, %d at `%s`, is the same in both' % least(HERE)); return D
+    D.phrase('(`%s` in `matrix.tsv`)' % NEWER); D.phrase('the smallest one, %d at `%s`, is the same in both' % least(HERE))
+    # the numbers that the headings have in words
+    D.heading('WITHHELD SUITES, %s PRICING TASKS' % spelt(len(TASKS)).upper()); D.heading('on the %s pricing tasks' % spelt(len(TASKS))); D.heading('the same counts but for %s.' % spelt(len(MOVED)))
+    return D
 
 
 main(check, os.path.join(H, N + '.md'), '00df0e235650', 'b188f35c0d34')
