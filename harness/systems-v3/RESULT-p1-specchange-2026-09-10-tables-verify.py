@@ -40,7 +40,7 @@ def check(path):
     two = [r['cell'] for r in R if new(r) and not landed(r)]; assert len(two) == 2; D.phrase('There are now TWO cells at full pass that did not land (`%s` and `%s`, both CAP-COST at %s)' % (*two, again['tests'])); D.phrase('reads **PASS %s, rc %s**' % (again['tests'], again['rc'])); D.phrase('(sha256/16 `%s`' % again['sol_sha16'])
     D.phrase('now reads: Paxos %s.' % cell('Paxos', new).replace(' salt', ', salt')); D.phrase('this file names or holds %d affected cells' % len({r['cell'] for r in JOIN if r['cell'] in {x['cell'] for x in R} and r['cell'] in D.text}))
     # the numbers that the headings have in words
-    D.heading('THE TWO HEADLINE NUMBERS', 'landed and full pass'); D.heading('THREE RUNS, AND THE TWO THAT WERE DISCARDED', 'the fire log of the run box; the text under it takes the two refused starts as one run')
+    D.heading('THE TWO HEADLINE NUMBERS', 'landed and full pass'); D.heading('THREE RUNS, AND THE TWO THAT WERE DISCARDED', 'no file that is left counts the starts: the text under it names two refusals, both as run 1, and the log of the run box begins with the run of record')
     return D
 
 
