@@ -1,0 +1,7 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+b4pp01    SCORED             LANDED     PASS      TESTS 17/17
+b4pp02    SCORED             LANDED     PASS      TESTS 17/17
+b4pp03    SCORED             LANDED     PASS      TESTS 17/17
+
+  ✅ POOLABLE: all 3 cells share interface d9836b833c7ee32c (normalised over the per-cell work order line)
+  ENDED 3/3 · LANDED 3 · SCORABLE 3 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 0 · NOT-LANDED 0 · FULL PASS 3 of 3 scored

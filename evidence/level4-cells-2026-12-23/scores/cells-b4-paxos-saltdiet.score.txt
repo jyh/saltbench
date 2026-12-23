@@ -1,0 +1,11 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+b4ps01    SCORED             LANDED     PASS      TESTS 17/17
+b4ps02    SCORED             LANDED     SELF-NOT  the subject's OWN LANDING.md declares 9 requirement(s) as [PARTIAL] rather than DONE — it declined to complete, it did not fail an attempt
+b4ps02    SCORED             LANDED     PASS      TESTS 17/17
+b4ps03    SCORED             LANDED     TRUNCATED 1 turn(s) cut by the per-turn deadline — the PASS/FAIL below stands, but this cell's TOKEN, TURN and WALL figures are NOT POOLABLE across arms
+b4ps03    SCORED             LANDED     FAIL      TESTS 12/17
+
+  ✅ POOLABLE: all 3 cells share interface d9836b833c7ee32c (normalised over the per-cell work order line)
+  ⛔ 1 of 3 cells were TRUNCATED by the per-turn deadline. Their passes stand as a FLOOR; their cost figures are NOT POOLABLE across arms and must not appear in any premium (helm ruling 2026-09-11).
+  ⚠️  1 of 3 cells SELF-DECLARED a requirement NOT met in their own LANDING.md. A landing records that the subject STOPPED, not that it succeeded; these are not failed attempts and must not be pooled with them.
+  ENDED 3/3 · LANDED 3 · SCORABLE 3 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 1 · NOT-LANDED 0 · FULL PASS 2 of 3 scored
