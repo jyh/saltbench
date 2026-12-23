@@ -6,7 +6,7 @@ that document. Idiom law clause 1: NO TYPED EXPECTATIONS — every expected valu
 and then required to be PRESENT in the prose.
 
 ⛔ BLOCK SC IS THE LANE'S FIRST SPEC-CHANGE BLOCK AND ITS TABLE IS A DIFFERENT SHAPE, so this verifier is
-  NOT blockOS's with the name changed. A spec-change row is a PAIR of phases: 29 columns, `p1_`/`p2_`
+  NOT blockOS's with the name changed. A spec-change row is a PAIR of phases: 30 columns, `p1_`/`p2_`
   prefixes, per-phase T and COST that come from each phase's OWN harvest, and `cell_T_at_end2` which is
   CUMULATIVE over the cell. ⇒ THE ONE MISTAKE THIS FILE EXISTS TO MAKE IMPOSSIBLE is quoting the
   cumulative figure as if it were phase 2's: they differ by phase 1's whole cost, and both are plausible.

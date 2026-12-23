@@ -23,7 +23,10 @@ grid = lambda r: r['cond'].split('-a2')[0]
 
 
 def check(path):
-    D = Doc(path)
+    D = Doc(path); short = {r['cond'] for r in R if 'INCOMPLETE' in r['verdicts']}; assert len(short) == 1; short = [r for r in R if r['cond'] in short]
+    D.heading('one sha across all %d cells.' % len(R)); D.heading('`%s-cells.tsv` (%d rows, %d columns)' % (N, len(R), len(R[0])))
+    D.heading('ONE CONDITION RAN %d OF %d CELLS' % (sum('INCOMPLETE' not in r['verdicts'] for r in short), len(short)))
+    D.heading('THE LEVEL-7 WAVES WERE REGISTERED, 7 OF 7.', 'files of the run box that are not in this repository')
 
     # §1: the quadrants, the flagged cells, the bands
     quad = {(m, a): [r for r in scored if model(r) == m and r['arm'] == a] for m in ('Flash', 'Pro') for a in ARMS}
@@ -53,7 +56,7 @@ def check(path):
     # §3: the population, and §K7 row by row
     six = ('cell', 'retained', 'end_marker', 'field', 'given', 'tokenscan'); note = {'BS-trip': "(cell 1 of BS-pro's", 'C-pro': 'FreeList salt-stmt', 'C-flash': 'condition, §K2)'}
     conds = lambda l: len({r['cond'] for r in leg(l)}); full = lambda rows: ' '.join(str(sum(r[c] != '' for r in rows)) for c in six)
-    allc = sum(conds(l) for l in LEG if l != 'BS-trip')
+    allc = sum(conds(l) for l in LEG if l != 'BS-trip'); D.heading('POPULATION — %d DECLARED, %d HARVESTED' % (3 * allc, len(R)))
     D.derived('§3 ·', [('%s %s %s %s' % (l, '-' if l == 'BS-trip' else conds(l), full(leg(l)), note.get(l, ''))) for l in LEG] + ['─' * 78, "TOTAL %d %s = §K1's %d / %d" % (allc, full(R), allc, len(R))], 'leg conds cells retention end-markers flags given-check token-scan')
     c = collections.Counter; sv, extra, scan = c(map(model, R)), c(r['card_extras'] for r in R), c(r['tokenscan'] for r in R)
     of = lambda col, v: '%d/%d' % (sum(r[col] == v for r in R), len(R)); wrong = sum(('-pro-' in r['cond']) != (model(r) == 'Pro') for r in ran)
@@ -87,7 +90,7 @@ def check(path):
     share = lambda a: 100 * sum(v(a, 'cr')) / sum(v(a, 'T'))
     D.derived('§7 ·', pooled + ['─' * 91, 'salt-diet / plain %.3fx %.3fx 3.717x' % three[:2], "cache-read share %.1f %% of plain's total T %.1f %% of salt-diet's" % tuple(map(share, ARMS))],
         'median T median output median wall_s range of T')      # the printed 3.717 is wrong in its last digit; it stays, and ERRATUM 3 has the right line
-    D.derived('ERRATUM 3', ['salt-diet / plain %.3fx %.3fx %.3fx' % three]); D.phrase('%.1f / %.1f is %.4f' % (med(v('salt-diet', 'wall_s')), med(v('plain', 'wall_s')), three[2]))
+    D.heading('The ratio of the median wall times is %.3fx, not 3.717x.' % three[2]); D.derived('ERRATUM 3', ['salt-diet / plain %.3fx %.3fx %.3fx' % three]); D.phrase('%.1f / %.1f is %.4f' % (med(v('salt-diet', 'wall_s')), med(v('plain', 'wall_s')), three[2]))
     every = {a: arm(a, ran) for a in ARMS}; D.phrase('**Poolable n = %d plain, %d salt-diet.**' % tuple(len(pool[a]) for a in ARMS))
     D.phrase('(%d plain, %d salt-diet — no exclusions at all): plain median **%s**, salt-diet median **%s**, ratio **%.3fx**.' % (*(len(every[a]) for a in ARMS), *(big(med(v(a, 'T', every))) for a in ARMS), ratio('T', every)))
 
@@ -108,7 +111,9 @@ def check(path):
         'surv plain %.3f salt %.3f <- INVERTED' % whole('surv'), 'growth plain %.2fx salt %.2fx' % whole('growth')], 'RETAINED (published) SURVIVAL (what §B5\'s words describe) GROWTH')
 
     # ADDENDUM A: the condition at n = 3
-    D.derived('A.1 ·', [' '.join([r['cell'], r['cond'], '{:,}'.format(int(r['T'])), r['wall_s'], r['verdicts'], r['tests'], r['retained'], r['ret_class'], r['given'], r['w1_fenced'], r['tokenscan']] + ['<- §4, 2026-09-19'] * (r['cell'] == 'l7cfss01')) for r in [r for r in R if r['cell'] == 'l7cfss01'] + Q], 'cell root T wall_s verdict tests retained ret_class given w1 tokenscan')
+    closed = [r for r in R if r['cell'] == 'l7cfss01'] + Q; assert all('PASS' in r['verdicts'] for r in closed)
+    D.heading('REACHES n = %d, AND ALL THREE PASS.' % len(closed)); D.heading('A.1 · THE CONDITION, AT n = %d' % len(closed))
+    D.derived('A.1 ·', [' '.join([r['cell'], r['cond'], '{:,}'.format(int(r['T'])), r['wall_s'], r['verdicts'], r['tests'], r['retained'], r['ret_class'], r['given'], r['w1_fenced'], r['tokenscan']] + ['<- §4, 2026-09-19'] * (r['cell'] == 'l7cfss01')) for r in closed], 'cell root T wall_s verdict tests retained ret_class given w1 tokenscan')
     return D
 
 

@@ -1,9 +1,9 @@
 """Every table of RESULT-claude-blockSB-2026-09-19.md, line for line, from the tracked tables that it names:
-RESULT-claude-blockSB-2026-09-19-cells.tsv and sb-retention-decomp.tsv. See result_blocks.py for what this sees and what it does not.
+RESULT-claude-blockSB-2026-09-19-cells.tsv, sb-retention-decomp.tsv and sb-score1-pinned-tree.tsv, and the export's sha from AMENDMENT-claude-lane-B-2026-09-16.md. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSB-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
-import collections, os, re, statistics, sys
+import collections, csv, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, conditions, keyed, main, table
 N = 'RESULT-claude-blockSB-2026-09-19'; R, P = table(os.path.join(H, N + '-cells.tsv')), keyed(table(os.path.join(H, 'sb-retention-decomp.tsv')), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
 arm = lambda a, p=None: [r for r in R if r['arm'] == a and p in (None, r['problem'])]
@@ -19,6 +19,13 @@ WORD = {4: 'four', 10: 'ten'}
 
 def check(path):
     D, n = Doc(path), len(R); C = capped(R); cap = {r['cap'] for r in R}; assert len(cap) == 1; x = lambda c, p=None: total('salt-diet', c, p) / total('plain', c, p); full = sum(len(set(r['V1_bugs_fixed'].split(' of '))) == 1 for r in R)
+    k, whole = conditions(R), sum(not {'', '?', 'ABSENT', 'UNMEASURED', 'REFUSED'} & set(r.values()) for r in R)
+    first = open(os.path.join(H, 'sb-score1-pinned-tree.tsv'), encoding='utf-8').read(); short, = set(re.findall(r'^score_claude: tools from \S+ \(export (\w{12}) ', first, re.M))      # the export that scored them, by its first twelve digits
+    sha, = set(re.findall(r'\b%s[0-9a-f]{28}\b' % short, open(os.path.join(H, 'AMENDMENT-claude-lane-B-2026-09-16.md'), encoding='utf-8').read()))      # and whole, where it was registered
+    D.heading('%d conditions · %d cells · %d of %d scorable on EVERY column.' % (k, n, whole, n)); D.heading('Cells built from export `%s` ("%s"), one sha across all %d.' % (sha, sha[:7], n))
+    D.heading('`%s-cells.tsv` (%d rows, %d columns)' % (N, n, len(R[0]))); D.heading('POPULATION — %d CONDITIONS, %d CELLS, %d OF %d EVERYWHERE' % (k, n, n / k, n / k))
+    first = list(csv.DictReader(first[first.index('cell\t'):].split('\n'), delimiter='\t')); first = {r['cell']: r['class'] or '' for r in first}; assert set(first) >= {r['cell'] for r in R}
+    D.heading('%d OF %d CELLS WERE FIRST SCORED AGAINST THE WRONG SEED TREE' % (sum(first[r['cell']].startswith('REFUSED') for r in R), n))
     cond = {(r['problem'], r['arm']): 0 for r in R}
     for r in R: cond[r['problem'], r['arm']] += r['suite'] == 'PASS'
     each = {len(arm(a, p)) for p, a in cond}; assert each == {3} and set(cond.values()) == {3}; k = collections.Counter(r['V1_bugs_fixed'] for r in R); dis = lambda c: sum(apart(c, p) for p in PROB)
@@ -41,7 +48,7 @@ def check(path):
     big = lambda a, p=None: '{:,}'.format(int(total(a, 'final_T', p))); row = lambda name, p=None: '%s %s %s %.2fx %.4f %.4f %.2fx' % (name, big('plain', p), big('salt-diet', p), x('final_T', p), total('plain', 'final_COST', p), total('salt-diet', 'final_COST', p), x('final_COST', p))
     D.derived('§7 ·', [row(p, p) for p in PROB] + ['-' * 90, row('TOTAL')], ['TOTAL TOKENS (final_T) SPEND (final_COST)', 'problem plain salt-diet x plain salt-diet x'])
     assert set(P) == {r['cell'] for r in R} and all(P[r['cell']][c] == r[c] for r in R for c in ('retained', 'surv', 'growth', 'class'))
-    D.derived('§9 ·', ['cells %d, built from export 283362105d75d4ca68336875aa358049748fe019, on the run box' % n, '--tasks pointed at the composed export (§2b), --declared a %d-line file, never a glob,' % n, 'receipts RESULT-claude-blockSB-2026-09-19-cells.tsv the table of record, %d rows' % n])
+    D.derived('§9 ·', ['cells %d, built from export %s, on the run box' % (n, sha), '--tasks pointed at the composed export (§2b), --declared a %d-line file, never a glob,' % n, 'receipts RESULT-claude-blockSB-2026-09-19-cells.tsv the table of record, %d rows' % n])
     D.quoted('§9 ·', 14, 'names of passes and of files of the run', 'ba9f241d1ab6'); D.quoted('§E1.1 ·', 10, 'counts over the served files of the run and over an amendment, taken on the day', '7155b1d0b96b'); D.quoted('§E1.4 ·', 5, 'a census of this repository on the day of the erratum', 'ba2aa477a4c4')
     return D
 

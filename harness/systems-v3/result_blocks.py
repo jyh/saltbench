@@ -1,6 +1,6 @@
 """result_blocks.py: every line of every code block and table of a published RESULT is DERIVED from tracked tables, or stands in the check as the
 table's own WORDS, or is QUOTED: named with the reason why no tracked file has it, and pinned to the text that was published. A line that is none of
-the three is an error, with a figure in it or without. Used by the RESULT-*-tables-verify.py files (rows 381 and 382 of the lane's queue).
+the three is an error, with a figure in it or without. Of a heading line (a title is one) every figure is derived or named. Used by the RESULT-*-tables-verify.py files (rows 381 and 382 of the lane's queue).
 
 A checker that asks "is this figure somewhere in the document" passes when the figure is wrong in the place that a reader looks at. Here the
 comparison goes the other way: the lines of the document are the population, and a line that nobody derived is an error.
@@ -11,27 +11,57 @@ comparison goes the other way: the lines of the document are the population, and
   D.words('§6', lines)                labels and headings that count nothing, written out in the check, in this order
   D.quoted('§2b', 4, 'why', pin, pattern)  the 4 lines there that nobody has taken yet and that match `pattern` say what no tracked file has; the
                                       reason is printed; `pin` is the sha256 of the lines, 12 characters
+  D.heading(text, why='')             this piece of a heading line stands in one, and accounts for its figures; with `why`, a piece that no tracked file has
   D.phrase(text)                      a sentence of the prose, made from derived figures, stands in the document (line breaks are spaces), as often as
                                       `times` says, and is no part of a longer word or number
   main(check, default, layout)        the program: `check(path)` gives D back; 1 if a derived line is absent, a block line is none of the three, a
-                                      pattern is idle or a pin is not its lines'. `layout` pins where the lines stand: of each line its block, the call
-                                      that takes it, and its text without the digits. --selftest: the published file is green; each derived figure and
-                                      each figure of a phrase changed alone, each line of a block changed, taken out or doubled, and a line too many of
-                                      every kind are red without the layout; each line moved into the next block, or exchanged with a line of it, is red
-                                      with it.
+                                      heading has a figure outside every piece, a pattern is idle or a pin is not its lines'. `layout` pins where the
+                                      lines stand: of each line its block, the call that takes it, and its text without the digits. --selftest: the
+                                      published file is green; each derived figure, each figure of a heading and each of a phrase changed alone, each
+                                      line of a block changed, taken out or doubled, and a line too many of every kind are red without the layout; each
+                                      line moved into the next block, or exchanged with a line of it, is red with it.
 
-WHAT IT DOES NOT SEE: figures in the prose and in the headings of sections that no `phrase` names (the number of those in the prose is printed); a
-figure that is wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same
-and not that it is right; that the layout was right on that day; where in its line a word stands, for runs of spaces are one space; the words
-of a heading; and a code block in the forms that the note at BARE lists, which a later addendum could have."""
+WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
+`rc=0`), a date, a section number (`§4`, `①`), a sha, a path or a word (`O37`, `block-5`), and a number written as a word, unless a piece has it; a figure that is
+wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same and not that it is
+right; that the layout was right on that day; where in its line a word stands, for runs of spaces are one space; and a code block in the forms that the
+note at BARE lists, which a later addendum could have."""
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
 # a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%`, both ends of `0.529-0.817` and of `6/7`, and the 9 of
 # `rc -9` are figures.
 FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+/\d+(?![\w/\-]|:\d|\.\d)|\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-]|:\d|\.\d)))')
+# a number that is part of a name and counts nothing; more than one only after a plural word. Only heading lines are read with it.
+NAME = re.compile(r'\b(?P<many>ADDENDA|clauses) \d+(?:(?:, | and )\d+(?![\w.-]*\d))*(?![\w.]*\d)|\b(?:ERRATUM|ADDENDUM|NOTE|LEVEL|level|PHASE|phase|ITEM|SECTION|Section|[Rr]ule|line|clause) \d+(?![\w.]*\d)|\brc=\d+|\bExit code \d+')
+# what may stand behind the number of a name; anything else makes it a count: `NOTE 24 cells`, `LEVEL 999%`. The words are those of the published headings
+TAIL = re.compile(r"[*_`]*(?:$|[(),:;.'’–—…]|\s+(?:$|[(\[§—–…·]|\d{4}-\d\d-\d\d|[A-Z]\d|(?i:above|and|carries|chain-done|committed|compares|for|is|on|re-fires|rule|says|step|tripwire-hold)\b))")
+# in a heading every other number that begins a word is an error as well, whatever runs on behind it: `999-cell`, `30:0`, `66/66/0/0`, `#999`, `999h`, `12K`,
+# `.999`, `5x999`, `_999_`, and a fraction or a power in one character. A sha is none: seven hex digits or more, a letter among them. A time of day
+# stands behind its date or the word `ruled`, or before its zone; alone it may be a ratio (`66:34`)
+LOOSE = re.compile(r'(?<![^\W_])(?<![^\W_][_.\-])(?<![)\]`]-)(?<![§/])\d[\w.,:/]*|[²³¹¼-¾⁰-₉⅐-ↈ]')
+SHA = re.compile(r'(?=\d*[a-f])[0-9a-f]{7,40}')
+HOUR = r'(?:[01]\d|2[0-3]):[0-5][\dx](?::[0-5]\d)?'
+WHEN = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z| %s\b)?|(?<=\bruled )%s\b|\b%s(?:Z\b|(?= (?:PDT|PST|UTC)\b))' % (HOUR, HOUR, HOUR))
 figs = lambda line: [f for m in FIG.findall(DATE.sub('~', line)) for f in m.split('/')]
 norm = lambda s: ' '.join(s.split())
+
+
+def unnamed(line):
+    """the line with a ~ for each character of its names; a list of names ends where its numbers do not run on by one, and before a number that TAIL calls a count"""
+    def gone(m):
+        have = list(re.finditer(r'\d+', m.group())); ends = [x.end() for x in have] if m['many'] else [len(m.group())]; k = 1
+        while k < len(ends) and int(have[k].group()) == int(have[k - 1].group()) + 1:
+            k += 1
+        while k and not TAIL.match(line, m.start() + ends[k - 1]):
+            k -= 1
+        cut = ends[k - 1] if k else 0; return '~' * cut + m.group()[cut:]
+    return NAME.sub(gone, line)
+
+
+def open_figs(rest):
+    """the figures of a heading that no piece has taken"""
+    return figs(rest) or [x for x in LOOSE.findall(WHEN.sub('~', rest)) if not SHA.fullmatch(x.strip('.,:/'))]
 
 
 def table(path):
@@ -56,7 +86,9 @@ FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
 # in the second line of an item, closed at the margin; a quotation in an item (`- > `) with a fence in it; text five spaces or more after the mark; a line that
 # begins with spaces and then a tab; a fence behind an open HTML block. A page shows those as code and this check reads them as prose, or the reverse. No
 # published file has one.
-BARE = re.compile(r'\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre)\b|\s*(?:[-*+]|\d+[.)])\s+(?:`{3,}|~{3,})', re.I)
+BARE = re.compile(r'\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre|h[1-6])\b|\s*(?:[-*+]|\d+[.)])\s+(?:`{3,}|~{3,})', re.I)
+# a heading in a form that this check does not read: five marks or more, spaces before them, a tab after them, one in an item of a list, or a line of = or - under a line of text
+HEAD, UNDER = re.compile(r' {0,3}(?:(?:[-*+]|\d+[.)])\s+|>\s*)*#{1,6}(?:\s|$)'), re.compile(r' {0,3}(?:=+|-+)\s*$')
 pin_of = lambda lines: hashlib.sha256('\n'.join(lines).encode()).hexdigest()[:12]
 
 
@@ -80,9 +112,10 @@ class Doc:
         self.text = open(path, encoding='utf-8').read()
         self.flat = norm(re.sub(r'\n>? ?', '\n', self.text))
         self.lines = []                # [line number, heading, text, how it was seen]
+        self.heads = []                # [line number, text, what no piece has taken yet, how it was seen, how many of its figures are derived]
         self.fails, self.notes, self.said = [], [], []
         self.block, self.call, self.calls = {}, {}, 0      # by line number: the block that it stands in, and the call that took it
-        head, fence, deep, b, last, self.prose = '(top)', '', 0, 0, 0, 0
+        head, fence, deep, b, last, self.prose, text = '(top)', '', 0, 0, 0, 0, 0      # `text`: the last line that was prose
         for n, whole in enumerate(self.text.split('\n'), 1):
             l, d = unquoted(whole, deep if fence else 99)      # in a code block a `>` more than the block has is text
             if fence and d < deep:
@@ -97,8 +130,12 @@ class Doc:
                 self.lines.append([n, head, norm(l), None]); self.block[n] = b
             elif re.match(r'#{1,4} ', l):
                 head = l
+                self.heads.append([n, norm(l), unnamed(norm(l)), None, 0])
             else:
                 self.prose += len(figs(l))
+                if HEAD.match(l) or UNDER.match(l) and text == n - 1:
+                    self.fails.append('line %d is of a heading in a form that this check does not read: %s' % (n, l))
+                text = n if l.strip() else text
                 if BARE.match(l):
                     self.fails.append('line %d is of a table in a form that this check does not read: %s' % (n, l))
         if fence:
@@ -138,6 +175,17 @@ class Doc:
             x[3] = 'quoted'; self.call[x[0]] = self.calls
         self.notes.append((where, why, sum(len(figs(x[2])) for x in got), len(got)))
 
+    def heading(self, text, why=''):
+        text = unnamed(norm(text))
+        hit = next((x for x in self.heads if re.search(alone(text), x[2])), None)
+        if hit is None:
+            self.fails.append('no heading line says: %s' % text)
+            return
+        hit[2] = re.sub(alone(text), '~', hit[2], count=1)
+        hit[3] = 'quoted' if why and hit[3] != 'derived' else 'derived'; hit[4] += 0 if why else len(figs(text))
+        if why:
+            self.notes.append(('the heading in line %d' % hit[0], why, len(figs(text)), 1))
+
     def phrase(self, text, times=1):
         self.said.append(norm(text)); n = len(re.findall(alone(norm(text)), self.flat))
         if n != times:
@@ -147,6 +195,10 @@ class Doc:
         for n, h, l, how in self.lines:
             if l and how is None:
                 self.fails.append('line %d is neither derived nor named: %s' % (n, l))
+        for n, l, rest, *_ in self.heads:
+            if open_figs(rest):
+                self.fails.append('the heading in line %d has a figure that is neither derived nor named, %s: %s' % (n, ', '.join(open_figs(rest)), l))
+        print('headings: %d figures derived in %d lines' % (sum(x[4] for x in self.heads), sum(x[3] == 'derived' for x in self.heads)))
         is_ = pin_of(['%s %s %s' % (self.block[n], self.call.get(n), re.sub(r'\d+', '#', l)) for n, _, l, _ in self.lines if l])
         if layout is not None and layout != is_:
             self.fails.append('a line stands in another block or in another place than in the published file: the layout is %s, not %s' % (is_, layout))
@@ -161,15 +213,40 @@ class Doc:
         return 1 if self.fails else 0
 
 
+def block_title(D, name, rows, n_more='', more=''):
+    """what the first and the third line of the Claude blocks' results say alike: the model, the field, the extras, the cells, and the size of the table"""
+    one = lambda c: (lambda s: s.pop() if len(s) == 1 else sys.exit('%s has %d values' % (c, len(s))))({r[c] for r in rows})
+    D.heading('# RESULT — block %s · `%s` × %s × extras=%s · n=%d%s' % (name, one('model_served'), one('field'), one('extras'), len(rows), n_more))
+    D.heading('/block%s-cells.tsv` (%d rows, %d columns%s)' % (name, len(rows), len(rows[0]), more))
+
+
+def conditions(rows, reps=3):
+    """how many conditions these rows are, each of them `reps` cells"""
+    seen = [(r['problem'], r['arm']) for r in rows]
+    assert all(seen.count(c) == reps for c in seen)
+    return len(set(seen))
+
+
 # a line too many, of every kind: with no figure, with fractions alone, and in each form of a table that the published files do not use
 EXTRA = [['```', x, '```'] for x in ('plain and salt-diet, exchanged', 'LRU 0/3 0/3', 'medians 8.88/1.67', '999,999')] + [
     ['~~~', 'plain', '~~~'], ['```', '~~~', 'plain', '~~~', '```'], ['```'], ['   ```', 'plain', '   ```'], ['> ```', '> plain', '> ```'], ['````', '```', '````'], ['| plain |'], ['  | plain |'], ['> | plain |'], ['    plain'], ['\tplain'],
     ['plain | salt-diet', '--- | ---', 'a | b'], ['plain | salt-diet |', '--- | --- |', 'a | b |'], ['plain | salt-diet', '---\t| ---', 'a | b'], ['- ```', '  plain 999,999', '  ```', '', '```'], ['> ```', '```', 'plain 999,999', '```', '```'],
     ['<table><tr><td>plain</td></tr></table>'], ['<table><caption>plain</caption></table>']]
 
+# a heading too many: with a count that is no name, and in each form that is not read
+ODD = [[x] for x in ('## 999 cells', '## plain costs 24x', '## a 999-cell block', '## 30:0', '## 66/66/0/0', '## #999', '## ADDENDUM 1, 999 cells', '## LEVEL 8, 999 CELLS, CHAIN D', '## ERRATUM 1 and 999 cells', '## clauses 2, 3, 999 cells', '## it ran 999h', '## .999', '## 66:34', '## NOTE 24 cells', '## ½ of it', '- ## plain won', '1. ## 999 cells',
+                     '##### plain won', '###### plain won', ' # plain won', '#\tplain won', '> ##### plain won', '<h2>plain won</h2>')] + [['plain won', '==='], ['plain won', '---'], ['> plain won', '> ===']]
+
+# numbers of a heading that count, though something runs on behind them or a name's word stands before them; and numbers that count nothing
+COUNTS = ('999min', '12K tokens', '999GiB', 'the 999th cell', '999_000 tokens', '5x999', '_999 cells_', '(999h)', 'a -999h', '999µs', '10²', 'salt 12:34 plain', '9999999h', 'ADDENDA 1, 2 cells', 'clauses 2, 3, 4 and 5 cells', 'line 999 cells',
+          'AT LEVEL 999 cells', 'NOTE 24%', 'NOTE 24-cell', 'NOTE 24 **cells**', '**NOTE 24** cells', 'NOTE 24 of them', 'rc=3 cells', 'LEVEL 8 × 999h', 'LEVEL 24 × as many', '9999999days', '240ba', '66:34 PDT')
+NAMES = ('ADDENDUM 2', '**ADDENDUM 2** (x)', 'ADDENDUM 2 A1.4', 'LEVEL 8 IS IT', 'rc=0 2026-09-24', '(2026-09-17 17:50)', '`a/3b.tsv`', 'ERRATUM 1 (2026-12-22, x)', 'LEVEL 8, CHAIN D', 'NOTE 1 — plain', 'line 3 says so', 'ADDENDA 1 and 2 for it', 'rc=0 … CHAIN-DONE', '2026-09-17 17:50 PDT', '17:50Z', 'ruled 01:30', '2026-09-24T15:01:02Z', '(`7da02bb`)', '…437ea70`',
+         '1a39b0678d7d.', '§1–§9b, §E1.2, §2a, §1.5', 'P4, T1–T4, A2.3, v3, l8fpsr03, phase-2, rc-3', '`x/2026-09-24/a_3.tsv`', '§①')
+
 
 def own_test(tmp):
-    """what no published file has: lines in another order, a line that two calls want, a phrase that is a part of something longer, a key that comes twice"""
+    """what no published file has: lines in another order, a line that two calls want, a phrase that is a part of something longer, a heading that a piece covers in part,
+    a number that only looks like a name, a condition with a cell too few, a key that comes twice"""
     def red(*calls):
         with open(os.path.join(tmp, 'own.md'), 'w', encoding='utf-8') as f:
             f.write('# A\n```\n  head  a b\n  x  1 2\n  y  3 4\n  y  3 4\n  log 5\n```\nIt says 7 and\n> 7 more.\n')
@@ -183,6 +260,29 @@ def own_test(tmp):
     for bad in ([rows], [log], [rows, ('quoted', 'A', 1, 'why', pin_of(['log 6']), 'log')], [rows, log, ('phrase', '7')], [rows, log, ('phrase', '7', 3)], [rows, log, ('words', 'A', ['x 1 2'])], [rows, log, ('derived', 'B', [])],
                 [log, ('derived', 'A', ['y 3 4', 'x 1 2', 'y 3 4'], 'head a b')], [log, ('derived', 'A', ['head a b', 'x 1 2', 'y 3 4'], 'y 3 4')], [log, ('derived', 'A', ['x 1 2', 'y 3 4'], 'head a b')]):
         assert red(*bad), 'green, and it should not be: %s' % (bad,)
+    def title(head, *pieces):
+        with open(os.path.join(tmp, 'own.md'), 'w', encoding='utf-8') as f:
+            f.write(head + '\n')
+        D = Doc(f.name)
+        for p in pieces:
+            D.heading(p)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return D.end() == 1
+    assert not title('# T · n=24 · 7 runs', 'n=24', '7 runs') and not title('## ERRATUM 1, LEVEL 7, clauses 2, 3 and 4, `rc=0`, PHASE 2, 2026-09-21, §4, block-5')
+    assert not title('\n'.join('## ' + x for x in NAMES)), 'a name, a date or a sha is read as a count'
+    for bad in (['# T · n=24 · 7 runs'], ['# T · n=24 · 7 runs', 'n=24'], ['# T · n=24', 'n=2'], ['# T · n=24', 'n=25'], ['# T · n=24.5', 'n=24'], ['# T · 1.24 x', '24 x'], ['# T of tables', 'T of table'], ['# T · n=24', 'n=24', 'n=24'], ['## LEVEL 7.5'], ['## LEVEL 7 84 cells'], ['## 7 LEVEL'], *(['## ' + x] for x in COUNTS), ['- - # plain'], ['- > # plain'], ['#### 3 of 3']):
+        assert title(*bad), 'green, and it should not be: %s' % bad
+    D = Doc(os.path.join(tmp, 'own.md')); D.heading('3 of 3', 'a reason'); assert D.heads[0][3:] == ['quoted', 0] and D.notes[0][2] == 2, 'a quoted piece counts as derived'      # the last heading of the list above
+    for first, second in ((('24 runs',), ('7 days', 'a reason')), (('7 days', 'a reason'), ('24 runs',))):
+        title('# 24 runs · 7 days'); D = Doc(os.path.join(tmp, 'own.md')); D.heading(*first); D.heading(*second); assert D.heads[0][3:] == ['derived', 1], 'a quoted piece hides a derived one'
+    assert unnamed('ADDENDA 9, 10 and 11, clauses 2, 3, 4') == '~' * 20 + ', ' + '~' * 15 and unnamed('ADDENDA 1, 2 cells') == '~' * 9 + ', 2 cells' and not title('a line\n\n---\n\nanother'), 'a list of names, or a rule under an empty line, is not read as one'
+    row = {'problem': 'p', 'arm': 'a'}; assert conditions([row] * 3) == 1
+    try:
+        conditions([row] * 2)
+    except AssertionError:
+        pass
+    else:
+        raise SystemExit('a condition of two cells counts as whole')
     for text, bad in (('n=24', 'n=240 n=24.5 n=24,000 n=24/25 n=24% n=24x n=24-30 xn=24'), ('6 : 0', '96 : 0 .6 : 0 1,6 : 0 -6 : 0 6 : 0.5'), ('is 3.71', 'is 3.717 this 3.71')):
         assert re.search(alone(text), 'so %s. And' % text) and re.search(alone(text), '**%s**, %s' % (text, text)) and not re.search(alone(text), bad), text
     with open(os.path.join(tmp, 'own.md'), 'w', encoding='utf-8') as f:
@@ -213,7 +313,7 @@ def main(check, default, layout):
                 f.write('\n'.join(lines))
             with contextlib.redirect_stdout(io.StringIO()):
                 return check(copy).end(layout) == 1
-        missed, n, named, said, moved = [], 0, 0, 0, 0
+        missed, n, named, said, moved, titles = [], 0, 0, 0, 0, 0
         assert not red(text) and not red(text, layout), 'an unchanged copy is red'
         up = lambda l, at: l[:at] + str((int(l[at]) + 1) % 10) + l[at + 1:]      # one digit, one higher
         for k, _, seen, how in first.lines:
@@ -232,6 +332,21 @@ def main(check, default, layout):
             for what, new in (('with its last character changed', [l[:at] + ('#' if l[at] != '#' else '~') + l[at + 1:]]), ('taken out', []), ('twice', [l, l])):
                 if not red(text[:k - 1] + new + text[k:]):
                     missed.append('line %d %s' % (k, what))
+        for k, l, _, how, _ in first.heads:
+            if not how:
+                continue
+            l = text[k - 1]; own = 0
+            for m in FIG.finditer(DATE.sub(lambda d: '~' * len(d.group()), unnamed(l))):
+                for part in re.finditer(r'[^/]+', m.group()):
+                    own += 1
+                    if not red(text[:k - 1] + [up(l, m.start() + part.start() + max(i for i, c in enumerate(part.group()) if c.isdigit()))] + text[k:]):
+                        missed.append('line %d, %s' % (k, m.group()))
+            titles += own
+            for what, new in (('taken out', []), ('twice', [l, l]))[:2 if own else 1]:      # a heading of words alone may stand twice
+                if not red(text[:k - 1] + new + text[k:]):
+                    missed.append('the heading in line %d %s' % (k, what))
+        if titles != sum(len(figs(unnamed(x[1]))) for x in first.heads if x[3]):
+            missed.append('a figure of a heading that was never changed')
         full = [(k, first.block[k], l) for k, _, l, _ in first.lines if l]; blocks = sorted({b for _, b, _ in full})
         for k, b, l in full:
             there = [x for x in full if x[1] == blocks[(blocks.index(b) + 1) % len(blocks)]]      # the next block, or the first one after the last
@@ -253,8 +368,8 @@ def main(check, default, layout):
                     said += 1
                     if not red(up(raw, m.start() + d.end() - 1).split('\n')):
                         missed.append('%s in the sentence: %s' % (d.group(), p))
-        for x in EXTRA:
+        for x in EXTRA + ODD:
             if not red(text + ['', '## one more', ''] + x):
                 missed.append('one more: %s' % x)
-    print('self-test: %d derived figures and %d numbers of %d sentences changed one at a time; each of the %d lines of the blocks changed, taken out and doubled (%d of them words or quoted); %d times a line put into another block; %d lines too many; NOT seen: %s' % (n, said, len(first.said), sum(bool(x[2]) for x in first.lines), named, moved, len(EXTRA) + 2, missed or 'none'))
+    print('self-test: %d derived figures, %d in the headings and %d numbers of %d sentences changed one at a time; each of the %d lines of the blocks changed, taken out and doubled (%d of them words or quoted); %d times a line put into another block; %d lines too many; NOT seen: %s' % (n, titles, said, len(first.said), sum(bool(x[2]) for x in first.lines), named, moved, len(EXTRA) + len(ODD) + 2, missed or 'none'))
     sys.exit(1 if missed or not n else 0)

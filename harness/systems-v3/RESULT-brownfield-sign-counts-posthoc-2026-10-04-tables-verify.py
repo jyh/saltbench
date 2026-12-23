@@ -21,6 +21,7 @@ def ratios(field, model, treatment):
 def check(path):
     D = Doc(path); D.derived('## How it was printed', ['python3 harness/systems-v3/brownfield_signs_posthoc.py \\'] + [p + ' \\' for p in INPUTS[:-1]] + [INPUTS[-1]])
     D.phrase('It printed `%s`.' % err.getvalue().strip()); D.derived('## Brownfield sign counts', TABLE[2:], TABLE[:2])
+    D.heading('"$4 sign counts"', 'the name of a block of the published file'); D.heading('over the %d problems' % len(signs.v2.PROBLEMS))
     row = {tuple(cells(l)[:2]): cells(l)[2:] for l in TABLE[2:]}; models = list(dict.fromkeys(m for m, _ in row)); most = lambda r: int(r[0].split(' of ')[1]); few = [k for k in row if most(row[k]) < 3]
     D.derived('## In one table', ['| %s | %s |' % (m, ' | '.join(row[m, t][2] + '×' + ' †' * ((m, t) in few) for t in ('bare', 'statement'))) for m in models], ['| model | brownfield no spec (bare) | brownfield spec given (statement) |', '|---|---|---|'])
     assert len(few) == 1; D.phrase('† fewer than 3 determinate ratios (%s %s: %s). Every other cell rests on %d to %d.' % (*few[0], row[few[0]][0], *(f(most(r) for k, r in row.items() if k not in few) for f in (min, max))))

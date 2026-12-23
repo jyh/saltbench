@@ -6,7 +6,7 @@ See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSG-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main, table
+from result_blocks import Doc, block_title, main, table
 N, E = 'RESULT-claude-blockSG-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/'); A = E + 'addendumA-clbglp01-2026-09-29/'
 R, ARMS, PROB, med = table(E + 'blockSG-cells.tsv'), ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
 OUT = re.findall(r'^# EXCLUDED\t(\w+)\t', open(E + 'blockSG-cells.tsv', encoding='utf-8').read(), re.M)
@@ -39,7 +39,7 @@ def late(D):
 def check(path):
     D, n, m = Doc(path), len(R), one('model_served'); bad, C = [r for r in R if r['suite'] != 'PASS'], capped(R); conds = {(r['problem'], r['arm']) for r in R}
     assert len(bad) == 2 and {r['arm'] for r in C} == {'salt-diet'} and [r['cell'] for r in C if r in bad] == ['clbgfs02'] and one('w1_fenced') == '-'
-    D.phrase('`%s` × %s × extras=%s · n=%d' % (m, one('field'), one('extras'), n)); assert one('cap_unit') == 'COST'
+    assert len(OUT) == 1; block_title(D, 'SG', R, ' (+%d declared)' % len(OUT), ', + a declared exclusion in its header'); D.heading('**%d conditions.' % len(conds)); assert one('cap_unit') == 'COST'
     assert (n + len(OUT)) % len(conds) == 0; D.phrase('%d problems × {plain, salt-diet} × %d reps = **%d conditions.**' % (len({p for p, _ in conds}), (n + len(OUT)) // len(conds), len(conds)))
     D.derived('§1 ·', ['rows in the table %d run_state %s' % (n, tally(R, 'run_state', STATE)), 'model %s, derived per cell from its own served-*.out, %d of %d' % (m, n, n),
         'w1_fenced `%s` for all %d — GREENFIELD HAS NO SEED, so there is no W1 witness to fence' % (one('w1_fenced'), n)])
