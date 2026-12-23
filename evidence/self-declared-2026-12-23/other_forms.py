@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """other_forms.py HOME_OF_THE_CELLS claims.tsv      ON THE RUN BOX. Reads only.
-What read_claims.py does not take: each line of a note that begins with R<n> and is no claim by its rule, with the text up to the next such line or an empty one, printed where it holds one of ten
-words for something not done. For a reader's eye: a claim in a form that the rule does not know would stand here."""
+What read_claims.py does not take: each line of a note that begins with R<n> and is no claim by its rule, with the text up to the next such line or an empty one, printed where it holds one of twelve
+words, in capitals, for something not done. For a reader's eye: a claim in a form that the rule does not know would stand here."""
 import os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from read_claims import LINE

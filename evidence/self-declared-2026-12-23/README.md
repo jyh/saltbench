@@ -10,7 +10,11 @@ scorer's rule finds, `note` what the note says wherever it stands. `read_claims.
   colon (`R1 AGREEMENT: DONE`), and neither rule takes that form; read by eye, it declares nothing not done.
 - Of the 8 without it, 3 declare something not done, and no published count had them: `b4lzs01` (level 4, PARTIAL of 6), `l7spfb01` (level 7, PARTIAL of 8) and `s3ps01` (level 1, NOT of 5).
   Levels 4 and 7 print the count, and their errata of today put it right. No file prints it for level 1.
-- A claim in some other form would be missed by both rules. `other_forms.py` prints each line that begins with R<n>, is no claim by the rule and has one of ten words for something not done: 21 of
+- A claim in some other form would be missed by both rules. `other_forms.py` prints each line that begins with R<n>, is no claim by the rule and has one of twelve words, in capitals, for something not done: 21 of
   711. They were read one by one: each is an explanation (a decision, a defect found, a limit of a test) and none is a claim.
+- A second reader (seat `evidence`) searched every sentence of the 510 notes, in upper and lower case, with patterns written before it saw these programs, and found no fourth.
+
+**What it does not count:** a note that claims DONE of every requirement and says elsewhere, mostly under the template's heading NOT ESTABLISHED, that a proof is missing. Level 4 has three such salt-diet cells (`b4lzsb02`,
+`b4lzsb01`, `b4fs01`), and the second reader named five of record (`clbtfs03`, `clbkfs02`, `clbsfs03`, `sf05free`, `de4de8f2`); nobody has counted the class. Each says it openly, in the place meant for it.
 
 It says what a subject declared, and nothing about whether the declaration is right.

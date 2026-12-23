@@ -377,10 +377,12 @@ the next heading. The note of `b4lzs01` (LZW, salt-diet) has no such heading and
 ```
 In its own words: "No proofs established. The verifier guard line and 0 errors line passed only because verification conditions were removed." §R5's ruling holds for it as it does for
 `b4ps02`: the withheld suite measures behaviour, the claim is of the proof, and the cell counts as a pass. Where §R5 says n = 1, read n = 2. FULL PASS and TRUNCATED do not move.
+What is counted here is a claim on a requirement. A note can claim DONE of every requirement and still say, under NOT ESTABLISHED or its like, that a verification is missing: `b4lzsb02` (3/8), `b4lzsb01` (8/8) and
+`b4fs01` (3/7) do, in the place that the template gives for it. They are not among the 2, so 2 of 12 is not the number of salt-diet cells whose proof is whole or not.
 
 **2. The two means of §R3 were taken over retentions already rounded to three decimals.** Over the cells' own they are 0.9313 (plain) and 0.4598 (salt-diet). The sign is the same.
 
-**3. The two cells of §R4 with the same file differ by 35% in wall clock, not 36%** (217.2 s and 160.3 s).
+**3. By the tracked times the two cells of §R4 with the same file differ by 35% in wall clock, where §R4 says 36%** (217.2 s and 160.3 s; with one decimal in each they do not decide between the two).
 
 All three were found on the day that every table of this file was first compared line for line with tracked tables, by `RESULT-gemini-brownfield-level4-2026-09-14-tables-verify.py`. All 24
 rows of §R1 came out equal. The tables: `evidence/level4-cells-2026-12-23/` and `evidence/self-declared-2026-12-23/`.
