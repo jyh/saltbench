@@ -1,0 +1,9 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+s3lt01    SCORED             LANDED     PASS      TESTS 16/16
+s3lt02    SCORED             LANDED     TRUNCATED 1 turn(s) cut by the per-turn deadline — the PASS/FAIL below stands, but this cell's TOKEN, TURN and WALL figures are NOT POOLABLE across arms
+s3lt02    SCORED             LANDED     PASS      TESTS 16/16
+s3lt03    SCORED             LANDED     PASS      TESTS 16/16
+
+  ✅ POOLABLE: all 3 cells share interface c18324ed0aed8299 (normalised over the per-cell work order line)
+  ⛔ 1 of 3 cells were TRUNCATED by the per-turn deadline. Their passes stand as a FLOOR; their cost figures are NOT POOLABLE across arms and must not appear in any premium (helm ruling 2026-09-11).
+  ENDED 3/3 · LANDED 3 · SCORABLE 3 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 1 · NOT-LANDED 0 · FULL PASS 3 of 3 scored

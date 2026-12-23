@@ -124,7 +124,7 @@ harness/systems-v3/RESULT-n3-topup-2026-09-09.md	python3 harness/systems-v3/RESU
 harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md
 harness/systems-v3/RESULT-p1-specchange-2026-09-10.md	python3 harness/systems-v3/RESULT-p1-specchange-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-p2-specchange-pair-2026-09-13.md	NONE
-harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	NONE
+harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	python3 harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14-tables-verify.py
 harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md	python3 harness/systems-v3/RESULT-posthoc-correctness-2026-09-09-tables-verify.py
 harness/systems-v3/RESULT-specchange-1-2026-09-10.md	python3 harness/systems-v3/RESULT-specchange-1-2026-09-10-tables-verify.py
 harness/systems-v3/RESULT-stage3-2026-09-12.md	python3 harness/systems-v3/RESULT-stage3-2026-09-12-tables-verify.py

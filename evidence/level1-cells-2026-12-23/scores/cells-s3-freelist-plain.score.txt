@@ -1,0 +1,7 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+s3fp01    SCORED             LANDED     PASS      TESTS 7/7
+s3fp02    (pending)          running    INCOMPLETE no end marker yet — not a void
+s3fp03    (pending)          running    INCOMPLETE no end marker yet — not a void
+
+  ⛔ WAVE INCOMPLETE: 2 of 3 cells have not ended. These numbers are NOT the result.
+  ENDED 1/3 · LANDED 1 · SCORABLE 1 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 0 · NOT-LANDED 0 · FULL PASS 1 of 1 scored
