@@ -973,3 +973,6 @@ Paxos salt-diet would read 0 / 1 (+2 unscorable) and not 0 / 1 (+2 censored); an
 - with "a pass is a pass" and "a halt is never a failure" (§P2) for these cells too, FreeList a `?` and Paxos a `+`: one sign moves alone, and toward the method.
 
 Neither is a result. The question was raised by the seat `paper`; that rule (a) settles it was found by the seat `gemini`.
+
+## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
+`l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/correctness-v3-moved.txt`, and in `correctness-v3-moved-vs-ruled.txt` from the state of ADDENDUM 52.

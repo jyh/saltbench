@@ -411,8 +411,11 @@ def alone_pointer_in_a_tag(r):
 
 
 # accepted by a committed list of MESSAGES, which names a published commit: the scan by itself, for CI reads a range that holds old commits. The message of that
-# commit passes, and nothing else does: no other commit, no file and no header of this one, no finding of another gate
-def listed(r, which, s, *row, want): r.accept(which + " message", s, *row); got = scan_alone(r, r.A + "..HEAD")[0]; return Alone([] if got == want else [f"exit {got}, not {want}"])
+# commit passes, and nothing else does: no other commit, no file and no header of this one, no finding of another gate; and no commit that origin does not have
+def listed(r, which, s, *row, want, public=True):
+    if public:
+        r.publish("HEAD:main")
+    r.accept(which + " message", s, *row); got = scan_alone(r, r.A + "..HEAD")[0]; return Alone([] if got == want else [f"exit {got}, not {want}"])
 
 
 def alone_listed_path(r): return listed(r, "path", message_path(r), r.w.what, want=0)
@@ -430,6 +433,69 @@ def alone_listed_name_then_another(r): s = message_name(r); r.add("b.txt", msg="
 def alone_listed_name_beside_a_path(r): return listed(r, "name", r.add("a.txt", msg=f"docs: x\n\n{box(r)}\nat {r.w.path}"), "BODY", want=1)
 def alone_listed_name_in_a_header(r): return listed(r, "name", tagged_merge(r, r.w.name, box(r)), "BODY", want=1)
 def alone_listed_name_in_a_bad_row(r): return listed(r, "name", message_name(r)[:12], "BODY", want=2)
+def alone_listed_path_by_a_short_id(r): return listed(r, "path", message_path(r)[:12], r.w.what, want=1)
+def alone_listed_name_on_the_second_line(r): return listed(r, "name", r.add("a.txt", msg="docs: x\n" + box(r)), "SUBJECT", want=1)
+def alone_listed_name_behind_a_carriage_return(r): return listed(r, "name", r.add("a.txt", msg=f"docs: x\r{box(r)}\n\nmore"), "SUBJECT", want=0)
+def alone_listed_name_behind_a_carriage_return_as_body(r): return listed(r, "name", r.add("a.txt", msg=f"docs: x\r{box(r)}\n\nmore"), "BODY", want=1)
+
+
+def alone_listed_path_in_a_header_behind_an_empty_line(r):
+    """A header line that holds only a NUL, or only a byte order mark, is no end of the headers."""
+    wrong = []
+    for mark in ("\0", "\ufeff"):
+        r.g("reset", "-q", "--hard", r.A); r.add("a.txt"); head, _, body = r.g("cat-file", "commit", "HEAD").partition("\n\n")
+        s = r.raw(f"{head}\n{mark}\nnote at {r.w.path}\n\n{body}"); r.g("push", "-q", "-f", "--no-verify", "origin", "HEAD:main"); r.accept("path message", s, r.w.what)
+        got = scan_alone(r, r.A + "..HEAD")[0]; wrong += [] if got == 1 else [f"exit {got}, not 1, behind {mark!r}"]
+    return Alone(wrong)
+
+
+def alone_name_in_a_message_by_its_line(r):
+    """The finding names the line of the message, whichever part it stands in."""
+    wrong = []
+    for msg, n in ((f"docs: {box(r)}", 1), (f"docs: x\n\n{box(r)}", 3)):
+        r.add("a.txt", f"for line {n}", msg); out = scan_alone(r, "HEAD~1..HEAD")[1]; wrong += [] if f"at line {n}\n" in out else [f"line {n} is not named"]
+    return Alone(wrong)
+
+
+# a row that the push itself brings, or that nobody has committed: the commit it names is not public yet, so the row accepts nothing
+def alone_listed_path_not_public(r): return listed(r, "path", message_path(r), r.w.what, want=1, public=False)
+def alone_listed_name_not_public(r): return listed(r, "name", message_name(r), "BODY", want=1, public=False)
+def message_listed_path_of_its_own_push(r): s = message_path(r); r.accept("path message", s, r.w.what); return s
+def message_listed_name_of_its_own_push(r): s = message_name(r); r.accept("name message", s, "BODY"); return s
+
+
+def message_listed_path_after_a_purge(r):
+    """Origin has taken the commit back, and this clone's copy of origin's branch still names it: the row does not bring it back."""
+    r.branch("f"); s = message_path(r); r.publish("f"); git("-C", r.O, "update-ref", "-d", "refs/heads/f"); r.accept("path message", s, r.w.what); return s, ("origin", "f:g")
+
+
+def alone_public_by_the_callers_word(r):
+    """The hook has asked origin what it has now, and says so in a file: its word stands above this clone's copy of origin's refs, in both directions."""
+    s = message_path(r); r.accept("path message", s, r.w.what); f = os.path.join(r.W, ".git", "public"); wrong = []
+    for tip, want in ((s, 0), (r.A, 1), (None, 1)):
+        if tip == r.A:
+            r.publish("HEAD:main")
+        with open(f, "w", encoding="utf-8") as fh:
+            fh.write(f"^{tip}\n" if tip else "")
+        got = scan_alone(r, r.A + "..HEAD", "--public", f)[0]; wrong += [] if got == want else [f"exit {got}, not {want}, where origin has {'the commit' if tip == s else 'its parent' if tip else 'nothing'}"]
+    return Alone(wrong + ([] if scan_alone(r, r.A + "..HEAD", "--public", f + ".gone")[0] == 2 else ["a file that is not there is not exit 2"]))
+
+
+# a list that can not be read is no empty list, and no finding
+def unread(r, which, s, *row, how):
+    r.publish("HEAD:main"); r.accept(which + " message", s, *row); f = os.path.join(r.W, "scripts", BASE[which + " message"])
+    if how == "folder":
+        os.remove(f); os.mkdir(f)
+    else:
+        with open(f, "ab") as fh:
+            fh.write(b"# \xff\n")
+    got, out = scan_alone(r, r.A + "..HEAD"); return Alone(([] if got == 2 else [f"exit {got}, not 2"]) + (["a Traceback"] if "Traceback" in out else []))
+
+
+def alone_listed_path_in_a_list_that_is_a_folder(r): return unread(r, "path", message_path(r), r.w.what, how="folder")
+def alone_listed_path_in_a_list_with_a_bad_byte(r): return unread(r, "path", message_path(r), r.w.what, how="byte")
+def alone_listed_name_in_a_list_that_is_a_folder(r): return unread(r, "name", message_name(r), "BODY", how="folder")
+def alone_listed_name_in_a_list_with_a_bad_byte(r): return unread(r, "name", message_name(r), "BODY", how="byte")
 
 
 # clean pushes: what the arm must NOT refuse
@@ -569,9 +635,9 @@ def clean_merge_of_two_edits_of_one_file(r):
     r.g("checkout", "-q", "f"); r.g("merge", "-q", "-m", "merge main", "main"); return None, ("origin", "f")
 
 
-def scan_alone(r, rng):
+def scan_alone(r, rng, *more):
     p = subprocess.run([sys.executable, ".githooks/gate_scan.py", "push", "--trailers-gate", "scripts/check_commit_trailers.py", "--paths-gate",
-                        "scripts/check_private_paths.py", "--infra-gate", "scripts/check_infra_names.py", rng], cwd=r.W, env=ENV, capture_output=True)
+                        "scripts/check_private_paths.py", "--infra-gate", "scripts/check_infra_names.py", *more, rng], cwd=r.W, env=ENV, capture_output=True)
     return p.returncode, (p.stdout + p.stderr).decode("utf-8", "replace")
 
 

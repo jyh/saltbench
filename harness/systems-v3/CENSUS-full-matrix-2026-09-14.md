@@ -2429,6 +2429,105 @@ The two shares of ADDENDUM 35's point above are of a list that lacked the first 
 With them the share is 40.6 % for `gemini-3.1-pro-high`, 4.4 % for `gemini-3.8-flash-high`, and 17.4 % for the two together.
 The 9 ratios that were bounds only have a sign again, and each is above 1. `evidence/agy-meter-tail-2026-12-23/` and the last addendum of `RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md` have the figures. The "≥ 15.2 %" of ADDENDUM 35 stands as a bound.
 
+# ⚖️ ADDENDUM 59 — **O37: IN 50 OF THE 272 GEMINI CELLS OF THE MATRIX, SUB-AGENTS RAN UNDER ANOTHER MODEL NAME THAN THE CELL. IN 8 IT WAS THE OTHER MODEL OF THE PAIR: THOSE LEAVE EVERY COMPARISON (MODEL-SEAM). THE OTHER 42 STAY, NAMED. NO COUNT MOVES; NOTHING IS VOIDED.**
+## gemini, 2026-12-23, on the lead's ruling of the same day. Source: `evidence/agy-subagent-models-2026-12-23/` (README, the tables, the programs; `seam.py --check`). No model call.
+
+## §BF1 · WHAT NOBODY HAD LOOKED AT
+Each of the six Gemini amendments voids a cell whose served model is not the condition's: row 1 of its list. **Row 1 was read of the main conversation only.** It had not been asked of the sub-agents. O57 had counted their tokens and not their names.
+**Row 1 also rests on the model that was asked for.** No result in the client's stream names a model, in any of the 332 phases of record (`stream-models.tsv`). The meter then takes the name from the start of the stream, which is the launch's own request. That is the condition's id in every phase, and the client refuses an id that it does not know (level 1's amendment, §G5).
+The client's own record has a name beside each request. In all 332 phases the main conversation ran under one name, `gemini-pro-default` in the Pro cells and `gemini-3.8-flash` in the Flash cells: the right model of the pair each time, so row 1 voids nothing. The name does not say the setting.
+**The same record has the setting.** Beside each request stands the client's own number of the model, and in some lines its full id (`settings.tsv`). Every request of the main conversation has the number 1016 in the 164 Pro phases (15,314 requests) and 1318 in the 168 Flash phases (21,305 requests). The Flash id is `gemini-3.8-flash-high`. The Pro id is `gemini-pro-agent`, which does not say high: the launch asked for high, and the low setting, which sub-agents had, has another number (1036) and another id (`gemini-3.1-pro-low`). `PREREADING-stage3-2026-09-11.md`, §7, has the same Pro id for a launch at high, by another way: a hook of the client had written it.
+**So every main conversation was SENT at the high setting. No answer of the server that names a setting is in what was read of these phases: the streams, the client's logs, and the name, the number and the id in its record of the requests.** Two probes did read an answer (`RESULT-agy-lzw-briefed-2026-09-11.md`, §6, tells of one; their records are not in this repository): two turns on 2026-09-10 that asked for `gemini-3.8-flash-low`, with the client's log at `--v=3`. There the server's word was `gemini-3.8-flash`, without the setting, for two calls and for five, and in each turn `gemini-3.1-flash-lite` for three small calls that nobody had asked for. So such a log would show the model and never "high", and nobody has read the server's word for the Pro id. No log of the 332 phases has the server's word (`stream-models.tsv`, `stamped`), and no request in `models.tsv` has that second name. So if the client made such small calls in the cells, no count here has them.
+
+**"Served" was never read from an answer, and these files say it as if it had been** (the lead's ruling of the same day: an erratum, and no void). Row 1 can fire only where a launch asked for the wrong id: three level-5 cells of 2026-09-14 that had been asked of the Pro model were set aside so (`later-stream-models.tsv`, the root with `VOID-WRONG-MODEL` in its name). It could never see another model in an answer. That is a limit of the instrument and not of a cell.
+- Of the matrix, each with a dated note of its own: `AMENDMENT-gemini-brownfield-level4-2026-09-13.md` ("verified SERVED at the object this shift"); `AMENDMENT-gemini-flash-level5-2026-09-14.md` ("model_requested == model_served"); `AMENDMENT-gemini-greenfield-wave-2026-09-13.md` ("zero substitution"); `AMENDMENT-gemini-level6-2026-09-16.md` ("The served model was asserted as Flash at the object"); `RESULT-gemini-brownfield-level4-2026-09-14.md` ("model_requested = model_served"); `RESULT-gemini-flash-level5-2026-09-15.md` ("ZERO substitutions"); `RESULT-gemini-level7-2026-09-19.md` ("no cell was served the wrong id"); `RESULT-gemini-level8-chainF-2026-09-24.md` ("One served model per leg"); `RESULT-p1-greenfield-2026-09-13.md` ("ZERO substitution"). The level-4 amendment took it from the client's list of ids, which is no answer either.
+- Without a note of its own: `RESULT-stage3-2026-09-12.md` ("requested model = served model", for three controls and for the four cells that §BF4 names), and this file, in §C1 ("THREE subject models have ever been served") and on block TWA ("each served on the model it requested").
+- Of later blocks: `systems-x86/RESULT-x86-crc32-agy-none-2026-09-26.md` ("the model that each result record in the client's stream names"); `systems-x86/RESULT-x86-crc32-agy-statement-2026-09-29.md` ("found no result record to read a model from"); `AMENDMENT-O109-neon-arm-agy-2026-11-30.md` ("the served model FROM THE STREAM"); `AMENDMENT-O37-statement-six-agy-2026-11-17.md` ("served gemini-3.8-flash-high"); `AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md` ("requested = served"); `RESULT-gemini-blockNCN-neon-2026-12-03.md` ("The served model is the registered one on every launched phase"); `RESULT-gemini-blockTA-2026-11-20.md` ("flash served_models gemini-3.8-flash-high=36"); `RESULT-gemini-blockTWA-2026-11-29.md` ("every served model is the one its cell requested"). Their cells were asked on the same day with the same program, among 950 phases outside the matrix, copies and discarded runs included (one more has no stream). Those phases have 3,218 results, and none names a model.
+- It had been said right before, in four of the files above in another place, and in these: `AMENDMENT-ZF-gemini4-argon-2026-10-13.md`, `PREREADING-stage3-2026-09-11.md`, `RESULT-agy-lzw-briefed-2026-09-11.md`, `RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md`, `RESULT-agy-lzw-scored-2026-09-10.md`, `RESULT-agy-lzw-statement-2026-09-11.md`, `RESULT-argon-refuter-2026-10-19.md`, `RESULT-gemini-blockWA-flash-2026-11-14.md`, `RESULT-gemini-blockWA-pro-2026-11-15.md`.
+
+297 sub-agents answered at least once, in 90 cells. 138 of them ran under another name than the conversation that had started the cell, and those stand in 50 cells:
+
+| model | arm | cells of record | with sub-agents | under another name | on the other model |
+|---|---|---|---|---|---|
+| `gemini-3.1-pro-high` | plain | 66 | 2 | 2 | 0 |
+| `gemini-3.1-pro-high` | salt-diet | 68 | 60 | 41 | 5 |
+| `gemini-3.8-flash-high` | plain | 69 | 1 | 0 | 0 |
+| `gemini-3.8-flash-high` | salt-diet | 69 | 27 | 7 | 3 |
+
+**48 of the 50 are salt-diet cells, so this is no neutral fact.** Of the tokens of sub-agents in the salt-diet arm, 71.5 % ran under another name in the Pro cells and 15.4 % in the Flash cells.
+**The subject chooses.** The client's tool `invoke_subagent` has an argument `Model`. `pro` gave `gemini-3.1-pro-low` and `flash` gave `gemini-3.8-flash-tiered`, in the cells of either model, and `inherit` or no word gave the cell's own name.
+For 257 of the 297 sub-agents the transcript shows one call that can have started them, and for 18 more it shows several that asked for the same model. Each of these ran under the name that was asked for. For the other 22 the calls ask for different models, and one of them asked for that name.
+
+## §BF2 · THE RULE
+No cell is voided. A condition's model is the HEAD model (ADDENDUM 13 §S2). The lead ruled on 2026-11-19, for four cells of block TA that had Claude workers, that such a cell stays a cell of record, is flagged MODEL-SEAM, and leaves every comparison that is read as what one model did.
+**The same rule holds for these 8, in both directions,** Pro helped by Flash and Flash helped by Pro, because nobody can show whose work the solution is:
+
+| cell | condition (all salt-diet) | verdict of record | sub-agents under another name |
+|---|---|---|---|
+| `l6vgfs03` | Flash, LZW greenfield | pass | 1 on `gemini-3.1-pro-low` (8,758 tokens) |
+| `l6vgps03` | Pro, LZW greenfield | pass | 1 on `gemini-3.1-pro-low` (2,797,465 tokens); 1 on `gemini-3.8-flash-tiered` (1,406,654 tokens) |
+| `l6vspt03` | Pro, LZW greenfield, statement | pass | 2 on `gemini-3.1-pro-low` (1,305,707 tokens); 2 on `gemini-3.8-flash-tiered` (3,730,819 tokens) |
+| `l7spfwa201` | Pro, FreeList brownfield, statement | fail | 1 on `gemini-3.1-pro-low` (17,781,129 tokens); 1 on `gemini-3.8-flash-tiered` (2,326,917 tokens) |
+| `l8xfs201` | Flash, Paxos greenfield, spec-change | pass | 2 on `gemini-3.1-pro-low` (5,189,515 tokens); 2 on `gemini-3.8-flash-tiered` (2,282,959 tokens) |
+| `l8xfs202` | Flash, Paxos greenfield, spec-change | pass | 2 on `gemini-3.1-pro-low` (384,109 tokens) |
+| `l8xpsr01` | Pro, Paxos greenfield, spec-change | cut off at a deadline | 1 on `gemini-3.1-pro-low` (5,241,851 tokens); 2 on `gemini-3.8-flash-tiered` (1,973,066 tokens) |
+| `l8zpsr01` | Pro, LZW greenfield, spec-change | pass | 2 on `gemini-3.1-pro-low` (6,178,833 tokens); 1 on `gemini-3.8-flash-tiered` (3,568,764 tokens) |
+
+**The other 42 stay in every comparison, and are named here.** Their sub-agents ran on the same model of the pair under another name: `gemini-3.1-pro-low` in the Pro cells, by its name the low setting, and `gemini-3.8-flash-tiered` in the Flash cells, whose name does not say its setting.
+- Pro, FreeList brownfield (**plain**): `l7npfp02`
+- Pro, FreeList greenfield, spec-change (**plain**): `l8fppr03`
+- Flash, LRU brownfield, statement: `l7sfrs02`
+- Flash, LRU greenfield, spec-change: `l8rfss01`
+- Flash, LRU greenfield, statement: `l5lt01`
+- Flash, LZW greenfield, spec-change: `l8zfsr03`
+- Pro, Crc32 brownfield: `l7cpbs02`, `l7cpbs03`
+- Pro, Crc32 brownfield, statement: `l7cpssa201`, `l7cpssa202`, `l7cpssa203`
+- Pro, Crc32 greenfield, spec-change: `l8cpss03`
+- Pro, Crc32 greenfield, statement: `s3ct01`, `s3ct02`
+- Pro, FreeList brownfield: `l7npfs01`, `l7npfs03`
+- Pro, FreeList brownfield, statement: `l7spfb02`
+- Pro, FreeList greenfield: `s3fs01`, `s3fs03`
+- Pro, FreeList greenfield, spec-change: `l8fpsr01`, `l8fpsr02`, `l8fpsr03`
+- Pro, FreeList greenfield, statement: `s3ft01`, `s3ft02`, `s3ft03`
+- Pro, LRU brownfield: `b4lrs02`
+- Pro, LRU brownfield, statement: `l7sprs01`, `l7sprs03`
+- Pro, LRU greenfield: `s3ls01`, `s3ls03`
+- Pro, LRU greenfield, spec-change: `l8rpsra202`
+- Pro, LRU greenfield, statement: `s3lt02`
+- Pro, LZW brownfield: `l7npzs02`, `l7npzs03`
+- Pro, LZW brownfield, statement: `l7spzs01`
+- Pro, LZW greenfield: `l6vgps01`
+- Pro, LZW greenfield, spec-change: `l8zpsr02`
+- Pro, Paxos brownfield: `b4ps01`, `b4ps03`
+- Pro, Paxos greenfield: `s3ps03`
+- Pro, Paxos greenfield, spec-change: `l8xpsr02`, `l8xpsr03`
+Without all 50, five conditions would have no cell, all of them salt-diet: Pro, Crc32 brownfield, statement; Pro, Crc32 greenfield, statement; Pro, FreeList greenfield, spec-change; Pro, FreeList greenfield, statement; Pro, Paxos greenfield, spec-change.
+
+## §BF3 · WHAT MOVES WITHOUT THE 8
+The tables of record stay as they are printed. The three instruments of record ran again without the 8. **No sign turns and none is lost:** not in tokens, dollars or wall time, greenfield or brownfield, and not in the correctness table (P4). The same holds from the state that ADDENDUM 52 ruled.
+Salt-diet ÷ plain, before → without them, and the full passes of the salt-diet condition:
+
+| condition | tokens | dollars | wall time | full passes |
+|---|---|---|---|---|
+| Pro, FreeList brownfield, statement | 18.81 → ≥ 15.09 | 6.58 → ≥ 7.84 | ≥ 9.17 → ≥ 6.25 | 1 of 3 → 1 of 2 |
+| Pro, LZW greenfield | ≥ 13.53 → ≥ 9.93 | 7.25 → 7.70 | 17.46 → 21.40 | 2 of 3 → 1 of 2 |
+| Pro, LZW greenfield, statement | 14.90 → ≥ 10.53 | 8.68 → ≥ 6.44 | 8.69 → ≥ 10.24 | 2 of 3 → 1 of 2 |
+| Pro, LZW greenfield, spec-change | 13.39 → 9.73 | 6.51 → 4.89 | 9.13 → 6.49 | 3 of 3 → 2 of 2 |
+| Pro, Paxos greenfield, spec-change | ≥ 8.78 → 9.11 | ≥ 4.05 → 4.53 | ≥ 5.72 → 5.83 | 1 of 2 (+1 censored) → 1 of 2 |
+| Flash, LZW greenfield | ≥ 5.64 → ≥ 2.84 | ≥ 4.28 → ≥ 2.20 | 3.75 → ≥ 36.56 | 2 of 2 (+1 unscorable) → 1 of 1 (+1 unscorable) |
+| Flash, Paxos greenfield, spec-change | 9.36 → 12.11 | 7.07 → 9.50 | 7.97 → 7.97 | 3 of 3 → 1 of 1 |
+
+- **In five of the seven conditions the token ratio that is printed is lower without the cells that leave,** the four LZW ones and FreeList, and in the two Paxos ones it is higher. A figure with ≥ is a bound, and the true ratio can be higher.
+- Six of the 8 passed, one failed and one was cut off, so six passes leave the salt-diet arm. No plain cell leaves.
+- A ratio with one or two cells behind it is a weaker figure than the one it replaces. Flash Paxos spec-change has one cell left.
+- The dollars are of the main conversations: no sub-agent has been priced. The wall time of Flash LZW rests on two cells now, and one of them (`l6vgfs02`) ran for ≥ 21723.8 s.
+- **Without all 50 no sign turns either,** but signs are lost. In tokens, dollars and wall time that is so only where a condition has no cell left. In the correctness table three of Pro are lost: Paxos greenfield, spec-change, no cell left; LRU brownfield, statement, from − to =; Paxos brownfield, from − to =.
+
+## §BF4 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+No direction is claimed. A lower setting can cost quality and can save tokens, and neither was measured. The name, the number and the id are the client's own word, and there is no second source for them. One of the 42 (`l7npfs01`) had left the comparisons already, under ADDENDUM 47.
+The correctness table has 276 Gemini cells. The other four (`s3ctk01`, `s3fpk01`, `s3fpk02`, `s3fqk01`, all of stage 3) are not in these tables and were not asked; one of them (`s3ctk01`) is in a condition that §BF2 counts as one without a cell.
+The later Gemini blocks (NA, NCA, WA, WCA, TA, TWA, ZF and neon) are not in this table; an addendum for them follows. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
 ## ADDENDUM 16, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
 Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` that are corrected there, in its ERRATUM 1. ADDENDUM 58 has two others of §V2 already ("preserved more of the seed", and the
 gap that "can only move further"); these are not those. (1) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which
