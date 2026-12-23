@@ -8,9 +8,10 @@ What was appended later is no part of that output. A code block there has to be,
 addendum, and the line above it has to name that file; that those files come out of their own programs is what --recuts asks:
 evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py; the third of the cost tables, evidence/agy-held-turns-2026-12-23/recut.py --check, has
 a row of its own in the list of checkers. Any other line of a table or a code
-block is an error, above the output or after it, and the lines above the output are pinned as published. See result_blocks.py for the count of figures.
+block is an error, above the output or after it, and the lines above the output are pinned as published. WHOLE pins each file byte for byte, as `prose` does in result_blocks.py: an addendum
+changes it, and the RED line shows the new pin. See result_blocks.py for the count of figures.
 
-WHAT IT DOES NOT SEE: the prose of the addenda (the number of its figures is printed), what result_blocks.py says that it does not see in a heading, and an error in the program or in its inputs: the same program
+WHAT IT DOES NOT SEE: whether the prose of the addenda was right on the day it was pinned (the number of its figures is printed), what result_blocks.py says that it does not see in a heading, and an error in the program or in its inputs: the same program
 printed the file. rc 0 the file is the output, 1 not, 2 usage."""
 import contextlib, functools, io, os, re, subprocess, sys, tempfile
 
@@ -31,6 +32,7 @@ BLOCKS = {name: [(RECUT[0], 'recut/%s-moved.txt' % s), (RECUT[1], '%s-moved-vs-r
           for name, s in ((V2, 'descriptive-v2'), (O57, 'descriptive-v2-O57'), (COST, 'cost-v3'), (RIGHT, 'correctness-v3'), (ZF, 'ZF'))}
 BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt'))
 ABOVE = {O57: '804483437fd3', ZF: '1b1e484eb26b'}      # what stands above the output, by its sha256, 12 characters: in the others nothing does
+WHOLE = {V2: '04e5788cb559', O57: '2f2fa6e2cfde', COST: '7bd7568f3cfc', RIGHT: '9acb336b849e', ZF: '603210041c68'}      # each published file, byte for byte
 O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
 AT_HEAD = re.compile(r'(?<=at repo head `)[0-9a-f]{12}(?=`)')
 rows = lambda p: [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if not l.startswith('#')]
@@ -149,6 +151,14 @@ def selftest():
                 for f in sorted(x for x in os.listdir(where) if x.endswith('.txt') and x != os.path.basename(its)):
                     swaps.append(('its block %s is %s' % (its, f), whole[:i] + whole[i:a].replace(os.path.basename(its), f) + open(os.path.join(where, f), encoding='utf-8').read().strip('\n') + '\n' + whole[z - 3:]))
                 swaps += [('its block %s under another name' % its, whole[:i] + whole[i:a].replace('-moved', '-other') + whole[a:]), ('its block %s taken out' % its, whole[:i] + whole[z:]), ('its block %s doubled' % its, whole[:z] + '\n\n' + whole[i:z] + whole[z:])]
+            for what, new in (('a word more in its last line', whole.rstrip('\n') + ' not\n'), ('its last line as a quotation', '\n> '.join(whole.rstrip('\n').rsplit('\n', 1)) + '\n')):      # no figure moves: the pin alone sees it
+                with open(copy, 'w', encoding='utf-8') as f:
+                    f.write(new)
+                n += 1
+                with contextlib.redirect_stdout(io.StringIO()):
+                    seen_by_pin, published = check(copy, name).end(prose=WHOLE[name]), check(os.path.join(H, name), name).end(prose=WHOLE[name])
+                if not seen_by_pin or published:
+                    missed += 1; print('NOT seen: %s, %s' % (name, what))
             for what, new in swaps:
                 n += 1; assert new != whole, what
                 if not red(name, new.split('\n')):
@@ -174,4 +184,4 @@ if __name__ == '__main__':
         sys.exit(selftest() if a == ['--selftest'] else recuts())
     if len(a) != 1 or os.path.basename(a[0]) not in PROGRAM:
         print('usage: generated-tables-verify.py --selftest | --recuts | one of: ' + ' '.join(PROGRAM)); sys.exit(2)
-    sys.exit(check(a[0], os.path.basename(a[0])).end())
+    sys.exit(check(a[0], os.path.basename(a[0])).end(prose=WHOLE[os.path.basename(a[0])]))
