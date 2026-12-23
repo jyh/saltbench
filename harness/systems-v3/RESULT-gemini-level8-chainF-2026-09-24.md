@@ -195,3 +195,6 @@ In 16 of the 20 an agent had taken a step in the last 26 s. In the other 4 nothi
 The turn loop sends its next message after such a turn, and the cell goes on. But it was met in one arm only, and §4, which is there to split the caps by arm, should have said so.
 
 What does not move: every verdict, reach and token figure, and the kills by arm. Nor does the sign that §5 reads: in each of the 12 comparisons every salt-diet cell, cut or not, has more T than every plain one. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE (2026-12-23, gemini) on "One served model per leg" — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell. It had not been asked of the sub-agents. In 15 of the 60 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in four of those on the other model of the pair (`l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.

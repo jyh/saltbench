@@ -1,0 +1,102 @@
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  GONE | gemini-3.1-pro-high | LZW | $0.73 | $5.27 | $0.84 | $7.29 |
+  GONE | gemini-3.8-flash-high | LZW | $0.89 | ≥ $3.81 | $1.12 | $3.08 |
+
+## $2 · brownfield — median modelled list-price dollars per condition
+  GONE | gemini-3.1-pro-high | FreeList | $1.03 | $6.83 | $0.92 | $6.06 |
+
+## $3 · spec-change (greenfield only) — median modelled list-price dollars per condition
+  GONE | gemini-3.1-pro-high | LZW | $1.65 | $10.73 |
+  GONE | gemini-3.1-pro-high | Paxos | $1.80 | ≥ $7.29 |
+  GONE | gemini-3.8-flash-high | Paxos | $2.28 | $16.16 |
+
+## $4 · salt-diet ÷ plain, greenfield, modelled list-price dollars (v2 §D4's rule)
+  OLD  | gemini-3.1-pro-high | LZW | 7.25 | 8.68 | 6.51 |
+  NEW  | gemini-3.1-pro-high | LZW | 7.70 | ≥ 6.44 | 4.89 |
+  OLD  | gemini-3.1-pro-high | Paxos | ≥ 9.85 | — | ≥ 4.05 |
+  NEW  | gemini-3.1-pro-high | Paxos | ≥ 9.85 | — | 4.53 |
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 4.28 | 2.75 | 2.98 |
+  NEW  | gemini-3.8-flash-high | LZW | ≥ 2.20 | 2.75 | 2.98 |
+  OLD  | gemini-3.8-flash-high | Paxos | 3.02 | — | 7.07 |
+  NEW  | gemini-3.8-flash-high | Paxos | 3.02 | — | 9.50 |
+
+### $4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.1-pro-high | bare | 5 of 5 | none | 7.25 | 1 |
+  NEW  | gemini-3.1-pro-high | bare | 5 of 5 | none | 7.70 | 1 |
+  OLD  | gemini-3.1-pro-high | statement | 3 of 3 | none | 7.98 | 1 |
+  NEW  | gemini-3.1-pro-high | statement | 3 of 3 | none | 6.44 | 2 |
+  OLD  | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 4.50 | 1 |
+  NEW  | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 4.59 | 0 |
+  OLD  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.61 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.42 | 1 |
+
+### $ brownfield ratios (in the file, not in $4)
+  OLD  | gemini-3.1-pro-high | FreeList | 6.62 | 6.58 |
+  NEW  | gemini-3.1-pro-high | FreeList | 6.62 | ≥ 7.84 |
+
+## W1 · greenfield — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | LZW | 218 s | 3,806 s | 235 s | 2,044 s |
+  GONE | gemini-3.8-flash-high | LZW | 308 s | 1,156 s | 339 s | 739 s |
+
+## W2 · brownfield — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | FreeList | 313 s | 4,793 s | 268 s | ≥ 2,458 s |
+
+## W3 · spec-change (greenfield only) — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | LZW | 512 s | 4,677 s |
+  GONE | gemini-3.1-pro-high | Paxos | 560 s | ≥ 3,207 s |
+
+## W4 · salt-diet ÷ plain, greenfield, wall seconds (v2 §D4's rule)
+  OLD  | gemini-3.1-pro-high | LZW | 17.46 | 8.69 | 9.13 |
+  NEW  | gemini-3.1-pro-high | LZW | 21.40 | ≥ 10.24 | 6.49 |
+  OLD  | gemini-3.1-pro-high | Paxos | ≥ 16.70 | — | ≥ 5.72 |
+  NEW  | gemini-3.1-pro-high | Paxos | ≥ 16.70 | — | 5.83 |
+  OLD  | gemini-3.8-flash-high | LZW | 3.75 | 2.18 | 2.61 |
+  NEW  | gemini-3.8-flash-high | LZW | ≥ 36.56 | 2.18 | 2.61 |
+
+### W4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.1-pro-high | statement | 4 of 4 | none | 8.07 | 2 |
+  NEW  | gemini-3.1-pro-high | statement | 4 of 4 | none | 8.84 | 3 |
+  OLD  | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 6.91 | 1 |
+  NEW  | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 6.49 | 0 |
+  OLD  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.19 | 0 |
+  NEW  | gemini-3.8-flash-high | bare | 5 of 5 | none | 2.19 | 1 |
+
+### W brownfield ratios (in the file, not in W4)
+  OLD  | gemini-3.1-pro-high | FreeList | 15.30 | ≥ 9.17 |
+  NEW  | gemini-3.1-pro-high | FreeList | 15.30 | ≥ 6.25 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps03 | 5.2674 | 1787.3 | - | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | LZW | greenfield | salt-diet | statement | l6vspt03 | 7.2924 | 2043.6 | - | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs03 | 5.4756 | 1155.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | statement | l7spfwa201 | 6.0646 | 2900.5 | - | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 3031.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.1-pro-high | LZW | greenfield | salt-diet | spec-change | l8zpsr01 | 14.7978 | 5025.0 | - | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 11401.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs202 | 14.0587 | 5512.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  ADDED | gemini-3.1-pro-high | LZW | $0.73 | $5.59 | $0.84 | ≥ $5.41 |
+  ADDED | gemini-3.8-flash-high | LZW | $0.89 | ≥ $1.96 | $1.12 | $3.08 |
+
+## $2 · brownfield — median modelled list-price dollars per condition
+  ADDED | gemini-3.1-pro-high | FreeList | $1.03 | $6.83 | $0.92 | ≥ $7.23 |
+
+## $3 · spec-change (greenfield only) — median modelled list-price dollars per condition
+  ADDED | gemini-3.1-pro-high | LZW | $1.65 | $8.07 |
+  ADDED | gemini-3.1-pro-high | Paxos | $1.80 | $8.16 |
+  ADDED | gemini-3.8-flash-high | Paxos | $2.28 | $21.70 |
+
+## W1 · greenfield — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | LZW | 218 s | 4,664 s | 235 s | ≥ 2,408 s |
+  ADDED | gemini-3.8-flash-high | LZW | 308 s | ≥ 11,279 s | 339 s | 739 s |
+
+## W2 · brownfield — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | FreeList | 313 s | 4,793 s | 268 s | ≥ 1,675 s |
+
+## W3 · spec-change (greenfield only) — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | LZW | 512 s | 3,323 s |
+  ADDED | gemini-3.1-pro-high | Paxos | 560 s | 3,268 s |
+
+#RECUT cost-v3: key width 0; old 900 rows, new 892; moved 16, gone 19, added 11

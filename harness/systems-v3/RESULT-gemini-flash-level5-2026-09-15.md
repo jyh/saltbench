@@ -316,3 +316,6 @@ Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap
    difficulty of the tasks is not measured.
 
 What does not move: every row, count, score and sign. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE (2026-12-23, gemini) on section 1, "ZERO substitutions" — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell. It had not been asked of the sub-agents. In 1 of the 42 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.

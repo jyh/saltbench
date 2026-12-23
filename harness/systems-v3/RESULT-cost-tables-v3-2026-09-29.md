@@ -1298,3 +1298,6 @@ The addendum on sub-agents says that the first phases of the level-8 cells "left
 
 By model it is 40.6 % for `gemini-3.1-pro-high` and 4.4 % for `gemini-3.8-flash-high` in the salt-diet arm, where NOTE 1 has the lower figures of O57's list. Of the token ratios that NOTE 1 counts, the nine ratios that were printed as
 bounds only have their signs again, and all nine are above 1. The dollars of this file were not priced again.
+
+## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
+`l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/cost-v3-moved.txt`, and in `cost-v3-moved-vs-ruled.txt` from the state of ADDENDUM 52.

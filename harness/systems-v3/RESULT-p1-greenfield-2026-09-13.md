@@ -90,3 +90,6 @@ in the set, and *the margin is the finding the rate discards.*
    `RESULT-stage3-2026-09-12.md`: three met a refusal of this harness's own fence, and the fourth was held open by commands that it had left running.
 
 What does not move: every score, and section 4's conclusion that no comparison of pass rates is published here. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE (2026-12-23, gemini) on section 1, "ZERO substitution" — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell. It had not been asked of the sub-agents. In 11 of the 38 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.

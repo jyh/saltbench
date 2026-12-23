@@ -948,3 +948,6 @@ does **not** bear on §L7A6.4, which stands unchanged: **level 7 will exclude fe
 disproportionately salt-diet, and that is the repair working, not a result.** ⛔ **The exclusion registered
 here is a THIRD kind and is not pooled with either** — it is one cell removed for a caller-side instrument
 refusal, not a P-PERSIST exclusion. ***A wave is not a test of the instrument it runs on.***
+
+## NOTE (2026-12-23, gemini) on row 1 of §K7, the served model — appended; nothing registered moves
+Row 1 was read of the main conversation of each cell, and there it holds for all of them. It had not been asked of the sub-agents. In 16 of the 84 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in one of those on the other model of the pair (`l7spfwa201`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
