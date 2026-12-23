@@ -5,7 +5,7 @@
   check_result_files.py --local      the commands marked LOCAL too: they also read receipts of the runs that are not in this repository
   check_result_files.py --list       the files that have NONE
   check_result_files.py --programs   the programs of the commands that a clone can run, for the step that asks each of them for its --selftest
-  check_result_files.py --self-test  a file that is not on the list, a row without its file, a double row, an empty command, a command that does
+  check_result_files.py --self-test  a file that is not on the list, a checker that no row runs, a row without its file, a double row, an empty command, a command that does
                                      not name its file or that can hide a red, and a red checker are each refused; the list as it stands is accepted
 
 A RESULT is a tracked file RESULT*.md. A new one is a red mark on its change until somebody writes its row, so a result without a checker
@@ -20,9 +20,12 @@ LIST = os.path.join(ROOT, 'harness', 'RESULT-CHECKERS.tsv')
 LIMIT = 120                            # seconds for one command; the slowest took 6 on the day this was written
 
 
+def everything():
+    return subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout.split('\0')
+
+
 def tracked():
-    out = subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout.split('\0')
-    return [f for f in out if os.path.basename(f).startswith('RESULT') and f.endswith('.md')]
+    return [f for f in everything() if os.path.basename(f).startswith('RESULT') and f.endswith('.md')]
 
 
 def rows():
@@ -61,6 +64,12 @@ def wrong_list(files, table):
             + ['on the list twice: %s with %r' % r for r in sorted(set(table)) if table.count(r) > 1] + ['no command and no NONE: %s' % n for n, c in table if not c]
             + ['NONE beside a command: %s' % n for n, c in table if c == 'NONE' and names.count(n) > 1]
             + ['a command that does not name its file, or that can hide a red: %s: %s' % (n, c) for n, c in table if c not in ('', 'NONE') and not own(n, c)])
+
+
+def unrun(files, table, tracked_files):
+    """the checkers that a RESULT has by their names (its own name, and `verify`) and that no command names"""
+    stems = [os.path.basename(f).removesuffix('.md') for f in files]; commands = ' '.join(c for _, c in table)
+    return ['a checker that no row runs: %s' % f for f in tracked_files if f.endswith('.py') and 'verify' in f and any(os.path.basename(f).startswith(s + '-') for s in stems) and os.path.basename(f) not in commands]
 
 
 def run(command):
@@ -104,6 +113,7 @@ def self_test():
             ('NONE beside a command', bool(wrong_list(small, [some, (some[0], 'NONE')])), True), ('a LOCAL command, not run', judge(small, [(some[0], 'LOCAL ' + one)], quiet), True), ('a LOCAL command, run', judge(small, [(some[0], 'LOCAL ' + one)], quiet, True), False),
             ('a command with the name of its file', red('python3 %s-verify.py && python3 x.py %s.md' % (stem, stem)), False), ('the checker of another file', red(other[1]), True), ('no checker', red('true'), True), ('a LOCAL command whose program is not there', red('LOCAL python3 harness/no-such.py'), True)]
     arms += [('a command that hides a red with %r' % x, red('python3 %s-verify.py%s' % (stem, x)), True) for x in ('; true', ' || true', ' & true', ' # x', '\ntrue')]
+    arms += [('every checker by name has a row', not unrun(files, table, everything()), True), ('a checker that no row runs', unrun(['a/RESULT-x.md'], [('a/RESULT-x.md', 'python3 a/RESULT-x-tables-verify.py')], ['a/RESULT-x-tables-verify.py', 'a/RESULT-x-verify.py', 'a/RESULT-xy-verify.py', 'a/RESULT-x-verify.md']), ['a checker that no row runs: a/RESULT-x-verify.py'])]
     run_by = programs(table); arms += [('a program behind a cd', programs([('x', 'cd a/b && python3 c.py --check d.py'), ('y', 'LOCAL python3 e.py'), ('z', 'NONE')]) == ['a/b/c.py'], True), ('every program of the list is there', bool(run_by) and all(os.path.isfile(os.path.join(ROOT, p)) for p in run_by), True)]
     arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True)]
     arms += [('a command that is not a program of Python in a file: %r' % x, red(x % ('harness/%s-verify.py' % stem)), True) for x in
@@ -127,4 +137,7 @@ if __name__ == '__main__':
     if '--programs' in sys.argv:
         print('\n'.join(programs(rows())))
         sys.exit(0)
-    sys.exit(0 if judge(tracked(), rows(), local='--local' in sys.argv) else 1)
+    green = judge(tracked(), rows(), local='--local' in sys.argv); idle = unrun(tracked(), rows(), everything())
+    for i in idle:
+        print('FAIL ' + i)
+    sys.exit(0 if green and not idle else 1)
