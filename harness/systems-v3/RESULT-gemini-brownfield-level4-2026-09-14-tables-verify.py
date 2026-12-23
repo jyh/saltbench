@@ -112,7 +112,8 @@ def check(path):
     (late,) = set(DECLARED) - set(SAID); assert set(SAID) < set(DECLARED) and CLAIMS[late, C[late]['root']]['heading'] == 'no' and C[late]['claims'] == 'PARTIAL=6'; D.heading('one more cell declared itself, `%s`' % late)
     D.phrase('%s salt-diet cells declare requirements not met, and not %s.' % (of(s, DECLARED), of(s, SAID))); D.phrase('Where §R5 says n = %d, read n = %d.' % (len(SAID), len(DECLARED))); D.phrase('they are %.4f (plain) and %.4f (salt-diet)' % tuple(mean(map(kept, arm(a))) for a in ARMS))
     D.phrase('differ by %s in wall clock, where §R4 says 36%%** (%.1f s and %.1f s;' % (more('wall_s'), num(y, 'wall_s'), num(x, 'wall_s')))
-    open_ = ('b4lzsb02', 'b4lzsb01', 'b4fs01'); assert not set(open_) & set(DECLARED) and set(open_) <= set(arm(s)); D.phrase('`%s` (%s), `%s` (%s) and `%s` (%s) do' % tuple(v for c in open_ for v in (c, TESTS[c])))      # which three they are is read from the notes, by eye; D.phrase('All %d rows of §R1 came out equal' % n)
+    open_ = ('b4lzsb02', 'b4lzsb01', 'b4fs01'); assert not set(open_) & set(DECLARED) and set(open_) <= set(arm(s)); D.phrase('`%s` (%s), `%s` (%s) and `%s` (%s) do' % tuple(v for c in open_ for v in (c, TESTS[c])))      # which three they are is read from the notes, by eye
+    D.phrase('All %d rows of §R1 came out equal' % n)
     return D
 
 
