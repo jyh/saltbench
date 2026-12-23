@@ -9,6 +9,7 @@
 THE RULE is the lead's (2026-12-23), the one of census ADDENDUM 59: a cell with a sub-agent on ANOTHER MODEL stays a cell of record, is flagged MODEL-SEAM and leaves every comparison; a sub-agent of the cell's own model under
 another name is only named. The registered figure of a block stays as it is printed; the figure without the flagged cells stands beside it and was found afterwards.
 HOW THE LINES ARE MADE. The generators of record run unchanged over a folder of links in which ONE input says that the cell leaves. THE CONTROL: with the input as it is, each line that they print stands in the block's RESULT.
+No generator sees a home folder, so a clone gives what the author's box gives. Neon's score receipts are in the repository. Those of NCA and WCA are not: there the block's own cells.tsv stands in for them, and its whole table has to come out again.
 models.tsv and calls.tsv were read on the run box by ../agy-subagent-models-2026-12-23/read_models.py; its header says what the columns are."""
 import collections, csv, io, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -58,12 +59,13 @@ def join(cells, M, K):
     for k in K: asked[k['cell'], k['phase'], k['sub']].add(k['model'])
     for c in cells:
         R = [c['root']] if c['root'] in roots[c['cell']] else sorted(x for x in roots[c['cell']] if c['root'] is None or x.startswith(c['root'] + '-a'))
-        if len(R) != 1: bad.append('%s %s: %d roots in models.tsv, not one' % (c['block'], c['cell'], len(R))); c.update(subs=0, names={}, phases={}, other={}, asked={}); continue
-        c['root'] = R[0]; mine = [m for m in at[c['cell'], R[0]] if m['label'] != '-']; main = {m['label'] for m in mine if m['role'] == 'main'}; names = collections.defaultdict(lambda: [set(), 0]); ask = collections.defaultdict(set)
+        if len(R) != 1: bad.append('%s %s: %d roots in models.tsv, not one' % (c['block'], c['cell'], len(R))); c.update(subs=0, names={}, phases={}, other={}, asked={}, main=set(), silent=[]); continue
+        c['root'] = R[0]; every = at[c['cell'], R[0]]; mine = [m for m in every if m['label'] != '-']; main = {m['label'] for m in mine if m['role'] == 'main'}; names = collections.defaultdict(lambda: [set(), 0]); ask = collections.defaultdict(set)
         if {family(x) for x in main} != {c['block'].split()[1]}: bad.append('%s %s: the main conversation ran as %s' % (c['block'], c['cell'], sorted(main)))
         for m in mine:
             if m['role'] == 'sub' and m['label'] not in main:
                 n = names[m['label']]; n[0].add((m['phase'], m['conversation'])); n[1] += sum(int(m[k]) for k in ('input', 'cache_read', 'output')); ask[m['label']] |= asked[m['cell'], m['phase'], m['conversation']] or {'no call'}
+        spoke = {(m['phase'], m['conversation']) for m in mine}; c.update(main=main, silent=sorted({m['conversation'] for m in every if m['role'] == 'sub' and (m['phase'], m['conversation']) not in spoke}))
         c.update(subs=len({(m['phase'], m['conversation']) for m in mine if m['role'] == 'sub'}), names={k: (len(v[0]), v[1]) for k, v in sorted(names.items())}, phases={k: sorted({x[0] for x in v[0]}) for k, v in names.items()}, asked=ask)
         c['other'] = {k: v for k, v in c['names'].items() if family(k) != c['block'].split()[1]}
     return bad
@@ -84,6 +86,17 @@ def table(*a, **k):
 g.table = table; sys.argv = ['x', '--summary']; g.main()"""
 
 
+NCA_ = """import csv, sys; sys.dont_write_bytecode = True; sys.path.insert(0, %r); import nca_cells_gen as g; LEVER = %r
+with open(g.HERE + '/cells.tsv', encoding='utf-8') as f: R = list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\\t', quoting=csv.QUOTE_NONE))
+S = 'verdict TESTS REGRESSIONS CLAUSE truncated interface score_receipt'.split()
+g.receipts = lambda: {r['root'] + ('-a' + r['attempt'] if int(r['attempt']) > 1 else ''): dict({k: r[k] for k in S}, cell=r['id']) for r in R if r['score_receipt'] != 'UNSCORED'}
+g.g_receipts = lambda: {(r['id'], r['g_sha12']): (r['g_tests'] + ' ' + r['g_verdict'], r['g_receipt']) for r in R if r['g_receipt'] not in ('COPY', 'NONE')}
+T = g.table(); off = [(a['root'], k) for a, b in zip(T, R) for k in g.COLS if k not in LEVER and str(a[k]) != b[k]]
+if off or len(T) != len(R): sys.exit('cells.tsv does not come out again: %%s' %% off[:5])
+print('\\n'.join(g.summary(T)))"""
+LEVER = 'ctl_reads', 'flag', 'briefing', 'persist'      # the columns that the census of control reads sets
+
+
 def generated(folder, script, name=None, text=None, flagged=None, made={}):
     """what the generator of record prints; with the input `name` replaced by `text`, or (TWA, which has no such input) with the cells of `flagged` marked as truncated"""
     key = folder, script, name, text, flagged
@@ -97,7 +110,8 @@ def generated(folder, script, name=None, text=None, flagged=None, made={}):
             for i, p in enumerate(parts): src += '/' + p; dst += '/' + p; links(src, dst, (parts[i + 1],) if i + 1 < len(parts) else (name,))
             if name:
                 with open(os.path.join(dst, name), 'w', encoding='utf-8') as f: f.write(text)
-            p = subprocess.run([sys.executable, '-B', *((os.path.join(dst, script), '--summary') if flagged is None else ('-c', TWA % (dst, list(flagged))))], cwd=dst, capture_output=True, text=True)
+            run = ('-c', TWA % (dst, list(flagged))) if flagged is not None else ('-c', NCA_ % (dst, LEVER if name else ())) if script == 'nca_cells_gen.py' else (os.path.join(dst, script), '--summary')
+            p = subprocess.run([sys.executable, '-B', *run], cwd=dst, capture_output=True, text=True, env=dict(os.environ, HOME='/nonexistent', NEON_RUNS='receipts'))
             if p.returncode: raise SystemExit('%s/%s ended %d: %s' % (folder, script, p.returncode, p.stderr[-500:]))
             made[key] = p.stdout.split('\n')
     return made[key]
@@ -144,6 +158,7 @@ def pairs(F):
     ta = 'blockTA-result-2026-11-20', 'ta_result_gen.py'; new = [c for c in F['TA Flash'] if c['row']['swarm_added_models'] == '-']
     out['TA Flash'] = both('TA', generated(*ta), generated(*ta, 'swarm.tsv', altered(read(EV, ta[0], 'swarm.tsv'), ('cell', 'root'), {3: label}, new)), 'flash ', [RESULT['TA Flash']])
     out['NCN neon'] = both('NCN', generated(*O109), generated(*O109, CTL, altered(read(EV, O109[0], CTL), ('root',), {1: say, 2: label}, F['NCN neon'])), 'NCN ', [RESULT['NCN neon']])
+    out['NCN phase 2'] = both('NCN', generated(*O109), generated(*O109, CTL, altered(read(EV, O109[0], CTL), ('root',), {1: say, 2: label}, [c for c in F['NCN neon'] if any('2' in c['phases'][k] for k in c['other'])])), 'NCN ', [RESULT['NCN neon']])      # what hangs on the whole cell
     four = generated(*NCA), generated(*NCA, CTL, altered(read(EV, NCA[0], CTL), ('root',), {1: say, 2: label}, F['NCA Flash'] + F['NCA argon'] + F['WCA argon']))
     for b in 'NCA Flash', 'NCA argon', 'WCA argon': out[b] = both(b, *four, b.replace(' ', '-').replace('Flash', 'flash') + ' ', [RESULT[b]])
     tw = 'blockTWA-result-2026-11-28', 'twa_result_gen.py'; out['TWA Flash'] = both('TWA', generated(*tw), generated(*tw, flagged=tuple(c['cell'] for c in F['TWA Flash'])), 'flash ', [RESULT['TWA Flash']])
@@ -191,6 +206,8 @@ def compute(M, K, cells=None):
     for c in cells:
         if c['other']: F[c['block']].append(c)
     bad += ['%s does not say that a mismatch VOIDS' % f for f in VOIDS if 'mismatch VOIDS' not in flat(read(V3, f))]
+    bad += ['O109 does not say what it does beside the void'] * ('mismatch VOIDS the cell and HOLDS the arm for the lead' not in flat(read(V3, VOIDS[-1])))
+    bad += ['%s does not say that (iii) holds' % f for f in RESULT.values() if not re.search(r'\(iii\).{0,90}?\b(HELD|[Hh]olds)\b', flat(read(V3, f)).replace('*', ''))]
     f = io.StringIO(); w = csv.writer(f, delimiter='\t', lineterminator='\n'); w.writerow('block cell root problem arm verdict truncated sub_agents flag label phases conversations tokens asked_for'.split())
     for c in cells:
         for k, (n, t) in c['names'].items(): w.writerow((c['block'], c['cell'], c['root'], c['problem'], c['arm'], c['verdict'], 'yes' if c['cut'] else 'no', c['subs'], 'MODEL-SEAM' if c['other'] else '-', k, ','.join(c['phases'][k]), n, t, ','.join(sorted(c['asked'][k]))))
@@ -199,6 +216,7 @@ def compute(M, K, cells=None):
         P, more = pairs(F); bad += more; Q, I, reach = predictions(cells, P)
         move = []
         for b, L in P.items():
+            if b not in RESULT: continue
             d = [x for x in L if x[0] != x[1]]; move.append('== %s: %d flagged, %d lines, %d move' % (b, len(F[b]), len(L), len(d))); move += [s for x, y in d for s in ('-' + x, '+' + y)]
         files.update({'moved.txt': '\n'.join(move) + '\n', 'predictions.txt': ''.join('== %s\n   all cells: %s\n   without the flagged: %s\n' % q for q in Q)})
         import words; texts = words.texts(cells, F, P, I, reach, sys.modules[__name__])
@@ -236,6 +254,8 @@ def main(a):
     for b in RESULT:
         def turned(b=b): C = of_record(); c = next(c for c in C if (c['block'], c['arm']) == (b, 'salt-diet') and c['verdict'] == 'PASS'); c['verdict'] = 'FAIL'; return again(cells=C)
         plant('a pass of %s called a fail' % b, CENSUS + ' does not have its text', turned)
+    for b in 'NCA-flash', 'WCA-argon':
+        c = next(r for r in rows(read(EV, NCA[0], 'cells.tsv')) if r['block'] == b and r['counted'] == 'yes'); plant('a token in the cells.tsv of ' + b, 'cells.tsv does not come out again', lambda c=c: generated(*NCA, 'cells.tsv', altered(read(EV, NCA[0], 'cells.tsv'), ('block', 'root'), {6: lambda x: str(int(x['T']) + 1)}, [dict(c, cell=c['id'])])))
     for f in MADE: plant('a digit of ' + f, f + ' does not come out', lambda f=f: check(made, texts, [], dict(files, **{f: re.sub(r'\d(?=\D*\Z)', lambda m: str((int(m[0]) + 1) % 10), files[f], count=1)}), docs))
     for f, t in texts.items():
         for m in re.finditer(r'\d+', t): plant('a figure of the text in %s at %d' % (f, m.start()), f + ' does not have its text', lambda f=f, t=t, m=m: check(made, texts, [], files, dict(docs, **{f: docs[f].replace(t, t[:m.start()] + str(int(m[0]) + 1) + t[m.end():])})))

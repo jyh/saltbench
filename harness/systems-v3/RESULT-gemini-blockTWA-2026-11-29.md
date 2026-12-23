@@ -155,4 +155,4 @@ The signatures are those of our own reference solution, which has the same gap f
 One cell of this block had a sub-agent on another model than the cell:
 - `twanfs201` (NTT, salt-diet, pass, truncated): 1 on `gemini-4-hydrogen-tiered-high` (150,371 tokens)
 By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. Nothing moves: it had left the comparisons already, as truncated. Prediction (i) holds in 2 of 2, strictly in two, with it and without it.
-The cut selects, for salt-diet cells ask for helpers more often: what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.
+The cut selects, for a helper on another model is more often in a salt-diet cell (31 of the 37 places of census ADDENDUM 60): what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.

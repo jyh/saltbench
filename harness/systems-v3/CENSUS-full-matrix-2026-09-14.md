@@ -2554,11 +2554,12 @@ ADDENDUM 59 asked the cells of the matrix under which model their sub-agents ran
 | ZF argon | 66 and 66 | 125 | 0 | 0 |
 | ZF Flash | 66 and 66 | 81 | 9 | 0 |
 
-**The subject chose the word, and the client chose the model.** Each of the 37 helpers on hydrogen had been asked for in a call of `invoke_subagent` with `Model: pro` or `Model: flash`. In the cells of the matrix those two words had given 3.1 Pro (low) and 3.8 Flash (tiered). No call of that tool names the six Claude workers of TA: they came through the client's tool `swarm` (ADDENDUM 50).
+**The subject chose the word, and the client chose the model.** Each of the 37 helpers on hydrogen had been asked for in a call of `invoke_subagent` with `Model: pro` or `Model: flash`. In the cells of the matrix those two words had given 3.1 Pro (low) and 3.8 Flash (tiered). No call of that tool names the six Claude workers of TA: they came through the client's tool `swarm` (ADDENDUM 50). Nor does one name the six helpers of `nalsps03` on 3.8 Flash, with 16,414,963 tokens the most in the list; how they came is not known.
+**The names are read by their first letters.** So the main conversation of 12 ZF cells, `gemini-4-argon-d`, is argon, and one request in that of `zfffbss201`, `gemini-3.8-flash-n`, is 3.8 Flash. One helper (`twawfs101`) never answered: it has no name and is not counted.
 
 ## §BG2 · THE RULE, AND WHAT ITS WORDS WOULD DO
 **The lead's ruling is the one of ADDENDUM 59:** such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM, and leaves every comparison that is read as what one model did.
-The registrations say more than that by their bare words: "a served-model mismatch VOIDS". It stands so, or in like words, in NA, WA, TA, NCA, TWA and O109, and WCA and ZF carry it from an older one. **Each block asked this of the main conversation, from the client's stream, and there it holds in every cell. Nobody had asked it of the sub-agents.** We chose this reading when the results were known, so here is the other one too: the passes and cells of record if each cell of the kind were void.
+The registrations say more than that by their bare words: "a served-model mismatch VOIDS". It stands so, or in like words, in NA, WA, TA, NCA, TWA and O109, and WCA and ZF carry it from an older one. **Each block asked this of the main conversation, from the client's stream, and there it holds in every cell. Of the sub-agents nobody had asked it, but for the four cells of TA (ADDENDUM 50).** The row of O109 says more: a mismatch "VOIDS the cell and HOLDS the arm for the lead", and NCN has 15 of the 37 places. The lead reads that row of the main conversation too (2026-12-23). We chose this reading when the results were known, so here is the other one too: the passes and cells of record if each cell of the kind were void.
 
 | block | plain | salt-diet | plain, without another model | salt-diet, without another model | plain, without another name | salt-diet, without another name |
 |---|---|---|---|---|---|---|
@@ -2626,7 +2627,7 @@ The figures of each block stay as they are printed. The right column was **found
 | block | what is compared | as registered, all cells | without the flagged cells |
 |---|---|---|---|
 | TA Flash | salt-diet cells in comparisons, by problem | Luby 2 · AES 3 · Liveness 2 · MaxFlow 3 · BinomialHeap 0 · LinearScan 1 | Luby 1 · AES 2 · Liveness 0 · MaxFlow 0 · BinomialHeap 0 · LinearScan 1 |
-| TA Flash | full passes of those | 14 of 14 | 6 of 6 |
+| TA Flash | full passes of salt-diet cells, truncated ones with them | 14 of 14 | 6 of 6 |
 | NCN neon | pairs in which salt-diet used more tokens | 17 of 17 | 6 of 6 |
 | NCN neon | pairs in which it took longer | 17 of 17 | 6 of 6 |
 | NCA Flash | full passes of salt-diet in comparisons | 12 of 14 | 10 of 12 |
@@ -2642,6 +2643,7 @@ The figures of each block stay as they are printed. The right column was **found
 
 - **Not comparable without them, and no tie:** TA Flash in Liveness and MaxFlow (no salt-diet cell is left), and NCN in AES (no pair is left). TA Flash BinomialHeap had none before either.
 - TWA Flash and WA argon: nothing moves, for `twanfs201` and `wanas101` had left the comparisons already, as truncated.
+- **The whole cell leaves, whichever phase the helper ran in,** because phase 2 starts from what phase 1 left. If only a helper in phase 2 counted, salt-diet would have used more tokens in 10 of 10 pairs of NCN and not in 6 of 6, and AES could still be compared (two pairs).
 - WCN is one cell (`wcnntns101`) of a block that is not complete. The lead writes the rule into its registration before the block's cells of record run.
 
 ## §BG5 · THE REGISTERED PREDICTIONS, BOTH READINGS
@@ -2655,7 +2657,7 @@ No registered prediction names the model of a helper. **No verdict turns.**
 | NA Pro (i), the same question | 6 of 6, strictly in six | 6 of 6, strictly in six | the same |
 | NCN neon (i), reach | plain 18 of 18, salt-diet 18 of 18 | plain 12 of 12, salt-diet 9 of 9 | missed, the same |
 | NCN neon (ii), cuts | 6 of 6, strictly in three | 6 of 6, strictly in two | the same |
-| NCN neon (iii) and (iv), no cell killed, the end state equal | 36 of 36 | 21 of 21 | the same |
+| NCN neon (iv), the end state equal | 36 of 36 | 21 of 21 | the same |
 | NCA Flash (i), eligible and reached lower in salt-diet | holds | holds | the same |
 | NCA argon (i), eligible and reached lower in salt-diet | holds | holds | the same |
 | WCA argon (i), eligible and reached lower in salt-diet | missed | missed | the same |
@@ -2663,9 +2665,9 @@ No registered prediction names the model of a helper. **No verdict turns.**
 | NCA argon (ii), cuts | 6 of 6 | 6 of 6 | the same |
 | WCA argon (ii), cuts | 2 of 2 | 2 of 2 | the same |
 
-NA's (ii), the order of the problems by size, was missed and stays missed. ZF has no cell with a helper on another model.
+Prediction (iii), that no cell is killed outside a declared 503 episode, holds in each of the eight results that have a note, and it can not turn when cells leave. NA's (ii), the order of the problems by size, was missed and stays missed: its two flagged cells had no cut turn, so the counts by problem do not move. ZF has no cell with a helper on another model.
 
 ## §BG6 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
-**The cut selects.** A subject that asks for a helper is more often a salt-diet one (TA Flash 12 and 0 plain, NCN 9 and 6). So the cells that are left were chosen by something that the arm itself moves. What is left is a reading and no estimate.
+**The cut selects.** A cell with a helper on another model is more often a salt-diet one: 31 of the 37 places (TA Flash 12 and 0 plain, NCN 9 and 6). That is not the number of helpers: in NCA argon, WCA argon, WA argon and NCN neon every cell of both arms had some, and the plain cells had more (69 and 38, 24 and 12, 12 and 6, 72 and 53, plain first). So the cells that are left were chosen by something that the arm itself moves. What is left is a reading and no estimate.
 Whether a helper on another model made a result better or worse was not measured. The names are the client's own word; no answer of the server was read (ADDENDUM 59, §BF1).
 **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
