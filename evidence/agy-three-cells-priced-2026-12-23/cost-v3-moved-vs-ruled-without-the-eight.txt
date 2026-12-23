@@ -1,0 +1,54 @@
+
+## Unmeasured cells in DONE conditions, per currency
+  GONE | usd | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records |
+  GONE | usd | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records |
+  GONE | usd | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) |
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  GONE | gemini-3.1-pro-high | FreeList | $0.83 | $4.91 | $0.94 | unmeasured |
+
+## $2 · brownfield — median modelled list-price dollars per condition
+  GONE | gemini-3.1-pro-high | Crc32 | $0.67 | unmeasured | $0.80 | $3.64 |
+
+## $3 · spec-change (greenfield only) — median modelled list-price dollars per condition
+  GONE | gemini-3.1-pro-high | FreeList | $1.96 | unmeasured |
+
+## $4 · salt-diet ÷ plain, greenfield, modelled list-price dollars (v2 §D4's rule)
+  OLD  | gemini-3.1-pro-high | FreeList | 5.88 | — | — |
+  NEW  | gemini-3.1-pro-high | FreeList | 5.88 | ≥ 5.15 | 4.25 |
+
+### $4 sign counts, per model per treatment (no p-value)
+  GONE | gemini-3.1-pro-high | statement | 3 of 3 | none | 6.44 | 2 |
+  GONE | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 4.59 | 0 |
+
+### $ brownfield ratios (in the file, not in $4)
+  OLD  | gemini-3.1-pro-high | Crc32 | — | 4.53 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 6.71 | 4.53 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | unmeasured | ≥ 5539.4 | DEADLINE | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | unmeasured | 3723.5 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 5426.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+
+## Unmeasured cells in DONE conditions, per currency
+  ADDED | none | | | | | | | |
+
+## $1 · greenfield — median modelled list-price dollars per condition
+  ADDED | gemini-3.1-pro-high | FreeList | $0.83 | $4.91 | $0.94 | ≥ $4.85 |
+
+## $2 · brownfield — median modelled list-price dollars per condition
+  ADDED | gemini-3.1-pro-high | Crc32 | $0.67 | $4.47 | $0.80 | $3.64 |
+
+## $3 · spec-change (greenfield only) — median modelled list-price dollars per condition
+  ADDED | gemini-3.1-pro-high | FreeList | $1.96 | $8.35 |
+
+### $4 sign counts, per model per treatment (no p-value)
+  ADDED | gemini-3.1-pro-high | statement | 4 of 4 | none | 6.42 | 3 |
+  ADDED | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 4.53 | 0 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | ≥ 4.7771 | ≥ 5539.4 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | 4.4710 | 3723.5 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | 15.3302 | 5426.8 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+
+#RECUT cost-v3: key width 0; old 892 rows, new 890; moved 2, gone 11, added 9

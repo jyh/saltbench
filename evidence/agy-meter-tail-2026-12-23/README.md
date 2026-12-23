@@ -22,5 +22,10 @@ folder whose name begins with a dot, and the client keeps its records in `.agyho
 conversations, which were lower than the meter's, are the meter less these first phases and with the ten tails, to the token. The list of steps in the client's stream, `evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv`,
 agrees in 329 of the 332 phases with the record of the main conversation, and marks the others as short itself.
 
-**What this does not show.** The client is the only source of the sub-agents' tokens. It writes them twice, which is a second place and not a second witness. A request that was cut off in flight leaves no entry there that we know of. The dollars were not priced again. The later Gemini blocks
+**Where the two readings differ, and the five columns that no figure rests on** (added later the same day, on the lead's read). The two readings count the same requests in 324 of the 332 phases. In the other eight this table has more, by one (`l6vbls01`, `l8fpsr02`, `l8xpsr01`, `s3ft02`) or by two (`l6vgfs02`, `s3ft03`, `s3ps02`, `s3ps03`).
+Those 12 requests have no tokens: they have an entry in `gen_metadata`, and the second reading does not count them. The ADDENDUM names the three that stand in a tail. `recut.py --check` asks `requests` (and with it `in_meter`) of `evidence/agy-subagent-models-2026-12-23/models.tsv`, and `root` of `agy-steps-raw.tsv`.
+It asks `results` of the turns in `evidence/agy-held-turns-2026-12-23/turns.tsv`. In 320 of the 332 phases there are as many results as turns. In 11 there is one result less (`l6vbls01`, `l6vgfs02`, `l6vgps01`, `l6vgps02`, `l7npfs03`, `l7npzs03`, `l8cpss01`, `l8cpss03`, `l8fpsr02`, `l8xpsr01`, `s3ft02`), and in `l7cpbs03` there are two less.
+Those are the ten phases with a tail, and two that ended at the time limit of a turn. `late_steps` is above 0 in the ten and 0 in all others, and that is all that is asked of it: how many steps came late stands on one reading.
+
+**What this does not show.** The client is the only source of the sub-agents' tokens. It writes them twice, which is a second place and not a second witness. A request that was cut off in flight leaves no entry there that we know of. The dollars were not priced again here; `evidence/agy-three-cells-priced-2026-12-23/` has the three cells that had none. The later Gemini blocks
 are not in this table.

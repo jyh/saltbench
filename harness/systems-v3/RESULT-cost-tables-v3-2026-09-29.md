@@ -1301,3 +1301,24 @@ bounds only have their signs again, and all nine are above 1. The dollars of thi
 
 ## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
 `l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/cost-v3-moved.txt`, and in `cost-v3-moved-vs-ruled.txt` from the state of ADDENDUM 52.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: THE PRO CELLS WITHOUT DOLLARS HAVE A WHOLE RECORD IN THE CLIENT, AND CAN BE PRICED. **FOUND AFTERWARDS, NOT REGISTERED. APPENDED; every table above is unchanged.**
+*gemini.* Source: `evidence/agy-three-cells-priced-2026-12-23/` (`price.py --check` makes this text again). No model was called.
+
+**1. Why they had no figure.** Pro costs more for a request whose prompt is over 200,000 tokens, so §V2 prices it request by request. In one phase of each of these cells the stream had lost steps: 57 of 136 in `l7cpbs03`, 7 of 152 in `s3ft02`, 31 of 299 in `l8fpsr02`.
+§V2 says `unmeasured` there, and §V3 "never hand-recovered". **The registered figure stays `unmeasured`.** What follows stands beside it.
+
+**2. What is known now.** The client keeps a record of its own for each request. In these phases it is whole: it has the tokens of the meter, and what came after the last result that the meter took (seven requests and 725,012 tokens in `l7cpbs03` and four requests and 307,094 tokens in `l8fpsr02`). The largest prompt in it has 128,874 tokens, so no request is at the higher price.
+Where the record has more than the meter, the record is priced, as the tables do for eight other cells (EXCEEDS-METER). The meter alone would give $4.0813 for `l7cpbs03` and $15.0784 for `l8fpsr02`.
+
+The three, all Pro and salt-diet (a list and not a table, because the checkers of this file read each table row as one of record):
+- `l7cpbs03`, Crc32 brownfield: **$4.4710.** The median of its condition goes from unmeasured to $4.47, and salt-diet ÷ plain from "—" to 6.71.
+- `s3ft02`, FreeList greenfield, statement: **≥ $4.7771.** The median of its condition goes from unmeasured to ≥ $4.85, and salt-diet ÷ plain from "—" to ≥ 5.15.
+- `l8fpsr02`, FreeList greenfield, spec-change: **$15.3302.** The median of its condition goes from unmeasured to $8.35, and salt-diet ÷ plain from "—" to 4.25.
+
+**3. The control.** The other 329 phases of record were priced from the client's record in the same way, 161 of Pro and 168 of Flash. Each comes to the dollars that the tables have from the stream.
+
+**4. What moves.** The dollar tables have 181 numbers of 200 and not 178, and none is unmeasured. The three new ratios are above 1, as all the others of Pro are. Pro's sign counts in $4 read 4 of 4 with the statement (3 of 3 before) and 5 of 5 for the spec-change (4 of 4 before). No sign turns.
+From the state that census ADDENDUM 52 ruled, and without the eight MODEL-SEAM cells of ADDENDUM 59, no sign turns either. The medians and ratios of point 2 are the same there.
+
+**5. What this does not show.** These are dollars of the main conversations, as in all the tables above. The three cells also had 12 sub-agents (1 in `l7cpbs03`, 7 in `s3ft02`, 4 in `l8fpsr02`), and nobody has priced those. The client is the only source of the requests that the stream lost.

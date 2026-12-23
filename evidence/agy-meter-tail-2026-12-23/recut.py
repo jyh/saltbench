@@ -7,7 +7,7 @@ conversation went on after the last result that the meter took (METER-MISSED-TAI
 No instrument is changed; dollars and walls are not touched.
 
   recut.py              writes addT.tsv, cells-moved.tsv and the two *-moved*.txt beside itself, and prints the sentences that the ADDENDUM and the README have to say
-  recut.py --check      1 unless those four come out again, requests.tsv agrees with the second reading (second.tsv) in each phase, and with O57's own output and agy-steps-raw.tsv where they can speak, each sentence stands in the ADDENDUM, in the README or in NOTE 2 of the cost tables, and no other figure stands in the ADDENDUM's text
+  recut.py --check      1 unless those four come out again, requests.tsv agrees with the second reading (second.tsv) in each phase, and with O57's own output and agy-steps-raw.tsv where they can speak, the five columns that no figure rests on agree with other tables of the tree (columns), each sentence stands in the ADDENDUM, in the README or in NOTE 2 of the cost tables, and no other figure stands in the ADDENDUM's text
   recut.py --selftest   a tail more, a tail less, tokens more or less, a phase less, a floor taken out of the list or put in, each figure of each sentence changed, a figure more: each has to be red; and the self-test of read_requests.py"""
 import collections, csv, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -91,6 +91,25 @@ def sources(R):
     return bad, short, silent
 
 
+def columns(R):
+    """the five columns that no figure of the ADDENDUM rests on, each against another table of the tree: (complaints, the sentences of the README)"""
+    key = lambda r: (r['cell'], r['phase']); bad = []; asked, empty = collections.Counter(), collections.Counter(); two = {key(r): r for r in rows(read(HERE, 'second.tsv'))}; steps = {key(r): r for r in rows(read(EV, 'v3-cost-tables-2026-09-28', 'agy-steps-raw.tsv'))}; turns = {key(r): int(r['turns']) for r in rows(read(EV, 'agy-held-turns-2026-12-23', 'turns.tsv'))}
+    for c in rows(read(EV, 'agy-subagent-models-2026-12-23', 'models.tsv')):
+        if c['role'] == 'main': asked[key(c)] += int(c['requests']); empty[key(c)] += int(c['empty'])
+    more, fewer = {}, {}
+    for r in R:
+        k = key(r); at = '%s phase %s: ' % k; gap = int(r['requests']) - int(two[k]['requests']); lost = turns[k] - int(r['results']); tail = num(r, 'after') > 0
+        if int(r['requests']) != asked[k] or gap != empty[k]: bad.append(at + 'another number of requests than in models.tsv, or than in the second reading and without tokens together')
+        if r['root'] != steps[k]['root']: bad.append(at + 'another root than in agy-steps-raw.tsv')
+        if lost < 0 or (tail and not lost) or (lost and not tail and steps[k]['done_reason'] != 'TURN-TIMEOUT'): bad.append(at + '%s results for %d turns' % (r['results'], turns[k]))
+        if (num(r, 'late_steps') > 0) != tail: bad.append(at + 'late steps without a tail, or a tail without them')
+        if gap: more[k] = gap
+        if lost: fewer[k] = lost
+    name = lambda ks: tick(sorted(c for c, _ in ks)); one, over = [k for k in fewer if fewer[k] == 1], [k for k in fewer if fewer[k] > 1]; count = lambda n: WORD[n] if n < len(WORD) else str(n)
+    return bad, ['The two readings count the same requests in %d of the %d phases' % (len(R) - len(more), len(R)), 'In the other %s this table has more, by one (%s) or by two (%s)' % (count(len(more)), name(k for k in more if more[k] == 1), name(k for k in more if more[k] == 2)), 'Those %d requests have no tokens' % sum(more.values()),
+                 'In %d of the %d phases there are as many results as turns' % (len(R) - len(fewer), len(R)), 'In %s there is one result less (%s), and in %s there are two less' % (count(len(one)), name(one), name(over))]
+
+
 def compute(R):
     """(the four files, the sentences of the ADDENDUM, those of the README, those of the NOTE in the cost tables, complaints, the tables of record)"""
     add, sub, tail = make_list(R); record = read(MAP); before = read(O57, 'addT.tsv'); old, new = ran(record, before), ran(record, add); less = ruled_map(record); old2, new2 = ran(less, before), ran(less, add); bad, short, silent = sources(R)
@@ -126,7 +145,7 @@ def compute(R):
            'FreeList brownfield reads %s there, and read %s' % ruled, 'the same %s signs come back' % WORD[len(again)], 'In %d of the %d phases the list of steps in the stream' % (len(R) - len(short), len(R)), 'In the other %s (%s) that list is short' % (WORD[len(short)], ', '.join('`%s`' % c for c, _ in sorted(short)))]
     assert same == stay[1].strip('≥ ') or same == stay[1]
     dollars = [x for x in say if ' tokens of sub-agents that no meter saw' in x] + ['By model it is %.1f %% for `%s` and %.1f %% for `%s`' % (by(PRO), PRO, by(FLASH), FLASH), 'the %s ratios that were printed as bounds only have their signs again' % WORD[len(back)]]
-    notes = ['the %d phases of record (%d cells)' % (len(R), len(arm)), '%d floors' % len(tails), '%d rows' % len(go), 'agrees in %d of the %d phases' % (len(R) - len(short), len(R))]
+    notes = ['the %d phases of record (%d cells)' % (len(R), len(arm)), '%d floors' % len(tails), '%d rows' % len(go), 'agrees in %d of the %d phases' % (len(R) - len(short), len(R))]; worse, held = columns(R); bad += worse; notes += held
     return dict(zip(MADE, (add, C, moved(old, new), moved(old2, new2)))), say, notes, dollars, bad, old
 
 
@@ -164,6 +183,11 @@ def main(a):
     for i, r in enumerate(R):
         if r['phase'] == '1' and (r['cell'].startswith('l8') or i % 24 == 0): plant('a token more in the sub-agents of %s' % r['cell'], R=alter(i, sub_T=str(int(r['sub_T']) + 1)))
         if i % 24 == 0: plant('a token more in the meter of %s' % r['cell'], R=alter(i, meter_T=str(int(r['meter_T']) + 1)), why='another meter')
+    for i in tails[:3] + free + list(range(5, len(R), 60)):      # the five columns that columns() holds
+        r = R[i]; what = ' in %s phase %s' % (r['cell'], r['phase']); more = lambda k, n: str(num(r, k) + n)
+        for n in (5, 1): plant('%d requests more, all in the meter,' % n + what, R=alter(i, requests=more('requests', n), in_meter=more('in_meter', n)), why='number of requests')
+        plant('a result more' + what, R=alter(i, results=more('results', 1)), why='' if num(r, 'after') else 'results for'); plant('a result less' + what, R=alter(i, results=more('results', -1)))
+        plant('another root' + what, R=alter(i, root=r['root'] + 'x'), why='another root'); plant('late steps the other way' + what, R=alter(i, late_steps='0' if num(r, 'late_steps') else '1'), why='late steps')
     plant('a phase less', R=R[:9] + R[10:]); plant('a phase whose meter is no sum', R=alter(free[1], in_meter='NONE'), why='no sum of first requests')
     for i in tails: plant('nine floors in the list: %s has none' % R[i]['cell'], files=own(re.sub(r'(?m)^(%s\t\d+)\t1\t.*$' % R[i]['cell'], r'\1\t0\t-', files[LIST])), why=LIST)
     for i in free: plant('eleven floors in the list: %s has one' % R[i]['cell'], files=own(re.sub(r'(?m)^(%s\t\d+)\t0\t-$' % R[i]['cell'], r'\1\t1\tMETER-MISSED-TAIL: 1 requests after the last result', files[LIST])), why=LIST)

@@ -33,7 +33,7 @@ BLOCKS = {name: [(RECUT[0], 'recut/%s-moved.txt' % s), (RECUT[1], '%s-moved-vs-r
           for name, s in ((V2, 'descriptive-v2'), (O57, 'descriptive-v2-O57'), (COST, 'cost-v3'), (RIGHT, 'correctness-v3'), (ZF, 'ZF'))}
 BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt')); BLOCKS[O57] += [(TAIL, 'descriptive-v2-O57-tail-moved%s.txt' % s) for s in ('', '-ruled')]
 ABOVE = {O57: '804483437fd3', ZF: '1b1e484eb26b'}      # what stands above the output, by its sha256, 12 characters: in the others nothing does
-WHOLE = {V2: '04e5788cb559', O57: '83a0aa0ab08e', COST: '910fef9648aa', RIGHT: '3d7cbb5efaa4', ZF: '603210041c68'}      # each published file, byte for byte
+WHOLE = {V2: '04e5788cb559', O57: '83a0aa0ab08e', COST: 'a8a3421fc777', RIGHT: '3d7cbb5efaa4', ZF: '603210041c68'}      # each published file, byte for byte
 O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
 AT_HEAD = re.compile(r'(?<=at repo head `)[0-9a-f]{12}(?=`)')
 rows = lambda p: [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if not l.startswith('#')]

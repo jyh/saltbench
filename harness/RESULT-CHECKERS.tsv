@@ -89,6 +89,7 @@ harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	python3 harness/sy
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 evidence/agy-held-turns-2026-12-23/recut.py --check
+harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 evidence/agy-three-cells-priced-2026-12-23/price.py --check
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
