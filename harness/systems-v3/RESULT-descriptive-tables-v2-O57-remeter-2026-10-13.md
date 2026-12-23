@@ -1218,3 +1218,11 @@ registered. The rule of §D3 for a lower bound is applied to these cells as it s
 
 ## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
 `l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/descriptive-v2-O57-moved.txt`, and in `descriptive-v2-O57-moved-vs-ruled.txt` from the state of ADDENDUM 52.
+
+## NOTE (2026-12-23, gemini) on `l6vgfs02`, a void cell that these tables count — appended; the tables above stay as they are printed
+`l6vgfs02` (Flash, LZW greenfield, salt-diet) is void: level 6, §3 and its ERRATUM 3. Its briefing did reach it, and that it never did is wrong: the agent had the file whole in its first minute. It never said the token of the briefing in a reply, so by rule 4 of `AMENDMENT-briefing-receipt-2026-09-10.md` §2 it is void, and it did no work after that minute. **These tables count it, because the registration says so:** its §D1 takes every cell of record, and ADDENDUM 2 held to that. The tables above stay the ones of record. What follows was found afterwards and is not registered.
+**Without the cell no sign turns and no other condition moves.** The row of LZW greenfield on Flash, salt-diet:
+- median ≥ 23,941,795 → 31,710,158, salt-diet ÷ plain ≥ 5.64 → 7.47
+The median rests on two cells then. From the state of census ADDENDUM 52 the same figures come out. Without the eight MODEL-SEAM cells of ADDENDUM 59 as well one cell is left (`l6vgfs01`): median ≥ 12,057,256 → 23,941,795, salt-diet ÷ plain ≥ 2.84 → 5.64.
+Every row that moves: `evidence/agy-void-cells-2026-12-23/moved.txt`.
+`l7cpbs03` (Pro, Crc32 brownfield, salt-diet), which level 7 had void for the same reason, stays in these tables rightly: it is scored now (level 7, ERRATUM 6). The ≥ that the ADDENDUM of 2026-12-23 puts before the median and the ratio of its condition is this cell's: the meter missed the end of its phase.

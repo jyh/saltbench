@@ -171,3 +171,6 @@ harvests. Same population as `RESULT-gemini-level6-2026-09-17.md`
   population   the 36 of the level-6 manifest; ids cross-checked between conditions.tsv and cells.tsv
                = 35 in series l6v + the l6u sentry cell l6uspq01 (cell 1 of LZW·Pro·plain·statement)
 ```
+
+## NOTE (2026-12-23, gemini) on the reason of a void — appended; no figure moves
+§7 and the table of cells say of `l6vgfs02` that the arm was never delivered. The agent had read its briefing in its first minute. The cell is void because it never said the token, and it did no work after that minute (`RESULT-gemini-level6-2026-09-17.md`, ERRATUM 3).
