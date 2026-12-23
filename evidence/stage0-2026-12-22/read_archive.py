@@ -108,7 +108,7 @@ def strings(R):
         T = list(said(S + 'session.jsonl')); raw = data(S + 'session.jsonl').decode('utf-8')
         for s in want:
             call, place = next((c, p) for c, p, x in T if s in x); has = lambda path: data(path).decode('utf-8', 'replace').count(s)
-            yield [word(x) for x in (iid, m['episode'], s, call, place, raw.count(json.dumps(s)[1:-1]), has(S + 'prompt.md'), has(R + '/gold/%s.issue.txt' % iid), sum(s in l and l.startswith('+') for l in G), sum(s in l and not l.startswith('+') for l in G),
+            yield [word(x) for x in (iid, m['episode'], s, call, place, raw.count(json.dumps(s)[1:-1]), has(S + 'prompt.md'), has(R + '/gold/%s.issue.txt' % iid), sum(s in l and l.startswith('+') and not l.startswith('+++ ') for l in G), sum(s in l and not (l.startswith('+') and not l.startswith('+++ ')) for l in G),
                 has(S + 'model_patch.diff'), m['base_commit'], n, held[s], control)]
 
 
