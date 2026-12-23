@@ -21,9 +21,9 @@ def check(path):
     assert len(bad) == 2 and all(r['capped'] == 'yes' and r['arm'] == 'salt-diet' for r in bad) and bad == capped(R)      # §2's headline: every non-PASS is a capped cell
     conds = {(r['problem'], r['arm']) for r in R}; assert all(sum((r['problem'], r['arm']) == c for r in R) == 3 for c in conds)
     block_title(D, 'SS', R); D.heading('**%d conditions.' % conditions(R)); assert one('cap_unit') == 'COST'
-    D.phrase('× 3 reps = **%d conditions / %d cells**, every condition at full n=3.' % (len(conds), n))
+    reps = n // len(conds); D.phrase('× %d reps = **%d conditions / %d cells**, every condition at full n=%d.' % (reps, len(conds), n, reps)); D.phrase('which is why this block is %d problems and not 5' % len({p for p, _ in conds}))
     D.derived('§1 ·', ['run_state %s model %s, %d of %d, derived per cell' % (state(R), m, n, n), 'suite %s (of %d; see §2 — BOTH non-PASS cells are CAPPED cells)' % (suite(R), n)])
-    D.derived('§2 ·', ['cells CAPPED at $%s suite' % one('cap')] + ['%s %d %s %s' % (a, len(arm(a)), of(a), suite(arm(a))) for a in ARMS]
+    D.derived('§2 ·', ['cells CAPPED at $%s suite' % one('cap')] + ['%s %d %s %s' % (a, len(arm(a)), of(a), suite(arm(a))) for a in ARMS] + ['the two non-PASS cells, named — AND BOTH ARE CAPPED CELLS:']
         + ['%s %s %s %s %s %s $%.2f CAPPED' % (r['cell'], r['problem'], r['arm'], r['suite'], r['tests'], r['run_state'], float(r['final_COST'])) for r in bad])
     ran = [r for r in bad if r['tests'] != '0/0']; assert len(ran) == 1; p, s = (passed(arm(a)) for a in ARMS)
     D.phrase('So the apparent correctness gap (%d/%d against %d/%d) **coincides exactly with the censoring**' % (p, len(arm('plain')), s, len(arm('salt-diet')))); D.phrase("**salt-diet's %d/%d is a FLOOR and its costs are LOWER BOUNDS.**" % (s, len(arm('salt-diet'))))
@@ -31,11 +31,12 @@ def check(path):
     mc, tc, tt, mt = ({a: g(col(arm(a), x)) for a in ARMS} for g, x in ((med, 'final_COST'), (sum, 'final_COST'), (sum, 'final_T'), (med, 'final_T'))); x = lambda d: d['salt-diet'] / d['plain']
     cents = lambda d: {a: round(v, 2) for a, v in d.items()}; big = lambda v: '{:,}'.format(int(v))
     # the printed row divides the ROUNDED dollars; §C (2026-10-19) has the ratio of the unrounded medians
-    D.derived('§3 ·', ['%s $%.2f $%.2f %s %s' % (a, mc[a], tc[a], big(tt[a]), of(a)) for a in ARMS] + ['ratio %.2fx %.2fx %.2fx <- ALL THREE ARE LOWER BOUNDS' % (x(cents(mc)), x(cents(tc)), x(tt))])
+    D.derived('§3 ·', ['%s $%.2f $%.2f %s %s' % (a, mc[a], tc[a], big(tt[a]), of(a)) for a in ARMS] + ['ratio %.2fx %.2fx %.2fx <- ALL THREE ARE LOWER BOUNDS' % (x(cents(mc)), x(cents(tc)), x(tt))], 'median COST total COST total T capped')
     g = table(E + 'blockSG-cells.tsv'); sg = {a: med(col([r for r in g if r['arm'] == a], 'final_COST')) for a in ARMS}
     D.phrase('the median ratio is **%.2f×**; here' % x(cents(sg))); D.phrase('quoted block-SG figure (%.2f×) is likewise **%.2f×** unrounded.' % (x(cents(sg)), x(sg)))
     D.phrase('here under `statement` it is **%.2f×**' % x(cents(mc))); D.phrase('it is **%.2fx** (printed %.2fx). The total COST ratio %.2fx and the T ratio %.2fx are right.' % (x(mc), x(cents(mc)), x(tc), x(tt)))
     D.derived('§5 ·', ['cells %d, staged at ~/bench-dry/clb-score/ and scored as they landed' % n, "meter each cell's own ctl/post-end-1.tsv model model_served_v3.py, %d of %d %s" % (n, n, m)])
+    D.quoted('§5 ·', 5, 'names of the programs and of the files that the figures were made with', '7f28ff3204aa')
     D.derived('§T ·', ['%s n=%d median $%.2f · %s T total $%.2f · %s T' % (a, len(arm(a)), mc[a], big(mt[a]), tc[a], big(tt[a])) for a in ARMS])
     return D
 

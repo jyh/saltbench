@@ -3,9 +3,9 @@ evidence/claude-lane-blocks-2026-09-21/blockO-cells.tsv and blockO-retention-dec
 usage, from any folder: python3 RESULT-claude-blockO-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, block_title, conditions, main, table
+from result_blocks import Doc, block_title, conditions, keyed, main, table
 N, E = 'RESULT-claude-blockO-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
-R, P = table(E + 'blockO-cells.tsv'), {r['cell']: r for r in table(E + 'blockO-retention-decomp.tsv')}
+R, P = table(E + 'blockO-cells.tsv'), keyed(table(E + 'blockO-retention-decomp.tsv'), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
 arm = lambda a, p=None: [r for r in R if r['arm'] == a and p in (None, r['problem'])]
 col = lambda rows, x: [float(r[x]) for r in rows]
@@ -27,12 +27,13 @@ def check(path):
         'tests %s (every declared test, every cell)' % ' · '.join(sorted({r['tests'] for r in R}, key=lambda t: int(t.split('/')[0]))), 'V1 fixed the FULL complement in every problem: %s ·' % ' · '.join(F[:2]), ' · '.join(F[2:]),
         'introduced `%s` for all %d — A FLOOR, NEVER A ZERO' % ({r['bugs_introduced'] for r in R}.pop(), n)])
     assert all(r['tests'].split('/')[0] == r['tests'].split('/')[1] for r in R) and apart('retained') and apart('growth') and not apart('surv')
-    D.derived('§3 ·', ['%s n=%d %s %s %s %s' % (a, len(arm(a)), span(arm(a), 'retained', '%.3f'), span(arm(a), 'surv', '%.3f'), span(arm(a), 'growth', '%.2fx'), tally(arm(a), 'class', ('REPLACED', 'REPAIRED', 'UNTOUCHED'))) for a in ARMS])
+    D.derived('§3 ·', ['%s n=%d %s %s %s %s' % (a, len(arm(a)), span(arm(a), 'retained', '%.3f'), span(arm(a), 'surv', '%.3f'), span(arm(a), 'growth', '%.2fx'), tally(arm(a), 'class', ('REPLACED', 'REPAIRED', 'UNTOUCHED'))) for a in ARMS], 'retained (disjoint) surv (OVERLAPPING) growth (disjoint) class')
     mc, tc, tt, mt = ({a: g(col(arm(a), x)) for a in ARMS} for g, x in ((med, 'final_COST'), (sum, 'final_COST'), (sum, 'final_T'), (med, 'final_T'))); x = lambda d: d['salt-diet'] / d['plain']
-    D.derived('§4 ·', ['%s $%.2f $%.2f %s %s' % (a, mc[a], tc[a], '{:,}'.format(int(tt[a])), '{:,}'.format(int(mt[a]))) for a in ARMS] + ['ratio %.2fx %.2fx %.2fx %.2fx' % tuple(map(x, (mc, tc, tt, mt)))])
+    D.derived('§4 ·', ['%s $%.2f $%.2f %s %s' % (a, mc[a], tc[a], '{:,}'.format(int(tt[a])), '{:,}'.format(int(mt[a]))) for a in ARMS] + ['ratio %.2fx %.2fx %.2fx %.2fx' % tuple(map(x, (mc, tc, tt, mt)))], 'median COST total COST total T median T')
     assert set(P) == {r['cell'] for r in R} and all(P[r['cell']][k] == r[k] for r in R for k in ('retained', 'surv', 'growth', 'class')); refused = sum(bool(p['err']) for p in P.values())
     D.derived('§7 ·', ['cells %d, built from export 283362105d75, staged at ~/bench-dry/clb-score/ and scored as they landed' % n, 'retention retention_decompose.py, --tasks pointed at the BUILD export; %d cells, %d REFUSED' % (len(P), refused),
         "model model_served_v3.py, from each cell's own served-<cell>.out; %d of %d %s" % (n, n, m)])
+    D.quoted('§7 ·', 5, 'names of the programs and of the files that the figures were made with', '517bc71d3ecc')
     return D
 
 

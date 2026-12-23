@@ -641,5 +641,7 @@ Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap
   salt-diet / plain     4.295x            2.676x            3.718x
 ```
 No reading rests on the third decimal, and no other file of this repository quotes the figure. It was found on the day that every table of this file was
-first compared line for line with the tracked tables, by `RESULT-gemini-level7-2026-09-19-tables-verify.py`. That check derives every line of the
-tables but those that it names, each with its reason. It found no other error there. It does not read most of the prose.
+first compared line for line with the tracked tables, by `RESULT-gemini-level7-2026-09-19-tables-verify.py`. That check compares every line of the
+tables: a row with the tracked tables, and the heading of a column with the words that stand in the check. The lines that no tracked table has (receipts,
+logs, names of files) are named there, each group with its reason and a pin of its published text; a pin says that a line is unchanged, not that it is
+right. It found no other error in the rows. It does not read most of the prose.
