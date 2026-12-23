@@ -35,6 +35,8 @@ LEANPROJ="${LEANPROJ:-$HOME/lean-shared/clever}"; VIEWS="${VIEWS:-$BENCH/s2views
 MODEL="${MODEL:-claude-sonnet-5}"; EFFORT="${EFFORT:-high}"; MAX_TURNS="${MAX_TURNS:-40}"
 WALL_S="${WALL_S:-5400}"; TOKEN_CEILING="${TOKEN_CEILING:-8000000}"; LANDINGS="${LANDINGS:-s2-landings.log}"
 PROMPT_OVERRIDE="${PROMPT_OVERRIDE:-}"; REAL_HOME="$HOME"; STUB="${CLAUDE_BIN_STUB:-}"
+# a stub run skips the client's pinned version, so it says which stub it means: CLAUDE_BIN_STUB=0, or no CLAUDE_BIN, would have started the real client past it
+[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>"; exit 4; }
 # a stub-driven run can never land where the driver reads, nor seed real state (refuter RI3-F1, M5)
 SROOT="$BENCH/state/s2"; [ -n "$STUB" ] && { LANDINGS="dryexec.log"; SROOT="$BENCH/state/s2-dry"; }
 GITCHK="${REFUSE_GIT_CHECK:-}"

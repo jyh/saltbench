@@ -86,7 +86,7 @@ RL=$(pin verus-rlimit); SD=$(pin verus-seed)
   || fail referee-flags "verus-rlimit/verus-seed missing — the rt and the checker could diverge"
 
 # ── T3: capability. A real proof, through check_verus's own fenced referee. ───────────────────────────────
-W=$(mktemp -d /tmp/verussmoke.XXXXXX)
+W=$(mktemp -d /tmp/verussmoke.XXXXXX) && [ -d "$W" ] || { fail referee "no scratch folder: the referee was not asked"; echo "SMOKE FAILED toolchain"; exit $rc; }   # without one the referee would be asked about the caller's own task.rs
 printf 'use vstd::prelude::*;\nverus!{\nproof fn smoke_add_zero(x: int)\n    ensures x + 0 == x\n{\n}\n}\nfn main() {}\n' > "$W/task.rs"
 export HERE
 out=$(cd "$W" && python3 - "$VERUS_ROOT/verus" "$W" <<'PY' 2>&1
@@ -101,7 +101,7 @@ case "$out" in
   PASS\|*) ok referee "fenced run verifies: ${out#*|}" ;;
   *)       fail referee "the toolchain is pinned but cannot verify a reference proof: $out" ;;
 esac
-rm -rf "$W"
+rm -rf -- "${W:?}"
 
 [ "$rc" = 0 ] && echo "SMOKE PASS toolchain (T1-T5)" || echo "SMOKE FAILED toolchain"
 exit $rc

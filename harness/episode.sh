@@ -19,6 +19,8 @@ BENCH="${BENCH:-$HOME/bench}"; H="${H:-$BENCH/harness}"; CFG="${CFG:-$HOME/.clau
 MODEL="${MODEL:-claude-sonnet-5}"; EFFORT="${EFFORT:-high}"; MAX_TURNS="${MAX_TURNS:-40}"
 WALL_S="${WALL_S:-5400}"; TOKEN_CEILING="${TOKEN_CEILING:-8000000}"; LANDINGS="${LANDINGS:-landings.log}"
 PROMPT_OVERRIDE="${PROMPT_OVERRIDE:-}"; REAL_HOME="$HOME"
+# a stub run skips the client's pinned version, so it says which stub it means: CLAUDE_BIN_STUB=0, or no CLAUDE_BIN, would have started the real client past it
+[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>"; exit 4; }
 # a stub-driven run can never land where the driver reads (refuter RI3-F1): it is typed DRYEXEC(...) and logged apart
 [ -n "${CLAUDE_BIN_STUB:-}" ] && LANDINGS="dryexec.log"
 ep="ep-$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n')"

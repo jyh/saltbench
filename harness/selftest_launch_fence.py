@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""selftest_launch_fence.py HARNESS: what each launcher does before an episode starts when a folder that the agent needs is inside its fence, and when the fence's self-test has no receipt.
+"""selftest_launch_fence.py HARNESS: what each launcher does before an episode starts when a folder that the agent needs is inside its fence, and when the fence's self-test has no receipt; for S2-Rust also when the checker's controls have no record.
 
 HARNESS is a copy whose HASHES.txt names the files as they stand (no launcher runs on another). Both launchers run in a made-up home folder, with /usr/bin/true for a client; each is known to stop
 at a later refusal of its own, which is the control: an arm that is let through reaches that one and no further, so no client is ever started. Then workspace_fence.py itself, on forms of entry.
@@ -7,11 +7,22 @@ usage: exit 0 iff every arm is as expected"""
 import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile
 H = os.path.realpath(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)
 CLIENT = "/usr/bin/true"
-BLIND, NONE, OTHER = "is inside its own fence", "ABSENT", "of ANOTHER client"
+BLIND, NONE, OTHER, STUB = "is inside its own fence", "ABSENT", "of ANOTHER client", "a stub run is CLAUDE_BIN_STUB=1"
+NO_RECORD, DRIFT = "cannot read", "checker DRIFT check_verus.py"
+S1_LATER = "no metadata for no__such-1"
 LATER = {"s2lean": "is not a lake project", "s2rust": "toolchain gate FAILED"}
 
 
-def drive(regime, eproot, receipt="good", dry=False, extra=None, link=None):
+def record(kind):
+    """a record of S2-Rust's controls as its launcher wants it, for this harness and its table; no control was run for it. Or one that another check_verus.py made"""
+    sys.path.insert(0, H + "/s2rust"); import controls_gate_verus as G
+    d = G.make_record([{"name": k, "ok": True, "expect_class": v, "class": {"NOT_SCREEN": "PASS"}.get(v, v)} for k, v in G.required(H + "/s2rust").items()], H + "/s2rust", CLIENT, CLIENT, 250, 0)
+    d["toolchain"] = {k: G.read_pins(H + "/s2rust").get(k) for k in G.PIN_KEYS}
+    if kind == "other": d["checker_sha256"]["check_verus.py"] = "0" * 64
+    return json.dumps(d)
+
+
+def drive(regime, eproot, receipt="good", dry=False, extra=None, link=None, controls="good"):
     top = os.path.realpath(tempfile.mkdtemp(prefix="slf.")); home = top + "/home"; bench = home + "/bench-x"
     try:
         for d in ("/bench-x/state", "/cfg", "/bench-z", "/elsewhere"): os.makedirs(home + d)
@@ -25,6 +36,7 @@ def drive(regime, eproot, receipt="good", dry=False, extra=None, link=None):
         if receipt != "none":
             sys.path.insert(0, H); import selftest_agent_fence as S
             open(bench + "/state/agent-fence.receipt", "w").write(S.digest(CLIENT if receipt == "good" else "/usr/bin/false"))
+        if regime == "s2rust" and controls != "none": open(bench + "/state/s2rust-controls.json", "w").write(record(controls))
         r = subprocess.run(cmd + (["--dry"] if dry else []), input="a0\n", env=env, cwd=home, capture_output=True, text=True, timeout=120)
         return r.stdout + r.stderr
     finally: shutil.rmtree(top, ignore_errors=True)
@@ -41,9 +53,15 @@ for g in ("s2lean", "s2rust"):
              ("%s: no receipt" % g, g, NONE, dict(eproot="/work", receipt="none")),
              ("%s: a receipt of another client" % g, g, OTHER, dict(eproot="/work", receipt="other")),
              ("%s: a dry run needs no receipt" % g, g, LATER[g], dict(eproot="/work", receipt="none", dry=True)),
-             ("%s: ... and is still asked for its folder" % g, g, BLIND, dict(eproot="/bench-z/work", receipt="none", dry=True))]
+             ("%s: ... and is still asked for its folder" % g, g, BLIND, dict(eproot="/bench-z/work", receipt="none", dry=True)),
+             ("%s: a stub needs neither receipt nor record" % g, g, LATER[g], dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1"})),
+             ("%s: CLAUDE_BIN_STUB=0 is no stub" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "0"})),
+             ("%s: a stub run that names no stub" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}))]
 ARMS += [("s2lean: the shared project inside the fence", "s2lean", BLIND, dict(eproot="/work", extra={"LEANPROJ": "@/bench-z/clever"})),
-         ("s2rust: the toolchain inside the fence", "s2rust", BLIND, dict(eproot="/work", extra={"VERUS_ROOT": "@/bench-src/verus"}))]
+         ("s2rust: the toolchain inside the fence", "s2rust", BLIND, dict(eproot="/work", extra={"VERUS_ROOT": "@/bench-src/verus"})),
+         ("s2rust: no record of the checker's controls", "s2rust", NO_RECORD, dict(eproot="/work", controls="none")),
+         ("s2rust: a record of another checker", "s2rust", DRIFT, dict(eproot="/work", controls="other")),
+         ("s2rust: a dry run needs no record", "s2rust", LATER["s2rust"], dict(eproot="/work", controls="none", dry=True))]
 FORMS = [("a plain entry, the folder itself", ["/a/b"], [], "/a/b", 2), ("a plain entry, below it", ["/a/b"], [], "/a/b/c", 2), ("a plain entry, a longer name", ["/a/b"], [], "/a/bc", 0),
          ("a star, a longer name", ["/a/b*"], [], "/a/bc/d", 2), ("a star, another name", ["/a/b*"], [], "/a/c", 0), ("a Read rule alone, /**", [], ["Read(//a/b/**)"], "/a/b/c", 2),
          ("a Read rule alone, with a star", [], ["Read(//a/b*)"], "/a/bc", 2), ("an Edit rule is not a Read rule", ["/z"], ["Edit(//a/b/**)"], "/a/b/c", 0),
@@ -72,11 +90,25 @@ def receipts():
     finally: shutil.rmtree(d)
 
 
+def first_launcher():
+    """episode.sh, the oldest: what it says to a stub run that is none, and, the control, that a right one goes on to the next refusal of its own"""
+    out = []
+    for name, extra, want in (("a stub that is named goes on", {"CLAUDE_BIN_STUB": "1"}, S1_LATER), ("CLAUDE_BIN_STUB=0 is no stub", {"CLAUDE_BIN_STUB": "0"}, STUB), ("a stub run that names no stub", {"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}, STUB)):
+        top = os.path.realpath(tempfile.mkdtemp(prefix="slf."))
+        try:
+            env = {"HOME": top, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "BENCH": top + "/bench-x", "H": H, "CFG": top + "/cfg", "EPROOT": top + "/work", "CLAUDE_BIN": CLIENT, "TMPDIR": top, **extra}
+            r = subprocess.run(["bash", H + "/episode.sh", "no__such-1"], input="a0\n", env=env, cwd=top, capture_output=True, text=True, timeout=120); said = r.stdout + r.stderr
+            out.append(("s1: " + name, (want in said and (want == S1_LATER or S1_LATER not in said), said.strip()[-200:])))
+        finally: shutil.rmtree(top, ignore_errors=True)
+    return out
+
+
 def arm(a):
-    out = drive(a[1], **a[3]); return a[2] in out and "REFUSE" in out, " | ".join(l for l in out.splitlines() if "REFUSE" in l or "FENCE" in l or "receipt" in l)[:300] or out[-200:]
+    out = drive(a[1], **a[3]); early = a[2] == LATER[a[1]] or LATER[a[1]] not in out      # refused there, and not told and let through to the later refusal
+    return a[2] in out and "REFUSE" in out and early, " | ".join(l for l in out.splitlines() if "REFUSE" in l or "FENCE" in l or "receipt" in l)[:300] or out[-200:]
 
 
 with cf.ThreadPoolExecutor(6) as x: got = list(zip(ARMS, x.map(arm, ARMS))) + list(zip(FORMS, x.map(form, FORMS)))
-got += [((n, None, "refused"), v) for n, v in receipts()]; bad = 0
+got += [((n, None, "refused"), v) for n, v in receipts() + first_launcher()]; bad = 0
 for a, (ok, said) in got: bad += not ok; print("%-4s %s%s" % ("ok" if ok else "FAIL", a[0], "" if ok else "\n       wanted %r, got: %s" % (a[2] if isinstance(a[2], str) else a[4], said)))
 print("selftest_launch_fence: %d arms, %d failed" % (len(got), bad)); sys.exit(1 if bad else 0)
