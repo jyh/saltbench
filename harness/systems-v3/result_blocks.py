@@ -27,9 +27,10 @@ of a heading; and a code block in the forms that the note at BARE lists, which a
 import contextlib, csv, hashlib, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
-# a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%` and both ends of `0.529-0.817` are figures.
-FIG = re.compile(r'(?<![\w.#@/:§])(?<!\D-)(?<!^-)\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-:]|\.\d))')
-figs = lambda line: FIG.findall(DATE.sub('~', line))
+# a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%`, both ends of `0.529-0.817` and of `6/7`, and the 9 of
+# `rc -9` are figures.
+FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+/\d+(?![\w/\-]|:\d|\.\d)|\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-]|:\d|\.\d)))')
+figs = lambda line: [f for m in FIG.findall(DATE.sub('~', line)) for f in m.split('/')]
 norm = lambda s: ' '.join(s.split())
 
 
@@ -221,9 +222,10 @@ def main(check, default, layout):
             l = text[k - 1]
             if how == 'derived':
                 for m in FIG.finditer(DATE.sub(lambda d: '~' * len(d.group()), l)):
-                    n += 1
-                    if not red(text[:k - 1] + [up(l, m.start() + max(i for i, c in enumerate(m.group()) if c.isdigit()))] + text[k:]):
-                        missed.append('line %d, %s' % (k, m.group()))
+                    for part in re.finditer(r'[^/]+', m.group()):
+                        n += 1
+                        if not red(text[:k - 1] + [up(l, m.start() + part.start() + max(i for i, c in enumerate(part.group()) if c.isdigit()))] + text[k:]):
+                            missed.append('line %d, %s' % (k, m.group()))
             else:
                 named += 1
             at = max(i for i, c in enumerate(l) if not c.isspace())

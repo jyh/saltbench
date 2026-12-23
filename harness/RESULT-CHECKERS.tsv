@@ -37,6 +37,7 @@ harness/systems-v3/RESULT-claude-blockNS-2026-09-28.md	python3 harness/systems-v
 harness/systems-v3/RESULT-claude-blockO-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockO-2026-09-21-verify.py
 harness/systems-v3/RESULT-claude-blockO-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockO-2026-09-21-tables-verify.py
 harness/systems-v3/RESULT-claude-blockOS-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockOS-2026-09-21-verify.py
+harness/systems-v3/RESULT-claude-blockOS-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockOS-2026-09-21-tables-verify.py
 harness/systems-v3/RESULT-claude-blockSB-2026-09-19.md	cd harness/systems-v3/ && python3 RESULT-claude-blockSB-2026-09-19-verify.py
 harness/systems-v3/RESULT-claude-blockSB-2026-09-19.md	python3 harness/systems-v3/RESULT-claude-blockSB-2026-09-19-tables-verify.py
 harness/systems-v3/RESULT-claude-blockSBS-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSBS-2026-09-21-verify.py
@@ -44,7 +45,9 @@ harness/systems-v3/RESULT-claude-blockSBS-2026-09-21.md	python3 harness/systems-
 harness/systems-v3/RESULT-claude-blockSC-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSC-2026-09-21-verify.py
 harness/systems-v3/RESULT-claude-blockSC-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSC-2026-09-21-tables-verify.py
 harness/systems-v3/RESULT-claude-blockSG-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSG-2026-09-21-verify.py
+harness/systems-v3/RESULT-claude-blockSG-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSG-2026-09-21-tables-verify.py
 harness/systems-v3/RESULT-claude-blockSS-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSS-2026-09-21-verify.py
+harness/systems-v3/RESULT-claude-blockSS-2026-09-21.md	python3 harness/systems-v3/RESULT-claude-blockSS-2026-09-21-tables-verify.py
 harness/systems-v3/RESULT-claude-blockTO-2026-11-22.md	python3 evidence/blockT-result-2026-11-22/t_result_gen.py --block TO --check harness/systems-v3/RESULT-claude-blockTO-2026-11-22.md
 harness/systems-v3/RESULT-claude-blockTS-2026-11-22.md	python3 evidence/blockT-result-2026-11-22/t_result_gen.py --block TS --check harness/systems-v3/RESULT-claude-blockTS-2026-11-22.md
 harness/systems-v3/RESULT-claude-blockTWO-2026-11-24.md	python3 evidence/blockTW-result-2026-11-24/tw_result_gen.py --block TWO --check harness/systems-v3/RESULT-claude-blockTWO-2026-11-24.md

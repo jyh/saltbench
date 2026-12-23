@@ -1,5 +1,6 @@
 """Every table of RESULT-gemini-level8-chainD-2026-09-24.md, line for line, from the tracked tables that it names:
-RESULT-gemini-level8-chainD-2026-09-24-cells.tsv and evidence/l8-chainD-2026-09-24/phase_facts.json. See result_blocks.py for what this sees and what it does not.
+RESULT-gemini-level8-chainD-2026-09-24-cells.tsv and evidence/l8-chainD-2026-09-24/phase_facts.json, and one cell's tokens from
+evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-gemini-level8-chainD-2026-09-24-tables-verify.py [RESULT.md] [--selftest]"""
 import json, os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -15,6 +16,8 @@ def T(m, p, a, ph):
     return '{:,}'.format(int(med(v) + 0.5))      # the median of two cells can end in a half; the file rounds it up
 NOTE = {('3.1-pro-high', 'Crc32', 'salt-diet'): ' <- §2', ('3.8-flash-high', 'LRU', 'plain'): " <- rep 1 is mode E's tripwire, §5"}
 
+STEPS = {r['phase']: ('{:,}'.format(int(r['meter_T'])), r['wall_s']) for r in table(E + '../v3-cost-tables-2026-09-28/agy-steps-raw.tsv') if r['cell'] == 'l8rfwra201'}      # the tripwire cell, from its own streams
+
 
 def check(path):
     D = Doc(path); C = [(m, p, a) for p in ('Crc32', 'LRU') for m in ('3.8-flash-high', '3.1-pro-high') for a in ARMS]; assert sum(len(cond(*c)) for c in C) == len(R)
@@ -24,7 +27,7 @@ def check(path):
         lines.append('%s %s %s %d %s %d %s %s %s%s' % (*c, len(v), of(reach(v), v), len(s), of(zero(s, 'REGRESSIONS'), s), of(zero(s, 'CLAUSE_TESTS'), s), t.pop(), NOTE.get(c, '')))
     D.derived('§1 ·', lines, 'model × problem × arm fired REACH scored V1 (REGRESSIONS 0) V2 (CLAUSE_TESTS 0) TESTS')
     lost = [P[r['id'], 1] for r in R if r['dispatchedP1'] != '1']; assert len(lost) == 2 and all(x['landed'] and x['persist_sent'] and x['done_reason'] == 'LANDED' and x['rc'] == -9 for x in lost)
-    D.derived('§2 ·', ['ctl/agy-turnloop-1.json done_reason LANDED · landed true · persist_sent true · rc -9 (harness-written, outside the repo)', "why the persistence probe's turn was SIGKILLed (rc -9) at phase-1 walls of %s, and a censored probe writes" % ' and '.join('%.1f s' % x['wall_seconds'] for x in lost), 'PERSIST-INDETERMINATE over end-1 (last writer wins)'])
+    D.derived('§2 ·', ['ctl/agy-turnloop-1.json done_reason %s · landed %s · persist_sent %s · rc %d (harness-written, outside the repo)' % (x['done_reason'], str(x['landed']).lower(), str(x['persist_sent']).lower(), x['rc']) for x in lost[:1]] + ["why the persistence probe's turn was SIGKILLed (rc -9) at phase-1 walls of %s, and a censored probe writes" % ' and '.join('%.1f s' % x['wall_seconds'] for x in lost), 'PERSIST-INDETERMINATE over end-1 (last writer wins)'])
     wall = lambda m, p, a: '%.0f s' % med(P[r['id'], 1]['wall_seconds'] for r in cond(m, p, a)); D.derived('§2 ·', [' '.join([NAME[m]] + [wall(m, p, a) for p in ('Crc32', 'LRU') for a in ARMS]) for m in ('3.8-flash-high', '3.1-pro-high')], 'Crc32 plain Crc32 salt-diet LRU plain LRU salt-diet')
     D.quoted('§2 ·', 4, "the fire log, the gate's program and the tags in the cells' repositories, not in the tables", '0387db65fbee')
     D.derived('§3 ·', ['phase-1 turn loop rc -9 (a kill, not a cap) %s (%s — §2)' % (kills(1), ', '.join(x['id'] for x in lost)), 'phase-2 turn loop rc -9 %s' % kills(2)])
@@ -34,7 +37,7 @@ def check(path):
     D.derived('§6 ·', ['gemini-%s × greenfield × spec-change × %s × %s' % c for c in done] + ['gemini-3.8-flash-high × … × LRU × plain n = %d of 3 closes when mode E harvests l8rfwr01 (running at this commit)' % len(scored(f)),
         'gemini-3.1-pro-high × … × Crc32 × salt-diet REACH %s closes when l8cpss01/03 run phase 2 on COPIES under ADDENDUM 9\'s export (his (B), minute 439e23040)' % of(reach(s), s)])
     D.quoted('§8 ·', 8, 'names of the files that the tables were made from', '3b9819744064'); D.quoted('§E1 ·', 2, 'exit codes of git on the day', 'e19191764ab4'); D.quoted('§E3 ·', 8, 'a re-score on the run box, whose receipts are not in this repository', 'e903d57ef263')
-    D.quoted('§E6 ·', 8, "the tripwire cell's own receipts, not in this repository", 'e30b2abacc03'); D.quoted('## bench, 2026-09-24', 9, 'the two copied cells, scored on the run box; not in the cells table', '84c0763b50d6')
+    [D.phrase('phase %s: T %s · wall %s s ·' % (ph, *STEPS[ph])) for ph in '12']; D.quoted('§E6 ·', 8, "the tripwire cell's own receipts, not in this repository (its tokens and walls are the step table's)", 'e30b2abacc03'); D.quoted('## bench, 2026-09-24', 9, 'the two copied cells, scored on the run box; not in the cells table', '84c0763b50d6')
     return D
 
 

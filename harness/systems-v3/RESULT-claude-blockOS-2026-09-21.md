@@ -88,3 +88,17 @@ one is a lower bound and every one is far above this block's ratio. `ratio-corre
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): the two sentences under §2's table still have the figures of 22 cells. APPENDED; everything above is unchanged.
+When `clbtcp02` and `clbtcp03` landed on 2026-09-22, §2's table was made again for 24 cells. The sentences under it were not, and neither was §5.
+The note at the top says that §1 states the change of the headline ratio; §1 does not give it. By `blockOS-cells.tsv` they should read:
+```
+  §2, the headline   the median COST ratio is 1.40x         (printed 1.23×: the rounded medians of the cells without the two late ones; unrounded, 1.22×)
+  §2, the next line  plain's median COST is $10.57          (printed $12.08: the median of the 10 plain cells without them)
+  §5, the cells      24 of 24 fired and landed; retention 24 cells, 0 REFUSED, class and retained equal on all 24; claude-opus-5 on 24 of 24
+```
+The printed ratio was the lower one, so the slip flattered salt-diet. What the sentences say holds with 1.40x: it is still far below the three Sonnet
+ratios, and this block still cannot say why. The census has had 1.40x since its ADDENDUM 18 (§X4). Found by
+`RESULT-claude-blockOS-2026-09-21-tables-verify.py`, which compares every row of
+this file's tables with the tracked tables, and their headings with the words that stand in the check, but for two blocks: §1's comparison of the
+two exports and §5's lines are held to their published text only. A later change of one is seen; an error that it had when it was published is not.
