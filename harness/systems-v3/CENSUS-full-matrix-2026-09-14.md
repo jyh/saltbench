@@ -2683,3 +2683,29 @@ Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` t
 gap that "can only move further"); these are not those. (1) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which
 has the same containment and nearly the same distance between the floors; "ITS STRONGEST FORM" falls with it. (2) "FOR THE THIRD TIME" left out blocks SB and O, whose capped cells §R3 and §S3
 of this census name, and block SC did the same later: in six of the seven Claude blocks the cap stopped salt-diet cells, and in none a plain one. The comparison of the floors, 0.646 above 0.590, stands.
+
+# ⚖️ ADDENDUM 61 — 2026-12-23, bench: THE COST CAP MAKES NO MEDIAN RATIO OF THE CLAUDE BLOCKS A LOWER BOUND. APPENDED; no count of this census moves, and everything above is unchanged
+This census says in many places that the cost figures of blocks SB, O, SG, SS and SBS are lower bounds, because the cap stopped salt-diet cells there. As far as the cap goes, that is right for totals and means, and for every ratio of totals. It is wrong for the ratios of the medians. A cell that was stopped above the median of its arm would have cost more and would still stand above it, and in none of the blocks does a stopped cell hold the median or stand below it. By place in the salt-diet arm, the cheapest cell first:
+
+```
+block  dollars  T       cells  the median  the stopped cells, in dollars  in T                marked at or below a median, in dollars
+SB     12.73x   22.30x  15     8           12, 13, 14, 15                 12, 13, 14, 15      clbbcp01 (2) clbbzs01 (8)
+O      1.89x    2.41x   15     8           15                             10                  none
+SG     8.29x    14.66x  15     8           11, 12, 13, 14, 15             11, 12, 13, 14, 15  clbglp03 (1) clbgls01 (5)
+SS     5.31x    7.53x   12     6, 7        11, 12                         11, 12              clbsls01 (3)
+SBS    4.70x    7.21x   12     6, 7        10, 11, 12                     10, 11, 12          clbuls02 (5)
+OS     1.40x    1.60x   12     6, 7        none                           none                clbtcp01 (3) clbtzp03 (6) clbtcs01 (2) clbtls01 (7)
+```
+
+The first two figures are the ratios of the medians, salt-diet to plain. No plain cell of these blocks was stopped.
+
+**What is left.** The last column has the cells, of either arm, in which the meter marks an interrupted turn. The client stops writing the usage of such a turn where the interrupt lands, so the cell cost more than the meter has; how much more is not measured. In 5 of the six blocks, all but block O, a cell at or below a median has it. Block OS is one of them. So no ratio of these medians but block O's is known to be exact, and the reason is not the cap. (`clbbzp01`, which holds the median of plain in block SB, has another mark: it called a sub-agent more often than the meter found files of sub-agents. Whether one ran without being counted is not looked at here.)
+
+**What reads differently with this:**
+- ADDENDA on the blocks (§R3, §S3, §T3, §U2, §V3): "LOWER BOUND" beside a median ratio, and "are bounds, not measurements" (§T3), hold for the totals, as far as the cap goes. A plain cell with the mark of an interrupted turn, at any place, makes a ratio of totals smaller; blocks SB, O, SG and OS have such cells.
+- §U3: blocks SG and SS do not differ in "exactly one factor". Block SG has Paxos, for which there is no statement. On the 4 problems that both blocks have, the ratio of the medians is 7.37x in block SG (23 cells) and 5.31x in block SS. For the medians the cap is no reason for not knowing which way the difference would move.
+- §W2 and §X4: the three Sonnet ratios of medians are what the meter has, as block OS's is. OS differs from the others "in MODEL as well as in censoring": for the medians the second is out. Block SBS has the same 4 problems, the same field and the same treatment on Sonnet, with 12 cells an arm in both blocks: 4.70x there and 1.40x in block OS in dollars, 7.21x and 1.60x in T. The model is a team in this lane, and the freeze says that it can establish nothing about Opus versus Sonnet as models (`AMENDMENT-claude-lane-B-2026-09-16.md`, §Q5 item 1 and §Q8 item 2).
+- The note on the cost convention says that counting the probe apart "raises them, which the bound already allows". It is another way of counting and not a move inside a bound.
+- ADDENDUM 38 says that the three Sonnet ratios are still lower bounds. For the ratios of totals they are, as far as the cap goes.
+
+It was known in part: `RESULT-argon-refuter-2026-10-19.md` (F2) and `RESULT-HC1-freelist` say that a cap above the median can not move it, and this census had not taken it over. F2 went on to call the median ratio of block SBS "exact, not merely a bound"; that is too much, for `clbuls02`. Its verdict stands. Found by the seat `paper`; the five results have a note of their own, and `reason_notes.py` derives the figures and refuses a stopped cell at or below a median.

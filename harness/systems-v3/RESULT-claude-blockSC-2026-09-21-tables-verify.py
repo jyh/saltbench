@@ -47,7 +47,7 @@ def check(path):
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
     with open(os.path.join(H, 'AMENDMENT-claude-lane-B-2026-09-16.md'), encoding='utf-8') as f: rule = f.read().split('### §CLB-R.2 ', 1)[1].split('\n### ', 1)[0]
-    D.heading('Its %s clauses are' % spelt(len(re.findall(r'(?m)^\d+\. ', rule)))); D.heading('§5 counts %s rows without' % spelt(len(blind))); D.heading('two reasons and one guess', 'the three points of the erratum, sorted by a reader'); D.fails += ['ERRATUM 3 has not three points'] * (D.points('ERRATUM 3') != 3); gate_cells(D)
+    D.heading('Its %s clauses are' % spelt(len(re.findall(r'(?m)^\d+\. ', rule)))); D.heading('§5 counts %s rows without' % spelt(len(blind))); D.heading('two reasons and one guess', 'the three points of the erratum, sorted by a reader'); D.fails += ['ERRATUM 3 has not three points'] * (D.points('ERRATUM 3') != 3); gate_cells(D, N)
     return D
 
 
