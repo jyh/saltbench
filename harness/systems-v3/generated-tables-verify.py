@@ -9,7 +9,7 @@ addendum, and the line above it has to name that file; that those files come out
 evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py. Any other line of a table or a code
 block is an error, above the output or after it, and the lines above the output are pinned as published. See result_blocks.py for the count of figures.
 
-WHAT IT DOES NOT SEE: the prose of the addenda (the number of its figures is printed), their headings (not counted), and an error in the program or in its inputs: the same program
+WHAT IT DOES NOT SEE: the prose of the addenda (the number of its figures is printed), what result_blocks.py says that it does not see in a heading, and an error in the program or in its inputs: the same program
 printed the file. rc 0 the file is the output, 1 not, 2 usage."""
 import contextlib, functools, io, os, re, subprocess, sys, tempfile
 
