@@ -204,7 +204,7 @@ def population_arms():
 
 
 if __name__ == '__main__':
-    if '--self-test' in sys.argv:
+    if '--self-test' in sys.argv or '--selftest' in sys.argv:      # the second word is the one that scripts/run_selftests.py says
         sys.exit(0 if self_test() else 1)
     if '--read' in sys.argv:
         read(*sys.argv[2:5]); sys.exit(0)
