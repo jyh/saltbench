@@ -42,6 +42,10 @@ def check(path):
     single = [m for m in ALL if left(m) == 1]; thin = {m['cell'] for m in single}; paxos = [m for m in single if m['cell'] == 'Paxos/B']; rest = {c: at(c, 1) for c in thin if c != 'Paxos/B'}
     D.phrase('%s MUTANTS ACROSS %s CELLS ARE KILLED BY A SINGLE TEST.' % (WORD[len(single)].upper(), WORD[len(thin)].upper())); D.phrase('%s of them are Paxos/B, where **one test out of %s**' % (WORD[len(paxos)].capitalize(), WORD[num(paxos[0], 'tests')]))
     D.phrase('The same holds for `Paxos/G %s`, `FreeList/G %s` and two LZW/B mutants.' % (*rest['Paxos/G'], *rest['FreeList/G'])); assert set(rest) == {'Paxos/G', 'FreeList/G', 'LZW/B'} and len(rest['LZW/B']) == 2 and len(rest['Paxos/G']) == len(rest['FreeList/G']) == 1
+    # the sentences that say a verdict or repeat a score, each from the table
+    clause, = {r['clause_failed'] for r in REF.values() if r['cell'].endswith('/B')}; assert {r['reading'] for r in ROWS} == {'measured', 'KILLED'} and list(REF) == CELLS; D.phrase('no cell is ABSENT, VACUOUS, INVALID or NOT MEASURED, and every one')
+    D.phrase('`CLAUSE_TESTS %s/N` on every B reference is' % clause); D.phrase('A KILL RATE OF %s SAYS THE SUITE CAN TELL' % most(CELLS[0])); D.phrase('license reading %s as "the hidden tests are strong"' % most(CELLS[0])); D.phrase('so no reader takes %s for robustness' % most(CELLS[0]))
+    assert {m['cell'] for m in ALL if m['passed'] == '0'} == {'FreeList/G', 'FreeList/B', 'LZW/G'}      # the two of FreeList on both of its cards
     loud = sorted({(m['cell'].split('/')[0], m['name']) for m in ALL if m['passed'] == '0'}); D.phrase('failing **every** test (`FreeList %s` and `%s`, `LZW/G %s`)' % tuple(n for _, n in loud)); assert [t for t, _ in loud] == ['FreeList', 'FreeList', 'LZW'] and [m['cell'] for m in ALL if m['passed'] == '0' and m['cell'][:3] == 'LZW'] == ['LZW/G']
     D.phrase('the instrument reads `measured` on %d of %d with zero NOT MEASURED' % (sum(r['reading'] == 'measured' for r in REF.values()), len(CELLS))); D.phrase('the margins say the evidence is thin in %s cells' % WORD[len(thin)])
     first = REF['Crc32/B']; D.phrase('the Crc32/B reference as **`%s/%s`** when its real reading is **`TESTS %s/%s`**' % tuple(first[k] for k in ('clause_failed', 'clause_tests', 'passed', 'tests')))
@@ -53,7 +57,8 @@ def check(path):
     D.words(Z, ['TESTS counts what passed; REGRESSIONS and CLAUSE_TESTS count what FAILED'])
     D.derived(Z, ['tests not passed = the two failed counts added in each of the %d readings of the %s B cards' % (len(B), WORD[len(b)]), 'clause tests that the %s references pass %s (%s)' % (WORD[len(b)], ' · '.join('%d/%s' % (num(r, 'clause_tests') - num(r, 'clause_failed'), r['clause_tests']) for r in b), ', '.join(TASKS)),
         'what fails on the %d mutants of the B cards clause tests alone %d · regressions alone %d · both %d' % (len(killers), *map(killers.count, ((False, True), (True, False), (True, True))))])
-    unnamed = [m for m in ALL if m['name'].startswith('unnamed-')]; D.phrase('%s mutants of %s stand there without their names' % (WORD[len(unnamed)].capitalize(), *{m['cell'] for m in unnamed})); assert all(left(m) > LEAST[m['cell']] for m in unnamed); return D
+    unnamed = [m for m in ALL if m['name'].startswith('unnamed-')]; D.phrase('%s mutants of %s stand there without their names' % (WORD[len(unnamed)].capitalize(), *{m['cell'] for m in unnamed})); assert all(left(m) > LEAST[m['cell']] for m in unnamed); D.phrase('which were never public; none of them is at a margin that this file prints')
+    D.phrase('What does not move: the %d, every reading, score, margin and verdict' % len(ALL)); assert clause == '0'; D.phrase('and the base does not implement it". That is wrong.'); D.phrase('None of the clause tests fails: the reference of a B card implements the change'); return D
 
 
 main(check, os.path.join(H, N + '.md'), '23b59b4fe231')

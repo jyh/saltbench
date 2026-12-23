@@ -1,5 +1,6 @@
-"""make_table.py: made readings.tsv from the instrument's own output of 2026-09-04 (JSON), which is in no public tree. A mutant whose name no other tracked file of this
-repository has is written as `unnamed-1`, `unnamed-2` ...: the mutants are withheld, and RESULT-hidden-test-strength-v3.md names the others itself or does not need them.
+"""make_table.py: made readings.tsv from the instrument's own output of 2026-09-04 (JSON), which is in no public tree. A mutant whose name none of
+the four files of NAMED has is written as `unnamed-1`, `unnamed-2` ...: the mutants are withheld. These four print names of mutants and of withheld tests as such; a word that stands somewhere else in the repository
+makes no name public. Beside the table it prints, for each name that it lets through, the file and the line where that name stands: read them before the table is published.
 usage, from the root of the repository: python3 evidence/hidden-test-strength-2026-12-23/make_table.py READINGS.json > evidence/hidden-test-strength-2026-12-23/readings.tsv"""
 import hashlib, json, subprocess, sys
 with open(sys.argv[1], 'rb') as f:
@@ -7,9 +8,14 @@ with open(sys.argv[1], 'rb') as f:
 D, hidden = json.loads(raw), []
 
 
+NAMED = ['harness/systems-v3/' + f for f in ('RESULT-hidden-test-strength-v3.md', 'AMENDMENT-brownfield-2026-09-13.md', 'BROWNFIELD-PLANTS.tsv', 'DESIGN-v3-brownfield-form-2026-09-09.md')]
+
+
 def public(name):
-    r = subprocess.run(['git', 'grep', '-lwF', '-e', name, '--', '.', ':!evidence/hidden-test-strength-2026-12-23'], capture_output=True, text=True)
-    assert r.returncode in (0, 1), r.stderr
+    r = subprocess.run(['git', 'grep', '-nwF', '-e', name, '--', *NAMED], capture_output=True, text=True)
+    assert r.returncode in (0, 1) and (name or r.returncode), r.stderr
+    if r.returncode == 0:
+        f, n, line = r.stdout.split('\n')[0].split(':', 2); at = line.index(name); print('%s: %s:%s: %s' % (name, f.split('/')[-1], n, ' '.join(line[max(0, at - 40):at + len(name) + 20].split())), file=sys.stderr)
     return r.returncode == 0
 
 
