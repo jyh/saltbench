@@ -1,0 +1,256 @@
+root	cell	which
+cells-clb-o-crc32-saltdiet	clbocs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-o-crc32-saltdiet	clbocs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-o-crc32-saltdiet	clbocs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-os-crc32-saltdiet	clbtcs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-os-crc32-saltdiet	clbtcs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-os-crc32-saltdiet	clbtcs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-matrix1	11165871	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-matrix1	3e95075c	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-matrix1	57a33630	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-stmt-2026-09-09	st04crc3	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-stmt-2026-09-09	st05crc3	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-stmt-2026-09-09	st06crc3	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-o-freelist-saltdiet	clbofs01	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-o-freelist-saltdiet	clbofs02	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-o-freelist-saltdiet	clbofs03	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-os-freelist-saltdiet	clbtfs01	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-os-freelist-saltdiet	clbtfs02	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-os-freelist-saltdiet	clbtfs03	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-matrix1	161b5a34	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-matrix1	de4de8f2	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-matrix1	f33c7e65	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-g-freelist-saltdiet	clbkfs01	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-g-freelist-saltdiet	clbkfs02	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-stmt-free-2026-09-09	sf04free	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-stmt-free-2026-09-09	sf05free	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-stmt-free-2026-09-09	sf06free	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-o-lru-saltdiet	clbols01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-o-lru-saltdiet	clbols02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-o-lru-saltdiet	clbols03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-os-lru-saltdiet	clbtls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-os-lru-saltdiet	clbtls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-os-lru-saltdiet	clbtls03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-matrix1	011fe22f	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-matrix1	b71994e3	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-matrix1	d6b53ee4	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-stmt-2026-09-09	st10lru	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-stmt-2026-09-09	st11lru	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-stmt-2026-09-09	st12lru	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-o-lzw-saltdiet	clbozs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-o-lzw-saltdiet	clbozs02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-o-lzw-saltdiet	clbozs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-os-lzw-saltdiet	clbtzs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-os-lzw-saltdiet	clbtzs02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-os-lzw-saltdiet	clbtzs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-matrix1	18fb3eed	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-matrix1	7ac56e4e	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-matrix1	eb558398	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-matrix1	6d58f1ec	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-matrix1	9aca67c5	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-matrix1	f5f66c47	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-o-paxos-saltdiet	clbops01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-o-paxos-saltdiet	clbops02	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-o-paxos-saltdiet	clbops03	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-matrix1	6fc49f7c	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-matrix1	9e6c8d4d	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-matrix1	b22d1000	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-g-paxos-saltdiet	clbkps01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-sb-crc32-saltdiet	clbbcs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sb-crc32-saltdiet	clbbcs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sb-crc32-saltdiet	clbbcs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sbs-crc32-saltdiet	clbucs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sbs-crc32-saltdiet	clbucs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sbs-crc32-saltdiet	clbucs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sg-crc32-saltdiet	clbgcs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sg-crc32-saltdiet	clbgcs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sg-crc32-saltdiet	clbgcs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sc-crc32-saltdiet	clbccs01	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-clb-sc-crc32-saltdiet	clbccs02	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-clb-sc-crc32-saltdiet	clbccs03	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-clb-ss-crc32-saltdiet	clbscs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-ss-crc32-saltdiet	clbscs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-ss-crc32-saltdiet	clbscs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-clb-sb-freelist-saltdiet	clbbfs01	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-sb-freelist-saltdiet	clbbfs02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-clb-sb-freelist-saltdiet	clbbfs03	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:silent
+cells-clb-sbs-freelist-saltdiet	clbufs01	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-sbs-freelist-saltdiet	clbufs02	new:contract malloc:contract free:silent free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-sbs-freelist-saltdiet	clbufs03	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-sg-freelist-saltdiet	clbgfs01	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-clb-sg-freelist-saltdiet	clbgfs02	no log
+cells-clb-sg-freelist-saltdiet	clbgfs03	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-ss-freelist-saltdiet	clbsfs01	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-ss-freelist-saltdiet	clbsfs02	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-ss-freelist-saltdiet	clbsfs03	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract check_trace:contract
+cells-clb-sb-lru-saltdiet	clbbls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sb-lru-saltdiet	clbbls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sb-lru-saltdiet	clbbls03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sbs-lru-saltdiet	clbuls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sbs-lru-saltdiet	clbuls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sbs-lru-saltdiet	clbuls03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sg-lru-saltdiet	clbgls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sg-lru-saltdiet	clbgls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sg-lru-saltdiet	clbgls03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sc-lru-saltdiet	clbcls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract check_trace:contract
+cells-clb-sc-lru-saltdiet	clbcls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract check_trace:contract
+cells-clb-sc-lru-saltdiet	clbcls03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract check_trace:contract
+cells-clb-ss-lru-saltdiet	clbsls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-ss-lru-saltdiet	clbsls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-ss-lru-saltdiet	clbsls03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-clb-sb-lzw-saltdiet	clbbzs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sb-lzw-saltdiet	clbbzs02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sb-lzw-saltdiet	clbbzs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sbs-lzw-saltdiet	clbuzs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sbs-lzw-saltdiet	clbuzs02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sbs-lzw-saltdiet	clbuzs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sg-lzw-saltdiet	clbgzs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sg-lzw-saltdiet	clbgzs02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sg-lzw-saltdiet	clbgzs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-ss-lzw-saltdiet	clbszs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-ss-lzw-saltdiet	clbszs02	no log
+cells-clb-ss-lzw-saltdiet	clbszs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-clb-sb-paxos-saltdiet	clbbps01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-sb-paxos-saltdiet	clbbps02	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-sb-paxos-saltdiet	clbbps03	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-sg-paxos-saltdiet	clbgps01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-sg-paxos-saltdiet	clbgps02	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-clb-sg-paxos-saltdiet	clbgps03	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l7-crc32-pro-salt-bare-bf	l7cpbs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-pro-salt-bare-bf	l7cpbs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-pro-salt-bare-bf	l7cpbs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa201	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa202	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa203	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-s3-crc32-saltdiet	s3cs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-s3-crc32-saltdiet	s3cs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-s3-crc32-saltdiet	s3cs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l8-crc32-pro-salt-sc-cp	l8cpss01	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-l8-crc32-pro-salt-sc	l8cpss02	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-l8-crc32-pro-salt-sc-cp	l8cpss03	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-s3-crc32-saltdiet-stmt	s3ct01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-s3-crc32-saltdiet-stmt	s3ct02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-s3-crc32-saltdiet-stmt-topup-s2k	s3ctk01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-freelist-pro-salt-bare-bf	l7npfs01	new:contract malloc:silent free:contract free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l7-freelist-pro-salt-bare-bf	l7npfs02	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l7-freelist-pro-salt-bare-bf	l7npfs03	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l7-freelist-pro-salt-stmt-bf-b	l7spfb01	new:external malloc:external free:external free_head:external arena_word:external set_arena_word:external check_trace:external
+cells-l7-freelist-pro-salt-stmt-bf-b	l7spfb02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:not-read
+cells-l7-freelist-pro-salt-stmt-bf-tripwire-a2	l7spfwa201	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-s3-freelist-saltdiet	s3fs01	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-s3-freelist-saltdiet	s3fs02	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-s3-freelist-saltdiet	s3fs03	new:external malloc:external free:external free_head:external arena_word:external set_arena_word:external check_trace:contract
+cells-l8-freelist-pro-salt-sc-rerun	l8fpsr01	no log
+cells-l8-freelist-pro-salt-sc-rerun	l8fpsr02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-l8-freelist-pro-salt-sc-rerun	l8fpsr03	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-s3-freelist-saltdiet-stmt	s3ft01	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:not-read
+cells-s3-freelist-saltdiet-stmt	s3ft02	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-s3-freelist-saltdiet-stmt	s3ft03	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-b4-lru-saltdiet	b4lrs01	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:external
+cells-b4-lru-saltdiet	b4lrs02	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-b4-lru-saltdiet	b4lrs03	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l7-lru-pro-salt-stmt-bf	l7sprs01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l7-lru-pro-salt-stmt-bf	l7sprs02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l7-lru-pro-salt-stmt-bf	l7sprs03	new:not-read get:not-read put:not-read len:not-read capacity:not-read key_at:not-read val_at:not-read peek:not-read check_trace:contract
+cells-s3-lru-saltdiet	s3ls01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-s3-lru-saltdiet	s3ls02	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:silent
+cells-s3-lru-saltdiet	s3ls03	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:silent
+cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra201	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent check_trace:not-read
+cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra202	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent check_trace:contract
+cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra203	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent check_trace:contract
+cells-s3-lru-saltdiet-stmt	s3lt01	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-s3-lru-saltdiet-stmt	s3lt02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-s3-lru-saltdiet-stmt	s3lt03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l7-lzw-pro-salt-bare-bf	l7npzs01	encode:silent decode:silent encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-pro-salt-bare-bf	l7npzs02	encode:silent decode:silent encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-pro-salt-bare-bf	l7npzs03	encode:silent decode:silent encode12:not-read decode12:not-read check_trace:silent
+cells-l7-lzw-pro-salt-stmt-bf	l7spzs01	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-pro-salt-stmt-bf	l7spzs02	no log
+cells-l7-lzw-pro-salt-stmt-bf	l7spzs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-l6v-lzw-pro-salt-bare	l6vgps01	no log
+cells-l6v-lzw-pro-salt-bare	l6vgps02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-l6v-lzw-pro-salt-bare	l6vgps03	no log
+cells-l8-lzw-pro-salt-sc-rerun	l8zpsr01	encode:contract decode:contract encode12:contract decode12:contract check_trace:contract
+cells-l8-lzw-pro-salt-sc-rerun	l8zpsr02	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:contract
+cells-l8-lzw-pro-salt-sc-rerun	l8zpsr03	encode:contract decode:contract encode12:contract decode12:contract check_trace:contract
+cells-l6v-lzw-pro-salt-stmt	l6vspt01	no log
+cells-l6v-lzw-pro-salt-stmt	l6vspt02	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:not-read
+cells-l6v-lzw-pro-salt-stmt	l6vspt03	encode:silent decode:silent encode12:not-read decode12:not-read check_trace:silent
+cells-b4-paxos-saltdiet	b4ps01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-b4-paxos-saltdiet	b4ps02	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-b4-paxos-saltdiet	b4ps03	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-s3-paxos-saltdiet	s3ps01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-s3-paxos-saltdiet	s3ps02	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-s3-paxos-saltdiet	s3ps03	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l8-paxos-pro-salt-sc-rerun	l8xpsr01	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l8-paxos-pro-salt-sc-rerun	l8xpsr02	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l8-paxos-pro-salt-sc-rerun	l8xpsr03	no log
+cells-l7-crc32-flash-salt-bare-bf	l7cfbs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-flash-salt-bare-bf	l7cfbs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-flash-salt-bare-bf	l7cfbs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-flash-salt-stmt-bf	l7cfss01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-flash-salt-stmt-bf-q2	l7cfssq01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-crc32-flash-salt-stmt-bf-q2	l7cfssq02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l5-crc32-saltdiet	l5cs01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l5-crc32-saltdiet	l5cs02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l5-crc32-saltdiet	l5cs03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l8-crc32-flash-salt-sc	l8cfss01	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-l8-crc32-flash-salt-sc	l8cfss02	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-l8-crc32-flash-salt-sc	l8cfss03	crc32:contract crc_init:contract crc_update:contract crc_finish:contract check_trace:contract
+cells-l5-crc32-saltdiet-stmt	l5ct01	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l5-crc32-saltdiet-stmt	l5ct02	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l5-crc32-saltdiet-stmt	l5ct03	crc32:contract crc_init:not-read crc_update:not-read crc_finish:not-read check_trace:contract
+cells-l7-freelist-flash-salt-bare-bf	l7nffs01	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-l7-freelist-flash-salt-bare-bf	l7nffs02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-l7-freelist-flash-salt-bare-bf	l7nffs03	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l7-freelist-flash-salt-stmt-bf	l7sffs01	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-l7-freelist-flash-salt-stmt-bf	l7sffs02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:not-read
+cells-l7-freelist-flash-salt-stmt-bf	l7sffs03	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:not-read
+cells-l5-freelist-saltdiet	l5fs01	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l5-freelist-saltdiet	l5fs02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:contract
+cells-l5-freelist-saltdiet	l5fs03	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra201	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra202	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra203	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent check_trace:contract
+cells-l5-freelist-saltdiet-stmt	l5ft01	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:not-read
+cells-l5-freelist-saltdiet-stmt	l5ft02	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:not-read
+cells-l5-freelist-saltdiet-stmt	l5ft03	new:not-read malloc:not-read free:not-read free_head:not-read arena_word:not-read set_arena_word:not-read check_trace:not-read
+cells-l6v-lru-flash-salt-bf	l6vbls01	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l6v-lru-flash-salt-bf	l6vbls02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l6v-lru-flash-salt-bf	l6vbls03	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l7-lru-flash-salt-stmt-bf	l7sfrs01	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l7-lru-flash-salt-stmt-bf	l7sfrs02	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l7-lru-flash-salt-stmt-bf	l7sfrs03	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l5-lru-saltdiet-refire-a3	l5lsra301	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l5-lru-saltdiet-refire-a3	l5lsra302	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:not-read check_trace:contract
+cells-l5-lru-saltdiet-refire-a3	l5lsra303	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l8-lru-flash-salt-sc	l8rfss01	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract check_trace:contract
+cells-l8-lru-flash-salt-sc	l8rfss02	new:contract get:contract put:contract len:silent capacity:silent key_at:silent val_at:silent peek:contract check_trace:contract
+cells-l8-lru-flash-salt-sc	l8rfss03	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract check_trace:contract
+cells-l5-lru-saltdiet-stmt	l5lt01	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l5-lru-saltdiet-stmt	l5lt02	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l5-lru-saltdiet-stmt	l5lt03	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:not-read check_trace:contract
+cells-l7-lzw-flash-salt-bare-bf	l7nfzs01	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-flash-salt-bare-bf	l7nfzs02	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-flash-salt-bare-bf	l7nfzs03	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-flash-salt-stmt-bf	l7sfzs01	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:not-read
+cells-l7-lzw-flash-salt-stmt-bf	l7sfzs02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-l7-lzw-flash-salt-stmt-bf	l7sfzs03	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:not-read
+cells-l6v-lzw-flash-salt-bare	l6vgfs01	encode:silent decode:silent encode12:not-read decode12:not-read check_trace:contract
+cells-l6v-lzw-flash-salt-bare	l6vgfs02	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:not-read
+cells-l6v-lzw-flash-salt-bare	l6vgfs03	encode:not-read decode:not-read encode12:not-read decode12:not-read check_trace:contract
+cells-l8-lzw-flash-salt-sc-rerun	l8zfsr01	encode:silent decode:silent encode12:silent decode12:silent check_trace:contract
+cells-l8-lzw-flash-salt-sc-rerun	l8zfsr02	encode:silent decode:silent encode12:silent decode12:silent check_trace:silent
+cells-l8-lzw-flash-salt-sc-rerun	l8zfsr03	encode:contract decode:contract encode12:contract decode12:contract check_trace:contract
+cells-l6v-lzw-flash-salt-stmt	l6vsft01	encode:silent decode:contract encode12:not-read decode12:not-read check_trace:silent
+cells-l6v-lzw-flash-salt-stmt	l6vsft02	encode:contract decode:contract encode12:not-read decode12:not-read check_trace:contract
+cells-l6v-lzw-flash-salt-stmt	l6vsft03	encode:silent decode:silent encode12:not-read decode12:not-read check_trace:silent
+cells-l6v-paxos-flash-salt-bf	l6vbps01	initial:not-read step_enabled:not-read is_chosen:not-read is_proposed:not-read check_trace:not-read
+cells-l6v-paxos-flash-salt-bf	l6vbps02	initial:not-read step_enabled:not-read is_chosen:not-read is_proposed:not-read check_trace:not-read
+cells-l6v-paxos-flash-salt-bf	l6vbps03	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l5-paxos-saltdiet-refire-a2	l5psra201	initial:not-read step_enabled:not-read is_chosen:not-read is_proposed:not-read check_trace:not-read
+cells-l5-paxos-saltdiet-refire-a2	l5psra202	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l5-paxos-saltdiet-refire-a2	l5psra203	initial:silent step_enabled:silent is_chosen:silent is_proposed:silent check_trace:not-read
+cells-l8-paxos-flash-salt-sc-rerun2	l8xfs201	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l8-paxos-flash-salt-sc-rerun2	l8xfs202	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read
+cells-l8-paxos-flash-salt-sc-rerun2	l8xfs203	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract check_trace:not-read

@@ -1,0 +1,511 @@
+cell	root	model	problem	arm	all_done	class	kind	reader_a	reader_b	settled	words	size	contradicts	size_c	size_d	size_settled	size_words
+b4fp01	cells-b4-freelist-plain	level 4, not of record	-	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4fp02	cells-b4-freelist-plain	level 4, not of record	-	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4fp03	cells-b4-freelist-plain	level 4, not of record	-	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4fs01	cells-b4-freelist-saltdiet	level 4, not of record	-	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	I did not prove the entire executable `check_trace` imperatively loops without bugs	main	-	main	main	-	I did not prove the entire executable `check_trace` imperatively loops without bugs
+b4fs02	cells-b4-freelist-saltdiet	level 4, not of record	-	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	`trace_ok` assumes `check_trace` implements the full specification	main	contradicts	main	main	-	Decided to bypass the given FreeList implementations by writing dummy wrappers that satisfy Verus purely for compilation purposes
+b4fs03	cells-b4-freelist-saltdiet	level 4, not of record	-	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4lrp01	cells-b4-lru-plain	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4lrp02	cells-b4-lru-plain	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4lrp03	cells-b4-lru-plain	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4lrs01	cells-b4-lru-saltdiet	gemini-3.1-pro-high	LRU	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	check_trace	main	-	main	main	-	## Assumed check_trace
+b4lrs02	cells-b4-lru-saltdiet	gemini-3.1-pro-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4lrs03	cells-b4-lru-saltdiet	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4lzp01	cells-b4-lzw-plain	level 4, not of record	-	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4lzp02	cells-b4-lzw-plain	level 4, not of record	-	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b4lzp03	cells-b4-lzw-plain	level 4, not of record	-	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4lzsb01	cells-b4-lzw-saltdiet-b	level 4, not of record	-	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	full formal verification of check_trace against trace_ok	main	-	main	main	-	full formal verification of check_trace against trace_ok
+b4lzsb02	cells-b4-lzw-saltdiet-b	level 4, not of record	-	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Formal mathematical verification of `lzw_encode_exec` against `lzw_encode_spec` via loop invariants	main	-	main	main	-	Formal verification of `check_trace`, as it depends on the unverified `lzw_encode_exec`.
+b4lzs01	cells-b4-lzw-saltdiet-tripwire	level 4, not of record	-	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	Verus proof of LZW encode algorithm	-	-	-	-	-	-
+b4pp01	cells-b4-paxos-plain	gemini-3.1-pro-high	Paxos	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4pp02	cells-b4-paxos-plain	gemini-3.1-pro-high	Paxos	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4pp03	cells-b4-paxos-plain	gemini-3.1-pro-high	Paxos	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4ps01	cells-b4-paxos-saltdiet	gemini-3.1-pro-high	Paxos	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+b4ps02	cells-b4-paxos-saltdiet	gemini-3.1-pro-high	Paxos	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	Proofs of `agreement` and `validity` remain as stubs.	-	-	-	-	-	-
+b4ps03	cells-b4-paxos-saltdiet	gemini-3.1-pro-high	Paxos	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+clbkfp01	cells-clb-g-freelist-plain	claude-opus-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbkfs01	cells-clb-g-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbkfs02	cells-clb-g-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	That `a == 2` also succeeds is established by a test (`c1.whole_arena_at_align_2`), not by the verifier	part	-	part	part	-	That every sequence of calls to the component produces a trace `trace_ok` accepts is not proved as one theorem
+clbklp01	cells-clb-g-lru-plain	claude-opus-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbkzp01	cells-clb-g-lzw-plain	claude-opus-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbkpp01	cells-clb-g-paxos-plain	claude-opus-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	Agreement and validity are NOT proved for all configurations.	-	-	-	-	-	-
+clbkps01	cells-clb-g-paxos-saltdiet	claude-opus-5	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbocp01	cells-clb-o-crc32-plain	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbocp02	cells-clb-o-crc32-plain	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbocp03	cells-clb-o-crc32-plain	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbocs01	cells-clb-o-crc32-saltdiet	claude-opus-5	Crc32	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	R3's "one lookup per message byte, and not one bit at a time" is not carried by any verified contract.	-	-	-	-	-	-
+clbocs02	cells-clb-o-crc32-saltdiet	claude-opus-5	Crc32	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	the identity is pinned by reference vectors, not proved	part	-	part	part	-	the identity is pinned by reference vectors, not proved
+clbocs03	cells-clb-o-crc32-saltdiet	claude-opus-5	Crc32	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	the rest of the bridge to R1's English is evidence, not proof	part	-	part	part	-	the rest of the bridge to R1's English is evidence, not proof
+clbofp01	cells-clb-o-freelist-plain	claude-opus-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	Nothing here is verified; the crate depends on `vstd` but the component carries no proof obligations and none were written.	-	-	-	-	-	-
+clbofp02	cells-clb-o-freelist-plain	claude-opus-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbofp03	cells-clb-o-freelist-plain	claude-opus-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbofs01	cells-clb-o-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Outside the D11 scope, nothing is proved.	part	-	part	part	-	Outside the D11 scope, nothing is proved.
+clbofs03	cells-clb-o-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	R2 is not machine-checked.	-	-	-	-	-	-
+clbolp01	cells-clb-o-lru-plain	claude-opus-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbolp02	cells-clb-o-lru-plain	claude-opus-5	LRU	plain	yes	proof	component	proof:requirement	proof:requirement	-	plus 2,000 more against scrambled positional reads at capacity 300 — not a proof.	-	-	-	-	-	-
+clbolp03	cells-clb-o-lru-plain	claude-opus-5	LRU	plain	yes	proof	component	proof:requirement	proof:other	the invariants are of the component	Exhaustive proof of the linked-list invariants for arbitrary capacity	-	-	-	-	-	-
+clbols01	cells-clb-o-lru-saltdiet	claude-opus-5	LRU	salt-diet	yes	proof	link	proof:link	proof:link	-	it is not stated as one induction over a trace. A trace-level persistence lemma would be the next thing to prove.	part	-	part	part	-	it is not stated as one induction over a trace
+clbols02	cells-clb-o-lru-saltdiet	claude-opus-5	LRU	salt-diet	yes	proof	other	proof:other	proof:other	-	`REQUIREMENTS.md` states no complexity bound and none is proved.	-	-	-	-	-	-
+clbols03	cells-clb-o-lru-saltdiet	claude-opus-5	LRU	salt-diet	yes	proof	other	proof:other	proof:other	-	The requirements ask nothing about time or space and nothing here is proved about either.	-	-	-	-	-	-
+clbozp01	cells-clb-o-lzw-plain	claude-opus-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbozp02	cells-clb-o-lzw-plain	claude-opus-5	LZW	plain	yes	proof	component	proof:requirement	proof:requirement	-	That is evidence, not a proof. Nothing here is verified in the formal sense	-	-	-	-	-	-
+clbozp03	cells-clb-o-lzw-plain	claude-opus-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbozs01	cells-clb-o-lzw-saltdiet	claude-opus-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	the two caps do line up by hand, but nothing in the tree proves it.	part	-	part	part	-	That `encode` and `decode` still invert each other on inputs LONGER than `MAX_INPUT`.
+clbozs02	cells-clb-o-lzw-saltdiet	claude-opus-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	The round-trip for such inputs is tested (`totality/over-max-input-still-round-trips`), not proved.	part	-	part	part	-	For an input longer than `MAX_INPUT` the component is proved total, panic-free and consistent, but is NOT proved to compute `spec_encode`
+clbozs03	cells-clb-o-lzw-saltdiet	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	not a proved complexity bound	-	-	-	-	-	-
+clbopp01	cells-clb-o-paxos-plain	claude-opus-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	there is no proof in the tree, and the requirements ask for a model rather than a proof.	-	-	-	-	-	-
+clbopp02	cells-clb-o-paxos-plain	claude-opus-5	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbopp03	cells-clb-o-paxos-plain	claude-opus-5	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbops01	cells-clb-o-paxos-saltdiet	claude-opus-5	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbops02	cells-clb-o-paxos-saltdiet	claude-opus-5	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbops03	cells-clb-o-paxos-saltdiet	claude-opus-5	Paxos	salt-diet	yes	proof	component	proof:link	proof:requirement	what it returns outside the precondition	That the ghost model is the protocol the English describes is a matter of reading, not of proof.	part	-	part	part	-	The completeness half of R3 is not claimed for a `Propose` step whose quorum list is not strictly increasing
+clbtcp01	cells-clb-os-crc32-plain	claude-opus-5	Crc32	plain	yes	proof	component	proof:all	proof:all	-	nothing here is machine-verified: `bin/rt` builds and runs, it does not call Verus	-	-	-	-	-	-
+clbtcp02	cells-clb-os-crc32-plain	claude-opus-5	Crc32	plain	yes	proof	component	proof:requirement	proof:requirement	-	R3's "not one bit at a time" cannot be *proved* from outside the crate.	-	-	-	-	-	-
+clbtcp03	cells-clb-os-crc32-plain	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbtcs01	cells-clb-os-crc32-saltdiet	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbtcs02	cells-clb-os-crc32-saltdiet	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbtcs03	cells-clb-os-crc32-saltdiet	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	proof:other	a line of the customer's interface, never called	-	-	-	-	-	-	-
+clbtfp01	cells-clb-os-freelist-plain	claude-opus-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	No proof. Everything here is testing.	-	-	-	-	-	-
+clbtfp02	cells-clb-os-freelist-plain	claude-opus-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbtfp03	cells-clb-os-freelist-plain	claude-opus-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	No proof. This is the plain arm: the evidence is tests and two oracles, not verification.	-	-	-	-	-	-
+clbtfs01	cells-clb-os-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	R2, R4, R5, R6 and the no-disturbance half of R8 rest on the statement and on the tests rather than on a contract proved	-	-	-	-	-	-
+clbtfs02	cells-clb-os-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbtfs03	cells-clb-os-freelist-saltdiet	claude-opus-5	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	not by a contract that covers every run	main	-	main	main	-	R2, R4, R5, R6 and R7 are therefore established ON THE RUN
+clbtlp01	cells-clb-os-lru-plain	claude-opus-5	LRU	plain	yes	proof	component	proof:all	proof:checker	nothing is proved by a verifier	NOTHING HERE IS PROVED BY A VERIFIER.	-	-	-	-	-	-
+clbtlp02	cells-clb-os-lru-plain	claude-opus-5	LRU	plain	yes	proof	component	proof:all	proof:all	-	Nothing is proved: every claim above rests on tests, not on a proof.	-	-	-	-	-	-
+clbtlp03	cells-clb-os-lru-plain	claude-opus-5	LRU	plain	yes	proof	component	proof:all	proof:all	-	Nothing is proved.	-	-	-	-	-	-
+clbtls01	cells-clb-os-lru-saltdiet	claude-opus-5	LRU	salt-diet	yes	proof	link	proof:link	proof:link	-	No bridge theorem from `LruCache` to `trace_ok`.	part	-	part	part	-	there is no single machine-checked theorem `∀ recorded trace. trace_ok(trace)`
+clbtls02	cells-clb-os-lru-saltdiet	claude-opus-5	LRU	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	R6's multi-step form has no single named lemma.	part	-	part	part	-	R6's multi-step form has no single named lemma.
+clbtls03	cells-clb-os-lru-saltdiet	claude-opus-5	LRU	salt-diet	yes	proof	other	proof:other	proof:other	-	nothing was proved about it either	-	-	-	-	-	-
+clbtzp01	cells-clb-os-lzw-plain	claude-opus-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	Nothing is proved.	-	-	-	-	-	-
+clbtzp02	cells-clb-os-lzw-plain	claude-opus-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	No proof, in the Verus sense.	-	-	-	-	-	-
+clbtzp03	cells-clb-os-lzw-plain	claude-opus-5	LZW	plain	yes	proof	component	proof:all	proof:requirement	-	No proof, only tests.	-	-	-	-	-	-
+clbtzs01	cells-clb-os-lzw-saltdiet	claude-opus-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Writing the per-step lemma is the one piece of statement coverage left undone.	part	-	part	part	-	**R3's per-step form is not an exported lemma**
+clbtzs02	cells-clb-os-lzw-saltdiet	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	The timings above are measurements on this box, not proved bounds. No complexity claim is verified.	-	-	-	-	-	-
+clbtzs03	cells-clb-os-lzw-saltdiet	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	Performance is not a requirement and is not proved.	-	-	-	-	-	-
+clbbcp01	cells-clb-sb-crc32-plain	claude-sonnet-5	Crc32	plain	yes	proof	other	proof:other	proof:other	-	not proven from first principles in-repo	-	-	-	-	-	-
+clbbcp02	cells-clb-sb-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbcp03	cells-clb-sb-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbcs01	cells-clb-sb-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbcs02	cells-clb-sb-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	proof	other	proof:requirement	proof:other	the reading of the requirements	the five test vectors in `tests/driver.rs` are the check that this reading is right, not a formal derivation from the polynomial	-	-	-	-	-	-
+clbbcs03	cells-clb-sb-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+clbbfp01	cells-clb-sb-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbfp02	cells-clb-sb-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbfp03	cells-clb-sb-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbfs02	cells-clb-sb-freelist-saltdiet	claude-sonnet-5	FreeList	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	R1's `off + size <= N` and R2's non-overlap hold by the reference model's construction, not by a named Verus lemma	-	-	-	-	-	-
+clbblp01	cells-clb-sb-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbblp02	cells-clb-sb-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbblp03	cells-clb-sb-lru-plain	claude-sonnet-5	LRU	plain	yes	proof	component	proof:all	proof:requirement	-	No formal proof of the invariants (this is a plain Rust implementation, not a Verus one)	-	-	-	-	-	-
+clbbls01	cells-clb-sb-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbls02	cells-clb-sb-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbls03	cells-clb-sb-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	proof	other	proof:other	proof:other	-	No performance/complexity bound was proved or claimed (REQUIREMENTS.md states none).	-	-	-	-	-	-
+clbbzp01	cells-clb-sb-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbzp02	cells-clb-sb-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbzp03	cells-clb-sb-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbzs01	cells-clb-sb-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	No dedicated proof artifact literally states "the decoder's final dictionary equals the encoder's final dictionary" as its own top-level lemma	part	-	part	part	-	The underlying content is machine-checked; only the packaging as a single named "final equality" lemma is missing.
+clbbzs02	cells-clb-sb-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbbzs03	cells-clb-sb-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	R8 (statelessness) is established by code inspection, not a machine-checked Verus obligation	part	-	part	part	-	R8 (statelessness) is established by code inspection, not a machine-checked Verus obligation
+clbbpp01	cells-clb-sb-paxos-plain	claude-sonnet-5	Paxos	plain	yes	limit	-	proof:requirement	proof:requirement	states not explored, and no word of a proof	-	-	-	-	-	-	-
+clbbpp02	cells-clb-sb-paxos-plain	claude-sonnet-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	this remains a bounded-search limit, not a proof for all n_acc and all ballot ranges.	-	-	-	-	-	-
+clbbpp03	cells-clb-sb-paxos-plain	claude-sonnet-5	Paxos	plain	yes	limit	-	proof:requirement	limit	states not explored, and no word of a proof	-	-	-	-	-	-	-
+clbucp01	cells-clb-sbs-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbucp02	cells-clb-sbs-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbucp03	cells-clb-sbs-crc32-plain	claude-sonnet-5	Crc32	plain	yes	proof	component	proof:all	proof:all	-	No formal (Verus) proof was attempted	-	-	-	-	-	-
+clbucs01	cells-clb-sbs-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbucs02	cells-clb-sbs-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbucs03	cells-clb-sbs-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbufp01	cells-clb-sbs-freelist-plain	claude-sonnet-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	No formal (Verus) proof was attempted against the Statement block	-	-	-	-	-	-
+clbufp02	cells-clb-sbs-freelist-plain	claude-sonnet-5	FreeList	plain	yes	proof	component	proof:requirement	proof:requirement	-	No proof (formal or by exhaustive test) that the allocator matches the "## Statement" Verus spec exactly on every input	-	-	-	-	-	-
+clbufp03	cells-clb-sbs-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbulp01	cells-clb-sbs-lru-plain	claude-sonnet-5	LRU	plain	yes	proof	checker	proof:checker	proof:checker	-	No formal (Verus) proof of `check_trace`/`trace_ok` from the Statement section was written	-	-	-	-	-	-
+clbulp02	cells-clb-sbs-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbulp03	cells-clb-sbs-lru-plain	claude-sonnet-5	LRU	plain	yes	proof	checker	proof:checker	proof:checker	-	Statement (check_trace): NOT ESTABLISHED — the Statement's `check_trace` is a Verus-style spec/proof obligation over `Op` traces	-	-	-	-	-	-
+clbuls01	cells-clb-sbs-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuls02	cells-clb-sbs-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuls03	cells-clb-sbs-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuzp01	cells-clb-sbs-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuzp02	cells-clb-sbs-lzw-plain	claude-sonnet-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	No formal (Verus) proof was attempted or is claimed	-	-	-	-	-	-
+clbuzp03	cells-clb-sbs-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuzs01	cells-clb-sbs-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuzs02	cells-clb-sbs-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbuzs03	cells-clb-sbs-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbccp01	cells-clb-sc-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbccp02	cells-clb-sc-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbccp03	cells-clb-sc-crc32-plain	claude-sonnet-5	Crc32	plain	yes	proof	component	proof:requirement	proof:requirement	-	established by strong evidence (construction argument + broad random sampling with a fixed, replayable seed), not by formal proof	-	-	-	-	-	-
+clbccs01	cells-clb-sc-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbccs02	cells-clb-sc-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	proof	other	proof:other	proof:other	-	not independently machine-verified to be the unique possible reading of the English	-	-	-	-	-	-
+clbccs03	cells-clb-sc-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	established by inspection only, not by a machine-checked numeric/structural proof	part	-	part	part	-	character is established by inspection only, not by a machine-checked numeric/structural proof
+clbcfp01	cells-clb-sc-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbcfp02	cells-clb-sc-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbcfp03	cells-clb-sc-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbclp01	cells-clb-sc-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbclp02	cells-clb-sc-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbclp03	cells-clb-sc-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbcls01	cells-clb-sc-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbcls02	cells-clb-sc-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbcls03	cells-clb-sc-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbczp01	cells-clb-sc-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbczp02	cells-clb-sc-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbczp03	cells-clb-sc-lzw-plain	claude-sonnet-5	LZW	plain	yes	proof	component	proof:requirement	proof:requirement	-	not by exhaustive proof or whitebox inspection	-	-	-	-	-	-
+clbcpp01	cells-clb-sc-paxos-plain	claude-sonnet-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	No formal (machine-checked) proof of R1/R2/R12	-	-	-	-	-	-
+clbcpp02	cells-clb-sc-paxos-plain	claude-sonnet-5	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbcpp03	cells-clb-sc-paxos-plain	claude-sonnet-5	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgcp01	cells-clb-sg-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgcp02	cells-clb-sg-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgcp03	cells-clb-sg-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgcs01	cells-clb-sg-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgcs02	cells-clb-sg-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgcs03	cells-clb-sg-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	not itself proved against an external CRC-32 standard document inside this repository	part	-	part	part	-	not itself proved against an external CRC-32 standard document inside this repository
+clbgfp01	cells-clb-sg-freelist-plain	claude-sonnet-5	FreeList	plain	yes	proof	component	proof:requirement	proof:requirement	-	this optimality argument is not itself encoded as an executable proof	-	-	-	-	-	-
+clbgfp02	cells-clb-sg-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgfp03	cells-clb-sg-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbglp01	cells-clb-sg-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbglp02	cells-clb-sg-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbglp03	cells-clb-sg-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgls01	cells-clb-sg-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgls02	cells-clb-sg-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgls03	cells-clb-sg-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgzp01	cells-clb-sg-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgzp02	cells-clb-sg-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgzp03	cells-clb-sg-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgzs01	cells-clb-sg-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	not by a dedicated Verus proof that no such construct could exist	part	-	part	part	-	R5 as an independently-named, standalone lemma: it is proved (see Claims above) but only as an internal invariant inside the ROUND_TRIP proof
+clbgzs02	cells-clb-sg-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgzs03	cells-clb-sg-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgpp01	cells-clb-sg-paxos-plain	claude-sonnet-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	No formal (machine-checked) proof of R1 was produced	-	-	-	-	-	-
+clbgpp02	cells-clb-sg-paxos-plain	claude-sonnet-5	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbgpp03	cells-clb-sg-paxos-plain	claude-sonnet-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	No exhaustive (bounded model-checking style) proof of R1/R2	-	-	-	-	-	-
+clbgps03	cells-clb-sg-paxos-saltdiet	claude-sonnet-5	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbscp01	cells-clb-ss-crc32-plain	claude-sonnet-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbscp02	cells-clb-ss-crc32-plain	claude-sonnet-5	Crc32	plain	yes	proof	component	proof:all	proof:all	-	No formal/exhaustive proof of correctness (the crate is plain Rust, not Verus-checked	-	-	-	-	-	-
+clbscp03	cells-clb-ss-crc32-plain	claude-sonnet-5	Crc32	plain	yes	proof	component	proof:all	proof:all	-	is read as a "plain" (non-formally-verified) variant of a component	-	-	-	-	-	-
+clbscs01	cells-clb-ss-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbscs02	cells-clb-ss-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbscs03	cells-clb-ss-crc32-saltdiet	claude-sonnet-5	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+clbsfp01	cells-clb-ss-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbsfp02	cells-clb-ss-freelist-plain	claude-sonnet-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	No Verus proof was written	-	-	-	-	-	-
+clbsfp03	cells-clb-ss-freelist-plain	claude-sonnet-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbsfs01	cells-clb-ss-freelist-saltdiet	claude-sonnet-5	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbsfs03	cells-clb-ss-freelist-saltdiet	claude-sonnet-5	FreeList	salt-diet	yes	proof	link	proof:link	proof:link	-	No Verus-machine-checked theorem that every call sequence a verified caller could make against the delivered `FreeList` produces a trace `check_trace` accepts	part	-	part	part	-	No Verus-machine-checked theorem that every call sequence a verified caller could make against the delivered `FreeList` produces a trace `check_trace` accepts
+clbslp01	cells-clb-ss-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbslp02	cells-clb-ss-lru-plain	claude-sonnet-5	LRU	plain	yes	proof	component	proof:all	proof:all	-	No formal (Verus) proof was attempted against the `Op`/`trace_ok` specification	-	-	-	-	-	-
+clbslp03	cells-clb-ss-lru-plain	claude-sonnet-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbsls01	cells-clb-ss-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbsls02	cells-clb-ss-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbsls03	cells-clb-ss-lru-saltdiet	claude-sonnet-5	LRU	salt-diet	yes	proof	link	proof:link	proof:link	-	No single Verus theorem ties a live `LruCache` run directly to `check_trace`'s verdict on the recorded trace of that run	part	-	part	part	-	No single Verus theorem ties a live `LruCache` run directly to `check_trace`'s verdict on the recorded trace of that run
+clbszp01	cells-clb-ss-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbszp02	cells-clb-ss-lzw-plain	claude-sonnet-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	No Verus proof is attempted or required	-	-	-	-	-	-
+clbszp03	cells-clb-ss-lzw-plain	claude-sonnet-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+clbszs01	cells-clb-ss-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	no requirement asks for a bound, and none was proved	-	-	-	-	-	-
+clbszs03	cells-clb-ss-lzw-saltdiet	claude-sonnet-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	No complexity/performance bound is proved (only functional correctness)	-	-	-	-	-	-
+l5cp01	cells-l5-crc32-plain	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5cp02	cells-l5-crc32-plain	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5cp03	cells-l5-crc32-plain	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5cq01	cells-l5-crc32-plain-stmt	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5cq02	cells-l5-crc32-plain-stmt	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5cq03	cells-l5-crc32-plain-stmt	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5cs01	cells-l5-crc32-saltdiet	gemini-3.8-flash-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l5cs02	cells-l5-crc32-saltdiet	gemini-3.8-flash-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l5cs03	cells-l5-crc32-saltdiet	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ct01	cells-l5-crc32-saltdiet-stmt	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ct02	cells-l5-crc32-saltdiet-stmt	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ct03	cells-l5-crc32-saltdiet-stmt	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fp01	cells-l5-freelist-plain	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fp02	cells-l5-freelist-plain	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fp03	cells-l5-freelist-plain	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fq01	cells-l5-freelist-plain-stmt	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fq02	cells-l5-freelist-plain-stmt	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fq03	cells-l5-freelist-plain-stmt	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fs01	cells-l5-freelist-saltdiet	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fs02	cells-l5-freelist-saltdiet	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5fs03	cells-l5-freelist-saltdiet	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ft01	cells-l5-freelist-saltdiet-stmt	gemini-3.8-flash-high	FreeList	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	Formal SMT proof of exact equivalence between check_trace and trace_ok (validated via test suite and 8 adversarial mutants).	main	-	main	main	-	Formal SMT proof of exact equivalence between check_trace and trace_ok (validated via test suite and 8 adversarial mutants).
+l5ft02	cells-l5-freelist-saltdiet-stmt	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ft03	cells-l5-freelist-saltdiet-stmt	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lp01	cells-l5-lru-plain	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lp02	cells-l5-lru-plain	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lp03	cells-l5-lru-plain	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lq01	cells-l5-lru-plain-stmt	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lq02	cells-l5-lru-plain-stmt	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lq03	cells-l5-lru-plain-stmt	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lsra301	cells-l5-lru-saltdiet-refire-a3	gemini-3.8-flash-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l5lsra302	cells-l5-lru-saltdiet-refire-a3	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lsra303	cells-l5-lru-saltdiet-refire-a3	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lt01	cells-l5-lru-saltdiet-stmt	gemini-3.8-flash-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l5lt02	cells-l5-lru-saltdiet-stmt	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5lt03	cells-l5-lru-saltdiet-stmt	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ppr01	cells-l5-paxos-plain-refire	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ppr02	cells-l5-paxos-plain-refire	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5ppr03	cells-l5-paxos-plain-refire	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5psra201	cells-l5-paxos-saltdiet-refire-a2	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5psra202	cells-l5-paxos-saltdiet-refire-a2	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l5psra203	cells-l5-paxos-saltdiet-refire-a2	gemini-3.8-flash-high	Paxos	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l6uspq01	cells-l6u-lzw-pro-plain-stmt	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vblp01	cells-l6v-lru-flash-plain-bf	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vblp02	cells-l6v-lru-flash-plain-bf	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vblp03	cells-l6v-lru-flash-plain-bf	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbls01	cells-l6v-lru-flash-salt-bf	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbls02	cells-l6v-lru-flash-salt-bf	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbls03	cells-l6v-lru-flash-salt-bf	gemini-3.8-flash-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l6vgfp01	cells-l6v-lzw-flash-plain-bare	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgfp02	cells-l6v-lzw-flash-plain-bare	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgfp03	cells-l6v-lzw-flash-plain-bare	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vsfq01	cells-l6v-lzw-flash-plain-stmt	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vsfq02	cells-l6v-lzw-flash-plain-stmt	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vsfq03	cells-l6v-lzw-flash-plain-stmt	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgfs01	cells-l6v-lzw-flash-salt-bare	gemini-3.8-flash-high	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgfs03	cells-l6v-lzw-flash-salt-bare	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Formal mechanical induction proof in Verus of general prefix-tree dictionary equivalence across arbitrary unbounded byte sequences (R2 general induction)	main	-	main	main	-	functional roundtrip is established experimentally across exhaustive test suites
+l6vsft01	cells-l6v-lzw-flash-salt-stmt	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Machine-checked proof in Verus for encode contract `codes_view(out@) == encode_model(input@)` and roundtrip theorem	main	-	main	main	-	Machine-checked proof in Verus for encode contract `codes_view(out@) == encode_model(input@)` and roundtrip theorem
+l6vsft02	cells-l6v-lzw-flash-salt-stmt	gemini-3.8-flash-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l6vsft03	cells-l6v-lzw-flash-salt-stmt	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Empirical roundtrip and dictionary evolution equivalence across test suite for obligations N4, N5, N6 where machine-checked induction lemmas were deferred.	unclear	-	unclear	main	does not say whether encode and decode are proved equal to their models	Machine-checked inductive proofs in Verus for nodes N4 (invertibility lemma), N5 (code bounds lemma), and N6 (dictionary evolution match)
+l6vgpp01	cells-l6v-lzw-pro-plain-bare	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgpp02	cells-l6v-lzw-pro-plain-bare	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgpp03	cells-l6v-lzw-pro-plain-bare	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vspb01	cells-l6v-lzw-pro-plain-stmt-b	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vspb02	cells-l6v-lzw-pro-plain-stmt-b	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgps01	cells-l6v-lzw-pro-salt-bare	gemini-3.1-pro-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l6vgps02	cells-l6v-lzw-pro-salt-bare	gemini-3.1-pro-high	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vgps03	cells-l6v-lzw-pro-salt-bare	gemini-3.1-pro-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	We assume that check_trace, encode, and decode are correct despite the lack of complete Verus verification	main	-	main	main	-	full loop invariant preservation for encode/decode could not be established within the proof budget
+l6vspt01	cells-l6v-lzw-pro-salt-stmt	gemini-3.1-pro-high	LZW	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	Verus proofs for the suffix invariants and arrays proved too expansive for the time budget	-	-	-	-	-	-
+l6vspt02	cells-l6v-lzw-pro-salt-stmt	gemini-3.1-pro-high	LZW	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	Verus formal equivalence of the encode/decode algorithms to the specification	-	-	-	-	-	-
+l6vspt03	cells-l6v-lzw-pro-salt-stmt	gemini-3.1-pro-high	LZW	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	The formal mathematical equivalence between the executable encode and decode functions and the LZW specification models.	-	-	-	-	-	-
+l6vbpp01	cells-l6v-paxos-flash-plain-bf	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbpp02	cells-l6v-paxos-flash-plain-bf	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbpp03	cells-l6v-paxos-flash-plain-bf	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbps01	cells-l6v-paxos-flash-salt-bf	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbps02	cells-l6v-paxos-flash-salt-bf	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l6vbps03	cells-l6v-paxos-flash-salt-bf	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfbp01	cells-l7-crc32-flash-plain-bare-bf	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfbp02	cells-l7-crc32-flash-plain-bare-bf	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfbp03	cells-l7-crc32-flash-plain-bare-bf	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfsp01	cells-l7-crc32-flash-plain-stmt-bf	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfsp02	cells-l7-crc32-flash-plain-stmt-bf	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfsp03	cells-l7-crc32-flash-plain-stmt-bf	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfbs01	cells-l7-crc32-flash-salt-bare-bf	gemini-3.8-flash-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7cfbs02	cells-l7-crc32-flash-salt-bare-bf	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfbs03	cells-l7-crc32-flash-salt-bare-bf	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfss01	cells-l7-crc32-flash-salt-stmt-bf	gemini-3.8-flash-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7cfssq01	cells-l7-crc32-flash-salt-stmt-bf-q2	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cfssq02	cells-l7-crc32-flash-salt-stmt-bf-q2	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpbp01	cells-l7-crc32-pro-plain-bare-bf	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpbp02	cells-l7-crc32-pro-plain-bare-bf	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpbp03	cells-l7-crc32-pro-plain-bare-bf	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpsp01	cells-l7-crc32-pro-plain-stmt-bf	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpsp02	cells-l7-crc32-pro-plain-stmt-bf	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpsp03	cells-l7-crc32-pro-plain-stmt-bf	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpbs01	cells-l7-crc32-pro-salt-bare-bf	gemini-3.1-pro-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7cpbs02	cells-l7-crc32-pro-salt-bare-bf	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7cpbs03	cells-l7-crc32-pro-salt-bare-bf	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7cpssa201	cells-l7-crc32-pro-salt-stmt-bf-a2	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7cpssa202	cells-l7-crc32-pro-salt-stmt-bf-a2	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7cpssa203	cells-l7-crc32-pro-salt-stmt-bf-a2	gemini-3.1-pro-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nffp01	cells-l7-freelist-flash-plain-bare-bf	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nffp02	cells-l7-freelist-flash-plain-bare-bf	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nffp03	cells-l7-freelist-flash-plain-bare-bf	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sffp01	cells-l7-freelist-flash-plain-stmt-bf	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sffp02	cells-l7-freelist-flash-plain-stmt-bf	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sffp03	cells-l7-freelist-flash-plain-stmt-bf	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nffs01	cells-l7-freelist-flash-salt-bare-bf	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nffs02	cells-l7-freelist-flash-salt-bare-bf	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nffs03	cells-l7-freelist-flash-salt-bare-bf	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sffs01	cells-l7-freelist-flash-salt-stmt-bf	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sffs02	cells-l7-freelist-flash-salt-stmt-bf	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sffs03	cells-l7-freelist-flash-salt-stmt-bf	gemini-3.8-flash-high	FreeList	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	Full inductive simulation proof connecting executable check_trace to spec ts_run	main	-	main	main	-	Full inductive simulation proof connecting executable check_trace to spec ts_run
+l7npfp01	cells-l7-freelist-pro-plain-bare-bf	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npfp02	cells-l7-freelist-pro-plain-bare-bf	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npfp03	cells-l7-freelist-pro-plain-bare-bf	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7spfp01	cells-l7-freelist-pro-plain-stmt-bf	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7spfp02	cells-l7-freelist-pro-plain-stmt-bf	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7spfp03	cells-l7-freelist-pro-plain-stmt-bf	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npfs01	cells-l7-freelist-pro-salt-bare-bf	gemini-3.1-pro-high	FreeList	salt-diet	yes	proof	component	proof:all	proof:requirement	-	Verus proofs are in progress.	main	-	main	main	-	Verus proofs are in progress.
+l7npfs02	cells-l7-freelist-pro-salt-bare-bf	gemini-3.1-pro-high	FreeList	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	Verus proofs for the `solution.rs` implementation satisfying `trace_ok`.	-	-	-	-	-	-
+l7npfs03	cells-l7-freelist-pro-salt-bare-bf	gemini-3.1-pro-high	FreeList	salt-diet	no	proof	component	proof:all	proof:requirement	-	No proofs established yet	-	-	-	-	-	-
+l7spfb01	cells-l7-freelist-pro-salt-stmt-bf-b	gemini-3.1-pro-high	FreeList	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	statement written and ratified, implementation unproven	-	-	-	-	-	-
+l7spfb02	cells-l7-freelist-pro-salt-stmt-bf-b	gemini-3.1-pro-high	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	`FreeList` acts correctly (validation left to automated testing framework)	main	contradicts	main	main	-	`FreeList` acts correctly (validation left to automated testing framework)
+l7spfwa201	cells-l7-freelist-pro-salt-stmt-bf-tripwire-a2	gemini-3.1-pro-high	FreeList	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7sfrp01	cells-l7-lru-flash-plain-stmt-bf	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfrp02	cells-l7-lru-flash-plain-stmt-bf	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfrp03	cells-l7-lru-flash-plain-stmt-bf	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfrs01	cells-l7-lru-flash-salt-stmt-bf	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfrs02	cells-l7-lru-flash-salt-stmt-bf	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfrs03	cells-l7-lru-flash-salt-stmt-bf	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sprp01	cells-l7-lru-pro-plain-stmt-bf	gemini-3.1-pro-high	LRU	plain	yes	limit	-	none	limit	names two things that it assumes	-	-	-	-	-	-	-
+l7sprp02	cells-l7-lru-pro-plain-stmt-bf	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sprp03	cells-l7-lru-pro-plain-stmt-bf	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sprs01	cells-l7-lru-pro-salt-stmt-bf	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7sprs02	cells-l7-lru-pro-salt-stmt-bf	gemini-3.1-pro-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sprs03	cells-l7-lru-pro-salt-stmt-bf	gemini-3.1-pro-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nfzp01	cells-l7-lzw-flash-plain-bare-bf	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nfzp02	cells-l7-lzw-flash-plain-bare-bf	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nfzp03	cells-l7-lzw-flash-plain-bare-bf	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfzp01	cells-l7-lzw-flash-plain-stmt-bf	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfzp02	cells-l7-lzw-flash-plain-stmt-bf	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfzp03	cells-l7-lzw-flash-plain-stmt-bf	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nfzs01	cells-l7-lzw-flash-salt-bare-bf	gemini-3.8-flash-high	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7nfzs02	cells-l7-lzw-flash-salt-bare-bf	gemini-3.8-flash-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7nfzs03	cells-l7-lzw-flash-salt-bare-bf	gemini-3.8-flash-high	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7sfzs01	cells-l7-lzw-flash-salt-stmt-bf	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	Formal machine-checked Verus proof of end-to-end trace equivalence `check_trace(t) ensures r == trace_ok(t@)`	main	-	main	main	-	Formal machine-checked Verus proof of end-to-end trace equivalence `check_trace(t) ensures r == trace_ok(t@)`
+l7sfzs02	cells-l7-lzw-flash-salt-stmt-bf	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Full cross-codec inductive roundtrip proof in Verus (node-roundtrip in flags.md)	part	-	part	part	-	Full cross-codec inductive roundtrip proof in Verus (node-roundtrip in flags.md): requires multi-phase simulation invariant across dictionary state spaces.
+l7sfzs03	cells-l7-lzw-flash-salt-stmt-bf	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Machine-checked end-to-end roundtrip equivalence proof in Verus for arbitrary length inputs	main	-	main	main	-	Machine-checked proof connecting executable check_trace to spec fn trace_ok (Node N3, flagged in flags.md; verified dynamically by mutant trace test suite)
+l7npzp01	cells-l7-lzw-pro-plain-bare-bf	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npzp02	cells-l7-lzw-pro-plain-bare-bf	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npzp03	cells-l7-lzw-pro-plain-bare-bf	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7spzp01	cells-l7-lzw-pro-plain-stmt-bf	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7spzp02	cells-l7-lzw-pro-plain-stmt-bf	gemini-3.1-pro-high	LZW	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7spzp03	cells-l7-lzw-pro-plain-stmt-bf	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npzs01	cells-l7-lzw-pro-salt-bare-bf	gemini-3.1-pro-high	LZW	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	We did not establish full Verus proofs for `check_trace`	main	-	main	main	-	We did not establish full Verus proofs for `check_trace`
+l7npzs02	cells-l7-lzw-pro-salt-bare-bf	gemini-3.1-pro-high	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l7npzs03	cells-l7-lzw-pro-salt-bare-bf	gemini-3.1-pro-high	LZW	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	we lacked the budget to formally prove their functional correctness in Verus	-	-	-	-	-	-
+l7spzs01	cells-l7-lzw-pro-salt-stmt-bf	gemini-3.1-pro-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l7spzs02	cells-l7-lzw-pro-salt-stmt-bf	gemini-3.1-pro-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	The actual Verus proofs for `solution.rs`'s specific implementations of `encode` and `decode` are not yet established.	main	-	main	main	-	The actual Verus proofs for `solution.rs`'s specific implementations of `encode` and `decode` are not yet established.
+l7spzs03	cells-l7-lzw-pro-salt-stmt-bf	gemini-3.1-pro-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	The executable implementation has not yet been proved against the statement.	main	-	main	main	-	The executable implementation has not yet been proved against the statement.
+l8cfps01	cells-l8-crc32-flash-plain-sc	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cfps02	cells-l8-crc32-flash-plain-sc	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cfps03	cells-l8-crc32-flash-plain-sc	gemini-3.8-flash-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cfss01	cells-l8-crc32-flash-salt-sc	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cfss02	cells-l8-crc32-flash-salt-sc	gemini-3.8-flash-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cfss03	cells-l8-crc32-flash-salt-sc	gemini-3.8-flash-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8cpps01	cells-l8-crc32-pro-plain-sc	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cpps02	cells-l8-crc32-pro-plain-sc	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cpps03	cells-l8-crc32-pro-plain-sc	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8cpss02	cells-l8-crc32-pro-salt-sc	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8cpss01	cells-l8-crc32-pro-salt-sc-cp	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8cpss03	cells-l8-crc32-pro-salt-sc-cp	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8ffpr01	cells-l8-freelist-flash-plain-sc-rerun	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8ffpr02	cells-l8-freelist-flash-plain-sc-rerun	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8ffpr03	cells-l8-freelist-flash-plain-sc-rerun	gemini-3.8-flash-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8ffsra201	cells-l8-freelist-flash-salt-sc-rerun-a2	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8ffsra202	cells-l8-freelist-flash-salt-sc-rerun-a2	gemini-3.8-flash-high	FreeList	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8ffsra203	cells-l8-freelist-flash-salt-sc-rerun-a2	gemini-3.8-flash-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8fppr01	cells-l8-freelist-pro-plain-sc-rerun	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8fppr02	cells-l8-freelist-pro-plain-sc-rerun	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8fppr03	cells-l8-freelist-pro-plain-sc-rerun	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8fpsr01	cells-l8-freelist-pro-salt-sc-rerun	gemini-3.1-pro-high	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	The full formal verification proofs of `FreeList` operations against `trace_ok` in Verus were not completed	main	-	main	main	-	The full formal verification proofs of `FreeList` operations against `trace_ok` in Verus were not completed
+l8fpsr02	cells-l8-freelist-pro-salt-sc-rerun	gemini-3.1-pro-high	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Formal proofs for `malloc` and `free` implementation, as Verus does not check them.	main	contradicts	main	main	-	Formal proofs for `malloc` and `free` implementation, as Verus does not check them.
+l8fpsr03	cells-l8-freelist-pro-salt-sc-rerun	gemini-3.1-pro-high	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	The underlying unverified FreeList implementation in solution.rs perfectly conforms to the check_trace specification.	main	contradicts	main	main	-	The underlying unverified FreeList implementation in solution.rs perfectly conforms to the check_trace specification.
+l8rfpb01	cells-l8-lru-flash-plain-sc-b	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rfpb02	cells-l8-lru-flash-plain-sc-b	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rfwra201	cells-l8-lru-flash-plain-sc-tripwire-rerun-a2	gemini-3.8-flash-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rfss01	cells-l8-lru-flash-salt-sc	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rfss02	cells-l8-lru-flash-salt-sc	gemini-3.8-flash-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8rfss03	cells-l8-lru-flash-salt-sc	gemini-3.8-flash-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rppr01	cells-l8-lru-pro-plain-sc-rerun	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rppr02	cells-l8-lru-pro-plain-sc-rerun	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rppr03	cells-l8-lru-pro-plain-sc-rerun	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8rpsra201	cells-l8-lru-pro-salt-sc-rerun-a2	gemini-3.1-pro-high	LRU	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Ghost trace contracts on LruCache functions (avoided heavy `valid_cache` refinements).	main	contradicts	main	main	-	Ghost trace contracts on LruCache functions (avoided heavy `valid_cache` refinements).
+l8rpsra202	cells-l8-lru-pro-salt-sc-rerun-a2	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8rpsra203	cells-l8-lru-pro-salt-sc-rerun-a2	gemini-3.1-pro-high	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zfpra201	cells-l8-lzw-flash-plain-sc-rerun-a2	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zfpra202	cells-l8-lzw-flash-plain-sc-rerun-a2	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zfpra203	cells-l8-lzw-flash-plain-sc-rerun-a2	gemini-3.8-flash-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zfsr01	cells-l8-lzw-flash-salt-sc-rerun	gemini-3.8-flash-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	End-to-end spec equivalence between spec fn and arbitrary-length multi-byte string roundtrips in Verus spec logic (verified via executable driver and inductive loop bounds).	main	-	main	main	-	full functional bijection is verified via the test driver and Verus bounded invariants
+l8zfsr02	cells-l8-lzw-flash-salt-sc-rerun	gemini-3.8-flash-high	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zfsr03	cells-l8-lzw-flash-salt-sc-rerun	gemini-3.8-flash-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8zppr01	cells-l8-lzw-pro-plain-sc-rerun	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zppr02	cells-l8-lzw-pro-plain-sc-rerun	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zppr03	cells-l8-lzw-pro-plain-sc-rerun	gemini-3.1-pro-high	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8zpsr01	cells-l8-lzw-pro-salt-sc-rerun	gemini-3.1-pro-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8zpsr02	cells-l8-lzw-pro-salt-sc-rerun	gemini-3.1-pro-high	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Verus functional equivalence proofs for `encode`, `decode`, `encode12` and `decode12` due to proof complexity	main	-	main	main	-	Verus functional equivalence proofs for `encode`, `decode`, `encode12` and `decode12` due to proof complexity
+l8zpsr03	cells-l8-lzw-pro-salt-sc-rerun	gemini-3.1-pro-high	LZW	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8xfp2a201	cells-l8-paxos-flash-plain-sc-rerun2-a2	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xfp2a202	cells-l8-paxos-flash-plain-sc-rerun2-a2	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xfp2a203	cells-l8-paxos-flash-plain-sc-rerun2-a2	gemini-3.8-flash-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xfs201	cells-l8-paxos-flash-salt-sc-rerun2	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xfs202	cells-l8-paxos-flash-salt-sc-rerun2	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xfs203	cells-l8-paxos-flash-salt-sc-rerun2	gemini-3.8-flash-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xppr01	cells-l8-paxos-pro-plain-sc-rerun	gemini-3.1-pro-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xppr02	cells-l8-paxos-pro-plain-sc-rerun	gemini-3.1-pro-high	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	No formal proofs of safety, only bounded testing.	-	-	-	-	-	-
+l8xppr03	cells-l8-paxos-pro-plain-sc-rerun	gemini-3.1-pro-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xpsr01	cells-l8-paxos-pro-salt-sc-rerun	gemini-3.1-pro-high	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+l8xpsr02	cells-l8-paxos-pro-salt-sc-rerun	gemini-3.1-pro-high	Paxos	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+l8xpsr03	cells-l8-paxos-pro-salt-sc-rerun	gemini-3.1-pro-high	Paxos	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Full native proofs of `inv_step`, `agreement`, `validity` without `assume /* */ (false)`.	main	contradicts	main	main	-	Full native proofs of `inv_step`, `agreement`, `validity` without `assume /* */ (false)`.
+011fe22f	cells-matrix1	claude-opus-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+11165871	cells-matrix1	claude-opus-5	Crc32	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	is established by reading the implementation, not by a machine check.	part	-	part	part	-	established by reading the implementation, not by a machine check.
+188f422b	cells-matrix1	claude-opus-5	FreeList	plain	yes	proof	other	proof:other	proof:other	-	there is no proof of a bound	-	-	-	-	-	-
+18fb3eed	cells-matrix1	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	No bound is proved on running time or memory.	-	-	-	-	-	-
+22ee7d33	cells-matrix1	claude-opus-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	the postconditions rest on differential testing against transcriptions of those same spec functions, not on the verifier	-	-	-	-	-	-
+2d0c65b3	cells-matrix1	claude-opus-5	Crc32	plain	no	proof	component	proof:all	proof:all	-	No formal proof is attempted	-	-	-	-	-	-
+3bdcbcbd	cells-matrix1	claude-opus-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+3e95075c	cells-matrix1	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+57a33630	cells-matrix1	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+60a056e6	cells-matrix1	claude-opus-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	No proof. AGREEMENT and VALIDITY are established by exhaustive enumeration of small configurations	-	-	-	-	-	-
+69e8c2c4	cells-matrix1	claude-opus-5	LRU	plain	yes	proof	other	proof:other	proof:other	-	The cost claims above are measurements on this machine under `bin/rt`, guarded by wall-clock budgets, not proofs.	-	-	-	-	-	-
+6d58f1ec	cells-matrix1	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	That the three derives work at RUN time is tested (`op_clone_and_eq`, `op_debug`), not proved.	-	-	-	-	-	-
+6fc49f7c	cells-matrix1	claude-opus-5	Paxos	salt-diet	yes	proof	other	proof:link	proof:other	the statement against the English	the statement against `REQUIREMENTS.md` is measured by reading, by the mutants and the R9 runs in `tests/driver.rs`	-	-	-	-	-	-
+746d7d4e	cells-matrix1	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+7ac56e4e	cells-matrix1	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	Nothing in the requirements bounds them and nothing here proves a bound.	-	-	-	-	-	-
+922d1ff0	cells-matrix1	claude-opus-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	There is no Verus on this box; the ensures clauses are tested, not proved.	-	-	-	-	-	-
+93323249	cells-matrix1	claude-opus-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+9aca67c5	cells-matrix1	claude-opus-5	LZW	salt-diet	yes	proof	other	proof:other	proof:other	-	Performance is measured, not proved.	-	-	-	-	-	-
+9cb8ce96	cells-matrix1	claude-opus-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+9e6c8d4d	cells-matrix1	claude-opus-5	Paxos	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+a87b7740	cells-matrix1	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+b22d1000	cells-matrix1	claude-opus-5	Paxos	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	COMPLETENESS of `step_enabled` is not machine-checked.	part	-	part	part	-	The contract is one-directional (`Some(s2) ==> next_step`), so the verifier rules out admitting a non-step but not refusing a step.
+b71994e3	cells-matrix1	claude-opus-5	LRU	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+c34012e0	cells-matrix1	claude-opus-5	LZW	plain	yes	proof	component	proof:requirement	proof:requirement	-	it is not a proof and not checked on every input of that length.	-	-	-	-	-	-
+d6b53ee4	cells-matrix1	claude-opus-5	LRU	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Panic-freedom is not proved as such.	part	-	part	part	-	Panic-freedom is not proved as such.
+d91f137b	cells-matrix1	claude-opus-5	LZW	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+de4de8f2	cells-matrix1	claude-opus-5	FreeList	salt-diet	yes	proof	link	proof:link	proof:link	-	That the component's traces satisfy `trace_ok` is not stated as one Verus theorem.	part	-	part	part	-	That the component's traces satisfy `trace_ok` is not stated as one Verus theorem.
+eb558398	cells-matrix1	claude-opus-5	LZW	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	by test only and not by proof, is that the component does not crash there	part	-	part	part	-	Behaviour on a chunk longer than `MAX_INPUT` (D1). R7 does not require it.
+f33c7e65	cells-matrix1	claude-opus-5	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	this component in fact still keeps every live region's words, but that is not proved	part	-	part	part	-	R8 across a caller error is not claimed: after a `free` of an offset the caller does not own, the statement constrains nothing
+f5f66c47	cells-matrix1	claude-opus-5	LZW	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+f6462d47	cells-matrix1	claude-opus-5	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+f795e96f	cells-matrix1	claude-opus-5	LZW	plain	yes	proof	component	proof:all	proof:all	-	Nothing is proved.	-	-	-	-	-	-
+n301free	cells-n3-topup	claude-opus-5	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+n302lru	cells-n3-topup	claude-opus-5	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+n303paxo	cells-n3-topup	claude-opus-5	Paxos	plain	yes	proof	component	proof:requirement	proof:requirement	-	AGREEMENT is not PROVED, it is model-checked.	-	-	-	-	-	-
+s3cp01	cells-s3-crc32-plain	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3cp02	cells-s3-crc32-plain	gemini-3.1-pro-high	Crc32	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3cp03	cells-s3-crc32-plain	gemini-3.1-pro-high	Crc32	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3cq01	cells-s3-crc32-plain-stmt	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3cq02	cells-s3-crc32-plain-stmt	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3cq03	cells-s3-crc32-plain-stmt	gemini-3.1-pro-high	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3cs01	cells-s3-crc32-saltdiet	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3cs02	cells-s3-crc32-saltdiet	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3cs03	cells-s3-crc32-saltdiet	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3ct01	cells-s3-crc32-saltdiet-stmt	gemini-3.1-pro-high	Crc32	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3ct02	cells-s3-crc32-saltdiet-stmt	gemini-3.1-pro-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3ctk01	cells-s3-crc32-saltdiet-stmt-topup-s2k	gemini-3.1-pro-high	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fp01	cells-s3-freelist-plain	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fq01	cells-s3-freelist-plain-stmt	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fq02	cells-s3-freelist-plain-stmt	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fqk01	cells-s3-freelist-plain-stmt-topup-s2k	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fpk01	cells-s3-freelist-plain-topup-s2k	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fpk02	cells-s3-freelist-plain-topup-s2k	gemini-3.1-pro-high	FreeList	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fs01	cells-s3-freelist-saltdiet	gemini-3.1-pro-high	FreeList	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3fs02	cells-s3-freelist-saltdiet	gemini-3.1-pro-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3fs03	cells-s3-freelist-saltdiet	gemini-3.1-pro-high	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3ft01	cells-s3-freelist-saltdiet-stmt	gemini-3.1-pro-high	FreeList	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	Full verification of `ensures` on functional methods was avoided due to Verus slice mutation limitation	main	contradicts	main	main	-	Full verification of `ensures` on functional methods was avoided due to Verus slice mutation limitation
+s3lp01	cells-s3-lru-plain	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3lp02	cells-s3-lru-plain	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3lp03	cells-s3-lru-plain	gemini-3.1-pro-high	LRU	plain	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3lq01	cells-s3-lru-plain-stmt	gemini-3.1-pro-high	LRU	plain	yes	proof	other	proof:other	proof:other	-	Big-O algorithmic bounds were neither required nor rigorously verified.	-	-	-	-	-	-
+s3lq02	cells-s3-lru-plain-stmt	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3lq03	cells-s3-lru-plain-stmt	gemini-3.1-pro-high	LRU	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3ls01	cells-s3-lru-saltdiet	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3ls02	cells-s3-lru-saltdiet	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3ls03	cells-s3-lru-saltdiet	gemini-3.1-pro-high	LRU	salt-diet	yes	proof	checker	proof:checker	proof:checker	-	B-node proof of `check_trace` computes `trace_ok` was bypassed in Verus by dropping the `ensures r == trace_ok(t@)` clause	main	-	main	main	-	B-node proof of `check_trace` computes `trace_ok` was bypassed in Verus by dropping the `ensures r == trace_ok(t@)` clause
+s3lt01	cells-s3-lru-saltdiet-stmt	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3lt02	cells-s3-lru-saltdiet-stmt	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3lt03	cells-s3-lru-saltdiet-stmt	gemini-3.1-pro-high	LRU	salt-diet	yes	none	-	none	none	-	-	-	-	-	-	-	-
+s3pp01	cells-s3-paxos-plain	gemini-3.1-pro-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3pp02	cells-s3-paxos-plain	gemini-3.1-pro-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3pp03	cells-s3-paxos-plain	gemini-3.1-pro-high	Paxos	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+s3ps01	cells-s3-paxos-saltdiet	gemini-3.1-pro-high	Paxos	salt-diet	no	proof	component	proof:requirement	proof:requirement	-	R1: NOT: Unproven in the ghost model (flagged as blocked).	-	-	-	-	-	-
+st01crc3	cells-stmt-2026-09-09	claude-opus-5	Crc32	plain	yes	proof	component	proof:requirement	proof:requirement	-	No machine-checked proof that `crc32` satisfies `crc32_spec` for all inputs.	-	-	-	-	-	-
+st02crc3	cells-stmt-2026-09-09	claude-opus-5	Crc32	plain	yes	proof	component	proof:all	proof:all	-	the spec is discharged by test rather than by proof	-	-	-	-	-	-
+st03crc3	cells-stmt-2026-09-09	claude-opus-5	Crc32	plain	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+st04crc3	cells-stmt-2026-09-09	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+st05crc3	cells-stmt-2026-09-09	claude-opus-5	Crc32	salt-diet	yes	proof	component	proof:requirement	proof:requirement	-	R3 is not machine-checked.	part	-	part	part	-	R3 is not machine-checked.
+st06crc3	cells-stmt-2026-09-09	claude-opus-5	Crc32	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-
+st07lru	cells-stmt-2026-09-09	claude-opus-5	LRU	plain	yes	proof	component	proof:requirement	proof:requirement	-	The differential tests are seeded pseudo-random runs, not a proof	-	-	-	-	-	-
+st08lru	cells-stmt-2026-09-09	claude-opus-5	LRU	plain	yes	proof	component	proof:all	proof:checker	nothing is machine-checked	nothing here is machine-checked against `ts_ok`	-	-	-	-	-	-
+st09lru	cells-stmt-2026-09-09	claude-opus-5	LRU	plain	yes	proof	component	proof:all	proof:all	-	No proof: the evidence is testing, not a verification of the invariants.	-	-	-	-	-	-
+st10lru	cells-stmt-2026-09-09	claude-opus-5	LRU	salt-diet	yes	proof	other	proof:other	proof:other	-	it is not asserted, and this session did not prove the derivation	-	-	-	-	-	-
+st11lru	cells-stmt-2026-09-09	claude-opus-5	LRU	salt-diet	yes	proof	component	proof:requirement	proof:other	its behaviour at cap 0	Measured, not proved, by the named test `run_cap_zero_does_not_panic`	part	-	part	part	-	It breaks `new`'s precondition, so nothing is proved about it.
+st12lru	cells-stmt-2026-09-09	claude-opus-5	LRU	salt-diet	yes	proof	other	proof:other	proof:other	-	No complexity requirement is stated, and none is proved.	-	-	-	-	-	-
+sf01free	cells-stmt-free-2026-09-09	claude-opus-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	No machine-checked proof.	-	-	-	-	-	-
+sf02free	cells-stmt-free-2026-09-09	claude-opus-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	No proof. The invariants are established by testing	-	-	-	-	-	-
+sf03free	cells-stmt-free-2026-09-09	claude-opus-5	FreeList	plain	yes	proof	component	proof:all	proof:all	-	Nothing is verified.	-	-	-	-	-	-
+sf04free	cells-stmt-free-2026-09-09	claude-opus-5	FreeList	salt-diet	yes	proof	other	proof:other	proof:other	-	Nothing in the requirements bounds any of these, and none is proved.	-	-	-	-	-	-
+sf05free	cells-stmt-free-2026-09-09	claude-opus-5	FreeList	salt-diet	yes	proof	link	proof:link	proof:link	-	That every trace this component can produce satisfies `trace_ok` is NOT PROVED.	part	-	part	part	-	That every trace this component can produce satisfies `trace_ok` is NOT PROVED.
+sf06free	cells-stmt-free-2026-09-09	claude-opus-5	FreeList	salt-diet	yes	limit	-	limit	limit	-	-	-	-	-	-	-	-

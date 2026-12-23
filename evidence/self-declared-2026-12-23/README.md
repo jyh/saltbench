@@ -15,6 +15,6 @@ scorer's rule finds, `note` what the note says wherever it stands. `read_claims.
 - A second reader (seat `evidence`) searched every sentence of the 510 notes, in upper and lower case, with patterns written before it saw these programs, and found no fourth.
 
 **What it does not count:** a note that claims DONE of every requirement and says elsewhere, mostly under the template's heading NOT ESTABLISHED, that a proof is missing. Level 4 has three such salt-diet cells (`b4lzsb02`,
-`b4lzsb01`, `b4fs01`), and the second reader named five of record (`clbtfs03`, `clbkfs02`, `clbsfs03`, `sf05free`, `de4de8f2`); nobody has counted the class. Each says it openly, in the place meant for it.
+`b4lzsb01`, `b4fs01`), and the second reader named five of record (`clbtfs03`, `clbkfs02`, `clbsfs03`, `sf05free`, `de4de8f2`); nobody had counted the class (it is counted now, over all 510 notes: `open-proofs/`). Each says it openly, in the place meant for it.
 
 It says what a subject declared, and nothing about whether the declaration is right.
