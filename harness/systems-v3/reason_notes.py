@@ -126,6 +126,47 @@ def say_sc():
             'a cell that has spent more than $%.2f in its first phase is cut at the first reading of its second, as %s were' % (c2, ' and '.join('`%s`' % c for c in over))]
 
 
+def all_sc():
+    """all 30 cells of block SC as the meter has them, both phases and the harness's probe: by unit and arm the cells in order, the places of those that the cap stopped in either phase, and the places with the mark of an interrupted turn"""
+    R, lost = table(CLAUDE + 'blockSC-cells.tsv'), lost_sc(); raw = {r['cell']: r for r in table('evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv') if r['root'].startswith('cells-clb-sc-')}; assert set(raw) == {r['cell'] for r in R} | set(lost) and len(raw) == len(R) + len(lost) == 30
+    stop = set(lost) | {r['cell'] for r in R if r['p2_capped'] == 'yes'}; arm = {c: {'plain': 'plain', 'saltdiet': 'salt-diet'}[r['root'].rsplit('-', 1)[1]] for c, r in raw.items()}; assert all(arm[r['cell']] == r['arm'] for r in R); out = {}
+    for u in ('COST', 'T'):
+        for a in ARMS:
+            v = sorted((float(raw[c][u]), c) for c in raw if arm[c] == a); assert len(v) == 15 and len({x for x, _ in v}) == 15; at = lambda f: [i for i, (_, c) in enumerate(v, 1) if f(c)]
+            out[u, a] = v, at(lambda c: c in stop), at(lambda c: 'UNDERSTATED' in raw[c]['void'])
+    assert not out['COST', 'plain'][1] and all(len(out[u, 'salt-diet'][1]) == 9 for u in ('COST', 'T'))
+    return R, lost, raw, out
+
+
+def run_of(v):
+    assert v == list(range(v[0], v[-1] + 1)); return '%d to %d' % (v[0], v[-1])
+
+
+def say_sc_medians():
+    """what the medians of block SC leave out: phase 1 over all 15 cells of an arm, and the whole cell"""
+    R, lost, raw, O = all_sc(); S, P = 'salt-diet', 'plain'; first = {a: sorted((float(r['p1_COST']), r['cell']) for r in R if r['arm'] == a) for a in ARMS}; went = len(first[S]); mid = lambda v: v[(len(v) + 1) // 2 - 1]; assert went % 2 and len(first[P]) == 15
+    cap = float(one(r['p1_cap'] for r in R)); assert min(float(raw[c]['COST']) for c in lost) > cap > first[S][-1][0]      # so the stopped ones stand above the others, whatever they would have cost
+    k = 8; (x, c), (y, d) = first[S][k - 1], first[S][k]; marked = lambda c: 'UNDERSTATED' in raw[c]['void']; assert marked(c) and not marked(d) and went == k + 1; low = [q for _, q in first[P][:k] if marked(q)]; v, cut, mark = O['COST', S]; w, _, pm = O['COST', P]
+    assert O['T', S][1] == cut and k in cut and len(low) == len([i for i in pm if i < k]) == len([i for i in O['T', P][2] if i < k]) == 3 and not {k} & set(pm); ratio = {u: O[u, S][0][k - 1][0] / O[u, P][0][k - 1][0] for u in ('COST', 'T')}
+    pairs = [statistics.median(float(raw[r['cell']]['COST']) for r in R if r['arm'] == a) for a in (S, P)]; assert len([b for b in SIX if places(b)]) == 6      # places() refuses a stopped cell at or below a median
+    return ['$%.2f is the median of the %d salt-diet cells that went on.' % (mid(first[S])[0], went), 'Over all 15 first phases of that arm the median is the 8th cell, `%s`, at $%.2f; for plain it is $%.2f, over 15 too.' % (c, x, mid(first[P])[0]),
+            'The six stopped cells stand at places %s, so the cap does not move that median.' % run_of(list(range(went + 1, went + len(lost) + 1))), '`%s` has the meter\'s mark of an interrupted turn, whose usage is not whole, so its cost may be higher; the next cell, `%s`, has no such mark and stands at $%.2f.' % (c, d, y),
+            'The medians are $%.2f for salt-diet and $%.2f for plain, over 15 cells in each arm: %.2fx, and %.2fx in T.' % (v[k - 1][0], w[k - 1][0], ratio['COST'], ratio['T']),
+            'The cap stopped %d of the 15 salt-diet cells, %d in phase 1 and %d in phase 2, and they stand at places %s: the 8th is one of them.' % (len(cut), len(lost), len(cut) - len(lost), run_of(cut)),
+            'Over the %d pairs alone it is %.2fx in dollars' % (len(R), pairs[0] / pairs[1])]
+
+
+def say_sc_census():
+    """block SC in the census: the place of its stopped cells, the table of the cost convention, and the cap that nobody tried"""
+    R, lost, raw, O = all_sc(); S, P = 'salt-diet', 'plain'; part = [r for r in table('evidence/vx-probe-split-2026-09-22/probe-split.tsv') if r['cells_root'].startswith('cells-clb-sc-')]; whole = lambda r: float(r['cell_COST']) + float(r['probe_COST']); side = lambda a: [r for r in part if r['cells_root'].endswith(a)]
+    late = [r for r in part if abs(whole(r) - float(raw[r['slug']]['COST'])) > 0.5]; assert len(late) == 1 and late[0]['cells_root'] == 'cells-clb-sc-freelist-saltdiet' and len(side('-plain')) == len(side('-saltdiet')) == 10; r, = late; med = lambda a, f: statistics.median(map(f, side(a)))
+    old = med('-saltdiet', whole) / med('-plain', whole), med('-saltdiet', lambda r: float(r['cell_COST'])) / med('-plain', lambda r: float(r['cell_COST'])); cut = O['COST', S][1]; ratio = {u: O[u, S][0][7][0] / O[u, P][0][7][0] for u in ('COST', 'T')}; assert cut == O['T', S][1] and 8 in cut
+    return ['the cap stopped %d salt-diet cells in the first phase and %d in the second.' % (len(lost), len(cut) - len(lost)), 'the %d stopped cells stand at places %s of 15, in dollars and in T, and the median of salt-diet is the 8th.' % (len(cut), run_of(cut)),
+            'The ratios of the medians over all %d cells, %.2fx in dollars and %.2fx in T, are lower bounds as far as the cap goes.' % (len(raw), ratio['COST'], ratio['T']),
+            'has %.2fx and %.2fx for block SC. They are of %d of its %d cells, 10 in each arm' % (*old, len(part), len(raw)), 'one of them, `%s`, was still running: it stands there at $%.2f and ended at $%.2f.' % (r['slug'], whole(r), float(raw[r['slug']]['COST'])),
+            'no first phase of that block ran under another cap than $%s' % one(r['p1_cap'] for r in R)]
+
+
 def say_sb():
     R = table('harness/systems-v3/RESULT-claude-blockSB-2026-09-19-cells.tsv'); P = ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'); cost = lambda p, a: sum(float(r['final_COST']) for r in R if r['problem'] == p and r['arm'] == a)
     cut = collections.Counter(r['problem'] for r in R if r['capped'].lower() == 'yes'); free = [p for p in P if not cut[p]]; assert one(cut.values()) == 2 and {r['run_state'] for r in R if r['problem'] in free} == {'ENDED: LANDED'}
@@ -526,7 +567,8 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'RESULT-statement-arm-2026-09-09.md': say_statement, V + 'RESULT-stepg-opus-specchange-2026-09-29.md': say_stepg,
        V + 'CENSUS-full-matrix-2026-09-14.md#2': say_tail, V + 'DIFF-O57-remeter-2026-10-13.md': say_tail,
        V + 'RESULT-claude-blockO-2026-09-21.md': lambda: say_places('O'), V + 'RESULT-claude-blockSG-2026-09-21.md': lambda: say_places('SG'), V + 'RESULT-claude-blockSS-2026-09-21.md#2': lambda: say_places('SS') + say_shared(),
-       V + 'RESULT-claude-blockSBS-2026-09-21.md#2': lambda: say_places('SBS'), V + 'RESULT-claude-blockOS-2026-09-21.md#2': lambda: say_places('OS') + say_two_models(), V + 'CENSUS-full-matrix-2026-09-14.md#3': say_six}
+       V + 'RESULT-claude-blockSBS-2026-09-21.md#2': lambda: say_places('SBS'), V + 'RESULT-claude-blockOS-2026-09-21.md#2': lambda: say_places('OS') + say_two_models(), V + 'CENSUS-full-matrix-2026-09-14.md#3': say_six,
+       V + 'RESULT-claude-blockSC-2026-09-21.md#2': say_sc_medians, V + 'CENSUS-full-matrix-2026-09-14.md#4': say_sc_census}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
@@ -575,6 +617,8 @@ PIN = {
     V + 'RESULT-claude-blockSBS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '851dcbdb82a3'),
     V + 'RESULT-claude-blockOS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '118c75230606'),
     V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'd4dd4981824c'),
+    V + 'RESULT-claude-blockSC-2026-09-21.md#2': ('## NOTE 1 (2026-12-23, bench)', '646f805c2fd3'),
+    V + 'CENSUS-full-matrix-2026-09-14.md#4': ('## ADDENDUM 61, NOTE 2 (2026-12-23, bench)', '3401dfba38bb'),
 }
 
 

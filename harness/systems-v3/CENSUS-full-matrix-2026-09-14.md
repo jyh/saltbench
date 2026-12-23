@@ -2742,3 +2742,13 @@ cells: their main sessions made 645 calls, 643 have a transcript of their own, 2
 another one. So the figure of `clbbzp01`, the median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. The cost tables print it as
 exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them changes. Found
 afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
+
+## ADDENDUM 61, NOTE 2 (2026-12-23, bench) — appended; no count of this census moves
+1. **The heading of ADDENDUM 61 does not hold for block SC, which its table leaves out.** A cell of that block has two phases, and the cap stopped 6 salt-diet cells in the first phase and 3 in the second. The meter has all of them:
+   the 9 stopped cells stand at places 7 to 15 of 15, in dollars and in T, and the median of salt-diet is the 8th. The ratios of the medians over all 30 cells, 4.47x in dollars and 7.31x in T, are lower bounds as far as the cap goes.
+2. **The note on the cost convention has 4.99x and 5.10x for block SC. They are of 20 of its 30 cells, 10 in each arm:** the table was taken while the block ran, and one of them, `clbcfs03`, was still running: it stands there at $14.15 and ended at $37.28.
+   So the shift of +2.2 % is one of that table, and neither ratio is the block's. What the note is there for, that the probe makes the ratios look lower, stands.
+3. **ADDENDUM 18 (§X2) and ADDENDUM 19 (§Y2) say it was measured that a higher first cap gives no result in phase 2.** It was not: no first phase of that block ran under another cap than $37.21. It follows from the rule, for as long as the
+   second cap counts the whole cell and stays below the first; the block's ERRATUM 3 says so (item 2). That the three conditions are DECLARED does not rest on it.
+
+Found while the sentences of block SC were put under its checker. `reason_notes.py` derives the figures of the three points; the block has a note of its own.

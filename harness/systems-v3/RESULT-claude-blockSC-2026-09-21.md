@@ -157,3 +157,14 @@ Found by a second reader. `RESULT-claude-blockSC-2026-09-21-tables-verify.py` no
 3. **§7, item 5, "the two problems that would have separated them": nobody knows that.** No salt-diet cell of Paxos or FreeList reached its second phase. The two problems say nothing, either way.
 
 What does not move: every row, count and cost, and the reach table. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE 1 (2026-12-23, bench): the salt-diet medians of §6 leave out the six cells that the cap stopped in phase 1. APPENDED; everything above is unchanged.
+§6 says of the salt-diet total of phase 1 that it leaves out its six dearest cells. The median beside it leaves them out too, and §6 does not say so. No figure of §6 is wrong: each stands beside its n.
+1. **Phase 1 alone.** $7.33 is the median of the 9 salt-diet cells that went on. Over all 15 first phases of that arm the median is the 8th cell, `clbczs02`, at $21.53; for plain it is $1.96, over 15 too.
+   The six stopped cells stand at places 10 to 15, so the cap does not move that median. `clbczs02` has the meter's mark of an interrupted turn, whose usage is not whole, so its cost may be higher; the next cell, `clbczs01`, has no such mark and stands at $23.71.
+2. **The whole cell, both phases, as the meter has it** (with the harness's own probe). The medians are $22.00 for salt-diet and $4.92 for plain, over 15 cells in each arm: 4.47x, and 7.31x in T.
+   The cap stopped 9 of the 15 salt-diet cells, 6 in phase 1 and 3 in phase 2, and they stand at places 7 to 15: the 8th is one of them. So as far as the cap goes this ratio is a lower bound. None of the other six blocks of census ADDENDUM 61 has a stopped cell there.
+   Over the 24 pairs alone it is 2.26x in dollars. That compares the cells that were cheap enough to go on.
+3. **What works the other way.** In both readings three plain cells below the median have the meter's mark too. If they cost more than the meter has, plain's median may be higher.
+
+Source: `evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv`, the meter's reading of all 30 cells; `reason_notes.py` derives the figures. Found afterwards, not registered.
