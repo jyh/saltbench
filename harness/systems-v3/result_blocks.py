@@ -36,8 +36,8 @@ NAME = re.compile(r'\b(?P<many>ADDENDA|sections|clauses) \d+(?:(?:, | and )\d+(?
 # what may stand behind the number of a name; anything else makes it a count: `NOTE 24 cells`, `LEVEL 999%`. The words are those of the published headings
 TAIL = re.compile(r"[*_`]*(?:$|[(),:;.!?\"”\]'’–—…]|\s+(?:$|[(\[§—–…·]|\d{4}-\d\d-\d\d|[A-Z]\d|(?i:above|and|carries|chain-done|committed|compares|for|is|on|re-fires|rule|says|to|tripwire-hold)\b))")
 # an addendum, an erratum and an amendment are numbered and seldom counted: any word may follow, but none of what is counted, at once or after one word more
-PIECE, NOUN = re.compile('ADDENDUM|ERRATUM|AMENDMENT'), 'block|cell|condition|day|figure|file|hour|landing|minute|pair|problem|row|run|second|task|time|token|turn'
-OWN_TAIL = re.compile(TAIL.pattern + r'|[*_`]*\s+(?!of\b)(?!(?:[\w*_`-]+\s+)?[*_`]*(?:%s)s?\b)\S' % NOUN)
+PIECE, NOUN = re.compile('ADDENDUM|ERRATUM|AMENDMENT'), 'arm|block|cell|condition|day|dollar|entr(?:y|ie)|episode|failure|figure|file|hour|landing|line|minute|model|pair|pass(?:e)?|percent|problem|retr(?:y|ie)|row|run|score|second|seed|task|test|time|token|turn'
+OWN_TAIL = re.compile(TAIL.pattern + r'|[*_`]*\s+(?!of\b)(?!(?:[\w*_`-]+\s+)?[*_`]*(?i:(?:%s)s?)\b)[\w*_`"“(§+-]' % NOUN)
 # in a heading every other number that begins a word is an error as well, whatever runs on behind it: `999-cell`, `30:0`, `66/66/0/0`, `#999`, `999h`, `12K`,
 # `.999`, `5x999`, `_999_`, `cells/999`, and a fraction or a power in one character, but for the one behind a letter (`R²`, `H₂O`). A sha is none: seven hex digits or more with
 # a letter before a digit or two letters together (`1234567b` is a number that runs on). A path in backticks that begins with a letter is none, nor is `sha256/16`. A time of day
@@ -88,7 +88,7 @@ QUOTE = re.compile(r' {0,3}> ?')
 FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
 # a table that does not begin with a pipe; a line of HTML, for what stands behind it is read by other rules; a code block that begins in the line of a list's mark, with a fence, with
 # five spaces or more, or in a quotation there. A fence that does not begin its line is refused too, for the block may end with a list's item. Each is an error, and no published file has one
-BARE = re.compile(r'\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre|h[1-6])\b|\s*<(?!https?:|mailto:)[a-z/!?]|\s*(?:[-*+]|\d+[.)])(?:\s+(?:`{3,}|~{3,}|>)| {5,}\S| *\t\s*\S)', re.I)
+BARE = re.compile(r'\s*(?::-+:?|-+:)\s*$|\s*:?-+:?\s*(?:\|\s*(?::?-+:?\s*)?)+$|.*<(?:table|thead|tbody|tr|td|th|pre|h[1-6])\b|\s*<(?!https?:|mailto:)[a-z/!?]|\s*(?:(?:[-*+]|\d+[.)])\s+)*(?:[-*+]|\d+[.)])(?:\s+(?:`{3,}|~{3,}|>)| {5,}\S| *\t\s*\S)', re.I)
 # a heading in a form that this check does not read: five marks or more, spaces before them, a tab after them, one in an item of a list (in a quotation there, BARE has it), or a line of = or - under a line of text
 HEAD, UNDER = re.compile(r' {0,3}(?:(?:[-*+]|\d+[.)])\s+)*#{1,6}(?:\s|$)'), re.compile(r' {0,3}(?:=+|-+)\s*$')
 pin_of = lambda lines: hashlib.sha256('\n'.join(lines).encode()).hexdigest()[:12]
@@ -232,7 +232,7 @@ def conditions(rows, reps=3):
 
 
 # a line too many, of every kind: with no figure, with fractions alone, and in each form of a table that the published files do not use
-EXTRA = [['```', x, '```'] for x in ('plain and salt-diet, exchanged', 'LRU 0/3 0/3', 'medians 8.88/1.67', '999,999')] + [
+EXTRA = [['- -     plain 999,999'], ['a', ':-:', '999'], ['1. - 2)     plain 999,999']] + [['```', x, '```'] for x in ('plain and salt-diet, exchanged', 'LRU 0/3 0/3', 'medians 8.88/1.67', '999,999')] + [
     ['~~~', 'plain', '~~~'], ['```', '~~~', 'plain', '~~~', '```'], ['```'], ['   ```', 'plain', '   ```'], ['> ```', '> plain', '> ```'], ['````', '```', '````'], ['| plain |'], ['  | plain |'], ['> | plain |'], ['    plain'], ['\tplain'],
     ['plain | salt-diet', '--- | ---', 'a | b'], ['plain | salt-diet |', '--- | --- |', 'a | b |'], ['plain | salt-diet', '---\t| ---', 'a | b'], ['- ```', '  plain 999,999', '  ```', '', '```'], ['- item', '  ```', '```', 'plain 999,999', '```', '```'], ['- > ```', '  > plain 999,999', '  > ```', '', 'end'], ['-     plain 999,999'], ['  \tplain 999,999'], ['-\t\tplain 999,999'], ['<div>', '```', '', '```', 'plain 999,999', '```', '```'], ['> ```', '```', 'plain 999,999', '```', '```'],
     ['<table><tr><td>plain</td></tr></table>'], ['<table><caption>plain</caption></table>']]
@@ -242,7 +242,7 @@ ODD = [[x] for x in ('## 999 cells', '## plain costs 24x', '## a 999-cell block'
                      '##### plain won', '###### plain won', ' # plain won', '#\tplain won', '> ##### plain won', '<h2>plain won</h2>')] + [['plain won', '==='], ['plain won', '---'], ['> plain won', '> ===']]
 
 # numbers of a heading that count, though something runs on behind them or a name's word stands before them; and numbers that count nothing
-COUNTS = ('999min', 'the 90th head cells', '12K tokens', '999GiB', 'the 999th cell', '999_000 tokens', '5x999', '_999 cells_', '(999h)', 'a -999h', '999µs', '10²', 'salt 12:34 plain', '9999999h', 'ADDENDA 1, 2 cells', 'clauses 2, 3, 4 and 5 cells', 'line 999 cells',
+COUNTS = ('999min', 'ADDENDUM 24 CELLS', 'ADDENDUM 24 × as many', 'ADDENDUM 24 % of them', 'ERRATUM 24 seeds', 'ADDENDUM 24 arms', 'AMENDMENT 24 failures', 'ADDENDUM 24 retries', 'ADDENDUM 24 lost episodes', 'the 90th head cells', '12K tokens', '999GiB', 'the 999th cell', '999_000 tokens', '5x999', '_999 cells_', '(999h)', 'a -999h', '999µs', '10²', 'salt 12:34 plain', '9999999h', 'ADDENDA 1, 2 cells', 'clauses 2, 3, 4 and 5 cells', 'line 999 cells',
           'AT LEVEL 999 cells', 'NOTE 24%', 'NOTE 24-cell', 'NOTE 24 **cells**', '**NOTE 24** cells', 'NOTE 24 of them', 'rc=3 cells', 'LEVEL 8 × 999h', 'LEVEL 24 × as many', '9999999days', '240ba', '66:34 PDT', '9999999 cells', '1234567b tokens', '5000000e cells', 'cells /999', '88.8%/999% of them', '`24/30`', 'ADDENDUM 24 cells', 'ADDENDUM 24 more cells', 'ERRATUM 24 of them', 'AMENDMENT 24%', 'ERRATUM 1 cell', 'NOTE 24 things', '² cells', '`999/x`', 'cells/999')
 NAMES = ('ADDENDUM 2', 'the 90th head)', 'MATRIX #1 CARRIES A REFUSAL', '**ADDENDUM 2** (x)', 'ADDENDUM 2 A1.4', 'LEVEL 8 IS IT', 'rc=0 2026-09-24', '(2026-09-17 17:50)', '`a/3b.tsv`', 'ERRATUM 1 (2026-12-22, x)', 'LEVEL 8, CHAIN D', 'NOTE 1 — plain', 'line 3 says so', 'ADDENDA 1 and 2 for it', 'rc=0 … CHAIN-DONE', '2026-09-17 17:50 PDT', '17:50Z', 'ruled 01:30', '2026-09-24T15:01:02Z', '(`7da02bb`)', '…437ea70`',
          '1a39b0678d7d.', '§1–§9b, §E1.2, §2a, §1.5', 'P4, T1–T4, A2.3, v3, l8fpsr03, phase-2, rc-3', '`x/2026-09-24/a_3.tsv`', '§①', 'ADDENDUM 2 replaces §3', 'NOTE 2 A1.4', 'a_3 and b_17c', '`6934175bc`', 'ERRATUM 2 adds a row', 'AMENDMENT 2 - the re-score', 'why NOTE 2?', 'LEVEL 7 and the rest', 'the R² of H₂O and O(n²)', 'sha256/16', '(x)-3, `run`-2', 'ADDENDA 1 and 2 to it')
