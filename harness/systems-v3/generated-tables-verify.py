@@ -6,8 +6,8 @@ moves a line of the output.
 
 What was appended later is no part of that output. A code block there has to be, but for blank lines at its ends, the one tracked file that this RESULT has for that
 addendum, and the line above it has to name that file; that those files come out of their own programs is what --recuts asks:
-evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py; the third of the cost tables, evidence/agy-held-turns-2026-12-23/recut.py --check, has
-a row of its own in the list of checkers. Any other line of a table or a code
+evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py; the third of the cost tables, evidence/agy-held-turns-2026-12-23/recut.py --check, and the last
+two of the O57 tables, evidence/agy-meter-tail-2026-12-23/recut.py --check, have rows of their own in the list of checkers. Any other line of a table or a code
 block is an error, above the output or after it, and the lines above the output are pinned as published. WHOLE pins each file byte for byte, as `prose` does in result_blocks.py: an addendum
 changes it, and the RED line shows the new pin. See result_blocks.py for the count of figures.
 
@@ -26,13 +26,14 @@ PROGRAM = {'RESULT-descriptive-tables-v2-2026-09-27.md': ['tables_v2.py', '--map
            'RESULT-ZF-gemini4-argon-2026-10-25.md': ['zf_result.py', '--print']}
 RECUT = [os.path.join(EV, 'o37-agy-web-served-2026-11-20', 'recut'), os.path.join(EV, 'o37-agy-other-record-recut-2026-11-25')]
 V2, O57, COST, RIGHT, ZF = PROGRAM
-HELD = os.path.join(EV, 'agy-held-turns-2026-12-23')      # its recut.py --check has a row of its own in the list of checkers
+HELD = os.path.join(EV, 'agy-held-turns-2026-12-23')      # its recut.py --check has a row of its own in the list of checkers, and so has the next one's
+TAIL = os.path.join(EV, 'agy-meter-tail-2026-12-23')
 # the files of the code blocks after the output, in the order of the addenda, as the line above each block names them; the Gemini 4 set has the first only
 BLOCKS = {name: [(RECUT[0], 'recut/%s-moved.txt' % s), (RECUT[1], '%s-moved-vs-ruled.txt' % s)][:1 if name == ZF else 2]
           for name, s in ((V2, 'descriptive-v2'), (O57, 'descriptive-v2-O57'), (COST, 'cost-v3'), (RIGHT, 'correctness-v3'), (ZF, 'ZF'))}
-BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt'))
+BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt')); BLOCKS[O57] += [(TAIL, 'descriptive-v2-O57-tail-moved%s.txt' % s) for s in ('', '-ruled')]
 ABOVE = {O57: '804483437fd3', ZF: '1b1e484eb26b'}      # what stands above the output, by its sha256, 12 characters: in the others nothing does
-WHOLE = {V2: '04e5788cb559', O57: '2f2fa6e2cfde', COST: 'd53312b19f4f', RIGHT: 'c4cb2cc99d65', ZF: '603210041c68'}      # each published file, byte for byte
+WHOLE = {V2: '04e5788cb559', O57: '12706a533ebf', COST: '5fe2bfe7bb75', RIGHT: 'c4cb2cc99d65', ZF: '603210041c68'}      # each published file, byte for byte
 O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
 AT_HEAD = re.compile(r'(?<=at repo head `)[0-9a-f]{12}(?=`)')
 rows = lambda p: [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if not l.startswith('#')]
@@ -69,6 +70,7 @@ def headings(D, name, want):
         flash, argon = served['flash'], served['argon']; D.heading('(WEB-SERVED), %d RESULTS; ARGON %d. APPENDED;' % (flash, argon))
     if 'O57' in name:
         floor = [r for r in rows(os.path.join(EV, 'o57-agy-subagent-unmetered-2026-10-13', 'addT.tsv')) if r[2] == '1']; assert all(r[0].startswith('l8') for r in floor); D.heading('left no db (%d level-8 cells) is a FLOOR' % len(floor))
+        tail = [r for r in rows(os.path.join(TAIL, 'addT.tsv')) if r[2] == '1']; D.heading('THE %s LEVEL-8 CELLS HAD THEIR RECORDS' % {60: 'SIXTY'}[len(floor)]); D.heading('THE END OF %s PHASES' % spelt(len(tail)).upper())
         D.heading("arXiv:2609.11076 v4's TABLES T1–T4, on the Captain's word \"yes\" to one replacement (council 2026-10-14, ruling 4). Versions 1–3 printed", 'numbers of versions, of tables and of a ruling')
 
 

@@ -1,0 +1,72 @@
+
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | LZW | 1,232,089 | 16,675,231 | 1,598,032 | 23,814,589 |
+  NEW  | gemini-3.1-pro-high | LZW | 1,232,089 | ≥ 16,675,231 | 1,598,032 | 23,814,589 |
+
+## T2 · brownfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | Crc32 | 1,125,906 | 10,407,416 | 1,550,082 | 8,796,037 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 1,125,906 | ≥ 10,407,416 | 1,550,082 | 8,796,037 |
+  OLD  | gemini-3.1-pro-high | FreeList | 1,949,814 | 17,298,225 | 1,822,259 | 34,282,120 |
+  NEW  | gemini-3.1-pro-high | FreeList | 1,949,814 | ≥ 17,298,225 | 1,822,259 | 34,282,120 |
+
+## T3 · spec-change (greenfield only) — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | Crc32 | ≥ 2,214,755 | unmeasured |
+  NEW  | gemini-3.1-pro-high | Crc32 | 2,214,755 | unmeasured |
+  OLD  | gemini-3.1-pro-high | LRU | ≥ 2,506,278 | ≥ 15,320,783 |
+  NEW  | gemini-3.1-pro-high | LRU | 2,506,278 | 18,022,047 |
+  OLD  | gemini-3.1-pro-high | FreeList | ≥ 3,357,987 | ≥ 19,724,118 |
+  NEW  | gemini-3.1-pro-high | FreeList | 3,357,987 | 35,902,794 |
+  OLD  | gemini-3.1-pro-high | LZW | ≥ 2,828,970 | ≥ 33,881,993 |
+  NEW  | gemini-3.1-pro-high | LZW | 2,828,970 | 37,878,357 |
+  OLD  | gemini-3.1-pro-high | Paxos | ≥ 2,986,585 | ≥ 20,827,763 |
+  NEW  | gemini-3.1-pro-high | Paxos | 2,986,585 | ≥ 26,227,771 |
+  OLD  | gemini-3.8-flash-high | Crc32 | ≥ 8,827,684 | ≥ 20,838,181 |
+  NEW  | gemini-3.8-flash-high | Crc32 | 8,827,684 | 20,838,181 |
+  OLD  | gemini-3.8-flash-high | LRU | ≥ 9,343,447 | ≥ 26,945,879 |
+  NEW  | gemini-3.8-flash-high | LRU | 9,343,447 | 26,945,879 |
+  OLD  | gemini-3.8-flash-high | FreeList | ≥ 14,103,453 | ≥ 32,423,306 |
+  NEW  | gemini-3.8-flash-high | FreeList | 14,103,453 | 32,423,306 |
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 9,189,665 | ≥ 36,488,484 |
+  NEW  | gemini-3.8-flash-high | LZW | 9,189,665 | 37,199,717 |
+  OLD  | gemini-3.8-flash-high | Paxos | ≥ 13,889,277 | ≥ 127,713,529 |
+  NEW  | gemini-3.8-flash-high | Paxos | 13,889,277 | 129,996,488 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  GONE | gemini-3.1-pro-high | LRU | 8.00 | 10.28 | bounds only (6.11) |
+  GONE | gemini-3.1-pro-high | FreeList | 14.03 | ≥ 17.68 | bounds only (5.87) |
+  GONE | gemini-3.1-pro-high | LZW | 13.53 | 14.90 | bounds only (11.98) |
+  GONE | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | bounds only (6.97) |
+  GONE | gemini-3.8-flash-high | Crc32 | 3.03 | — | bounds only (2.36) |
+  GONE | gemini-3.8-flash-high | LRU | — | — | bounds only (2.88) |
+  GONE | gemini-3.8-flash-high | FreeList | 3.72 | — | bounds only (2.30) |
+  GONE | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | bounds only (3.97) |
+  GONE | gemini-3.8-flash-high | Paxos | — | — | bounds only (9.20) |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 1 |
+  NEW  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 2 |
+  GONE | gemini-3.1-pro-high | spec-change | 0 of 0 | LRU, FreeList, LZW, Paxos | 6.54 | 4 |
+  GONE | gemini-3.8-flash-high | spec-change | 0 of 0 | Crc32, LRU, FreeList, LZW, Paxos | 2.88 | 5 |
+
+### brownfield ratios (in the file, not in T4)
+  OLD  | gemini-3.1-pro-high | Crc32 | 9.24 | 5.67 |
+  NEW  | gemini-3.1-pro-high | Crc32 | ≥ 9.24 | 5.67 |
+  OLD  | gemini-3.1-pro-high | FreeList | 8.87 | 18.81 |
+  NEW  | gemini-3.1-pro-high | FreeList | ≥ 8.87 | 18.81 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  ADDED | gemini-3.1-pro-high | LRU | 8.00 | 10.28 | 7.19 |
+  ADDED | gemini-3.1-pro-high | FreeList | 14.03 | ≥ 17.68 | 10.69 |
+  ADDED | gemini-3.1-pro-high | LZW | ≥ 13.53 | 14.90 | 13.39 |
+  ADDED | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | ≥ 8.78 |
+  ADDED | gemini-3.8-flash-high | Crc32 | 3.03 | — | 2.36 |
+  ADDED | gemini-3.8-flash-high | LRU | — | — | 2.88 |
+  ADDED | gemini-3.8-flash-high | FreeList | 3.72 | — | 2.30 |
+  ADDED | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | 4.05 |
+  ADDED | gemini-3.8-flash-high | Paxos | — | — | 9.36 |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  ADDED | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 9.74 | 1 |
+  ADDED | gemini-3.8-flash-high | spec-change | 5 of 5 | none | 2.88 | 0 |
+
+#RECUT descriptive-v2-O57: key width 0; old 313 rows, new 313; moved 16, gone 11, added 11
