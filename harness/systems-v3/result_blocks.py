@@ -242,8 +242,8 @@ def main(check, default, layout):
                     moved += 1
                     if not red(new, layout):
                         missed.append('line %d %s with the next block' % (k, what))
-        inside = next(k for k, _, l, _ in first.lines if l and FENCE.match(unquoted(text[k - 2])[0]))      # the first line of a code block
-        for x, rest in ((['> ```', 'plain 999,999', '> ```'], text[inside - 1:]), (['> ' + text[inside - 1]], text[inside:])):
+        inside = next((k for k, _, l, _ in first.lines if l and FENCE.match(unquoted(text[k - 2])[0])), None)      # the first line of a code block; a file may have none
+        for x, rest in ((['> ```', 'plain 999,999', '> ```'], text[inside - 1:]), (['> ' + text[inside - 1]], text[inside:])) if inside else ():
             if not red(text[:inside - 1] + x + rest):
                 missed.append('in a code block: %s' % x)
         raw = '\n'.join(text)
