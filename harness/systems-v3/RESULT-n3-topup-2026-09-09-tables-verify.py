@@ -1,13 +1,12 @@
-"""Every table of RESULT-n3-topup-2026-09-09.md, line for line, from tracked tables: claude-cost-raw.tsv (price and tokens of each cell),
-RESULT-posthoc-correctness-verdicts-2026-09-09.tsv (its problem, arm, extras and root) and RECEIPT-ol-lower-bound-cells-2026-09-16.txt.
-The three smoke cells have no row in the first of them. Two of their prices stand in the receipt; the third ($6.68) and the three token counts are read
-from this file's own capture, which has to have the sha256 that the file gives for it.
+"""Every table of RESULT-n3-topup-2026-09-09.md, line for line, from tracked tables: claude-cost-raw.tsv and claude-cost-raw-smoke.tsv (price and
+tokens of each cell), RESULT-posthoc-correctness-verdicts-2026-09-09.tsv (its problem, arm, extras and root) and RECEIPT-ol-lower-bound-cells-2026-09-16.txt.
+matrix1_prices.py holds them against each other. Nothing is read out of this RESULT but its capture, for the sha256 that the file gives for it.
 See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-n3-topup-2026-09-09-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, hashlib, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main
-from matrix1_prices import CELL, FLOOR, LOW, POWER, RAW, SIGMA, TASKS, key, med, of, prices, reading, tail
+from matrix1_prices import CELL, FLOOR, POWER, RAW, SIGMA, TASKS, key, med, of, prices, reading, sources, tail
 N = 'RESULT-n3-topup-2026-09-09'
 
 def printed(title, cells, price):
@@ -21,12 +20,7 @@ def printed(title, cells, price):
 
 
 def check(path):
-    D = Doc(path); price, name = prices(D.text); low = {c: float(p) for _, _, p, c in LOW}
-    if not set(name.values()) <= set(price): D.fails.append('§A3 has no row of four for a problem with a smoke cell'); return D
-    borrowed = {t: price[name[t]][0] for t in name}
-    for c in set(low) & set(name.values()):
-        if low[c] != price[c][0]: D.fails.append('%s has the price %s in the receipt, not %s' % (c, low[c], price[c][0]))
-    assert len(set(low) & set(name.values())) == 2
+    D = Doc(path); price, name = prices(); borrowed = {t: price[name[t]][0] for t in name}; D.fails += sources()
     A, B = CELL, [r for r in CELL if r['root'] != 'smoke-SS12']; (CA, PA, _, _), (CB, PB, _, _) = reading(A, price), reading(B, price); old = [r for r in CELL if r['root'] != 'top-up']; PO = reading(old, price)[1]
     capture = max(re.findall(r'^```\n(.*?)^```', D.text, re.S | re.M), key=len, default=''); sha = hashlib.sha256(capture.encode()).hexdigest()
     if 'capture sha256 ' + sha not in D.flat: D.fails.append('the capture in §3 has the sha256 %s, which is not the one that the file gives' % sha)
@@ -52,7 +46,7 @@ def check(path):
     assert max(CA['Paxos', 'plain', 'none']) == price['n303paxo'][0]; D.phrase('`n303paxo` at $%.2f is the dearest Paxos plain observation on record' % price['n303paxo'][0])
     tok = lambda k: ' '.join('$%.2f/%sM' % price[r['cell']] for r in A if key(r) == k and r['cell'] in price)
     D.derived('§A3 ·', ['%s %s %s %d %s' % (*k, len(CA[k]), tok(k)) for k in sorted(CA)], 'task arm extras n cells ($cost / tokens)'); D.quoted('§A1 ·', 3, 'the state of the archive on 2026-09-11, which is not in this repository', '952bf498bb29'); D.quoted('§A2 ·', 3, 'counts of harvest folders in the private archive', '0b4526f2cf39')
-    flag = {r['cell'] for r in A if RAW.get(r['cell'], {}).get('void', '-') != '-'} | set(low) & set(name.values()); arm = collections.Counter(r['arm'] for r in A if r['cell'] in flag); D.quoted('§A4 ·', 1, 'superseded: the note above it has the right count', 'ed154af51769')
+    flag = {r['cell'] for r in A if RAW.get(r['cell'], {}).get('void', '-') != '-'}; arm = collections.Counter(r['arm'] for r in A if r['cell'] in flag); D.quoted('§A4 ·', 1, 'superseded: the note above it has the right count', 'ed154af51769')
     D.phrase('does not reproduce (%d over the §A3 table, plain %d · diet %d)' % (len(flag), arm['plain'], arm['salt-diet']))
     return D
 
