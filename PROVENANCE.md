@@ -69,6 +69,67 @@ This row was missing until 2026-11-28, although the paper has said since commit 
 covers "every population in this paper, the authored one included". A read of that sentence against this file found
 the gap.
 
+### 1.5 The x86-64 functions (added 2026-12-22)
+
+One pilot task and two sets of scalar functions, under `harness/systems-x86/`. The cards, the Lean statement files, the withheld inputs and the
+drivers were written for this benchmark, and they are withheld. **The functions are other people's.** A card asks for a routine that computes what
+the named function computes. The withheld expected values come from the original source, compiled, and from a second implementation written from the
+public standard; a task was released only where the two agree on every input (`REGISTRATION-O60-scalar-population-2026-10-01.md`, section Z3).
+Each licence below was read at the pin on 2026-12-22, in the repository's licence file and at the head of the file that the task used.
+
+**The pilot:** CRC-32 (`AMENDMENT-x86-crc32-poc-2026-09-25.md`). Its expected values come from Python's `zlib.crc32` and are checked against a bit-by-bit
+implementation written here. No source file of another project was used.
+
+**The 20 functions of the first set,** drawn by the rule of section Z1:
+
+| functions | source, pin, files | licence |
+|---|---|---|
+| `adler32_z` | zlib (`madler/zlib`) `767c4c947852e143f582c85f14cf573411df1b35`, `adler32.c` | the zlib licence (`LICENSE`; the same notice in `zlib.h`) |
+| `XXH64` | xxHash (`Cyan4973/xxHash`) `680bf463fa1ca0461b9a7c2dab7556e1f54cf4cf`, `xxhash.c`, `xxhash.h` | BSD-2-Clause |
+| `MurmurHash3_x86_32`, `MurmurHash3_x64_128`, `lookup3` | smhasher (`aappleby/smhasher`) `07bb4de10a63e8cc2e1724865454eba635742383`, `src/MurmurHash3.cpp`, `src/lookup3.cpp`; `src/MurmurHash3.h` for the prototypes | the repository has no licence file at its root; each of the three files says at its head that it is in the public domain |
+| `siphash` (2-4), `halfsiphash` | SipHash (`veorq/SipHash`) `32d067603b93b47828700880649198e0bfbbcffa`, `siphash.c`, `halfsiphash.c` and the published vectors in `vectors.h` | CC0-1.0 at the head of both C files (`vectors.h` names none); the repository offers CC0-1.0, MIT, or Apache-2.0 with the LLVM exceptions |
+| `Hacl_Hash_Blake2s_update_multi`, `Hacl_Hash_Blake2b_update_multi` | HACL\* (`hacl-star/hacl-star`) `504c2987452f87fe44bce9b9f12e19d6e051761f`, the C that is generated from the verified source, `dist/gcc-compatible/` | MIT, at the head of each file. The repository's own `LICENSE` is Apache-2.0, and its README says that the generated C is also under MIT |
+| `x64_poly1305`, `fsub_e`, `cswap2_e` | Vale's verified assembly as HACL\* ships it, the same commit, `dist/vale/poly1305-x86_64-darwin.S` and `dist/vale/curve25519-x86_64-darwin.S`; `dist/gcc-compatible/internal/Vale.h` for the prototypes | the two assembly files name no licence, and their folder holds none; `dist/LICENSE.txt`, one folder above, is MIT. The header is MIT, at its head; the repository's `LICENSE` is Apache-2.0 |
+| `word_clz`, `word_bytereverse`, `bignum_mod_n256_alt`, `bignum_mul_4_8_alt`, `bignum_mul_p25519_alt`, `bignum_modadd`, `bignum_sub`, `bignum_mul`, and `bignum_mux` of the smoke test | s2n-bignum (`awslabs/s2n-bignum`) `4d1356a7470663c752660a59375dc3a9ef548428`, the verified assembly under `x86/`; the header `include/s2n-bignum.h` for the draw | `Apache-2.0 OR ISC OR MIT-0`, at the head of each file |
+
+**The 20 functions of the second set** are registered (`REGISTRATION-O60-brel-systems-2026-11-28.md`); its ADDENDUM 2 withdrew `strsep` before any cell, so 19 are left. No cell of it has a result here (2026-12-22).
+
+| functions | source, pin, files | licence |
+|---|---|---|
+| `strchr`, `strrchr`, `memchr`, `strcmp`, `strncmp`, `strcpy`, `scanc`, `strsep` | FreeBSD (`freebsd/freebsd-src`) `43c79c64af480dad96ba8cf73fb010239dd088d2`, `sys/libkern/`, one file each | BSD-3-Clause |
+| `strchrnul`, `strnlen`, `strvalid`, `memcchr`, `murmur3_32_hash32` (`murmur3_32.c`) | the same | BSD-2-Clause (`murmur3_32.c` by its text; it has no licence tag) |
+| `timingsafe_bcmp` | the same | the ISC text, with no licence tag |
+| `go_to_previous_position`, `try_set_used_ring_address`, `try_set_avail_ring_address` | the crate `virtio-queue` 0.18.0 of rust-vmm (`https://crates.io/crates/virtio-queue`), `src/queue.rs` | `Apache-2.0 AND BSD-3-Clause`, by the crate's record |
+| `unchecked_align_up`, `checked_add`, `checked_sub` | the crate `vm-memory` 0.18.0 of rust-vmm (`https://crates.io/crates/vm-memory`), `src/address.rs` | `Apache-2.0 OR BSD-3-Clause`, by the crate's record |
+
+| field | value |
+|---|---|
+| redistributed here | no source file and no passage of these projects. The two registrations name the functions, and ADDENDUM 1 of the first quotes the one-line C prototypes of twelve of them (its section 4) and of `bignum_mux` (its section 1). Looked for on 2026-12-22 by strings that each project's files hold: none in the tree |
+| obligation | none of these licences asks for a notice where no text travels. If a card, a reference or a compiled original is ever published, the notices above go with it |
+| the machine model | x86lean, `https://github.com/jyh/x86lean`, Apache-2.0, by this benchmark's owner: `1f9ad9b8b3c8651b83f9091821cbad2ae20f99b0` for the pilot, `dfb26e28e00c1ad82443325f353aa44a279e1a83` for the census and the draw, `e5d7f36bc5204b54e227521700c8976b7672938e` for the first set's cells |
+
+### 1.6 The later systems components (added 2026-12-22)
+
+Later blocks add eight components to the five of section 1.4, in the same shape: `AES`, `BinomialHeap`, `LinearScan`, `Liveness`, `Luby` and `MaxFlow`
+(`harness/systems-v3/AMENDMENT-O37-nine-greenfield-claude-2026-09-25.md`), and `NTT` and `WHT` (`harness/systems-v3/AMENDMENT-O37-wht-ntt-greenfield-claude-2026-11-11.md`).
+
+| field | value |
+|---|---|
+| source | authored for this benchmark, by the record of their authoring: written from textbook definitions, no code taken from another work. The algorithms are other people's and old: linear scan is the allocator of Poletto and Sarkar, and the maximal independent set is Luby's. `AES` follows the public standard NIST FIPS-197 and holds its two tables, its example vectors and four block vectors of NIST SP 800-38A |
+| checked | the eight were searched on 2026-12-22 for copyright lines, licence tags, addresses of repositories and the words "adapted from" and "ported from": none. Such a search cannot show that a text resembles another |
+| licence | no third-party licence applies, as for section 1.4 |
+| redistributed here | as for section 1.4: the record of the runs, and not the cards, references, suites or mutants |
+| obligation | none to a third party |
+
+### 1.7 Tools that only later blocks pin (added 2026-12-22)
+
+They belong beside the table of section 2, and are not redistributed either.
+
+| tool | pin | licence |
+|---|---|---|
+| Aeneas (`AeneasVerif/aeneas`) | `b08bf81f2524ee295a8c37444893acfc9c5f4dde`, from the nightly build 2026.09.29, for the Lean arm over Rust (`harness/systems-v3/AMENDMENT-O37-aeneas-pilot-2026-09-30.md`, input 8), with Lean 4.31.0, the mathlib that its manifest names, and rust `nightly-2026-09-17` | Apache-2.0 |
+| Charon (`AeneasVerif/charon`) | `4bd5a29f6e97ce2201ed35251afe5716e53b0a3a`, the commit that Aeneas's `charon-pin` names at that pin | Apache-2.0 |
+
 ## 2. Third-party tools the harness pins (not redistributed)
 
 | tool | pin | licence |
