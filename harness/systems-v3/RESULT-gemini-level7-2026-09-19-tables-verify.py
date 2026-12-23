@@ -1,5 +1,5 @@
-"""Every table of RESULT-gemini-level7-2026-09-19.md, line for line, from the two tracked tables beside it: RESULT-gemini-level7-2026-09-19-cells.tsv
-and l7-retention-decomp.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
+"""Every table of RESULT-gemini-level7-2026-09-19.md, line for line, from the three tracked tables beside it: RESULT-gemini-level7-2026-09-19-cells.tsv,
+…-q2-cells.tsv and l7-retention-decomp.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
 See result_blocks.py for what is derived, what is only pinned to its published text, and what this does not see.
 usage, from any folder: python3 RESULT-gemini-level7-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, csv, os, statistics, sys
@@ -112,4 +112,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'))
+main(check, os.path.join(H, N + '.md'), '6d4cc6c9a578')

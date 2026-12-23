@@ -100,4 +100,5 @@ The note at the top says that §1 states the change of the headline ratio; §1 d
 The printed ratio was the lower one, so the slip flattered salt-diet. What the sentences say holds with 1.40x: it is still far below the three Sonnet
 ratios, and this block still cannot say why. The census has had 1.40x since its ADDENDUM 18 (§X4). Found by
 `RESULT-claude-blockOS-2026-09-21-tables-verify.py`, which compares every row of
-this file's tables with the tracked tables, and their headings with the words that stand in the check.
+this file's tables with the tracked tables, and their headings with the words that stand in the check, but for two blocks: §1's comparison of the
+two exports and §5's lines are held to their published text only. A later change of one is seen; an error that it had when it was published is not.

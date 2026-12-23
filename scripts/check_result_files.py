@@ -29,12 +29,16 @@ def rows():
         return [(r['result'], (r['command'] or '').strip()) for r in csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t')]
 
 
+PART = re.compile(r'\s*(?:(?:[A-Z_]+=[\w./-]+ )*python3(?: -[IB]+)* [\w./-]+\.py(?: .*)?|cd [\w./-]+)\s*')      # what a command is made of, joined by && and |
+
+
 def own(name, command):
-    """nothing in the command can turn a red into a green, and it names its own file (a checker's name begins with the file's), or runs a program that
-    names it; a LOCAL command, which this check does not run, has to name a program of this repository"""
+    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green; and it names its own
+    file (a checker's name begins with the file's), or runs a program that names it; what the program itself does is for its reader. A LOCAL command,
+    which this check does not run, may be one program for several files, and has to name a program of this repository"""
     stem, programs = os.path.basename(name).removesuffix('.md'), [os.path.join(ROOT, p) for p in re.findall(r'[\w./-]+\.py\b', command)]; there = programs and all(map(os.path.isfile, programs))
     named = there if command.startswith('LOCAL ') else stem in command or there and any(stem in open(p, encoding='utf-8').read() for p in programs)
-    return bool(named) and not re.search(r'\|\||[;#\n]|(?<!&)&(?!&)', command)
+    return bool(named) and not re.search(r'\|\||[;#\n]|(?<!&)&(?!&)', command) and all(PART.fullmatch(p) for p in re.split(r'&&|\|', command.removeprefix('LOCAL ')))
 
 
 def wrong_list(files, table):
@@ -79,15 +83,19 @@ def self_test():
     small, stem = [some[0]], os.path.basename(some[0]).removesuffix('.md'); other = next(r for r in table if r[1] not in ('', 'NONE') and r[0] != some[0])
     said = []; judge(files, [(files[0], 'false'), (files[1], 'false')], said.append)
     red = lambda command: bool(wrong_list(small, [(some[0], command)]))
+    one = 'python3 scripts/check_result_files.py --red %s' % stem      # a program that is red, in a command that is allowed
     arms = [('the list as it stands', not wrong_list(files, table), True), ('one command of it, run', judge(small, [some], quiet), True),
             ('a file that is not on the list', bool(wrong_list(files + ['harness/RESULT-new.md'], table)), True), ('a row without its file', bool(wrong_list(files, table + [('harness/RESULT-gone.md', 'NONE')])), True),
             ('a row written twice', bool(wrong_list(files, table + [table[0]])), True), ('no command and no NONE', bool(wrong_list(small, [(some[0], '')])), True),
-            ('NONE beside a command', bool(wrong_list(small, [some, (some[0], 'NONE')])), True), ('a LOCAL command, not run', judge(small, [(some[0], 'LOCAL false scripts/check_result_files.py')], quiet), True), ('a LOCAL command, run', judge(small, [(some[0], 'LOCAL false scripts/check_result_files.py')], quiet, True), False),
+            ('NONE beside a command', bool(wrong_list(small, [some, (some[0], 'NONE')])), True), ('a LOCAL command, not run', judge(small, [(some[0], 'LOCAL ' + one)], quiet), True), ('a LOCAL command, run', judge(small, [(some[0], 'LOCAL ' + one)], quiet, True), False),
             ('a command with the name of its file', red('python3 %s-verify.py && python3 x.py %s.md' % (stem, stem)), False), ('the checker of another file', red(other[1]), True), ('no checker', red('true'), True), ('a LOCAL command whose program is not there', red('LOCAL python3 harness/no-such.py'), True)]
     arms += [('a command that hides a red with %r' % x, red('python3 %s-verify.py%s' % (stem, x)), True) for x in ('; true', ' || true', ' & true', ' # x', '\ntrue')]
-    arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True),
-            ('a red checker', judge(small, [(some[0], 'python3 -c "raise SystemExit(1)" ' + stem)], quiet), False),
-            ('a checker that is not there', judge(small, [(some[0], 'python3 harness/%s-no-such-verify.py' % stem)], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], 'false %s | cat' % stem)], quiet), False)]
+    arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True)]
+    arms += [('a command that is not a program of Python in a file: %r' % x, red(x % ('harness/%s-verify.py' % stem)), True) for x in
+             ('! python3 %s --no-such', 'true %s', 'exit 0 && python3 %s', 'echo %s', 'test -n %s', 'python3 -c "pass" %s', 'python3 -m x %s', 'X="$(python3 %s)"', 'python3 %s | cat', 'trap "exit 0" EXIT && python3 %s')]
+    arms += [('allowed: ' + x[:40], red(x), False) for x in (one, one + ' | python3 scripts/check_result_files.py --list', 'cd scripts && ' + one, 'A=b python3 -I -B x.py ' + stem)] + [
+            ('a red checker', judge(small, [(some[0], one)], quiet), False),
+            ('a checker that is not there', judge(small, [(some[0], 'python3 harness/%s-no-such-verify.py' % stem)], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], one + ' | python3 scripts/check_result_files.py --list')], quiet), False)]
     bad = [n for n, got, want in arms if got != want]
     print('self-test: %d arms, not as they should be: %s' % (len(arms), bad or 'none'))
     return not bad
@@ -96,6 +104,8 @@ def self_test():
 if __name__ == '__main__':
     if '--self-test' in sys.argv:
         sys.exit(0 if self_test() else 1)
+    if '--red' in sys.argv:
+        sys.exit(1)
     if '--list' in sys.argv:
         print('\n'.join(n for n, c in rows() if c == 'NONE'))
         sys.exit(0)
