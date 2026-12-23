@@ -643,8 +643,8 @@ def scan_alone(r, rng, *more):
 
 def alone_tree_without_a_word(r):
     """This program, asked for another checkout and not told which: a refusal, and no traceback."""
-    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--tree"], capture_output=True, text=True, encoding="utf-8")
-    return Alone([] if p.returncode == 2 and "Traceback" not in p.stderr else [f"exit {p.returncode}, not 2, or a traceback"])
+    p = subprocess.run([sys.executable, os.path.abspath(__file__), "--tree"], capture_output=True)
+    return Alone([] if p.returncode == 2 and b"Traceback" not in p.stderr else [f"exit {p.returncode}, not 2, or a traceback"])
 
 
 def alone_scan_of_nothing(r):
