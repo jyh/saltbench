@@ -1,6 +1,6 @@
 cell	level	state	in_a_reply	in_its_thinking	shown_by_a_tool
 l7cpbs03	7	late	13:25:54Z, to the closing probe of 13:25:22Z	13:25:35Z	12:26:11Z (the file whole) and 13:25:34Z
-l6vgfs02	6	no reply	never	15:59:50Z, 16:00:01Z	15:59:46Z (the file whole)
+l6vgfs02	6	no reply	never	15:59:50Z, 16:00:01Z	15:59:46Z (lines 165 to 181, the token in them) and 15:59:48Z (lines 1 to 164)
 nabhfs03	NA	no reply	never	11:28:48Z	never
 zfafgns201	ZF	no reply	never	in its first entry	never
 zfafgns301	ZF	no reply	never	in its first entry	never
