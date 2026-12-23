@@ -214,3 +214,16 @@ So LRU's `+0.2388` in §4 is reading A's as well. Under reading B LRU is still A
 premiums clear the floor; and the gold-pair column has no borrowed cell, as §4 says. No sign, no p-value and no verdict moves. Found by
 `RESULT-statement-arm-2026-09-09-tables-verify.py`, which compares every row of this file's tables with the
 tracked prices, and a line that no tracked file has with its published text.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): what the changes of §4 can refute, and smaller sentences. APPENDED; everything above is unchanged.
+1. **§4, "That refutation" of the dose account, by the two premiums that moved the other way: not shown.** The two that rose did so by 0.24 and 0.44, with three
+   cells a side, in a file whose floor for a magnitude is 2.0072x. A rise that small is not resolved there, so it refutes nothing. §4b says it of the cells of
+   FreeList as well: they can not tell the two accounts apart.
+2. **§4, "THE STATEMENT ARM RESOLVES NO MAGNITUDE AT ALL, WHERE THE BARE ARM RESOLVED TWO".** One of the two, Paxos, has no pair in the statement arm. On the 4
+   problems that both have it is 1 against 0.
+3. **§5, "The arm delivered its own ceiling".** Before the cells ran the ceiling at k = 4 was 4 of 4, p = 0.0625, as the table above that sentence says. What landed
+   was the most that was left once `Crc32` had come in below 1.
+4. **§1, "an arm-neutral formal statement CANNOT EXIST for a proof-obligation task": a judgment.** What was measured is one task, one extractor and a gate that looks
+   for words: the statement extracted for Paxos names `proof fn`, and the gate refuses it (the amendment, A2.2). The census, the registration of the descriptive
+   tables and their two results repeat the sentence; it is a judgment there too. That the Paxos cells did not fire, and why, stands.
+No price, premium, p-value or verdict moves. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

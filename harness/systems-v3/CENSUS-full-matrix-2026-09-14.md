@@ -2424,6 +2424,11 @@ ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-
   stands, and so does the reason not to print a comparison of the arms.
 - **The note on the 60 blocked rows, "3-6 turns per cell, across 21 cells"** (level 5, section 6). `l5ls01` had 2. That Flash ends its turns as Pro does stands.
 
+## ADDENDUM 58, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+The two shares of ADDENDUM 35's point above are of a list that lacked the first phases of the sixty level-8 cells. O57's program had not found their records, and they were there.
+With them the share is 40.6 % for `gemini-3.1-pro-high`, 4.4 % for `gemini-3.8-flash-high`, and 17.4 % for the two together.
+The 9 ratios that were bounds only have a sign again, and each is above 1. `evidence/agy-meter-tail-2026-12-23/` and the last addendum of `RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md` have the figures. The "≥ 15.2 %" of ADDENDUM 35 stands as a bound.
+
 # ⚖️ ADDENDUM 59 — **O37: IN 50 OF THE 272 GEMINI CELLS OF THE MATRIX, SUB-AGENTS RAN UNDER ANOTHER MODEL NAME THAN THE CELL. IN 8 IT WAS THE OTHER MODEL OF THE PAIR: THOSE LEAVE EVERY COMPARISON (MODEL-SEAM). THE OTHER 42 STAY, NAMED. NO COUNT MOVES; NOTHING IS VOIDED.**
 ## gemini, 2026-12-23, on the lead's ruling of the same day. Source: `evidence/agy-subagent-models-2026-12-23/` (README, the tables, the programs; `seam.py --check`). No model call.
 

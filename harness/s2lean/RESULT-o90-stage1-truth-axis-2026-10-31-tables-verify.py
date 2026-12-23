@@ -9,6 +9,7 @@ import collections, os, re, sys
 from math import comb
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(H, '../systems-v3'))
 from result_blocks import Doc, main, table
+import reason_notes
 N, T = 'RESULT-o90-stage1-truth-axis-2026-10-31', os.path.join(H, 'o90-2026-10-23/truth-2026-10-31')
 FLAG, SPLIT, CONF, CAL, METER = (table(os.path.join(T, f + '.tsv')) for f in ('flaglog', 'read1-split', 'confirmations', 'calib', 'claude-meter')); FIRST = table(os.path.join(H, 'o90-read1-stopped-2026-10-29/attempts.tsv'))
 for rows, col, words in ((FLAG, 'verdict', 'FALSE OK UNSCORED'), (FLAG, 'confirmed', 'yes no UNSCORED -'), (CONF, 'confirmed', 'yes no UNSCORED'), (CAL, 'answer', 'CONFIRMED-FALSE NOT-FALSE UNSCORED'), (CAL, 'key', 'TRUE PLANTED'), (SPLIT, 'outcome', 'FALSE OK TIMEOUT')):
@@ -88,7 +89,8 @@ def check(path):
     D.heading("ADDENDA 3–10", 'the numbers of addenda'); D.heading('O90 stage 1,', 'the name of the stage'); D.heading("READ 1'S SET", 'the name of the read'); D.heading('one chunk of read 2 has no read', 'the name of the read')
     # the numbers that the headings have in words
     D.heading('WAS STARTED TWICE', 'the start that was stopped, o90-read1-stopped-2026-10-29, and the one that is scored')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '28c6c5649b0f', '856262949861')
+main(check, os.path.join(H, '../..', N + '.md'), '28c6c5649b0f', 'a6c1b057251e')

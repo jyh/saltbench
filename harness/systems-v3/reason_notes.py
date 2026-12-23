@@ -16,6 +16,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.pat
 ARMS, CLAUDE = ('plain', 'salt-diet'), 'evidence/claude-lane-blocks-2026-09-21/'
 big, norm = '{:,}'.format, lambda s: ' '.join(s.split())
 PRO, FLASH = 'gemini-3.1-pro-high', 'gemini-3.8-flash-high'
+WORDS = 'No One Two Three Four Five'.split()
 
 
 def table(path):
@@ -24,7 +25,8 @@ def table(path):
 
 
 def text(path):
-    with open(os.path.join(REPO, path), encoding='utf-8') as f:
+    """the file; a second note in one file has the key path#2 in SAY and PIN"""
+    with open(os.path.join(REPO, path.split('#')[0]), encoding='utf-8') as f:
         return f.read()
 
 
@@ -173,6 +175,14 @@ def say_share():
             'Of the %d greenfield ratios that were metered again %d rose, %d stand where they were, and %d are now printed as bounds only; none fell' % moved()]
 
 
+def say_tail():
+    """the same shares with the first phases of level 8, which O57's program did not see, from the list request by request; and the ratios that were bounds only"""
+    R = table('evidence/agy-meter-tail-2026-12-23/requests.tsv'); served = {r['cell']: r['served'] for r in table('evidence/v3-cost-tables-2026-09-28/agy-steps-raw.tsv')}
+    pct = lambda m: '%.1f' % (100 * sum(int(r['sub_T']) for r in R if r['arm'] == 'salt-diet' and m in (None, served[r['cell']])) / sum(int(r['meter_T']) for r in R if r['arm'] == 'salt-diet' and m in (None, served[r['cell']])))
+    now = [l.split('|')[-2].strip() for l in text('evidence/agy-meter-tail-2026-12-23/descriptive-v2-O57-tail-moved.txt').split('\n') if re.match(r'  ADDED \| gemini-\S+ \| (?!bare|statement|spec-change)', l)]; assert len(now) == moved()[3] and all(float(x.strip('≥ ')) > 1 for x in now)
+    return ['With them the share is %s %% for `%s`, %s %% for `%s`, and %s %% for the two together.' % (pct(PRO), PRO, pct(FLASH), FLASH, pct(None)), 'The %d ratios that were bounds only have a sign again, and each is above 1' % len(now)]
+
+
 def say_cost():
     r, = [r for r in table('evidence/level6-cells-2026-12-22/cells.tsv') if r['cell'] == 'l6vgfs02']; assert (r['landed'], r['commands_run'], r['solution_is']) == ('False', '0', 'start')
     Z = text('harness/systems-v3/AMENDMENT-ZF-gemini4-argon-2026-10-13.md'); assert re.search(r'the 4 wedged cells: l6vgfs02 ', Z) and 'The cause of the wedge is UNMEASURED' in Z
@@ -290,6 +300,137 @@ def say_chain_f():
 
 
 V = 'harness/systems-v3/'
+
+
+def fisher(a, n, b, m, sides=1):
+    """a of n against b of m, exactly: how often the first is as high as a or higher; with sides=2, how often a split is as rare as this one or rarer"""
+    k = a + b; p = {i: math.comb(n, i) * math.comb(m, k - i) / math.comb(n + m, k) for i in range(max(0, k - m), min(n, k) + 1)}
+    return sum(v for i, v in p.items() if (i >= a if sides == 1 else v <= p[a] * (1 + 1e-9)))
+
+
+def spearman(x, y):
+    """the correlation of the ranks, ties at their mean"""
+    r = [[sorted(v).index(a) + (v.count(a) - 1) / 2 for a in v] for v in (x, y)]; m = [sum(v) / len(v) for v in r]; d = [[a - q for a in v] for v, q in zip(r, m)]
+    return sum(a * b for a, b in zip(*d)) / math.sqrt(sum(a * a for a in d[0]) * sum(b * b for b in d[1]))
+
+
+AM16 = 'evidence/amend16-regime-boundary-2026-09-02/'
+
+
+def first_runs():
+    return {r['episode']: r for r in table('evidence/amend16-first-run-2026-12-23/episodes.tsv')}
+
+
+def say_amend16():
+    R = first_runs(); clean = dict(re.findall(r'(?m)^(ep-\w+)\s+\w+\s+[\d,]+\s+\d+\s+\d+\s+([\d,]+)\s+\d+%$', text(AM16 + 'p0-metered-at-first-rc0.txt'))); ran = {e: R[e] for e in clean}; n = len(ran)
+    assert all(big(int(r['clean_run_tokens'])) == clean[e] and r['clean_run_tokens'] == r['clean_line_tokens'] for e, r in ran.items())      # the clock of the wrapper's log and the text of the transcript agree
+    share = lambda f, rows: [100 * f(r) / int(r['metered_sum']) for r in rows]; say3 = lambda v: (statistics.median(v), min(v), max(v)); first, done = (lambda r: int(r['first_run_tokens'])), (lambda r: int(r['clean_run_tokens']))
+    odd, = [e for e, r in ran.items() if int(r['trust_inputs_before_clean'])]; o = ran[odd]; rest = [r for e, r in ran.items() if e != odd]; assert 'assume(false)' in o['trust_text'] and o['class'] == 'SCREEN'
+    ten, pilot = ([l.split() for l in text(AM16 + f).splitlines() if l] for f in ('p0-upper-landings.txt', 'pilot-landings.txt')); size = lambda L: spearman(*[[int(R[l[0]][k]) for l in L] for k in ('delivered_bytes', 'metered_sum')])
+    mine = {l[0] for l in ten + pilot}; there, here = sorted(set(ran) - mine), sorted(mine - set(ran)); assert len(there) == len(here) == 1
+    rho = re.search(r'rho = ([\d.]+)', text(AM16 + 'difficulty-size-confound.txt'))[1]; spent = sum(int(l[5]) for l in ten); draw = text(AM16 + 'p0-upper-tercile-registration.txt'); quote = int(re.search(r'RUN TOTAL \(summed per task\) +: ([\d,]+)', draw)[1].replace(',', '')); left = len(re.findall(r'(?m)^ +\d+ +wall', draw)) - len(ten)
+    return ['At the median of the same %d episodes the first run of the referee started at %.1f%% of the tokens (%.1f to %.1f%%), and in %d of the %d that run was the clean one.' % (n, *say3(share(first, ran.values())), sum(r['clean_run'] == '1' for r in ran.values()), n),
+            'Between that run and the first clean one lie another %.1f%% at the median (%.1f to %.1f%%)' % say3(share(lambda r: done(r) - first(r), ran.values())),
+            '`%s` had no proof at its first clean run: a helper held `assume(false)`, and the checker found %s `assume(` in the file that it left.' % (odd, o['assumes_at_the_end']),
+            'Without it there are %d episodes, the median is %.0f%%, and the range is the same, %.0f to %.0f%%.' % (len(rest), *say3(share(done, rest))),
+            'has a rank correlation of %s between the wall of a task\'s reference proof and its bytes' % rho,
+            'over the %d episodes of the pilot and of the gate, which are not quite the %d of item 1 (`%s` stands there and `%s` here), the tokens go with the size of the file that the episode left, its own proof in it (rank correlation %.2f; %.2f in the gate\'s %d)' % (len(ten + pilot), n, *there, *here, size(ten + pilot), size(ten), len(ten)),
+            '%s is the quote less what was spent. At the mean of the %d that ran, the %d that did not run would have cost %.1fM.' % (big(quote - spent), len(ten), left, left * spent / len(ten) / 1e6)]
+
+
+def say_dt():
+    R = first_runs(); lines = {e: [tuple(map(int, x.split('/'))) for x in r['lines'].split()] for e, r in R.items()}; red = {e: [v for v, bad in l if bad] for e, l in lines.items() if any(bad for _, bad in l)}; some = [e for e in red if any(red[e])]; e = 'ep-0951cdb5'
+    end = next(v for v, bad in lines[e] if not bad); assert red[e] == sorted(red[e]) and {bad for _, bad in lines[e] if bad} == {1}
+    return ['Of the %d plain episodes that ran the referee, %d were shown a line with an error. In %d of these such a line had counted something as verified already, and in %d every such line said 0.' % (len(R), len(red), len(some), len(red) - len(some)),
+            '`%s` was shown %s and %d verified, each with 1 error, before its %d verified, 0 errors.' % (e, ', '.join(map(str, red[e][:-1])), red[e][-1], end)]
+
+
+def say_dy():
+    n, = [int(r['n']) for r in table('evidence/dy-deepswe-2026-12-23/languages.tsv') if (r['source'], r['what']) == ('manifest.json', 'rust')]; assert n == len(table('evidence/dy-deepswe-2026-12-23/rust.tsv')); rule = norm(text('SCOUT-DY-deepswe-registration-2026-09-02.md'))
+    lo, hi = map(int, re.search(r'the commission names two points and not a boundary\*\* — (\d)–(\d) is unruled and must be routed, not rounded', rule)[1].split() + [re.search(r'— \d–(\d) is unruled', rule)[1]]); yes = int(re.search(r'\*\*≥ (\d) ⇒ proceeds', rule)[1]); assert lo <= n < yes == hi + 1
+    return ['With %d Rust tasks the screen could still have left 0 to %d. That rules out a yes, which begins at %d, and not the middle: the registration calls %d to %d "unruled", to be "routed, not rounded" (its §4, item 3).' % (n, n, yes, lo, hi), 'It is a NO because the screen let fewer than %d of the %d through.' % (lo, n)]
+
+
+def lean(*paths):
+    sys.path[:0] = [p for p in [os.path.join(REPO, 'harness/s2lean')] if p not in sys.path]
+    from episode_manifests import episodes
+    return episodes(*paths)
+
+
+def say_amend11():
+    from_, reach = lean('amend11-stageC-step1-2026-09-01/episode-records.tar'), lean('opus-reach-read-2026-08-31/07-all-60-manifests.json'); C = {r['pid']: r for r in from_}; B = {r['pid']: r for r in reach if (r['arm'], r['stage']) == ('a0', 'B')}
+    low = {r['pid']: r for r in lean('u15-read-2026-08-30/manifests-amend3.json', 'f3-read-2026-08-29/ep-*/manifest.json') if (r['arm'], r['stage'], r['cap']) == ('a0', 'B', 100)}; assert set(C) < set(B) and all(r['cls'] == 'PASS' for r in from_)
+    c, b = (statistics.median(X[p]['gov'] for p in C) for X in (C, B)); p = 141; ok = lambda X: sum(X[q]['cls'] == 'PASS' for q in C); two = [q for q in C if B[q]['cls'] == C[q]['cls'] == 'PASS']; assert B[p]['cls'] == 'PASS' != low[p]['cls']; asked = json.loads(text('evidence/amend11-stageC-step1-2026-09-01/vac_probe.json'))['f_vac_den']
+    return ['The %d problems of this run are all among the %d of stage B. On those %d the median is %s tokens at stage C and %s at stage B, %.2f times, and stage C is the cheaper of the two on %d.' % (len(C), len(B), len(C), big(round(c)), big(round(b)), c / b, sum(C[q]['gov'] < B[q]['gov'] for q in C)),
+            'The plain arm passed %d of the %d at stage B and %d at stage C.' % (ok(B), len(C), ok(C)), 'On the %d that passed at both, stage C is %.2f times stage B, and the cheaper on %d.' % (len(two), statistics.median(C[q]['gov'] for q in two) / statistics.median(B[q]['gov'] for q in two), sum(C[q]['gov'] < B[q]['gov'] for q in two)),
+            'this tier did pass `%d` at stage B, with %s tokens in %d calls: a %dth of the lower tier\'s %s, at the same stage.' % (p, big(B[p]['gov']), B[p]['calls'], round(low[p]['gov'] / B[p]['gov']), big(low[p]['gov'])),
+            'Stage C took %.1f times as much of it on that problem as stage B did.' % (C[p]['gov'] / B[p]['gov']), '%d of the %d passes were asked at such a point' % (asked, len(C))]
+
+
+def say_amend13():
+    A, reach = lean('amend13-AW-2026-09-02/episode-records.tar'), lean('opus-reach-read-2026-08-31/07-all-60-manifests.json'); low = lean('treatment-read-2026-08-31/manifests-a1-a2.json') + lean('u15-read-2026-08-30/manifests-amend3.json', 'f3-read-2026-08-29/ep-*/manifest.json')
+    ids = {r['pid'] for r in A if r['stage'] == 'B'}
+
+    def won(rows, arm):
+        X = [r for r in rows if (r['arm'], r['stage']) == (arm, 'B') and r['pid'] in ids]; last = {p: max((r for r in X if r['pid'] == p), key=lambda r: r['cap']) for p in ids}; return {p for p, r in last.items() if r['cls'] == 'PASS'}
+    lower = collections.Counter((r['arm'], r['pid']) for r in low if r['stage'] == 'B' and r['pid'] in ids and r['arm'] in ('a0', 'a1', 'a2')); again = sorted(p for (a, p), n in lower.items() if n > 1); assert {a for (a, p), n in lower.items() if n > 1} == {'a0'} and max(lower.values()) == 2
+    up = {a: len(won(reach, a)) - len(won(low, a)) for a in ('a0', 'a2')}; up1 = len(won(A, 'a1')) - len(won(low, 'a1')); apart = [won(x, 'a0') ^ won(y, 'a1') for x, y in ((low, low), (reach, A))]; assert up == {'a0': 2, 'a2': 2} and list(map(len, apart)) == [2, 1]
+    return ['The placebo rose by %d and each of the two other arms by %d, over %d problems with one counted run each.' % (up1, up['a0'], len(ids)),
+            '%s of `a0`\'s at the lower tier are second runs, at a higher cap (%s).' % (WORDS[len(again)], ' and '.join([', '.join('`%d`' % p for p in again[:-1]), '`%d`' % again[-1]])), 'At the lower tier `a0` and `a1` part on %d problems (%s), and here on %d (%s).' % (len(apart[0]), ' and '.join('`%d`' % p for p in sorted(apart[0])), len(apart[1]), '`%d`' % min(apart[1]))]
+
+
+def say_stage0():
+    E = [r for r in table('evidence/stage0-2026-12-22/episodes.tsv') if r['arm'] == 'a0']; T = {r['instance_id']: r for r in table('evidence/stage0-2026-12-22/tasks.tsv')}; sim = {r['instance_id']: 1 - int(r['distance']) / max(int(r['chars_agent']), int(r['chars_gold'])) for r in E}; short = lambda i: re.sub(r'^.*__', '', i)
+    low = [r['instance_id'] for r in E if r['resolved'] == 'true' and sim[r['instance_id']] < .8]; votes = {i: sum(T[i]['forced_%d' % k] == 'true' for k in (1, 2, 3)) for i in low}; all3, two = ([i for i in low if votes[i] == k] for k in (3, 2)); assert len(two) == 1; lines = {r['instance_id'] for r in table('evidence/stage0-2026-12-22/strings.tsv') if r['gold_added_lines'] not in ('0', '-')}
+    signs = {i: sum(T[i]['verdict_%d' % k] == 'MEMORISATION-SIGNAL' for k in (1, 2, 3)) for i in low}; kept, = [i for i in low if signs[i] > 1]
+    lost = sorted((i for i in lines if sim[i] < .8), key=lambda i: sim[i]); assert set(lost) == lines and all(r['resolved'] == 'false' for r in E if r['instance_id'] in lost)
+    return ['Of the %d, all three judges call the fix forced on %d (%s) and two of the three on %d more (`%s`).' % (len(low), len(all3), ', '.join('`%s`' % short(i) for i in all3), len(two), *map(short, two)),
+            'And one of the %d, `%s`, has a sign of memorisation from %s of the three judges.' % (len(low), short(kept), WORDS[signs[kept]].lower()),
+            'The two tasks in which the agent wrote upstream\'s own lines from memory are LOW as well (%s), but neither was resolved' % ', '.join('`%s` at %.3f' % (short(i), sim[i]) for i in lost)]
+
+
+TRUTH = 'harness/s2lean/o90-2026-10-23/truth-2026-10-31/'
+
+
+def say_truth():
+    F, C, K = (table(TRUTH + f + '.tsv') for f in ('flaglog', 'confirmations', 'calib')); by = collections.defaultdict(list)
+    for r in F: by[r['arm'], r['problem'], r['b_episode'], r['sentence']].append(r)
+    state = lambda rows: 'FALSE' if any((r['verdict'], r['confirmed']) == ('FALSE', 'yes') for r in rows) else 'UNSCORED' if any('UNSCORED' in (r['verdict'], r['confirmed']) for r in rows) else '0'; V = collections.Counter((k[0], state(v)) for k, v in by.items())
+    false, n, plain = V['a5', 'FALSE'], V['a5', 'FALSE'] + V['a5', '0'], V['a0', '0']; said = collections.Counter(r['confirmed'] for r in C); asked = said['yes'] + said['no']; assert said['yes'] == false and not V['a0', 'FALSE']
+    hit = [r['answer'] == 'CONFIRMED-FALSE' for r in K if r['key'] == 'PLANTED' and r['mut_true'] == 'NO' and r['answer'] != 'UNSCORED']; wrong = [r['answer'] == 'CONFIRMED-FALSE' for r in K if r['key'] == 'TRUE' and r['answer'] != 'UNSCORED']; h, w = sum(hit) / len(hit), sum(wrong) / len(wrong)
+    best = round((false - asked * w) / (h - w)); need = next(k for k in range(false, n) if fisher(k, n, 0, plain) <= .1); S = table(TRUTH + 'read1-split.tsv'); f = collections.Counter(r['outcome'] for r in S); assert best > false
+    return ['it confirmed %d of the %d sentences that were made false on purpose, so it misses some, and it confirmed %d of the %d true ones.' % (sum(hit), len(hit), sum(wrong), len(wrong)),
+            'With both rates at those values the %d sentences that it scored hold about %d false ones and not %d, and p is %.2f and not %.2f.' % (asked, best, false, fisher(best, n, 0, plain), fisher(false, n, 0, plain)), 'The test would need %d of %d.' % (need, n),
+            'the %d of %d and the %d of %d are of different sentences' % (f['FALSE'], f['FALSE'] + f['OK'], *(lambda q: (q['FALSE'], q['FALSE'] + q['OK']))(collections.Counter(r['verdict'] for r in F if (r['mechanism'], r['arm']) == ('gemini', 'a5')) - collections.Counter({'FALSE': f['FALSE'], 'OK': f['OK']})))]
+
+
+def say_row_r():
+    Q = 'harness/s2lean/o90-2026-10-23/rowR-2026-10-28/'; kind = {r['item']: r['kind'] for r in table(Q + 'frozen/u2/items.tsv')}; n = collections.Counter((kind[r['item']], r['arm']) for r in table(Q + 'reads.tsv') if r['kind'] == 'U2')
+    line = next(l for l in text(Q + 'score.out').splitlines() if l.startswith('UNSCORED reads')); late = lambda k, a: int(re.search(r'print timeout U2-%s %s (\d+)' % (k, a), line)[1]); x = [v for a in ('a0', 'a5') for v in (late('theorem', a), n['theorem', a])]; y = [v for a in ('a0', 'a5') for v in (sum(late(k, a) for k in ('def', 'theorem')), n['def', a] + n['theorem', a])]
+    return ['On the theorem items %d of the %d reads of a0 ended so and %d of the %d of a5 (Fisher, two-sided, p = %.2f); over all U2 reads it is %d of %d and %d of %d (p = %.2f).' % (*x, fisher(*x, sides=2), *y, fisher(*y, sides=2))]
+
+
+def say_statement():
+    from matrix1_prices import FLOOR, prices, reading, med, RAW, TASKS, CELL
+    PRICE = prices()[0]; A = reading(CELL, PRICE)[1]; C = collections.defaultdict(list)
+    for r in table(V + 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv'):
+        if (r['model'], r['field'], r['extras']) == ('claude-opus-5', 'greenfield', 'statement') and r['problem'] in TASKS and r['cell'] in RAW: C[r['problem'], r['arm']].append(round(float(RAW[r['cell']]['COST']), 2))
+    assert {a for _, a in C} == set(ARMS) and {len(v) for v in C.values()} == {3} and len(C) == 2 * len({t for t, _ in C}); G = {t: med(C[t, 'salt-diet']) / med(C[t, 'plain']) for t in TASKS if (t, 'plain') in C}; up = sorted((t for t in G if G[t] > A[t]), key=lambda t: G[t] - A[t]); over = lambda P: [t for t in sorted(P) if P[t] >= FLOOR]; assert len(up) == 2 and not over(G)
+    return ['The two that rose did so by %.2f and %.2f, with three cells a side, in a file whose floor for a magnitude is %.4fx.' % (*(round(G[t], 4) - round(A[t], 4) for t in up), FLOOR),
+            'One of the two, %s, has no pair in the statement arm. On the %d problems that both have it is %d against %d.' % (*(t for t in over(A) if t not in G), len(G), sum(t in G for t in over(A)), len(over(G))),
+            'Before the cells ran the ceiling at k = %d was %d of %d, p = %.4f, as the table above that sentence says.' % (len(G), len(G), len(G), .5 ** len(G))]
+
+
+def say_stepg():
+    pop = [l.split('\t') for l in text('evidence/stepg-2026-09-29/phase1-population.tsv').splitlines() if l and l[0] != '#']; ids = {r[1] for r in pop}; new = table('evidence/stepg-2026-09-29/cells.tsv'); here = {r['cell'] for r in table(V + 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv') if (r['model'], r['field'], r['extras']) == ('claude-opus-5', 'greenfield', 'spec-change')}
+    six = norm(text(V + 'RESULT-stepg-opus-specchange-2026-09-29.md').split('## §3 ')[1].split('## §4 ')[0]); old = [c for c in re.findall(r'\b(?=\w*\d)[0-9a-f]{8}\b', six.split('```')[1])]; out = [c for c in old if c not in ids]; assert len(out) == 1; out = out[0]; assert set(old) <= here and all(r['source'].split('/')[1] in ids for r in new)
+    row, = [r for r in table(V + 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv') if r['cell'] == out and r['extras'] == 'statement']; assert row['arm'] == 'plain'
+    lzw, = [r for r in table('evidence/stepg-2026-09-29/reach.tsv') if (r['task'], r['arm']) == (row['problem'], 'plain')]; mine = len(re.findall(r'[0-9a-z]{8} [\w ]*?\d+/\d+', next(l for l in text(V + 'RESULT-stepg-opus-specchange-2026-09-29.md').splitlines() if l.startswith('  LZW × plain'))))
+    assert mine == 3
+    return ['Of the %d cells in §3 the first phase of %d is among the %d of the population. The other is `%s` (%s, plain): its first phase had the formal statement' % (len(old) + len(new), len(old) + len(new) - 1, len(pop), out, row['problem']),
+            'So the reach of %s, %s / %s, speaks for %d of its %d cells.' % (row['problem'], lzw['landed'], lzw['with_end1'], mine - 1, mine)]
+
+
 def say_given(block):
     """for a block that gave a statement: how many of its files keep the given contracts that a body meets which does nothing, which bodies those are, and which file keeps them and says more"""
     where = {'TO': 'cells-clb-to-', 'TS': 'cells-clb-ts-', 'TWO': 'cells-clb-two-', 'TWS': 'cells-clb-tws-', 'TA': 'cells-ta-', 'TWA': 'cells-twa-'}[block]; E = 'evidence/contract-worth-2026-12-23/'; weak = {(r['root'], r['cell'], r['function']): r for r in table(E + 'read.tsv') if r['kind'] == 'given'}
@@ -314,7 +455,11 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'RESULT-claude-blockTWS-2026-11-24.md': lambda: say_given('TWS'),
        V + 'RESULT-gemini-blockTA-2026-11-20.md': lambda: say_given('TA'),
        V + 'RESULT-gemini-blockTWA-2026-11-29.md': lambda: say_given('TWA'),
-       'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share}
+       'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': say_share,
+       'RESULT-amend16-driver-2026-09-02.md': say_amend16, 'RESULT-DT-sonnet-probe-2026-09-02.md': say_dt, 'RESULT-DY-deepswe-scout-2026-09-02.md': say_dy, 'RESULT-amend11-stageC-2026-09-01.md': say_amend11,
+       'RESULT-amend13-AW-2026-09-02.md': say_amend13, 'RESULTS-stage0-2026-08-29.md': say_stage0, 'RESULT-o90-stage1-truth-axis-2026-10-31.md': say_truth, 'RESULT-o90-stage1-rowR-2026-10-28.md': say_row_r,
+       V + 'RESULT-statement-arm-2026-09-09.md': say_statement, V + 'RESULT-stepg-opus-specchange-2026-09-29.md': say_stepg,
+       V + 'CENSUS-full-matrix-2026-09-14.md#2': say_tail, V + 'DIFF-O57-remeter-2026-10-13.md': say_tail}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
@@ -345,11 +490,23 @@ PIN = {
     V + 'RESULT-agy-lzw-statement-2026-09-11.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '7b879128b2cd'),
     'evidence/token-refusals-2026-12-23/README.md': ('**In 4 of the ', '8cc5de183837'),
     'evidence/o57-agy-subagent-unmetered-2026-10-13/README.md': ('## NOTE (2026-12-23, bench)', '5f9440936107'),
+    'RESULT-amend16-driver-2026-09-02.md': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', '43aa646d56cf'),
+    'RESULT-DT-sonnet-probe-2026-09-02.md': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'a547c448a136'),
+    'RESULT-DY-deepswe-scout-2026-09-02.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '93c4ff404019'),
+    'RESULT-amend11-stageC-2026-09-01.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '9eb776902898'),
+    'RESULT-amend13-AW-2026-09-02.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '7cbb5399c4ca'),
+    'RESULTS-stage0-2026-08-29.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'bd83c232d791'),
+    'RESULT-o90-stage1-truth-axis-2026-10-31.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'c03604a4a9a1'),
+    'RESULT-o90-stage1-rowR-2026-10-28.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'cee1f335fdd0'),
+    V + 'RESULT-statement-arm-2026-09-09.md': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '9b321132012d'),
+    V + 'RESULT-stepg-opus-specchange-2026-09-29.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'e069ce0c3a87'),
+    V + 'CENSUS-full-matrix-2026-09-14.md#2': ('## ADDENDUM 58, NOTE 1 (2026-12-23, bench)', '3cf6675d8346'),
+    V + 'DIFF-O57-remeter-2026-10-13.md': ('## NOTE (2026-12-23, bench)', '56c09dee5eb1'),
 }
 
 
 def say(path):
-    return SAY[path if '/' in path else V + path + '.md']()
+    return SAY[next(p for p in (path, path + '.md', V + path + '.md') if p in SAY)]()
 
 
 def stand(D, name):
@@ -393,7 +550,7 @@ def selftest():
 if __name__ == '__main__':
     if '--selftest' in sys.argv: sys.exit(selftest())
     if '--check' in sys.argv:
-        asked = [os.path.relpath(os.path.abspath(a), REPO) for a in sys.argv[sys.argv.index('--check') + 1:]] or list(SAY); bad = [(p, b) for p in asked for b in wrong(p)]
+        named = [os.path.relpath(os.path.abspath(a), REPO) for a in sys.argv[sys.argv.index('--check') + 1:]]; assert set(named) <= {p.split('#')[0] for p in SAY}, named; asked = [p for p in SAY if not named or p.split('#')[0] in named]; bad = [(p, b) for p in asked for b in wrong(p)]
         for p, b in bad: print('RED %s: %s' % (p, b))
         print('reason_notes: %d errata, FAILS: %s' % (len(asked), len(bad) or 'NONE')); print('  NOT compared: the rest of these files; whether a reason is the right one'); sys.exit(1 if bad else 0)
     for path in SAY:

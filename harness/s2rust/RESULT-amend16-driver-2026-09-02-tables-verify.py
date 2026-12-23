@@ -9,6 +9,7 @@ from statistics import mean, median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [os.path.join(H, '../s2lean'), os.path.join(H, '../systems-v3')]
 from episode_manifests import EVIDENCE, episodes
 from result_blocks import Doc, keyed, main, table, spelt
+import reason_notes
 N, E = 'RESULT-amend16-driver-2026-09-02', os.path.join(EVIDENCE, 'amend16-regime-boundary-2026-09-02')
 
 
@@ -83,7 +84,8 @@ def check(path):
     # the numbers that the headings have in words
     D.heading('%s EPISODES HAD PASSED' % spelt(sum(M[e]['class'] == 'PASS' and M[e]['rt_calls'] == '0' for e in (B1, B2))).upper()); D.heading('%s OF %s REGISTERED PREDICTIONS FAILED' % tuple(spelt(D.points('### The predictions, scored', w)).upper() for w in (r'\| \*\*P\d\*\* .*FAILED', r'\| \*\*P\d\*\* ')))
     D.heading("two columns of §6's table", 'the first two of the four things that the erratum names')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), 'b68f967dfa40', '0e8cc6225537')
+main(check, os.path.join(H, '../..', N + '.md'), 'b68f967dfa40', '6b085d71ef0a')

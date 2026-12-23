@@ -10,6 +10,7 @@ from statistics import median
 H = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [H, os.path.join(H, '../systems-v3')]
 from episode_manifests import EVIDENCE, episodes, floor90, pick
 from result_blocks import Doc, main, spelt
+import reason_notes
 N, E = 'RESULT-amend11-stageC-2026-09-01', os.path.join(EVIDENCE, 'amend11-stageC-step1-2026-09-01')
 
 
@@ -64,7 +65,8 @@ def check(path):
     top = math.ceil(.9 * n); D.phrase('Its p90, %s, is the tenth of twelve; the instrument\'s own line (`morning_line_GATE_READ.txt`) takes the eleventh, %s.' % (big(floor90(GOV)), big(GOV[top - 1]))); assert GOV.index(floor90(GOV)) == 9 and top == 11 and 'p90=%d ' % GOV[10] in rd(E, 'morning_line_GATE_READ.txt')
     # the numbers that the headings have in words
     D.heading('THE %s THINGS IT IS NOT' % spelt(D.points('## §5 ', r'\*\*IT IS NOT ')).upper()); D.heading('the two medians of §3 are one meter read twice', 'the seventh and the sixth of twelve values of one meter, as the erratum says')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23 on reasons
     return D
 
 
-main(check, os.path.join(H, '../..', N + '.md'), '0aa85712aba1', '63d133e55b65')
+main(check, os.path.join(H, '../..', N + '.md'), '0aa85712aba1', '63c7a587aefa')

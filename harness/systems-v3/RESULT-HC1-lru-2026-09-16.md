@@ -102,3 +102,6 @@ neither statement is available**, and that was registered before the first cell 
 matrix-#1's cells substitutable. HC stage 1 has **two problems remaining**: LZW, registered as unable to
 resolve at n = 3, and Paxos, registered as able — and carrying three predicted cap-outs whose status
 FreeList's falsification has reopened.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): the count of the interrupted turns in §5 is one short. APPENDED; everything above is unchanged.
+**§5, "7 of 7": by the marks of these files it is 8.** 5 after Crc32, 1 in FreeList, 2 in LRU: 8, and not 7. The cell of FreeList (`hc1fb01`) was left out. That each of them is in a sub-agent's turn is the harvester's reading, and nothing here changes it.

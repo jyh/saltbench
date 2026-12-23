@@ -187,3 +187,14 @@ Signal from ≥ 2 judges on 5 of 15: `sympy-14248` (3/3), `sphinx-9602` (3/3), `
 The 30 manifests name one commit, `4373d29b`, which lies between the two that the first paragraph gives. What does not move: every line of every block and table above, the
 morning line, the cap rule's 1,602,434, INDETERMINATE, and the panel's reading. The tables are in `evidence/stage0-2026-12-22/`; found by
 `harness/RESULTS-stage0-2026-08-29-tables-verify.py`.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): what a LOW similarity says of the route to a fix. APPENDED; everything above is unchanged.
+The contamination check says of the resolved tasks with a LOW similarity that the agent solved them "with a different change from upstream's — the shape memorisation
+does not produce", and that "half the solves were reached by a route upstream did not take". Neither is shown. The proxy compares characters, not changes, and this
+file's own panel leans the other way. Of the 7, all three judges call the fix forced on 4 (`django-15930`, `sympy-22914`, `matplotlib-24970`, `scikit-learn-14894`)
+and two of the three on 1 more (`matplotlib-25775`). And one of the 7, `sympy-21612`, has a sign of memorisation from two of the three judges.
+The two tasks in which the agent wrote upstream's own lines from memory are LOW as well (`sympy-14248` at 0.435, `sphinx-9602` at 0.753), but neither was resolved, and the agent
+changed those lines later. So LOW excludes neither the same change in other words nor memory.
+
+INDETERMINATE does not move, and no figure does. Addendum 7 of `SCOUT-STAGE0.md` has the first clause too, and a note. Raised by the seat `paper`.
+`harness/systems-v3/reason_notes.py` makes the figures of this erratum.
