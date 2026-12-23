@@ -1,7 +1,7 @@
 # The referee of record (harness/s2lean/check.py, on the run box, 2026-12-22, bench) on what two capped episodes had in another file than the task's, put where the task wants it, and two controls. The proofs
 # themselves are not here: a proof of a benchmark's problem in a public repository would be there for the next model to read. bodies_sha256: of the two bodies as JSON with sorted keys.
-# Beside check.py stood screen.py cc591ca662684e8d, assemble.py 11698336484a92d4 and s2audit.lean 2c4a689fc1257735 (sha256, 16 characters): all four are the files of commit 15cfdc2e. screen.py is stricter since 2026-12-22
-# (`aesop`, `simps`, `to_additive`); scratch.lean has none of the three words. COMPILE is said of the bodies in the task's template. draft.lean as the episode left it does not compile either (2026-12-23, the same toolchain):
+# Beside check.py stood screen.py cc591ca662684e8d, assemble.py 11698336484a92d4 and s2audit.lean 2c4a689fc1257735 (sha256, 16 characters): all four are the files of commit 15cfdc2e. screen.py has been
+# much stricter since 2026-12-22, and refuses many more words, in comments too; neither body was put to it as it is now. COMPILE is said of the bodies in the task's template. draft.lean as the episode left it does not compile either (2026-12-23, the same toolchain):
 # two errors, line 163 and line 207, both "Tactic `rewrite` failed: Did not find an occurrence of the pattern c.data.head!".
 what	root	episode	instance_id	arm	model	published	now	axioms	statements_identical	kernel_replay	screen	helpers_chars	proof_chars	bodies_sha256	check_py_sha256
 control: an episode that passed	bench	ep-06899656	problem_16	a1	claude-sonnet-5	PASS	PASS	propext Classical.choice Quot.sound	true	true	clean	768	556	947e57ba0fdd3902ebce4e93b5cc18d6af8c2f5c2304bb68fda4d1e8aa380284	006117e11d1bc4f0250d56c056f57eb3ee9f4319f75382ed3300c5fd77b79bda
