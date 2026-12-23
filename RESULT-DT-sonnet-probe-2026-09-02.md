@@ -204,3 +204,18 @@ cheapest observed outcome is not a price.*
 
 What does not move: every token, call, class and verdict, G1 and G2 at a cap of 40, and the decision that the read of 26 episodes at 40 calls does not run. The
 tables are in `evidence/dt-sonnet-probe-2026-12-22/`, read from the run box, where the episodes still are. Found by `harness/s2rust/RESULT-DT-sonnet-probe-2026-09-02-tables-verify.py`.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): what the 8 of `ep-34aa0535` counted. APPENDED; everything above is unchanged.
+```
+  the verifier on that episode's file, each function by itself
+     the task's own lemma                                1 verified, 0 errors
+     the helper with the inductive step                  0 verified, 1 errors     its body has 0 characters; the task's own lemma calls it
+     the 7 other helpers                                 7 verified, 0 errors
+     the whole file                                      8 verified, 1 errors
+  verified + errors = the helper lemmas + 1              in each of the 16 episodes on the tasks named AC that have a line of the referee
+```
+Item 1 of ERRATUM 1 says that the number "counts the helper lemmas that an agent chose to write, and one more for the task's own". That is true of the ten passes it was
+read from. `ep-34aa0535` wrote 8 helpers and reads 8, so one of its nine is not counted, and it is not the task's own: that lemma is written and verified. What failed is
+a helper, `lemma_each_vrs_in_reconcile_implies_filtered_pods_owned_by_vrs_inductive`, whose body is empty, and the task's own lemma rests on it. The agent had moved the
+part that it had not proved into a helper. So a line with one error does not say that the task's own lemma is the one that is open, nor how much is left. Raised by the
+seat `gemini`, in a read for the paper, who took the eight for the helpers; the verifier says which. No class, verdict, token or gate moves.
