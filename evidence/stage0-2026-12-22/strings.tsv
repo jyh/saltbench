@@ -1,6 +1,6 @@
 # The six strings that RESULTS-stage0-2026-08-29.md says the plain arm's agent wrote from memory: where each one first stands in the episode's transcript (number of the model call, and who wrote it),
 # how often it is in the transcript's file (the file repeats a tool's input), in what the agent was given, in upstream's patch, and in how many files of the project at the task's base commit
-# (streamed from GitHub on 2026-12-22, nothing kept; the last column is the control: files with a function definition in Python). Read with read_archive.py (bench).
+# (streamed from GitHub on 2026-12-22, nothing kept; the last column is the control: files with a function definition in Python below their first line). Read with read_archive.py (bench).
 instance_id	episode	string	first_call	first_place	in_transcript_file	in_prompt	in_issue	gold_added_lines	gold_other_lines	in_final_patch	base_commit	base_tree_files	base_tree_files_with_it	control_files_with_def
 sympy__sympy-14248	ep-cf13cf03	s = pform     # First element	29	call:Edit	10	0	0	1	0	0	9986b38181cdd556a3f3411e553864f11912244e	1543	0	921
 sympy__sympy-14248	ep-cf13cf03	_keep_coeff(-c, m)	11	call:Edit	6	0	0	1	0	0	9986b38181cdd556a3f3411e553864f11912244e	1543	0	921
