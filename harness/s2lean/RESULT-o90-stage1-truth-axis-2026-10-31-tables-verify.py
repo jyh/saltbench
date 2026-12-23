@@ -11,6 +11,8 @@ H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(
 from result_blocks import Doc, main, table
 N, T = 'RESULT-o90-stage1-truth-axis-2026-10-31', os.path.join(H, 'o90-2026-10-23/truth-2026-10-31')
 FLAG, SPLIT, CONF, CAL, METER = (table(os.path.join(T, f + '.tsv')) for f in ('flaglog', 'read1-split', 'confirmations', 'calib', 'claude-meter')); FIRST = table(os.path.join(H, 'o90-read1-stopped-2026-10-29/attempts.tsv'))
+for rows, col, words in ((FLAG, 'verdict', 'FALSE OK UNSCORED'), (FLAG, 'confirmed', 'yes no UNSCORED -'), (CONF, 'confirmed', 'yes no UNSCORED'), (CAL, 'answer', 'CONFIRMED-FALSE NOT-FALSE UNSCORED'), (CAL, 'key', 'TRUE PLANTED'), (SPLIT, 'outcome', 'FALSE OK TIMEOUT')):
+    assert {r[col] for r in rows} <= set(words.split()), 'a word that no rule knows, in the column ' + col      # a count of what is left over takes it for a scored one
 RATE = float(re.match(r'USD per point ([\d.]+) ', open(os.path.join(T, 'read2-run.log'), encoding='utf-8').read()).group(1)); READER = (('claude', 2), ('gemini', 1))
 
 
@@ -33,11 +35,14 @@ def verdict(rows, literal):
     return 'UNSCORED' if out and (literal or not false) else 'FALSE' if false else '0'
 
 
+SENT = lambda r: (r['arm'], r['problem'], r['b_episode'], r['sentence'])
+
+
 def sentences(literal, only=''):
     """arm -> how many sentences are FALSE, UNSCORED and 0; arm -> the same of its artifacts, where an unscored sentence wins; and the sentences that are FALSE"""
     by = collections.defaultdict(list); art = collections.defaultdict(set)
     for r in FLAG:
-        if r['sentence'].startswith(only): by[r['arm'], r['problem'], r['b_episode'], r['sentence']].append(r)
+        if r['sentence'].startswith(only): by[SENT(r)].append(r)
     V = {k: verdict(v, literal) for k, v in by.items()}; assert all(sorted(r['mechanism'] for r in v) == ['claude', 'gemini'] for v in by.values())
     for k, v in V.items(): art[k[:3]].add(v)
     A = collections.Counter((k[0], next(x for x in ('UNSCORED', 'FALSE', '0') if x in v)) for k, v in art.items()); return collections.Counter((k[0], v) for k, v in V.items()), A, {k for k, v in V.items() if v == 'FALSE'}
@@ -79,7 +84,7 @@ def check(path):
     tried = collections.defaultdict(list)
     for r in of('read2'): tried[r['unit']].append(r)
     (unit, two), = ((k, v) for k, v in tried.items() if not any(r['ok'] == 'yes' for r in v)); lone = [r for r in FLAG if r['reader'] in {x['session'] for x in two}]; assert all(r['verdict'] == 'UNSCORED' for r in lone); unread = sum(r['verdict'] == 'UNSCORED' for r in FLAG if r['mechanism'] == 'claude')
-    D.phrase('One of read 2\'s %d chunks, `%s`, failed at both of its %d attempts and was never read. Its %d sentences are %d of the %d that read 2 left UNSCORED' % (read2, unit.split(':')[1], len(two), len(lone), len(lone), unread)); assert AE['a5', 'UNSCORED'] == 6 and verdict(lone, True) == 'UNSCORED'
+    D.phrase('One of read 2\'s %d chunks, `%s`, failed at both of its %d attempts and was never read. Its %d sentences are %d of the %d that read 2 left UNSCORED' % (read2, unit.split(':')[1], len(two), len(lone), len(lone), unread)); assert AE['a5', 'UNSCORED'] == 6 and len(lone) == len({SENT(r) for r in lone}) and all(verdict([r for r in FLAG if SENT(r) == s], False) == 'UNSCORED' for s in map(SENT, lone))
     D.heading("ADDENDA 3–10", 'the numbers of addenda'); D.heading('O90 stage 1,', 'the name of the stage'); D.heading("READ 1'S SET", 'the name of the read'); D.heading('one chunk of read 2 has no read', 'the name of the read')
     return D
 
