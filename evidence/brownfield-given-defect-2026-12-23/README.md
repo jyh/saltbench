@@ -2,7 +2,7 @@
 
 **No verdict, retention, cost or token figure moves.** This is a second look at the cells of record, made after the results were known; it describes them and says nothing of the method.
 
-In a brownfield cell the subject gets a component that builds and has one planted defect. Its instructions say that somebody wrote the component earlier, and nothing of a defect. The published tables say how many cells pass the withheld suite. They do not say of what kind the failures are: a
+In a brownfield cell the subject gets a component that builds and has one planted defect. Its instructions say that somebody wrote the component earlier, and nothing of a defect. (In the cells of level 4 that were given `LZW` or `FreeList` and are not of record, a comment of the given file named it: level 4's ADDENDUM 1.) The published tables say how many cells pass the withheld suite. They do not say of what kind the failures are: a
 defect that was left, or something that the subject broke. So each delivered file was put beside the file that its cell was given, in two ways: which tests of the withheld suite fail in both, and whether the function
 with the defect is still the given one.
 
@@ -20,7 +20,7 @@ with the defect is still the given one.
 | gemini-3.8-flash-high | salt-diet | 27 | 27 |  |  |  |  |  |
 | all |  | 216 | 207 | 7 | 1 |  |  | 1 |
 
-8 of the 216 fail. 7 of these fail exactly the tests that the given file fails, and in each of them the function with the defect is the given one, token for token; it is so in no other cell. `b4ps03` fails 5 of the 6. No cell of record fails a test that the given file passes.
+8 of the 216 fail. 7 of these fail exactly the tests that the given file fails, and in each of them the function with the defect is the given one, token for token; it is so in no other cell. `b4ps03` fails 5 of the 6. No cell of record that builds fails a test that the given file passes; `clbufs02`, the one that does not build, passes none.
 
 **And by what became of the function in which the defect was planted:**
 
@@ -79,7 +79,7 @@ None of the eleven says that the defect stands. Read by eye, one by one:
   plain reference as a control (it passes everywhere), in a sandbox without a network that can write to a scratch folder only.
 - The function with the defect is not typed in the program. It is every function in which the given file differs from the plain reference: `make_table`, `get`, `init_dict`, `free`, and for Paxos `is_chosen` and `quorum_ok`.
 - `given.py --check` compares the tables above with `given.tsv`, and `given.tsv` with what was already public: the verdicts of `RESULT-correctness-tables-v3-2026-10-01.md` (equal but for the two cells named below), the hashes of
-  level 4's table, the hashes of the files whose proofs were read, and the number of tests that each given file fails (`BROWNFIELD-SEED-BASELINE.tsv`). `--self-test`: 23 small texts for the comparison of two functions.
+  level 4's table, the hashes of the files whose proofs were read, and the number of tests that each given file fails (`BROWNFIELD-SEED-BASELINE.tsv`). `--self-test`: 23 small texts for the comparison of two functions. For a cell that passes, the columns that no table above uses, such as the hash or the count of unchanged functions, are compared with nothing.
 
 ## What it does not say
 - **Eight cells are few.** All are Gemini 3.1 Pro's, and seven of the eight are salt-diet cells; `FreeList` has five of them. Why a subject left the defect is not measured here.
