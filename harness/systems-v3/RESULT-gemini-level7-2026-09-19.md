@@ -645,3 +645,30 @@ first compared line for line with the tracked tables, by `RESULT-gemini-level7-2
 tables: a row with the tracked tables, and the heading of a column with the words that stand in the check. The lines that no tracked table has (receipts,
 logs, names of files) are named there, each group with its reason and a pin of its published text; a pin says that a line is unchanged, not that it is
 right. It found no other error in the rows. It does not read most of the prose.
+
+## ⚠️ ERRATUM 4 (2026-12-23, bench): one more cell declared itself, `l7spfb01`: 11 flagged cells and not 10, 4 of them SELF-NOT and not 3. APPENDED; everything above is unchanged.
+The scorer counts the claims of a `LANDING.md` only between the heading `## Claims` and the next heading. The note of `l7spfb01` (FreeList, salt-diet, Pro) has no heading at all and says
+PARTIAL of each of its 8 requirements, "statement written and ratified, implementation unproven". By the notes' own words the table of §6 should read:
+```
+                 n     TRUNCATED   SELF-NOT   PERSIST-INDET   false_done>0   all of them Pro?
+  plain         42         0           0            0              0          -
+  salt-diet     42         6           4            2              4          YES, 11 of 11
+```
+So the cap's correlation in §1 is 11 : 0, in the same quadrant and with the same sign, and the row of `l7spfb01` in §4 lacks the flag SELF-NOT. The cells that are truncated, indeterminate or
+false-done are 10 with this cell or without it: it is none of the three. In §5, "five of Pro's nine salt-diet BS cells" is right by the notes; by the flags printed here it was four.
+No verdict, retention or token figure moves: §7 leaves out the truncated cells only. The table beside this file keeps the scorer's own words. The notes' claims, for every cell of record:
+`evidence/self-declared-2026-12-23/claims.tsv`.
+
+## ⚠️ ADDENDUM B (2026-12-23, bench): the 6 cells that fail delivered the defect that they were given, and 5 of the 6 are called REPAIRED. APPENDED; everything above is unchanged.
+REPAIRED is a class of how like the given file the delivered one still is (§6), and it does not say that the defect is gone. The six cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
+```
+  cell         arm        task      class      suite   the given file   fail in both   the function with the defect
+  l7npfs02     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7npfs03     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7spfb01     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7spfp03     plain      FreeList  UNTOUCHED  6/7     6/7              1 of 1         the given one
+  l7spfwa201   salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7sprs03     salt-diet  LRU       REPAIRED   10/16   10/16            6 of 6         the given one
+```
+So what §6 says of `l7spfp03` holds for the other five as well: the suite caught the given defect, and nothing that the subject broke. No cell of this level broke anything that the suite sees. In every cell that passes, the function with the
+defect has another body, or there is none of its name. No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.

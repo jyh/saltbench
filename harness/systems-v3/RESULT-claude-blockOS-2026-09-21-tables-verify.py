@@ -5,7 +5,7 @@ blockSG-, blockSS- and blockSBS-cells.tsv beside them. See result_blocks.py for 
 usage, from any folder: python3 RESULT-claude-blockOS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, block_title, conditions, keyed, main, table
 N, E = 'RESULT-claude-blockOS-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockOS-cells.tsv'), keyed(table(E + 'blockOS-retention-decomp.tsv'), 'cell')
 ARMS, med, LATE = ('plain', 'salt-diet'), statistics.median, ('clbtcp02', 'clbtcp03')      # §1 names the two cells that came a day later
@@ -24,8 +24,8 @@ x = lambda d: d['salt-diet'] / d['plain']
 
 def check(path):
     D, n, m = Doc(path), len(R), one('model_served'); q = {b: table(E + 'block%s-cells.tsv' % b) for b in ('SG', 'SS', 'SBS')}
-    D.phrase('`%s` × %s × extras=%s · n=%d' % (m, one('field'), one('extras'), n)); assert one('cap_unit') == 'COST'
-    conds = [(r['problem'], r['arm']) for r in R]; assert all(conds.count(c) == 3 for c in conds); D.phrase('ALL %d CONDITIONS DONE.' % len(set(conds)))
+    block_title(D, 'OS', R); assert one('cap_unit') == 'COST'
+    D.heading('ALL %d CONDITIONS DONE.' % conditions(R)); D.heading('`Crc32 × plain` REACHED n=%d AND' % sum((r['problem'], r['arm']) == ('Crc32', 'plain') for r in R))
     late = {(r['suite'], r['tests']) for r in R if r['cell'] in LATE}; assert len(late) == 1; D.phrase('both **LANDED with `%s`**' % ' '.join(late.pop()))
     D.derived('§1 ·', ['run_state ENDED: LANDED %d · ENDED: CAP-COST %d — nothing capped, truncated or refused' % (count('run_state', 'ENDED: LANDED'), count('run_state', 'ENDED: CAP-COST')),
         'suite PASS %d of %d w1_fenced COVERED %d of %d' % (passed(R), n, count('w1_fenced', 'COVERED'), n), 'model %s, %d of %d, derived per cell from its own served-*.out' % (m, n, n)])
@@ -35,7 +35,7 @@ def check(path):
     D.derived('§2 ·', ['%s $%.2f $%.2f %s %d of %d %d of %d PASS' % (a, mc[a], tc[a], big(tt[a]), capped(arm(a)), len(arm(a)), passed(arm(a)), len(arm(a))) for a in ARMS] + ['ratio %.2fx %.2fx %.2fx' % (x(mc), x(tc), x(tt))], 'median COST total COST total T capped suite')
     D.phrase('Blocks SG (%d), SS (%d) and SBS (%d) all had the `$%s` COST cap binding on salt-diet and never on plain' % (*(capped(q[b]) for b in q), one('cap'))); assert not any(capped(arm('plain', q[b])) for b in q)
     # the two sentences under the table were not made again when the late cells came; they stay, and ERRATUM 1 has the right figures
-    first = [r for r in R if r['cell'] not in LATE]; old = medians(first); assert len(first) == n - 2 and len(arm('plain', first)) == 10
+    first = [r for r in R if r['cell'] not in LATE]; old = medians(first); assert len(first) == n - 2 and len(arm('plain', first)) == 10; D.heading('still have the figures of %d cells.' % len(first))
     D.phrase('THE MEDIAN COST RATIO IS %.2f× — AGAINST %.2f× (SG), %.2f× (SS) AND %.2f× (SBS)' % (x(cents(old)), *(x(cents(medians(q[b]))) for b in q))); D.phrase("(plain median $%.2f against SBS's $%.2f)" % (old['plain'], medians(q['SBS'])['plain']))
     D.phrase('they are **%.2f× (SG), %.2f× (SS) and %.2f× (SBS)**' % tuple(x(medians(q[b])) for b in q))
     assert apart('retained') and apart('growth') and not apart('surv'); lo, hi = min(col(arm('plain'), 'retained')), max(col(arm('salt-diet'), 'retained'))
@@ -52,4 +52,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '66c3af4eb381')
+main(check, os.path.join(H, N + '.md'), '66c3af4eb381', '952bf08007ac')

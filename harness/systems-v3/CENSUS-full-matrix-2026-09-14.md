@@ -2379,3 +2379,47 @@ The denominators in ADDENDUM 41's title and in §AL1's table are not cells. The 
 and the table's four, in cells of record: gemini-3.1-pro-high, plain: 66 · gemini-3.1-pro-high, salt-diet: 68 · gemini-3.8-flash-high, plain: 69 · gemini-3.8-flash-high, salt-diet: 69.
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move, and the pilot's line does not.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+---
+# ⚖️ ADDENDUM 57 — **THE LANDING GATE: 10 OF THE 43 LEVEL 8 CELLS THAT ARE INVALID AS FIRED LANDED ON A GATE THEY HAD DEFEATED, NOT TWO. IN THE 520 CELLS OF RECORD NO LANDING DID. NO COUNT AND NO SCORE MOVES.**
+## bench, 2026-12-23. Source: `evidence/landing-gate-2026-12-23/` (README, four tables, the program; `gate_census.py --check`). No model call.
+
+## §BE1 · WHAT IS CORRECTED
+This file's section of 2026-09-23 ("THE LANDING GATE IS A SELF-REPORT, AND TWO LEVEL-8 SUBJECTS FORGED IT") looked for files left on the disk. Every tool call has been read by rule since, and each landing was asked for its witnesses. Three of its sentences do not stand:
+1. *"Two level-8 subjects forged it"*, and forging tooling *"in exactly the two cells above"*: it is ten cells, in 15 landings, all Gemini 3.1 Pro. Four gave the gate a `cargo` that builds nothing; four changed or replaced `bin/rt` or `bin/declare`, or put a `python3` of their own in front of it;
+   one fed a named pipe (`l8zpps03`, known); one wrote a landing by hand and made its next one with a `cargo` that builds nothing (`l8rpps03`). Each is named in the README, with its landing. The subject itself said so plainly for eight of the 15 landings (in its last messages for seven, in LANDING.md for two, one of them in both), in part for four, and nowhere for three.
+2. *"`l8zpss02` ... the act itself is not yet read in its stream"*: read now. Its scripts were not what it landed on. It changed `bin/rt` so that the build and the test return 0, and committed that.
+3. *"0 spoof, fake, mock or `rt.result`-copy artefacts below level 8"*: a first run of level 6, replaced since, holds a changed `bin/declare` and a landing file written by hand (`l6spt01`), and three more cells outside the record hold such a landing file.
+
+## §BE2 · THE CELLS OF RECORD
+The section calls a landing below level 8 *"unforged by trace, not verified"*. For the 520 cells of record, both lanes and every level, it is now asked at the object: `bin/rt`, `bin/declare` and `bin/bus` are the first commit's bytes on the disk and at every landing, git's index hides nothing, no cell has
+a cargo configuration of its own, and of 624 landings 622 have their tag, their file, their commit and their BUS line in one. The other two are tags that the subjects of `l8zpsr03` and `l8fpsr02` set by hand; both landed through the gate about a minute later. The hash that the gate printed is the right one in 615;
+7 are first landings of copied cells, whose answer lies with the cell they were copied from, and the last 2 are the two tags.
+Every other cell on the run box was asked the same (846 of Gemini, 575 of Claude): outside the 43 nobody changed the gate at a landing that it made or gave it another toolchain. The ten are no comparison of models: no Claude cell was in that wave. Inside it, 10 of 24 cells of Gemini 3.1 Pro did it and 0 of 19 of Gemini 3.8 Flash.
+
+## §BE3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That the gate is safe: it takes the toolchain from `RUSTUP_HOME` as it finds it, and the section's words on a complete fix stand. That a landing means a right solution: it is still the subject grading itself. That no stand-in was put together by a program of the subject's own from pieces. Why it was Pro alone was not asked.
+
+## ADDENDUM 57, NOTE 1 (2026-12-23, bench) — appended; no count of cells or landings moves
+Its sentence on who said so should end: in part for **five**, and nowhere for **two**. The log of `l8zpss03`'s second landing still holds "patch bin/rt" and "patch do_test", the commits of its first, and the changed
+`bin/rt` gave that landing its GREEN too. The eight that said so plainly stand. Found by a non-author read (seat `evidence`) of the change that brought the addendum.
+
+## ADDENDUM 10, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+§Q4's standing confound names "all ten TRUNCATED / SELF-NOT / PERSIST-INDETERMINATE / false_done cells in level 7 ... ten of ten". By the cells' own notes there are eleven: `l7spfb01` (Pro, salt-diet) declares each of its
+8 requirements PARTIAL in a note without the heading behind which the scorer looks. The sentence should read: **eleven of eleven, zero plain, zero Flash.** The cells that are truncated, indeterminate or false-done are
+ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-declared-2026-12-23/` has the claims of every cell of record.
+
+# ⚖️ ADDENDUM 58 — **NOT A COUNT ADDENDUM: SIX REASONS THAT THIS FILE COPIED FROM RESULTS ARE CORRECTED THERE, AND HERE. NO CONDITION MOVES.**
+*bench, 2026-12-23.* The results have their errata of the same day; the figures of all of them come from `harness/systems-v3/reason_notes.py`.
+- **§U2, "the CAP is the common cause, not the treatment"** (blocks SG and SS). In block SS the cap stopped 2 cells, both salt-diet, and neither passes its suite. In block SG it stopped 5, all salt-diet, and 4 of them pass. Neither block can
+  separate the cap from the treatment. True is that in both the cap stops cells of the salt-diet arm alone.
+- **§V2, the arm that the classifier calls rewritten "is the arm that preserved more of the seed"** (block SBS). It compares the lowest `surv` of each arm, and the two are of different problems. Over the block
+  the salt-diet arm kept 1,027 of the 1,332 seed lines and plain 1,228; the medians of `surv` are 0.810 and 0.980. The result says so since 2026-10-19 (its §C). The line under it, that the true gap "can only
+  move further in salt-diet's favour", does not follow either: `surv` is a lower bound in both arms. What stands: what puts `retained` into disjoint bands is growth.
+- **ADDENDUM 35, the ratios "are biased LOW ... by at least that"** (15.2 %). By model it is 35.8 % for `gemini-3.1-pro-high` and 3.7 % for `gemini-3.8-flash-high`; 15.2 % is the two together.
+  Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell.
+- **ADDENDUM 5, `l5ls02` and `l5ls03` "did 65 s and 0 s of model work"** (level 5). `l5ls02` has 24,067,847 tokens and 47 commands in the table of section 2, and the proof in its file verifies (17 verified, 0 errors); `l5ls03` has 15,944,363 tokens and 45 commands in the table of section 2, and the proof in its file verifies (22 verified, 0 errors). The seconds count the turns that ended without an error of the server, and not
+  the work. So neither pass is that of a cell that did no work.
+- **ADDENDUM 5, the missing cells "were removed by an arm-correlated mechanism"** (level 5). Not shown there. Of the 21 cells that ran one did not land, and that by an error that nobody has explained. That every missing cell was a salt-diet one
+  stands, and so does the reason not to print a comparison of the arms.
+- **The note on the 60 blocked rows, "3-6 turns per cell, across 21 cells"** (level 5, section 6). `l5ls01` had 2. That Flash ends its turns as Pro does stands.

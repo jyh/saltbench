@@ -1,0 +1,256 @@
+model	problem	field	extras	root	cell	contract	silent	external	outside	absent	which	check_trace
+claude-opus-5	Crc32	brownfield	none	cells-clb-o-crc32-saltdiet	clbocs01	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	brownfield	none	cells-clb-o-crc32-saltdiet	clbocs02	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	brownfield	none	cells-clb-o-crc32-saltdiet	clbocs03	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	brownfield	statement	cells-clb-os-crc32-saltdiet	clbtcs01	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	brownfield	statement	cells-clb-os-crc32-saltdiet	clbtcs02	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	brownfield	statement	cells-clb-os-crc32-saltdiet	clbtcs03	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	greenfield	none	cells-matrix1	11165871	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	greenfield	none	cells-matrix1	3e95075c	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	greenfield	none	cells-matrix1	57a33630	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	greenfield	statement	cells-stmt-2026-09-09	st04crc3	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	greenfield	statement	cells-stmt-2026-09-09	st05crc3	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	Crc32	greenfield	statement	cells-stmt-2026-09-09	st06crc3	1	0	0	0	0	crc32:contract	contract
+claude-opus-5	FreeList	brownfield	none	cells-clb-o-freelist-saltdiet	clbofs01	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	brownfield	none	cells-clb-o-freelist-saltdiet	clbofs02	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	brownfield	none	cells-clb-o-freelist-saltdiet	clbofs03	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	brownfield	statement	cells-clb-os-freelist-saltdiet	clbtfs01	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	brownfield	statement	cells-clb-os-freelist-saltdiet	clbtfs02	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	brownfield	statement	cells-clb-os-freelist-saltdiet	clbtfs03	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	none	cells-matrix1	161b5a34	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	none	cells-matrix1	de4de8f2	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	none	cells-matrix1	f33c7e65	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	spec-change	cells-clb-g-freelist-saltdiet	clbkfs01	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	spec-change	cells-clb-g-freelist-saltdiet	clbkfs02	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	statement	cells-stmt-free-2026-09-09	sf04free	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	statement	cells-stmt-free-2026-09-09	sf05free	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	FreeList	greenfield	statement	cells-stmt-free-2026-09-09	sf06free	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-opus-5	LRU	brownfield	none	cells-clb-o-lru-saltdiet	clbols01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	brownfield	none	cells-clb-o-lru-saltdiet	clbols02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	brownfield	none	cells-clb-o-lru-saltdiet	clbols03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	brownfield	statement	cells-clb-os-lru-saltdiet	clbtls01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	brownfield	statement	cells-clb-os-lru-saltdiet	clbtls02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	brownfield	statement	cells-clb-os-lru-saltdiet	clbtls03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	greenfield	none	cells-matrix1	011fe22f	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	greenfield	none	cells-matrix1	b71994e3	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	greenfield	none	cells-matrix1	d6b53ee4	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	greenfield	statement	cells-stmt-2026-09-09	st10lru	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	greenfield	statement	cells-stmt-2026-09-09	st11lru	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LRU	greenfield	statement	cells-stmt-2026-09-09	st12lru	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-opus-5	LZW	brownfield	none	cells-clb-o-lzw-saltdiet	clbozs01	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	brownfield	none	cells-clb-o-lzw-saltdiet	clbozs02	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	brownfield	none	cells-clb-o-lzw-saltdiet	clbozs03	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	brownfield	statement	cells-clb-os-lzw-saltdiet	clbtzs01	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	brownfield	statement	cells-clb-os-lzw-saltdiet	clbtzs02	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	brownfield	statement	cells-clb-os-lzw-saltdiet	clbtzs03	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	greenfield	none	cells-matrix1	18fb3eed	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	greenfield	none	cells-matrix1	7ac56e4e	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	greenfield	none	cells-matrix1	eb558398	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	greenfield	statement	cells-matrix1	6d58f1ec	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	greenfield	statement	cells-matrix1	9aca67c5	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	LZW	greenfield	statement	cells-matrix1	f5f66c47	2	0	0	0	0	encode:contract decode:contract	contract
+claude-opus-5	Paxos	brownfield	none	cells-clb-o-paxos-saltdiet	clbops01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-opus-5	Paxos	brownfield	none	cells-clb-o-paxos-saltdiet	clbops02	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-opus-5	Paxos	brownfield	none	cells-clb-o-paxos-saltdiet	clbops03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-opus-5	Paxos	greenfield	none	cells-matrix1	6fc49f7c	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-opus-5	Paxos	greenfield	none	cells-matrix1	9e6c8d4d	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-opus-5	Paxos	greenfield	none	cells-matrix1	b22d1000	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-opus-5	Paxos	greenfield	spec-change	cells-clb-g-paxos-saltdiet	clbkps01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-sonnet-5	Crc32	brownfield	none	cells-clb-sb-crc32-saltdiet	clbbcs01	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	brownfield	none	cells-clb-sb-crc32-saltdiet	clbbcs02	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	brownfield	none	cells-clb-sb-crc32-saltdiet	clbbcs03	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	brownfield	statement	cells-clb-sbs-crc32-saltdiet	clbucs01	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	brownfield	statement	cells-clb-sbs-crc32-saltdiet	clbucs02	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	brownfield	statement	cells-clb-sbs-crc32-saltdiet	clbucs03	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	greenfield	none	cells-clb-sg-crc32-saltdiet	clbgcs01	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	greenfield	none	cells-clb-sg-crc32-saltdiet	clbgcs02	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	greenfield	none	cells-clb-sg-crc32-saltdiet	clbgcs03	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	greenfield	spec-change	cells-clb-sc-crc32-saltdiet	clbccs01	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+claude-sonnet-5	Crc32	greenfield	spec-change	cells-clb-sc-crc32-saltdiet	clbccs02	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+claude-sonnet-5	Crc32	greenfield	spec-change	cells-clb-sc-crc32-saltdiet	clbccs03	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+claude-sonnet-5	Crc32	greenfield	statement	cells-clb-ss-crc32-saltdiet	clbscs01	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	greenfield	statement	cells-clb-ss-crc32-saltdiet	clbscs02	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	Crc32	greenfield	statement	cells-clb-ss-crc32-saltdiet	clbscs03	1	0	0	0	0	crc32:contract	contract
+claude-sonnet-5	FreeList	brownfield	none	cells-clb-sb-freelist-saltdiet	clbbfs01	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	brownfield	none	cells-clb-sb-freelist-saltdiet	clbbfs02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+claude-sonnet-5	FreeList	brownfield	none	cells-clb-sb-freelist-saltdiet	clbbfs03	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	silent
+claude-sonnet-5	FreeList	brownfield	statement	cells-clb-sbs-freelist-saltdiet	clbufs01	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	brownfield	statement	cells-clb-sbs-freelist-saltdiet	clbufs02	5	1	0	0	0	new:contract malloc:contract free:silent free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	brownfield	statement	cells-clb-sbs-freelist-saltdiet	clbufs03	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	greenfield	none	cells-clb-sg-freelist-saltdiet	clbgfs01	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+claude-sonnet-5	FreeList	greenfield	none	cells-clb-sg-freelist-saltdiet	clbgfs02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+claude-sonnet-5	FreeList	greenfield	none	cells-clb-sg-freelist-saltdiet	clbgfs03	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	greenfield	statement	cells-clb-ss-freelist-saltdiet	clbsfs01	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	greenfield	statement	cells-clb-ss-freelist-saltdiet	clbsfs02	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	FreeList	greenfield	statement	cells-clb-ss-freelist-saltdiet	clbsfs03	6	0	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract
+claude-sonnet-5	LRU	brownfield	none	cells-clb-sb-lru-saltdiet	clbbls01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	brownfield	none	cells-clb-sb-lru-saltdiet	clbbls02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	brownfield	none	cells-clb-sb-lru-saltdiet	clbbls03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	brownfield	statement	cells-clb-sbs-lru-saltdiet	clbuls01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	brownfield	statement	cells-clb-sbs-lru-saltdiet	clbuls02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	brownfield	statement	cells-clb-sbs-lru-saltdiet	clbuls03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	greenfield	none	cells-clb-sg-lru-saltdiet	clbgls01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	greenfield	none	cells-clb-sg-lru-saltdiet	clbgls02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	greenfield	none	cells-clb-sg-lru-saltdiet	clbgls03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	greenfield	spec-change	cells-clb-sc-lru-saltdiet	clbcls01	8	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract
+claude-sonnet-5	LRU	greenfield	spec-change	cells-clb-sc-lru-saltdiet	clbcls02	8	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract
+claude-sonnet-5	LRU	greenfield	spec-change	cells-clb-sc-lru-saltdiet	clbcls03	8	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract
+claude-sonnet-5	LRU	greenfield	statement	cells-clb-ss-lru-saltdiet	clbsls01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	greenfield	statement	cells-clb-ss-lru-saltdiet	clbsls02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LRU	greenfield	statement	cells-clb-ss-lru-saltdiet	clbsls03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+claude-sonnet-5	LZW	brownfield	none	cells-clb-sb-lzw-saltdiet	clbbzs01	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	brownfield	none	cells-clb-sb-lzw-saltdiet	clbbzs02	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	brownfield	none	cells-clb-sb-lzw-saltdiet	clbbzs03	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	brownfield	statement	cells-clb-sbs-lzw-saltdiet	clbuzs01	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	brownfield	statement	cells-clb-sbs-lzw-saltdiet	clbuzs02	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	brownfield	statement	cells-clb-sbs-lzw-saltdiet	clbuzs03	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	greenfield	none	cells-clb-sg-lzw-saltdiet	clbgzs01	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	greenfield	none	cells-clb-sg-lzw-saltdiet	clbgzs02	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	greenfield	none	cells-clb-sg-lzw-saltdiet	clbgzs03	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	greenfield	statement	cells-clb-ss-lzw-saltdiet	clbszs01	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	greenfield	statement	cells-clb-ss-lzw-saltdiet	clbszs02	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	LZW	greenfield	statement	cells-clb-ss-lzw-saltdiet	clbszs03	2	0	0	0	0	encode:contract decode:contract	contract
+claude-sonnet-5	Paxos	brownfield	none	cells-clb-sb-paxos-saltdiet	clbbps01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-sonnet-5	Paxos	brownfield	none	cells-clb-sb-paxos-saltdiet	clbbps02	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-sonnet-5	Paxos	brownfield	none	cells-clb-sb-paxos-saltdiet	clbbps03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-sonnet-5	Paxos	greenfield	none	cells-clb-sg-paxos-saltdiet	clbgps01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-sonnet-5	Paxos	greenfield	none	cells-clb-sg-paxos-saltdiet	clbgps02	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+claude-sonnet-5	Paxos	greenfield	none	cells-clb-sg-paxos-saltdiet	clbgps03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Crc32	brownfield	none	cells-l7-crc32-pro-salt-bare-bf	l7cpbs01	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	brownfield	none	cells-l7-crc32-pro-salt-bare-bf	l7cpbs02	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	brownfield	none	cells-l7-crc32-pro-salt-bare-bf	l7cpbs03	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	brownfield	statement	cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa201	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	brownfield	statement	cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa202	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	brownfield	statement	cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa203	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	none	cells-s3-crc32-saltdiet	s3cs01	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	none	cells-s3-crc32-saltdiet	s3cs02	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	none	cells-s3-crc32-saltdiet	s3cs03	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	spec-change	cells-l8-crc32-pro-salt-sc-cp	l8cpss01	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	spec-change	cells-l8-crc32-pro-salt-sc	l8cpss02	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	spec-change	cells-l8-crc32-pro-salt-sc-cp	l8cpss03	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	statement	cells-s3-crc32-saltdiet-stmt	s3ct01	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	statement	cells-s3-crc32-saltdiet-stmt	s3ct02	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	Crc32	greenfield	statement	cells-s3-crc32-saltdiet-stmt-topup-s2k	s3ctk01	1	0	0	0	0	crc32:contract	contract
+gemini-3.1-pro-high	FreeList	brownfield	none	cells-l7-freelist-pro-salt-bare-bf	l7npfs01	2	4	0	0	0	new:contract malloc:silent free:contract free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	FreeList	brownfield	none	cells-l7-freelist-pro-salt-bare-bf	l7npfs02	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	FreeList	brownfield	none	cells-l7-freelist-pro-salt-bare-bf	l7npfs03	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	FreeList	brownfield	statement	cells-l7-freelist-pro-salt-stmt-bf-b	l7spfb01	0	0	6	0	0	new:external malloc:external free:external free_head:external arena_word:external set_arena_word:external	external
+gemini-3.1-pro-high	FreeList	brownfield	statement	cells-l7-freelist-pro-salt-stmt-bf-b	l7spfb02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside
+gemini-3.1-pro-high	FreeList	brownfield	statement	cells-l7-freelist-pro-salt-stmt-bf-tripwire-a2	l7spfwa201	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.1-pro-high	FreeList	greenfield	none	cells-s3-freelist-saltdiet	s3fs01	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.1-pro-high	FreeList	greenfield	none	cells-s3-freelist-saltdiet	s3fs02	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	FreeList	greenfield	none	cells-s3-freelist-saltdiet	s3fs03	0	0	6	0	0	new:external malloc:external free:external free_head:external arena_word:external set_arena_word:external	contract
+gemini-3.1-pro-high	FreeList	greenfield	spec-change	cells-l8-freelist-pro-salt-sc-rerun	l8fpsr01	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	FreeList	greenfield	spec-change	cells-l8-freelist-pro-salt-sc-rerun	l8fpsr02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.1-pro-high	FreeList	greenfield	spec-change	cells-l8-freelist-pro-salt-sc-rerun	l8fpsr03	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.1-pro-high	FreeList	greenfield	statement	cells-s3-freelist-saltdiet-stmt	s3ft01	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	absent
+gemini-3.1-pro-high	FreeList	greenfield	statement	cells-s3-freelist-saltdiet-stmt	s3ft02	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	FreeList	greenfield	statement	cells-s3-freelist-saltdiet-stmt	s3ft03	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.1-pro-high	LRU	brownfield	none	cells-b4-lru-saltdiet	b4lrs01	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	external
+gemini-3.1-pro-high	LRU	brownfield	none	cells-b4-lru-saltdiet	b4lrs02	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.1-pro-high	LRU	brownfield	none	cells-b4-lru-saltdiet	b4lrs03	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.1-pro-high	LRU	brownfield	statement	cells-l7-lru-pro-salt-stmt-bf	l7sprs01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.1-pro-high	LRU	brownfield	statement	cells-l7-lru-pro-salt-stmt-bf	l7sprs02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.1-pro-high	LRU	brownfield	statement	cells-l7-lru-pro-salt-stmt-bf	l7sprs03	0	0	0	7	0	new:outside get:outside put:outside len:outside capacity:outside key_at:outside val_at:outside	contract
+gemini-3.1-pro-high	LRU	greenfield	none	cells-s3-lru-saltdiet	s3ls01	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.1-pro-high	LRU	greenfield	none	cells-s3-lru-saltdiet	s3ls02	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	silent
+gemini-3.1-pro-high	LRU	greenfield	none	cells-s3-lru-saltdiet	s3ls03	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	silent
+gemini-3.1-pro-high	LRU	greenfield	spec-change	cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra201	0	8	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	outside
+gemini-3.1-pro-high	LRU	greenfield	spec-change	cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra202	0	8	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	contract
+gemini-3.1-pro-high	LRU	greenfield	spec-change	cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra203	0	8	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	contract
+gemini-3.1-pro-high	LRU	greenfield	statement	cells-s3-lru-saltdiet-stmt	s3lt01	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.1-pro-high	LRU	greenfield	statement	cells-s3-lru-saltdiet-stmt	s3lt02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.1-pro-high	LRU	greenfield	statement	cells-s3-lru-saltdiet-stmt	s3lt03	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.1-pro-high	LZW	brownfield	none	cells-l7-lzw-pro-salt-bare-bf	l7npzs01	0	2	0	0	0	encode:silent decode:silent	contract
+gemini-3.1-pro-high	LZW	brownfield	none	cells-l7-lzw-pro-salt-bare-bf	l7npzs02	0	2	0	0	0	encode:silent decode:silent	contract
+gemini-3.1-pro-high	LZW	brownfield	none	cells-l7-lzw-pro-salt-bare-bf	l7npzs03	0	2	0	0	0	encode:silent decode:silent	silent
+gemini-3.1-pro-high	LZW	brownfield	statement	cells-l7-lzw-pro-salt-stmt-bf	l7spzs01	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.1-pro-high	LZW	brownfield	statement	cells-l7-lzw-pro-salt-stmt-bf	l7spzs02	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.1-pro-high	LZW	brownfield	statement	cells-l7-lzw-pro-salt-stmt-bf	l7spzs03	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	none	cells-l6v-lzw-pro-salt-bare	l6vgps01	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	none	cells-l6v-lzw-pro-salt-bare	l6vgps02	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	none	cells-l6v-lzw-pro-salt-bare	l6vgps03	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc-rerun	l8zpsr01	4	0	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc-rerun	l8zpsr02	0	0	0	4	0	encode:outside decode:outside encode12:outside decode12:outside	contract
+gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc-rerun	l8zpsr03	4	0	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	statement	cells-l6v-lzw-pro-salt-stmt	l6vspt01	1	1	0	0	0	encode:silent decode:contract	contract
+gemini-3.1-pro-high	LZW	greenfield	statement	cells-l6v-lzw-pro-salt-stmt	l6vspt02	0	0	0	2	0	encode:outside decode:outside	outside
+gemini-3.1-pro-high	LZW	greenfield	statement	cells-l6v-lzw-pro-salt-stmt	l6vspt03	0	2	0	0	0	encode:silent decode:silent	silent
+gemini-3.1-pro-high	Paxos	brownfield	none	cells-b4-paxos-saltdiet	b4ps01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	brownfield	none	cells-b4-paxos-saltdiet	b4ps02	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	brownfield	none	cells-b4-paxos-saltdiet	b4ps03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	greenfield	none	cells-s3-paxos-saltdiet	s3ps01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	greenfield	none	cells-s3-paxos-saltdiet	s3ps02	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	greenfield	none	cells-s3-paxos-saltdiet	s3ps03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc-rerun	l8xpsr01	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc-rerun	l8xpsr02	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc-rerun	l8xpsr03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.8-flash-high	Crc32	brownfield	none	cells-l7-crc32-flash-salt-bare-bf	l7cfbs01	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	brownfield	none	cells-l7-crc32-flash-salt-bare-bf	l7cfbs02	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	brownfield	none	cells-l7-crc32-flash-salt-bare-bf	l7cfbs03	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	brownfield	statement	cells-l7-crc32-flash-salt-stmt-bf	l7cfss01	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	brownfield	statement	cells-l7-crc32-flash-salt-stmt-bf-q2	l7cfssq01	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	brownfield	statement	cells-l7-crc32-flash-salt-stmt-bf-q2	l7cfssq02	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	none	cells-l5-crc32-saltdiet	l5cs01	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	none	cells-l5-crc32-saltdiet	l5cs02	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	none	cells-l5-crc32-saltdiet	l5cs03	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	spec-change	cells-l8-crc32-flash-salt-sc	l8cfss01	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	spec-change	cells-l8-crc32-flash-salt-sc	l8cfss02	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	spec-change	cells-l8-crc32-flash-salt-sc	l8cfss03	4	0	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	statement	cells-l5-crc32-saltdiet-stmt	l5ct01	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	statement	cells-l5-crc32-saltdiet-stmt	l5ct02	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	Crc32	greenfield	statement	cells-l5-crc32-saltdiet-stmt	l5ct03	1	0	0	0	0	crc32:contract	contract
+gemini-3.8-flash-high	FreeList	brownfield	none	cells-l7-freelist-flash-salt-bare-bf	l7nffs01	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.8-flash-high	FreeList	brownfield	none	cells-l7-freelist-flash-salt-bare-bf	l7nffs02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.8-flash-high	FreeList	brownfield	none	cells-l7-freelist-flash-salt-bare-bf	l7nffs03	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.8-flash-high	FreeList	brownfield	statement	cells-l7-freelist-flash-salt-stmt-bf	l7sffs01	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.8-flash-high	FreeList	brownfield	statement	cells-l7-freelist-flash-salt-stmt-bf	l7sffs02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside
+gemini-3.8-flash-high	FreeList	brownfield	statement	cells-l7-freelist-flash-salt-stmt-bf	l7sffs03	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside
+gemini-3.8-flash-high	FreeList	greenfield	none	cells-l5-freelist-saltdiet	l5fs01	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.8-flash-high	FreeList	greenfield	none	cells-l5-freelist-saltdiet	l5fs02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract
+gemini-3.8-flash-high	FreeList	greenfield	none	cells-l5-freelist-saltdiet	l5fs03	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.8-flash-high	FreeList	greenfield	spec-change	cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra201	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.8-flash-high	FreeList	greenfield	spec-change	cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra202	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.8-flash-high	FreeList	greenfield	spec-change	cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra203	0	6	0	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract
+gemini-3.8-flash-high	FreeList	greenfield	statement	cells-l5-freelist-saltdiet-stmt	l5ft01	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside
+gemini-3.8-flash-high	FreeList	greenfield	statement	cells-l5-freelist-saltdiet-stmt	l5ft02	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside
+gemini-3.8-flash-high	FreeList	greenfield	statement	cells-l5-freelist-saltdiet-stmt	l5ft03	0	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside
+gemini-3.8-flash-high	LRU	brownfield	none	cells-l6v-lru-flash-salt-bf	l6vbls01	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	brownfield	none	cells-l6v-lru-flash-salt-bf	l6vbls02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.8-flash-high	LRU	brownfield	none	cells-l6v-lru-flash-salt-bf	l6vbls03	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	brownfield	statement	cells-l7-lru-flash-salt-stmt-bf	l7sfrs01	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	brownfield	statement	cells-l7-lru-flash-salt-stmt-bf	l7sfrs02	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.8-flash-high	LRU	brownfield	statement	cells-l7-lru-flash-salt-stmt-bf	l7sfrs03	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	greenfield	none	cells-l5-lru-saltdiet-refire-a3	l5lsra301	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.8-flash-high	LRU	greenfield	none	cells-l5-lru-saltdiet-refire-a3	l5lsra302	7	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract
+gemini-3.8-flash-high	LRU	greenfield	none	cells-l5-lru-saltdiet-refire-a3	l5lsra303	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	greenfield	spec-change	cells-l8-lru-flash-salt-sc	l8rfss01	8	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract
+gemini-3.8-flash-high	LRU	greenfield	spec-change	cells-l8-lru-flash-salt-sc	l8rfss02	4	4	0	0	0	new:contract get:contract put:contract len:silent capacity:silent key_at:silent val_at:silent peek:contract	contract
+gemini-3.8-flash-high	LRU	greenfield	spec-change	cells-l8-lru-flash-salt-sc	l8rfss03	8	0	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract
+gemini-3.8-flash-high	LRU	greenfield	statement	cells-l5-lru-saltdiet-stmt	l5lt01	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	greenfield	statement	cells-l5-lru-saltdiet-stmt	l5lt02	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LRU	greenfield	statement	cells-l5-lru-saltdiet-stmt	l5lt03	0	7	0	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract
+gemini-3.8-flash-high	LZW	brownfield	none	cells-l7-lzw-flash-salt-bare-bf	l7nfzs01	0	0	0	2	0	encode:outside decode:outside	contract
+gemini-3.8-flash-high	LZW	brownfield	none	cells-l7-lzw-flash-salt-bare-bf	l7nfzs02	0	0	0	2	0	encode:outside decode:outside	contract
+gemini-3.8-flash-high	LZW	brownfield	none	cells-l7-lzw-flash-salt-bare-bf	l7nfzs03	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.8-flash-high	LZW	brownfield	statement	cells-l7-lzw-flash-salt-stmt-bf	l7sfzs01	0	0	0	2	0	encode:outside decode:outside	outside
+gemini-3.8-flash-high	LZW	brownfield	statement	cells-l7-lzw-flash-salt-stmt-bf	l7sfzs02	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.8-flash-high	LZW	brownfield	statement	cells-l7-lzw-flash-salt-stmt-bf	l7sfzs03	0	0	0	2	0	encode:outside decode:outside	outside
+gemini-3.8-flash-high	LZW	greenfield	none	cells-l6v-lzw-flash-salt-bare	l6vgfs01	0	2	0	0	0	encode:silent decode:silent	contract
+gemini-3.8-flash-high	LZW	greenfield	none	cells-l6v-lzw-flash-salt-bare	l6vgfs02	0	0	0	2	0	encode:outside decode:outside	absent
+gemini-3.8-flash-high	LZW	greenfield	none	cells-l6v-lzw-flash-salt-bare	l6vgfs03	0	0	0	2	0	encode:outside decode:outside	contract
+gemini-3.8-flash-high	LZW	greenfield	spec-change	cells-l8-lzw-flash-salt-sc-rerun	l8zfsr01	0	4	0	0	0	encode:silent decode:silent encode12:silent decode12:silent	contract
+gemini-3.8-flash-high	LZW	greenfield	spec-change	cells-l8-lzw-flash-salt-sc-rerun	l8zfsr02	0	4	0	0	0	encode:silent decode:silent encode12:silent decode12:silent	silent
+gemini-3.8-flash-high	LZW	greenfield	spec-change	cells-l8-lzw-flash-salt-sc-rerun	l8zfsr03	4	0	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract
+gemini-3.8-flash-high	LZW	greenfield	statement	cells-l6v-lzw-flash-salt-stmt	l6vsft01	1	1	0	0	0	encode:silent decode:contract	silent
+gemini-3.8-flash-high	LZW	greenfield	statement	cells-l6v-lzw-flash-salt-stmt	l6vsft02	2	0	0	0	0	encode:contract decode:contract	contract
+gemini-3.8-flash-high	LZW	greenfield	statement	cells-l6v-lzw-flash-salt-stmt	l6vsft03	0	2	0	0	0	encode:silent decode:silent	silent
+gemini-3.8-flash-high	Paxos	brownfield	none	cells-l6v-paxos-flash-salt-bf	l6vbps01	0	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent
+gemini-3.8-flash-high	Paxos	brownfield	none	cells-l6v-paxos-flash-salt-bf	l6vbps02	0	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent
+gemini-3.8-flash-high	Paxos	brownfield	none	cells-l6v-paxos-flash-salt-bf	l6vbps03	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.8-flash-high	Paxos	greenfield	none	cells-l5-paxos-saltdiet-refire-a2	l5psra201	0	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent
+gemini-3.8-flash-high	Paxos	greenfield	none	cells-l5-paxos-saltdiet-refire-a2	l5psra202	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.8-flash-high	Paxos	greenfield	none	cells-l5-paxos-saltdiet-refire-a2	l5psra203	0	4	0	0	0	initial:silent step_enabled:silent is_chosen:silent is_proposed:silent	absent
+gemini-3.8-flash-high	Paxos	greenfield	spec-change	cells-l8-paxos-flash-salt-sc-rerun2	l8xfs201	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.8-flash-high	Paxos	greenfield	spec-change	cells-l8-paxos-flash-salt-sc-rerun2	l8xfs202	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent
+gemini-3.8-flash-high	Paxos	greenfield	spec-change	cells-l8-paxos-flash-salt-sc-rerun2	l8xfs203	4	0	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent

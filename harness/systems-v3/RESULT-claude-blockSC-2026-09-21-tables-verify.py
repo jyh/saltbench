@@ -4,6 +4,7 @@ usage, from any folder: python3 RESULT-claude-blockSC-2026-09-21-tables-verify.p
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main, table
+import reason_notes
 N = 'RESULT-claude-blockSC-2026-09-21'; T = os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/blockSC-cells.tsv')
 R, med, ARMS = table(T), statistics.median, ('plain', 'salt-diet')
 OUT = re.findall(r'^# EXCLUDED\t(\w+)\t.*?phase 1 ended (\S+) at ([\d.]+) of the uniform C1_USD cap ([\d.]+); its own withheld suite was (\w+ \d+/\d+)', open(T, encoding='utf-8').read(), re.M)
@@ -17,6 +18,11 @@ state = lambda ph: ' · '.join('%s %d' % kv for kv in collections.Counter(r[ph +
 def check(path):
     D, n = Doc(path), len(R)
     suites = lambda a, b: '%s p1 PASS %d of %d %s p2 PASS %d of %d' % (a, ok(R, 'p1'), n, b, ok(R, 'p2'), n)
+    empty = {(r['problem'], a) for r in R for a in ARMS} - set(KIND.values()) | {kind(x[0]) for x in OUT} - set(KIND.values()); assert {a for _, a in empty} == {'salt-diet'} and len(OUT) == 6; word = {2: 'two', 6: 'SIX'}
+    D.heading('block SC · `%s` × %s × spec-change × n=%d PAIRS (+%d declared REACH losses)' % (one('model_served'), one('field'), n, len(OUT))); D.heading('%s whole conditions produced no phase-2 data at all, and both are salt-diet' % word[len(empty)])
+    # line 3 counts the columns of the table's first version; it stays, and ERRATUM 2 has the right number
+    D.heading('blockSC-cells.tsv` (%d rows, 29 columns, + %s declared exclusions in its header)' % (n, word[len(OUT)])); D.derived('ERRATUM 2', ['blockSC-cells.tsv %d rows, %d columns, + %s declared exclusions in its header' % (n, len(R[0]), word[len(OUT)])])
+    D.heading('the table has %d columns, and line 3 says 29.' % len(R[0])); D.heading('THE %s LOSSES ARE DECLARED PER CELL' % word[len(OUT)]); D.heading('CORRECTNESS OVER THE %d PAIRS THAT EXIST' % n)
     D.derived('§1 ·', ["rows in the table n=%d each row is ONE cell's TWO phases, metered and scored APART" % n, 'model %s, derived per cell from its own served-*.out, %d of %d' % (one('model_served'), n, n),
         'phase 1 run state %s phase 2 run state %s' % (state('p1'), state('p2')), suites('p1 suite', 'p2 suite'), 'w1_fenced `%s` for all %d — GREENFIELD HAS NO SEED, so there is no W1 witness to fence' % (one('p1_w1_fenced'), n)])
     reach = lambda a, p: '%d/%d' % (len(rows(a, p)), ran(a, p)); gone = lambda p: ' ⛔ a whole condition with NO phase-2 data' * any(not rows(a, p) for a in ARMS)
@@ -38,7 +44,8 @@ def check(path):
     D.derived('ERRATUM 1', ['phase-2 regressions 0 on %d of %d rows; `%s` on %s (both FreeList PLAIN); no reading on %s (both LZW SALT-DIET)' % (n - len(back) - len(blind), n, back[0]['p2_regressions'], name(back), name(blind))])
     money = lambda a, ph: '{:,} T ${:.2f} median ${:.2f}'.format(sum(int(r[ph + '_T']) for r in rows(a)), sum(f(r, ph + '_COST') for r in rows(a)), med(f(r, ph + '_COST') for r in rows(a)))
     D.derived('§6 ·', ['%s n=%d %s %s' % (a, len(rows(a)), money(a, 'p1'), money(a, 'p2')) for a in ARMS], 'phase 1 phase 2')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'caa1025ed55a')
+main(check, os.path.join(H, N + '.md'), 'c5222e50c587', '6d50cbda38c7')

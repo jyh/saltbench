@@ -1598,3 +1598,7 @@ Any freelist or lzw Flash condition that a 503 discards is re-fired the same way
 
 ### §A11.5 · THE FIRE
 rr2 fires on the lead's line after this addendum is on `main`, and the line names the `main` sha that carries it.
+
+## NOTE (2026-12-23, bench) on §M4: the walls quoted for Pro greenfield are another experiment's — appended; nothing registered moves
+§M4 quotes 3,635–13,700 s against 738–798 s from `RESULT-p1-greenfield-2026-09-13.md`. Those are LZW cells of 2026-09-11, which that wave did not have; the result has an erratum of today.
+The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one, so what §M4 concludes from them holds.

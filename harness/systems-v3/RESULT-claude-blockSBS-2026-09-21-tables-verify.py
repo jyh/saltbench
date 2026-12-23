@@ -3,7 +3,7 @@ evidence/claude-lane-blocks-2026-09-21/blockSBS-cells.tsv and blockSBS-retention
 usage, from any folder: python3 RESULT-claude-blockSBS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, block_title, conditions, keyed, main, table
 N, E = 'RESULT-claude-blockSBS-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockSBS-cells.tsv'), keyed(table(E + 'blockSBS-retention-decomp.tsv'), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
@@ -19,6 +19,7 @@ total = lambda a, x, p=None: sum(col(arm(a, p), x))
 
 def check(path):
     D, n = Doc(path), len(R); m = {r['model_served'] for r in R}; assert len(m) == 1; m = m.pop(); cap = {r['cap'] for r in R}; assert len(cap) == 1
+    block_title(D, 'SBS', R); D.heading('**%d conditions.' % conditions(R))
     D.derived('§1 ·', ['run_state %s suite %s (of %d)' % (tally(R, 'run_state', ('ENDED: LANDED', 'ENDED: CAP-COST')), tally(R, 'suite', ('PASS', 'FAIL', 'BUILD-FAIL')), n), 'model %s, %d of %d, derived per cell from its own served-*.out' % (m, n, n),
         "w1_fenced COVERED %d of %d — every cell's W1 seed witness is fenced" % (sum(r['w1_fenced'] == 'COVERED' for r in R), n)])
     assert apart('retained') and apart('growth') and not apart('surv')
@@ -38,4 +39,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27')
+main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', 'cf9bb72742b7')

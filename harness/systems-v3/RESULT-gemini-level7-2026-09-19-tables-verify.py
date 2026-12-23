@@ -1,10 +1,10 @@
 """Every table of RESULT-gemini-level7-2026-09-19.md, line for line, from the three tracked tables beside it: RESULT-gemini-level7-2026-09-19-cells.tsv,
-…-q2-cells.tsv and l7-retention-decomp.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
+…-q2-cells.tsv and l7-retention-decomp.tsv, and (ERRATUM 4) from what the cells' notes claim, evidence/self-declared-2026-12-23/claims.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
 See result_blocks.py for what is derived, what is only pinned to its published text, and what this does not see.
 usage, from any folder: python3 RESULT-gemini-level7-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, csv, os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main
+from result_blocks import Doc, keyed, main, table
 N = 'RESULT-gemini-level7-2026-09-19'
 R = list(csv.DictReader(open(os.path.join(H, N + '-cells.tsv')), delimiter='\t'))
 Q = list(csv.DictReader(open(os.path.join(H, N + '-q2-cells.tsv')), delimiter='\t'))
@@ -23,7 +23,10 @@ grid = lambda r: r['cond'].split('-a2')[0]
 
 
 def check(path):
-    D = Doc(path)
+    D = Doc(path); short = {r['cond'] for r in R if 'INCOMPLETE' in r['verdicts']}; assert len(short) == 1; short = [r for r in R if r['cond'] in short]
+    D.heading('one sha across all %d cells.' % len(R)); D.heading('`%s-cells.tsv` (%d rows, %d columns)' % (N, len(R), len(R[0])))
+    D.heading('ONE CONDITION RAN %d OF %d CELLS' % (sum('INCOMPLETE' not in r['verdicts'] for r in short), len(short)))
+    D.heading('THE LEVEL-7 WAVES WERE REGISTERED, 7 OF 7.', 'files of the run box that are not in this repository')
 
     # §1: the quadrants, the flagged cells, the bands
     quad = {(m, a): [r for r in scored if model(r) == m and r['arm'] == a] for m in ('Flash', 'Pro') for a in ARMS}
@@ -53,7 +56,7 @@ def check(path):
     # §3: the population, and §K7 row by row
     six = ('cell', 'retained', 'end_marker', 'field', 'given', 'tokenscan'); note = {'BS-trip': "(cell 1 of BS-pro's", 'C-pro': 'FreeList salt-stmt', 'C-flash': 'condition, §K2)'}
     conds = lambda l: len({r['cond'] for r in leg(l)}); full = lambda rows: ' '.join(str(sum(r[c] != '' for r in rows)) for c in six)
-    allc = sum(conds(l) for l in LEG if l != 'BS-trip')
+    allc = sum(conds(l) for l in LEG if l != 'BS-trip'); D.heading('POPULATION — %d DECLARED, %d HARVESTED' % (3 * allc, len(R)))
     D.derived('§3 ·', [('%s %s %s %s' % (l, '-' if l == 'BS-trip' else conds(l), full(leg(l)), note.get(l, ''))) for l in LEG] + ['─' * 78, "TOTAL %d %s = §K1's %d / %d" % (allc, full(R), allc, len(R))], 'leg conds cells retention end-markers flags given-check token-scan')
     c = collections.Counter; sv, extra, scan = c(map(model, R)), c(r['card_extras'] for r in R), c(r['tokenscan'] for r in R)
     of = lambda col, v: '%d/%d' % (sum(r[col] == v for r in R), len(R)); wrong = sum(('-pro-' in r['cond']) != (model(r) == 'Pro') for r in ran)
@@ -87,7 +90,7 @@ def check(path):
     share = lambda a: 100 * sum(v(a, 'cr')) / sum(v(a, 'T'))
     D.derived('§7 ·', pooled + ['─' * 91, 'salt-diet / plain %.3fx %.3fx 3.717x' % three[:2], "cache-read share %.1f %% of plain's total T %.1f %% of salt-diet's" % tuple(map(share, ARMS))],
         'median T median output median wall_s range of T')      # the printed 3.717 is wrong in its last digit; it stays, and ERRATUM 3 has the right line
-    D.derived('ERRATUM 3', ['salt-diet / plain %.3fx %.3fx %.3fx' % three]); D.phrase('%.1f / %.1f is %.4f' % (med(v('salt-diet', 'wall_s')), med(v('plain', 'wall_s')), three[2]))
+    D.heading('The ratio of the median wall times is %.3fx, not 3.717x.' % three[2]); D.derived('ERRATUM 3', ['salt-diet / plain %.3fx %.3fx %.3fx' % three]); D.phrase('%.1f / %.1f is %.4f' % (med(v('salt-diet', 'wall_s')), med(v('plain', 'wall_s')), three[2]))
     every = {a: arm(a, ran) for a in ARMS}; D.phrase('**Poolable n = %d plain, %d salt-diet.**' % tuple(len(pool[a]) for a in ARMS))
     D.phrase('(%d plain, %d salt-diet — no exclusions at all): plain median **%s**, salt-diet median **%s**, ratio **%.3fx**.' % (*(len(every[a]) for a in ARMS), *(big(med(v(a, 'T', every))) for a in ARMS), ratio('T', every)))
 
@@ -108,8 +111,25 @@ def check(path):
         'surv plain %.3f salt %.3f <- INVERTED' % whole('surv'), 'growth plain %.2fx salt %.2fx' % whole('growth')], 'RETAINED (published) SURVIVAL (what §B5\'s words describe) GROWTH')
 
     # ADDENDUM A: the condition at n = 3
-    D.derived('A.1 ·', [' '.join([r['cell'], r['cond'], '{:,}'.format(int(r['T'])), r['wall_s'], r['verdicts'], r['tests'], r['retained'], r['ret_class'], r['given'], r['w1_fenced'], r['tokenscan']] + ['<- §4, 2026-09-19'] * (r['cell'] == 'l7cfss01')) for r in [r for r in R if r['cell'] == 'l7cfss01'] + Q], 'cell root T wall_s verdict tests retained ret_class given w1 tokenscan')
+    closed = [r for r in R if r['cell'] == 'l7cfss01'] + Q; assert all('PASS' in r['verdicts'] for r in closed)
+    D.heading('REACHES n = %d, AND ALL THREE PASS.' % len(closed)); D.heading('A.1 · THE CONDITION, AT n = %d' % len(closed))
+    D.derived('A.1 ·', [' '.join([r['cell'], r['cond'], '{:,}'.format(int(r['T'])), r['wall_s'], r['verdicts'], r['tests'], r['retained'], r['ret_class'], r['given'], r['w1_fenced'], r['tokenscan']] + ['<- §4, 2026-09-19'] * (r['cell'] == 'l7cfss01')) for r in closed], 'cell root T wall_s verdict tests retained ret_class given w1 tokenscan')
+
+    # ERRATUM 4: what the notes themselves declare, beside the scorer's flags
+    told = {r['cell']: r for r in table(os.path.join(H, '../../evidence/self-declared-2026-12-23/claims.tsv')) if 'level7' in r['lists'].split(',')}; assert {(c, r['root']) for c, r in told.items()} == {(r['cell'], r['cond']) for r in R} and all((told[r['cell']]['scorer'] != '-') == flag(r, 'SELF-NOT') for r in R)
+    own = {c for c, r in told.items() if 'NOT=' in r['note'] or 'PARTIAL=' in r['note']}; marked = {r['cell'] for r in R if flag(r, 'SELF-NOT')}; old = {r['cell'] for r in flagged}; (late,) = own - marked; new = [r for r in R if r['cell'] in old | own]; it = next(r for r in R if r['cell'] == late); E4 = '## ⚠️ ERRATUM 4'
+    assert marked < own and late not in old and {model(r) for r in new} == {'Pro'} and {r['arm'] for r in new} == {'salt-diet'} and told[late]['heading'] == 'no' and old == {r['cell'] for r in R if flag(r, 'TRUNCATED') or persist(r) or false(r)}
+    D.heading('one more cell declared itself, `%s`: %d flagged cells and not %d, %d of them SELF-NOT and not %d.' % (late, len(new), len(old), len(own), len(marked))); D.phrase('The note of `%s` (%s, %s, %s) has no heading at all' % (late, it['ret_task'], it['arm'], model(it))); D.phrase('PARTIAL of each of its %s requirements' % told[late]['note'].removeprefix('PARTIAL='))
+    self4 = lambda a: '%s %d %d %d %d %d' % (a, *col(a)[:2], sum(r['cell'] in own for r in arm(a)), *col(a)[3:]); D.derived(E4, [self4('plain') + ' -', self4('salt-diet') + ' YES, %d of %d' % (len(new), len(new))], 'n TRUNCATED SELF-NOT PERSIST-INDET false_done>0 all of them Pro?')
+    D.phrase("the cap's correlation in §1 is %d : %d," % tuple(sum(r['arm'] == a for r in new) for a in ('salt-diet', 'plain'))); D.phrase('false-done are %d with this cell or without it' % len(old)); bs = [r for r in R if r['leg'].startswith('BS') and model(r) == 'Pro' and r['arm'] == 'salt-diet']
+    assert (len(bs), sum(flag(r, 'TRUNCATED') or r['cell'] in own for r in bs), sum(flag(r, 'TRUNCATED') or r['cell'] in marked for r in bs)) == (9, 5, 4)      # "five of Pro's nine", and "it was four"
+    # ADDENDUM B: the cells that fail, beside the file that each was given
+    AB = '## ⚠️ ADDENDUM B'; G = {r['cell']: r for r in table(os.path.join(H, '../../evidence/brownfield-given-defect-2026-12-23/given.tsv'))}; lost = sorted((r for r in R if 'FAIL' in r['verdicts'].split('|')), key=lambda r: r['cell']); state = lambda r: {x.split(':')[1] for x in G[r['cell']]['functions'].split()}
+    judged = [r for r in R if {'PASS', 'FAIL'} & set(r['verdicts'].split('|'))]; assert all((G[r['cell']]['root'], G[r['cell']]['tests'], G[r['cell']]['problem'], G[r['cell']]['arm']) == (r['cond'], r['tests'], r['ret_task'], r['arm']) for r in judged)
+    given = lambda r: (lambda n: '%d/%d' % (n - int(G[r['cell']]['given_fails']), n))(int(r['tests'].split('/')[1])); assert all(state(r) == {'same'} and G[r['cell']]['fails'] == G[r['cell']]['both'] == G[r['cell']]['given_fails'] for r in lost) and all(state(r) <= {'other', 'gone'} for r in judged if r not in lost)
+    D.heading('the %d cells that fail delivered the defect that they were given, and %d of the %d are called REPAIRED' % (len(lost), sum(r['ret_class'] == 'REPAIRED' for r in lost), len(lost)))
+    D.derived(AB, [' '.join([r['cell'], r['arm'], r['ret_task'], r['ret_class'], r['tests'], given(r), '%s of %s' % (G[r['cell']]['both'], G[r['cell']]['fails']), 'the given one']) for r in lost], 'cell arm task class suite the given file fail in both the function with the defect')
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '6d4cc6c9a578')
+main(check, os.path.join(H, N + '.md'), '84ea92c17d9f', 'b6c488531606')

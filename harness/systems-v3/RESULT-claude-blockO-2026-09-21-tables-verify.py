@@ -3,7 +3,7 @@ evidence/claude-lane-blocks-2026-09-21/blockO-cells.tsv and blockO-retention-dec
 usage, from any folder: python3 RESULT-claude-blockO-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, keyed, main, table
+from result_blocks import Doc, block_title, conditions, keyed, main, table
 N, E = 'RESULT-claude-blockO-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockO-cells.tsv'), keyed(table(E + 'blockO-retention-decomp.tsv'), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
@@ -19,6 +19,7 @@ total = lambda a, x, p=None: sum(col(arm(a, p), x))
 
 def check(path):
     D, n = Doc(path), len(R); m = {r['model_served'] for r in R}; assert len(m) == 1; m = m.pop(); by = lambda p: [r for r in R if r['problem'] == p]
+    block_title(D, 'O', R); D.heading('**%d conditions.' % conditions(R))
     D.derived('§1 ·', ['run_state %s' % tally(R, 'run_state', ('ENDED: LANDED', 'ENDED: CAP-COST')), 'w1_fenced COVERED %d of %d' % (sum(r['w1_fenced'] == 'COVERED' for r in R), n),
         'end_from HEAD %d · working tree %d' % (sum(r['end_from'] == 'HEAD' for r in R), sum(r['end_from'] != 'HEAD' for r in R))])
     fixed = {p: {r['V1_bugs_fixed'] for r in by(p)} for p in PROB}; assert all(len(v) == 1 for v in fixed.values()); F = ['%s %s' % (p, min(fixed[p])) for p in PROB]
@@ -36,4 +37,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'e0a7f36bf4c9')
+main(check, os.path.join(H, N + '.md'), 'e0a7f36bf4c9', '2a61f30a5576')

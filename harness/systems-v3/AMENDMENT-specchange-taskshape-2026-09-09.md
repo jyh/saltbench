@@ -1088,3 +1088,16 @@ verdicts.** The word entered the filename when nothing in the file had been veri
 ⇒ **A file whose name claims a verdict will be cited as one.** Any future result file naming a column
 or a file `verdict` carries a score from the withheld suite, or it is renamed. The word is reserved
 for the party that can issue one.
+
+---
+
+# ADDENDUM 11 — §11's LINE ON LZW/B IS OF AN OLDER SUITE: ONE MUTANT STANDS AT A SINGLE TEST, NOT TWO
+## Appended 2026-12-23 PST. ⛔ **NOTHING ABOVE IS EDITED. No verdict and no figure of the pilot moves.**
+
+§11 copies the line of LZW/B from `RESULT-hidden-test-strength-v3.md` and says: *"The rung this pilot scores kills two of its own mutants by exactly one test."* That table is of the packet `1d77e6d`. The suite that scored
+this pilot's cells (ADDENDUM 10 §K3) is 72 minutes younger, and on it:
+```
+  LZW/B    score 1.000    MIN MARGIN 1    decoder_ignores_clear        (clears_too_early fails 2 of 15 tests now)
+```
+⇒ **One mutant, not two.** The least margin is 1 as before, so what §11 draws from it stands: a submission that differs where that one test does not look is reported GREEN. Set-wide it is still seven mutants in four cells, with another seventh.
+The readings, and how they were made: ADDENDUM 1 of that result, 2026-12-23.

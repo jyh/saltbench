@@ -1,20 +1,22 @@
 #!/usr/bin/env python3
 """generated-tables-verify.py RESULT.md | --recuts | --selftest: the results that a program printed (dollars and walls, correctness, the two of tokens,
 and the Gemini 4 set). The program of record runs again on the inputs of record, and its WHOLE output, prose and tables, has to stand in the published
-file line for line; only the commit in the second line, the head on the day of printing, may differ. An input that is changed later is red here when it
+file line for line; only the commit behind the words `at repo head`, the head on the day of printing, may differ. An input that is changed later is red here when it
 moves a line of the output.
 
 What was appended later is no part of that output. A code block there has to be, but for blank lines at its ends, the one tracked file that this RESULT has for that
 addendum, and the line above it has to name that file; that those files come out of their own programs is what --recuts asks:
-evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py. Any other line of a table or a code
-block is an error, above the output or after it, and the lines above the output are pinned as published. See result_blocks.py for the count of figures.
+evidence/o37-agy-web-served-2026-11-20/recut/recut.py --check and evidence/o37-agy-other-record-recut-2026-11-25/check_recut.py; the third of the cost tables, evidence/agy-held-turns-2026-12-23/recut.py --check, has
+a row of its own in the list of checkers. Any other line of a table or a code
+block is an error, above the output or after it, and the lines above the output are pinned as published. WHOLE pins each file byte for byte, as `prose` does in result_blocks.py: an addendum
+changes it, and the RED line shows the new pin. See result_blocks.py for the count of figures.
 
-WHAT IT DOES NOT SEE: the prose of the addenda (the number of its figures is printed), their headings (not counted), and an error in the program or in its inputs: the same program
+WHAT IT DOES NOT SEE: whether the prose of the addenda was right on the day it was pinned (the number of its figures is printed), what result_blocks.py says that it does not see in a heading, and an error in the program or in its inputs: the same program
 printed the file. rc 0 the file is the output, 1 not, 2 usage."""
 import contextlib, functools, io, os, re, subprocess, sys, tempfile
 
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, EXTRA, FIG, DATE, figs, pin_of
+from result_blocks import Doc, EXTRA, FIG, DATE, ODD, figs, pin_of, unnamed
 EV = os.path.join(H, '..', '..', 'evidence')
 M2, M3 = 'CELLMAP-descriptive-tables-v2-2026-09-27.tsv', 'CELLMAP-correctness-tables-v3-2026-10-01.tsv'
 PROGRAM = {'RESULT-descriptive-tables-v2-2026-09-27.md': ['tables_v2.py', '--map', M2],
@@ -24,11 +26,16 @@ PROGRAM = {'RESULT-descriptive-tables-v2-2026-09-27.md': ['tables_v2.py', '--map
            'RESULT-ZF-gemini4-argon-2026-10-25.md': ['zf_result.py', '--print']}
 RECUT = [os.path.join(EV, 'o37-agy-web-served-2026-11-20', 'recut'), os.path.join(EV, 'o37-agy-other-record-recut-2026-11-25')]
 V2, O57, COST, RIGHT, ZF = PROGRAM
+HELD = os.path.join(EV, 'agy-held-turns-2026-12-23')      # its recut.py --check has a row of its own in the list of checkers
 # the files of the code blocks after the output, in the order of the addenda, as the line above each block names them; the Gemini 4 set has the first only
 BLOCKS = {name: [(RECUT[0], 'recut/%s-moved.txt' % s), (RECUT[1], '%s-moved-vs-ruled.txt' % s)][:1 if name == ZF else 2]
           for name, s in ((V2, 'descriptive-v2'), (O57, 'descriptive-v2-O57'), (COST, 'cost-v3'), (RIGHT, 'correctness-v3'), (ZF, 'ZF'))}
+BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt'))
 ABOVE = {O57: '804483437fd3', ZF: '1b1e484eb26b'}      # what stands above the output, by its sha256, 12 characters: in the others nothing does
-AT_HEAD = re.compile(r'(?<=at repo head `)\w{12}(?=`)')
+WHOLE = {V2: '04e5788cb559', O57: '2f2fa6e2cfde', COST: 'd53312b19f4f', RIGHT: '9acb336b849e', ZF: '603210041c68'}      # each published file, byte for byte
+O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
+AT_HEAD = re.compile(r'(?<=at repo head `)[0-9a-f]{12}(?=`)')
+rows = lambda p: [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if not l.startswith('#')]
 anyhead = lambda s: AT_HEAD.sub('~', s)
 
 
@@ -42,6 +49,17 @@ def printed(name):
         if text.count('\n') < 50:
             sys.exit('%s printed %d lines, rc %d: %s' % (PROGRAM[name][0], text.count('\n'), r.returncode, r.stderr[-400:]))
         return tuple(anyhead(text).rstrip('\n').split('\n'))
+
+
+def headings(D, name, want):
+    """the heading lines that the program does not print and that have a figure"""
+    if name.startswith('RESULT-ZF'):
+        pop = next(m.group(1) for m in (re.match(r'POPULATION §G1: (\d+) conditions ', l) for l in want) if m); D.heading("on the pilot's %s conditions (desk ZF)" % pop)
+        mine = {r[1]: r[3] for r in rows(O37 + 'records.tsv') if r[0] == 'ZF'}; served = {m: sum(int(r[4]) for r in rows(O37 + 'census.tsv') if mine.get(os.path.basename(r[0])) == m) for m in set(mine.values())}
+        flash, argon = served['flash'], served['argon']; D.heading('(WEB-SERVED), %d RESULTS; ARGON %d. APPENDED;' % (flash, argon))
+    if 'O57' in name:
+        floor = [r for r in rows(os.path.join(EV, 'o57-agy-subagent-unmetered-2026-10-13', 'addT.tsv')) if r[2] == '1']; assert all(r[0].startswith('l8') for r in floor); D.heading('left no db (%d level-8 cells) is a FLOOR' % len(floor))
+        D.heading("arXiv:2609.11076 v4's TABLES T1–T4, on the Captain's word \"yes\" to one replacement (council 2026-10-14, ruling 4). Versions 1–3 printed", 'numbers of versions, of tables and of a ruling')
 
 
 def check(path, name):
@@ -75,6 +93,10 @@ def check(path, name):
     for x in D.lines:
         if held and start < x[0] <= end or x[0] in block:
             x[3] = 'derived'
+    for x in D.heads:
+        if held and start < x[0] <= end:
+            x[2:] = '~', 'derived', len(figs(unnamed(x[1])))
+    headings(D, name, want)
     if held:                                          # the prose of the output is compared as well: only the rest of it is still nobody's
         tables = {x[0] for x in D.lines}; D.prose -= sum(len(figs(l)) for n, l in enumerate(open(path, encoding='utf-8').read().split('\n')[start:end], start + 1) if n not in tables and not re.match(r'#{1,4} |```', l))
         print('%s: its %d lines are lines %d to %d of the file' % (PROGRAM[name][0], len(want), start + 1, end))
@@ -89,10 +111,11 @@ def recuts(programs=(('recut.py', '--check'), ('check_recut.py',))):
 
 
 def selftest():
-    """in each file, under each heading that has a figure in a table: the first figure changed, its line taken out, its line doubled; each block after the
+    """in each file, under each heading that has a figure in a table: the first figure changed, its line taken out, its line doubled; the same for each
+    heading that has a figure; each block after the
     output exchanged with each other file of its folder (its name and its text), and by its name alone, taken out with the line that names it, and doubled with it;
     a line above the output, and after it one more block or table of every form in EXTRA. All red, and --recuts is red when either of its two programs is"""
-    missed = n = 0
+    missed = n = titles = 0
     with tempfile.TemporaryDirectory() as d:
         copy = os.path.join(d, 'copy.md')
 
@@ -112,20 +135,39 @@ def selftest():
                     n += 1
                     if not red(name, text[:k - 1] + new + text[k:]):
                         missed += 1; print('NOT seen: %s line %d %s' % (name, k, what))
+            for k, line, _, how, _ in check(os.path.join(H, name), name).heads:
+                l = text[k - 1]; m = FIG.search(DATE.sub(lambda x: '~' * len(x.group()), unnamed(l)))
+                if not m:
+                    continue
+                titles += 1
+                for what, new in (('changed', [l[:m.start()] + str((int(l[m.start()]) + 1) % 10) + l[m.start() + 1:]]), ('taken out', []), ('doubled', [l, l])):
+                    n += 1
+                    if not red(name, text[:k - 1] + new + text[k:]):
+                        missed += 1; print('NOT seen: %s, the heading in line %d %s' % (name, k, what))
             whole = '\n'.join(text); swaps = [('a sentence above the output', 'plain won.\n' + whole), ('a heading above the output', '# plain won\n' + whole)]
-            swaps += [('one more: %s' % x, whole + '\n\n## one more\n\n' + '\n'.join(x)) for x in EXTRA]
+            swaps += [('one more: %s' % x, whole + '\n\n## one more\n\n' + '\n'.join(x)) for x in EXTRA + ODD]
             for where, its in BLOCKS[name]:
                 i = whole.index('`%s`, verbatim' % its); a = whole.index('```\n', i) + 4; z = whole.index('```', a) + 3
                 for f in sorted(x for x in os.listdir(where) if x.endswith('.txt') and x != os.path.basename(its)):
                     swaps.append(('its block %s is %s' % (its, f), whole[:i] + whole[i:a].replace(os.path.basename(its), f) + open(os.path.join(where, f), encoding='utf-8').read().strip('\n') + '\n' + whole[z - 3:]))
                 swaps += [('its block %s under another name' % its, whole[:i] + whole[i:a].replace('-moved', '-other') + whole[a:]), ('its block %s taken out' % its, whole[:i] + whole[z:]), ('its block %s doubled' % its, whole[:z] + '\n\n' + whole[i:z] + whole[z:])]
+            for what, new in (('a word more in its last line', whole.rstrip('\n') + ' not\n'), ('its last line as a quotation', '\n> '.join(whole.rstrip('\n').rsplit('\n', 1)) + '\n')):      # no figure moves: the pin alone sees it
+                with open(copy, 'w', encoding='utf-8') as f:
+                    f.write(new)
+                n += 1
+                with contextlib.redirect_stdout(io.StringIO()):
+                    seen_by_pin, published = check(copy, name).end(prose=WHOLE[name]), check(os.path.join(H, name), name).end(prose=WHOLE[name])
+                if not seen_by_pin or published:
+                    missed += 1; print('NOT seen: %s, %s' % (name, what))
             for what, new in swaps:
                 n += 1; assert new != whole, what
                 if not red(name, new.split('\n')):
                     missed += 1; print('NOT seen: %s, %s' % (name, what))
-            other = [AT_HEAD.sub('0' * 12, l) for l in text]; n += other != text
+            other, word = ([AT_HEAD.sub(x, l) for l in text] for x in ('0' * 12, 'no_commit_at')); n += other != text
+            if word != text and not red(name, word):
+                missed += 1; print('NOT seen: %s, a word where the commit stands' % name)
             if red(name, other):
-                missed += 1; print('red on another commit in line 2: %s' % name)
+                missed += 1; print('red on another commit behind `at repo head`: %s' % name)
         for good, bad in ((0, 1), (1, 0)):
             for k, rc in enumerate((good, bad)):
                 with open(os.path.join(d, 'p%d.py' % k), 'w') as f:
@@ -133,7 +175,7 @@ def selftest():
             n += 1
             if recuts([(os.path.join(d, 'p0.py'),), (os.path.join(d, 'p1.py'),)]) != 1:
                 missed += 1; print('NOT seen: a red re-cut, rc %d and %d' % (good, bad))
-    print('self-test: %d changes in %d files, not as they should be: %s' % (n, len(PROGRAM), missed or 'none')); return 1 if missed or n < 100 else 0
+    print('self-test: %d changes in %d files, %d headings among them, not as they should be: %s' % (n, len(PROGRAM), titles, missed or 'none')); return 1 if missed or n < 100 or not titles else 0
 
 
 if __name__ == '__main__':
@@ -142,4 +184,4 @@ if __name__ == '__main__':
         sys.exit(selftest() if a == ['--selftest'] else recuts())
     if len(a) != 1 or os.path.basename(a[0]) not in PROGRAM:
         print('usage: generated-tables-verify.py --selftest | --recuts | one of: ' + ' '.join(PROGRAM)); sys.exit(2)
-    sys.exit(check(a[0], os.path.basename(a[0])).end())
+    sys.exit(check(a[0], os.path.basename(a[0])).end(prose=WHOLE[os.path.basename(a[0])]))

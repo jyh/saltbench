@@ -350,3 +350,34 @@ third. **The instrument, not the treatment, is the defect — a comparison has n
 rerun-flip null is the same size as the entire available effect. **HOLDING** by the helm's word; the sitting
 (~05:00) rules on desk row **DT**, whose default is a **lower tier for both arms** — same 13 ids, Sonnet-5,
 same early stop. My one adopted caveat: **quote it from Sonnet's own curve**, never from these Opus figures.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): two columns of §6's table, one label of §4b, and a path. APPENDED; everything above is unchanged.
+```
+  the share of the tokens before the first clean run, rows 2-10     72–91%, median 84%   (printed 64–91%)
+  the referee call of the first clean run, by the wrapper's log     1 · 2 · 3 · 3 · 10 · 3 · 3 · 14 · 6
+     median 3, p90 14
+  the same as printed: runs that got as far as a result line        1 · 1 · 3 · 2 · 9 · 2 · 2 · 11 · 6
+     median 2, p90 11
+```
+1. The 64 % belongs to `ep-b115dc91`, a pilot episode. §6.2's sentence, 81% with the range 64–91%, is over all thirteen episodes that had a clean run: these
+   nine, the three pilot episodes, and `ep-ecc1a8ee`, an earlier one that stopped at the token ceiling.
+2. The column "ref-call @ first `rc0`" was counted in the transcripts, and only runs that printed a result line were counted. A run that stopped at a compile
+   error printed none. The wrapper's log (`p0-turns-to-first-rc0.txt`) has every call: in six of the nine the first clean run came one to three calls later
+   than printed.
+3. The row "tool calls" of §4b is the manifest's `calls`, which counts model calls. `ep-3fba0475` used its tools 25 times in 26 calls.
+4. §6.2's script is `harness/s2rust-analysis/at_first_rc0.py` now; that folder's README says why it moved.
+
+The two blind episodes are derived here for the first time: their manifests are still on the run box, and the fields that this file quotes are in
+`evidence/amend16-regime-boundary-2026-09-02/run-box-manifests-2026-12-22.tsv`. What does not move: P0 = 9 of 10, every token, every price, the
+predictions and the 81%. Found by `harness/s2rust/RESULT-amend16-driver-2026-09-02-tables-verify.py`.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): the 8 of `ep-34aa0535` in §6.1 is no distance, and "plausibly 10/10" has nothing under it. APPENDED; everything above is unchanged.
+§6.1 reads the last line of the one failure, `8 verified, 1 errors`, as one obligation short, and takes from it that the true ceiling is plausibly 10/10. The file, asked function by function:
+```
+  the 8 that verify    the task's own lemma, and 7 of the 8 helper lemmas that the agent wrote
+  the 1 error          the other helper, on which the task's own lemma rests: its body is empty
+  the first write      call 36 of 40
+```
+The task's own lemma verifies because it may use what the helper states, and that helper is the step that had to be shown. Nothing of it was written. So the count says how many small lemmas stood beside the open step, and not how much was
+left. What stands of §6.1: a higher cap can only raise the count of passes, so 9 of 10 is a lower bound. Whether the tenth would have passed is not measured, and neither is that the room for `a2` is smaller than the read showed.
+No verdict, token or price moves. Sources: `evidence/dt-sonnet-probe-2026-12-22/functions-ep-34aa0535.tsv` and `episodes.tsv` there; `RESULT-DT-sonnet-probe-2026-09-02.md`, ERRATUM 2, says the same of the figure where that file quotes it.

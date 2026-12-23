@@ -68,3 +68,7 @@ missing proof, and none is counted.
 ## What follows
 The guard is part of what a treated cell sees, so it is not changed under a block that is already registered. A block that ends after this date
 carries these three answers beside its result. A new guard comes with its own dated amendment.
+
+## NOTE (2026-12-23, bench), appended; everything above is unchanged
+"The proofs hold" is a word about what a file states. Of the 214 files that verify with nothing assumed, 154 have a contract on every function of the customer's interface, 2 on some and 58 on none: there the proof is of the
+statement and its checker, or of helpers, and the delivered functions carry no claim. `evidence/verus-contracts-2026-12-23`, two methods.

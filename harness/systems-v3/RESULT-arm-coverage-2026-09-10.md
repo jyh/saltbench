@@ -85,3 +85,17 @@ against the reference is checked against the half that could not have told it an
   reference   every task's withheld reference passes its own suite (validity), 5 of 5
   control     a wrecked reference must FAIL -- driven on Paxos, TESTS 3/17, rc 1
 ```
+
+## ADDENDUM 1 (2026-12-23, bench): the raw matrix is public now, and a second instrument gives the same counts but for two. APPENDED; everything above is unchanged.
+```
+  the withheld tests that fail on a mutant, 2026-09-04 and 2026-09-09
+     20 of the 22 mutants the same number
+     LZW / decoder_extends_before_emitting      6 of 8, then 7 of 8
+     LZW / kwkwk_dropped                        6 of 8, then 7 of 8
+```
+- **The matrix is `evidence/arm-coverage-2026-12-23/matrix.tsv`.** The arms are withheld tests, so an arm that this file does not name has a number there.
+- **The two that differ are a change of the suite and no noise.** The first count is that of `RESULT-hidden-test-strength-v3.md`, made on the packet `1d77e6d`; this file's is made on `ebe686c`. Between the two, on 2026-09-04, one test of
+  LZW (`arm-2` in `matrix.tsv`) got a longer input and one more check, and it fails on these two mutants since. That is measured: on 2026-12-23 a reader of this addendum ran both suites on the reference and the four mutants, and this one
+  test flips, on these two mutants and nowhere else. So the margins of LZW's greenfield card in that file, and in ADDENDUM 3 of `AMENDMENT-brownfield-2026-09-13.md`, are those of the older suite; the smallest one, 5 at `dict_seeded_255`, is the same in both. The withheld files of FreeList and LRU did not change between the two; in Crc32 one line of the tests did, and in Paxos the tags alone.
+
+No figure, list or reading above moves.

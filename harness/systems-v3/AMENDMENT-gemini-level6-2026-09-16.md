@@ -1019,3 +1019,7 @@ The client's main stream records `search_web` as a step that goes ACTIVE then DO
 A5.2's owed per-cell receipt (*"before any result of record is described as untouched on the web route"*) is now that file: `evidence/o37-agy-web-served-2026-11-20/`. Over 705 agy cells of record (levels 5-8 in the matrix, blocks NA, ZF, WA, TA), 10 are WEB-SERVED and 695 were served nothing; 0 are unmeasured. **A5.2's registered wording stands and now carries a measured counterexample:** the agy fence does not deny `search_web`. `read_url_content` was denied by the client's permission layer (4 of 4).
 
 No cell is voided (level 6 A5.2 registered that the agy fence makes no web-isolation claim and voids only FENCE-TAMPER). A WEB-SERVED cell keeps its verdict and **leaves every comparison**: an input from outside the arm, of unknown sign. The table re-cuts, where a comparison loses a cell, are a separate change; no figure above is re-read here.
+
+## NOTE (2026-12-23, bench) on A7.3: the walls quoted for Pro greenfield are another experiment's — appended; nothing registered moves
+A7.3 quotes 3,635–13,700 s against 738–798 s from `RESULT-p1-greenfield-2026-09-13.md`. Those are LZW cells of 2026-09-11, which that wave did not have; the result has an erratum of today.
+The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one, so what A7.3 concludes from them holds.

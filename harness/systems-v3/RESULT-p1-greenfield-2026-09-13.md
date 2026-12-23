@@ -79,3 +79,14 @@ in the set, and *the margin is the finding the rate discards.*
   **Quoting "$" of a subscription cell invents a bill nobody was sent.**
 - **No method effect.** See §4. Whatever this wave shows about arms, it is not shown by these denominators.
 - **Nothing about brownfield.** Those seeds exist and have never run.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): the plain arm lost cells too, and the walls of section 3 are another experiment's. APPENDED; everything above is unchanged.
+1. **Section 3, "the control arm has zero attrition of any kind", and section 4, "every missing cell is salt-diet": false.** Of the 4 cells that never fired 3 are plain (`s3fp02`, `s3fp03`, `s3fq03`) and 1 is salt-diet (`s3ct03`).
+   That is why section 2 has 18 scorable plain cells and not 21. True is: of the cells that ran, all that did not land are salt-diet.
+2. **Section 3's walls, 3,635-13,700 s against 738-798 s, are not of this wave.** They are LZW cells of two days earlier (`RESULT-agy-lzw-statement-2026-09-11.md`, its table of caps): this
+   wave had no LZW. The harness's own note on its caps carried them on, and `RESULT-gemini-brownfield-level4-2026-09-14.md` quotes that note. The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one, so the point made with them holds.
+3. **"All three are driven by duration", and the missing cells "are its LONGEST cells": true of those that ran, not of all that are missing.** The cells that never fired were refused by the launcher
+   before their first call, and have no length. The 4 cells that ran and did not land are the 4 longest of the 20 that ran in their arm. What ended them is in ERRATUM 1 of
+   `RESULT-stage3-2026-09-12.md`: three met a refusal of this harness's own fence, and the fourth was held open by commands that it had left running.
+
+What does not move: every score, and section 4's conclusion that no comparison of pass rates is published here. Found by the seat `paper`, which held the reasons of the published results against their tables.

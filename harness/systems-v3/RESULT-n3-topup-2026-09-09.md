@@ -367,3 +367,7 @@ Its §4, §5 and §8, whole (§4 and §6 above cite the last two):
 >   realises **3-wide**, not 4. Matrix #1's RESULT file records contention as a confound (stage 1 was
 >   ~1-wide against matrix #1's 4-wide), so this is named, not claimed away. 3-wide is also exactly what
 >   the §12 smoke cells ran at — all three started `2026-09-08T16:28:37Z`.
+
+## NOTE 1 (2026-12-23, bench) on §5: LRU's premium is no longer the closest to 1.0 — appended; no figure moves
+§5 says that LRU's premium under reading B "is the closest to 1.0 any premium has come in this campaign". It was, when this file was committed. The statement arm, whose result came later on the same day, has 0.9384x for Crc32, which is nearer to 1.0 than 1.1521x.
+Found by the seat `paper`, which held the reasons of the published results against their tables.

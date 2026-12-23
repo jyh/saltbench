@@ -19,7 +19,8 @@ def only(rows, col):
 
 def check(path):
     D, n = Doc(path), len(R); D.derived('§1 ·', od.derive(R)); assert only(R, 'status') == 'HARVESTED' and {od.klass(r) for r in R} == {'PASS'}
-    D.phrase('%d registered rows keyed on ROOT + CELL, all HARVESTED.' % n); D.phrase('All %d ran on client %s.' % (n, only(R, 'client'))); D.phrase('**All %d cells PASS** the withheld suite' % n)
+    D.heading('%d configurations × %d problems × n = %d' % (len(od.CONFIGS), len(od.PROBLEMS), n / len(od.CONFIGS) / len(od.PROBLEMS))); D.heading('ADDENDA 1–9', 'the numbers of its addenda'); D.heading('reads rc 0 only if', 'what a program returns')
+    D.heading('%d registered rows keyed on ROOT + CELL, all HARVESTED.' % n); D.phrase('All %d ran on client %s.' % (n, only(R, 'client'))); D.phrase('**All %d cells PASS** the withheld suite' % n)
     out = {k: [statistics.median(int(r['output']) for r in R if r['config'] == k and r['problem'] == p) for p in od.PROBLEMS] for k in ('FX', 'FH')}; ratio = [a / b for a, b in zip(out['FX'], out['FH'])]
     under = [i for i, x in enumerate(ratio) if x <= od.P3_RATIO]; assert len(under) == 1 and min(ratio) > 1
     D.phrase('**P3 NOT MET**, on %s alone: the FX/FH median-output ratio is %.2f there, against the registered %s. It is above %s on %s.' % (
@@ -37,4 +38,4 @@ def check(path):
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '158d1207e753')
+main(check, os.path.join(H, N + '.md'), '158d1207e753', 'b5d341f802a4')

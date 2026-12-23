@@ -25,3 +25,6 @@ clone and emits **task_ids, verdicts and timings only**; `sample.json` is a list
 - the merge is additions-only: regenerate `harness/hashes.sh` with `CLEVER_SRC`/`VERUS_ROOT`/`LYNETTE_BIN`/
   `BENCH_REPO` set and diff against the committed table
 - the gate refuses the wrong toolchain: `VERUS_ROOT=<the 0.2026.08.30 release> harness/s2rust/smoke_toolchain_verus.sh`
+
+**Added 2026-12-22 (bench):** `run-box-manifests-2026-12-22.tsv`, the manifests of the 20 episodes in the run's folder and of the 9 that were set aside: tokens,
+calls, wall, class, referee calls, tool counts, and the sha256 of each manifest. It is what `harness/s2rust/RESULT-amend16-driver-2026-09-02-tables-verify.py` reads.
