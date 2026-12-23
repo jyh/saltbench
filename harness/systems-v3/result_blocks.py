@@ -1,20 +1,27 @@
-"""result_blocks.py: every line of every code block and table of a published RESULT is either DERIVED from tracked tables or NAMED with the
-reason why it is not. Used by the RESULT-*-tables-verify.py files (rows 381 and 382 of the lane's queue).
+"""result_blocks.py: every line of every code block and table of a published RESULT is DERIVED from tracked tables, or stands in the check as the
+table's own WORDS, or is QUOTED: named with the reason why no tracked file has it, and pinned to the text that was published. A line that is none of
+the three is an error, with a figure in it or without. Used by the RESULT-*-tables-verify.py files (rows 381 and 382 of the lane's queue).
 
 A checker that asks "is this figure somewhere in the document" passes when the figure is wrong in the place that a reader looks at. Here the
 comparison goes the other way: the lines of the document are the population, and a line that nobody derived is an error.
 
   D = Doc(path)                       the document's blocks, each under its nearest heading
-  D.derived('§6', lines)              these whole lines stand in a block under a heading that has '§6' in it (runs of spaces are one space)
-  D.quoted('§2b', 4, 'why', pattern)  the 4 lines there with a figure that match `pattern` say what no tracked file has; the reason is printed
-  D.phrase(text)                      a sentence of the prose, made from derived figures, stands in the document (line breaks are spaces)
-  main(check, default)                the program: `check(path)` gives D back; 1 if a derived line is absent, a block line with a figure is neither
-                                      derived nor quoted, or a pattern is idle. --selftest: the published file is green, and each derived figure,
-                                      changed alone, a line too many and a line too few are red.
+  D.derived('§6', lines, head)        these whole lines stand in a block under a heading that has '§6' in it (runs of spaces are one space), in this
+                                      order; `head`, one line or more, is the heading of their columns, and stands above them
+  D.words('§6', lines)                labels and headings that count nothing, written out in the check, in this order
+  D.quoted('§2b', 4, 'why', pin, pattern)  the 4 lines there that nobody has taken yet and that match `pattern` say what no tracked file has; the
+                                      reason is printed; `pin` is the sha256 of the lines, 12 characters
+  D.phrase(text)                      a sentence of the prose, made from derived figures, stands in the document (line breaks are spaces), as often as
+                                      `times` says, and is no part of a longer word or number
+  main(check, default)                the program: `check(path)` gives D back; 1 if a derived line is absent, a block line is none of the three, a
+                                      pattern is idle or a pin is not its lines'. --selftest: the published file is green; each derived figure and each
+                                      figure of a phrase changed alone, each line of a block changed, taken out or doubled, and a line too many of
+                                      every kind are red.
 
-WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed), a figure that is wrong in the tracked tables too, and
-the order of the lines in a block."""
-import contextlib, csv, io, os, re, sys, tempfile
+WHAT IT DOES NOT SEE: figures in the prose and in the headings of sections that no `phrase` names (the number of those in the prose is printed); a
+figure that is wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same
+and not that it is right; the order of the lines of two calls; and where in its line a word stands, for runs of spaces are one space."""
+import contextlib, csv, hashlib, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
 # a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%` and both ends of `0.529-0.817` are figures.
@@ -29,22 +36,50 @@ def table(path):
         return list(csv.DictReader((l for l in f if not l.startswith('#')), delimiter='\t'))
 
 
+def keyed(rows, *cols):
+    """the rows by their key; a key that comes twice is an error, and not the last row's win"""
+    out = {}
+    for r in rows:
+        k = r[cols[0]] if len(cols) == 1 else tuple(r[c] for c in cols)
+        assert k not in out, 'two rows have the key %s' % (k,)
+        out[k] = r
+    return out
+
+
+QUOTE = re.compile(r'^(?: {0,3}> ?)+')
+FENCE = re.compile(r' {0,3}(`{3,}|~{3,})(.*)$')
+BARE = re.compile(r' {0,3}:?-+:? *(?:\| *:?-+:? *)+$|.*<(?:table|thead|tbody|tr|td|th|pre)\b', re.I)      # a table with no outer pipes; one in HTML
+pin_of = lambda lines: hashlib.sha256('\n'.join(lines).encode()).hexdigest()[:12]
+
+
+def alone(text):
+    """the text as a pattern that is no part of a longer word or number"""
+    left = r'(?<![\w.,/:+−-])' if text[0].isdigit() else r'(?<!\w)' if text[0].isalpha() else ''
+    right = r'(?![\w%]|[.,/:-]\d)' if text[-1].isdigit() else r'(?!\w)' if text[-1].isalpha() else ''
+    return left + re.escape(text) + right
+
+
 class Doc:
     def __init__(self, path):
         self.text = open(path, encoding='utf-8').read()
         self.flat = norm(re.sub(r'\n>? ?', '\n', self.text))
         self.lines = []                # [line number, heading, text, how it was seen]
-        self.fails, self.notes, self.phrases = [], [], 0
-        head, fence, self.prose = '(top)', False, 0
-        for n, l in enumerate(self.text.split('\n'), 1):
-            if l.startswith('```'):
-                fence = not fence
-            elif fence or l.startswith('|') or l.startswith('    '):
+        self.fails, self.notes, self.said = [], [], []
+        head, fence, self.prose = '(top)', '', 0
+        for n, whole in enumerate(self.text.split('\n'), 1):
+            l = QUOTE.sub('', whole); m = FENCE.match(l)
+            if fence and m and m[1].startswith(fence) and not m[2].strip():
+                fence = ''
+            elif not fence and m and not (m[1][0] == '`' and '`' in m[2]):
+                fence = m[1]
+            elif fence or re.match(r' {0,3}\||    |\t', l):
                 self.lines.append([n, head, norm(l), None])
             elif re.match(r'#{1,4} ', l):
                 head = l
             else:
                 self.prose += len(figs(l))
+                if BARE.match(l):
+                    self.fails.append('line %d is of a table in a form that this check does not read: %s' % (n, l))
         if fence:
             self.fails.append('a code block is never closed')
 
@@ -54,42 +89,82 @@ class Doc:
             self.fails.append('no block under a heading with %r' % where)
         return got
 
-    def derived(self, where, lines):
+    def take(self, where, lines, how, last=0):
+        """each line, one after the other, below line `last`; gives the number of the last one"""
         free = self.under(where)
         for want in map(norm, lines):
-            hit = next((x for x in free if x[2] == want and x[3] is None), None)
+            hit = next((x for x in free if x[2] == want and x[3] is None and x[0] > last), None)
             if hit is None:
-                self.fails.append('%s: derived, and not in the document: %s' % (where, want))
+                self.fails.append('%s: %s, and not in the document%s: %s' % (where, how, ' below line %d' % last * bool(last), want))
             else:
-                hit[3] = 'derived'
+                hit[3], last = how, hit[0]
+        return last
 
-    def quoted(self, where, count, why, pattern=r''):
-        got = [x for x in self.under(where) if x[3] is None and figs(x[2]) and re.search(pattern, x[2])]
+    def derived(self, where, lines, head=()):
+        self.take(where, lines, 'derived', self.take(where, [head] if isinstance(head, str) else head, 'words') if head else 0)
+
+    def words(self, where, lines):
+        self.take(where, lines, 'words')
+
+    def quoted(self, where, count, why, pin, pattern=r''):
+        got = [x for x in self.under(where) if x[2] and x[3] is None and re.search(pattern, x[2])]
         if len(got) != count:
             self.fails.append('%s: %d lines to quote, not %d, for %r' % (where, len(got), count, why))
+        elif pin_of([x[2] for x in got]) != pin:
+            self.fails.append('%s: the lines quoted for %r are not the published ones: their pin is %s, not %s' % (where, why, pin_of([x[2] for x in got]), pin))
         for x in got:
             x[3] = 'quoted'
         self.notes.append((where, why, sum(len(figs(x[2])) for x in got), len(got)))
 
-    def phrase(self, text):
-        self.phrases += 1
-        if norm(text) not in self.flat:
-            self.fails.append('the prose does not say: %s' % norm(text))
+    def phrase(self, text, times=1):
+        self.said.append(norm(text)); n = len(re.findall(alone(norm(text)), self.flat))
+        if n != times:
+            self.fails.append('the prose says it %d times, not %d: %s' % (n, times, norm(text)))
 
     def end(self):
-        known = {l for _, _, l, how in self.lines if how == 'derived'}
         for n, h, l, how in self.lines:
-            if how is None and (figs(l) or l in known):
-                self.fails.append('line %d is neither derived nor quoted: %s' % (n, l))
-        fig = lambda how: sum(len(figs(l)) for _, _, l, h in self.lines if h == how)
-        print('derived: %d lines, %d figures' % (sum(x[3] == 'derived' for x in self.lines), fig('derived')))
+            if l and how is None:
+                self.fails.append('line %d is neither derived nor named: %s' % (n, l))
+        fig = lambda how: sum(len(figs(l)) for _, _, l, h in self.lines if h == how); many = lambda how: sum(x[3] == how for x in self.lines)
+        print('derived: %d lines, %d figures; the words of the tables: %d lines' % (many('derived'), fig('derived'), many('words')))
         for where, why, k, n in self.notes:
-            print('NOT derived, %s: %d figures in %d lines: %s' % (where, k, n, why))
-        print('prose: %d sentences derived; the prose has %d figures, and this check does not look at the others' % (self.phrases, self.prose))
+            print('NOT derived, %s: %d figures in %d lines, pinned as published: %s' % (where, k, n, why))
+        print('prose: %d sentences derived; the prose has %d figures, and this check does not look at the others' % (len(self.said), self.prose))
         for f in self.fails:
             print('RED  ' + f)
         print('FAILS: %s' % (len(self.fails) or 'NONE'))
         return 1 if self.fails else 0
+
+
+# a line too many, of every kind: with no figure, with fractions alone, and in each form of a table that the published files do not use
+EXTRA = [['```', x, '```'] for x in ('plain and salt-diet, exchanged', 'LRU 0/3 0/3', 'medians 8.88/1.67', '999,999')] + [
+    ['~~~', 'plain', '~~~'], ['```', '~~~', 'plain', '~~~', '```'], ['```'], ['   ```', 'plain', '   ```'], ['> ```', '> plain', '> ```'], ['````', '```', '````'], ['| plain |'], ['  | plain |'], ['> | plain |'], ['    plain'], ['\tplain'],
+    ['plain | salt-diet', '--- | ---', 'a | b'], ['<table><tr><td>plain</td></tr></table>'], ['<table><caption>plain</caption></table>']]
+
+
+def own_test(tmp):
+    """what no published file has: lines in another order, a line that two calls want, a phrase that is a part of something longer, a key that comes twice"""
+    def red(*calls):
+        with open(os.path.join(tmp, 'own.md'), 'w', encoding='utf-8') as f:
+            f.write('# A\n```\n  head  a b\n  x  1 2\n  y  3 4\n  y  3 4\n  log 5\n```\nIt says 7 and\n> 7 more.\n')
+        D = Doc(f.name)
+        for how, *a in calls:
+            getattr(D, how)(*a)
+        with contextlib.redirect_stdout(io.StringIO()):
+            return D.end() == 1
+    rows, log = ('derived', 'A', ['x 1 2', 'y 3 4', 'y 3 4'], 'head a b'), ('quoted', 'A', 1, 'why', pin_of(['log 5']), 'log')
+    assert not red(rows, log, ('phrase', '7', 2), ('phrase', 'and 7 more'))
+    for bad in ([rows], [log], [rows, ('quoted', 'A', 1, 'why', pin_of(['log 6']), 'log')], [rows, log, ('phrase', '7')], [rows, log, ('phrase', '7', 3)], [rows, log, ('words', 'A', ['x 1 2'])], [rows, log, ('derived', 'B', [])],
+                [log, ('derived', 'A', ['y 3 4', 'x 1 2', 'y 3 4'], 'head a b')], [log, ('derived', 'A', ['head a b', 'x 1 2', 'y 3 4'], 'y 3 4')], [log, ('derived', 'A', ['x 1 2', 'y 3 4'], 'head a b')]):
+        assert red(*bad), 'green, and it should not be: %s' % (bad,)
+    for text, bad in (('n=24', 'n=240 n=24.5 n=24,000 n=24/25 n=24% n=24x n=24-30 xn=24'), ('6 : 0', '96 : 0 .6 : 0 1,6 : 0 -6 : 0 6 : 0.5'), ('is 3.71', 'is 3.717 this 3.71')):
+        assert re.search(alone(text), 'so %s. And' % text) and re.search(alone(text), '**%s**, %s' % (text, text)) and not re.search(alone(text), bad), text
+    assert keyed([{'c': 1}, {'c': 2}], 'c')[2] == {'c': 2}
+    try:
+        keyed([{'c': 1, 'd': 1}, {'c': 1, 'd': 1}], 'c', 'd')
+    except AssertionError:
+        return
+    raise SystemExit('a key that comes twice is taken')
 
 
 def main(check, default):
@@ -101,6 +176,7 @@ def main(check, default):
     first = check(path)
     assert first.end() == 0, 'the published file itself is red'
     with tempfile.TemporaryDirectory() as tmp:
+        own_test(tmp)
         copy = os.path.join(tmp, 'RESULT.md')
 
         def red(lines):
@@ -108,20 +184,33 @@ def main(check, default):
                 f.write('\n'.join(lines))
             with contextlib.redirect_stdout(io.StringIO()):
                 return check(copy).end() == 1
-        missed, n = [], 0
+        missed, n, named, said = [], 0, 0, 0
         assert not red(text), 'an unchanged copy is red'
-        for k, _, _, how in first.lines:
-            if how != 'derived':
+        up = lambda l, at: l[:at] + str((int(l[at]) + 1) % 10) + l[at + 1:]      # one digit, one higher
+        for k, _, seen, how in first.lines:
+            if not seen:
                 continue
             l = text[k - 1]
-            for m in FIG.finditer(DATE.sub(lambda d: '~' * len(d.group()), l)):
-                at = m.start() + max(i for i, c in enumerate(m.group()) if c.isdigit())
-                n += 1
-                if not red(text[:k - 1] + [l[:at] + str((int(l[at]) + 1) % 10) + l[at + 1:]] + text[k:]):
-                    missed.append('line %d, %s' % (k, m.group()))
-            if not red(text[:k - 1] + text[k:]):
-                missed.append('line %d taken out' % k)
-            if not red(text[:k] + [l] + text[k:]):
-                missed.append('line %d twice' % k)
-    print('self-test: %d derived figures changed one at a time, each line taken out and doubled; NOT seen: %s' % (n, missed or 'none'))
+            if how == 'derived':
+                for m in FIG.finditer(DATE.sub(lambda d: '~' * len(d.group()), l)):
+                    n += 1
+                    if not red(text[:k - 1] + [up(l, m.start() + max(i for i, c in enumerate(m.group()) if c.isdigit()))] + text[k:]):
+                        missed.append('line %d, %s' % (k, m.group()))
+            else:
+                named += 1
+            at = max(i for i, c in enumerate(l) if not c.isspace())
+            for what, new in (('with its last character changed', [l[:at] + ('#' if l[at] != '#' else '~') + l[at + 1:]]), ('taken out', []), ('twice', [l, l])):
+                if not red(text[:k - 1] + new + text[k:]):
+                    missed.append('line %d %s' % (k, what))
+        raw = '\n'.join(text)
+        for p in first.said:
+            for m in re.finditer(r'(?:\s|\n>)+'.join(map(re.escape, p.split(' '))), raw):
+                for d in re.finditer(r'\d+', m.group()):
+                    said += 1
+                    if not red(up(raw, m.start() + d.end() - 1).split('\n')):
+                        missed.append('%s in the sentence: %s' % (d.group(), p))
+        for x in EXTRA:
+            if not red(text + ['', '## one more', ''] + x):
+                missed.append('one more: %s' % x)
+    print('self-test: %d derived figures and %d numbers of %d sentences changed one at a time; each of the %d lines of the blocks changed, taken out and doubled (%d of them words or quoted); %d lines too many; NOT seen: %s' % (n, said, len(first.said), sum(bool(x[2]) for x in first.lines), named, len(EXTRA), missed or 'none'))
     sys.exit(1 if missed or not n else 0)
