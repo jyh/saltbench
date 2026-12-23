@@ -118,3 +118,9 @@ poolability ruling turns on the unit: a cell is TRUNCATED when it has any cut, a
 **What was left alone, and why.** `wa_pro_cells_gen.py --check` compares §2's frozen lines and stays green on them, so the generator and the
 cell facts are not edited; the corrected lines are checked by `cut_unit_gen.py --check` against this file. The score receipts' per-cell
 "3 turn(s) cut" text (`score_wave_v3.sh:281`, in the private harness tree) counts the same lines and is the lead's tool.
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+One cell of this block had a sub-agent on another model than the cell:
+- `wanas101` (NTT, salt-diet, pass, truncated): 1 on `gemini-3.8-flash-tiered` (608,055 tokens)
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. Nothing moves: it had left the comparisons already, as truncated. Its copy in WCA is flagged too.
+The cut selects, for salt-diet cells ask for helpers more often: what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.

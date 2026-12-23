@@ -123,3 +123,10 @@ shares one conversation id across the two reads: its phase 2 was refused at laun
 that erratum's later sentence says. `p1_vs_table.py` excepts exactly a cell whose `end2` reads LAUNCH-REFUSED and prints it as DECLARED
 (`p1_vs_table.out`: "cells sharing an id across the phases 1 (DECLARED 1)"), and its PLANT 5 fails a shared id in a cell that ran phase
 2. So the sentence holds for every cell that ran phase 2. Found by kent's read of saltbench #500 (a LOW).
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+Two cells of this block had a sub-agent on another model than the cell:
+- `ncamfas01` (MaxFlow, salt-diet, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (61,768 tokens)
+- `ncalsas01` (LinearScan, salt-diet, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (771,816 tokens)
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. **In comparisons, as printed and without them:** full passes of salt-diet 15 of 17 and 13 of 15; pairs in which salt-diet used more tokens 16 of 16 and 14 of 14; pairs in which it took longer 16 of 16 and 14 of 14. Each prediction verdict stays.
+The cut selects, for salt-diet cells ask for helpers more often: what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.

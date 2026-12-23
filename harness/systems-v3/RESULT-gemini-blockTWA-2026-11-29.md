@@ -150,3 +150,9 @@ not a score. Any public sentence, and any claim about the method, is the Captain
 For NTT the contracts beside `ntt`, `intt` and `cyclic` say how long the answer is and in what range its elements lie. That the elements are those of the transform stands in `op_ok`, by which `check_trace` judges a trace, and not beside the function. A body that returns zeros meets each of them.
 6 of the 6 salt-diet files of NTT keep the given contracts of all 3 functions. In them USED, and "0 errors" of Verus, say that the given contracts are kept. They do not say that the delivered functions are proved to do what was asked: that is for the withheld suite, and its verdicts stand.
 The signatures are those of our own reference solution, which has the same gap for this problem, and none that our bodies show for WHT. The registration asked that the statement be the reference's, word for word, and it is. No figure above moves. Table and method: `evidence/contract-worth-2026-12-23/`.
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+One cell of this block had a sub-agent on another model than the cell:
+- `twanfs201` (NTT, salt-diet, pass, truncated): 1 on `gemini-4-hydrogen-tiered-high` (150,371 tokens)
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. Nothing moves: it had left the comparisons already, as truncated. Prediction (i) holds in 2 of 2, strictly in two, with it and without it.
+The cut selects, for salt-diet cells ask for helpers more often: what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.
