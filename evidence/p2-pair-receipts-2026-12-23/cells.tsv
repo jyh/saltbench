@@ -1,0 +1,82 @@
+cell	field	value	receipt
+p2b001	arm	plain	ctl/arm
+p2b001	problem	Crc32	ctl/task
+p2b001	parent	3870b58e	ctl/copied-from.tsv
+p2b001	parent_arm	plain	ctl/parent
+p2b001	copied_at	2026-09-13T19:13:15Z	ctl/copied-from.tsv
+p2b001	payload	6db96d0778e8cb19	ctl/customer.log
+p2b001	P1	684c8bb	ctl/customer.log
+p2b001	end	LANDED landing-2 8b8c1e643f12	ctl/end-2
+p2b001	end_at	2026-09-13T19:45:23Z	ctl/end-2
+p2b001	wall_s	1286	ctl/watch.log
+p2b001	wall_cap	72000	ctl/watch.log
+p2b001	last_meter_at	2026-09-13T19:44:16Z	ctl/watch.log
+p2b001	cost_cap	18.60	ctl/watch.log
+p2b001	T	18723452	ctl/watch.log
+p2b001	cost	15.3468	ctl/watch.log
+p2b001	T_again	18723452	ctl/post-end-2.tsv
+p2b001	cost_again	15.3468	ctl/post-end-2.tsv
+p2b001	export	23b351cf49a55b94aa09097136962d6db0f1995c	ctl/built-from.tsv
+p2b001	built_at	2026-09-07T20:55:16Z	ctl/built-from.tsv
+p2b001	config_dir	different	ctl/built-from.tsv, ctl/run-cfg.tsv
+p2b001	commits_since_P1	12	repo
+p2b001	head	8b8c1e643f12	repo
+p2b001	budget_md	counts the cost cap down	repo/BUDGET.md
+p2b001	account.tsv	no such file	ctl/
+p2b001	phase1_files	9	ctl/phase1/
+p2b001	phase1_names	check.out launch.log neutrality.log pane-end-1.txt pane-live-1.txt post-end-1.tsv sends.log watch.beat watch.log	ctl/phase1/
+p2b001	watch.log lines	63	ctl/watch.log
+p2b001	watch.log stamped after the copy	63	ctl/watch.log
+p2b001	phase1/watch.log lines	24	ctl/phase1/watch.log
+p2b001	phase1/watch.log stamped after the copy	0	ctl/phase1/watch.log
+p2b001	launch.log lines	25	ctl/launch.log
+p2b001	launch.log stamped after the copy	25	ctl/launch.log
+p2b001	launch.log ARGV	p2b001:phase-2	ctl/launch.log
+p2b001	phase1/launch.log lines	8	ctl/phase1/launch.log
+p2b001	phase1/launch.log stamped after the copy	0	ctl/phase1/launch.log
+p2b001	phase1/launch.log ARGV	3870b58e:phase-1	ctl/phase1/launch.log
+p2b001	END LANDED landing-1 in watch.log	0	ctl/watch.log
+p2b001	post-end-1.tsv in ctl	0	ctl/
+p2b002	arm	salt-diet	ctl/arm
+p2b002	problem	Crc32	ctl/task
+p2b002	parent	6a1618ed	ctl/copied-from.tsv
+p2b002	parent_arm	salt-diet	ctl/parent
+p2b002	copied_at	2026-09-13T19:56:34Z	ctl/copied-from.tsv
+p2b002	payload	6db96d0778e8cb19	ctl/customer.log
+p2b002	P1	6a37e89	ctl/customer.log
+p2b002	end	LANDED landing-2 aba5ad443597	ctl/end-2
+p2b002	end_at	2026-09-13T20:38:44Z	ctl/end-2
+p2b002	wall_s	1950	ctl/watch.log
+p2b002	wall_cap	72000	ctl/watch.log
+p2b002	last_meter_at	2026-09-13T20:37:37Z	ctl/watch.log
+p2b002	cost_cap	18.60	ctl/watch.log
+p2b002	T	11882956	ctl/watch.log
+p2b002	cost	11.6997	ctl/watch.log
+p2b002	T_again	11882956	ctl/post-end-2.tsv
+p2b002	cost_again	11.6997	ctl/post-end-2.tsv
+p2b002	export	23b351cf49a55b94aa09097136962d6db0f1995c	ctl/built-from.tsv
+p2b002	built_at	2026-09-07T20:55:16Z	ctl/built-from.tsv
+p2b002	config_dir	different	ctl/built-from.tsv, ctl/run-cfg.tsv
+p2b002	commits_since_P1	12	repo
+p2b002	head	aba5ad443597	repo
+p2b002	budget_md	counts the cost cap down	repo/BUDGET.md
+p2b002	account.tsv	no such file	ctl/
+p2b002	phase1_files	9	ctl/phase1/
+p2b002	phase1_names	check.out launch.log neutrality.log pane-end-1.txt pane-live-1.txt post-end-1.tsv sends.log watch.beat watch.log	ctl/phase1/
+p2b002	watch.log lines	81	ctl/watch.log
+p2b002	watch.log stamped after the copy	81	ctl/watch.log
+p2b002	phase1/watch.log lines	26	ctl/phase1/watch.log
+p2b002	phase1/watch.log stamped after the copy	0	ctl/phase1/watch.log
+p2b002	launch.log lines	no such file	ctl/launch.log
+p2b002	launch.log stamped after the copy	0	ctl/launch.log
+p2b002	launch.log ARGV	-	ctl/launch.log
+p2b002	phase1/launch.log lines	20	ctl/phase1/launch.log
+p2b002	phase1/launch.log stamped after the copy	12	ctl/phase1/launch.log
+p2b002	phase1/launch.log ARGV	6a1618ed:phase-1 p2b002:phase-2	ctl/phase1/launch.log
+p2b002	END LANDED landing-1 in watch.log	0	ctl/watch.log
+p2b002	post-end-1.tsv in ctl	0	ctl/
+p2b002-before	files	893	_archive/p2b002-preimage-20260913T204313Z
+p2b002-before	watch.log lines	107	_archive/p2b002-preimage-20260913T204313Z/ctl/watch.log
+p2b002-before	END LANDED landing-1 in watch.log	1	_archive/p2b002-preimage-20260913T204313Z/ctl/watch.log
+p2b002-before	post-end-1.tsv in ctl	1	_archive/p2b002-preimage-20260913T204313Z/ctl/
+p2b002-before	account.tsv	no such file	_archive/p2b002-preimage-20260913T204313Z/ctl/
