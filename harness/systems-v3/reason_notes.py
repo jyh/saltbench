@@ -291,12 +291,13 @@ def say_chain_f():
 
 V = 'harness/systems-v3/'
 def say_given(block):
-    """for a block that gave a statement: how many of its files keep the given contracts that a body meets which does nothing, and which bodies those are"""
+    """for a block that gave a statement: how many of its files keep the given contracts that a body meets which does nothing, which bodies those are, and which file keeps them and says more"""
     where = {'TO': 'cells-clb-to-', 'TS': 'cells-clb-ts-', 'TWO': 'cells-clb-two-', 'TWS': 'cells-clb-tws-', 'TA': 'cells-ta-', 'TWA': 'cells-twa-'}[block]; E = 'evidence/contract-worth-2026-12-23/'; weak = {(r['root'], r['cell'], r['function']): r for r in table(E + 'read.tsv') if r['kind'] == 'given'}
     C = [r for r in table('evidence/contract-reading-2026-12-23/cells.tsv') if r['root'].startswith(where)]; hit = {(r['root'], r['cell']): r['problem'] for r in C if any(k[:2] == (r['root'], r['cell']) for k in weak)}; p = one(hit.values()); mine = [r for r in C if r['problem'] == p]
     fs = [f.split(':')[0] for f in one(r['which'] for r in mine if (r['root'], r['cell']) in hit).split()]; assert all((*k, f) in weak for k in hit for f in fs) or p == 'NTT', (block, p); ref = {r['function'] for r in table(E + 'references.tsv') if (r['problem'], r['field']) == (p, 'G') and r['meets_it'] != '-'}
-    others = {r['problem'] for r in C} - {p}; assert set(fs) <= ref and not {r['problem'] for r in table(E + 'references.tsv') if r['problem'] in others and r['meets_it'] != '-' and r['function'] != 'new'}; n, all_ = len(hit), len(mine); full = sum(all((*k, f) in weak for f in fs) for k in hit)
-    return ['%d of the %d salt-diet files of %s keep %s.' % (full, all_, p, 'the given contract of `%s`' % fs[0] if len(fs) == 1 else 'the given contracts of all %d functions' % len(fs))] + ['%d more keeps it for some of them.' % (n - full)] * (n > full)
+    others = {r['problem'] for r in C} - {p}; assert set(fs) <= ref and not {r['problem'] for r in table(E + 'references.tsv') if r['problem'] in others and r['meets_it'] != '-' and r['function'] != 'new'}; n, all_ = len(hit), len(mine); more = [r for r in table(E + 'read.tsv') if r['root'].startswith(where) and r['function'] in fs and r['kind'] == 'refusal']; full = sum(all((*k, f) in weak for f in fs) for k in hit)
+    return ['%d of the %d salt-diet files of %s %s %s.' % (full, all_, p, 'keeps' if full == 1 else 'keep', 'the given contract of `%s`' % fs[0] if len(fs) == 1 else 'the given contracts of all %d functions' % len(fs))] + ['%d more keeps it for some of them.' % (n - full)] * (n > full) + \
+        ['`%s` keeps its %s clauses and adds one' % (r['cell'], one(g['given'] for g in table(E + 'given.tsv') if (g['root'], g['cell'], g['function']) == (r['root'], r['cell'], r['function']) and int(g['clauses']) == int(g['given']) + 1)) for r in more]
 
 
 SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-2026-09-12.md': say_stage3, V + 'RESULT-claude-blockSC-2026-09-21.md': say_sc, V + 'RESULT-claude-blockSB-2026-09-19.md': say_sb,
@@ -335,7 +336,7 @@ PIN = {
     V + 'AMENDMENT-gemini-level6-2026-09-16.md': ('## NOTE (2026-12-23, bench)', '2315f34d640c'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md': ('## NOTE (2026-12-23, bench)', 'bcbf67cc0a5a'),
     V + 'RESULT-gemini-brownfield-level4-2026-09-14.md': ('## NOTE 2 (2026-12-23, bench)', 'e902e92bf9c1'),
-    V + 'RESULT-claude-blockTO-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', '6807645752b7'),
+    V + 'RESULT-claude-blockTO-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', 'f66dc8152a06'),
     V + 'RESULT-claude-blockTS-2026-11-22.md': ('## NOTE 1 (2026-12-23, bench)', '6807645752b7'),
     V + 'RESULT-claude-blockTWO-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '99a3598bf8f2'),
     V + 'RESULT-claude-blockTWS-2026-11-24.md': ('## NOTE 1 (2026-12-23, bench)', '125c7dc3942c'),

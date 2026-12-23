@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""given.py WORTH OUT [WORKERS]: was a weak contract the subject's own, or did the customer hand it over? No model call and no Verus: the text of each cell's repository is read, and nothing is written there.
+"""given.py WORTH OTHER OUT [WORKERS]: was a weak contract the subject's own, or did the customer hand it over? No model call and no Verus: the text of each cell's repository is read, and nothing is written there.
 
-WORTH is worth.tsv. For each function whose contract a body meets that does nothing (`new` left out) the clauses behind `ensures` are taken from the delivered file, comments blanked, and looked for in what the
+WORTH is worth.tsv and OTHER is other.tsv. For each function whose contract a body of one of them meets (`new` left out) the clauses behind `ensures` are taken from the delivered file, comments blanked, and looked for in what the
 customer committed: the files that the first commit and the change request (the tag `P<N>` of the highest number) brought or changed, as contract_reading.py takes the interface; the guide to Verus is left out. The subject's own files,
 which lie beside them at a change request, are not asked.
 A clause counts where it stands behind `fn <the same name>` and before the next `fn`, in any file, with the marks of a comment at the beginning of a line and all spaces taken out. OUT gets one row for each:
@@ -49,7 +49,10 @@ def one(r):
 
 
 if __name__ == '__main__':
-    with open(sys.argv[1], encoding='utf-8') as f: J = [r for r in csv.DictReader((l for l in f if l[0] != '#'), delimiter='\t', quoting=csv.QUOTE_NONE) if r['meets_it'] != '-' and r['function'] != 'new']
-    with open(sys.argv[2], 'w', encoding='utf-8') as o, cf.ThreadPoolExecutor(int(sys.argv[3]) if len(sys.argv) > 3 else 4) as x:
+    T = []
+    for p in sys.argv[1:3]:
+        with open(p, encoding='utf-8') as f: T.append(list(csv.DictReader((l for l in f if l[0] != '#'), delimiter='\t', quoting=csv.QUOTE_NONE)))
+    met = {(r['root'], r['cell'], r['function']) for r in T[1] if r['met'] != '-'}; J = [r for r in T[0] if r['function'] != 'new' and (r['meets_it'] != '-' or (r['root'], r['cell'], r['function']) in met)]
+    with open(sys.argv[3], 'w', encoding='utf-8') as o, cf.ThreadPoolExecutor(int(sys.argv[4]) if len(sys.argv) > 4 else 4) as x:
         o.write('root\tcell\tfunction\tclauses\tgiven\twhere\n')
         for row in x.map(one, J): o.write('\t'.join(row) + '\n')
