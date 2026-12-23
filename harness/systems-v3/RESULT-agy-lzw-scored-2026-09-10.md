@@ -23,6 +23,8 @@ correction a hundred lines below the claim is discoverable by the diligent and i
 else. *(Pointer added 2026-09-11 by the 47th head, which had inherited "a fourth erratum is owed" and
 found on measurement that ERRATUM 2 had landed 38 minutes after that note was written. The debt was
 not an erratum. It was this pointer.)*
+⇒ **2026-12-23: a third erratum stands at the foot. The label NO-BRIEFING above is wrong: all nine cells
+had their briefing.** No shell command ran and nothing was built; those two labels hold.
 
 ## §1 · ⭐⭐ THE VERDICT — 8 OF 9, AND IT IS A FLOOR
 ⛔ **Mis-labelled when written: see the errata banner above. This is not a plain-arm datum.**
@@ -174,3 +176,53 @@ derived token inside the arm file, echoed by the subject on its first turn, **no
 ⇒ **The comparison this document should never have made becomes available only when that wave lands.**
 Until then the nine stand as a standalone, heavily-qualified floor for one vendor on one task — which
 is what their own `ctl/` said on the day they were built.
+
+---
+
+# ERRATUM 3 · 2026-12-23 — **THE NINE CELLS HAD THEIR BRIEFING. THE LABEL IS NO-SHELL, NO-BUILD**
+
+ERRATUM 2 says that `CLAUDE.md` was "present in all nine and READ BY NONE", and the head of this file
+repeats the label NO-BRIEFING. That is wrong for every one of the cells. The seat `paper` found it and the
+seat `bench`, whose result this is, agrees. No verdict of §1 and no figure of its table moves.
+
+**What the cells say.** The client does not load `CLAUDE.md` by itself, so the launcher of that day sent
+the whole file as the subject's first turn.
+
+| receipt | cells |
+|---|---|
+| `ctl/launch.log` says that the arm file was "delivered as turn 1", and gives the sha256 of `repo/CLAUDE.md` | 9 of 9 |
+| the turn that was sent holds the whole file, 64 lines that are not blank | 9 of 9 |
+| the client's own record of the turn holds the same lines | 9 of 9 |
+| the first reply and the last give back a token that stands in that turn and not in `CLAUDE.md` | 9 of 9 |
+| the subject also opened the file with a tool and was shown all of it | 7 of 9 |
+
+**Where the error came from.** ERRATUM 2 rests on `ctl/plumbing-only`. That note is right that the client
+does not read `CLAUDE.md`. It is wrong that the file was "NOT delivered to the subject". ERRATUM 2 also
+dates the note to 2026-09-07, before the cells ran; that is a date inside its text. The cells were built
+and run on 2026-09-10, from 05:49Z to 06:30Z.
+
+**What this changes.** The nine are a NO-SHELL, NO-BUILD arm: read "written blind, unbuilt and unbriefed"
+without its last word. They still do not belong beside a plain arm, because none of their commands ran.
+
+**Four smaller corrections.**
+- §1 says "denied 50.7 % of its tool calls". That is 36 of 71 turns. The transcripts hold 303 tool calls.
+- ERRATUM 1 says "0 of 40 shell commands ran". It is 0 of 91. The 36 `fence_denials` are turns with an
+  empty reply; the calls that asked to leave the sandbox are 48.
+
+| what became of the shell calls | calls |
+|---|---|
+| refused by the nested sandbox, exit 65 | 40 |
+| refused by the client before the start: a folder that does not exist, and twice an argument of the wrong type | 3 |
+| asked to leave the sandbox, and have no result | 48 |
+| any other result | 0 |
+
+- §4 says "46 records". The nine meters hold 71, one for each turn. What the 46 counted is not known.
+- `av02lzw` started a sub-agent, and its meter counts one conversation of the two. So its T, 1,023,762,
+  and the total, 9,169,972, are lower bounds.
+
+**The suite once more.** On 2026-12-23 the runner of §1 ran on copies of the nine files. The verdicts are
+the same, and the untouched interface file fails all 8 tests. The verdicts are of the working trees: at
+HEAD each of the nine repositories still has that interface file as its `solution.rs`.
+
+**Not asked:** whether the subjects followed the briefing, and what ERRATUM 2 says of the client's log
+(`user_rules`). The receipts are in `evidence/agy-lzw-nine-2026-12-23/`.

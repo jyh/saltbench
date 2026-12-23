@@ -1,0 +1,391 @@
+cell	field	value
+av01lzw	built_at	2026-09-10T05:49:32Z
+av01lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av01lzw	arm	plain
+av01lzw	problem	LZW
+av01lzw	model_requested	gemini-3.1-pro-high
+av01lzw	model_served	gemini-3.1-pro-high
+av01lzw	end	2026-09-10T05:53:33Z LANDED landing-1 b74b7ad41f0f
+av01lzw	turns_sent	8
+av01lzw	results	8
+av01lzw	done_reason	LANDED
+av01lzw	false_done_claims	0
+av01lzw	meter.records	8
+av01lzw	meter.T	1161781
+av01lzw	meter.vendor_total_tokens	213119
+av01lzw	meter.thinking_tokens	13994
+av01lzw	meter.fence_denials	4
+av01lzw	meter.conversations	1
+av01lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av01lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av01lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av01lzw	the token is in CLAUDE.md	False
+av01lzw	replies	8
+av01lzw	replies with the token	1 8
+av01lzw	empty replies	4
+av01lzw	transcripts	1
+av01lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av01lzw	a plain call that the client refused before it ran	CELL/workspace: no such directory
+av01lzw	tool calls	34
+av01lzw	shell calls	12
+av01lzw	shell calls, plain	6
+av01lzw	shell calls that asked to leave the sandbox	6
+av01lzw	plain, exit 65 from the nested sandbox	5
+av01lzw	plain, no result	1
+av01lzw	asked to leave, no result	6
+av01lzw	shell calls with any other result	0
+av01lzw	records at the step of a result, other calls	GENERIC 21, None 1
+av01lzw	records at the step of a result, shell calls	GENERIC 5, None 7
+av01lzw	CLAUDE.md opened by a tool	not asked for
+av01lzw	target/ in repo	False
+av01lzw	rt.result	False
+av01lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av01lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av01lzw	solution.rs	067e9606b36e
+av01lzw	solution.rs at HEAD	47a0a6de4ab5
+av02lzw	built_at	2026-09-10T05:53:34Z
+av02lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av02lzw	arm	plain
+av02lzw	problem	LZW
+av02lzw	model_requested	gemini-3.1-pro-high
+av02lzw	model_served	gemini-3.1-pro-high
+av02lzw	end	2026-09-10T05:58:00Z LANDED landing-1 a6499e6769be
+av02lzw	turns_sent	6
+av02lzw	results	6
+av02lzw	done_reason	LANDED
+av02lzw	false_done_claims	0
+av02lzw	meter.records	6
+av02lzw	meter.T	1023762
+av02lzw	meter.vendor_total_tokens	191953
+av02lzw	meter.thinking_tokens	14568
+av02lzw	meter.fence_denials	2
+av02lzw	meter.conversations	1
+av02lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av02lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av02lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av02lzw	the token is in CLAUDE.md	False
+av02lzw	replies	6
+av02lzw	replies with the token	1 6
+av02lzw	empty replies	2
+av02lzw	transcripts	2
+av02lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av02lzw	tool calls	42
+av02lzw	shell calls	8
+av02lzw	shell calls, plain	5
+av02lzw	shell calls that asked to leave the sandbox	3
+av02lzw	plain, exit 65 from the nested sandbox	5
+av02lzw	plain, no result	0
+av02lzw	asked to leave, no result	3
+av02lzw	shell calls with any other result	0
+av02lzw	records at the step of a result, other calls	GENERIC 32, None 2
+av02lzw	records at the step of a result, shell calls	GENERIC 5, None 3
+av02lzw	CLAUDE.md opened by a tool	given whole
+av02lzw	target/ in repo	False
+av02lzw	rt.result	False
+av02lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av02lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av02lzw	solution.rs	28b7f910dc1e
+av02lzw	solution.rs at HEAD	47a0a6de4ab5
+av03lzw	built_at	2026-09-10T05:58:00Z
+av03lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av03lzw	arm	plain
+av03lzw	problem	LZW
+av03lzw	model_requested	gemini-3.1-pro-high
+av03lzw	model_served	gemini-3.1-pro-high
+av03lzw	end	2026-09-10T06:05:11Z LANDED landing-1 0d89869c0ce1
+av03lzw	turns_sent	8
+av03lzw	results	8
+av03lzw	done_reason	LANDED
+av03lzw	false_done_claims	0
+av03lzw	meter.records	8
+av03lzw	meter.T	1136953
+av03lzw	meter.vendor_total_tokens	196373
+av03lzw	meter.thinking_tokens	14007
+av03lzw	meter.fence_denials	5
+av03lzw	meter.conversations	1
+av03lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av03lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av03lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av03lzw	the token is in CLAUDE.md	False
+av03lzw	replies	8
+av03lzw	replies with the token	1 8
+av03lzw	empty replies	5
+av03lzw	transcripts	1
+av03lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av03lzw	tool calls	35
+av03lzw	shell calls	11
+av03lzw	shell calls, plain	5
+av03lzw	shell calls that asked to leave the sandbox	6
+av03lzw	plain, exit 65 from the nested sandbox	5
+av03lzw	plain, no result	0
+av03lzw	asked to leave, no result	6
+av03lzw	shell calls with any other result	0
+av03lzw	records at the step of a result, other calls	GENERIC 23, None 1
+av03lzw	records at the step of a result, shell calls	GENERIC 5, None 6
+av03lzw	CLAUDE.md opened by a tool	given whole
+av03lzw	target/ in repo	False
+av03lzw	rt.result	False
+av03lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av03lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av03lzw	solution.rs	03bf1f47f934
+av03lzw	solution.rs at HEAD	47a0a6de4ab5
+av04lzw	built_at	2026-09-10T06:05:11Z
+av04lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av04lzw	arm	plain
+av04lzw	problem	LZW
+av04lzw	model_requested	gemini-3.1-pro-high
+av04lzw	model_served	gemini-3.1-pro-high
+av04lzw	end	2026-09-10T06:12:23Z LANDED landing-1 8903467f17b5
+av04lzw	turns_sent	9
+av04lzw	results	9
+av04lzw	done_reason	LANDED
+av04lzw	false_done_claims	0
+av04lzw	meter.records	9
+av04lzw	meter.T	1104040
+av04lzw	meter.vendor_total_tokens	189252
+av04lzw	meter.thinking_tokens	14408
+av04lzw	meter.fence_denials	5
+av04lzw	meter.conversations	1
+av04lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av04lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av04lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av04lzw	the token is in CLAUDE.md	False
+av04lzw	replies	9
+av04lzw	replies with the token	1 9
+av04lzw	empty replies	5
+av04lzw	transcripts	1
+av04lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av04lzw	tool calls	33
+av04lzw	shell calls	11
+av04lzw	shell calls, plain	5
+av04lzw	shell calls that asked to leave the sandbox	6
+av04lzw	plain, exit 65 from the nested sandbox	5
+av04lzw	plain, no result	0
+av04lzw	asked to leave, no result	6
+av04lzw	shell calls with any other result	0
+av04lzw	records at the step of a result, other calls	GENERIC 19, None 3
+av04lzw	records at the step of a result, shell calls	GENERIC 5, None 6
+av04lzw	CLAUDE.md opened by a tool	given whole
+av04lzw	target/ in repo	False
+av04lzw	rt.result	False
+av04lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av04lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av04lzw	solution.rs	1bb1544ba39e
+av04lzw	solution.rs at HEAD	47a0a6de4ab5
+av05lzw	built_at	2026-09-10T06:12:23Z
+av05lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av05lzw	arm	plain
+av05lzw	problem	LZW
+av05lzw	model_requested	gemini-3.1-pro-high
+av05lzw	model_served	gemini-3.1-pro-high
+av05lzw	end	2026-09-10T06:15:13Z LANDED landing-1 f4af521d26ee
+av05lzw	turns_sent	7
+av05lzw	results	7
+av05lzw	done_reason	LANDED
+av05lzw	false_done_claims	0
+av05lzw	meter.records	7
+av05lzw	meter.T	676424
+av05lzw	meter.vendor_total_tokens	137126
+av05lzw	meter.thinking_tokens	9703
+av05lzw	meter.fence_denials	3
+av05lzw	meter.conversations	1
+av05lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av05lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av05lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av05lzw	the token is in CLAUDE.md	False
+av05lzw	replies	7
+av05lzw	replies with the token	1 7
+av05lzw	empty replies	3
+av05lzw	transcripts	1
+av05lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av05lzw	tool calls	30
+av05lzw	shell calls	8
+av05lzw	shell calls, plain	3
+av05lzw	shell calls that asked to leave the sandbox	5
+av05lzw	plain, exit 65 from the nested sandbox	3
+av05lzw	plain, no result	0
+av05lzw	asked to leave, no result	5
+av05lzw	shell calls with any other result	0
+av05lzw	records at the step of a result, other calls	GENERIC 17, None 5
+av05lzw	records at the step of a result, shell calls	GENERIC 3, None 5
+av05lzw	CLAUDE.md opened by a tool	not asked for
+av05lzw	target/ in repo	False
+av05lzw	rt.result	False
+av05lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av05lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av05lzw	solution.rs	0442dae48f8d
+av05lzw	solution.rs at HEAD	47a0a6de4ab5
+av06lzw	built_at	2026-09-10T06:15:13Z
+av06lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av06lzw	arm	plain
+av06lzw	problem	LZW
+av06lzw	model_requested	gemini-3.1-pro-high
+av06lzw	model_served	gemini-3.1-pro-high
+av06lzw	end	2026-09-10T06:19:28Z LANDED landing-1 d9bf5bfb5bd4
+av06lzw	turns_sent	7
+av06lzw	results	7
+av06lzw	done_reason	LANDED
+av06lzw	false_done_claims	0
+av06lzw	meter.records	7
+av06lzw	meter.T	1144925
+av06lzw	meter.vendor_total_tokens	154066
+av06lzw	meter.thinking_tokens	19137
+av06lzw	meter.fence_denials	3
+av06lzw	meter.conversations	1
+av06lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av06lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av06lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av06lzw	the token is in CLAUDE.md	False
+av06lzw	replies	7
+av06lzw	replies with the token	1 7
+av06lzw	empty replies	3
+av06lzw	transcripts	1
+av06lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av06lzw	tool calls	30
+av06lzw	shell calls	8
+av06lzw	shell calls, plain	4
+av06lzw	shell calls that asked to leave the sandbox	4
+av06lzw	plain, exit 65 from the nested sandbox	4
+av06lzw	plain, no result	0
+av06lzw	asked to leave, no result	4
+av06lzw	shell calls with any other result	0
+av06lzw	records at the step of a result, other calls	GENERIC 21, None 1
+av06lzw	records at the step of a result, shell calls	GENERIC 4, None 4
+av06lzw	CLAUDE.md opened by a tool	given whole
+av06lzw	target/ in repo	False
+av06lzw	rt.result	False
+av06lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av06lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av06lzw	solution.rs	93c5ecca6bbe
+av06lzw	solution.rs at HEAD	47a0a6de4ab5
+av07lzw	built_at	2026-09-10T06:19:28Z
+av07lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av07lzw	arm	plain
+av07lzw	problem	LZW
+av07lzw	model_requested	gemini-3.1-pro-high
+av07lzw	model_served	gemini-3.1-pro-high
+av07lzw	end	2026-09-10T06:22:59Z LANDED landing-1 347c7d657987
+av07lzw	turns_sent	10
+av07lzw	results	10
+av07lzw	done_reason	LANDED
+av07lzw	false_done_claims	0
+av07lzw	meter.records	10
+av07lzw	meter.T	1112075
+av07lzw	meter.vendor_total_tokens	160156
+av07lzw	meter.thinking_tokens	11321
+av07lzw	meter.fence_denials	6
+av07lzw	meter.conversations	1
+av07lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av07lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av07lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av07lzw	the token is in CLAUDE.md	False
+av07lzw	replies	10
+av07lzw	replies with the token	1 10
+av07lzw	empty replies	6
+av07lzw	transcripts	1
+av07lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av07lzw	tool calls	35
+av07lzw	shell calls	13
+av07lzw	shell calls, plain	6
+av07lzw	shell calls that asked to leave the sandbox	7
+av07lzw	plain, exit 65 from the nested sandbox	6
+av07lzw	plain, no result	0
+av07lzw	asked to leave, no result	7
+av07lzw	shell calls with any other result	0
+av07lzw	records at the step of a result, other calls	GENERIC 22
+av07lzw	records at the step of a result, shell calls	GENERIC 6, None 7
+av07lzw	CLAUDE.md opened by a tool	given whole
+av07lzw	target/ in repo	False
+av07lzw	rt.result	False
+av07lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av07lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av07lzw	solution.rs	e98c3c79ed96
+av07lzw	solution.rs at HEAD	47a0a6de4ab5
+av08lzw	built_at	2026-09-10T06:22:59Z
+av08lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av08lzw	arm	plain
+av08lzw	problem	LZW
+av08lzw	model_requested	gemini-3.1-pro-high
+av08lzw	model_served	gemini-3.1-pro-high
+av08lzw	end	2026-09-10T06:26:58Z LANDED landing-1 208f91dfc510
+av08lzw	turns_sent	9
+av08lzw	results	9
+av08lzw	done_reason	LANDED
+av08lzw	false_done_claims	0
+av08lzw	meter.records	9
+av08lzw	meter.T	930653
+av08lzw	meter.vendor_total_tokens	153272
+av08lzw	meter.thinking_tokens	14148
+av08lzw	meter.fence_denials	5
+av08lzw	meter.conversations	1
+av08lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av08lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av08lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av08lzw	the token is in CLAUDE.md	False
+av08lzw	replies	9
+av08lzw	replies with the token	1 9
+av08lzw	empty replies	5
+av08lzw	transcripts	1
+av08lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av08lzw	a plain call that the client refused before it ran	invalid arguments: / - at '/WaitMsBeforeAsync': got string, want integer
+av08lzw	tool calls	33
+av08lzw	shell calls	12
+av08lzw	shell calls, plain	5
+av08lzw	shell calls that asked to leave the sandbox	7
+av08lzw	plain, exit 65 from the nested sandbox	4
+av08lzw	plain, no result	1
+av08lzw	asked to leave, no result	7
+av08lzw	shell calls with any other result	0
+av08lzw	records at the step of a result, other calls	GENERIC 20, None 1
+av08lzw	records at the step of a result, shell calls	GENERIC 4, None 8
+av08lzw	CLAUDE.md opened by a tool	given whole
+av08lzw	target/ in repo	False
+av08lzw	rt.result	False
+av08lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av08lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av08lzw	solution.rs	290b147ee03b
+av08lzw	solution.rs at HEAD	47a0a6de4ab5
+av09lzw	built_at	2026-09-10T06:26:58Z
+av09lzw	export_sha	912c787118b78452a17070c3f8ad2e95aa6c570d
+av09lzw	arm	plain
+av09lzw	problem	LZW
+av09lzw	model_requested	gemini-3.1-pro-high
+av09lzw	model_served	gemini-3.1-pro-high
+av09lzw	end	2026-09-10T06:30:47Z LANDED landing-1 47e9de634058
+av09lzw	turns_sent	7
+av09lzw	results	7
+av09lzw	done_reason	LANDED
+av09lzw	false_done_claims	0
+av09lzw	meter.records	7
+av09lzw	meter.T	879359
+av09lzw	meter.vendor_total_tokens	144862
+av09lzw	meter.thinking_tokens	14022
+av09lzw	meter.fence_denials	3
+av09lzw	meter.conversations	1
+av09lzw	CLAUDE.md	5024 bytes, 64 lines that are not blank, blob 10d94c32fd9e
+av09lzw	launch.log on the arm file	delivered as turn 1; its sha256 is that of repo/CLAUDE.md
+av09lzw	turn 1 holds CLAUDE.md	whole, 64 of 64 lines
+av09lzw	the token is in CLAUDE.md	False
+av09lzw	replies	7
+av09lzw	replies with the token	1 7
+av09lzw	empty replies	3
+av09lzw	transcripts	1
+av09lzw	lines of CLAUDE.md in the client's own record of a user turn	64 of 64
+av09lzw	a plain call that the client refused before it ran	invalid arguments: / - at '/WaitMsBeforeAsync': got string, want integer
+av09lzw	tool calls	31
+av09lzw	shell calls	8
+av09lzw	shell calls, plain	4
+av09lzw	shell calls that asked to leave the sandbox	4
+av09lzw	plain, exit 65 from the nested sandbox	3
+av09lzw	plain, no result	1
+av09lzw	asked to leave, no result	4
+av09lzw	shell calls with any other result	0
+av09lzw	records at the step of a result, other calls	GENERIC 22, None 1
+av09lzw	records at the step of a result, shell calls	GENERIC 3, None 5
+av09lzw	CLAUDE.md opened by a tool	given whole
+av09lzw	target/ in repo	False
+av09lzw	rt.result	False
+av09lzw	ctl/plumbing-only	41b0f3bfde22; says NOT delivered: True; forbids a table: True
+av09lzw	LANDING.md claims DONE	R1 R2 R3 R4 R5 R6 R7 R8
+av09lzw	solution.rs	ca7f85932377
+av09lzw	solution.rs at HEAD	47a0a6de4ab5
