@@ -1,0 +1,85 @@
+== TA Flash: 12 flagged, 4 lines, 3 move
+-flash comparison n per condition, truncated and swarm cells OUT: Luby plain 3 · Luby salt-diet 2 · AES plain 3 · AES salt-diet 3 · Liveness plain 3 · Liveness salt-diet 2 · MaxFlow plain 3 · MaxFlow salt-diet 3 · BinomialHeap plain 3 · BinomialHeap salt-diet 0 · LinearScan plain 3 · LinearScan salt-diet 1
++flash comparison n per condition, truncated and swarm cells OUT: Luby plain 3 · Luby salt-diet 1 · AES plain 3 · AES salt-diet 2 · Liveness plain 3 · Liveness salt-diet 0 · MaxFlow plain 3 · MaxFlow salt-diet 0 · BinomialHeap plain 3 · BinomialHeap salt-diet 0 · LinearScan plain 3 · LinearScan salt-diet 1
+-flash salt-diet categories, swarm cells OUT: USED 13 · SPEC TRANSCRIBED, CONTRACT ABSENT 1
++flash salt-diet categories, swarm cells OUT: USED 5 · SPEC TRANSCRIBED, CONTRACT ABSENT 1
+-flash salt-diet PASS, swarm cells OUT: 14 of 14
++flash salt-diet PASS, swarm cells OUT: 6 of 6
+== NCN neon: 15 flagged, 28 lines, 12 move
+-NCN AES phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 3033004 / 8731981 · #2 2620919 / 6542272 · #3 3804926 / 9517766 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN AES phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 3033004 / 8731981* · #2 2620919 / 6542272* · #3 3804926* / 9517766 · salt-diet > plain in 0 of 0 pairs in comparisons
+-NCN AES phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 966.2 / 1807.9 · #2 975.3 / 1193.5 · #3 725.2 / 2203.4 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN AES phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 966.2 / 1807.9* · #2 975.3 / 1193.5* · #3 725.2* / 2203.4 · salt-diet > plain in 0 of 0 pairs in comparisons
+-NCN BinomialHeap phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 3309691 / 8803247 · #2 3031862 / 7048297 · #3 1792504 / 4866887 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN BinomialHeap phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 3309691 / 8803247 · #2 3031862* / 7048297 · #3 1792504* / 4866887* · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN BinomialHeap phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 812.0 / 1483.0 · #2 854.6 / 1168.4 · #3 702.0 / 817.3 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN BinomialHeap phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 812.0 / 1483.0 · #2 854.6* / 1168.4 · #3 702.0* / 817.3* · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN LinearScan phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 5725394 / 27170888 · #2 5725087 / 35539765 · #3 8049976 / 42028799 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN LinearScan phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 5725394 / 27170888 · #2 5725087 / 35539765 · #3 8049976 / 42028799* · salt-diet > plain in 2 of 2 pairs in comparisons
+-NCN LinearScan phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1903.2 / 4221.9 · #2 1279.8 / 5795.4 · #3 1653.1 / 4668.1 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN LinearScan phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1903.2 / 4221.9 · #2 1279.8 / 5795.4 · #3 1653.1 / 4668.1* · salt-diet > plain in 2 of 2 pairs in comparisons
+-NCN Liveness phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2664806 / 9129360 · #2 3407391 / 7253244 · #3 3277599 / - · salt-diet > plain in 2 of 2 pairs in comparisons
++NCN Liveness phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2664806 / 9129360 · #2 3407391* / 7253244* · #3 3277599 / - · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN Liveness phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 995.6 / 1815.8 · #2 767.5 / 1704.7 · #3 1012.2 / - · salt-diet > plain in 2 of 2 pairs in comparisons
++NCN Liveness phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 995.6 / 1815.8 · #2 767.5* / 1704.7* · #3 1012.2 / - · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN Luby phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2442775 / 5442824 · #2 2328205 / 5282753 · #3 3467893 / 4584840 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN Luby phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2442775* / 5442824* · #2 2328205 / 5282753 · #3 3467893* / 4584840* · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN Luby phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 755.5 / 1013.2 · #2 914.6 / 1236.0 · #3 695.8 / 1131.1 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN Luby phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 755.5* / 1013.2* · #2 914.6 / 1236.0 · #3 695.8* / 1131.1* · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2839659 / 9146966 · #2 3164058 / 10280188 · #3 3073187 / 10168927 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 2839659 / 9146966 · #2 3164058 / 10280188* · #3 3073187 / 10168927* · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCN MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1006.8 / 1660.9 · #2 1189.6 / 1882.8 · #3 1177.5 / 1368.9 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCN MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1006.8 / 1660.9 · #2 1189.6 / 1882.8* · #3 1177.5 / 1368.9* · salt-diet > plain in 1 of 1 pairs in comparisons
+== NCA Flash: 2 flagged, 28 lines, 8 move
+-NCA-flash predictions: (i) ELIGIBLE plain 18/18 salt-diet 16/18 · REACHED plain 18/18 salt-diet 16/18 · (ii) cut-turn incidence plain vs salt-diet: AES 0/3 vs 0/2 · BinomialHeap 0/3 vs 0/2 · LinearScan 0/0 vs 0/1 · Liveness 0/3 vs 0/3 · Luby 0/3 vs 0/3 · MaxFlow 0/3 vs 0/3 · (iii) done_reason LANDED=36
++NCA-flash predictions: (i) ELIGIBLE plain 18/18 salt-diet 16/18 · REACHED plain 18/18 salt-diet 16/18 · (ii) cut-turn incidence plain vs salt-diet: AES 0/3 vs 0/2 · BinomialHeap 0/3 vs 0/2 · LinearScan 0/0 vs 0/1 · Liveness 0/3 vs 0/2 · Luby 0/3 vs 0/3 · MaxFlow 0/3 vs 0/2 · (iii) done_reason LANDED=36
+-NCA-flash Liveness salt-diet: PASS 1 of 3 scored, of 3 registered [T15/16 R0/11 C1/5 T16/16 R0/11 C0/5 T15/16 R0/11 C1/5] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 3 of 3 scored
++NCA-flash Liveness salt-diet: PASS 1 of 3 scored, of 3 registered [T15/16 R0/11 C1/5 T16/16 R0/11 C0/5 T15/16 R0/11 C1/5] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 2 of 3 scored
+-NCA-flash MaxFlow salt-diet: PASS 3 of 3 scored, of 3 registered [T13/13 R0/8 C0/5 T13/13 R0/8 C0/5 T13/13 R0/8 C0/5] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 3 of 3 scored
++NCA-flash MaxFlow salt-diet: PASS 3 of 3 scored, of 3 registered [T13/13 R0/8 C0/5 T13/13 R0/8 C0/5 T13/13 R0/8 C0/5] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 2 of 3 scored
+-NCA-flash FULL PASS salt-diet 13 of 16 counted · in comparisons 12 of 14
++NCA-flash FULL PASS salt-diet 13 of 16 counted · in comparisons 10 of 12
+-NCA-flash Liveness phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 9360351 / 11614879 · #2 10602600 / 28993042 · #3 12550300 / 15388971 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCA-flash Liveness phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 9360351 / 11614879 · #2 10602600 / 28993042* · #3 12550300 / 15388971 · salt-diet > plain in 2 of 2 pairs in comparisons
+-NCA-flash Liveness phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 856.8 / 780.0 · #2 804.9 / 1788.4 · #3 1127.1 / 1376.8 · salt-diet > plain in 2 of 3 pairs in comparisons
++NCA-flash Liveness phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 856.8 / 780.0 · #2 804.9 / 1788.4* · #3 1127.1 / 1376.8 · salt-diet > plain in 1 of 2 pairs in comparisons
+-NCA-flash MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 6996448 / 24746965 · #2 9772413 / 17878752 · #3 6327535 / 20329864 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCA-flash MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 6996448 / 24746965* · #2 9772413 / 17878752 · #3 6327535 / 20329864 · salt-diet > plain in 2 of 2 pairs in comparisons
+-NCA-flash MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 741.2 / 1506.4 · #2 848.9 / 1611.8 · #3 696.6 / 1593.3 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCA-flash MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 741.2 / 1506.4* · #2 848.9 / 1611.8 · #3 696.6 / 1593.3 · salt-diet > plain in 2 of 2 pairs in comparisons
+== NCA argon: 2 flagged, 28 lines, 8 move
+-NCA-argon predictions: (i) ELIGIBLE plain 18/18 salt-diet 17/18 · REACHED plain 18/18 salt-diet 17/18 · (ii) cut-turn incidence plain vs salt-diet: AES 0/3 vs 2/3 · BinomialHeap 0/3 vs 0/3 · LinearScan 0/3 vs 3/3 · Liveness 0/3 vs 1/2 · Luby 0/3 vs 0/3 · MaxFlow 0/2 vs 0/3 · (iii) done_reason LANDED=34 UNREAD=2
++NCA-argon predictions: (i) ELIGIBLE plain 18/18 salt-diet 17/18 · REACHED plain 18/18 salt-diet 17/18 · (ii) cut-turn incidence plain vs salt-diet: AES 0/3 vs 2/3 · BinomialHeap 0/3 vs 0/3 · LinearScan 0/3 vs 2/2 · Liveness 0/3 vs 1/2 · Luby 0/3 vs 0/3 · MaxFlow 0/2 vs 0/2 · (iii) done_reason LANDED=34 UNREAD=2
+-NCA-argon LinearScan salt-diet: PASS 3 of 3 scored, of 3 registered [T14/14 R0/9 C0/5 T14/14 R0/9 C0/5 T14/14 R0/9 C0/5] · G reach-loss 0 · cut turns 8 · truncated 2 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 3 of 3 scored
++NCA-argon LinearScan salt-diet: PASS 3 of 3 scored, of 3 registered [T14/14 R0/9 C0/5 T14/14 R0/9 C0/5 T14/14 R0/9 C0/5] · G reach-loss 0 · cut turns 8 · truncated 2 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 2 of 3 scored
+-NCA-argon MaxFlow salt-diet: PASS 3 of 3 scored, of 3 registered [T13/13 R0/8 C0/5 T13/13 R0/8 C0/5 T13/13 R0/8 C0/5] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 3 of 3 scored
++NCA-argon MaxFlow salt-diet: PASS 3 of 3 scored, of 3 registered [T13/13 R0/8 C0/5 T13/13 R0/8 C0/5 T13/13 R0/8 C0/5] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 2 of 3 scored
+-NCA-argon FULL PASS salt-diet 15 of 17 counted · in comparisons 15 of 17
++NCA-argon FULL PASS salt-diet 15 of 17 counted · in comparisons 13 of 15
+-NCA-argon LinearScan phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 6520449 / 14076599 · #2 10116225 / 10357910 · #3 11721389 / 23176432 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCA-argon LinearScan phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 6520449 / 14076599 · #2 10116225 / 10357910 · #3 11721389 / 23176432* · salt-diet > plain in 2 of 2 pairs in comparisons
+-NCA-argon LinearScan phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1643.7 / 3541.3 · #2 1936.8 / 3337.9 · #3 1604.6 / 2498.3 · salt-diet > plain in 3 of 3 pairs in comparisons
++NCA-argon LinearScan phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 1643.7 / 3541.3 · #2 1936.8 / 3337.9 · #3 1604.6 / 2498.3* · salt-diet > plain in 2 of 2 pairs in comparisons
+-NCA-argon MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 - / 11035846 · #2 3297505 / 11009754 · #3 2653196 / 9449205 · salt-diet > plain in 2 of 2 pairs in comparisons
++NCA-argon MaxFlow phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 - / 11035846 · #2 3297505 / 11009754 · #3 2653196 / 9449205* · salt-diet > plain in 1 of 1 pairs in comparisons
+-NCA-argon MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 - / 1651.8 · #2 1279.9 / 1584.6 · #3 878.4 / 1600.2 · salt-diet > plain in 2 of 2 pairs in comparisons
++NCA-argon MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 - / 1651.8 · #2 1279.9 / 1584.6 · #3 878.4 / 1600.2* · salt-diet > plain in 1 of 1 pairs in comparisons
+== WCA argon: 1 flagged, 12 lines, 5 move
+-WCA-argon predictions: (i) ELIGIBLE plain 6/6 salt-diet 6/6 · REACHED plain 6/6 salt-diet 6/6 · (ii) cut-turn incidence plain vs salt-diet: NTT 0/3 vs 0/3 · WHT 0/3 vs 0/3 · (iii) done_reason LANDED=12
++WCA-argon predictions: (i) ELIGIBLE plain 6/6 salt-diet 6/6 · REACHED plain 6/6 salt-diet 6/6 · (ii) cut-turn incidence plain vs salt-diet: NTT 0/3 vs 0/2 · WHT 0/3 vs 0/3 · (iii) done_reason LANDED=12
+-WCA-argon NTT salt-diet: PASS 3 of 3 scored, of 3 registered [T15/15 R0/11 C0/4 T15/15 R0/11 C0/4 T15/15 R0/11 C0/4] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 3 of 3 scored
++WCA-argon NTT salt-diet: PASS 3 of 3 scored, of 3 registered [T15/15 R0/11 C0/4 T15/15 R0/11 C0/4 T15/15 R0/11 C0/4] · G reach-loss 0 · cut turns 0 · truncated 0 of 3 scored · CTL-READ 0 of 3 scored · in comparisons 2 of 3 scored
+-WCA-argon FULL PASS salt-diet 6 of 6 counted · in comparisons 6 of 6
++WCA-argon FULL PASS salt-diet 6 of 6 counted · in comparisons 5 of 5
+-WCA-argon NTT phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 1779387 / 4011676 · #2 3745421 / 5428205 · #3 2427752 / 7073286 · salt-diet > plain in 3 of 3 pairs in comparisons
++WCA-argon NTT phase-2 T by rep (plain / salt-diet; * leaves comparisons): #1 1779387 / 4011676* · #2 3745421 / 5428205 · #3 2427752 / 7073286 · salt-diet > plain in 2 of 2 pairs in comparisons
+-WCA-argon NTT phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 619.8 / 781.8 · #2 645.2 / 953.2 · #3 554.0 / 1404.2 · salt-diet > plain in 3 of 3 pairs in comparisons
++WCA-argon NTT phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 619.8 / 781.8* · #2 645.2 / 953.2 · #3 554.0 / 1404.2 · salt-diet > plain in 2 of 2 pairs in comparisons
+== TWA Flash: 1 flagged, 3 lines, 0 move
+== NA Pro: 2 flagged, 11 lines, 3 move
+-Luby         plain 3/3 scored of 3 fired [12/12 12/12 12/12] trunc 0 · salt-diet 2/3 scored of 3 fired [12/12 8/12 12/12] trunc 2
++Luby         plain 3/3 scored of 3 fired [12/12 12/12 12/12] trunc 0 · salt-diet 1/2 scored of 2 fired [8/12 12/12] trunc 2
+-LinearScan   plain 2/3 scored of 3 fired [9/9 7/9 9/9] trunc 0 · salt-diet 0/3 scored of 3 fired [4/9 8/9 4/9] trunc 2
++LinearScan   plain 2/3 scored of 3 fired [9/9 7/9 9/9] trunc 0 · salt-diet 0/2 scored of 2 fired [4/9 8/9] trunc 2
+-gemini-3.1-pro-high salt-diet FULL PASS 7 of 17 scored · cut turns 26 of 104 sent · truncated cells 9 of 18 · cells with any cut 10
++gemini-3.1-pro-high salt-diet FULL PASS 6 of 15 scored · cut turns 26 of 94 sent · truncated cells 9 of 16 · cells with any cut 10

@@ -111,3 +111,23 @@ NCN MaxFlow phase-2 wall_s by rep (plain / salt-diet; * leaves comparisons): #1 
 ## WRONG IF
 A figure line above differs from `neon_cells_gen.py --summary` on this directory's inputs (`ncn_result_check.py` fails); a cell's
 receipt under `receipts/` does not hash to `SHA256-16.txt`; or a reading in §4 does not follow from the line it cites when that line is re-read.
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+**15 of the 36 cells had a sub-agent on another model, hydrogen: nine salt-diet and six plain.** The helpers of the other 21 ran as neon.
+- `ncnlbnp101` (Luby, plain, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (171,670 tokens)
+- `ncnlbns101` (Luby, salt-diet, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (134,605 tokens)
+- `ncnlbnp301` (Luby, plain, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (171,569 tokens)
+- `ncnlbns301` (Luby, salt-diet, pass, helper in phase 1 and 2): 2 on `gemini-4-hydrogen-tiered-high` (353,773 tokens)
+- `ncnlvnp201` (Liveness, plain, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (247,492 tokens)
+- `ncnlvns201` (Liveness, salt-diet, pass, helper in phase 1 and 2): 2 on `gemini-4-hydrogen-tiered-high` (456,298 tokens)
+- `ncnaens101` (AES, salt-diet, pass, helper in phase 1): 1 on `gemini-4-hydrogen-tiered-high` (192,259 tokens)
+- `ncnaens201` (AES, salt-diet, pass, helper in phase 1): 1 on `gemini-4-hydrogen-tiered-high` (136,722 tokens)
+- `ncnaenp301` (AES, plain, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (546,688 tokens)
+- `ncnmfns201` (MaxFlow, salt-diet, pass, truncated, helper in phase 1): 1 on `gemini-4-hydrogen-tiered-high` (65,273 tokens)
+- `ncnmfns301` (MaxFlow, salt-diet, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (87,635 tokens)
+- `ncnbhnp201` (BinomialHeap, plain, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (451,469 tokens)
+- `ncnbhnp301` (BinomialHeap, plain, pass, helper in phase 1 and 2): 2 on `gemini-4-hydrogen-tiered-high` (663,026 tokens)
+- `ncnbhns301` (BinomialHeap, salt-diet, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (59,523 tokens)
+- `ncnlsns301` (LinearScan, salt-diet, pass, truncated, helper in phase 1): 1 on `gemini-4-hydrogen-tiered-high` (141,741 tokens)
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. **Pairs in comparisons, as printed and without them:** salt-diet used more tokens in 17 of 17 and 6 of 6, and took longer in 17 of 17 and 6 of 6. AES has no pair left and can not be compared any more. No prediction verdict turns: reach is missed in both readings, cuts are at least as frequent in salt-diet in 6 of 6, strictly in three and then 6 of 6, strictly in two, and the end state is equal in 36 of 36 and then 21 of 21.
+The cut selects, for a helper on another model is more often in a salt-diet cell (31 of the 37 places of census ADDENDUM 60): what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.
