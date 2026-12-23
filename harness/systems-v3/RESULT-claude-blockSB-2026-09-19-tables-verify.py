@@ -77,9 +77,10 @@ def check(path):
     D.phrase('(`LANDED %d · CAP-COST %d · DIALOG %d`)' % tuple(map(state, ('LANDED', 'CAP-COST', 'DIALOG')))); D.phrase('**The %d-column `-cells.tsv` is unchanged' % len(R[0])); D.phrase('has %d columns and NO model column' % len(R[0]))
     # ERRATUM 3
     half = lambda a: med(col(arm(a), 'final_T')); pool = re.search(r'Poolable n = (\d+) plain, (\d+) salt-diet', seven).groups(); assert 'Paxos' not in {r['ret_task'] for r in G}
-    D.phrase('%.2fx is the salt-diet total over the plain total, %d cells an arm.' % (x('final_T'), len(arm(S)))); D.phrase("Level 7's %sx is the ratio of the two medians, over the %s plain and %s salt-diet cells that it pools." % (t, *pool)); D.phrase('With medians on both sides it is %.2fx here and %sx there.' % (half(S) / half(L), t))
+    D.phrase('%.2fx is the salt-diet total over the plain total, %d cells an arm.' % (x('final_T'), len(arm(S)))); D.phrase("Level 7's %sx is the ratio of the two medians, over the %s plain and %s salt-diet cells that it pools." % (t, *pool)); late, = re.findall(r'Median T [\d,]+ → [\d,]+ \(%sx → ([\d.]+)x\)' % re.escape(t), seven); D.phrase("With medians on both sides it is %.2fx here and %sx there (%sx with the cell that level 7's ERRATUM 6 adds)." % (half(S) / half(L), t, late))
+    dia, = [r for r in R if 'DIALOG' in r['run_state']]; assert {r['extras'] for r in R} == {'none'} and {r['card_extras'] for r in G} > {'none'} and dia not in C; D.phrase('this block keeps its %s: the %s that the cap stopped, and `%s`, which ended on a dialog.' % (spelt(len(C) + 1), spelt(len(C)), dia['cell']))
     D.phrase('salt-diet is below plain in %s pairs on `retained` and in %s on `surv`, and `growth` is disjoint in %s' % (below, kin, grow))
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '607a31f9fb3b', 'bf01e5e11516')
+main(check, os.path.join(H, N + '.md'), '607a31f9fb3b', '09fa95a1ebaf')
