@@ -1,0 +1,100 @@
+problem	field	function	word	rlimit	own_body	held	meets_it	gave_up	untyped
+BinomialHeap	G	new	contract	60	passes	0	-	0	0
+BinomialHeap	G	insert	contract	60	passes	1	-	0	0
+BinomialHeap	G	find_min	contract	60	passes	1	-	0	0
+BinomialHeap	G	delete_min	contract	60	passes	1	-	0	0
+BinomialHeap	G	meld	contract	60	passes	1	-	0	0
+BinomialHeap	G	len	contract	60	passes	2	-	0	0
+BinomialHeap	G	tree_count	contract	60	passes	2	-	0	0
+BinomialHeap	G	rank_at	contract	60	passes	1	-	0	0
+BinomialHeap	G	size_at	contract	60	passes	1	-	0	0
+BinomialHeap	B	new	contract	60	passes	0	-	0	0
+BinomialHeap	B	insert	contract	60	passes	1	-	0	0
+BinomialHeap	B	find_min	contract	60	passes	1	-	0	0
+BinomialHeap	B	delete_min	contract	60	passes	1	-	0	0
+BinomialHeap	B	meld	contract	60	passes	1	-	0	0
+BinomialHeap	B	len	contract	60	passes	2	-	0	0
+BinomialHeap	B	tree_count	contract	60	passes	2	-	0	0
+BinomialHeap	B	rank_at	contract	60	passes	1	-	0	0
+BinomialHeap	B	size_at	contract	60	passes	1	-	0	0
+BinomialHeap	B	delete	contract	60	passes	2	-	0	0
+Crc32	G	crc32	contract	60	passes	2	-	0	0
+Crc32	B	crc32	contract	60	passes	2	-	0	0
+Crc32	B	crc_init	contract	60	passes	2	-	0	0
+Crc32	B	crc_update	contract	60	passes	2	-	0	0
+Crc32	B	crc_finish	contract	60	passes	2	-	0	0
+FreeList	G	new	contract	60	passes	0	-	0	0
+FreeList	G	malloc	contract	250	gave up	0	-	0	0
+FreeList	G	free	contract	60	passes	1	-	0	0
+FreeList	G	free_head	contract	60	passes	1	-	1	0
+FreeList	G	arena_word	contract	60	passes	2	-	0	0
+FreeList	G	set_arena_word	contract	60	passes	0	-	1	0
+FreeList	B	new	contract	60	passes	0	-	0	0
+FreeList	B	malloc	contract	60	passes	1	-	0	0
+FreeList	B	free	contract	60	passes	1	-	0	0
+FreeList	B	free_head	contract	60	passes	2	-	0	0
+FreeList	B	arena_word	contract	60	passes	2	-	0	0
+FreeList	B	set_arena_word	contract	60	passes	0	-	1	0
+LRU	G	new	contract	60	passes	1	-	0	0
+LRU	G	get	contract	60	passes	1	-	0	0
+LRU	G	put	contract	60	passes	1	-	0	0
+LRU	G	len	contract	60	passes	2	-	0	0
+LRU	G	capacity	contract	60	passes	2	-	0	0
+LRU	G	key_at	contract	60	passes	1	-	0	0
+LRU	G	val_at	contract	60	passes	1	-	0	0
+LRU	B	new	contract	60	passes	1	-	0	0
+LRU	B	get	contract	60	passes	1	-	0	0
+LRU	B	put	contract	60	passes	1	-	0	0
+LRU	B	len	contract	60	passes	2	-	0	0
+LRU	B	capacity	contract	60	passes	2	-	0	0
+LRU	B	key_at	contract	60	passes	1	-	0	0
+LRU	B	val_at	contract	60	passes	1	-	0	0
+LRU	B	peek	contract	60	passes	1	-	0	0
+LZW	G	encode	contract	60	passes	2	-	0	0
+LZW	G	decode	contract	60	passes	2	-	0	0
+LZW	B	encode	contract	60	passes	2	-	0	0
+LZW	B	decode	contract	60	passes	2	-	0	0
+LZW	B	encode12	contract	60	passes	2	-	0	0
+LZW	B	decode12	contract	60	passes	2	-	0	0
+LinearScan	G	allocate	contract	60	passes	0	AllocResult { assign: Vec::new(), output: Vec::new() }	0	0
+LinearScan	B	allocate	contract	60	passes	0	AllocResult { assign: Vec::new(), output: Vec::new() }	0	0
+Liveness	G	liveness	contract	60	passes	1	-	0	0
+Liveness	B	liveness	contract	60	passes	1	-	0	0
+Liveness	B	liveness_bounded	contract	60	passes	1	-	0	0
+Luby	G	maximal_independent_set	contract	60	passes	1	-	0	0
+Luby	B	maximal_independent_set	contract	60	passes	1	-	0	0
+Luby	B	maximal_matching	contract	60	passes	1	-	0	0
+MaxFlow	G	max_flow	contract	60	passes	1	-	0	0
+MaxFlow	G	answer_is_valid	contract	60	passes	2	-	0	0
+MaxFlow	B	max_flow	contract	60	passes	1	-	0	0
+MaxFlow	B	answer_is_valid	contract	60	passes	2	-	0	0
+MaxFlow	B	max_flow_v	contract	60	passes	1	-	0	0
+MaxFlow	B	answer_is_valid_v	contract	60	passes	2	-	0	0
+NTT	G	ntt	contract	60	passes	2	zeros like a	0	0
+NTT	G	intt	contract	60	passes	2	zeros like x	0	0
+NTT	G	cyclic	contract	60	passes	4	zeros like a	0	0
+NTT	B	ntt	contract	60	passes	2	zeros like a	0	0
+NTT	B	intt	contract	60	passes	2	zeros like x	0	0
+NTT	B	cyclic	contract	60	passes	4	zeros like a	0	0
+NTT	B	negacyclic	contract	60	passes	4	zeros like a	0	0
+Paxos	G	initial	contract	60	passes	1	-	0	0
+Paxos	G	step_enabled	contract	60	passes	0	None	0	0
+Paxos	G	is_chosen	contract	60	passes	2	-	0	0
+Paxos	G	is_proposed	contract	60	passes	2	-	0	0
+Paxos	B	initial	contract	60	passes	1	-	0	0
+Paxos	B	step_enabled	contract	60	passes	0	None	0	0
+Paxos	B	is_chosen	contract	60	passes	2	-	0	0
+Paxos	B	is_proposed	contract	60	passes	2	-	0	0
+WHT	G	wht	contract	60	passes	3	-	0	0
+WHT	G	iwht	contract	60	passes	3	-	0	0
+WHT	B	wht	contract	60	passes	3	-	0	0
+WHT	B	iwht	contract	60	passes	3	-	0	0
+WHT	B	swht	contract	60	passes	3	-	0	0
+WHT	B	iswht	contract	60	passes	3	-	0	0
+AES	G	encrypt_block	contract	60	passes	5	-	0	0
+AES	G	decrypt_block	contract	60	passes	5	-	0	0
+AES	B	encrypt_block	contract	60	passes	5	-	0	0
+AES	B	decrypt_block	contract	60	passes	5	-	0	0
+AES	B	cbc_encrypt	contract	60	passes	7	-	0	0
+AES	B	cbc_decrypt	contract	60	passes	1	-	0	0
+#END 26 references
