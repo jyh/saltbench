@@ -34,9 +34,10 @@ PART = re.compile(r'\s*(?:(?:[A-Z_]+=[\w./-]+ )*python3(?: -[IB]+)* [\w./-]+\.py
 
 
 def own(name, command):
-    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green; and it names its own
-    file (a checker's name begins with the file's), or runs a program that names it; what the program itself does is for its reader. A LOCAL command,
-    which this check does not run, may be one program for several files, and has to name a program of this repository"""
+    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green but a setting before
+    a program (`A=b python3 …`), which is allowed and not judged: PYTHONOPTIMIZE=1 would take the program's asserts out. It names its own
+    file (a checker's name begins with the file's), or runs a program that names it; what the program itself does is for its reader. A LOCAL
+    command, which this check does not run, may be one program for several files, and has to name a program of this repository"""
     stem, programs = os.path.basename(name).removesuffix('.md'), [os.path.join(ROOT, p) for p in re.findall(r'[\w./-]+\.py\b', command)]; there = programs and all(map(os.path.isfile, programs))
     named = there if command.startswith('LOCAL ') else stem in command or there and any(stem in open(p, encoding='utf-8').read() for p in programs)
     return bool(named) and not re.search(r'\|\||[;#\n]|(?<!&)&(?!&)', command) and all(PART.fullmatch(p) for p in re.split(r'&&|\|', command.removeprefix('LOCAL ')))
