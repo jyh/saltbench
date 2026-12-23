@@ -222,3 +222,11 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+Two cells of this block had a sub-agent on another model than the cell:
+- `nalsps03` (LinearScan, salt-diet, fail): 6 on `gemini-3.8-flash` (16,414,963 tokens); 1 on `gemini-3.8-flash-tiered` (134,206 tokens)
+- `nalbps201` (Luby, salt-diet, pass): 1 on `gemini-3.8-flash-tiered` (1,356,462 tokens)
+In 14 more, `naaeps03`, `nabhps01`, `nabhps02`, `nabhps03`, `nalspp01`, `nalsps01`, `nalsps02`, `nalvps01`, `nalvps03`, `nalbps202`, `nalbpst01`, `namfps01`, `namfps02`, `namfps03`, the helpers ran on the cell's own model under another name. This rule moves none of those.
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. Full passes of Pro salt-diet, as printed and without them: 7 of 17 and 6 of 15 of the scored cells. Prediction (i) holds in 6 of 6, strictly in six, before and after, and (ii) stays missed, for neither cell had a cut turn. No Flash cell had a helper on another model; four had one under another name (`naaefs01`, `nalsfs201`, `nalsfs203`, `nalvfs01`).
+The cut selects, for a helper on another model is more often in a salt-diet cell (31 of the 37 places of census ADDENDUM 60): what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.

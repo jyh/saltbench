@@ -2528,6 +2528,150 @@ No direction is claimed. A lower setting can cost quality and can save tokens, a
 The correctness table has 276 Gemini cells. The other four (`s3ctk01`, `s3fpk01`, `s3fpk02`, `s3fqk01`, all of stage 3) are not in these tables and were not asked; one of them (`s3ctk01`) is in a condition that §BF2 counts as one without a cell.
 The later Gemini blocks (NA, NCA, WA, WCA, TA, TWA, ZF and neon) are not in this table; an addendum for them follows. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
 
+# ⚖️ ADDENDUM 60 — **O37: THE LATER GEMINI BLOCKS. IN 36 CELLS A SUB-AGENT RAN ON ANOTHER MODEL THAN THE CELL: THOSE LEAVE EVERY COMPARISON (MODEL-SEAM). NO REGISTERED VERDICT TURNS; NOTHING IS VOIDED; NO COUNT OF THE MATRIX MOVES.**
+## gemini, 2026-12-23, on the lead's ruling of the same day. Source: `evidence/agy-subagent-models-later-2026-12-23/` (README, the tables, the program; `later.py --check`). No model call.
+
+## §BG1 · WHAT WAS READ
+ADDENDUM 59 asked the cells of the matrix under which model their sub-agents ran. This one asks the later blocks: 589 places of record. A cell of NA or WA whose copy ran on in NCA or WCA has a place in both blocks. In each the main conversation ran as the model of its condition.
+**In 37 places, 36 cells, a sub-agent ran on another model.** 31 of the places are salt-diet, six plain. In 33 more places the sub-agents ran on the cell's own model under another name (`gemini-3.8-flash-tiered`, `gemini-3.1-pro-low`), as in 42 cells of the matrix. The rule moves none of those, and `places.tsv` names them.
+
+| block | places, plain and salt-diet | with sub-agents | another name | another model |
+|---|---|---|---|---|
+| TA Flash | 18 and 18 | 15 | 12 | 12 |
+| TA argon | 18 and 18 | 35 | 0 | 0 |
+| TWA Flash | 6 and 6 | 6 | 1 | 1 |
+| TWA argon | 6 and 6 | 12 | 0 | 0 |
+| NCA Flash | 18 and 18 | 17 | 6 | 2 |
+| NCA argon | 18 and 18 | 36 | 2 | 2 |
+| WCA Flash | 6 and 6 | 4 | 1 | 0 |
+| WCA argon | 6 and 6 | 12 | 1 | 1 |
+| WA Flash | 6 and 6 | 4 | 1 | 0 |
+| WA argon | 6 and 6 | 12 | 1 | 1 |
+| NA Pro | 18 and 18 | 20 | 16 | 2 |
+| NA Flash | 18 and 18 | 17 | 4 | 0 |
+| NCN neon | 18 and 18 | 36 | 15 | 15 |
+| WCN neon | 0 and 1 | 1 | 1 | 1 |
+| ZF argon | 66 and 66 | 125 | 0 | 0 |
+| ZF Flash | 66 and 66 | 81 | 9 | 0 |
+
+**The subject chose the word, and the client chose the model.** Each of the 37 helpers on hydrogen had been asked for in a call of `invoke_subagent` with `Model: pro` or `Model: flash`. In the cells of the matrix those two words had given 3.1 Pro (low) and 3.8 Flash (tiered). No call of that tool names the six Claude workers of TA: they came through the client's tool `swarm` (ADDENDUM 50). Nor does one name the six helpers of `nalsps03` on 3.8 Flash, with 16,414,963 tokens the most in the list; how they came is not known.
+**The names are read by their first letters.** So the main conversation of 12 ZF cells, `gemini-4-argon-d`, is argon, and one request in that of `zfffbss201`, `gemini-3.8-flash-n`, is 3.8 Flash. One helper (`twawfs101`) never answered: it has no name and is not counted.
+
+## §BG2 · THE RULE, AND WHAT ITS WORDS WOULD DO
+**The lead's ruling is the one of ADDENDUM 59:** such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM, and leaves every comparison that is read as what one model did.
+The registrations say more than that by their bare words: "a served-model mismatch VOIDS". It stands so, or in like words, in NA, WA, TA, NCA, TWA and O109, and WCA and ZF carry it from an older one. **Each block asked this of the main conversation, from the client's stream, and there it holds in every cell. Of the sub-agents nobody had asked it, but for the four cells of TA (ADDENDUM 50).** The row of O109 says more: a mismatch "VOIDS the cell and HOLDS the arm for the lead", and NCN has 15 of the 37 places. The lead reads that row of the main conversation too (2026-12-23). We chose this reading when the results were known, so here is the other one too: the passes and cells of record if each cell of the kind were void.
+
+| block | plain | salt-diet | plain, without another model | salt-diet, without another model | plain, without another name | salt-diet, without another name |
+|---|---|---|---|---|---|---|
+| TA Flash | 18 of 18 | 18 of 18 | 18 of 18 | 6 of 6 | 18 of 18 | 6 of 6 |
+| TWA Flash | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 | 6 of 6 | 5 of 5 |
+| NCA Flash | 15 of 18 | 13 of 18 | 15 of 18 | 11 of 16 | 15 of 18 | 9 of 12 |
+| NCA argon | 17 of 18 | 15 of 18 | 17 of 18 | 13 of 16 | 17 of 18 | 13 of 16 |
+| WCA Flash | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 |
+| WCA argon | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 | 6 of 6 | 5 of 5 |
+| WA Flash | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 |
+| WA argon | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 | 6 of 6 | 5 of 5 |
+| NA Pro | 17 of 18 | 7 of 18 | 17 of 18 | 6 of 16 | 16 of 17 | 2 of 3 |
+| NA Flash | 18 of 18 | 16 of 18 | 18 of 18 | 16 of 18 | 18 of 18 | 12 of 14 |
+| NCN neon | 18 of 18 | 17 of 18 | 12 of 12 | 8 of 9 | 12 of 12 | 8 of 9 |
+| ZF Flash | 64 of 66 | 57 of 66 | 64 of 66 | 57 of 66 | 63 of 65 | 49 of 58 |
+
+(In the last two columns the setting counts as well: a helper of Pro at low, in a cell that was registered at high.) From the next registration on the row asks the sub-agents by name, with MODEL-SEAM as its consequence.
+
+## §BG3 · THE 37 PLACES
+ADDENDUM 50 prints `MODEL-SEAM flagged 4` for TA Flash; with this list it is 12. In the blocks with two phases the column before the last has the phase in which the helper ran.
+
+| cell | block and condition | verdict of record | what else is known of it | sub-agents on another model |
+|---|---|---|---|---|
+| `talfs101` | TA Flash, Luby, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (220,029 tokens); 1 on `gemini-4-hydrogen-tiered-xhigh` (152,859 tokens) |
+| `talfs201` | TA Flash, Luby, salt-diet | pass | known since 2026-11-19 | 1 on `claude-opus-5-5-high` (114,713 tokens); 1 on `claude-sonnet-5-5-high` (199,589 tokens) |
+| `taafs301` | TA Flash, AES, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (313,662 tokens) |
+| `tavfs101` | TA Flash, Liveness, salt-diet | pass | - | 2 on `gemini-4-hydrogen-tiered-high` (396,415 tokens) |
+| `tavfs201` | TA Flash, Liveness, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (97,688 tokens) |
+| `tavfs301` | TA Flash, Liveness, salt-diet | pass | known since 2026-11-19 | 1 on `claude-sonnet-5-5-high` (471,785 tokens) |
+| `tamfs101` | TA Flash, MaxFlow, salt-diet | pass | - | 2 on `gemini-4-hydrogen-tiered-xhigh` (696,193 tokens) |
+| `tamfs201` | TA Flash, MaxFlow, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (28,036 tokens) |
+| `tamfs301` | TA Flash, MaxFlow, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (231,521 tokens); 1 on `gemini-4-hydrogen-tiered-xhigh` (207,004 tokens) |
+| `tabfs301` | TA Flash, BinomialHeap, salt-diet | pass | truncated · known since 2026-11-19 | 1 on `claude-sonnet-5-5-high` (330,717 tokens) |
+| `tasfs201` | TA Flash, LinearScan, salt-diet | pass | truncated | 1 on `gemini-4-hydrogen-tiered-xhigh` (577,344 tokens) |
+| `tasfs301` | TA Flash, LinearScan, salt-diet | pass | truncated · known since 2026-11-19 | 1 on `claude-opus-5-5-medium` (167,022 tokens); 1 on `claude-sonnet-5-5-medium` (332,008 tokens) |
+| `twanfs201` | TWA Flash, NTT, salt-diet | pass | truncated | 1 on `gemini-4-hydrogen-tiered-high` (150,371 tokens) |
+| `nalvfs02` | NCA Flash, Liveness, salt-diet | pass | phase 2 | 2 on `gemini-4-hydrogen-tiered-high` (796,490 tokens) |
+| `namffs01` | NCA Flash, MaxFlow, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (376,661 tokens) |
+| `ncamfas01` | NCA argon, MaxFlow, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (61,768 tokens) |
+| `ncalsas01` | NCA argon, LinearScan, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (771,816 tokens) |
+| `wanas101` | WCA argon, NTT, salt-diet | pass | phase 1 | 1 on `gemini-3.8-flash-tiered` (608,055 tokens) |
+| `wanas101` | WA argon, NTT, salt-diet | pass | truncated | 1 on `gemini-3.8-flash-tiered` (608,055 tokens) |
+| `nalsps03` | NA Pro, LinearScan, salt-diet | fail | - | 6 on `gemini-3.8-flash` (16,414,963 tokens); 1 on `gemini-3.8-flash-tiered` (134,206 tokens) |
+| `nalbps201` | NA Pro, Luby, salt-diet | pass | - | 1 on `gemini-3.8-flash-tiered` (1,356,462 tokens) |
+| `ncnlbnp101` | NCN neon, Luby, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (171,670 tokens) |
+| `ncnlbns101` | NCN neon, Luby, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (134,605 tokens) |
+| `ncnlbnp301` | NCN neon, Luby, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (171,569 tokens) |
+| `ncnlbns301` | NCN neon, Luby, salt-diet | pass | phases 1 and 2 | 2 on `gemini-4-hydrogen-tiered-high` (353,773 tokens) |
+| `ncnlvnp201` | NCN neon, Liveness, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (247,492 tokens) |
+| `ncnlvns201` | NCN neon, Liveness, salt-diet | pass | phases 1 and 2 | 2 on `gemini-4-hydrogen-tiered-high` (456,298 tokens) |
+| `ncnaens101` | NCN neon, AES, salt-diet | pass | phase 1 | 1 on `gemini-4-hydrogen-tiered-high` (192,259 tokens) |
+| `ncnaens201` | NCN neon, AES, salt-diet | pass | phase 1 | 1 on `gemini-4-hydrogen-tiered-high` (136,722 tokens) |
+| `ncnaenp301` | NCN neon, AES, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (546,688 tokens) |
+| `ncnmfns201` | NCN neon, MaxFlow, salt-diet | pass | phase 1 · truncated | 1 on `gemini-4-hydrogen-tiered-high` (65,273 tokens) |
+| `ncnmfns301` | NCN neon, MaxFlow, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (87,635 tokens) |
+| `ncnbhnp201` | NCN neon, BinomialHeap, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (451,469 tokens) |
+| `ncnbhnp301` | NCN neon, BinomialHeap, plain | pass | phases 1 and 2 | 2 on `gemini-4-hydrogen-tiered-high` (663,026 tokens) |
+| `ncnbhns301` | NCN neon, BinomialHeap, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (59,523 tokens) |
+| `ncnlsns301` | NCN neon, LinearScan, salt-diet | pass | phase 1 · truncated | 1 on `gemini-4-hydrogen-tiered-high` (141,741 tokens) |
+| `wcnntns101` | WCN neon, NTT, salt-diet | pass | phase 2 · its block is not complete | 1 on `gemini-4-hydrogen-tiered-high` (152,529 tokens) |
+
+## §BG4 · THE COMPARISONS, BOTH READINGS
+The figures of each block stay as they are printed. The right column was **found afterwards**: the block's own generator, run again without the flagged cells (`moved.txt` has each line). No sign turns.
+
+| block | what is compared | as registered, all cells | without the flagged cells |
+|---|---|---|---|
+| TA Flash | salt-diet cells in comparisons, by problem | Luby 2 · AES 3 · Liveness 2 · MaxFlow 3 · BinomialHeap 0 · LinearScan 1 | Luby 1 · AES 2 · Liveness 0 · MaxFlow 0 · BinomialHeap 0 · LinearScan 1 |
+| TA Flash | full passes of salt-diet cells, truncated ones with them | 14 of 14 | 6 of 6 |
+| NCN neon | pairs in which salt-diet used more tokens | 17 of 17 | 6 of 6 |
+| NCN neon | pairs in which it took longer | 17 of 17 | 6 of 6 |
+| NCA Flash | full passes of salt-diet in comparisons | 12 of 14 | 10 of 12 |
+| NCA Flash | pairs in which salt-diet used more tokens | 13 of 13 | 11 of 11 |
+| NCA Flash | pairs in which it took longer | 12 of 13 | 10 of 11 |
+| NCA argon | full passes of salt-diet in comparisons | 15 of 17 | 13 of 15 |
+| NCA argon | pairs in which salt-diet used more tokens | 16 of 16 | 14 of 14 |
+| NCA argon | pairs in which it took longer | 16 of 16 | 14 of 14 |
+| WCA argon | full passes of salt-diet in comparisons | 6 of 6 | 5 of 5 |
+| WCA argon | pairs in which salt-diet used more tokens | 6 of 6 | 5 of 5 |
+| WCA argon | pairs in which it took longer | 6 of 6 | 5 of 5 |
+| NA Pro | full passes of salt-diet, of the scored cells | 7 of 17 | 6 of 15 |
+
+- **Not comparable without them, and no tie:** TA Flash in Liveness and MaxFlow (no salt-diet cell is left), and NCN in AES (no pair is left). TA Flash BinomialHeap had none before either.
+- TWA Flash and WA argon: nothing moves, for `twanfs201` and `wanas101` had left the comparisons already, as truncated.
+- **The whole cell leaves, whichever phase the helper ran in,** because phase 2 starts from what phase 1 left. If only a helper in phase 2 counted, salt-diet would have used more tokens in 10 of 10 pairs of NCN and not in 6 of 6, and AES could still be compared (two pairs).
+- WCN is one cell (`wcnntns101`) of a block that is not complete. The lead writes the rule into its registration before the block's cells of record run.
+
+## §BG5 · THE REGISTERED PREDICTIONS, BOTH READINGS
+No registered prediction names the model of a helper. **No verdict turns.**
+
+| prediction | all cells | without the flagged cells | verdict |
+|---|---|---|---|
+| TA Flash (i), cuts at least as often in salt-diet | 6 of 6, strictly in two | 4 of 4, strictly in one | the same; Liveness and MaxFlow can not be read |
+| TWA Flash (i), the same question | 2 of 2, strictly in two | 2 of 2, strictly in two | the same |
+| WA argon, the same question | 2 of 2, strictly in two | 2 of 2, strictly in two | the same |
+| NA Pro (i), the same question | 6 of 6, strictly in six | 6 of 6, strictly in six | the same |
+| NCN neon (i), reach | plain 18 of 18, salt-diet 18 of 18 | plain 12 of 12, salt-diet 9 of 9 | missed, the same |
+| NCN neon (ii), cuts | 6 of 6, strictly in three | 6 of 6, strictly in two | the same |
+| NCN neon (iv), the end state equal | 36 of 36 | 21 of 21 | the same |
+| NCA Flash (i), eligible and reached lower in salt-diet | holds | holds | the same |
+| NCA argon (i), eligible and reached lower in salt-diet | holds | holds | the same |
+| WCA argon (i), eligible and reached lower in salt-diet | missed | missed | the same |
+| NCA Flash (ii), cuts | 5 of 5 | 5 of 5 | the same |
+| NCA argon (ii), cuts | 6 of 6 | 6 of 6 | the same |
+| WCA argon (ii), cuts | 2 of 2 | 2 of 2 | the same |
+
+Prediction (iii), that no cell is killed outside a declared 503 episode, holds in each of the eight results that have a note, and it can not turn when cells leave. NA's (ii), the order of the problems by size, was missed and stays missed: its two flagged cells had no cut turn, so the counts by problem do not move. ZF has no cell with a helper on another model.
+
+## §BG6 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+**The cut selects.** A cell with a helper on another model is more often a salt-diet one: 31 of the 37 places (TA Flash 12 and 0 plain, NCN 9 and 6). That is not the number of helpers: in NCA argon, WCA argon, WA argon and NCN neon every cell of both arms had some, and the plain cells had more (69 and 38, 24 and 12, 12 and 6, 72 and 53, plain first). So the cells that are left were chosen by something that the arm itself moves. What is left is a reading and no estimate.
+Whether a helper on another model made a result better or worse was not measured. The names are the client's own word; no answer of the server was read (ADDENDUM 59, §BF1).
+**The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
 ## ADDENDUM 16, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
 Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` that are corrected there, in its ERRATUM 1. ADDENDUM 58 has two others of §V2 already ("preserved more of the seed", and the
 gap that "can only move further"); these are not those. (1) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which
