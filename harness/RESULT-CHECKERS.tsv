@@ -115,7 +115,7 @@ harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24.md	python3 harness/sys
 harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24.md	python3 harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24-tables-verify.py
 harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md	python3 harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-verify.py
 harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md	python3 harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-tables-verify.py
-harness/systems-v3/RESULT-hidden-test-strength-v3.md	NONE
+harness/systems-v3/RESULT-hidden-test-strength-v3.md	python3 harness/systems-v3/RESULT-hidden-test-strength-v3-tables-verify.py
 harness/systems-v3/RESULT-matrix-opus-1-2026-09-08.md	python3 harness/systems-v3/RESULT-matrix-opus-1-2026-09-08-tables-verify.py
 harness/systems-v3/RESULT-n3-topup-2026-09-09.md	python3 harness/systems-v3/RESULT-n3-topup-2026-09-09-tables-verify.py
 harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	NONE

@@ -96,3 +96,19 @@ which prints `TESTS` then `REGRESSIONS` then `CLAUSE_TESTS`, it matched the subs
 ⇒ 🔑 **A WRONG NUMBER UNDER A RIGHT VERDICT READS AS CORROBORATION**, and ⇒ **A LABEL THAT IS A SUFFIX
 OF ANOTHER LABEL MUST BE MATCHED ANCHORED, NEVER BY SUBSTRING.** All three counters are now parsed by
 their own anchored labels and all three are printed.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): what `CLAUSE_TESTS 0/N` says, and where the readings are. APPENDED; everything above is unchanged.
+```
+  TESTS counts what passed; REGRESSIONS and CLAUSE_TESTS count what FAILED
+  tests not passed = the two failed counts added     in each of the 27 readings of the five B cards
+  clause tests that the five references pass         4/4 · 7/7 · 7/7 · 2/2 · 8/8     (Crc32, LRU, LZW, FreeList, Paxos)
+  what fails on the 22 mutants of the B cards        clause tests alone 14 · regressions alone 1 · both 7
+```
+1. **Section 1 explains `CLAUSE_TESTS 0/N` on the B references by "the clause is the change request's and the base does not implement it". That is wrong.** The counter
+   counts failures; the driver's own header says so. None of the clause tests fails: the reference of a B card implements the change and passes every test of it, which
+   its `TESTS` line says too, for that counts both subsets. Had the explanation been right, each of these references would have failed its own suite, and the card
+   would have been INVALID.
+2. **The two files that this result names under `results/` are in no public tree.** Their readings are in `evidence/hidden-test-strength-2026-12-23/readings.tsv` now. Three
+   mutants of LZW/B stand there without their names, which were never public; none of them is at a margin that this file prints.
+
+What does not move: the 44, every reading, score, margin and verdict, and the recommendation. Found while writing `RESULT-hidden-test-strength-v3-tables-verify.py`.
