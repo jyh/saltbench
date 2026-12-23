@@ -976,3 +976,10 @@ Neither is a result. The question was raised by the seat `paper`; that rule (a) 
 
 ## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
 `l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/correctness-v3-moved.txt`, and in `correctness-v3-moved-vs-ruled.txt` from the state of ADDENDUM 52.
+
+## NOTE (2026-12-23, gemini) on `l7cpbs03`, which has a verdict now — appended; the tables above stay as they are printed
+The row of `l7cpbs03` says UNSCORABLE, for level 7 had not scored it. Level 7's ERRATUM 6 has why it was scored later and that the ruling was not blind. The verdict is PASS, 6/6. Both readings, the second by the instrument of record with that verdict in its row:
+- P2, Pro Crc32 brownfield, salt-diet without the statement: 2 / 2 (+1 unscorable) → 3 / 3. The rate is 1 in both, as is plain's.
+- The brownfield sign of that row: `?` → `=`. P4 has greenfield only and does not move.
+- The cells: PASS 447 → 448, UNSCORABLE 4 → 3; FAIL 40 and CENSORED 10 stay.
+No other row moves, also without the MODEL-SEAM cells and from the state of census ADDENDUM 52. `l6vgfs02` stays UNSCORABLE. Source: `evidence/agy-void-cells-2026-12-23/`.
