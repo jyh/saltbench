@@ -634,3 +634,12 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 3 (2026-12-22, bench): one digit of §7. The ratio of the median wall times is 3.718x, not 3.717x. APPENDED; everything above is unchanged.
+966.2 / 259.9 is 3.7176: §7 cut the last digit off where it should have rounded. The line should read:
+```
+  salt-diet / plain     4.295x            2.676x            3.718x
+```
+No reading rests on the third decimal, and no other file of this repository quotes the figure. It was found on the day that every table of this file was
+first compared line for line with the tracked tables, by `RESULT-gemini-level7-2026-09-19-tables-verify.py`. That check derives every line of the
+tables but those that it names, each with its reason. It found no other error there. It does not read most of the prose.

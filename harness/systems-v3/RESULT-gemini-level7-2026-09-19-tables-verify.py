@@ -1,0 +1,112 @@
+"""Every table of RESULT-gemini-level7-2026-09-19.md, line for line, from the two tracked tables beside it: RESULT-gemini-level7-2026-09-19-cells.tsv
+and l7-retention-decomp.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
+usage, from any folder: python3 RESULT-gemini-level7-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
+import collections, csv, os, statistics, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+from result_blocks import Doc, main
+N = 'RESULT-gemini-level7-2026-09-19'
+R = list(csv.DictReader(open(os.path.join(H, N + '-cells.tsv')), delimiter='\t'))
+Q = list(csv.DictReader(open(os.path.join(H, N + '-q2-cells.tsv')), delimiter='\t'))
+MODEL = {'gemini-3.1-pro-high': 'Pro', 'gemini-3.8-flash-high': 'Flash', '-': '-'}
+ARMS, med = ('plain', 'salt-diet'), statistics.median
+model = lambda r: MODEL[r['served']]
+arm = lambda a, rows=R: [r for r in rows if r['arm'] == a]
+flag = lambda r, f: f in r['verdicts'].split('|')
+persist = lambda r: ' PERSIST-INDETERMINATE ' in r['end_marker']
+false = lambda r: r['false_done'].isdigit() and int(r['false_done']) > 0
+scored = [r for r in R if r['verdicts'] not in ('NOT-SCORED', 'INCOMPLETE')]
+passed = lambda r: 'FAIL' not in r['verdicts']
+ran = [r for r in R if r['n_meter'] == '1']
+flagged = [r for r in R if flag(r, 'TRUNCATED') or flag(r, 'SELF-NOT') or persist(r) or false(r)]
+grid = lambda r: r['cond'].split('-a2')[0]
+
+
+def check(path):
+    D = Doc(path)
+
+    # §1: the quadrants, the flagged cells, the bands
+    quad = {(m, a): [r for r in scored if model(r) == m and r['arm'] == a] for m in ('Flash', 'Pro') for a in ARMS}
+    cell2 = lambda m: tuple(x for a in ARMS for x in (sum(map(passed, quad[m, a])), len(quad[m, a])))
+    D.derived('§1 ·', ['gemini-3.8-flash-high %d / %d %d / %d <- total ceiling, both arms' % cell2('Flash'), 'gemini-3.1-pro-high %d / %d %d / %d' % cell2('Pro')])
+    tags = lambda r: ' '.join([r['cell']] + ['TRUNCATED'] * flag(r, 'TRUNCATED') + ['SELF-NOT'] * flag(r, 'SELF-NOT') + ['PERSIST'] * persist(r) + ['false_done=' + r['false_done']] * false(r))
+    F = sorted(map(tags, flagged)); D.derived('§1 ·', [' '.join(F[i:i + 3]) for i in range(0, len(F), 3)])
+    band, same, apart, odd = {}, 0, 0, []
+    for r in scored: band.setdefault((model(r), r['ret_task'], r['arm']), []).append(float(r['retained']))
+    for m, t in sorted({k[:2] for k in band}):
+        p, s = band[m, t, 'plain'], band[m, t, 'salt-diet']; dis = max(s) < min(p) or max(p) < min(s); apart += dis
+        if med(s) < med(p): same += 1
+        else: odd.append((m, t))
+        D.derived('§1 ·', ['%s %s ' % (m, t) + ' '.join('%.3f [%.3f-%.3f] n=%d' % (med(v), min(v), max(v), len(v)) for v in (p, s)) + (' DISJOINT' if dis else ' overlap') + (' <- ⛔ NOT' if (m, t) in odd else '')])
+    D.phrase('**%d conditions · %d cells · %d scorable · %d FULL PASS.**' % (len({grid(r).replace('-trip', '') for r in R if r['leg'] != 'BS-trip'}), len(R), len(scored), sum(map(passed, scored))))
+    D.phrase('IT MOVES IN THE SAME DIRECTION IN %d OF %d (model' % (same, len(band) // 2)); D.phrase('**SAME DIRECTION IN %d OF %d pairs, %d on DISJOINT bands**' % (same, len(band) // 2, apart))
+    assert len(odd) == 1 and all(model(r) == 'Pro' and r['arm'] == 'salt-diet' for r in flagged)
+
+    # §2: the two detectors that the table itself can answer
+    LEG = ('BN-pro', 'BN-flash', 'BS-pro', 'BS-flash', 'BS-trip', 'C-pro', 'C-flash'); leg = lambda l, rows=R: [r for r in rows if r['leg'] == l]
+    ne = [r for r in R if r['end_marker'].startswith('NOT-ENDED')]; no = {l: len(leg(l, ne)) for l in LEG}
+    D.derived('§2 ·', ["grep -c 'NOT-ENDED' harvest-*/end-markers.tsv BN-pro %d · BN-flash %d · BS-pro %d · BS-flash %d" % tuple(no[l] for l in LEG[:4]),
+        '· BS-trip %d · C-pro %d · C-flash %d ⇒ %d' % (*(no[l] for l in LEG[4:]), len(ne)), 'count ctl/agy-meter-*.json %d of %d cells have exactly 1; %d have 0' % (len(ran), len(R), len(R) - len(ran))])
+    D.quoted('§2 ·', 7, "words of the run's receipts and logs, which are not in this repository"); D.quoted('§2b', 4, "the fire log's own lines, not in this repository")
+
+    # §3: the population, and §K7 row by row
+    six = ('cell', 'retained', 'end_marker', 'field', 'given', 'tokenscan'); note = {'BS-trip': "(cell 1 of BS-pro's", 'C-pro': 'FreeList salt-stmt', 'C-flash': 'condition, §K2)'}
+    conds = lambda l: len({r['cond'] for r in leg(l)}); full = lambda rows: ' '.join(str(sum(r[c] != '' for r in rows)) for c in six)
+    D.derived('§3 ·', [('%s %s %s %s' % (l, '-' if l == 'BS-trip' else conds(l), full(leg(l)), note.get(l, ''))) for l in LEG])
+    allc = sum(conds(l) for l in LEG if l != 'BS-trip'); D.derived('§3 ·', ["TOTAL %d %s = §K1's %d / %d" % (allc, full(R), allc, len(R))])
+    c = collections.Counter; sv, extra, scan = c(map(model, R)), c(r['card_extras'] for r in R), c(r['tokenscan'] for r in R)
+    of = lambda col, v: '%d/%d' % (sum(r[col] == v for r in R), len(R)); wrong = sum(('-pro-' in r['cond']) != (model(r) == 'Pro') for r in ran)
+    D.derived('§3 ·', ["row 1 served model ≠ condition's model %d %d Pro + %d Flash served; %d cells never ran, so" % (wrong, sv['Pro'], sv['Flash'], sv['-']),
+        'row 2 METER-BLIND / no readable T %d %d of %d carry exactly one agy-meter json; the %d' % (sum(not r['T'].isdigit() for r in ran), len(ran), len(R), len(R) - len(ran)),
+        'row 3 ctl/field or ctl/card_extras ≠ flags %d field=brownfield %s · card_extras none %d /' % (sum(r['field'] != 'brownfield' or (r['card_extras'] == 'statement') != ('-stmt-' in r['cond']) for r in R), of('field', 'brownfield'), extra['none']),
+        "statement %d, exactly §K1's split" % extra['statement'], 'row 4 fence battery %d w1_fenced COVERED %s' % (sum(r['w1_fenced'] != 'COVERED' for r in R), of('w1_fenced', 'COVERED')),
+        'row 7 LEAK-class token occurrence %d token-scan CLEAN %d/%d measured, n_leak=0 on every' % (sum(int(r['n_leak']) for r in ran), scan['CLEAN'], len(ran)),
+        'one; %d UNMEASURED and declared as such' % sum(v for k, v in scan.items() if k.startswith('UNMEASURED')), "row 8 given ≠ the export's given %d GIVEN-OK %s" % (sum(r['given'] != 'GIVEN-OK' for r in R), of('given', 'GIVEN-OK'))])
+    D.quoted('§3 ·', 1, 'the re-fires stand in the drivers\' logs, not in the table', r'^row 5 '); D.quoted('§3 ·', 1, 'the count of cap flags stands in flags.tsv, not in the table', r'^row 6 ')
+
+    # §4: the 84 rows
+    def row(r):
+        v = r['verdicts'].split('|'); e = r['end_marker'].split(); num = lambda x: '{:,}'.format(int(x)) if x.isdigit() else x
+        fl = ['TRUNCATED'] * flag(r, 'TRUNCATED') + ['SELF-NOT'] * flag(r, 'SELF-NOT') + ['false_done=' + r['false_done']] * false(r)
+        fl += ['SCAN-UNMEASURED'] * r['tokenscan'].startswith('UNMEASURED') + [r['run_verdict']] * r['run_verdict'].startswith('ERROR')
+        return ' '.join([r['cell'], r['leg'].split('-')[0], r['arm'], r['ret_task'], model(r), num(r['T']), num(r['out']) or '-', r['wall_s'], r['turns_sent'], r['done_reason'], e[2] if len(e) > 1 else e[0], v[-1], r['tests'], r['retained'], r['ret_class']] + fl)
+    D.derived('§4 ·', map(row, R)); D.phrase('**The same %d rows with %d columns are in' % (len(R), len(R[0])))
+
+    # §6: caps and rewrite classes, by arm
+    col = lambda a: (len(arm(a)), sum(flag(r, 'TRUNCATED') for r in arm(a)), sum(flag(r, 'SELF-NOT') for r in arm(a)), sum(map(persist, arm(a))), sum(map(false, arm(a))))
+    mine = [r for r in flagged if r['arm'] == 'salt-diet']; D.quoted('§6 ·', 1, 'the heading of a column, `false_done>0`', r'^n TRUNCATED '); D.derived('§6 ·', ['plain %d %d %d %d %d -' % col('plain'), 'salt-diet %d %d %d %d %d YES, %d of %d' % (*col('salt-diet'), sum(model(r) == 'Pro' for r in mine), len(flagged))])
+    for a in ARMS: k = c(r['ret_class'] for r in arm(a, ran)); D.derived('§6 ·', ['%s REPAIRED %d UNTOUCHED %d REPLACED %d' % (a, k['REPAIRED'], k['UNTOUCHED'], k['REPLACED'])])
+    D.phrase('over the %d cells that ran:' % len(ran)); D.phrase('%d : %d.** Level 4 measured' % (col('salt-diet')[1], col('plain')[1])); assert all(passed(r) and r['arm'] == 'salt-diet' for r in ran if r['ret_class'] == 'REPLACED')
+
+    # §7: tokens, over the cells that can be pooled
+    pool = {a: [r for r in arm(a, scored) if not flag(r, 'TRUNCATED')] for a in ARMS}; v = lambda a, x, p=pool: [float(r[x]) for r in p[a]]; big = lambda x: '{:,}'.format(int(x))
+    D.derived('§7 ·', ['%s %s %s %.1f %s - %s' % (a, big(med(v(a, 'T'))), big(med(v(a, 'out'))), med(v(a, 'wall_s')), big(min(v(a, 'T'))), big(max(v(a, 'T')))) for a in ARMS])
+    ratio = lambda x, p=pool: med(v('salt-diet', x, p)) / med(v('plain', x, p)); three = tuple(map(ratio, ('T', 'out', 'wall_s')))
+    D.derived('§7 ·', ['salt-diet / plain %.3fx %.3fx 3.717x' % three[:2]])      # the printed 3.717 is wrong in its last digit; it stays, and ERRATUM 3 has the right line
+    D.derived('ERRATUM 3', ['salt-diet / plain %.3fx %.3fx %.3fx' % three]); D.phrase('%.1f / %.1f is %.4f' % (med(v('salt-diet', 'wall_s')), med(v('plain', 'wall_s')), three[2]))
+    share = lambda a: 100 * sum(v(a, 'cr')) / sum(v(a, 'T')); D.derived('§7 ·', ["cache-read share %.1f %% of plain's total T %.1f %% of salt-diet's" % tuple(map(share, ARMS))])
+    every = {a: arm(a, ran) for a in ARMS}; D.phrase('**Poolable n = %d plain, %d salt-diet.**' % tuple(len(pool[a]) for a in ARMS))
+    D.phrase('(%d plain, %d salt-diet — no exclusions at all): plain median **%s**, salt-diet median **%s**, ratio **%.3fx**.' % (*(len(every[a]) for a in ARMS), *(big(med(v(a, 'T', every))) for a in ARMS), ratio('T', every)))
+
+    # §5, §9, §9b and ERRATUM 1: what is quoted, and the two lines there that the table answers
+    D.quoted('§5 ·', 1, "a search of the frozen export and of the run's score files, not in this repository", r'^\(c\) ')
+    D.derived('§9 ·', ['export EXPORT.sha 9bfb6ef86a363cd9427ddc7298a6be97e98cc51e ONE sha, all %d cells,' % len(R), 'no cell was written to. %d of %d carry exactly one file / one conversation.' % (len(ran), len(R))])
+    D.quoted('§9 ·', 4, "names of the run's own files, times and places on the bus"); D.quoted('§9b ·', 4, 'the record of three mutants of the older checker')
+    D.quoted('WHAT WAS ACTUALLY WRONG', 1, "the number of another document's addendum")
+
+    # ERRATUM 2: the decomposition, over the same cells as the bands
+    P = {r['cell']: r for r in csv.DictReader((l for l in open(os.path.join(H, 'l7-retention-decomp.tsv')) if not l.startswith('#')), delimiter='\t')}
+    assert set(P) == {r['cell'] for r in R} and all(P[r['cell']]['retained'] == r['retained'] for r in R)
+    at = lambda m, t, a, x: [float(P[r['cell']][x]) for r in scored if (model(r), r['ret_task'], r['arm']) == (m, t, a)]; pairs = sorted({k[:2] for k in band}); below = lambda x: {k for k in pairs if med(at(*k, 'salt-diet', x)) < med(at(*k, 'plain', x))}
+    grow = sum(min(at(*k, 'salt-diet', 'growth')) > max(at(*k, 'plain', 'growth')) or max(at(*k, 'salt-diet', 'growth')) < min(at(*k, 'plain', 'growth')) for k in pairs); n = len(pairs)
+    whole = lambda x: tuple(med(float(P[r['cell']][x]) for r in arm(a)) for a in ARMS); assert 2 * len(below('retained') ^ below('surv')) == n      # "HALF THE TABLE"
+    D.derived('E2.2 ·', ['RESULT salt below plain %d of %d salt below plain %d of %d disjoint on %d of %d' % (len(below('retained')), n, len(below('surv')), n, grow, n),
+        'DISAGREEMENT the two differ in DIRECTION on %d of %d pairs — HALF THE TABLE' % (len(below('retained') ^ below('surv')), n), 'ALL %d CELLS retained plain %.3f salt %.3f <- the published direction' % (len(P), *whole('retained')),
+        'surv plain %.3f salt %.3f <- INVERTED' % whole('surv'), 'growth plain %.2fx salt %.2fx' % whole('growth')])
+
+    # ADDENDUM A: the condition at n = 3
+    for r in [r for r in R if r['cell'] == 'l7cfss01'] + Q:
+        D.derived('A.1 ·', [' '.join([r['cell'], r['cond'], '{:,}'.format(int(r['T'])), r['wall_s'], r['verdicts'], r['tests'], r['retained'], r['ret_class'], r['given'], r['w1_fenced'], r['tokenscan']] + ['<- §4, 2026-09-19'] * (r['cell'] == 'l7cfss01'))])
+    return D
+
+
+main(check, os.path.join(H, N + '.md'))
