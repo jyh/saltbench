@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """given.py --read HOME_OF_THE_CELLS SUITES RAW > given.tsv | --tally | --check | --self-test
-Every brownfield cell is given a working component with one planted defect. For each cell of record that has a name, and for all 24 cells of level 4: is the defect still in what the cell delivered?
+Every brownfield cell is given a working component with one planted defect. For each cell of record, and for all 24 cells of level 4: is the defect still in what the cell delivered?
 Two questions, and neither reads the subject's note:
 
   the suite      the withheld suite of the problem is run on the cell's solution.rs as it stands on the disk, which is the file that the scorer reads, and on the file that the cell was given (the first
@@ -31,11 +31,13 @@ def rows(path):
 
 
 def population():
-    """(cell, model, problem, arm, extras, list): the named brownfield cells of record, and level 4's"""
-    P = {}
+    """(cell, model, problem, arm, extras, list): the brownfield cells of record, and level 4's. A COUNT row is a second way to the verdicts of a condition whose cells have rows of their own"""
+    P = {}; done = set()
     for r in rows('harness/systems-v3/CELLMAP-correctness-tables-v3-2026-10-01.tsv'):
+        if r['field'] == 'brownfield' and r['status'] == 'DONE': done.add((r['model'], r['problem'], r['arm'], r['extras']))
         if r['field'] == 'brownfield' and r['status'] == 'DONE' and r['cell'] != 'COUNT':
             assert r['cell'] not in P, r['cell']; P[r['cell']] = [r['model'], r['problem'], r['arm'], r['extras'], 'record', None]
+    three = collections.Counter(tuple(x[:4]) for x in P.values()); assert set(three) == done and set(three.values()) == {3}, ('a condition of record without its three cells', sorted(c for c in done | set(three) if three[c] != 3))
     for r in rows('evidence/level4-cells-2026-12-23/cells.tsv'):
         if r['cell'] in P:
             assert P[r['cell']][:4] == [r['model'], r['problem'], r['arm'], r['extras']], r['cell']; P[r['cell']][4:] = ['record+level4', r['root']]
@@ -150,7 +152,7 @@ def joined():
 
 def tables():
     R, bad = joined(); assert not bad, bad; Q = [r for r in R if r['list'] != 'level4']; out = []; table = lambda head, body: out.extend(['| ' + ' | '.join(head) + ' |', '|' + '---|' * len(head)] + ['| ' + ' | '.join(map(str, b)) + ' |' for b in body] + [''])
-    out += ['**The %d cells of record that have a name, by what the withheld suite says of the delivered file:**' % len(Q), '']
+    out += ['**The %d brownfield cells of record, three of each of the %d conditions, by what the withheld suite says of the delivered file:**' % (len(Q), len({(r['model'], r['problem'], r['arm'], r['extras']) for r in Q})), '']
     groups = sorted({(r['model'], r['arm']) for r in Q}); count = lambda x: [sum(kind(r) == k for r in x) or '' for k in KINDS]
     table(['model', 'arm', 'cells'] + list(KINDS), [[m, a, len(x)] + count(x) for m, a in groups for x in [[r for r in Q if (r['model'], r['arm']) == (m, a)]]] + [['all', '', len(Q)] + count(Q)])
     fail = [r for r in Q if kind(r) in KINDS[1:5]]; full = [r for r in fail if kind(r) == KINDS[1]]; part = [r for r in fail if kind(r) == KINDS[2]]; assert len(full) + len(part) == len(fail) and all(where(r) == 'same' for r in full); kept = [r for r in Q if where(r) == 'same']; assert kept == full or set(map(id, kept)) == set(map(id, full))

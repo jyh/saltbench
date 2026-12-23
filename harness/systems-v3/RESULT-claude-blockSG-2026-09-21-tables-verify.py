@@ -6,6 +6,7 @@ See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSG-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, block_title, main, table, gate_cells
 N, E = 'RESULT-claude-blockSG-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/'); A = E + 'addendumA-clbglp01-2026-09-29/'
 R, ARMS, PROB, med = table(E + 'blockSG-cells.tsv'), ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
@@ -59,8 +60,9 @@ def check(path):
     D.quoted('§6 ·', 6, 'names of the programs and of the files that the figures were made with', '2a11b2c8d194')
     late(D)
     # the numbers that the headings have in words
-    gate_cells(D)
+    gate_cells(D, N)
+    reason_notes.stand(D, reason_notes.V + N + '.md')      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'eea6d022f5f0', '35c2c68c639a')
+main(check, os.path.join(H, N + '.md'), 'eea6d022f5f0', '14da20b107e7')

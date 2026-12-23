@@ -10,7 +10,7 @@ in either file turns this red.
 ⛔ WHAT THIS DOES NOT DO (limits ride with verdicts): it checks that the DOCUMENT agrees with the
 TABLE. It does not re-score a cell, does not re-run a suite, and cannot tell you the table is right.
 """
-import csv, sys, re, os
+import csv, sys, re, os, statistics
 
 DOC = "RESULT-claude-blockSB-2026-09-19.md"
 TSV = "RESULT-claude-blockSB-2026-09-19-cells.tsv"
@@ -214,6 +214,7 @@ for col, in (("final_T",), ("final_COST",)):
         sel = (lambda L: L if t == "TOTAL" else [r for r in L if r["problem"] == t])
         p_ = sum(F(r, col) for r in sel(P)); s_ = sum(F(r, col) for r in sel(S))
         derived_ratios.add("%.2fx" % (s_ / p_))
+derived_ratios.add("%.2fx" % (statistics.median(F(r, "final_T") for r in S) / statistics.median(F(r, "final_T") for r in P)))   # ERRATUM 3
 for L in (P, S):
     for fn in (min, max):
         derived_ratios.add("%.2fx" % fn(F(r, "growth") for r in L))

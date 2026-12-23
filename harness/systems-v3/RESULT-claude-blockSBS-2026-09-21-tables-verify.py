@@ -4,6 +4,7 @@ ERRATUM 1 is derived from the tables of blocks O, OS, SB, SC, SG and SS as well.
 usage, from any folder: python3 RESULT-claude-blockSBS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, block_title, conditions, exit_codes, keyed, main, table
 N, E = 'RESULT-claude-blockSBS-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockSBS-cells.tsv'), keyed(table(E + 'blockSBS-retention-decomp.tsv'), 'cell')
@@ -59,7 +60,8 @@ def check(path):
     here = {m[1] for f in os.listdir(H) for m in [re.fullmatch(r'RESULT-claude-block([A-Z]+)-2026-09-(?:19|21)\.md', f)] if m}; assert here == set(hit) and len(hit) == 7 and not any(p[0] for _, p in hit.values()) and [k for k in hit if not hit[k][0][0]] == ['OS']
     assert not any('yes' in (r['p1_capped'], r['p2_capped']) for r in table(E + 'blockSC-cells.tsv') if r['arm'] == L)
     D.phrase('Of the seven Claude blocks of the matrix six have salt-diet cells that the cap stopped: ' + ', '.join('%s %d of %d' % (k, *hit[k][0]) for k in ('SB', 'O', 'SG', 'SS', 'SBS')) + ', and SC %d of %d in its first phase. Block OS has none.' % hit['SC'][0]); D.phrase('should read %d/%d' % (passed(R), n - 1))
+    reason_notes.stand(D, reason_notes.V + N + '.md#2')      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', '4d0a949f92f0')
+main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', '0f52d171ff79')

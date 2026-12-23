@@ -441,6 +441,71 @@ def say_given(block):
         ['`%s` keeps its %s clauses and adds one' % (r['cell'], one(g['given'] for g in table(E + 'given.tsv') if (g['root'], g['cell'], g['function']) == (r['root'], r['cell'], r['function']) and int(g['clauses']) == int(g['given']) + 1)) for r in more]
 
 
+def places(block):
+    """for the dollars and the T of a block of the Claude lane: its median ratio, and by arm the number of cells, the places that hold the median, the places of the cells that the cap stopped, and the
+    cells at or below the median in which the meter marks an interrupted turn: (cell, place, how many times its own figure the median is; of two holders, the lower one)"""
+    R = table(V + 'RESULT-claude-blockSB-2026-09-19-cells.tsv' if block == 'SB' else CLAUDE + 'block%s-cells.tsv' % block); raw = collections.defaultdict(list); out = {}
+    for r in table('evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv'): raw[r['cell']].append(r)
+    for u, k in (('COST', 'final_COST'), ('T', 'final_T')):
+        out[u] = {}
+        for a in ARMS:
+            v = sorted((float(r[k]), r['cell'], r['capped'].lower() == 'yes') for r in R if r['arm'] == a); n = len(v); hold = sorted({(n + 1) // 2, n // 2 + 1}); low = v[hold[0] - 1][0]; assert len({x for x, _, _ in v}) == n
+            assert all(len(raw[c]) == 1 and abs(float(raw[c][0][u]) - x) < 5.1e-4 for x, c, _ in v), 'the table of the block and the meter do not agree'; stopped = [i for i, (_, _, cut) in enumerate(v, 1) if cut]
+            assert not [i for i in stopped if i <= hold[-1]], 'a stopped cell holds the median, or stands below it'
+            out[u][a] = n, hold, stopped, [(c, i, None if i in hold else low / x) for i, (x, c, _) in enumerate(v, 1) if i <= hold[-1] and 'UNDERSTATED' in raw[c][0]['void']], statistics.median(x for x, _, _ in v)
+        out[u]['ratio'] = out[u]['salt-diet'][4] / out[u]['plain'][4]
+    assert not out['COST']['plain'][2], 'a plain cell was stopped'
+    return out
+
+
+both = lambda v: ' and '.join([', '.join(map(str, v[:-1])), str(v[-1])]) if len(v) > 1 else str(v[0])
+
+
+def say_places(block):
+    """why the cap does not move the median of this block, and which other cells could"""
+    P = places(block); n, hold, _, _, _ = P['COST']['salt-diet']; stop = {u: P[u]['salt-diet'][2] for u in P}; k = len(stop['COST']); where = lambda v: 'place%s %s' % ('s' * (len(v) > 1), both(v)); out = []
+    if k:
+        out.append('The median of salt-diet is at %s of %d, and %s that the cap stopped %s at %s.' % (where(hold), n, 'the one cell' if k == 1 else 'the %d cells' % k, 'is' if k == 1 else 'are',
+                   where(stop['COST']) + ' in dollars and in T' if stop['COST'] == stop['T'] else '%s in dollars and at %s in T' % (where(stop['COST']), where(stop['T']))))
+        out.append('the cap is no reason to call %.2fx a lower bound, nor %.2fx, the ratio of the medians in T' % (P['COST']['ratio'], P['T']['ratio']))
+    for u, name in (('COST', 'In dollars'), ('T', 'In T')):
+        hit = [('`%s` (%s, place %d of %d%s)' % (c, a, i, P[u][a][0], ', which holds the median' if lack is None else ', x%.3f' % lack)) for a in ARMS for c, i, lack in P[u][a][3]]
+        if hit: out.append('%s: %s' % (name, both(hit)))
+    if not any(P[u][a][3] for u in P for a in ARMS): out.append('no cell at or below a median of this block has that mark')
+    return out
+
+
+def say_shared():
+    """blocks SG and SS on the problems that both have"""
+    G, S = table(CLAUDE + 'blockSG-cells.tsv'), table(CLAUDE + 'blockSS-cells.tsv'); here = {r['problem'] for r in S}; more = {r['problem'] for r in G} - here; assert more == {'Paxos'} and here < {r['problem'] for r in G}
+    assert {r['status'] for r in table(V + 'CELLMAP-correctness-tables-v3-2026-10-01.tsv') if (r['model'], r['problem'], r['field'], r['extras']) == ('claude-sonnet-5', 'Paxos', 'greenfield', 'statement')} == {'INEXPR'}
+    med = lambda R, a: statistics.median(float(r['final_COST']) for r in R if r['arm'] == a); same = [r for r in G if r['problem'] in here]; ratio = lambda R: med(R, 'salt-diet') / med(R, 'plain')
+    return ['On the %d problems that both blocks have, the ratio of the medians is %.2fx in block SG (%d cells) and %.2fx here.' % (len(here), ratio(same), len(same), ratio(S))]
+
+
+def say_two_models():
+    """blocks OS and SBS: the same problems, one field and one treatment, two models"""
+    O, S = table(CLAUDE + 'blockOS-cells.tsv'), table(CLAUDE + 'blockSBS-cells.tsv'); C = {r['cell']: r for r in table(V + 'CELLMAP-correctness-tables-v3-2026-10-01.tsv')}; kind = lambda R, *k: {tuple(C[r['cell']][x] for x in k) for r in R}
+    assert kind(O, 'problem', 'field', 'arm', 'extras') == kind(S, 'problem', 'field', 'arm', 'extras') and kind(O, 'model') == {('claude-opus-5',)} and kind(S, 'model') == {('claude-sonnet-5',)}
+    n = one(sum(r['arm'] == a for r in R) for R in (O, S) for a in ARMS); a, b = places('OS'), places('SBS'); return ['Block SBS has the same %d problems, the same field and the same treatment on Sonnet, with %d cells an arm in both blocks: %.2fx there and %.2fx here in dollars, %.2fx and %.2fx in T.' % (len({r['problem'] for r in O}), n, b['COST']['ratio'], a['COST']['ratio'], b['T']['ratio'], a['T']['ratio'])]
+
+
+SIX = 'SB O SG SS SBS OS'.split()
+
+
+def block_places():
+    out = [('block', 'dollars', 'T', 'cells', 'the median', 'the stopped cells, in dollars', 'in T', 'marked at or below a median, in dollars')]
+    for b in SIX:
+        P = places(b); n, hold, cut, _, _ = P['COST']['salt-diet']; pl = lambda v: ', '.join(map(str, v)) if v else 'none'; marked = [(c, i) for a in ARMS for c, i, _ in P['COST'][a][3]]
+        out.append((b, '%.2fx' % P['COST']['ratio'], '%.2fx' % P['T']['ratio'], str(n), pl(hold), pl(cut), pl(P['T']['salt-diet'][2]), ' '.join('%s (%d)' % x for x in marked) or 'none'))
+    w = [max(map(len, c)) for c in zip(*out)]; return ['  '.join(c.ljust(k) for c, k in zip(r, w)).rstrip() for r in out]
+
+
+def say_six():
+    none = [b for b in SIX if not any(places(b)[u][a][3] for u in ('COST', 'T') for a in ARMS)]; assert none == ['O']
+    return ['In %d of the six blocks, all but block O, a cell at or below a median has it.' % (len(SIX) - len(none))]
+
+
 SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-2026-09-12.md': say_stage3, V + 'RESULT-claude-blockSC-2026-09-21.md': say_sc, V + 'RESULT-claude-blockSB-2026-09-19.md': say_sb,
        V + 'RESULT-matrix-opus-1-2026-09-08.md': say_matrix, V + 'RESULT-n3-topup-2026-09-09.md': say_n3, V + 'RESULT-cost-tables-v3-2026-09-29.md': say_cost, V + 'RESULT-p1-greenfield-2026-09-13.md': say_p1,
        V + 'RESULT-gemini-flash-level5-2026-09-15.md': say_level5, V + 'RESULT-gemini-level6-2026-09-17.md': say_level6,
@@ -459,7 +524,9 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        'RESULT-amend16-driver-2026-09-02.md': say_amend16, 'RESULT-DT-sonnet-probe-2026-09-02.md': say_dt, 'RESULT-DY-deepswe-scout-2026-09-02.md': say_dy, 'RESULT-amend11-stageC-2026-09-01.md': say_amend11,
        'RESULT-amend13-AW-2026-09-02.md': say_amend13, 'RESULTS-stage0-2026-08-29.md': say_stage0, 'RESULT-o90-stage1-truth-axis-2026-10-31.md': say_truth, 'RESULT-o90-stage1-rowR-2026-10-28.md': say_row_r,
        V + 'RESULT-statement-arm-2026-09-09.md': say_statement, V + 'RESULT-stepg-opus-specchange-2026-09-29.md': say_stepg,
-       V + 'CENSUS-full-matrix-2026-09-14.md#2': say_tail, V + 'DIFF-O57-remeter-2026-10-13.md': say_tail}
+       V + 'CENSUS-full-matrix-2026-09-14.md#2': say_tail, V + 'DIFF-O57-remeter-2026-10-13.md': say_tail,
+       V + 'RESULT-claude-blockO-2026-09-21.md': lambda: say_places('O'), V + 'RESULT-claude-blockSG-2026-09-21.md': lambda: say_places('SG'), V + 'RESULT-claude-blockSS-2026-09-21.md#2': lambda: say_places('SS') + say_shared(),
+       V + 'RESULT-claude-blockSBS-2026-09-21.md#2': lambda: say_places('SBS'), V + 'RESULT-claude-blockOS-2026-09-21.md#2': lambda: say_places('OS') + say_two_models(), V + 'CENSUS-full-matrix-2026-09-14.md#3': say_six}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
@@ -502,6 +569,12 @@ PIN = {
     V + 'RESULT-stepg-opus-specchange-2026-09-29.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'e069ce0c3a87'),
     V + 'CENSUS-full-matrix-2026-09-14.md#2': ('## ADDENDUM 58, NOTE 1 (2026-12-23, bench)', '3cf6675d8346'),
     V + 'DIFF-O57-remeter-2026-10-13.md': ('## NOTE (2026-12-23, bench)', '56c09dee5eb1'),
+    V + 'RESULT-claude-blockO-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '62803a915ca4'),
+    V + 'RESULT-claude-blockSG-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', '8a5810704f80'),
+    V + 'RESULT-claude-blockSS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', 'a772eee42054'),
+    V + 'RESULT-claude-blockSBS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '851dcbdb82a3'),
+    V + 'RESULT-claude-blockOS-2026-09-21.md#2': ('## ⚠️ ERRATUM 2 (2026-12-23, bench)', '118c75230606'),
+    V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'd4dd4981824c'),
 }
 
 
@@ -515,7 +588,7 @@ def stand(D, name):
 
 
 def block(path):
-    return block_stage3() if 'stage3' in path else []
+    return block_stage3() if 'stage3' in path else block_places() if path.endswith('CENSUS-full-matrix-2026-09-14.md#3') else []
 
 
 def parts(path, whole):

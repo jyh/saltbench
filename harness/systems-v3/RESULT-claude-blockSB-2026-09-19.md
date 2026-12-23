@@ -301,3 +301,13 @@ so their premiums are what was measured and no bound: 5.68x for Crc32, 8.05x for
 headline and the end of §7 say.
 
 What does not move: every figure. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## ⚠️ ERRATUM 3 (2026-12-23, bench): §7's "comparable pair" is a ratio of totals beside a ratio of medians, and what §8 leaves open has its answer. APPENDED; everything above is unchanged.
+*bench, when the sentences of this file were derived from the tables, which its checker does now. No figure of a table moves, and no verdict.*
+1. **§7 calls "18.59x here against 4.295x there" the comparable pair, and the two are not the same statistic.** 18.59x is the salt-diet total over the plain total, 15 cells an arm.
+   Level 7's 4.295x is the ratio of the two medians, over the 42 plain and 33 salt-diet cells that it pools. With medians on both sides it is 22.30x here and 4.295x there (4.215x
+   with the cell that level 7's ERRATUM 6 adds). The two blocks also differ in the model, in the problems (level 7 has no Paxos) and in the treatment: level 7's pool also holds cells with the
+   formal statement, and this block has none. And that pool leaves out the cells that were cut short, where this block keeps its five: the four that the cap stopped, and `clbbps01`, which ended on a dialog.
+2. **§8 item 6 says that level 7's question is open and owed.** It was answered on 2026-09-21, in ERRATUM 2 of `RESULT-gemini-level7-2026-09-19.md`: there too the separation is growth. By
+   that erratum salt-diet is below plain in 7 of 8 pairs on `retained` and in 3 of 8 on `surv`, and `growth` is disjoint in 8 of 8. It also has the ruling that §8 item 3 waits for:
+   `retained` stays the registered separator, and `surv` and `growth` are reported beside it.

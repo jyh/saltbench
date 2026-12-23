@@ -40,10 +40,10 @@ def check(path):
     D.derived('§5 ·', ['cells %d, staged at ~/bench-dry/clb-score/ and scored as they landed' % n, "meter each cell's own ctl/post-end-1.tsv model model_served_v3.py, %d of %d %s" % (n, n, m)])
     D.quoted('§5 ·', 5, 'names of the programs and of the files that the figures were made with', '7f28ff3204aa')
     D.derived('§T ·', ['%s n=%d median $%.2f · %s T total $%.2f · %s T' % (a, len(arm(a)), mc[a], big(mt[a]), tc[a], big(tt[a])) for a in ARMS])
-    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
+    reason_notes.stand(D, N); reason_notes.stand(D, reason_notes.V + N + '.md#2')      # the figures of the errata of 2026-12-23
     # the numbers that the headings have in words
-    D.heading('that the two blocks do not show', 'this block and block SG'); gate_cells(D)
+    D.heading('that the two blocks do not show', 'this block and block SG'); gate_cells(D, N)
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'b38e2733a357', 'efec9187d77c')
+main(check, os.path.join(H, N + '.md'), 'b38e2733a357', '4dde1ec3b769')
