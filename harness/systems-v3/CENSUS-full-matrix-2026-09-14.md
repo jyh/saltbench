@@ -2428,3 +2428,9 @@ ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-
 The two shares of ADDENDUM 35's point above are of a list that lacked the first phases of the sixty level-8 cells. O57's program had not found their records, and they were there.
 With them the share is 40.6 % for `gemini-3.1-pro-high`, 4.4 % for `gemini-3.8-flash-high`, and 17.4 % for the two together.
 The 9 ratios that were bounds only have a sign again, and each is above 1. `evidence/agy-meter-tail-2026-12-23/` and the last addendum of `RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md` have the figures. The "≥ 15.2 %" of ADDENDUM 35 stands as a bound.
+
+## ADDENDUM 16, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` that are corrected there. (1) "the arm that preserved more of the seed" is wrong as stated, and "the true survival gap can
+only move further in salt-diet's favour" does not follow (that file's §C, 2026-10-19). (2) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which
+has the same containment and nearly the same distance between the floors; "ITS STRONGEST FORM" falls with it (its ERRATUM 1). (3) "FOR THE THIRD TIME" left out blocks SB and O, whose capped cells §R3 and §S3
+of this census name: it is the fifth block. The comparison of the floors, 0.646 above 0.590, stands.

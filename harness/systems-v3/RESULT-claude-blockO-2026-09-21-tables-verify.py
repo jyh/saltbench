@@ -3,7 +3,7 @@ evidence/claude-lane-blocks-2026-09-21/blockO-cells.tsv and blockO-retention-dec
 usage, from any folder: python3 RESULT-claude-blockO-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, block_title, conditions, keyed, main, table
+from result_blocks import Doc, block_title, conditions, exit_codes, keyed, main, table
 N, E = 'RESULT-claude-blockO-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockO-cells.tsv'), keyed(table(E + 'blockO-retention-decomp.tsv'), 'cell')
 ARMS, PROB, med = ('plain', 'salt-diet'), ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'), statistics.median
@@ -36,6 +36,17 @@ def check(path):
     D.quoted('§7 ·', 5, 'names of the programs and of the files that the figures were made with', '517bc71d3ecc')
     # the numbers that the headings have in words
     assert round(x(tc)) == round(x(mc)) == 2; D.heading('COSTS ABOUT TWICE AS MUCH')
+    # the sentences
+    lo, hi = (lambda a, c, f=min: f(col(arm(a), c))), (lambda a, c: max(col(arm(a), c))); S, L = 'salt-diet', 'plain'; big = '{:,}'.format; q = lambda f: '**' + f + '**'
+    D.phrase('`%s` × **brownfield** × **extras=none** × {%s} × {%s} × 3 reps = **%d cells / %d conditions.**' % (m, ', '.join(PROB), ', '.join(ARMS), n, conditions(R))); D.phrase('`%s` for all %d, never taken' % (m, n))
+    assert passed(R) == n and all(len(set(r['V1_bugs_fixed'].split(' of '))) == 1 for r in R); D.phrase('BOTH ARMS REPAIR EVERY PLANTED DEFECT AND PASS EVERY TEST')
+    D.phrase('%d of %d is a SATURATED MEASURE' % (passed(R), n)); D.phrase('saturated at %d/%d' % (passed(R), n)); D.phrase('`retained` SEPARATES THE TWO ARMS WITH NO OVERLAP AT ALL')
+    assert lo(L, 'surv') < lo(S, 'surv') and hi(S, 'surv') < hi(L, 'surv'); D.phrase('Its `surv` (%.3f–%.3f) sits *inside* plain\'s range (%.3f–%.3f)' % (lo(S, 'surv'), hi(S, 'surv'), lo(L, 'surv'), hi(L, 'surv')))
+    share = {a: total(a, 'kept') / total(a, 'seed_lines') for a in ARMS}; assert abs(share[S] - share[L]) < .05; D.phrase('a comparable fraction of the original lines is still there')
+    ends = lambda a: '%s–%s' % (big(int(lo(a, 'end_lines'))), big(int(hi(a, 'end_lines')))); D.phrase('`end_lines` **%s** against plain\'s **%s**, from seeds of %d–%d' % (ends(S), ends(L), min(col(R, 'seed_lines')), max(col(R, 'seed_lines'))))
+    assert {r['cap_unit'] for r in R} == {'COST'}; one, = capped(R); cap, = {r['cap'] for r in R}; D.phrase('IS `COST` FOR ALL %d AND THE CAP IS $%s' % (n, cap)); assert float(one['final_COST']) > float(cap)
+    D.phrase('`%s` (%s, %s) ended `CAP-COST` at **$%.2f** — **and it still passes %s and fixes %s.**' % (one['cell'], one['problem'], one['arm'], float(one['final_COST']), one['tests'], one['V1_bugs_fixed'])); assert one['suite'] == 'PASS'
+    D.phrase('the true ratio is *at least* %.2f×' % x(mc)); D.phrase('%d rows, %d columns, built by' % (n, len(R[0]))); D.phrase('all %d agreed' % n); exit_codes(D, N)
     return D
 
 

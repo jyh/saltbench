@@ -80,4 +80,4 @@ def check(path):
     D.phrase('(%s of its %s lines)' % (B['phase1/launch.log stamped after the copy'], B['phase1/launch.log lines'])); return D
 
 
-main(check, os.path.join(H, N + '.md'), '08148b767d0f', 'e868dcdbe7b5')
+main(check, os.path.join(H, N + '.md'), '08148b767d0f', '4f9e399f11af')
