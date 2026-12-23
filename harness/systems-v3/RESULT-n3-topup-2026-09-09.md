@@ -371,3 +371,9 @@ Its §4, §5 and §8, whole (§4 and §6 above cite the last two):
 ## NOTE 1 (2026-12-23, bench) on §5: LRU's premium is no longer the closest to 1.0 — appended; no figure moves
 §5 says that LRU's premium under reading B "is the closest to 1.0 any premium has come in this campaign". It was, when this file was committed. The statement arm, whose result came later on the same day, has 0.9384x for Crc32, which is nearer to 1.0 than 1.1521x.
 Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## ⚠️ ERRATUM (2026-12-23, bench) to the O37 ADDENDUM of 2026-12-15 above: its count of affected cells is too low. APPENDED; everything above is unchanged.
+*bench.* The count is 39, not 3. 3 is how many affected cells this file NAMES. The figures of this file rest on 43 cells of the Claude lane
+(`RESULT-posthoc-correctness-verdicts-2026-09-09.tsv`). The census has transcripts of only 39, and all of these are affected. For the other 4 it is
+not known. Of all these, `d6b53ee4` also shows the salt-diet gate failing at its own selftest (the O37 addendum of 2026-11-15;
+`evidence/o37-claude-gate-mkdtemp-2026-11-15/`). No other figure moves. Source: `evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDUM 62.

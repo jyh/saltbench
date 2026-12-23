@@ -310,3 +310,9 @@ tracked prices, and a line that no tracked file has with its published text.
 3. **"The closest to 1.0 any premium has come in this campaign" was overtaken on the day that it was written.** The statement arm, whose result came later on the same day, has 0.9384x for Crc32, which is nearer to 1.0 than 1.1521x.
 
 What does not move: every price, premium, sign and p-value. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## ⚠️ ERRATUM (2026-12-23, bench) to the O37 ADDENDUM of 2026-12-15 above: its count of affected cells is too low. APPENDED; everything above is unchanged.
+*bench.* The count is 36, not 5. 5 is how many affected cells this file NAMES. The figures of this file rest on 37 cells of the Claude lane
+(`RESULT-posthoc-correctness-verdicts-2026-09-09.tsv`). The census has transcripts of only 33, and all of these are affected. For the other 4 it is
+not known. The text above names 3 more affected cells, so the count is 36. No other figure moves. Source: `evidence/o37-exitcode-holds-2026-12-23/`
+and census ADDENDUM 62.

@@ -104,3 +104,9 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 The heading says that three runs were made and that two were discarded. The text under it names one discarded start, Run 1, and Run 2 is the run of record. It gives two refusals for Run 1: settings that pointed at the folder of another wave,
 then a fence that had been sealed before those settings were repaired. Whether the second refusal was a start of its own is not on record: no log that is left counts the starts. What both have is that every refusal came before the client started, with
 16 held boots and no model spend. So no cell, verdict or cost of this result comes from a discarded run, whichever number is right.
+
+## ⚠️ ERRATUM (2026-12-23, bench) to the O37 ADDENDUM of 2026-12-15 above: its count of affected cells is too low. APPENDED; everything above is unchanged.
+*bench.* The count is 19, not 4. 4 is how many affected cells this file NAMES. The figures of this file rest on 19 cells of the Claude lane
+(`RESULT-p1-specchange-2026-09-10.tsv`). The census has transcripts of all 19, and all of these are affected. Of all these, `d6b53ee4` also shows the
+salt-diet gate failing at its own selftest (the O37 addendum of 2026-11-15; `evidence/o37-claude-gate-mkdtemp-2026-11-15/`). No other figure moves.
+Source: `evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDUM 62.

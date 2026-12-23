@@ -2709,3 +2709,26 @@ The first two figures are the ratios of the medians, salt-diet to plain. No plai
 - ADDENDUM 38 says that the three Sonnet ratios are still lower bounds. For the ratios of totals they are, as far as the cap goes.
 
 It was known in part: `RESULT-argon-refuter-2026-10-19.md` (F2) and `RESULT-HC1-freelist` say that a cap above the median can not move it, and this census had not taken it over. F2 went on to call the median ratio of block SBS "exact, not merely a bound"; that is too much, for `clbuls02`. Its verdict stands. Found by the seat `paper`; the five results have a note of their own, and `reason_notes.py` derives the figures and refuses a stopped cell at or below a median.
+
+# ⚖️ ADDENDUM 62 — 2026-12-23, bench: THE LIMIT OF ADDENDUM 55 DID NOT STAND IN EVERY RESULT FILE THAT RESTS ON AN AFFECTED CELL, AND IN SOME ITS COUNT WAS TOO LOW. NO COUNT OF THIS CENSUS MOVES.
+ADDENDUM 55, §BC2, says that each RESULT file that names or holds an affected cell carries the limit. That was not so. `result-files-map.tsv` was made
+from the cells that a file NAMES (for a block of the Claude lane, also from the cells of its root). A file whose figures rest on cells that it does
+not name was left out, or its count was too low.
+
+**Seven files had no addendum, and each has one now** (affected cells): `HC1-lru-2026-09-16` 10 · `HC1-lzw-2026-09-16` 10 · `HC1-stage1-2026-09-16` 45
+· `HG-AB-2026-09-26` 285 · `brownfield-sign-counts-posthoc-2026-10-04` 108 · `posthoc-correctness-2026-09-09` 39 · `O60-scalar-population-2026-10-13`
+3.
+
+**In four files the count was too low, and each has an erratum** (printed, and what it is): `matrix-opus-1-2026-09-08` 5, 36 · `n3-topup-2026-09-09`
+3, 39 · `p1-specchange-2026-09-10` 4, 19 · `stepg-opus-specchange-2026-09-29` 25, 44.
+
+**The gate addendum of 2026-11-15 was placed by the same rule.** Six of these files rest on a cell that shows that failure and did not say so
+(`HG-AB-2026-09-26`, `brownfield-sign-counts-posthoc-2026-10-04`, `n3-topup-2026-09-09`, `p1-specchange-2026-09-10`, `posthoc-correctness-2026-09-09`,
+`stepg-opus-specchange-2026-09-29`); their new paragraphs name the cells.
+
+**Not known:** the nine results of other set-ups that stand at the root of this repository (stage 0, the scouts, O90) rest on runs that the census of
+transcripts did not look at.
+
+The limit itself, every figure of the results and every other line of this census stand. `evidence/o37-exitcode-holds-2026-12-23/holds.py` derives the
+counts from `populations.tsv`, which says for every RESULT file whose cells it rests on, and refuses a file that is not there, a count that is not so,
+and the addendum in a file that owes none.

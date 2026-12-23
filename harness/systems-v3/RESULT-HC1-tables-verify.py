@@ -227,7 +227,7 @@ def stage1(D):
             v = sorted(G[p, 'plain'], key=lambda c: c[key]); assert not v[1]['cut'] and not (v[0]['cut'] and v[0][key] > 0.83 * v[1][key]), (key, p)
 
 
-CHECK = dict(crc32=crc32, freelist=freelist, lru=lru, lzw=lzw, paxos=paxos, stage1=stage1); PINS = dict(crc32=('b848188695cb', '31f92468c835'), freelist=('246fd5e88add', 'be480d10be45'), lru=('19b1d10149e2', '303fc3396e2e'), lzw=('24ecd056394c', '50fb83fe10f1'), paxos=('01f5485dd26b', 'd98611160483'), stage1=('0d35a88982e1', 'a79bab2757b5'))
+CHECK = dict(crc32=crc32, freelist=freelist, lru=lru, lzw=lzw, paxos=paxos, stage1=stage1); PINS = dict(crc32=('b848188695cb', '31f92468c835'), freelist=('246fd5e88add', 'be480d10be45'), lru=('19b1d10149e2', 'e0823acd9c47'), lzw=('24ecd056394c', '638b448bdc87'), paxos=('01f5485dd26b', 'd98611160483'), stage1=('0d35a88982e1', '84c75bd6be2d'))
 SECTIONS = dict(crc32='0 1 2 3 4 5 6 7 8', freelist='0 1 2 2.1 3 4 5 6 7 8', lru='0 1 2 3 3.1 4 5 6 7', lzw='0 1 2 3 3.1 4 5 6 7', paxos='0 1 2 3 4 5 6 7 8', stage1='0 1 2 3 4 5 6')      # written here, not read from the file
 if sys.argv[1:] == ['--selftest']:      # as CI calls every program of the list, without a name: all six, side by side
     runs = {k: subprocess.Popen([sys.executable, os.path.abspath(__file__), k, '--selftest'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for k in CHECK}; said = {k: r.communicate()[0] for k, r in runs.items()}

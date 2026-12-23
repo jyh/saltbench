@@ -62,3 +62,11 @@ and gemini-3.1-pro-high Crc32 × bare (the salt-diet condition's dollars are unm
 statement medians are over 4 problems (Paxos is `—`), as is gemini-3.1-pro-high bare (Crc32 is `—`). A `≥` ratio is a lower bound (its salt-diet arm is at a floor) and a `≤` ratio an
 upper bound (its plain arm is); the medians carry them at their printed values. claude-sonnet-5 bare has 4 bounded
 ratios of 5 (one `≤`, two `≥`, one bounds only), so read that median as the least certain in the table.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit status.
+A real failure still shows its own exit code. It holds in every arm. The figures of this file rest on 108 cells of the Claude lane
+(`CELLMAP-descriptive-tables-v2-2026-09-27.tsv`). The census has transcripts of all 108, and all of these are affected. Of all these, `clbbcs03`,
+`clbbzs01` also show the salt-diet gate failing at its own selftest (the O37 addendum of 2026-11-15; `evidence/o37-claude-gate-mkdtemp-2026-11-15/`).
+Whether any outcome or cost above moved, and its sign, is NOT measured. The addendum of 2026-12-15 went to the files that NAME such a cell, and so not
+to this one. Source: `evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDA 55 and 62.
