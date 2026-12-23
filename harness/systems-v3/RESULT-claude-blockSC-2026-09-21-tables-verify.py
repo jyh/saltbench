@@ -32,6 +32,7 @@ def check(path):
     p2 = lambda a, p: '%d/%d' % (ok(rows(a, p), 'p2'), len(rows(a, p))) if rows(a, p) else '— (REACH %s)' % reach(a, p)
     blind = [r for r in R if r['p2_regressions'] == 'ABSENT']; back = [r for r in R if r not in blind and not r['p2_regressions'].startswith('0/')]; assert {(r['problem'], r['arm']) for r in back} == {('FreeList', 'plain')} and len({r['p2_regressions'] for r in back}) == 1
     assert {(r['problem'], r['arm'], r['p2_suite']) for r in blind} == {('LZW', 'salt-diet', 'BUILD-FAIL')}; name = lambda rs: ' and '.join(r['cell'] for r in rs)
+    D.quoted('§5 ·', 1, 'the heading of a list', r'over cells that REACHED phase 2:$')
     D.derived('§5 ·', [suites('phase 1', 'phase 2')] + ['%s %s %s%s' % (p, p2('plain', p), p2('salt-diet', p), bf(p) if any(r['p2_suite'] == 'BUILD-FAIL' for r in rows('salt-diet', p)) else '') for p in ('LRU', 'Paxos', 'FreeList', 'LZW', 'Crc32')]
         + ['phase-2 verdicts V1 %s V2 %s' % (verdict('p2_V1'), verdict('p2_V2')), 'phase-2 regressions 0 on %d of %d rows; `%s` on %s (both FreeList PLAIN)' % (n - len(back), n, back[0]['p2_regressions'], name(back))])
     # that last line counts the rows with NO reading as zeros; it stays, and ERRATUM 1 has the right one

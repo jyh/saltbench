@@ -12,14 +12,16 @@ comparison goes the other way: the lines of the document are the population, and
                                       derived nor quoted, or a pattern is idle. --selftest: the published file is green, and each derived figure,
                                       changed alone, a line too many and a line too few are red.
 
-WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed), a figure that is wrong in the tracked tables too, and
-the order of the lines in a block."""
+WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed), a figure that is wrong in the tracked tables too, the
+order of the lines in a block, a wrong figure in a quoted line, and a digit in a line that has none but in names, paths, dates, shas and sections
+(the numbers of those lines are printed as `passed over`)."""
 import contextlib, csv, io, os, re, sys, tempfile
 
 DATE = re.compile(r'\d{4}-\d\d-\d\d(?:T[\d:]+Z)?|\b\d\d:\d\d(?::\d\d)?Z?\b')
-# a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%` and both ends of `0.529-0.817` are figures.
-FIG = re.compile(r'(?<![\w.#@/:§])(?<!\D-)(?<!^-)\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-:]|\.\d))')
-figs = lambda line: FIG.findall(DATE.sub('~', line))
+# a figure: no part of a word, a date, a path, a sha or a section. `4.295x`, `2010s`, `88.8%`, both ends of `0.529-0.817` and of `6/7`, and the 9 of
+# `rc -9` are figures.
+FIG = re.compile(r'(?<![\w.#@/:§])(?<![^\W\d]-)(?<![`)\]]-)(?:\d+/\d+(?![\w/\-]|:\d|\.\d)|\d[\d,]*(?:\.\d+)?(?=(?:x|s|k|M|GB|MB|pp)\b|-\d|(?![\w/\-]|:\d|\.\d)))')
+figs = lambda line: [f for m in FIG.findall(DATE.sub('~', line)) for f in m.split('/')]
 norm = lambda s: ' '.join(s.split())
 
 
@@ -82,9 +84,11 @@ class Doc:
             if how is None and (figs(l) or l in known):
                 self.fails.append('line %d is neither derived nor quoted: %s' % (n, l))
         fig = lambda how: sum(len(figs(l)) for _, _, l, h in self.lines if h == how)
+        over = [n for n, _, l, how in self.lines if how is None and re.search(r'\d', l) and not figs(l)]
         print('derived: %d lines, %d figures' % (sum(x[3] == 'derived' for x in self.lines), fig('derived')))
         for where, why, k, n in self.notes:
             print('NOT derived, %s: %d figures in %d lines: %s' % (where, k, n, why))
+        print('passed over: %d lines whose digits all belong to a name, a path, a date, a sha or a section%s' % (len(over), ': ' * bool(over) + ', '.join(map(str, over))))
         print('prose: %d sentences derived; the prose has %d figures, and this check does not look at the others' % (self.phrases, self.prose))
         for f in self.fails:
             print('RED  ' + f)
@@ -115,10 +119,11 @@ def main(check, default):
                 continue
             l = text[k - 1]
             for m in FIG.finditer(DATE.sub(lambda d: '~' * len(d.group()), l)):
-                at = m.start() + max(i for i, c in enumerate(m.group()) if c.isdigit())
-                n += 1
-                if not red(text[:k - 1] + [l[:at] + str((int(l[at]) + 1) % 10) + l[at + 1:]] + text[k:]):
-                    missed.append('line %d, %s' % (k, m.group()))
+                for part in re.finditer(r'[^/]+', m.group()):
+                    at = m.start() + part.start() + max(i for i, c in enumerate(part.group()) if c.isdigit())
+                    n += 1
+                    if not red(text[:k - 1] + [l[:at] + str((int(l[at]) + 1) % 10) + l[at + 1:]] + text[k:]):
+                        missed.append('line %d, %s' % (k, m.group()))
             if not red(text[:k - 1] + text[k:]):
                 missed.append('line %d taken out' % k)
             if not red(text[:k] + [l] + text[k:]):

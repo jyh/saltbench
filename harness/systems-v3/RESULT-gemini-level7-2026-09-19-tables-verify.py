@@ -46,7 +46,7 @@ def check(path):
     ne = [r for r in R if r['end_marker'].startswith('NOT-ENDED')]; no = {l: len(leg(l, ne)) for l in LEG}
     D.derived('§2 ·', ["grep -c 'NOT-ENDED' harvest-*/end-markers.tsv BN-pro %d · BN-flash %d · BS-pro %d · BS-flash %d" % tuple(no[l] for l in LEG[:4]),
         '· BS-trip %d · C-pro %d · C-flash %d ⇒ %d' % (*(no[l] for l in LEG[4:]), len(ne)), 'count ctl/agy-meter-*.json %d of %d cells have exactly 1; %d have 0' % (len(ran), len(R), len(R) - len(ran))])
-    D.quoted('§2 ·', 7, "words of the run's receipts and logs, which are not in this repository"); D.quoted('§2b', 4, "the fire log's own lines, not in this repository")
+    D.quoted('§2 ·', 8, "words of the run's receipts and logs, which are not in this repository"); D.quoted('§2b', 4, "the fire log's own lines, not in this repository")
 
     # §3: the population, and §K7 row by row
     six = ('cell', 'retained', 'end_marker', 'field', 'given', 'tokenscan'); note = {'BS-trip': "(cell 1 of BS-pro's", 'C-pro': 'FreeList salt-stmt', 'C-flash': 'condition, §K2)'}
