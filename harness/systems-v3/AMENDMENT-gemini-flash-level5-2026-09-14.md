@@ -461,5 +461,5 @@ queue continues. **A partial wave is the expected shape of a bad night, not a fa
 numbers are part of its result.
 
 ## NOTE (2026-12-23, gemini) on row 1 of §F5, the served model — appended; nothing registered moves
-Row 1 was read of the main conversation of each cell, and there it holds for all of them. It had not been asked of the sub-agents. In 1 of the 42 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+Row 1 was read of the main conversation of each cell, and from the model that the launch asked for, because no result of the client names one. There it holds for all of them. The client's own record agrees on the model, and on the high setting as what was sent. Row 1 had not been asked of the sub-agents. In 1 of the 42 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
 ADDENDUM 4's heading, "one model, asserted at the object", is to be read the same way.
