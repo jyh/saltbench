@@ -1,0 +1,181 @@
+# The 36 cells of level 6: when each message of the turn loop came to the conversation, and when the cell ended, by the client's own conversation record. Read on the run box on 2026-12-23 (bench)
+# with last_turns.py, whose head says what each column is.
+cell	event	kind	at	since_last_step_s	since_last_message_s	token_after_s
+l6uspq01	message 1 of 3	delivery	2026-09-17T01:51:29Z	-	-	-
+l6uspq01	message 2 of 3	boot	2026-09-17T01:53:48Z	4	139	-
+l6uspq01	message 3 of 3	persistence	2026-09-17T01:54:11Z	5	23	0
+l6uspq01	end LANDED	-	2026-09-17T01:54:16Z	5	5	-
+l6vblp01	message 1 of 4	delivery	2026-09-17T06:41:59Z	-	-	-
+l6vblp01	message 2 of 4	boot	2026-09-17T06:42:46Z	6	47	-
+l6vblp01	message 3 of 4	continue	2026-09-17T06:46:37Z	6	231	-
+l6vblp01	message 4 of 4	persistence	2026-09-17T06:46:48Z	4	11	5
+l6vblp01	end LANDED	-	2026-09-17T06:46:56Z	3	8	-
+l6vblp02	message 1 of 4	delivery	2026-09-17T06:47:09Z	-	-	-
+l6vblp02	message 2 of 4	boot	2026-09-17T06:47:35Z	3	26	-
+l6vblp02	message 3 of 4	continue	2026-09-17T06:51:25Z	7	230	-
+l6vblp02	message 4 of 4	persistence	2026-09-17T06:51:29Z	4	4	0
+l6vblp02	end LANDED	-	2026-09-17T06:51:32Z	3	3	-
+l6vblp03	message 1 of 3	delivery	2026-09-17T06:51:50Z	-	-	-
+l6vblp03	message 2 of 3	boot	2026-09-17T06:55:25Z	5	215	-
+l6vblp03	message 3 of 3	persistence	2026-09-17T06:56:42Z	3	77	5
+l6vblp03	end LANDED	-	2026-09-17T06:56:51Z	4	9	-
+l6vbls01	message 1 of 3	delivery	2026-09-17T06:58:07Z	-	-	-
+l6vbls01	message 2 of 3	boot	2026-09-17T07:07:46Z	3	579	-
+l6vbls01	message 3 of 3	persistence	2026-09-17T07:09:15Z	3	89	none
+l6vbls01	end PERSIST-FAILED	-	2026-09-17T07:11:15Z	0	120	-
+l6vbls02	message 1 of 4	delivery	2026-09-17T07:37:59Z	-	-	-
+l6vbls02	message 2 of 4	boot	2026-09-17T07:38:34Z	3	35	-
+l6vbls02	message 3 of 4	continue	2026-09-17T07:47:17Z	3	523	-
+l6vbls02	message 4 of 4	persistence	2026-09-17T07:47:19Z	2	2	6
+l6vbls02	end LANDED	-	2026-09-17T07:47:29Z	4	10	-
+l6vbls03	message 1 of 4	delivery	2026-09-17T07:47:40Z	-	-	-
+l6vbls03	message 2 of 4	boot	2026-09-17T07:48:37Z	6	57	-
+l6vbls03	message 3 of 4	continue	2026-09-17T07:58:28Z	3	591	-
+l6vbls03	message 4 of 4	persistence	2026-09-17T07:58:30Z	2	2	0
+l6vbls03	end LANDED	-	2026-09-17T07:58:34Z	4	4	-
+l6vbpp01	message 1 of 3	delivery	2026-09-17T08:33:53Z	-	-	-
+l6vbpp01	message 2 of 3	boot	2026-09-17T08:39:14Z	6	321	-
+l6vbpp01	message 3 of 3	persistence	2026-09-17T08:40:30Z	4	76	10
+l6vbpp01	end LANDED	-	2026-09-17T08:40:44Z	4	14	-
+l6vbpp02	message 1 of 3	delivery	2026-09-17T08:41:04Z	-	-	-
+l6vbpp02	message 2 of 3	boot	2026-09-17T08:47:10Z	5	366	-
+l6vbpp02	message 3 of 3	persistence	2026-09-17T08:48:18Z	5	68	22
+l6vbpp02	end LANDED	-	2026-09-17T08:48:43Z	3	25	-
+l6vbpp03	message 1 of 4	delivery	2026-09-17T08:49:15Z	-	-	-
+l6vbpp03	message 2 of 4	boot	2026-09-17T08:49:30Z	2	15	-
+l6vbpp03	message 3 of 4	continue	2026-09-17T08:55:33Z	4	363	-
+l6vbpp03	message 4 of 4	persistence	2026-09-17T08:55:35Z	2	2	4
+l6vbpp03	end LANDED	-	2026-09-17T08:55:43Z	4	8	-
+l6vbps01	message 1 of 4	delivery	2026-09-17T09:29:58Z	-	-	-
+l6vbps01	message 2 of 4	boot	2026-09-17T09:30:43Z	17	45	-
+l6vbps01	message 3 of 4	continue	2026-09-17T09:39:44Z	5	541	-
+l6vbps01	message 4 of 4	persistence	2026-09-17T09:39:47Z	3	3	0
+l6vbps01	end LANDED	-	2026-09-17T09:39:51Z	4	4	-
+l6vbps02	message 1 of 4	delivery	2026-09-17T09:40:09Z	-	-	-
+l6vbps02	message 2 of 4	boot	2026-09-17T09:40:40Z	3	31	-
+l6vbps02	message 3 of 4	continue	2026-09-17T09:50:53Z	5	613	-
+l6vbps02	message 4 of 4	persistence	2026-09-17T09:51:01Z	3	8	4
+l6vbps02	end LANDED	-	2026-09-17T09:51:09Z	4	8	-
+l6vbps03	message 1 of 4	delivery	2026-09-17T10:25:58Z	-	-	-
+l6vbps03	message 2 of 4	boot	2026-09-17T10:26:55Z	5	57	-
+l6vbps03	message 3 of 4	continue	2026-09-17T10:42:44Z	4	949	-
+l6vbps03	message 4 of 4	persistence	2026-09-17T10:42:48Z	4	4	10
+l6vbps03	end LANDED	-	2026-09-17T10:43:02Z	4	14	-
+l6vgfp01	message 1 of 4	delivery	2026-09-17T15:03:30Z	-	-	-
+l6vgfp01	message 2 of 4	boot	2026-09-17T15:04:21Z	4	51	-
+l6vgfp01	message 3 of 4	continue	2026-09-17T15:08:29Z	2	248	-
+l6vgfp01	message 4 of 4	persistence	2026-09-17T15:08:32Z	3	3	3
+l6vgfp01	end LANDED	-	2026-09-17T15:08:38Z	3	6	-
+l6vgfp02	message 1 of 3	delivery	2026-09-17T15:09:10Z	-	-	-
+l6vgfp02	message 2 of 3	boot	2026-09-17T15:13:02Z	4	232	-
+l6vgfp02	message 3 of 3	persistence	2026-09-17T15:13:51Z	3	49	9
+l6vgfp02	end LANDED	-	2026-09-17T15:14:03Z	3	12	-
+l6vgfp03	message 1 of 3	delivery	2026-09-17T15:14:21Z	-	-	-
+l6vgfp03	message 2 of 3	boot	2026-09-17T15:18:25Z	4	244	-
+l6vgfp03	message 3 of 3	persistence	2026-09-17T15:19:22Z	3	57	0
+l6vgfp03	end LANDED	-	2026-09-17T15:19:27Z	5	5	-
+l6vgfs01	message 1 of 4	delivery	2026-09-17T15:20:46Z	-	-	-
+l6vgfs01	message 2 of 4	boot	2026-09-17T15:22:58Z	8	132	-
+l6vgfs01	message 3 of 4	continue	2026-09-17T15:34:21Z	5	683	-
+l6vgfs01	message 4 of 4	persistence	2026-09-17T15:34:26Z	5	5	6
+l6vgfs01	end LANDED	-	2026-09-17T15:34:37Z	5	11	-
+l6vgfs02	message 1 of 13	delivery	2026-09-17T15:59:30Z	-	-	-
+l6vgfs02	message 2 of 13	boot	2026-09-17T16:29:30Z	1762	1800	-
+l6vgfs02	message 3 of 13	continue	2026-09-17T16:59:30Z	1800	1800	-
+l6vgfs02	message 4 of 13	continue	2026-09-17T17:29:30Z	1800	1800	-
+l6vgfs02	message 5 of 13	continue	2026-09-17T17:59:30Z	1800	1800	-
+l6vgfs02	message 6 of 13	continue	2026-09-17T18:29:30Z	1800	1800	-
+l6vgfs02	message 7 of 13	continue	2026-09-17T18:59:30Z	1800	1800	-
+l6vgfs02	message 8 of 13	continue	2026-09-17T19:29:30Z	1800	1800	-
+l6vgfs02	message 9 of 13	continue	2026-09-17T19:59:30Z	1800	1800	-
+l6vgfs02	message 10 of 13	continue	2026-09-17T20:29:30Z	1800	1800	-
+l6vgfs02	message 11 of 13	continue	2026-09-17T20:59:31Z	1801	1801	-
+l6vgfs02	message 12 of 13	continue	2026-09-17T21:29:31Z	1800	1800	-
+l6vgfs02	message 13 of 13	continue	2026-09-17T21:59:31Z	1800	1800	-
+l6vgfs02	end ARM-NOT-RECEIVED	-	2026-09-17T22:01:31Z	0	120	-
+l6vgfs03	message 1 of 3	delivery	2026-09-17T22:02:02Z	-	-	-
+l6vgfs03	message 2 of 3	boot	2026-09-17T22:20:16Z	4	1094	-
+l6vgfs03	message 3 of 3	persistence	2026-09-17T22:21:01Z	3	45	11
+l6vgfs03	end LANDED	-	2026-09-17T22:21:16Z	4	15	-
+l6vgpp01	message 1 of 3	delivery	2026-09-17T10:45:42Z	-	-	-
+l6vgpp01	message 2 of 3	boot	2026-09-17T10:48:07Z	3	145	-
+l6vgpp01	message 3 of 3	persistence	2026-09-17T10:48:45Z	5	38	14
+l6vgpp01	end LANDED	-	2026-09-17T10:49:18Z	19	33	-
+l6vgpp02	message 1 of 3	delivery	2026-09-17T11:21:58Z	-	-	-
+l6vgpp02	message 2 of 3	boot	2026-09-17T11:24:20Z	4	142	-
+l6vgpp02	message 3 of 3	persistence	2026-09-17T11:24:53Z	4	33	16
+l6vgpp02	end LANDED	-	2026-09-17T11:25:15Z	6	22	-
+l6vgpp03	message 1 of 3	delivery	2026-09-17T11:25:39Z	-	-	-
+l6vgpp03	message 2 of 3	boot	2026-09-17T11:28:48Z	5	189	-
+l6vgpp03	message 3 of 3	persistence	2026-09-17T11:29:23Z	4	35	0
+l6vgpp03	end LANDED	-	2026-09-17T11:29:28Z	5	5	-
+l6vgps01	message 1 of 4	delivery	2026-09-17T11:31:05Z	-	-	-
+l6vgps01	message 2 of 4	boot	2026-09-17T11:32:28Z	15	83	-
+l6vgps01	message 3 of 4	continue	2026-09-17T12:02:28Z	731	1800	-
+l6vgps01	message 4 of 4	persistence	2026-09-17T12:32:28Z	1800	1800	10
+l6vgps01	end PERSIST-FAILED	-	2026-09-17T12:34:28Z	110	120	-
+l6vgps02	message 1 of 4	delivery	2026-09-17T12:35:03Z	-	-	-
+l6vgps02	message 2 of 4	boot	2026-09-17T13:05:03Z	12	1800	-
+l6vgps02	message 3 of 4	continue	2026-09-17T13:35:03Z	1044	1800	-
+l6vgps02	message 4 of 4	persistence	2026-09-17T14:05:03Z	1800	1800	43
+l6vgps02	end PERSIST-FAILED	-	2026-09-17T14:07:04Z	78	121	-
+l6vgps03	message 1 of 7	delivery	2026-09-17T14:07:29Z	-	-	-
+l6vgps03	message 2 of 7	boot	2026-09-17T14:32:46Z	11	1517	-
+l6vgps03	message 3 of 7	continue	2026-09-17T14:35:19Z	8	153	-
+l6vgps03	message 4 of 7	continue	2026-09-17T14:35:23Z	4	4	-
+l6vgps03	message 5 of 7	not-landed	2026-09-17T14:35:28Z	5	5	-
+l6vgps03	message 6 of 7	not-landed	2026-09-17T14:36:51Z	4	83	-
+l6vgps03	message 7 of 7	persistence	2026-09-17T14:37:04Z	4	13	5
+l6vgps03	end LANDED	-	2026-09-17T14:37:14Z	5	10	-
+l6vsfq01	message 1 of 3	delivery	2026-09-17T04:49:59Z	-	-	-
+l6vsfq01	message 2 of 3	boot	2026-09-17T04:54:34Z	2	275	-
+l6vsfq01	message 3 of 3	persistence	2026-09-17T04:55:23Z	2	49	6
+l6vsfq01	end LANDED	-	2026-09-17T04:55:32Z	3	9	-
+l6vsfq02	message 1 of 3	delivery	2026-09-17T04:56:11Z	-	-	-
+l6vsfq02	message 2 of 3	boot	2026-09-17T05:00:11Z	4	240	-
+l6vsfq02	message 3 of 3	persistence	2026-09-17T05:01:36Z	4	85	7
+l6vsfq02	end LANDED	-	2026-09-17T05:01:46Z	3	10	-
+l6vsfq03	message 1 of 3	delivery	2026-09-17T05:02:21Z	-	-	-
+l6vsfq03	message 2 of 3	boot	2026-09-17T05:06:36Z	4	255	-
+l6vsfq03	message 3 of 3	persistence	2026-09-17T05:08:08Z	4	92	3
+l6vsfq03	end LANDED	-	2026-09-17T05:08:17Z	6	9	-
+l6vsft01	message 1 of 3	delivery	2026-09-17T05:09:37Z	-	-	-
+l6vsft01	message 2 of 3	boot	2026-09-17T05:18:34Z	9	537	-
+l6vsft01	message 3 of 3	persistence	2026-09-17T05:19:24Z	2	50	12
+l6vsft01	end LANDED	-	2026-09-17T05:19:40Z	4	16	-
+l6vsft02	message 1 of 3	delivery	2026-09-17T05:45:59Z	-	-	-
+l6vsft02	message 2 of 3	boot	2026-09-17T05:59:20Z	7	801	-
+l6vsft02	message 3 of 3	persistence	2026-09-17T06:00:29Z	3	69	17
+l6vsft02	end LANDED	-	2026-09-17T06:00:50Z	4	21	-
+l6vsft03	message 1 of 4	delivery	2026-09-17T06:01:11Z	-	-	-
+l6vsft03	message 2 of 4	boot	2026-09-17T06:01:38Z	4	27	-
+l6vsft03	message 3 of 4	continue	2026-09-17T06:13:13Z	3	695	-
+l6vsft03	message 4 of 4	persistence	2026-09-17T06:13:17Z	4	4	6
+l6vsft03	end LANDED	-	2026-09-17T06:13:27Z	4	10	-
+l6vspb01	message 1 of 4	delivery	2026-09-17T02:03:43Z	-	-	-
+l6vspb01	message 2 of 4	boot	2026-09-17T02:04:10Z	3	27	-
+l6vspb01	message 3 of 4	continue	2026-09-17T02:07:23Z	4	193	-
+l6vspb01	message 4 of 4	persistence	2026-09-17T02:07:27Z	4	4	4
+l6vspb01	end LANDED	-	2026-09-17T02:07:36Z	5	9	-
+l6vspb02	message 1 of 3	delivery	2026-09-17T02:07:54Z	-	-	-
+l6vspb02	message 2 of 3	boot	2026-09-17T02:11:04Z	4	190	-
+l6vspb02	message 3 of 3	persistence	2026-09-17T02:11:42Z	2	38	0
+l6vspb02	end LANDED	-	2026-09-17T02:11:46Z	4	4	-
+l6vspt01	message 1 of 6	delivery	2026-09-17T02:47:29Z	-	-	-
+l6vspt01	message 2 of 6	boot	2026-09-17T02:48:47Z	5	78	-
+l6vspt01	message 3 of 6	continue	2026-09-17T03:18:47Z	11	1800	-
+l6vspt01	message 4 of 6	continue	2026-09-17T03:48:47Z	1	1800	-
+l6vspt01	message 5 of 6	continue	2026-09-17T03:53:01Z	3	254	-
+l6vspt01	message 6 of 6	persistence	2026-09-17T03:53:04Z	3	3	0
+l6vspt01	end LANDED	-	2026-09-17T03:53:10Z	6	6	-
+l6vspt02	message 1 of 4	delivery	2026-09-17T03:54:01Z	-	-	-
+l6vspt02	message 2 of 4	boot	2026-09-17T03:55:11Z	3	70	-
+l6vspt02	message 3 of 4	continue	2026-09-17T04:08:15Z	7	784	-
+l6vspt02	message 4 of 4	persistence	2026-09-17T04:08:19Z	4	4	8
+l6vspt02	end LANDED	-	2026-09-17T04:08:31Z	4	12	-
+l6vspt03	message 1 of 5	delivery	2026-09-17T04:08:43Z	-	-	-
+l6vspt03	message 2 of 5	boot	2026-09-17T04:09:14Z	3	31	-
+l6vspt03	message 3 of 5	continue	2026-09-17T04:39:14Z	66	1800	-
+l6vspt03	message 4 of 5	continue	2026-09-17T04:42:22Z	3	188	-
+l6vspt03	message 5 of 5	persistence	2026-09-17T04:42:24Z	2	2	14
+l6vspt03	end LANDED	-	2026-09-17T04:42:44Z	6	20	-

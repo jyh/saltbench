@@ -44,12 +44,12 @@ def somewhere(lines=None):
     return [l.removeprefix('# SOMEWHERE').strip() for l in lines if l.startswith('# SOMEWHERE')]
 
 
-PART = re.compile(r'\s*(?:(?:[A-Z_]+=[\w./-]+ )*python3(?: -[IB]+)* [\w./-]+\.py(?: .*)?|cd [\w./-]+)\s*')      # what a command is made of, joined by && and |
+PART = re.compile(r'\s*(?:(?:NEON_RUNS=receipts )?python3(?: -[IB]+)* [\w./-]+\.py(?: .*)?|cd [\w./-]+)\s*')      # what a command is made of, joined by && and |
 
 
 def own(name, command):
-    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green but a setting before
-    a program (`A=b python3 …`), which is allowed and not judged: PYTHONOPTIMIZE=1 would take the program's asserts out. It names its own
+    """every part of the command is a program of Python in a file, or a `cd`, and nothing beside them can turn a red into a green. One setting may
+    stand before a program, the one that a row has; no other, for PYTHONOPTIMIZE=1 would take the program's asserts out. It names its own
     file (a checker's name begins with the file's), or runs a program that names it; what the program itself does is for its reader. A LOCAL
     command, which this check does not run, may be one program for several files, and has to name a program of this repository"""
     stem, programs = os.path.basename(name).removesuffix('.md'), [os.path.join(ROOT, p) for p in re.findall(r'[\w./-]+\.py\b', command)]; there = programs and all(map(os.path.isfile, programs))
@@ -100,18 +100,20 @@ def run(command):
         return 'no end in %d s' % LIMIT, ['']
 
 
-def judge(files, table, say=print, local=False):
+def judge(files, table, say=print, local=False, go=run):
     bad = wrong_list(files, table)
     kept = sorted({n for n, c in table if c.startswith('LOCAL ')})
     with ThreadPoolExecutor(min(8, os.cpu_count() or 2)) as ex:
         todo = sorted({(n, c.removeprefix('LOCAL ')) for n, c in table if c and c != 'NONE' and (local or not c.startswith('LOCAL '))}); each = sorted({c for _, c in todo})
-        ended = dict(zip(each, ex.map(run, each)))      # a command that stands under more than one file runs once
+        ended = dict(zip(each, ex.map(go, each)))      # a command that stands under more than one file runs once
     for name, command in todo:
         rc, out = ended[command]
         if rc != 0:
             bad.append('RED, rc %s: %s\n     %s\n     %s' % (rc, name, command, '\n     '.join(l[:300] for l in out[-8:])))
     none = [n for n, c in table if c == 'NONE']
-    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command%s' % (len(files), len({n for n, _ in todo}), len(each), len(none), len(kept), '' if local or not kept else ', not run:'))
+    now = {n for n, _ in todo}
+    say('%d RESULT files: %d checked now (%d commands), %d with NONE, %d with a LOCAL command, %d of them among those checked now%s' % (
+        len(files), len(now), len(each), len(none), len(kept), len(now & set(kept)), '' if local or not kept else '; the LOCAL ones are not run:'))
     for n in kept if not local else []:
         say('     ' + n)
     marks = somewhere() if table == rows() else []; bad += wrong_marks(table, marks)
@@ -128,6 +130,8 @@ def self_test():
     some = next(r for r in table if r[1] not in ('', 'NONE'))
     small, stem = [some[0]], os.path.basename(some[0]).removesuffix('.md'); other = next(r for r in table if r[1] not in ('', 'NONE') and r[0] != some[0])
     said = []; judge(files, [(files[0], 'false'), (files[1], 'false')], said.append)
+    went = []; judge(files, [(files[0], 'false'), (files[1], 'false')], quiet, go=lambda c: went.append(c) or (1, ['']))
+    both_kinds = []; judge(small, [some, (some[0], 'LOCAL ' + some[1])], both_kinds.append)
     red = lambda command: bool(wrong_list(small, [(some[0], command)]))
     one = 'python3 scripts/check_result_files.py --red %s' % stem      # a program that is red, in a command that is allowed
     arms = [('the list as it stands', not wrong_list(files, table), True), ('one command of it, run', judge(small, [some], quiet), True),
@@ -144,10 +148,11 @@ def self_test():
     arms += [('both rows of a generated file', missing(both), False), ('the row that names it taken out', len(less) == 1 and missing(less), True), ('a LOCAL row that names it does not count', missing(less + [(five, 'LOCAL python3 x.py ' + five)]), True),
              ('the marks of the list', wrong_marks(table, somewhere()), []), ('a mark with a space after it, and one with a slip', somewhere(['# SOMEWHERE a.md ', '# SOMEWHERE a.md x', '# SOMEWHEREa.md', '# of SOMEWHERE b.md']), ['a.md', 'a.md x', 'a.md']), ('a mark on a file with NONE', bool(wrong_marks([('a.md', 'NONE')], ['a.md'])), True), ('a mark on no file', bool(wrong_marks(table, ['b.md'])), True), ('a mark twice', bool(wrong_marks([some], [some[0]] * 2)), True)]
     run_by = programs(table); arms += [('a program behind a cd', programs([('x', 'cd a/b && python3 c.py --check d.py'), ('y', 'LOCAL python3 e.py'), ('z', 'NONE')]) == ['a/b/c.py'], True), ('every program of the list is there', bool(run_by) and all(os.path.isfile(os.path.join(ROOT, p)) for p in run_by), True)]
-    arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True)]
+    arms += [('one red command under two files, both named', sum('RED' in x for x in said) == 2, True), ('and run once', went, ['false']),
+             ('a file with a command of each kind is said to be both', '1 with a LOCAL command, 1 of them among those checked now' in both_kinds[0], True)]
     arms += [('a command that is not a program of Python in a file: %r' % x, red(x % ('harness/%s-verify.py' % stem)), True) for x in
-             ('! python3 %s --no-such', 'true %s', 'exit 0 && python3 %s', 'echo %s', 'test -n %s', 'python3 -c "pass" %s', 'python3 -m x %s', 'X="$(python3 %s)"', 'python3 %s | cat', 'trap "exit 0" EXIT && python3 %s')]
-    arms += [('allowed: ' + x[:40], red(x), False) for x in (one, one + ' | python3 scripts/check_result_files.py --list', 'cd scripts && ' + one, 'A=b python3 -I -B x.py ' + stem)] + [
+             ('! python3 %s --no-such', 'PYTHONOPTIMIZE=1 python3 %s', 'NEON_RUNS=other python3 %s', 'true %s', 'exit 0 && python3 %s', 'echo %s', 'test -n %s', 'python3 -c "pass" %s', 'python3 -m x %s', 'X="$(python3 %s)"', 'python3 %s | cat', 'trap "exit 0" EXIT && python3 %s')]
+    arms += [('allowed: ' + x[:40], red(x), False) for x in (one, one + ' | python3 scripts/check_result_files.py --list', 'cd scripts && ' + one, 'NEON_RUNS=receipts python3 -I -B x.py ' + stem)] + [
             ('a red checker', judge(small, [(some[0], one)], quiet), False),
             ('a checker that is not there', judge(small, [(some[0], 'python3 harness/%s-no-such-verify.py' % stem)], quiet), False), ('a red first half of a pipe', judge(small, [(some[0], one + ' | python3 scripts/check_result_files.py --list')], quiet), False)]
     bad = [n for n, got, want in arms if got != want]

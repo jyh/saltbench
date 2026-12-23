@@ -269,3 +269,9 @@ evidence/step0-b-triage-2026-09-01/
   measure_dead_guard.py       78/78 rows take the fallback; the §6 guard never fires
 ```
 Lean probes: `ssh studio 'bash -lc "cd ~/lean-shared/clever && lake env lean <file>"'`.
+
+## 9 · NOTE (2026-12-22, bench): what "a bare `sorry`" left out. APPENDED; no label and no count moves.
+
+Section 3 says that both cells of problem 73, and cells of 112 and 141, ended "on a bare `sorry`". That is what the task's file held. Of the two cells of problem 73 the treatment's (`ep-f0b0b555`) had a whole proof in
+`scratch.lean` when its cap fell; the referee of record passes it (`evidence/s2lean-unproven-2026-12-22/`). The label PROOF-HARD stands, and for this cell it is confirmed: its specification and
+the human one are equivalent, by that proof. No other unproven cell of stage B left such a proof.

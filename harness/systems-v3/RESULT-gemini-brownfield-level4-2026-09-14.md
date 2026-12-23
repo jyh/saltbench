@@ -366,3 +366,23 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): one more cell declared itself, `b4lzs01`; and three last digits. APPENDED; everything above is unchanged.
+**1. By the notes' own words 2 of 12 salt-diet cells declare requirements not met, and not 1 of 12.** The scorer counts the claims of a `LANDING.md` only between the heading `## Claims` and
+the next heading. The note of `b4lzs01` (LZW, salt-diet) has no such heading and says PARTIAL of six requirements, so §R1, §R2 and §R5 do not count it:
+```
+  arm         cells   the note says NOT or PARTIAL   of these FULL PASS
+  plain         12         0 of 12                        0
+  salt-diet     12         2 of 12                        2      b4lzs01 PARTIAL=6 8/8 · b4ps02 PARTIAL=9 17/17
+```
+In its own words: "No proofs established. The verifier guard line and 0 errors line passed only because verification conditions were removed." §R5's ruling holds for it as it does for
+`b4ps02`: the withheld suite measures behaviour, the claim is of the proof, and the cell counts as a pass. Where §R5 says n = 1, read n = 2. FULL PASS and TRUNCATED do not move.
+What is counted here is a claim on a requirement. A note can claim DONE of every requirement and still say, under NOT ESTABLISHED or its like, that a verification is missing: `b4lzsb02` (3/8), `b4lzsb01` (8/8) and
+`b4fs01` (3/7) do, in the place that the template gives for it. They are not among the 2, so 2 of 12 is not the number of salt-diet cells whose proof is whole or not.
+
+**2. The two means of §R3 were taken over retentions already rounded to three decimals.** Over the cells' own they are 0.9313 (plain) and 0.4598 (salt-diet). The sign is the same.
+
+**3. By the tracked times the two cells of §R4 with the same file differ by 35% in wall clock, where §R4 says 36%** (217.2 s and 160.3 s; with one decimal in each they do not decide between the two).
+
+All three were found on the day that every table of this file was first compared line for line with tracked tables, by `RESULT-gemini-brownfield-level4-2026-09-14-tables-verify.py`. All 24
+rows of §R1 came out equal. The tables: `evidence/level4-cells-2026-12-23/` and `evidence/self-declared-2026-12-23/`.

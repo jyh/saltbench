@@ -1,0 +1,8 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+b4lzsb01  SCORED             LANDED     PASS      TESTS 8/8
+b4lzsb02  SCORED             LANDED     TRUNCATED 1 turn(s) cut by the per-turn deadline — the PASS/FAIL below stands, but this cell's TOKEN, TURN and WALL figures are NOT POOLABLE across arms
+b4lzsb02  SCORED             LANDED     FAIL      TESTS 3/8
+
+  ⛔⛔ POOLING REFUSED: b4lzsb02's interface is c93a0e063c5b44b9, not 32440ef2728bf782. These cells were not given the same problem, and pooling them would average across two specs.
+  ⛔ 1 of 2 cells were TRUNCATED by the per-turn deadline. Their passes stand as a FLOOR; their cost figures are NOT POOLABLE across arms and must not appear in any premium (helm ruling 2026-09-11).
+  ENDED 2/2 · LANDED 2 · SCORABLE 2 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 1 · NOT-LANDED 0 · FULL PASS 1 of 2 scored
