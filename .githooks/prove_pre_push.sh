@@ -261,7 +261,7 @@ git -C "$W" remote add origin "$REMOTE"
 # ONLY pre-push is installed. Installing commit-msg too would make the RED arms
 # unbuildable: that hook refuses the very trailer this prover must commit.
 cp "$HOOK" "$W/.githooks/pre-push"
-cp "$HERE/tag_scan.py" "$W/.githooks/tag_scan.py"
+cp "$HERE/gate_scan.py" "$W/.githooks/gate_scan.py"
 chmod +x "$W/.githooks/pre-push"
 cp "$PATHS_GATE" "$W/scripts/check_private_paths.py"
 cp "$TRAILER_GATE" "$W/scripts/check_commit_trailers.py"
@@ -393,6 +393,8 @@ else
 fi
 git -C "$W" reset -q --hard "$GOOD"
 
+# What a commit can CARRY past the hook, shape by shape (a root commit, a line removed again, a line `git diff` does not print,
+#   the five shapes of the trailer), is driven by scripts/push_shapes_test.py; this file drives ranges, tags and stale clones.
 # ── ARM 6 ── a session trailer in a commit message. Built from the gate's own
 #             key so it cannot drift, and committed --no-verify because the
 #             commit-msg hook is deliberately not installed in the sandbox.
@@ -405,9 +407,9 @@ docs: a commit whose message carries the forbidden trailer
 Co-Authored-By: somebody <nobody@example.invalid>
 ${TRAILER_KEY}: 0123456789abcdef
 EOF
-TRAILER_SHA=$(git -C "$W" rev-parse --short HEAD)
+TRAILER_SHA=$(git -C "$W" rev-parse HEAD | cut -c1-10)
 run_push 1 red-session-trailer origin main
-expect_out red-session-trailer "session trailer/URL in its message"
+expect_out red-session-trailer "finding(s) in the commit message(s)"
 expect_out red-session-trailer "$TRAILER_SHA"
 if [ "$(remote_tip main)" = "$BEFORE_TIP" ]; then
   printf '       +   red-session-trailer: the remote ref did NOT move\n'
@@ -1031,13 +1033,13 @@ run_push 1 red-25d-blob origin refs/tags/tag-25d
 expect_out red-25d-blob "does not lead to a commit"
 tag_not_landed red-25d-blob tag-25d
 note "ARM 25e the tag-object scan cannot run                         expect 1"
-cp "$W/.githooks/tag_scan.py" "$SBX/tag_scan.kept"
-printf 'import sys\nsys.exit(2)\n' > "$W/.githooks/tag_scan.py"
+cp "$W/.githooks/gate_scan.py" "$SBX/gate_scan.kept"
+printf 'import sys\nsys.exit(2)\n' > "$W/.githooks/gate_scan.py"
 git -C "$W" tag -a tag-25e -m "a clean message" "$GOOD"
 run_push 1 red-25e-noscan origin refs/tags/tag-25e
 expect_out red-25e-noscan "the tag-object scan could NOT RUN"
 tag_not_landed red-25e-noscan tag-25e
-cp "$SBX/tag_scan.kept" "$W/.githooks/tag_scan.py"
+cp "$SBX/gate_scan.kept" "$W/.githooks/gate_scan.py"
 git -C "$W" checkout -q main
 
 # ARM 25f to 25h -- #541: WHAT DECIDES IS THE OBJECT, NOT ONLY THE REF'S NAME. The tag arm asked for a name under refs/tags/. A tag

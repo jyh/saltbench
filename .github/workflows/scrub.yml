@@ -203,6 +203,10 @@ jobs:
       # step: rc 0 in a clean worktree with an empty HOME (no git identity), as on a runner.
       - name: prove the pre-push hook (red arms before green, on a scratch bare remote)
         run: sh .githooks/prove_pre_push.sh
+      - name: prove what a pushed commit can carry past the hook (scripts/push_shapes_test.py, real pushes to scratch remotes)
+        run: python scripts/push_shapes_test.py
+      - name: prove the commit-msg hook
+        run: sh .githooks/prove_commit_msg.sh
       # The range the two "scan the pushed delta" steps compute, driven on scratch repos from those steps' own bytes (row 280):
       #   every push shape in its case list, among them an old branch that merges the default branch in and a ref NAMED origin/main
       #   that must not choose the range, and the two steps must agree.
@@ -296,6 +300,10 @@ jobs:
             # No host or account name in what this push adds, its commit MESSAGES included: the infra-names job below reads the tree and
             # the added lines of every commit, never a message, so a message naming a host was refused by the local hook only (row 346).
             python scripts/check_infra_names.py --range "$RANGE"
+            # The same commits one at a time, read from git's objects (row 372): the three scans above read one net diff, and a
+            # clone without the hook, or a push with --no-verify, brings here what a diff does not show.
+            python .githooks/gate_scan.py push --trailers-gate scripts/check_commit_trailers.py \
+              --paths-gate scripts/check_private_paths.py --infra-gate scripts/check_infra_names.py "$RANGE"
           fi
           # The branch name: a merge subject will quote it, and the forge
           # writes that subject where no hook runs.
