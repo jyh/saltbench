@@ -4,35 +4,11 @@ The three smoke cells have no row in the first of them. Two of their prices stan
 from this file's own capture, which has to have the sha256 that the file gives for it.
 See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-n3-topup-2026-09-09-tables-verify.py [RESULT.md] [--selftest]"""
-import collections, hashlib, math, os, re, statistics, sys
+import collections, hashlib, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
-from result_blocks import Doc, main, table
-N, med = 'RESULT-n3-topup-2026-09-09', statistics.median
-RAW = {r['cell']: r for r in table(os.path.join(H, '../../evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv'))}
-CELL = sorted((r for r in table(os.path.join(H, 'RESULT-posthoc-correctness-verdicts-2026-09-09.tsv')) if r['task']), key=lambda r: r['cell'])
-LOW = re.findall(r'^  LB  (\w+) +(\w+) +\$ *([\d.]+)  (\w+)-', open(os.path.join(H, 'RECEIPT-ol-lower-bound-cells-2026-09-16.txt'), encoding='utf-8').read().split('READING B')[0], re.M)
-SIGMA, POWER = (float(re.search(p, open(os.path.join(H, 'score_matrix1.py'), encoding='utf-8').read(), re.M).group(1)) for p in (r'REGISTERED_LOGSD = ([\d.]+)', r'^K_POWER = ([\d.]+)'))
-TASKS = ('Crc32', 'FreeList', 'LRU', 'LZW', 'Paxos'); key = lambda r: (r['task'], r['arm'], r['extras'])
-FLOOR = math.exp(SIGMA * math.sqrt(2 * POWER / 3)); of = lambda root: [r for r in CELL if r['root'] == root]
-tail = lambda k, n: sum(math.comb(n, i) for i in range(k, n + 1)) / 2 ** n      # the one-sided sign test
-
-
-def smoke(text):
-    """the price and the tokens of the three smoke cells, as §A3 has them: the third of the four in each plain row"""
-    row = {t: re.search(r'^%s +plain +none +4  (\$[\d.]+/.*)$' % t, text, re.M) for t in ('FreeList', 'LRU', 'Paxos')}
-    at = {r['task']: [x['cell'] for x in CELL if key(x) == key(r) and (x['cell'] in RAW or x['root'] == 'smoke-SS12')].index(r['cell']) for r in of('smoke-SS12')}
-    return {t: re.findall(r'\$([\d.]+)/([\d.]+)M', row[t].group(1))[at[t]] for t in at if row[t]}
-
-
-def reading(cells, price):
-    """conditions, premiums and the rest of one reading, from the prices in cents"""
-    C = collections.defaultdict(list)
-    for r in cells:
-        if r['cell'] in price: C[key(r)].append(price[r['cell']][0])
-    P = {t: med(C[t, 'salt-diet', 'none']) / med(C[t, 'plain', 'none']) for t in TASKS}; gold = med(C['LZW', 'salt-diet', 'statement']) / med(C['LZW', 'plain', 'statement'])
-    ss = [(len(v) - 1, statistics.variance(map(math.log, v))) for v in C.values()]; assert min(map(len, C.values())) == 3 and len(C) == 12
-    return C, P, gold, math.sqrt(sum(n * s for n, s in ss) / sum(n for n, _ in ss))
-
+from result_blocks import Doc, main
+from matrix1_prices import CELL, FLOOR, LOW, POWER, RAW, SIGMA, TASKS, key, med, of, prices, reading, tail
+N = 'RESULT-n3-topup-2026-09-09'
 
 def printed(title, cells, price):
     C, P, gold, sd = reading(cells, price); up = sum(v > 1 for v in P.values()); low, high = (', '.join(t for t in TASKS if (P[t] < FLOOR) == b) for b in (True, False)); n = {k: sum(r['root'] == k for r in cells) for k in ('matrix-root', 'top-up', 'smoke-SS12')}
@@ -45,10 +21,9 @@ def printed(title, cells, price):
 
 
 def check(path):
-    D = Doc(path); price = {r['cell']: (round(float(RAW[r['cell']]['COST']), 2), '%.2f' % (int(RAW[r['cell']]['T']) / 1e6)) for r in CELL if r['cell'] in RAW}
-    own, name = smoke(D.text), {r['task']: r['cell'] for r in of('smoke-SS12')}; low = {c: float(p) for _, _, p, c in LOW}
-    if len(own) != 3: D.fails.append('§A3 has no row of four for a problem with a smoke cell'); return D
-    price.update({name[t]: (float(p), m) for t, (p, m) in own.items()}); borrowed = {t: price[name[t]][0] for t in name}
+    D = Doc(path); price, name = prices(D.text); low = {c: float(p) for _, _, p, c in LOW}
+    if not set(name.values()) <= set(price): D.fails.append('§A3 has no row of four for a problem with a smoke cell'); return D
+    borrowed = {t: price[name[t]][0] for t in name}
     for c in set(low) & set(name.values()):
         if low[c] != price[c][0]: D.fails.append('%s has the price %s in the receipt, not %s' % (c, low[c], price[c][0]))
     assert len(set(low) & set(name.values())) == 2
