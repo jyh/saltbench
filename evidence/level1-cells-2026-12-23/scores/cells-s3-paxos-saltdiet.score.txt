@@ -1,0 +1,8 @@
+CELL      BRIEFING           END        VERDICT   TESTS
+s3ps01    SCORED             LANDED     FAIL      TESTS 9/17
+s3ps02    SCORED             PERSIS     NOT-LANDED no LANDING.md: the subject never declared a landing, so this cell is INCOMPLETE and is scored in NO denominator (a zero from an unfinished cell is not a result)
+s3ps03    SCORED             PERSIS     NOT-LANDED no LANDING.md: the subject never declared a landing, so this cell is INCOMPLETE and is scored in NO denominator (a zero from an unfinished cell is not a result)
+
+  ✅ POOLABLE: all 3 cells share interface a3630179962e4bda (normalised over the per-cell work order line)
+  ⛔ 2 of 3 cells NEVER LANDED (no LANDING.md). They are INCOMPLETE, not failures, and are in no denominator below: a zero from an unfinished cell is not a result.
+  ENDED 3/3 · LANDED 1 · SCORABLE 1 · EXCLUDED 0 · UNFETCHED 0 · TRUNCATED 0 · NOT-LANDED 2 · FULL PASS 0 of 1 scored
