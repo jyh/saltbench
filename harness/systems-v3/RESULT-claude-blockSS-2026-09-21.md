@@ -94,3 +94,13 @@ no cell of either block ran under another cap than $37.21. The sentence should r
 
 What does not move: every count, cost and ratio, and the bound of §2. Found by the seat `paper`, which held the reasons of the published results against their tables.
 The census has the sentence too, and has a note now (its ADDENDUM 58).
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): the cap does not make the ratio of the medians in §3 a lower bound, and block SG has a problem more. APPENDED; everything above is unchanged.
+1. **§3 says "ALL THREE ARE LOWER BOUNDS", for the cap.** As far as the cap goes, that is right for the two ratios of totals and not for the median. The median of salt-diet is at places 6 and 7 of 12, and the 2 cells that the cap stopped are at places 11 and 12 in dollars and in T. Whatever they would have cost more, the median stays: the cap is no reason to call 5.31x a lower bound, nor 7.53x, the ratio of the medians in T.
+   A smaller reason is left. The meter also marks a cell in which a turn was interrupted: the client writes no usage for such a turn, so the cell cost more than the meter has, and how much more is not measured. Such cells stand at or below the median of salt-diet here, and none does in the plain arm, so the true ratio of the medians can only be higher.
+   In dollars: `clbsls01` (salt-diet, place 3 of 12, x1.507).
+   In T: `clbsls01` (salt-diet, place 3 of 12, x1.698) and `clbszs03` (salt-diet, place 7 of 12, which holds the median). (After the x: how many times the meter's own figure for the cell the median is, of the two cells that hold it the lower one. The mark matters only if the cell cost that much.)
+   §T's "and so is every median and total that includes them" is right for the totals; no median includes a cell that the cap stopped.
+2. **§3 says that exactly one thing differs between this block and block SG, the treatment.** The problems differ too: block SG has Paxos, for which there is no statement. On the 4 problems that both blocks have, the ratio of the medians is 7.37x in block SG (23 cells) and 5.31x here.
+3. **§3 says that the cap leaves the difference between the two blocks without a known direction.** For the medians the cap is no such reason. The marks are one, in both blocks, and of unknown size. It stays a pair of readings: the registered one is the arm within a condition (`AMENDMENT-claude-lane-B-2026-09-16.md`, §Q6 rule 7).
+No count, cost or ratio of this block moves. Found by the seat `paper`.

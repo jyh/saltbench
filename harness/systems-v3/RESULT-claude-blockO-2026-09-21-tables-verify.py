@@ -3,6 +3,7 @@ evidence/claude-lane-blocks-2026-09-21/blockO-cells.tsv and blockO-retention-dec
 usage, from any folder: python3 RESULT-claude-blockO-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, block_title, conditions, exit_codes, keyed, main, table
 N, E = 'RESULT-claude-blockO-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockO-cells.tsv'), keyed(table(E + 'blockO-retention-decomp.tsv'), 'cell')
@@ -47,7 +48,8 @@ def check(path):
     assert {r['cap_unit'] for r in R} == {'COST'}; one, = capped(R); cap, = {r['cap'] for r in R}; D.phrase('IS `COST` FOR ALL %d AND THE CAP IS $%s' % (n, cap)); assert float(one['final_COST']) > float(cap)
     D.phrase('`%s` (%s, %s) ended `CAP-COST` at **$%.2f** — **and it still passes %s and fixes %s.**' % (one['cell'], one['problem'], one['arm'], float(one['final_COST']), one['tests'], one['V1_bugs_fixed'])); assert one['suite'] == 'PASS'
     D.phrase('the true ratio is *at least* %.2f×' % x(mc)); D.phrase('%d rows, %d columns, built by' % (n, len(R[0]))); D.phrase('all %d agreed' % n); exit_codes(D, N)
+    reason_notes.stand(D, reason_notes.V + N + '.md')      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'e0a7f36bf4c9', '2a61f30a5576')
+main(check, os.path.join(H, N + '.md'), 'e0a7f36bf4c9', '4584e465cc06')

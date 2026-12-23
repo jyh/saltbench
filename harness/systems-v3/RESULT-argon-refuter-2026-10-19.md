@@ -121,3 +121,7 @@ file's ratios are not the ratios of its own rounded medians and totals: they are
 6. *(found at scoring)* S3 coverage is token presence, not row matching (above).
 7. *(found at scoring)* The scorer is also the author of the subject file (bench wrote block SBS's result). The non-author read of this
    RESULT is the check on that.
+
+## NOTE (2026-12-23, bench): F2's "exact, not merely a bound" is too much. APPENDED; everything above is unchanged, and no verdict moves.
+F2 is right that the cap can not move the median cost ratio of block SBS. Another thing can: the meter marks an interrupted turn in `clbuls02`, which stands at place 5 of 12 in the salt-diet arm,
+just below the two cells that hold the median. The client writes no usage for such a turn, and how much is missing is not measured. `RESULT-claude-blockSBS-2026-09-21.md`, ERRATUM 2, has the figures.

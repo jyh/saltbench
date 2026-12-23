@@ -5,6 +5,7 @@ blockSG-, blockSS- and blockSBS-cells.tsv beside them. See result_blocks.py for 
 usage, from any folder: python3 RESULT-claude-blockOS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import os, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, block_title, conditions, keyed, main, table
 N, E = 'RESULT-claude-blockOS-2026-09-21', os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/')
 R, P = table(E + 'blockOS-cells.tsv'), keyed(table(E + 'blockOS-retention-decomp.tsv'), 'cell')
@@ -51,7 +52,8 @@ def check(path):
     D.phrase('What the sentences say holds with %.2fx:' % x(mc)); D.phrase('The census has had %.2fx since its ADDENDUM 18' % x(mc))
     # the numbers that the headings have in words
     D.heading('IN THE FIVE BLOCKS', 'the five of RUNBOOK-claude-lane-remaining-blocks-2026-09-21.md: SG, SS, SBS, SC and this one'); D.heading("the two sentences under §2's table", 'the first two lines of the erratum')
+    reason_notes.stand(D, reason_notes.V + N + '.md#2')      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '66c3af4eb381', '952bf08007ac')
+main(check, os.path.join(H, N + '.md'), '66c3af4eb381', '5081d271ab18')
