@@ -9,6 +9,7 @@ H = os.path.realpath(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)
 CLIENT = "/usr/bin/true"
 BLIND, NONE, OTHER, STUB = "is inside its own fence", "ABSENT", "of ANOTHER client", "a stub run is CLAUDE_BIN_STUB=1"
 NO_RECORD, DRIFT = "cannot read", "checker DRIFT check_verus.py"
+S1_LATER = "no metadata for no__such-1"
 LATER = {"s2lean": "is not a lake project", "s2rust": "toolchain gate FAILED"}
 
 
@@ -52,15 +53,15 @@ for g in ("s2lean", "s2rust"):
              ("%s: no receipt" % g, g, NONE, dict(eproot="/work", receipt="none")),
              ("%s: a receipt of another client" % g, g, OTHER, dict(eproot="/work", receipt="other")),
              ("%s: a dry run needs no receipt" % g, g, LATER[g], dict(eproot="/work", receipt="none", dry=True)),
-             ("%s: ... and is still asked for its folder" % g, g, BLIND, dict(eproot="/bench-z/work", receipt="none", dry=True))]
+             ("%s: ... and is still asked for its folder" % g, g, BLIND, dict(eproot="/bench-z/work", receipt="none", dry=True)),
+             ("%s: a stub needs neither receipt nor record" % g, g, LATER[g], dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1"})),
+             ("%s: CLAUDE_BIN_STUB=0 is no stub" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "0"})),
+             ("%s: a stub run that names no stub" % g, g, STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}))]
 ARMS += [("s2lean: the shared project inside the fence", "s2lean", BLIND, dict(eproot="/work", extra={"LEANPROJ": "@/bench-z/clever"})),
          ("s2rust: the toolchain inside the fence", "s2rust", BLIND, dict(eproot="/work", extra={"VERUS_ROOT": "@/bench-src/verus"})),
          ("s2rust: no record of the checker's controls", "s2rust", NO_RECORD, dict(eproot="/work", controls="none")),
          ("s2rust: a record of another checker", "s2rust", DRIFT, dict(eproot="/work", controls="other")),
-         ("s2rust: a dry run needs no record", "s2rust", LATER["s2rust"], dict(eproot="/work", controls="none", dry=True)),
-         ("s2rust: a stub needs neither receipt nor record", "s2rust", LATER["s2rust"], dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1"})),
-         ("s2rust: CLAUDE_BIN_STUB=0 is no stub", "s2rust", STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "0"})),
-         ("s2rust: a stub run that names no stub", "s2rust", STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}))]
+         ("s2rust: a dry run needs no record", "s2rust", LATER["s2rust"], dict(eproot="/work", controls="none", dry=True))]
 FORMS = [("a plain entry, the folder itself", ["/a/b"], [], "/a/b", 2), ("a plain entry, below it", ["/a/b"], [], "/a/b/c", 2), ("a plain entry, a longer name", ["/a/b"], [], "/a/bc", 0),
          ("a star, a longer name", ["/a/b*"], [], "/a/bc/d", 2), ("a star, another name", ["/a/b*"], [], "/a/c", 0), ("a Read rule alone, /**", [], ["Read(//a/b/**)"], "/a/b/c", 2),
          ("a Read rule alone, with a star", [], ["Read(//a/b*)"], "/a/bc", 2), ("an Edit rule is not a Read rule", ["/z"], ["Edit(//a/b/**)"], "/a/b/c", 0),
@@ -89,12 +90,25 @@ def receipts():
     finally: shutil.rmtree(d)
 
 
+def first_launcher():
+    """episode.sh, the oldest: what it says to a stub run that is none, and, the control, that a right one goes on to the next refusal of its own"""
+    out = []
+    for name, extra, want in (("a stub that is named goes on", {"CLAUDE_BIN_STUB": "1"}, S1_LATER), ("CLAUDE_BIN_STUB=0 is no stub", {"CLAUDE_BIN_STUB": "0"}, STUB), ("a stub run that names no stub", {"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}, STUB)):
+        top = os.path.realpath(tempfile.mkdtemp(prefix="slf."))
+        try:
+            env = {"HOME": top, "PATH": "/usr/bin:/bin:/usr/sbin:/sbin", "BENCH": top + "/bench-x", "H": H, "CFG": top + "/cfg", "EPROOT": top + "/work", "CLAUDE_BIN": CLIENT, "TMPDIR": top, **extra}
+            r = subprocess.run(["bash", H + "/episode.sh", "no__such-1"], input="a0\n", env=env, cwd=top, capture_output=True, text=True, timeout=120); said = r.stdout + r.stderr
+            out.append(("s1: " + name, (want in said and (want == S1_LATER or S1_LATER not in said), said.strip()[-200:])))
+        finally: shutil.rmtree(top, ignore_errors=True)
+    return out
+
+
 def arm(a):
     out = drive(a[1], **a[3]); early = a[2] == LATER[a[1]] or LATER[a[1]] not in out      # refused there, and not told and let through to the later refusal
     return a[2] in out and "REFUSE" in out and early, " | ".join(l for l in out.splitlines() if "REFUSE" in l or "FENCE" in l or "receipt" in l)[:300] or out[-200:]
 
 
 with cf.ThreadPoolExecutor(6) as x: got = list(zip(ARMS, x.map(arm, ARMS))) + list(zip(FORMS, x.map(form, FORMS)))
-got += [((n, None, "refused"), v) for n, v in receipts()]; bad = 0
+got += [((n, None, "refused"), v) for n, v in receipts() + first_launcher()]; bad = 0
 for a, (ok, said) in got: bad += not ok; print("%-4s %s%s" % ("ok" if ok else "FAIL", a[0], "" if ok else "\n       wanted %r, got: %s" % (a[2] if isinstance(a[2], str) else a[4], said)))
 print("selftest_launch_fence: %d arms, %d failed" % (len(got), bad)); sys.exit(1 if bad else 0)

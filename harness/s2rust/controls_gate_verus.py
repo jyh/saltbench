@@ -341,18 +341,26 @@ def selftest():
     os.rename(os.path.join(hdir, "HASHES.txt"), os.path.join(root, "harness", "HASHES.txt")); table(good_pins)
     ok, ref, _ = gate(os.path.join(root, "none.json"), hdir); one("no record at all", not ok and "cannot read" in ref[0], ref[:1]); n += 1
     ok, ref, _ = gate(p, tool); one("a folder that is no harness", not ok and "no harness" in ref[0], ref[:1]); n += 1
-    old = edit(lambda d: d.update(generated="2026-01-01T00:00:00+00:00")); q = os.path.join(root, "old.json"); json.dump(old, open(q, "w"))
+    old = edit(lambda d: d.update(generated="2026-01-01T00:00:00+00:00")); q = old_file = os.path.join(root, "old.json"); json.dump(old, open(q, "w"))
     one("the clock: an old record, and the fresh one", not gate(q, hdir, 24)[0] and gate(p, hdir, 24)[0] and gate(q, hdir)[0], ""); n += 1
     ahead = os.path.join(root, "ahead.json"); json.dump(edit(lambda d: d.update(generated="2099-01-01T00:00:00+00:00")), open(ahead, "w"))
     got = [gate(q, hdir, 0)[1][:1], gate(ahead, hdir, 24)[1][:1], gate(ahead, hdir)[0]]
     one("the clock: no hour allowed, and a record of the future", "limit 0 h" in str(got[0]) and "in the future" in str(got[1]) and got[2], got); n += 1
     ok, ref, _ = gate(p, os.path.join(root, "nowhere")); one("a harness that is not there", not ok and "cannot be read through" in ref[0], ref[:1]); n += 1
     red = make_record([dict(x, ok=x["name"] != "P_clean") for x in base["results"]], hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), 250, 0)
-    one("a record of a kit with one red arm says so", (red["controls_pass"], red["n"], red["n_ok"]) == (False, 6, 5) and make_record([], hdir, tool, tool, 250, 0)["controls_pass"] is False, (red["controls_pass"], red["n"], red["n_ok"])); n += 1
+    one("a record of a kit with one red arm says so", (red["controls_pass"], red["n"], red["n_ok"]) == (False, 6, 5), (red["controls_pass"], red["n"], red["n_ok"])); n += 1
+
+    def made(rows):
+        try:
+            return make_record(rows, hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), 250, 0) and "a record"
+        except ValueError as e:
+            return str(e)
+    got = [made(x) for x in ([], base["results"][1:], base["results"] + base["results"][:1])]
+    one("a kit that did not run, one arm short, one arm twice: no record", all("not the ones that the tables name" in x for x in got), got); n += 1
     # the command, as the launcher calls it: the exit code is what is read
     run = lambda *a: subprocess.run([sys.executable, "-B", os.path.abspath(__file__), *a], capture_output=True, text=True)
-    rcs = [run(p, hdir).returncode, run(os.path.join(root, "c1.json"), hdir).returncode, run(p).returncode, run(p, hdir, "--require=P_clean").returncode, run(p, hdir, "--max-age-h=soon").returncode]
-    one("the command: pass, refuse, an argument short, unknown", rcs == [0, 3, 2, 2, 2], rcs); n += 1
+    rcs = [run(p, hdir).returncode, run(os.path.join(root, "c1.json"), hdir).returncode, run(p).returncode, run(p, hdir, "--require=P_clean").returncode, run(p, hdir, "--max-age-h=soon").returncode, run(old_file, hdir, "--max-age-h=0").returncode, run(old_file, hdir).returncode]
+    one("the command: pass, refuse, an argument short, unknown, an hour's limit of none", rcs == [0, 3, 2, 2, 2, 3, 0], rcs); n += 1
     q = [run(x, hdir, "--quiet").stdout.split("\n") for x in (p, os.path.join(root, "c1.json"))]
     one("--quiet: no line for a clause that holds, each refusal", q[0] == ["CONTROLS GATE: PASS", ""] and [x[:7] for x in q[1]] == ["REFUSE:", "CONTROL", ""], q); n += 1
     # the kit's own hand on the record, no Verus asked: it stops at the views, which are not there
