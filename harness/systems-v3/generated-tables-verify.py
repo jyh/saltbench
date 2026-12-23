@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """generated-tables-verify.py RESULT.md | --recuts | --selftest: the results that a program printed (dollars and walls, correctness, the two of tokens,
 and the Gemini 4 set). The program of record runs again on the inputs of record, and its WHOLE output, prose and tables, has to stand in the published
-file line for line; only the commit in the second line, the head on the day of printing, may differ. An input that is changed later is red here when it
+file line for line; only the commit behind the words `at repo head`, the head on the day of printing, may differ. An input that is changed later is red here when it
 moves a line of the output.
 
 What was appended later is no part of that output. A code block there has to be, but for blank lines at its ends, the one tracked file that this RESULT has for that
@@ -32,7 +32,7 @@ BLOCKS = {name: [(RECUT[0], 'recut/%s-moved.txt' % s), (RECUT[1], '%s-moved-vs-r
 BLOCKS[COST].append((HELD, 'cost-v3-held-moved.txt'))
 ABOVE = {O57: '804483437fd3', ZF: '1b1e484eb26b'}      # what stands above the output, by its sha256, 12 characters: in the others nothing does
 O37 = os.path.join(EV, 'o37-agy-web-served-2026-11-20', '')
-AT_HEAD = re.compile(r'(?<=at repo head `)\w{12}(?=`)')
+AT_HEAD = re.compile(r'(?<=at repo head `)[0-9a-f]{12}(?=`)')
 rows = lambda p: [l.rstrip('\n').split('\t') for l in open(p, encoding='utf-8') if not l.startswith('#')]
 anyhead = lambda s: AT_HEAD.sub('~', s)
 
@@ -153,9 +153,11 @@ def selftest():
                 n += 1; assert new != whole, what
                 if not red(name, new.split('\n')):
                     missed += 1; print('NOT seen: %s, %s' % (name, what))
-            other = [AT_HEAD.sub('0' * 12, l) for l in text]; n += other != text
+            other, word = ([AT_HEAD.sub(x, l) for l in text] for x in ('0' * 12, 'no_commit_at')); n += other != text
+            if word != text and not red(name, word):
+                missed += 1; print('NOT seen: %s, a word where the commit stands' % name)
             if red(name, other):
-                missed += 1; print('red on another commit in line 2: %s' % name)
+                missed += 1; print('red on another commit behind `at repo head`: %s' % name)
         for good, bad in ((0, 1), (1, 0)):
             for k, rc in enumerate((good, bad)):
                 with open(os.path.join(d, 'p%d.py' % k), 'w') as f:

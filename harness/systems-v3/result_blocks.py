@@ -180,8 +180,8 @@ class Doc:
         self.notes.append((where, why, sum(len(figs(x[2])) for x in got), len(got)))
 
     def heading(self, text, why=''):
-        text = unnamed(norm(text))
-        hit = next((x for x in self.heads if re.search(alone(text), x[2])), None)
+        whole = norm(text); text = unnamed(whole)      # `whole` with its names has to stand in the heading as it is written: the marks for a name say only how long it is
+        hit = next((x for x in self.heads if re.search(alone(text), x[2]) and re.search(alone(whole), x[1])), None)
         if hit is None:
             self.fails.append('no heading line says: %s' % text)
             return
@@ -276,6 +276,8 @@ def own_test(tmp):
     assert not title('# T · n=24 · 7 runs', 'n=24', '7 runs') and not title('## AMENDMENT 26, ERRATUM 1, LEVEL 7, clauses 2, 3 and 4, `rc=0`, section 5(b), PHASE 2, 2026-09-21, §4, block-5')
     assert not title('# ruled 01:0x, and (2026-09-21 01:3x)') and title('# ruled 01:3y') and title('# 30 of 01:3x') and title('# At 01:3x'), 'an hour whose last digit is not written'
     assert not title('\n'.join('## ' + x for x in NAMES)), 'a name, a date or a sha is read as a count'
+    for told, piece, sees in (('line 9 says 29.', 'line 3 says 29.', False), ('line 3 says 29.', 'line 3 says 29.', True), ('clauses 2, 9 and 24 runs', 'clauses 2, 3 and 24 runs', False)):      # a name that a piece says is held too
+        title('# ' + told); D = Doc(os.path.join(tmp, 'own.md')); D.heading(piece); assert (not D.fails) == sees, 'a name that a piece says is not held: %s' % told
     for bad in (['# T · n=24 · 7 runs'], ['# T · n=24 · 7 runs', 'n=24'], ['# T · n=24', 'n=2'], ['# T · n=24', 'n=25'], ['# T · n=24.5', 'n=24'], ['# T · 1.24 x', '24 x'], ['# T of tables', 'T of table'], ['# T · n=24', 'n=24', 'n=24'], ['## LEVEL 7.5'], ['## LEVEL 7 84 cells'], ['## 7 LEVEL'], *(['## ' + x] for x in COUNTS), ['- - # plain'], ['- > # plain'], ['#### 3 of 3']):
         assert title(*bad), 'green, and it should not be: %s' % bad
     D = Doc(os.path.join(tmp, 'own.md')); D.heading('3 of 3', 'a reason'); assert D.heads[0][3:] == ['quoted', 0] and D.notes[0][2] == 2, 'a quoted piece counts as derived'      # the last heading of the list above
