@@ -1,0 +1,3 @@
+cell	task	arm	end	cost_usd	censored	tests	T	commits	builder_export	scorer_export
+p2b001	Crc32	plain	LANDED	UNPRICED	no	10/10	0	12	23b351c	ecd3924
+p2b002	Crc32	salt-diet	LANDED	UNPRICED	no	10/10	0	12	23b351c	ecd3924

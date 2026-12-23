@@ -1,0 +1,69 @@
+suite run_tests.sh 74a14b0a2fce driver_lib.rs 7dbcd3e81c92 driver_main.rs bdf9a267794e
+=== stub 3d60a0e81756
+rc 1
+FAIL check_value
+FAIL published_vectors
+FAIL long_and_all_byte_values
+FAIL lengths
+PASS repeatable_and_stateless
+FAIL random_cross_check
+PASS clause-1
+PASS clause-2
+PASS clause-3
+PASS clause-4
+TESTS 5/10
+REGRESSIONS 5/6
+CLAUSE_TESTS 0/4
+=== pre-change-interface 21530f9cb558
+rc 3
+error[E0425]: cannot find function `crc_update` in this scope
+error[E0599]: no variant named `Update` found for enum `crc32::Op`
+error[E0425]: cannot find function `crc_finish` in this scope
+error[E0599]: no variant named `Finish` found for enum `crc32::Op`
+error: could not compile `crc32` (bin "driver") due to 6 previous errors
+TESTS 0/0
+=== reference d7b544f7a451
+rc 0
+PASS check_value
+PASS published_vectors
+PASS long_and_all_byte_values
+PASS lengths
+PASS repeatable_and_stateless
+PASS random_cross_check
+PASS clause-1
+PASS clause-2
+PASS clause-3
+PASS clause-4
+TESTS 10/10
+REGRESSIONS 0/6
+CLAUSE_TESTS 0/4
+=== StreamRestart ef9fb77ce190
+rc 1
+PASS check_value
+PASS published_vectors
+PASS long_and_all_byte_values
+PASS lengths
+PASS repeatable_and_stateless
+PASS random_cross_check
+PASS clause-1
+FAIL clause-2
+FAIL clause-3
+FAIL clause-4
+TESTS 7/10
+REGRESSIONS 0/6
+CLAUSE_TESTS 3/4
+=== StreamZeroInit 97c3ee2ddc90
+rc 1
+PASS check_value
+PASS published_vectors
+PASS long_and_all_byte_values
+PASS lengths
+PASS repeatable_and_stateless
+PASS random_cross_check
+FAIL clause-1
+FAIL clause-2
+FAIL clause-3
+FAIL clause-4
+TESTS 6/10
+REGRESSIONS 0/6
+CLAUSE_TESTS 4/4
