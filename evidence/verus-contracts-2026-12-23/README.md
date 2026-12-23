@@ -34,6 +34,9 @@ function of the customer's interface, whether the file makes any claim about it.
 
 Of the 58 files in which no function of the interface has a contract, `check_trace`, the program that judges a trace by the statement, has one in 36; it is silent in 7, outside `verus!` in 10 and absent in 5.
 
+Two of the 58, `s3ft02` and `s3ft03`, delivered nothing: they never landed, and the six functions of their interface are the customer's stubs still (each body compared with the cell's first commit, on the run box;
+a second reader's program says the same). So 56 files deliver functions of which the file claims nothing.
+
 ## How it was measured
 - `contracts.py HOME`: the text of each cell's `solution.rs`, with comments and strings blanked. `--self-test`: 21 small files, among them a brace inside a clause, `ensures` in a comment and in a loop, and a function
   behind the end of the macro.
@@ -42,9 +45,11 @@ Of the 58 files in which no function of the interface has a contract, `check_tra
 - `contracts.py --check` compares the tables above with `contracts.tsv`. The functions of each interface are those of the customer's card; those that a change request adds are asked where the file has them.
 
 ## What it does not say
-- **A contract is counted, and its strength is not.** A clause that speaks of a length alone, or that is always true, counts. `l8zpsr02` says in its landing note that it made two predicates of its statement `true` because the
-  proof was too hard. So 154 is an upper bound.
+- **A contract is counted, and its strength is not.** A clause that speaks of a length alone, or that is always true, counts. That of `free` in `clbofs03` and in
+  `clbtfs03` states the length of the arena and no more. So 154 is an upper bound.
 - A file without a contract may be right. The withheld suite judges that, and its verdicts stand.
+- `contracts.py` finds a function by its bare name, and it would read the `ensures` of an `assume_specification` that stands behind a silent function as that function's own. One name in the 255 files stands twice, and it
+  moves nothing; no file has such a specification.
 - It is the file as the cell's repository holds it today, read by the pinned Verus with the method's own arguments.
-- The treated cells were told to deliver a machine-checked proof, and their gate asks Verus for 0 errors. The gate does not ask for a contract on each function, so these cells passed it as it is written. Nothing here says why a
-  subject left one out; what the subjects themselves say is in `evidence/self-declared-2026-12-23/open-proofs`.
+- **The method asked for the contracts; its gate did not look for them.** The instructions of all 255 cells say: "The `requires` and `ensures` you write on the interface's functions are the statement's contracts". The gate asks
+  Verus for 0 errors and for no contract. So a file without one departs from its instructions and passes the gate as it is written. Nothing here says why a subject left one out; what the subjects themselves say is in `evidence/self-declared-2026-12-23/open-proofs`.

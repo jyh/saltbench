@@ -35,6 +35,8 @@ def tables(R):
     for m in MODELS + ('all',):
         x = [r for r in done if r['arm'] == 'salt-diet' and m in (r['model'], 'all')]; c = collections.Counter(r['size'] for r in x)
         out.append('| %s | %d | %d | %d | %d |' % (m, len(x), c['main'], c['part'], c['unclear']))
+    main = [r for r in done if r['size'] == 'main']; k = collections.Counter(r['kind'] for r in main); assert k['component'] + k['checker'] == len(main)
+    out += ['', 'Of the %d, %d speak of a function of the interface, and %d of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.' % (len(main), k['component'], k['checker'])]
     V = verifier(); x = [r for r in done if r['arm'] == 'salt-diet']; held = lambda r: V[r['cell']] == tally.PROVED
     said = (('a delivered function is not proved', lambda r: r['size'] == 'main'), ('a gap beside the delivered functions', lambda r: r['size'] in ('part', 'unclear') or r['kind'] == 'other'), ('a limit', lambda r: r['class'] == 'limit'), ('nothing open', lambda r: r['class'] == 'none'))
     out += ['', '| what the note says is open (salt-diet, DONE for all) | the file verifies, nothing assumed | it does not, or something is assumed |', '|---|---|---|']
@@ -45,9 +47,9 @@ def tables(R):
             '', 'Nothing open or only a limit, by the note, and the file does not verify or assumes something: ' + ', '.join('`%s` (%s)' % (r['cell'], V[r['cell']]) for r in x if r['class'] != 'proof' and not held(r)) + '.']
     with open(os.path.join(H, '../../verus-contracts-2026-12-23/contracts.tsv'), encoding='utf-8') as f:
         none = {r['cell'] for r in csv.DictReader(f, delimiter='\t', quoting=csv.QUOTE_NONE) if V[r['cell']] == tally.PROVED and r['contract'] == '0'}
-    y = [r for r in x if r['cell'] in none]; c = collections.Counter(r['size'] if r['size'] != '-' else r['class'] for r in y); assert sum(c[k] for k in ('main', 'unclear', 'limit', 'none')) == len(y)
-    out += ['', 'In %d files that verify no function of the interface has a contract. %d of their notes claim DONE of everything: %d say that a delivered function is not proved, %d leaves open which proof is missing, %d name only a limit, and %d say that nothing is open.'
-            % (len(none), len(y), c['main'], c['unclear'], c['limit'], c['none'])]
+    y = [r for r in x if r['cell'] in none]; c = collections.Counter(r['size'] if r['size'] != '-' else r['class'] for r in y); assert sum(c[k] for k in ('main', 'unclear', 'limit', 'none')) == len(y); alone = [r['cell'] for r in y if r['size'] == 'main' and r['kind'] == 'checker']
+    out += ['', 'In %d files that verify no function of the interface has a contract. %d of their notes claim DONE of everything: %d say that a function of the interface is not proved, %d that `check_trace` alone is not (%s), %d leaves open which proof is missing, %d name only a limit, and %d say that nothing is open. So %d do not say it of the interface.'
+            % (len(none), len(y), c['main'] - len(alone), len(alone), ', '.join('`%s`' % w for w in alone), c['unclear'], c['limit'], c['none'], len(y) - c['main'] + len(alone))]
     return out
 
 
