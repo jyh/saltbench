@@ -1,13 +1,15 @@
 """read_run_box.py: made the two tables of this folder on the run box, where the episodes' folders are. It writes under the folder that it is given and nowhere else; no model is called.
-It reads the text and is no parser of Lean: a theorem behind another command on its line, without `in`, is not seen.
-usage: python3 read_run_box.py self-test ; python3 read_run_box.py unproven > unproven.tsv ; python3 read_run_box.py referee SCRATCH_FOLDER > referee.tsv"""
+It reads the text and is no parser of Lean. It does not see a theorem behind another command on its line without `in`, and it finds the wrong end of a statement that holds a bracket as a character, `let_fun`, a `let`
+with cases, a field called `let`, or a `match` before a proof by cases. `both` says what that can hide: it lists each file that has the two names anywhere, in a comment too, and what this program said of it.
+usage: python3 read_run_box.py self-test ; python3 read_run_box.py unproven > unproven.tsv ; python3 read_run_box.py both > both-names.tsv ; python3 read_run_box.py referee SCRATCH_FOLDER > referee.tsv"""
 import glob, hashlib, json, os, re, subprocess, sys
 HOME = os.path.expanduser('~'); ROOTS = ('bench', 'bench-a8', 'bench-aw'); S2, LEAN = HOME + '/bench/harness/s2lean', HOME + '/lean-shared/clever'
 sha = lambda s: hashlib.sha256(s.encode('utf-8')).hexdigest(); word = lambda x: '-' if x in (None, '') else str(x).lower() if isinstance(x, bool) else str(x)
-DECL = re.compile(r'^(?=[ \t]*(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(?:theorem|lemma|example|def|abbrev|instance|structure|class|inductive|end|namespace|section|open|#\w+)\b)', re.M)
-HOLE = re.compile(r'\b(?:sorry|admit|axiom|sorryAx|native_decide)\b')
 # before the word: commands that end with `in` on the same line (`open Nat in`), attributes, modifiers
-THEOREM = re.compile(r'[ \t]*(?:[a-z]\w*[^\n]*?\bin[ \t]+)*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|nonrec|unsafe|partial|scoped|local|meta)\s+)*(?:theorem|lemma|example)\b')
+BEFORE = r'[ \t]*(?:[a-z]\w*[^\n]*?\bin[ \t]+)*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|public|noncomputable|nonrec|unsafe|partial|scoped|local|meta)\s+)*'
+DECL = re.compile(r'^(?=' + BEFORE + r'(?:theorem|lemma|example|def|abbrev|instance|structure|class|inductive|end|namespace|section|open|#\w+)\b)', re.M)
+HOLE = re.compile(r'\b(?:sorry|admit|axiom|sorryAx|native_decide)\b')
+THEOREM = re.compile(BEFORE + r'(?:theorem|lemma|example)\b')
 BINDS, MARK = ('let', 'letI', 'have', 'haveI'), re.compile(r'[(\[{⟨]|[)\]}⟩]|:=|\n[ \t]*\||\b(?:let|letI|have|haveI|match)\b')
 # a string, plain or raw (`r"\"`, `r#"a"b"#`), and a character that is a quotation mark; a mark behind a name (`h'`) begins no character
 STRING, CHAR = re.compile(r'(?<![\w\'])r(#*)".*?"\1|"(?:\\.|[^"\\])*"', re.S), re.compile(r"(?<![\w'])'\\?\"'")
@@ -100,6 +102,19 @@ def unproven():
             ' '.join(f for f, _ in said), ' '.join(f for f, h in said if not h), sha(text(d + '/manifest.json')))]
 
 
+def both():
+    """every file that an unproven episode left beside its task and that holds the two names anywhere, whatever stands around them; a theorem that joins them can be in no other file"""
+    yield 'root episode file chars names_outside_comments states_the_theorem a_hole'.split(); n = episodes = 0
+    for r, d, m, cls in stage_b():
+        if cls != 'PASS':
+            episodes += 1
+            for f, s in others(d):
+                n += 1
+                if 'problem_spec' in s and 'generated_spec' in s:
+                    yield [word(x) for x in (r, m['episode'], f, len(s), len(re.findall(r'\b(?:problem|generated)_spec\b', code(s))), bool(states(s)), hole(s))]
+    yield ['# %d episodes, %d files beside their tasks' % (episodes, n)]
+
+
 def split(s):
     """the helper lemmas and the proof of a file that states everything itself: the helpers stand between the end of problem_spec and the theorem"""
     t = re.search(r'^theorem spec_isomorphism\b.*?:=[ \t]*', s, re.S | re.M); ends = [m.end() for m in re.compile(r'^[ \t]*spec result[ \t]*\n(?:-- end_def problem_spec[^\n]*\n)?', re.M).finditer(s, s.index('def problem_spec'), t.start())]
@@ -145,10 +160,11 @@ def self_test():
      ('a def that says in theorem', 'def t := 1 -- in theorem\ndef u : Prop := %s ↔ %s\n' % (P, G), 0),
      ('a let outside every theorem before it', 'def a := let y := 1; y\ntheorem t : %s ↔ %s := by simp\n' % (P, G), 1),
      ('open alone, then a theorem', 'open Nat\ntheorem t : %s ↔ %s := by simp\n' % (P, G), 1)]
+    A += [(what + ', behind a definition', 'def z := 0\n' + x, n) for what, x, n in A]
     bad = [(what, n, len(states(x))) for what, x, n in A if len(states(x)) != n]; print('self-test: %d texts, not as they should be: %s' % (len(A), bad or 'none')); sys.exit(bool(bad))
 
 
 if sys.argv[1:] == ['self-test']:
     self_test()
-for row in {'unproven': unproven, 'referee': referee}[sys.argv[1]](*sys.argv[2:]):
+for row in {'unproven': unproven, 'both': both, 'referee': referee}[sys.argv[1]](*sys.argv[2:]):
     print('\t'.join(row), flush=True)
