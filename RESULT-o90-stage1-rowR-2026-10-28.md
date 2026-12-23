@@ -121,3 +121,10 @@ input, not a second reader.
 6. **Stage 1 is INCOMPLETE** (A2.8 rider 1). This file reports row R only. If §10's registration later changes how a row-R
    figure may be cited, the change goes in a dated addendum and this file is not rewritten.
 7. This RESULT makes no claim about the salt method's effect. It reports what the registered row-R reads scored.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): whether the timeouts depend on the arm. APPENDED; everything above is unchanged.
+Limit 5 says that they do. The counts do not show it. On the theorem items 16 of the 45 reads of a0 ended so and 11 of the 46 of a5 (Fisher, two-sided, p = 0.26);
+over all U2 reads it is 19 of 89 and 13 of 92 (p = 0.24). That they CAN depend on the arm is why A6.8 registered the two bounds, and the bounds decide as before: the
+U2-theorem comparison is UNDECIDED.
+
+No figure and no reading moves. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

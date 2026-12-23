@@ -232,3 +232,6 @@ spends the pool to reproduce what is on disk, and the Captain's *"asap"* is serv
                  ⇒ ACCEPTED AS GREENFIELD, and the warrant is recorded as INFERRED, never as read —
                  the same distinction `cell_copy_v3.py` now makes for a parent's field.
 ```
+
+## NOTE (2026-12-23, gemini) on row 1 of §G5, the served model — appended; nothing registered moves
+Row 1 was read of the main conversation of each cell, and from the model that the launch asked for, because no result of the client names one. There it holds for all of them. The client's own record agrees on the model, and on the high setting as what was sent. Row 1 had not been asked of the sub-agents. In 11 of the 38 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.

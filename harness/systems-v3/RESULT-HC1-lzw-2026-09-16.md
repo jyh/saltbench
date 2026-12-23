@@ -107,3 +107,6 @@ statement is available**, and that was registered before the first cell fired. I
 a value below a floor is below it. It does not make matrix-#1's cells substitutable.
 HC stage 1 has **one problem remaining**: Paxos, registered as able to resolve at n = 3, and carrying three
 predicted cap-outs whose status FreeList's falsification has reopened.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): the count of the interrupted turns in §5 is one short. APPENDED; everything above is unchanged.
+**§5, "8 of 8": by the marks of these files it is 9.** 5 after Crc32, 1 in FreeList, 2 in LRU, 1 in LZW: 9, and not 8. The cell of FreeList (`hc1fb01`) was left out, as in §5 of the LRU file. That each of them is in a sub-agent's turn is the harvester's reading, and nothing here changes it.

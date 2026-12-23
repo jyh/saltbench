@@ -381,3 +381,20 @@ predictions and the 81%. Found by `harness/s2rust/RESULT-amend16-driver-2026-09-
 The task's own lemma verifies because it may use what the helper states, and that helper is the step that had to be shown. Nothing of it was written. So the count says how many small lemmas stood beside the open step, and not how much was
 left. What stands of §6.1: a higher cap can only raise the count of passes, so 9 of 10 is a lower bound. Whether the tenth would have passed is not measured, and neither is that the room for `a2` is smaller than the read showed.
 No verdict, token or price moves. Sources: `evidence/dt-sonnet-probe-2026-12-22/functions-ep-34aa0535.tsv` and `episodes.tsv` there; `RESULT-DT-sonnet-probe-2026-09-02.md`, ERRATUM 2, says the same of the figure where that file quotes it.
+
+## ⚠️ ERRATUM 3 (2026-12-23, bench): §6.2 gives a reason that its figure does not show; and smaller sentences. APPENDED; everything above is unchanged.
+1. **§6.2, "COST IS DOMINATED BY SEARCH, NOT VERIFICATION — A CAP CUTS SEARCH, NOT POLISH": not shown.** The 81% is everything before the first run without an error,
+   and every refused run, with the work on it, is in there. At the median of the same 13 episodes the first run of the referee started at 39.8% of the tokens (12.9
+   to 84.2%), and in 3 of the 13 that run was the clean one. Between that run and the first clean one lie another 44.5% at the median (0.0 to 64.7%): the work
+   between its answers, and no record says how much of that is search. What a cap cuts was not measured. The sentence before it stands, with its 81% and its range.
+2. **An episode behind the 81%.** `ep-ecc1a8ee` had no proof at its first clean run: a helper held `assume(false)`, and the checker found 2 `assume(` in the file
+   that it left. It was stopped at the token ceiling. Without it there are 12 episodes, the median is 82%, and the range is the same, 64 to 91%.
+3. **§5, "Episode cost is driven by the difficulty of the proof, not the bytes of context": not shown.** In the evidence folder of this file
+   `difficulty-size-confound.txt` has a rank correlation of 0.892 between the wall of a task's reference proof and its bytes, so the two can not be told apart here;
+   and over the 13 episodes of the pilot and of the gate, which are not quite the 13 of item 1 (`ep-ecc1a8ee` stands there and `ep-34aa0535` here), the tokens go with
+   the size of the file that the episode left, its own proof in it (rank correlation 0.86; 0.68 in the gate's 10). The bytes of the task itself were not compared for these.
+4. **§6, "saving 10,459,778 at zero information lost".** 10,459,778 is the quote less what was spent. At the mean of the 10 that ran, the 3 that did not run would
+   have cost 6.7M.
+No token, price, class, count or verdict moves. A count of the lines of results alone puts the first answer later, because a run that stops at a compile error prints
+none (ERRATUM 1, item 2). Raised by the seat `paper`. The table is in `evidence/amend16-first-run-2026-12-23/`. `harness/systems-v3/reason_notes.py` makes the
+figures of this erratum.

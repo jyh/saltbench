@@ -36,12 +36,12 @@ RESULT-amend16-driver-2026-09-02.md	python3 harness/s2rust/RESULT-amend16-driver
 RESULT-o90-stage1-rowR-2026-10-28.md	python3 harness/s2lean/RESULT-o90-stage1-rowR-2026-10-28-tables-verify.py
 RESULT-o90-stage1-truth-axis-2026-10-31.md	python3 harness/s2lean/RESULT-o90-stage1-truth-axis-2026-10-31-tables-verify.py
 RESULTS-stage0-2026-08-29.md	python3 harness/RESULTS-stage0-2026-08-29-tables-verify.py
-harness/systems-v3/RESULT-HC1-crc32-2026-09-15.md	NONE
-harness/systems-v3/RESULT-HC1-freelist-2026-09-16.md	NONE
-harness/systems-v3/RESULT-HC1-lru-2026-09-16.md	NONE
-harness/systems-v3/RESULT-HC1-lzw-2026-09-16.md	NONE
-harness/systems-v3/RESULT-HC1-paxos-2026-09-16.md	NONE
-harness/systems-v3/RESULT-HC1-stage1-2026-09-16.md	NONE
+harness/systems-v3/RESULT-HC1-crc32-2026-09-15.md	python3 harness/systems-v3/RESULT-HC1-tables-verify.py harness/systems-v3/RESULT-HC1-crc32-2026-09-15.md
+harness/systems-v3/RESULT-HC1-freelist-2026-09-16.md	python3 harness/systems-v3/RESULT-HC1-tables-verify.py harness/systems-v3/RESULT-HC1-freelist-2026-09-16.md
+harness/systems-v3/RESULT-HC1-lru-2026-09-16.md	python3 harness/systems-v3/RESULT-HC1-tables-verify.py harness/systems-v3/RESULT-HC1-lru-2026-09-16.md
+harness/systems-v3/RESULT-HC1-lzw-2026-09-16.md	python3 harness/systems-v3/RESULT-HC1-tables-verify.py harness/systems-v3/RESULT-HC1-lzw-2026-09-16.md
+harness/systems-v3/RESULT-HC1-paxos-2026-09-16.md	python3 harness/systems-v3/RESULT-HC1-tables-verify.py harness/systems-v3/RESULT-HC1-paxos-2026-09-16.md
+harness/systems-v3/RESULT-HC1-stage1-2026-09-16.md	python3 harness/systems-v3/RESULT-HC1-tables-verify.py harness/systems-v3/RESULT-HC1-stage1-2026-09-16.md
 harness/systems-v3/RESULT-HG-AB-2026-09-26.md	NONE
 harness/systems-v3/RESULT-O37-aeneas-lzw-2026-11-09.md	NONE
 harness/systems-v3/RESULT-O37-aeneas-pilot-2026-09-30.md	NONE
@@ -95,6 +95,7 @@ harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/sy
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 evidence/agy-meter-tail-2026-12-23/recut.py --check
+harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 evidence/agy-subagent-models-2026-12-23/seam.py --check
 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	LOCAL python3 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28-verify.py
 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	python3 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28-prose-verify.py
 harness/systems-v3/RESULT-gemini-blockNCA-argon-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
