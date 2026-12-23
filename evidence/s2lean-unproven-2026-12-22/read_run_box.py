@@ -5,6 +5,9 @@ HOME = os.path.expanduser('~'); ROOTS = ('bench', 'bench-a8', 'bench-aw'); S2, L
 sha = lambda s: hashlib.sha256(s.encode('utf-8')).hexdigest(); word = lambda x: '-' if x in (None, '') else str(x).lower() if isinstance(x, bool) else str(x)
 DECL = re.compile(r'^(?=[ \t]*(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(?:theorem|lemma|example|def|abbrev|instance|structure|class|inductive|end|namespace|section|open|#\w+)\b)', re.M)
 HOLE = re.compile(r'\b(?:sorry|admit|axiom|sorryAx|native_decide)\b')
+THEOREM = re.compile(r'[ \t]*(?:@\[[^\]]*\]\s*)?(?:private |protected |noncomputable )*(?:theorem|lemma|example)\b')
+# a string, plain or raw (`r"\"`, `r#"a"b"#`), and a character that is a quotation mark; a mark behind a name (`h'`) begins no character
+STRING, CHAR = re.compile(r'(?<![\w\'])r(#*)".*?"\1|"(?:\\.|[^"\\])*"', re.S), re.compile(r"(?<![\w'])'\\?\"'")
 
 
 def text(path):
@@ -22,16 +25,32 @@ def code(s):
             i += 1
         elif s.startswith('--', i):
             i = s.find('\n', i) if '\n' in s[i:] else len(s)
-        elif s[i] == '"' and (m := re.compile(r'"(?:\\.|[^"\\])*"', re.S).match(s, i)):
+        elif m := CHAR.match(s, i) or STRING.match(s, i):
             i = m.end(); out.append('""')
         else:
             out.append(s[i]); i += 1
     return ''.join(out)
 
 
+def statement(d):
+    """a declaration up to its proof: the first `:=`, or the first line that begins with `|`, outside every bracket"""
+    deep = 0
+    for m in re.finditer(r'[(\[{⟨]|[)\]}⟩]|:=|\n[ \t]*\|', d):
+        if m.group() in ('(', '[', '{', '⟨', ')', ']', '}', '⟩'):
+            deep += 1 if m.group() in '([{⟨' else -1
+        elif deep == 0:
+            return d[:m.start()]
+    return d
+
+
 def states(s):
-    """the declarations that have both specifications in them, whatever they are called and however they join the two"""
-    return [d for d in DECL.split(code(s)) if re.search(r'\bproblem_spec\b', d) and re.search(r'\bgenerated_spec\b', d)]
+    """the statements of the theorems that have both specifications in them, whatever they are called and however they join the two"""
+    return [t for d in DECL.split(code(s)) if THEOREM.match(d) and re.search(r'\bproblem_spec\b', t := statement(d)) and re.search(r'\bgenerated_spec\b', t)]
+
+
+def hole(s):
+    """a hole anywhere in the file: a helper above the theorem can have it, or a proof that a word at the beginning of a line cuts in two"""
+    return bool(HOLE.search(code(s)))
 
 
 def stage_b():
@@ -65,7 +84,7 @@ def unproven():
                 g = j['message']; ids += [g['id']] * (g['id'] not in ids)
                 if first is None and any(c.get('type') == 'tool_use' and (c['name'] in ('Edit', 'Write') or c['name'] == 'Bash' and re.search(r'(?:>|\btee\b(?:\s+-\w+)*)\s*["\']?[\w./$~{}-]+\.lean', c['input'].get('command', ''))) for c in g.get('content') or []):
                     first = ids.index(g['id']) + 1
-        b, files = json.loads(text(d + '/bodies.json')), list(others(d)); said = [(f, any(map(HOLE.search, states(s)))) for f, s in files if states(s)]
+        b, files = json.loads(text(d + '/bodies.json')), list(others(d)); said = [(f, hole(s)) for f, s in files if states(s)]
         yield [word(x) for x in (r, m['episode'], m['instance_id'], m['arm'], m['model_requested'], m['termination'], m['max_turns'], m['calls'], cls, first, len(b['iso_helper_lemmas']), len(b['spec_isomorphism_proof']), len(files),
             ' '.join(f for f, _ in said), ' '.join(f for f, h in said if not h), sha(text(d + '/manifest.json')))]
 
