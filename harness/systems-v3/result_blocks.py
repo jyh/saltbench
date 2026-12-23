@@ -37,7 +37,7 @@ NAME = re.compile(r'\b(?P<many>ADDENDA|sections|clauses) \d+(?:(?:, | and )\d+(?
 TAIL = re.compile(r"[*_`]*(?:$|[(),:;.!?\"”\]'’–—…]|\s+(?:$|[(\[§—–…·]|\d{4}-\d\d-\d\d|[A-Z]\d|(?i:above|and|carries|chain-done|committed|compares|for|is|on|re-fires|rule|says|to|tripwire-hold)\b))")
 # an addendum, an erratum and an amendment are numbered and seldom counted: any word may follow, but none of what is counted, at once or after one word more
 PIECE, NOUN = re.compile('ADDENDUM|ERRATUM|AMENDMENT'), 'arm|block|cell|condition|day|dollar|entr(?:y|ie)|episode|failure|figure|file|hour|landing|line|minute|model|pair|pass(?:e)?|percent|problem|retr(?:y|ie)|row|run|score|second|seed|task|test|time|token|turn'
-OWN_TAIL = re.compile(TAIL.pattern + r'|[*_`]*\s+(?!of\b)(?!(?:[\w*_`-]+\s+)?[*_`]*(?i:(?:%s)s?)\b)[\w*_`"“(§+-]' % NOUN)
+OWN_TAIL = re.compile(TAIL.pattern + r'|[*_`]*\s+(?!(?i:of|x|per)\b)(?!(?:[\w*_`"“-]+\s+)?[*_`"“]*(?i:(?:%s)s?)\b)[\w*_`"“(§+-]' % NOUN)
 # in a heading every other number that begins a word is an error as well, whatever runs on behind it: `999-cell`, `30:0`, `66/66/0/0`, `#999`, `999h`, `12K`,
 # `.999`, `5x999`, `_999_`, `cells/999`, and a fraction or a power in one character, but for the one behind a letter (`R²`, `H₂O`). A sha is none: seven hex digits or more with
 # a letter before a digit or two letters together (`1234567b` is a number that runs on). A path in backticks that begins with a letter is none, nor is `sha256/16`. A time of day
@@ -183,7 +183,7 @@ class Doc:
         whole = norm(text); text = unnamed(whole)      # `whole` with its names has to stand in the heading as it is written: the marks for a name say only how long it is
         hit = next((x for x in self.heads if re.search(alone(text), x[2]) and re.search(alone(whole), x[1])), None)
         if hit is None:
-            self.fails.append('no heading line says: %s' % text)
+            self.fails.append('no heading line says: %s' % whole)
             return
         hit[2] = re.sub(alone(text), '~', hit[2], count=1)
         hit[3] = 'quoted' if why and hit[3] != 'derived' else 'derived'; hit[4] += 0 if why else len(figs(text))
@@ -242,7 +242,7 @@ ODD = [[x] for x in ('## 999 cells', '## plain costs 24x', '## a 999-cell block'
                      '##### plain won', '###### plain won', ' # plain won', '#\tplain won', '> ##### plain won', '<h2>plain won</h2>')] + [['plain won', '==='], ['plain won', '---'], ['> plain won', '> ===']]
 
 # numbers of a heading that count, though something runs on behind them or a name's word stands before them; and numbers that count nothing
-COUNTS = ('999min', 'ADDENDUM 24 CELLS', 'ADDENDUM 24 × as many', 'ADDENDUM 24 % of them', 'ERRATUM 24 seeds', 'ADDENDUM 24 arms', 'AMENDMENT 24 failures', 'ADDENDUM 24 retries', 'ADDENDUM 24 lost episodes', 'the 90th head cells', '12K tokens', '999GiB', 'the 999th cell', '999_000 tokens', '5x999', '_999 cells_', '(999h)', 'a -999h', '999µs', '10²', 'salt 12:34 plain', '9999999h', 'ADDENDA 1, 2 cells', 'clauses 2, 3, 4 and 5 cells', 'line 999 cells',
+COUNTS = ('999min', 'ADDENDUM 24 CELLS', 'ADDENDUM 24 × as many', 'ADDENDUM 24 % of them', 'ADDENDUM 24 OF THEM', 'ADDENDUM 24 x as many', 'ADDENDUM 24 "cells"', 'ADDENDUM 24 lost “cells”', 'ADDENDUM 24 per cent', 'ERRATUM 24 seeds', 'ADDENDUM 24 arms', 'AMENDMENT 24 failures', 'ADDENDUM 24 retries', 'ADDENDUM 24 lost episodes', 'the 90th head cells', '12K tokens', '999GiB', 'the 999th cell', '999_000 tokens', '5x999', '_999 cells_', '(999h)', 'a -999h', '999µs', '10²', 'salt 12:34 plain', '9999999h', 'ADDENDA 1, 2 cells', 'clauses 2, 3, 4 and 5 cells', 'line 999 cells',
           'AT LEVEL 999 cells', 'NOTE 24%', 'NOTE 24-cell', 'NOTE 24 **cells**', '**NOTE 24** cells', 'NOTE 24 of them', 'rc=3 cells', 'LEVEL 8 × 999h', 'LEVEL 24 × as many', '9999999days', '240ba', '66:34 PDT', '9999999 cells', '1234567b tokens', '5000000e cells', 'cells /999', '88.8%/999% of them', '`24/30`', 'ADDENDUM 24 cells', 'ADDENDUM 24 more cells', 'ERRATUM 24 of them', 'AMENDMENT 24%', 'ERRATUM 1 cell', 'NOTE 24 things', '² cells', '`999/x`', 'cells/999')
 NAMES = ('ADDENDUM 2', 'the 90th head)', 'MATRIX #1 CARRIES A REFUSAL', '**ADDENDUM 2** (x)', 'ADDENDUM 2 A1.4', 'LEVEL 8 IS IT', 'rc=0 2026-09-24', '(2026-09-17 17:50)', '`a/3b.tsv`', 'ERRATUM 1 (2026-12-22, x)', 'LEVEL 8, CHAIN D', 'NOTE 1 — plain', 'line 3 says so', 'ADDENDA 1 and 2 for it', 'rc=0 … CHAIN-DONE', '2026-09-17 17:50 PDT', '17:50Z', 'ruled 01:30', '2026-09-24T15:01:02Z', '(`7da02bb`)', '…437ea70`',
          '1a39b0678d7d.', '§1–§9b, §E1.2, §2a, §1.5', 'P4, T1–T4, A2.3, v3, l8fpsr03, phase-2, rc-3', '`x/2026-09-24/a_3.tsv`', '§①', 'ADDENDUM 2 replaces §3', 'NOTE 2 A1.4', 'a_3 and b_17c', '`6934175bc`', 'ERRATUM 2 adds a row', 'AMENDMENT 2 - the re-score', 'why NOTE 2?', 'LEVEL 7 and the rest', 'the R² of H₂O and O(n²)', 'sha256/16', '(x)-3, `run`-2', 'ADDENDA 1 and 2 to it')
@@ -284,6 +284,8 @@ def own_test(tmp):
     for first, second in ((('24 runs',), ('7 days', 'a reason')), (('7 days', 'a reason'), ('24 runs',))):
         title('# 24 runs · 7 days'); D = Doc(os.path.join(tmp, 'own.md')); D.heading(*first); D.heading(*second); assert D.heads[0][3:] == ['derived', 1], 'a quoted piece hides a derived one'
     assert unnamed('ADDENDA 9, 10 and 11, clauses 2, 3, 4') == '~' * 20 + ', ' + '~' * 15 and unnamed('ADDENDA 1, 2 cells') == '~' * 9 + ', 2 cells' and not title('a line\n\n---\n\nanother') and not title('<https://example.org> says'), 'a list of names, a rule under an empty line or a link is not read as one'
+    counted = 'arm block cell condition day dollar entry entrie episode failure figure file hour landing line minute model pair pass passe percent problem retry retrie row run score second seed task test time token turn'.split()      # each by itself: a noun that the rule loses
+    assert [w for w in counted for x in (w, w + 's', w.upper()) if not title('## ADDENDUM 24 ' + x)] == [] and all(re.fullmatch(NOUN, w) for w in counted), 'a counted noun behind ADDENDUM 24 is read as a part of the name'
     row = {'problem': 'p', 'arm': 'a'}; assert conditions([row] * 3) == 1
     try:
         conditions([row] * 2)
