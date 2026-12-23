@@ -13,7 +13,7 @@ unchanged: over the cell map of record, from the state that census ADDENDUM 52 r
 
 THE CONTROL. Every other phase of record is priced from models.tsv by the same function and has to come to the dollars that the instrument reads from the stream.
 
-A VOID CELL. The tables of cost count a cell whose arm never arrived. Where one of the three is such a cell (the note of the cell map says VOID), the addendum has the median and the ratio without it too.
+A VOID CELL. The tables of cost count a cell that its level voids for its briefing. Where one of the three is such a cell (the note of the cell map says VOID), the addendum has the median and the ratio without it too.
 AFTER THE METER. What came after the last result that the meter took stands in the client's record alone. To see what a loss there could do, those cells are priced once more with 10^9 tokens of output on top."""
 import collections, os, re, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -96,7 +96,7 @@ def compute(C, R, record=None):
     return files, words(T, X, void, short, control, M, eight, C, usd, rates, [dict(zip(head, l.split('\t'))) for l in lines[1:]]), bad
 
 
-NOT_BRIEFED = '**This cell never received its arm:** level 7 (§1b, §3, §7) and census §Q4 have it as VOID(NO-BRIEFING), in no pass denominator and in no cost pool. The tables of this file count it, in wall time as here. '
+NOT_BRIEFED = '**Its level voids this cell:** level 7 (§1b, §3, §7) and census §Q4 have it as VOID(NO-BRIEFING), in no pass denominator and in no cost pool, because no result line of the client has the token of the briefing. The client\'s own transcript (`transcript_full.jsonl`, on the run box) shows that the agent did read the briefing, 50 seconds after its start. The tables of this file count the cell, in wall time as here. '
 
 
 def words(T, X, void, short, control, M, eight, C, usd, rates, steps):
