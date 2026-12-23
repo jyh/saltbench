@@ -26,7 +26,8 @@ The message is read from the object as well: `git log` with a mark of our own be
 mark stands in its text, and git itself prints a message only as far as its first NUL.
 
 ACCEPTED: a finding that a committed history baseline names for that very commit, as CI's --history accepts it; and a line or a
-file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does.
+file name with an infrastructure name that the committed baseline of the tree holds for that file, as the gate's --range does; and
+a finding in the MESSAGE of a commit that a committed list of published messages names, where the gate has such a list.
 NOT SEEN: text inside a compressed file (a PDF, an archive); the author and committer identities; a commit's signature; a second
 copy of a line inside a file that already had it; a line that a commit takes out with one file and brings in with a new one.
 
@@ -226,6 +227,22 @@ def accepted_names(infra):
     return ask
 
 
+def accepted_messages(paths, infra):
+    """(commit, its message) -> the findings of the two gates in that message that no committed list of published messages keeps, as
+    (shape, line). The paths gate names a commit, the infrastructure-name gate a commit and a part of its message: SUBJECT is the
+    first line, BODY each later one. A gate without such a list accepts none, and a list that can not be read is a refusal."""
+    said = getattr(paths, "load_msg_baseline", set)() or set()
+    try:
+        named = getattr(infra, "load_message_baseline", set)()
+    except getattr(infra, "MessageBaselineError", ()) as e:
+        raise LookupError(f"the list of accepted messages of the infra gate: {e}") from e
+
+    def left(sha, message):
+        out = [] if sha in said else [(what, "") for _, what, _ in paths.scan([(sha, message)])]
+        return out + [("an infrastructure name", n) for _, n, _ in infra.scan([(sha, message)]) if (sha, "SUBJECT" if n == 1 else "BODY") not in named]
+    return left
+
+
 def push_mode(trailers, paths, infra, rev_range: str) -> int:
     commits = [l.split() for l in git("rev-list", "--parents", rev_range, "--").splitlines() if l.strip()]
     # FAIL CLOSED, the gates' own rule: nothing scanned is not nothing wrong.
@@ -233,7 +250,7 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
         print(f"gate_scan: ZERO commits in '{rev_range}' -- refusing to call that clean.", file=sys.stderr)
         return 2
     objs = Objects()
-    accepted, accepted_name = accepted_paths(paths), accepted_names(infra)
+    accepted, accepted_name, in_message = accepted_paths(paths), accepted_names(infra), accepted_messages(paths, infra)
     msg_bad, line_bad = [], []
     # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
     # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.
@@ -248,8 +265,10 @@ def push_mode(trailers, paths, infra, rev_range: str) -> int:
         short = sha[:10]
         text = [(short, commit_text(objs, sha))]
         msg_bad += [(short, what, ln) for _, what, ln in trailers.scan(text)]
-        msg_bad += [(short, what, "") for _, what, _ in paths.scan(text)]
-        msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan(text)]
+        head, _, message = text[0][1].partition("\n\n")       # no list accepts a header
+        msg_bad += [(short, what, "") for _, what, _ in paths.scan([(short, head)])]
+        msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan([(short, head)])]
+        msg_bad += [(short, *found) for found in in_message(sha, message)]
         ask, hits = fresh if sha not in landed else [], []
         msg_bad += [(short, what, "") for _, what, _ in paths.scan(text, ask)] if ask else []
         for path, i, line in introduced(objs, sha, parents):

@@ -670,6 +670,9 @@ def run(tree, words, name):
 
 def main(argv):
     tree = HERE
+    if argv == ["--tree"]:
+        print("push_shapes_test: --tree wants the folder of another checkout behind it", file=sys.stderr)
+        return 2
     if argv[:1] == ["--tree"]:
         tree, argv = os.path.abspath(argv[1]), argv[2:]
     unknown = [a for a in argv if a not in CASES]
