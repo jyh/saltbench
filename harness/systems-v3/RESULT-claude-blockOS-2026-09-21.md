@@ -93,10 +93,11 @@ outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o3
 When `clbtcp02` and `clbtcp03` landed on 2026-09-22, §2's table was made again for 24 cells. The sentences under it were not, and neither was §5.
 The note at the top says that §1 states the change of the headline ratio; §1 does not give it. By `blockOS-cells.tsv` they should read:
 ```
-  §2, the headline   the median COST ratio is 1.40x         (printed 1.23×: the ratio without the two late cells)
+  §2, the headline   the median COST ratio is 1.40x         (printed 1.23×: the rounded medians of the cells without the two late ones; unrounded, 1.22×)
   §2, the next line  plain's median COST is $10.57          (printed $12.08: the median of the 10 plain cells without them)
   §5, the cells      24 of 24 fired and landed; retention 24 cells, 0 REFUSED, class and retained equal on all 24; claude-opus-5 on 24 of 24
 ```
 The printed ratio was the lower one, so the slip flattered salt-diet. What the sentences say holds with 1.40x: it is still far below the three Sonnet
 ratios, and this block still cannot say why. The census has had 1.40x since its ADDENDUM 18 (§X4). Found by
-`RESULT-claude-blockOS-2026-09-21-tables-verify.py`, which compares every line of this file's tables with the tracked tables.
+`RESULT-claude-blockOS-2026-09-21-tables-verify.py`, which compares every row of
+this file's tables with the tracked tables, and their headings with the words that stand in the check.

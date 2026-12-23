@@ -17,7 +17,8 @@ Why, and what it changes: the note at the end of `AMENDMENT-S2RUST-assumed-facts
 - The gate had never met a real record. It looked for `HASHES.txt` in `s2rust/`; its own self-test had made the table there.
 - Three arms of the kit expect "any class but SCREEN". A checker that gives no answer passed them. The gate and the kit ask the same function now. It names the three classes in which Verus
   judged the body, `PASS`, `VERIFY_FAIL` and `COMPILE`; its first form named two that it did not want, and `HARNESS`, no result line, passed (found by a reader).
-- `CLAUDE_BIN_STUB=0`, or a stub run without `CLAUDE_BIN`, started the real client past its receipt, the controls and the pinned version. `episode_s2rust.sh`,
+- `CLAUDE_BIN_STUB=0`, or a stub run without `CLAUDE_BIN`, started the real client past the checks that a stub skips: the fence's receipt and the pinned version in the two S2 launchers,
+  the version alone in `episode.sh`. (Corrected on 2026-12-22: this line named the controls too, and no launcher had asked for those before this change.) `episode_s2rust.sh`,
   `s2lean/episode_s2.sh` and `episode.sh` refuse both now. No filed run is touched: the drivers unset both variables.
 - The rule that a kit which is not whole writes no record stood in the kit alone, where no suite without Verus reaches it (found by a reader). `make_record` holds it now, and the gate's
   self-test asks for it.
@@ -30,3 +31,5 @@ Why, and what it changes: the note at the end of `AMENDMENT-S2RUST-assumed-facts
   digested once, after the last arm: a binary that was another one while the arms ran is not seen.
 - A record can be written by hand, and `CLAUDE_BIN` can name the real client in a stub run. Both are guards against forgetting, not against intent.
 - `smoke_toolchain_verus.sh` checks `rustup` on the run box; the record holds no pin of it.
+- Added on 2026-12-22: `mutants.py` wants a `retable.py`, and `two-faults.out` came from a script; neither was filed here. Both are in `evidence/s2rust-controls-seven-lows-2026-12-22/`, with what a
+  reader found in this change and its cure. The pull request also spoke of a first set of 43 faults that left four alive; no record of that set is filed.

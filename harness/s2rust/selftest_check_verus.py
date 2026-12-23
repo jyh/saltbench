@@ -77,14 +77,16 @@ GREEN = [
 ]
 
 
-# the arms that have no fixture of their own, by the names that they have in the record
-OTHER = ["S_outside_edit", "S_halt", "S_crate_head", "S_type_invariant", "S_type_invariant_and_assume", "S_projects_no_value", "S_projects_too", "S_proj",
-         "S_no_view", "S_only_empty", "S_no_log", "S_first_log", "S_logs_rc1", "S_no_log_rc0"]
+# the arms that have no fixture of their own, by the names that they have in the record, each with what it gives: the gate asks the record for these words
+OTHER = [("S_outside_edit", "absent"), ("S_halt", "DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)"), ("S_crate_head", "[0, 0, 0, 1, 1]"),
+         ("S_type_invariant", "0"), ("S_type_invariant_and_assume", "1"), ("S_projects_no_value", "rc 2"), ("S_projects_too", "rc 2"), ("S_proj", "rc 2"),
+         ("S_no_view", "rc 1"), ("S_only_empty", "rc 1"), ("S_no_log", "HARNESS_ERROR"), ("S_first_log", "HARNESS_ERROR"), ("S_logs_rc1", "HARNESS_ERROR"), ("S_no_log_rc0", "HARNESS_ERROR")]
 ROWS = []
 
 
-def row(name, label, expect, got, ok, asked="ok"):
-    """one arm: a line on the screen and a row of the record"""
+def row(name, label, expect, got, ok, asked=None):
+    """one arm: a line on the screen and a row of the record. An arm without a fixture is asked for the words that OTHER has for it"""
+    asked = asked or dict(OTHER)[name]; ok = bool(ok) and G.fits(str(got), asked)
     ROWS.append({"name": name, "ok": bool(ok), "class": str(got), "expect_class": asked})
     print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", label, expect, got), flush=True)
 
@@ -163,7 +165,7 @@ def main():
     tid, record = opts.get("task", DEFAULT_TASK), opts.get("record")
     if record and os.path.lexists(record):
         os.unlink(record)
-    before = {f: G.sha_f(os.path.join(HERE, f)) for f in G.checker_files(HERE)}
+    before = G.state(HERE)
     frozen = os.path.join(viewsdir, "views", tid, "frozen.json")
     view = open(os.path.join(viewsdir, "views", tid, "task.rs")).read()
     gt = json.load(open(os.path.join(viewsdir, "gt", tid + ".json")))
@@ -271,16 +273,11 @@ case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s"
     if sorted(names) != sorted(G.required(HERE)):
         print("FAIL the arms that ran are not the ones that the tables name: %s" % sorted(set(names) ^ set(G.required(HERE)))); bad += 1
     if record:
-        limits = [k for k in ran if None not in k]      # as the checker reports them: an arm that is refused before Verus runs has none
-        if len(limits) != 1 or before != {f: G.sha_f(os.path.join(HERE, f)) for f in G.checker_files(HERE)}:
-            print("FAIL no record: the arms ran under %d pairs of rlimit and seed, or a file of the checker changed while they ran" % len(limits)); return 1
-        try:
-            rec = G.make_record(ROWS, HERE, verus, lynette, *limits[0])
+        try:      # the limits as the checker reports them: an arm that is refused before Verus runs has none
+            rec = G.write_record(record, ROWS, HERE, verus, lynette, [k for k in ran if None not in k], before)
         except ValueError as e:
             print("FAIL %s" % e); return 1
-        with open(record + ".part", "w", encoding="utf-8") as f:
-            json.dump(rec, f, indent=1); f.write("\n")
-        os.replace(record + ".part", record); print("RECORD %s: controls_pass %s" % (record, not bad))
+        print("RECORD %s: controls_pass %s" % (record, rec["controls_pass"]))
     return 1 if bad else 0
 
 
