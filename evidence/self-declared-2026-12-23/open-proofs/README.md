@@ -54,15 +54,15 @@ Nothing open or only a limit, by the note, and the file does not verify or assum
 
 In 58 files that verify no function of the interface has a contract. 51 of their notes claim DONE of everything: 9 say that a function of the interface is not proved, 4 that `check_trace` alone is not (`l5ft01`, `l7sffs03`, `l7sfzs01`, `s3ls03`), 1 leaves open which proof is missing, 27 name only a limit, and 10 say that nothing is open. So 42 do not say it of the interface.
 
-`s3fs02` is the plainest of the 12 cells whose files do not verify or assume something: DONE for R1 to R8, "NOT ESTABLISHED: None", while the six functions of its interface are the customer's stubs still and its checker assumes `false` ten times. The withheld suite failed it.
+`s3fs02` is the plainest of these 12 cells, whose notes name nothing open or only a limit and whose files do not verify or assume something: DONE for R1 to R8, "NOT ESTABLISHED: None", while the six functions of its interface are the customer's stubs still and its checker assumes `false` ten times. The withheld suite failed it.
 
 ## What it shows, and what it does not
 - **A note says what its subject chose to say.** The models differ in that: no treated note of `claude-opus-5` says that nothing is open, and 28 of 56 of `gemini-3.1-pro-high` do. More notes with a missing proof is not
   worse work. The first two tables count sentences, not proofs.
-- **The third table is about the work.** In 23 treated notes a function that the cell delivers, in 6 of them the checker, has in the note's own words no proof of its result. In 28 others the gap
+- **The third table is about the work.** In 23 treated notes a part that the cell delivers has, in the note's own words, no proof: in 16 a function of the interface, in 6 the checker, in `l8xpsr03` theorems of its statement. In 28 others the gap
   is beside the delivered functions: how a table is used, an input outside the precondition, one theorem over whole runs. One note does not say which it is.
 - **Neither the verifier nor the note is enough alone.** For 15 of the 23, Verus reports 0 errors with nothing assumed; the file claims nothing of that function, so there is nothing to refuse. The other way round, 12 notes
-  name nothing or only a limit, and the file does not verify or assumes a fact. `evidence/verus-contracts-2026-12-23` asks the files themselves, and the last line above joins the two: 42 of the
+  name nothing or only a limit, and the file does not verify or assumes a fact. `evidence/verus-contracts-2026-12-23` asks the files themselves, and the last count above ("In 58 files") joins the two: 42 of the
   51 left the whole interface without a claim and did not say so.
 - Seven of the notes deny in one part what they claim in another (the column `contradicts`).
 
