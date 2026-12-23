@@ -170,9 +170,11 @@ def main(a):
     for j in stop:      # a second more or less in the loop's own wait moves nothing
         n += 1
         if facts(alter(j, silent_s='119'))[1] != facts(alter(j, silent_s='121'))[1]: missed.append('the wait of the loop counts at 121 s, and not at 119')
-    for j in [j for j, r in enumerate(T) if int(r['commands_open']) and probed(r)]:      # the 120 s behind the probe are the loop's
-        n += 1
-        if not check(alter(j, turn_s='1801'), old, result, readme, tracked): missed.append("the loop's 120 s behind the probe of %s may count" % T[j]['cell'])
+    late = [j for j, r in enumerate(T) if int(r['commands_open']) and probed(r)]; n += len(late) + 1
+    if len(late) != 2: missed.append('%d turns ended behind a probe, and not two' % len(late))
+    for j in late:      # the 120 s behind the probe are the loop's. Asked of facts() and not of check(): the published text would follow a wrong rule, and an altered row is red for other reasons too
+        k = T[j]['cell'], T[j]['root'], T[j]['phase']; walls = [facts(alter(j, silent_s=str(s)))[1][k] for s in (0, 2 * LONG, 2 * LONG + 1)]
+        if walls[0] != walls[1] or walls[2] != walls[0] + LONG + 1: missed.append("the loop's 120 s behind the probe of %s may count" % k[0])
     for s in say + table:
         for m in re.finditer(r'\d', s):
             n += 1; bad_s = s[:m.start()] + str((int(m[0]) + 1) % 10) + s[m.end():]; where = re.compile(r'\s+'.join(map(re.escape, s.split()))); new, k = where.subn(lambda _: bad_s, result[i:])
