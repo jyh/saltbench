@@ -388,7 +388,7 @@ All three were found on the day that every table of this file was first compared
 rows of §R1 came out equal. The tables: `evidence/level4-cells-2026-12-23/` and `evidence/self-declared-2026-12-23/`.
 
 ## ⚠️ ADDENDUM 2 (2026-12-23, bench): REPAIRED says how much of the given file was kept, and not that the defect is gone: 4 of the 22 REPAIRED cells fail. APPENDED; everything above is unchanged.
-§B5 of the freeze named the class before any cell ran: at least 0.20 of the given file's lines stand in the delivered one. The class stands as it was registered. But its name can be read for a repair, and no line above says which cells
+§B5 of the freeze named the class, and its ADDENDUM 15 the line, before any cell of this level ran: at least 0.20 of the given file's lines stand in the delivered one. The class stands as it was registered. But its name can be read for a repair, and no line above says which cells
 made one. So the five cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
 ```
   cell      task      class     suite   the given file   fail in both   the function with the defect

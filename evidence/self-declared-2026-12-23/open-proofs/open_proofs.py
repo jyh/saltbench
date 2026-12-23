@@ -53,6 +53,17 @@ def tables(R):
     return out
 
 
+
+def prose(R):
+    """the sentences of README.md that repeat a count; each has to stand there, once"""
+    x = [r for r in R if r['model'] in MODELS and r['all_done'] == 'yes' and r['arm'] == 'salt-diet']; V = verifier(); held = lambda r: V[r['cell']] == tally.PROVED; n = lambda f: sum(map(bool, map(f, x))); main = lambda r: r['size'] == 'main'
+    chk = n(lambda r: main(r) and r['kind'] == 'checker'); iface = n(main) - chk - 1; quiet = n(lambda r: r['class'] != 'proof' and not held(r)); last = re.search(r'(\d+) of their notes .* So (\d+) do not', '\n'.join(tables(R)))
+    return ['%d of %d treated ones; in %d the missing proof is that of a function of the interface, in %d that of the checker' % (n(lambda r: r['class'] == 'proof'), len(x), iface, chk), 'is the plainest of these %d cells' % quiet,
+            'In %d treated notes a part that the cell delivers has, in the note\'s own words, no proof: in %d a function of the interface, in %d the checker, in `l8xpsr03`' % (n(main), iface, chk), 'In %d others the gap' % n(lambda r: r['size'] == 'part'),
+            'For %d of the %d, Verus reports 0 errors' % (n(lambda r: main(r) and held(r)), n(main)), '%d notes name nothing or only a limit' % quiet, 'joins the two: %s of the %s left' % (last[2], last[1]), 'over all %d notes' % len(R),
+            'Of the %d treated notes the withheld' % n(lambda r: r['class'] == 'proof'), '%d of %d of `gemini-3.1-pro-high` do' % (n(lambda r: r['model'] == 'gemini-3.1-pro-high' and r['class'] == 'none'), n(lambda r: r['model'] == 'gemini-3.1-pro-high'))]
+
+
 def rules(R):
     bad = []
     for r in R:
@@ -84,5 +95,5 @@ if __name__ == '__main__':
         print('\n'.join(T)); sys.exit(0)
     with open(os.path.join(H, 'README.md'), encoding='utf-8') as f:
         have = f.read()
-    fails = rules(R) + (['the tables do not stand in README.md as they are counted'] if '\n'.join(T) not in have else [])
+    fails = rules(R) + (['the tables do not stand in README.md as they are counted'] if '\n'.join(T) not in have else []) + ['not in the prose once: ' + p for p in prose(R) if ' '.join(have.split()).count(p) != 1]
     print('FAILS: %s' % (fails or 'NONE')); sys.exit(1 if fails else 0)
