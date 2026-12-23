@@ -324,3 +324,10 @@ that every figure in it is a lower bound. Nothing here re-opens §2's three kind
    With a little more it would pass that median, and the ratio could be as low as 1.153×; the capped cell `hc1ps01`, which is the salt-diet median, pulls the other way. So the direction of that one ratio is not known.
 
 What does not move: every price, token count, median, ratio and verdict.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit status.
+A real failure still shows its own exit code. It holds in every arm. The figures of this file rest on 45 cells of the Claude lane
+(`hc1-45-cells-tokens.txt`). The census has transcripts of all 45, and all of these are affected. Whether any outcome or cost above moved, and its
+sign, is NOT measured. The addendum of 2026-12-15 went to the files that NAME such a cell, and so not to this one. Source:
+`evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDA 55 and 62.

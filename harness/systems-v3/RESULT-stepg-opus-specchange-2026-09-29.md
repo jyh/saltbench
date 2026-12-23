@@ -117,3 +117,10 @@ plain): its first phase had the formal statement, and the population takes no su
 3, speaks for 2 of its 3 cells.
 
 No count of full passes and no reach moves. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.
+
+## ⚠️ ERRATUM (2026-12-23, bench) to the O37 ADDENDUM of 2026-12-15 above: its count of affected cells is too low. APPENDED; everything above is unchanged.
+*bench.* The count is 44, not 25. 25 is how many affected cells this file NAMES. The figures of this file rest on 47 cells of the Claude lane
+(`cells.tsv` and `phase1-population.tsv`). The census has transcripts of only 43, and all of these are affected. For the other 4 it is not known. The
+text above names 1 more affected cell, so the count is 44. Of all these, `d6b53ee4` also shows the salt-diet gate failing at its own selftest (the O37
+addendum of 2026-11-15; `evidence/o37-claude-gate-mkdtemp-2026-11-15/`). No other figure moves. Source: `evidence/o37-exitcode-holds-2026-12-23/` and
+census ADDENDUM 62.

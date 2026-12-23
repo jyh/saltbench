@@ -126,3 +126,11 @@ come from chainD's record rather than from the cell's own, the three cells the v
 ```
 None of the three failed a regression, so the numerators 5 and 19 are the same on both denominators. The verdict does not say why its
 literal reading leaves those cells out. The subtraction is exact, and that is the only claim made here.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit status.
+A real failure still shows its own exit code. It holds in every arm. The figures of this file rest on 285 cells of the Claude lane
+(`AMENDMENT-HG-AB-registration-2026-09-26.md`). The census has transcripts of all 285, and all of these are affected. Of all these, `clbbcs03`,
+`clbbzs01`, `clbccs01`, `clbccs03`, `clbgfs02`, `d6b53ee4` also show the salt-diet gate failing at its own selftest (the O37 addendum of 2026-11-15;
+`evidence/o37-claude-gate-mkdtemp-2026-11-15/`). Whether any outcome or cost above moved, and its sign, is NOT measured. The addendum of 2026-12-15
+went to the files that NAME such a cell, and so not to this one. Source: `evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDA 55 and 62.

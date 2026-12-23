@@ -5,10 +5,9 @@ usage, from any folder: python3 RESULT-p1-specchange-2026-09-10-tables-verify.py
 import os, sys
 from statistics import median as med
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); E = os.path.join(H, '../../evidence')
-from result_blocks import Doc, main, table
+from result_blocks import Doc, main, table, exit_codes
 N, ARMS, AGAIN = 'RESULT-p1-specchange-2026-09-10', ('plain', 'salt-diet'), 'b22d1000'
 R = table(os.path.join(H, N + '.tsv')); RC3 = [r for r in table(os.path.join(E, 'rc3-census-2026-09-30/census.tsv')) if (r['cell'], r['published_in']) == (AGAIN, N)]
-JOIN = [r for r in table(os.path.join(E, 'o37-claude-exitcode-2026-12-15/exitcode-join.tsv')) if r['extras'] == 'spec-change' and int(r['D_and_exit1'])]      # each cell has a row for its first phase too
 usd = lambda r: float(r['cost_usd']); held = lambda r: r['censored'] == 'yes'; landed = lambda r: r['end'] == 'LANDED'
 
 
@@ -38,10 +37,10 @@ def check(path):
     D.heading('`%s` RE-SCORED: %s %s, NOT "%s, does not build"' % (AGAIN, again['class'], again['tests'], *(r['tests'] for r in R if r['cell'] == AGAIN))); paxos = lambda f: cell('Paxos', f).replace(' salt', ' · salt')
     D.derived('ADDENDUM A', ['FULL PASS %s %s' % (of(full, R), of(new, R))] + ['%s %s %s' % (a, of(full, by[a]), of(new, by[a])) for a in ARMS] + ['Paxos %s %s' % (paxos(full), paxos(new)), 'LANDED %s %s (%s stays CAP-COST: the cap is the selector, not the verdict)' % (of(landed, R), of(landed, R), AGAIN)], 'as published (§1–§3) with %s re-scored' % AGAIN)
     two = [r['cell'] for r in R if new(r) and not landed(r)]; assert len(two) == 2; D.phrase('There are now TWO cells at full pass that did not land (`%s` and `%s`, both CAP-COST at %s)' % (*two, again['tests'])); D.phrase('reads **PASS %s, rc %s**' % (again['tests'], again['rc'])); D.phrase('(sha256/16 `%s`' % again['sol_sha16'])
-    D.phrase('now reads: Paxos %s.' % cell('Paxos', new).replace(' salt', ', salt')); D.phrase('this file names or holds %d affected cells' % len({r['cell'] for r in JOIN if r['cell'] in {x['cell'] for x in R} and r['cell'] in D.text}))
+    D.phrase('now reads: Paxos %s.' % cell('Paxos', new).replace(' salt', ', salt')); exit_codes(D, 'RESULT-p1-specchange-2026-09-10')
     # the numbers that the headings have in words
     D.heading('THE TWO HEADLINE NUMBERS', 'landed and full pass'); D.heading('THREE RUNS, AND THE TWO THAT WERE DISCARDED', 'no file that is left counts the starts: the text under it names two refusals, both as run 1, and the log of the run box begins with the run of record')
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'a112cbbe877b', '733528757b55')
+main(check, os.path.join(H, N + '.md'), 'a112cbbe877b', '885303ac7fe3')

@@ -164,3 +164,10 @@ checks and refuses otherwise. Each one was evaluated from the text the referee j
 - n = 1 per task, one model. A spec agreeing with the card says nothing about the method's effect (§Z9 stands whole).
 - **What this result does NOT say:** that a salt-diet spec cannot be weak. Under a target shape that leaves the result relational (a form
   under consideration, not registered), a proven spec need not pin every output, and this metric is the instrument that would see it.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit status.
+A real failure still shows its own exit code. It holds in every arm. The figures of this file rest on 40 cells of the Claude lane (`cells40.tsv`). The
+census has transcripts of only 3, and all of these are affected. For the other 37 it is not known. Whether any outcome or cost above moved, and its
+sign, is NOT measured. The addendum of 2026-12-15 went to the files that NAME such a cell, and so not to this one. Source:
+`evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDA 55 and 62.

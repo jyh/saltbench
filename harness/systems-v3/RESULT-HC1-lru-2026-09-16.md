@@ -105,3 +105,10 @@ FreeList's falsification has reopened.
 
 ## ⚠️ ERRATUM 1 (2026-12-23, bench): the count of the interrupted turns in §5 is one short. APPENDED; everything above is unchanged.
 **§5, "7 of 7": by the marks of these files it is 8.** 5 after Crc32, 1 in FreeList, 2 in LRU: 8, and not 7. The cell of FreeList (`hc1fb01`) was left out. That each of them is in a sub-agent's turn is the harvester's reading, and nothing here changes it.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: IN THE CLAUDE LANE, MOST SUCCESSFUL SHELL COMMANDS REACHED THE SUBJECT AS `Exit code 1`. APPENDED; everything above is unchanged.
+*bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit status.
+A real failure still shows its own exit code. It holds in every arm. The figures of this file rest on 9 cells of the Claude lane
+(`hc1-45-cells-tokens.txt`). The census has transcripts of all 9, and all of these are affected. The text above names 1 more affected cell, so the
+count is 10. Whether any outcome or cost above moved, and its sign, is NOT measured. The addendum of 2026-12-15 went to the files that NAME such a
+cell, and so not to this one. Source: `evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDA 55 and 62.

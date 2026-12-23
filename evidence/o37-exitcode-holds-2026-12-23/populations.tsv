@@ -1,0 +1,95 @@
+# For every RESULT file: whose cells of the Claude lane it rests on. The kinds are explained in holds.py. own: file, own, table, pattern (Python, one match a cell, ^ and $ at the lines).
+harness/systems-v3/RESULT-HC1-crc32-2026-09-15.md	own	evidence/hc1-token-record-2026-09-17/hc1-45-cells-tokens.txt	\b(hc1c[a-z]\d+)\b
+harness/systems-v3/RESULT-HC1-freelist-2026-09-16.md	own	evidence/hc1-token-record-2026-09-17/hc1-45-cells-tokens.txt	\b(hc1f[a-z]\d+)\b
+harness/systems-v3/RESULT-HC1-lru-2026-09-16.md	own	evidence/hc1-token-record-2026-09-17/hc1-45-cells-tokens.txt	\b(hc1l[a-z]\d+)\b
+harness/systems-v3/RESULT-HC1-lzw-2026-09-16.md	own	evidence/hc1-token-record-2026-09-17/hc1-45-cells-tokens.txt	\b(hc1z[a-z]\d+)\b
+harness/systems-v3/RESULT-HC1-paxos-2026-09-16.md	own	evidence/hc1-token-record-2026-09-17/hc1-45-cells-tokens.txt	\b(hc1p[a-z]\d+)\b
+harness/systems-v3/RESULT-HC1-stage1-2026-09-16.md	own	evidence/hc1-token-record-2026-09-17/hc1-45-cells-tokens.txt	\b(hc1[a-z]+\d+)\b
+harness/systems-v3/RESULT-HG-AB-2026-09-26.md	own	harness/systems-v3/AMENDMENT-HG-AB-registration-2026-09-26.md	^[^\t\n]+\tclaude(?:-hc1)?\t(\w+)\t
+harness/systems-v3/RESULT-O37-aeneas-lzw-2026-11-09.md	names
+harness/systems-v3/RESULT-O37-aeneas-pilot-2026-09-30.md	names
+harness/systems-v3/RESULT-ZF-gemini4-argon-2026-10-25.md	agy
+harness/systems-v3/RESULT-agy-lzw-briefed-2026-09-11.md	agy
+harness/systems-v3/RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md	agy
+harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	agy
+harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	agy
+harness/systems-v3/RESULT-argon-refuter-2026-10-19.md	mention
+harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	none
+harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04.md	own	harness/systems-v3/CELLMAP-descriptive-tables-v2-2026-09-27.tsv	^claude-[^\t]+\t[^\t]*\tbrownfield\t[^\t]*\t[^\t]*\tDONE\t(\w+)
+harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md	own	evidence/od-effort-matrix/od-d9-cells.tsv	^(?!#)[^\t\n]*\t(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-OD-identity-2026-10-17.md	own	evidence/od-identity-triple-2026-10-17/od-identity-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockNCO-2026-11-17.md	root
+harness/systems-v3/RESULT-claude-blockNCS-2026-11-17.md	root
+harness/systems-v3/RESULT-claude-blockNO-2026-09-28.md	root
+harness/systems-v3/RESULT-claude-blockNO-2026-09-28.md	own	evidence/claude-lane-blockN-2026-09-28/blockNO-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockNS-2026-09-28.md	root
+harness/systems-v3/RESULT-claude-blockNS-2026-09-28.md	own	evidence/claude-lane-blockN-2026-09-28/blockNS-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockO-2026-09-21.md	root
+harness/systems-v3/RESULT-claude-blockO-2026-09-21.md	own	evidence/claude-lane-blocks-2026-09-21/blockO-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockOS-2026-09-21.md	root
+harness/systems-v3/RESULT-claude-blockOS-2026-09-21.md	own	evidence/claude-lane-blocks-2026-09-21/blockOS-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockSB-2026-09-19.md	root
+harness/systems-v3/RESULT-claude-blockSB-2026-09-19.md	own	harness/systems-v3/RESULT-claude-blockSB-2026-09-19-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockSBS-2026-09-21.md	root
+harness/systems-v3/RESULT-claude-blockSBS-2026-09-21.md	own	evidence/claude-lane-blocks-2026-09-21/blockSBS-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockSC-2026-09-21.md	root
+harness/systems-v3/RESULT-claude-blockSC-2026-09-21.md	own	evidence/claude-lane-blocks-2026-09-21/blockSC-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockSG-2026-09-21.md	root
+harness/systems-v3/RESULT-claude-blockSG-2026-09-21.md	own	evidence/claude-lane-blocks-2026-09-21/blockSG-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockSS-2026-09-21.md	root
+harness/systems-v3/RESULT-claude-blockSS-2026-09-21.md	own	evidence/claude-lane-blocks-2026-09-21/blockSS-cells.tsv	^(?!#)([a-z0-9]*\d[a-z0-9]*)(?=\t)
+harness/systems-v3/RESULT-claude-blockTO-2026-11-22.md	root
+harness/systems-v3/RESULT-claude-blockTS-2026-11-22.md	root
+harness/systems-v3/RESULT-claude-blockTWO-2026-11-24.md	root
+harness/systems-v3/RESULT-claude-blockTWS-2026-11-24.md	root
+harness/systems-v3/RESULT-claude-blockWCO-2026-11-17.md	root
+harness/systems-v3/RESULT-claude-blockWCS-2026-11-17.md	root
+harness/systems-v3/RESULT-claude-blockWO-2026-11-15.md	root
+harness/systems-v3/RESULT-claude-blockWS-2026-11-15.md	root
+harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	own	harness/systems-v3/CELLMAP-correctness-tables-v3-2026-10-01.tsv	^claude-[^\t]+\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\tDONE\t(\w*\d\w*)
+harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	own	harness/systems-v3/CELLMAP-descriptive-tables-v2-2026-09-27.tsv	^claude-[^\t]+\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\tDONE\t(\w+)
+harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	own	harness/systems-v3/CELLMAP-descriptive-tables-v2-2026-09-27.tsv	^claude-[^\t]+\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\tDONE\t(\w+)
+harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	own	harness/systems-v3/CELLMAP-descriptive-tables-v2-2026-09-27.tsv	^claude-[^\t]+\t[^\t]*\t[^\t]*\t[^\t]*\t[^\t]*\tDONE\t(\w+)
+harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	agy
+harness/systems-v3/RESULT-gemini-blockNCA-argon-2026-11-28.md	agy
+harness/systems-v3/RESULT-gemini-blockNCA-flash-2026-11-28.md	agy
+harness/systems-v3/RESULT-gemini-blockNCN-neon-2026-12-03.md	agy
+harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md	agy
+harness/systems-v3/RESULT-gemini-blockTWA-2026-11-29.md	mention
+harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md	agy
+harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md	agy
+harness/systems-v3/RESULT-gemini-blockWCA-argon-2026-11-28.md	agy
+harness/systems-v3/RESULT-gemini-blockWCA-flash-2026-11-28.md	agy
+harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14.md	agy
+harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md	agy
+harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	agy
+harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	agy
+harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24.md	agy
+harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md	agy
+harness/systems-v3/RESULT-hidden-test-strength-v3.md	none
+harness/systems-v3/RESULT-matrix-opus-1-2026-09-08.md	own	harness/systems-v3/RESULT-posthoc-correctness-verdicts-2026-09-09.tsv	^(\w+)\t.*\tmatrix-root$
+harness/systems-v3/RESULT-n3-topup-2026-09-09.md	own	harness/systems-v3/RESULT-posthoc-correctness-verdicts-2026-09-09.tsv	^(\w+)\t.*\t(?:matrix-root|top-up|smoke-SS12)$
+harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	agy
+harness/systems-v3/RESULT-p1-specchange-2026-09-10.md	own	harness/systems-v3/RESULT-p1-specchange-2026-09-10.tsv	^(\w*\d\w*)\t
+harness/systems-v3/RESULT-p2-specchange-pair-2026-09-13.md	names
+harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	agy
+harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md	own	harness/systems-v3/RESULT-posthoc-correctness-verdicts-2026-09-09.tsv	^(\w+)\t.*\t(?:matrix-root|top-up|smoke-SS12)$
+harness/systems-v3/RESULT-specchange-1-2026-09-10.md	own	harness/systems-v3/RESULT-specchange-1-verdicts-2026-09-10.tsv	^(\w*\d\w*)\t
+harness/systems-v3/RESULT-stage3-2026-09-12.md	agy
+harness/systems-v3/RESULT-statement-arm-2026-09-09.md	own	harness/systems-v3/RESULT-statement-arm-verdicts-2026-09-09.tsv	^(\w*\d\w*)\t
+harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29.md	own	evidence/stepg-2026-09-29/cells.tsv	^(clbk\w+)\t
+harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29.md	own	evidence/stepg-2026-09-29/phase1-population.tsv	^cells-[a-z0-9-]+\t(\w+)\t
+harness/systems-x86/RESULT-O60-scalar-population-2026-10-13.md	own	evidence/o60-batch-score-2026-10-13/cells40.tsv	^(clbp[ps]\d+)\t
+harness/systems-x86/RESULT-x86-crc32-agy-none-2026-09-26.md	agy
+harness/systems-x86/RESULT-x86-crc32-agy-statement-2026-09-29.md	agy
+harness/systems-x86/RESULT-x86-crc32-claude-none-2026-09-26.md	names
+harness/systems-x86/RESULT-x86-crc32-claude-statement-2026-09-26.md	names
+RESULT-DT-sonnet-probe-2026-09-02.md	other
+RESULT-DY-deepswe-scout-2026-09-02.md	other
+RESULT-amend11-stageC-2026-09-01.md	other
+RESULT-amend13-AW-2026-09-02.md	other
+RESULT-amend15-stage0-2026-09-01.md	other
+RESULT-amend16-driver-2026-09-02.md	other
+RESULT-o90-stage1-rowR-2026-10-28.md	other
+RESULT-o90-stage1-truth-axis-2026-10-31.md	other
+RESULTS-stage0-2026-08-29.md	other

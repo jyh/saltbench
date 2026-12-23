@@ -1,0 +1,85 @@
+file	kinds	own	own_in_census	own_affected	affected	printed_2026-12-15	gate_cells
+RESULT-DT-sonnet-probe-2026-09-02.md	other	0	0	0	0	-	-
+RESULT-DY-deepswe-scout-2026-09-02.md	other	0	0	0	0	-	-
+RESULT-amend11-stageC-2026-09-01.md	other	0	0	0	0	-	-
+RESULT-amend13-AW-2026-09-02.md	other	0	0	0	0	-	-
+RESULT-amend15-stage0-2026-09-01.md	other	0	0	0	0	-	-
+RESULT-amend16-driver-2026-09-02.md	other	0	0	0	0	-	-
+RESULT-o90-stage1-rowR-2026-10-28.md	other	0	0	0	0	-	-
+RESULT-o90-stage1-truth-axis-2026-10-31.md	other	0	0	0	0	-	-
+RESULTS-stage0-2026-08-29.md	other	0	0	0	0	-	-
+harness/systems-v3/RESULT-HC1-crc32-2026-09-15.md	own	9	9	9	9	9	-
+harness/systems-v3/RESULT-HC1-freelist-2026-09-16.md	own	9	9	9	9	9	-
+harness/systems-v3/RESULT-HC1-lru-2026-09-16.md	own	9	9	9	10	-	-
+harness/systems-v3/RESULT-HC1-lzw-2026-09-16.md	own	9	9	9	10	-	-
+harness/systems-v3/RESULT-HC1-paxos-2026-09-16.md	own	9	9	9	9	9	-
+harness/systems-v3/RESULT-HC1-stage1-2026-09-16.md	own	45	45	45	45	-	-
+harness/systems-v3/RESULT-HG-AB-2026-09-26.md	own	285	285	285	285	-	clbbcs03 clbbzs01 clbccs01 clbccs03 clbgfs02 d6b53ee4
+harness/systems-v3/RESULT-O37-aeneas-lzw-2026-11-09.md	names	0	0	0	12	12	-
+harness/systems-v3/RESULT-O37-aeneas-pilot-2026-09-30.md	names	0	0	0	12	12	-
+harness/systems-v3/RESULT-ZF-gemini4-argon-2026-10-25.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-agy-lzw-briefed-2026-09-11.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-agy-lzw-scored-2026-09-10.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-agy-lzw-statement-2026-09-11.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-argon-refuter-2026-10-19.md	mention	0	0	0	1	1	-
+harness/systems-v3/RESULT-arm-coverage-2026-09-10.md	none	0	0	0	0	-	-
+harness/systems-v3/RESULT-brownfield-sign-counts-posthoc-2026-10-04.md	own	108	108	108	108	-	clbbcs03 clbbzs01
+harness/systems-v3/RESULT-claude-OD-effort-matrix-2026-10-24.md	own	27	27	27	27	27	-
+harness/systems-v3/RESULT-claude-OD-identity-2026-10-17.md	own	5	5	5	5	5	-
+harness/systems-v3/RESULT-claude-blockNCO-2026-11-17.md	root	32	32	32	38	38	-
+harness/systems-v3/RESULT-claude-blockNCS-2026-11-17.md	root	31	31	31	37	37	-
+harness/systems-v3/RESULT-claude-blockNO-2026-09-28.md	root+own	37	37	37	37	37	-
+harness/systems-v3/RESULT-claude-blockNS-2026-09-28.md	root+own	36	36	36	36	36	-
+harness/systems-v3/RESULT-claude-blockO-2026-09-21.md	root+own	30	30	30	30	30	-
+harness/systems-v3/RESULT-claude-blockOS-2026-09-21.md	root+own	24	24	24	24	24	-
+harness/systems-v3/RESULT-claude-blockSB-2026-09-19.md	root+own	30	30	30	30	30	clbbcs03 clbbzs01
+harness/systems-v3/RESULT-claude-blockSBS-2026-09-21.md	root+own	24	24	24	24	24	-
+harness/systems-v3/RESULT-claude-blockSC-2026-09-21.md	root+own	30	30	30	30	30	clbccs01 clbccs03
+harness/systems-v3/RESULT-claude-blockSG-2026-09-21.md	root+own	31	31	31	31	31	clbgfs02
+harness/systems-v3/RESULT-claude-blockSS-2026-09-21.md	root+own	24	24	24	25	25	clbgfs02
+harness/systems-v3/RESULT-claude-blockTO-2026-11-22.md	root	36	36	36	37	37	-
+harness/systems-v3/RESULT-claude-blockTS-2026-11-22.md	root	36	36	36	38	38	-
+harness/systems-v3/RESULT-claude-blockTWO-2026-11-24.md	root	12	12	12	12	12	-
+harness/systems-v3/RESULT-claude-blockTWS-2026-11-24.md	root	14	14	13	14	14	-
+harness/systems-v3/RESULT-claude-blockWCO-2026-11-17.md	root	12	12	12	13	13	-
+harness/systems-v3/RESULT-claude-blockWCS-2026-11-17.md	root	10	10	10	12	12	-
+harness/systems-v3/RESULT-claude-blockWO-2026-11-15.md	root	12	12	12	12	12	-
+harness/systems-v3/RESULT-claude-blockWS-2026-11-15.md	root	12	12	12	12	12	-
+harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	own	244	244	244	247	247	clbbcs03 clbbzs01 clbccs01 clbccs03 clbgfs02 d6b53ee4
+harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	own	236	236	236	245	245	clbbcs03 clbbzs01 clbccs01 clbccs03 clbgfs02 d6b53ee4
+harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	own	236	236	236	245	245	clbbcs03 clbbzs01 clbccs01 clbccs03 clbgfs02 d6b53ee4
+harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	own	236	236	236	245	245	clbbcs03 clbbzs01 clbccs01 clbccs03 clbgfs02 d6b53ee4
+harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockNCA-argon-2026-11-28.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockNCA-flash-2026-11-28.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockNCN-neon-2026-12-03.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockTA-2026-11-20.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockTWA-2026-11-29.md	mention	0	0	0	2	2	-
+harness/systems-v3/RESULT-gemini-blockWA-flash-2026-11-14.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockWCA-argon-2026-11-28.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-blockWCA-flash-2026-11-28.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-hidden-test-strength-v3.md	none	0	0	0	0	-	-
+harness/systems-v3/RESULT-matrix-opus-1-2026-09-08.md	own	37	33	33	36	5	d6b53ee4
+harness/systems-v3/RESULT-n3-topup-2026-09-09.md	own	43	39	39	39	3	d6b53ee4
+harness/systems-v3/RESULT-p1-greenfield-2026-09-13.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-p1-specchange-2026-09-10.md	own	19	19	19	19	4	d6b53ee4
+harness/systems-v3/RESULT-p2-specchange-pair-2026-09-13.md	names	0	0	0	4	4	-
+harness/systems-v3/RESULT-per-cell-table-levels-1-and-4-2026-09-14.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-posthoc-correctness-2026-09-09.md	own	43	39	39	39	-	d6b53ee4
+harness/systems-v3/RESULT-specchange-1-2026-09-10.md	own	4	4	4	4	4	-
+harness/systems-v3/RESULT-stage3-2026-09-12.md	agy	0	0	0	0	-	-
+harness/systems-v3/RESULT-statement-arm-2026-09-09.md	own	12	12	12	24	24	-
+harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29.md	own	47	43	43	44	25	d6b53ee4
+harness/systems-x86/RESULT-O60-scalar-population-2026-10-13.md	own	40	3	3	3	-	-
+harness/systems-x86/RESULT-x86-crc32-agy-none-2026-09-26.md	agy	0	0	0	0	-	-
+harness/systems-x86/RESULT-x86-crc32-agy-statement-2026-09-29.md	agy	0	0	0	0	-	-
+harness/systems-x86/RESULT-x86-crc32-claude-none-2026-09-26.md	names	0	0	0	8	8	-
+harness/systems-x86/RESULT-x86-crc32-claude-statement-2026-09-26.md	names	0	0	0	6	6	-
