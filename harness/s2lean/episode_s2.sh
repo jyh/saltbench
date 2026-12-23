@@ -19,6 +19,8 @@
 # `<none> <task> B <arm> NOT_PROVEN(no_stage_A_pass) 0` when it is absent; this script only refuses.
 set -u
 PID="${1:?problem_id}"; STAGE="${2:?A|B|C}"; DRY="${3:-}"
+# --dry or nothing: another word there was no dry run and no refusal, and the real client started
+[ $# -le 3 ] && { [ -z "$DRY" ] || [ "$DRY" = "--dry" ]; } || { echo "REFUSE: after the stage comes --dry or nothing"; exit 4; }
 read -r arm || true; [ -n "${arm:-}" ] || { echo "REFUSE: the arm must arrive on stdin"; exit 4; }
 case "$arm" in a[0-9]|a[0-9][0-9]|s[0-9]) ;; *) echo "REFUSE: bad arm id '$arm'"; exit 4 ;; esac
 case "$STAGE" in A|B|C) ;; *) echo "REFUSE: stage must be A, B or C"; exit 4 ;; esac
@@ -35,8 +37,8 @@ LEANPROJ="${LEANPROJ:-$HOME/lean-shared/clever}"; VIEWS="${VIEWS:-$BENCH/s2views
 MODEL="${MODEL:-claude-sonnet-5}"; EFFORT="${EFFORT:-high}"; MAX_TURNS="${MAX_TURNS:-40}"
 WALL_S="${WALL_S:-5400}"; TOKEN_CEILING="${TOKEN_CEILING:-8000000}"; LANDINGS="${LANDINGS:-s2-landings.log}"
 PROMPT_OVERRIDE="${PROMPT_OVERRIDE:-}"; REAL_HOME="$HOME"; STUB="${CLAUDE_BIN_STUB:-}"
-# a stub run skips the client's pinned version, so it says which stub it means: CLAUDE_BIN_STUB=0, or no CLAUDE_BIN, would have started the real client past it
-[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "$CLAUDE_BIN_STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>"; exit 4; }
+# a stub run skips the client's pinned version, so the stub says itself that it is one: CLAUDE_BIN_STUB=0, no CLAUDE_BIN, or CLAUDE_BIN=claude would start the real client past it
+[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "${CLAUDE_BIN_STUB}" = 1 ] && head -c 4000 "${CLAUDE_BIN:-}" 2>/dev/null | LC_ALL=C grep -q CLAUDE_BIN_STUB; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>, a file that says CLAUDE_BIN_STUB in its first lines"; exit 4; }
 # a stub-driven run can never land where the driver reads, nor seed real state (refuter RI3-F1, M5)
 SROOT="$BENCH/state/s2"; [ -n "$STUB" ] && { LANDINGS="dryexec.log"; SROOT="$BENCH/state/s2-dry"; }
 GITCHK="${REFUSE_GIT_CHECK:-}"

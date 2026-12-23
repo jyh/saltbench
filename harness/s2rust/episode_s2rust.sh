@@ -35,6 +35,8 @@
 # than trusted to the transport that made it.
 set -u
 TASK_ID="${1:?task_id}"; DRY="${2:-}"
+# --dry or nothing: another word there was no dry run and no refusal, and the real client started
+[ $# -le 2 ] && { [ -z "$DRY" ] || [ "$DRY" = "--dry" ]; } || { echo "REFUSE: after the task comes --dry or nothing"; exit 4; }
 read -r arm || true; [ -n "${arm:-}" ] || { echo "REFUSE: the arm must arrive on stdin"; exit 4; }
 case "$arm" in a[0-9]|a[0-9][0-9]|s[0-9]) ;; *) echo "REFUSE: bad arm id '$arm'"; exit 4 ;; esac
 case "$TASK_ID" in ''|*[!A-Za-z0-9_]*) echo "REFUSE: task_id must be [A-Za-z0-9_]"; exit 4 ;; esac
@@ -46,8 +48,8 @@ MODEL="${MODEL:-claude-sonnet-5}"; EFFORT="${EFFORT:-high}"; MAX_TURNS="${MAX_TU
 WALL_S="${WALL_S:-5400}"; TOKEN_CEILING="${TOKEN_CEILING:-8000000}"; RT_TIMEOUT="${RT_TIMEOUT:-900}"
 LANDINGS="${LANDINGS:-s2rust-landings.log}"; PROMPT_OVERRIDE="${PROMPT_OVERRIDE:-}"
 REAL_HOME="$HOME"; STUB="${CLAUDE_BIN_STUB:-}"
-# a stub run skips the client's receipt, the controls and the pinned version, so it says which stub it means: CLAUDE_BIN_STUB=0, or no CLAUDE_BIN, would have started the real client past all three
-[ -z "$STUB" ] || { [ "$STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>"; exit 4; }
+# a stub run skips the client's receipt, the controls and the pinned version, so the stub says itself that it is one: CLAUDE_BIN_STUB=0, no CLAUDE_BIN, or CLAUDE_BIN=claude would start the real client past all three
+[ -z "$STUB" ] || { [ "$STUB" = 1 ] && head -c 4000 "${CLAUDE_BIN:-}" 2>/dev/null | LC_ALL=C grep -q CLAUDE_BIN_STUB; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub>, a file that says CLAUDE_BIN_STUB in its first lines"; exit 4; }
 # a stub-driven run can never land where the driver reads, nor seed real state (S2-Lean's refuter RI3-F1/M5)
 [ -n "$STUB" ] && LANDINGS="dryexec.log"
 ep="ep-$(head -c 4 /dev/urandom | od -An -tx1 | tr -d ' \n')"
@@ -116,7 +118,7 @@ python3 "$H/workspace_fence.py" "$CFG/settings.json" "$EP" "$VERUS_ROOT" "$LYNET
 #   python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --receipt "$BENCH/state/agent-fence.receipt"     (no model, no credential, about 15 s). A dry run and a stub start no agent and need none.
 [ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --check "$BENCH/state/agent-fence.receipt" || refuse "no receipt of the agent fence's self-test for this client (see the line above)"
 # NOR WITHOUT THE CHECKER'S CONTROLS (AMENDMENT-S2RUST-assumed-facts-2026-12-22, the note at its end): a record of the kit of finished bodies, made at the seat by the checker's files as they are pinned here and
-# with these binaries. The record alone comes to this host, never the kit's views. At the seat: selftest_check_verus.py <views> <verus> <lynette> --record=FILE; then FILE goes to $BENCH/state/s2rust-controls.json
+# with these binaries, after HASHES.txt was made: it names the table by its digest. The record alone comes to this host, never the kit's views. At the seat: selftest_check_verus.py <views> <verus> <lynette> --record=FILE; then FILE goes to $BENCH/state/s2rust-controls.json
 [ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$S2R/controls_gate_verus.py" "$BENCH/state/s2rust-controls.json" "$S2R" > "$ST/controls_gate.txt" 2>&1 || { grep -v '^   ok' "$ST/controls_gate.txt"; refuse "no record of the checker's controls for this checker and this toolchain (see the lines above)"; }
 
 # ── 1. THE TOOLCHAIN — identity AND capability, before anything is prepared ──────────────────────────────

@@ -86,3 +86,22 @@ where the table has not been since AMENDMENT-16.
 - `smoke_toolchain_verus.sh` stops when it gets no scratch folder. It would have asked the referee about a `task.rs` in the caller's folder.
 
 Evidence: `evidence/s2rust-controls-record-2026-12-22/`. The record there is of the test and not for a run: a run wants one made with its own table.
+
+## Second note, 2026-12-22: what a reader found in the record, the gate and the launchers
+This changes what a run needs before its first episode, again on the strict side alone. It changes no verdict, no limit and no text that an agent reads, and
+it authorises no run.
+
+- **The record names its table.** The section above asks for `HASHES.txt` first and the controls after it. A record of any age passed, one from before the
+  table was made again too. The kit writes the digest of the table into the record now, and the gate refuses a record that ran with another one, or that names
+  none. An old record passes only where nothing that the controls rest on has changed by a byte. The gate says when the record was made, and refuses one
+  without a date. No limit in hours is set.
+- **The fourteen arms without a fixture say what they gave.** For these the gate took the record's word that an arm was fine. The kit's table holds now what
+  each has to give (`rc 2`, `HARNESS_ERROR`, `DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)`), and kit and gate both compare it. No arm's result changed.
+- **A stub says itself that it is one.** `CLAUDE_BIN_STUB=1` with `CLAUDE_BIN` naming the real client started that client without its receipt, the controls and
+  the pinned version, and the log called it a dry run. All three launchers want a file now that says `CLAUDE_BIN_STUB` in its first 4,000 bytes. The harness's
+  stubs all do. It is a guard against a slip and not against intent.
+- **The last word of a launcher is `--dry` or there is none.** Any other word, a slip like `--dyr` too, was neither a dry run nor refused: the episode started.
+- **What writes the record is tested without Verus.** The gate's self-test runs the kit from its first arm to its record, with a stand-in for the toolchain
+  that answers nothing, and asks the record what each arm gave.
+
+Evidence: `evidence/s2rust-controls-seven-lows-2026-12-22/`. A record made before this note is refused, for it names no table; none was made for a run.

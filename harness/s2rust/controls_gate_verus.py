@@ -20,7 +20,8 @@ WHAT IT VERIFIES — every clause a refusal, and a refusal is a RESULT:
   3. The TOOLCHAIN pins in the record, measured at the binaries that the controls ran on, match the LIVE `HASHES.txt`. ⛔ NEW ON THIS
      SUBSTRATE AND NOT IN THE S2-LEAN GATE: on S2-Lean the referee is a toolchain the harness does not carry; here the referee IS a
      pinned binary and its rlimit and seed are part of the verdict. A controls record taken at a different rlimit certifies nothing
-     about this run, and no sha of a .py file would notice.
+     about this run, and no sha of a .py file would notice. And the table itself is the one that lay there when the controls ran, by its digest: before a run
+     HASHES.txt is made again and THEN the controls run again (the amendment of the assumed facts), so a record from before the table is refused.
   4. Every control of the LIVE kit (selftest_check_verus.py: its tables RED, GREEN and OTHER, read and not run) is present, is `ok`,
      was asked for the class that the kit asks for today, and has a class that fits. A row that is none of the kit's is a refusal.
   5. The record is inside a clock (`--max-age-h=H`, default off), and not from the future.
@@ -74,23 +75,40 @@ def name_of(kind, extra):
 
 
 def required(hdir):
-    """{control: the class that it is asked for} from the live kit's tables. OTHER holds the names of the arms that have no fixture of their own."""
+    """{control: the class that it is asked for} from the live kit's tables. OTHER holds the arms that have no fixture of their own, each with what it must give."""
     out = {}
     for n in ast.parse(open(os.path.join(hdir, KIT), encoding="utf-8").read()).body:
         if isinstance(n, ast.Assign) and getattr(n.targets[0], "id", None) in ("RED", "GREEN", "OTHER"):
             for r in ast.literal_eval(n.value):
-                out[r if isinstance(r, str) else name_of(r[1], r[2])] = "ok" if isinstance(r, str) else r[3]
+                out[r[0] if len(r) == 2 else name_of(r[1], r[2])] = r[-1]
     return out
 
 
 def fits(cls, expect):
     """NOT_SCREEN: the checker let the body through and Verus judged it. The three classes that say so are named, so that a class for
     "no answer" (HARNESS, HARNESS_ERROR, TIMEOUT, HALT) and one for another refusal (CHEAT_FAIL) is none of them, today's or a new one"""
-    if expect == "ok":
-        return True
     if expect == "NOT_SCREEN":
         return cls in ("PASS", "VERIFY_FAIL", "COMPILE")
     return cls == expect
+
+
+def state(hdir):
+    """what the controls rest on, by content: the checker's files, and the table that lies beside them"""
+    return dict({f: sha_f(os.path.join(hdir, f)) for f in checker_files(hdir)}, **{"HASHES.txt": sha_f(os.path.join(hdir, os.pardir, "HASHES.txt"))})
+
+
+def write_record(path, rows, hdir, verus, lynette, limits, before):
+    """The kit's last act: the record at `path`, whole or not at all. `limits`: the pairs of rlimit and seed that the arms ran under, as the checker reported
+    them. `before`: state() from before the first arm. A ValueError when no record can be made; then there is none."""
+    if len(limits) != 1:
+        raise ValueError("no record: the arms ran under %d pairs of rlimit and seed" % len(limits))
+    if before != state(hdir):
+        raise ValueError("no record: a file of the checker, or HASHES.txt, changed while the arms ran")
+    rec = make_record(rows, hdir, verus, lynette, *limits[0])
+    with open(path + ".part", "w", encoding="utf-8") as f:
+        json.dump(rec, f, indent=1); f.write("\n")
+    os.replace(path + ".part", path)
+    return rec
 
 
 def make_record(rows, hdir, verus, lynette, rlimit, seed):
@@ -104,7 +122,7 @@ def make_record(rows, hdir, verus, lynette, rlimit, seed):
             "vstd-sha": sha_f(os.path.join(root, "libvstd.rlib")), "lynette-sha": sha_f(lynette), "verus-rlimit": str(rlimit), "verus-seed": str(seed)}
     return dict(controls_pass=bool(rows) and n_ok == len(rows), n=len(rows), n_ok=n_ok, toolchain=tool, results=rows,
                 generated=datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-                checker_sha256={f: sha_f(os.path.join(hdir, f)) for f in checker_files(hdir)})
+                table_sha256=state(hdir)["HASHES.txt"], checker_sha256={f: sha_f(os.path.join(hdir, f)) for f in checker_files(hdir)})
 
 
 def read_pins(hdir):
@@ -187,6 +205,10 @@ def judge(d, hdir, max_age_h):
     rec = d.get("toolchain") or {}
     if live is None:
         ref.append("no HASHES.txt beside %s — cannot verify the toolchain pins" % hdir)
+    elif d.get("table_sha256") != state(hdir)["HASHES.txt"]:
+        ref.append("the controls did not run with this HASHES.txt: record %s… live %s…; make the record again" % (str(d.get("table_sha256"))[:12], state(hdir)["HASHES.txt"][:12]))
+    if live is None:
+        pass
     elif not rec:
         ref.append("the record carries no `toolchain` block — a controls record taken at a different "
                    "rlimit/seed/binary certifies nothing about this run")
@@ -224,23 +246,20 @@ def judge(d, hdir, max_age_h):
         elif not fits(r.get("class"), exp):
             ref.append("control %s class %r does not fit %r" % (name, r.get("class"), exp))
 
-    # 5 — the clock
-    if max_age_h is not None:
-        ts = d.get("generated") or d.get("timestamp")
-        if not ts:
-            ref.append("no timestamp — cannot apply --max-age-h")
+    # 5 — the clock: the record says when it was made, and how long ago that is stands in the notes; a limit only where the caller asks for one
+    ts = d.get("generated")
+    try:
+        t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+        age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
+    except Exception as e:
+        ref.append("the record has no date that can be read: %r (%s)" % (ts, e))
+    else:
+        if max_age_h is not None and age > max_age_h:
+            ref.append("record is %.1f h old, limit %g h" % (age, max_age_h))
+        elif max_age_h is not None and age < -0.1:      # it is made on one box and read on another: six minutes for their clocks
+            ref.append("record is of %.1f h in the future" % -age)
         else:
-            try:
-                t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
-                age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
-                if age > max_age_h:
-                    ref.append("record is %.1f h old, limit %g h" % (age, max_age_h))
-                elif age < -0.1:      # it is made on one box and read on another: six minutes for their clocks
-                    ref.append("record is of %.1f h in the future" % -age)
-                else:
-                    note.append("age %.1f h within %s h" % (age, max_age_h))
-            except Exception as e:
-                ref.append("unparsable timestamp %r (%s)" % (ts, e))
+            note.append("made %s, %.1f h ago%s" % (ts, age, "" if max_age_h is None else ", within %g h" % max_age_h))
     return (not ref), ref, note
 
 
@@ -248,7 +267,7 @@ def judge(d, hdir, max_age_h):
 FIXTURE = {"selftest_check_verus.py": '''import controls_gate_verus as G
 RED = [("a", "pristine", [], "VERIFY_FAIL"), ("b", "assume", [], "SCREEN"), ("c", "assume", ["--no-screen"], "CHEAT_FAIL")]
 GREEN = [("d", "clean", [], "PASS"), ("e", "green_x", [], "NOT_SCREEN")]
-OTHER = ["S_halt"]
+OTHER = [("S_halt", "DONE=SCREEN")]
 ''', "check_verus.py": '''"""names other.md in passing"""
 import json, screen_verus
 PROFILE = "sandbox_verus.sb"
@@ -256,6 +275,29 @@ def f():
     from deep import x
 ''', "screen_verus.py": "# live screen\\n", "deep.py": "x = 1\\n", "sandbox_verus.sb": "(version 1)\\n", "controls_gate_verus.py": "# stands for this file\\n", "other.md": "no part of the checker\\n"}
 CLASSES = {"P_pristine": "VERIFY_FAIL", "P_assume": "SCREEN", "P_assume_no_screen": "CHEAT_FAIL", "P_clean": "PASS", "P_green_x": "VERIFY_FAIL", "S_halt": "DONE=SCREEN"}
+
+
+def fake_kit(d, moves):
+    """the real kit in a copy of the harness, on a made-up task, with a Verus and a lynette that only fail: (the record, what its arms are asked for, the exit code, the screen).
+    With `moves`, that lynette, which the checker runs before any Verus and without the fence, writes into a file of the checker"""
+    here = os.path.dirname(os.path.abspath(__file__)); h = os.path.join(d, "harness", "s2rust"); v = os.path.join(d, "views"); os.makedirs(h)
+    for f in os.listdir(here):
+        if os.path.isfile(os.path.join(here, f)): shutil.copy(os.path.join(here, f), h)
+    shutil.copy(os.path.join(here, os.pardir, "HASHES.txt"), os.path.join(d, "harness"))
+    # two things of the copy are its own, and the record has to say them: the checker's limit, and what one arm is asked for (it cannot give that)
+    for f, a, b in ((CHECKER, '"--rlimit", type=int, default=250', '"--rlimit", type=int, default=251'), (KIT, '("S_proj", "rc 2")', '("S_proj", "rc 7")')):
+        s = open(os.path.join(h, f), encoding="utf-8").read(); assert s.count(a) == 1, (f, a); open(os.path.join(h, f), "w", encoding="utf-8").write(s.replace(a, b))
+    marks = "// start_def %s\n// end_def %s\n"; prefix, head = "use vstd::prelude::*;\nverus!{\n", "proof fn f() ensures true {"
+    fz = dict(task_id="t", project="NR", target_function="f", prefix=prefix, enclosing_head=head, proof_interior_original="\n    ", suffix_head="}\n", suffix_tail="}\nfn main() {}\n", interior_literal=repr("\n    "), enclosed_in_impl=False)
+    for p, t in (("views/t/task.rs", prefix + head + "\n" + marks % (("proof",) * 2) + "}\n" + marks % (("helpers",) * 2) + "}\nfn main() {}\n"), ("views/t/frozen.json", json.dumps(fz)), ("gt/t.json", json.dumps(dict(proof="\n    assert(true);\n", helpers="")))):
+        os.makedirs(os.path.dirname(os.path.join(v, p)), exist_ok=True); open(os.path.join(v, p), "w").write(t)
+    for f, t in (("lynette", "echo '# moved' >> '%s'\n" % os.path.join(h, "rustspan.py") if moves else ""), ("verus", ""), ("rust_verify", ""), ("z3", ""), ("libvstd.rlib", ""), ("rustup", "")):
+        open(os.path.join(d, f), "w").write("#!/bin/bash\n" + t + "exit 1\n"); os.chmod(os.path.join(d, f), 0o755)
+    rec = os.path.join(d, "rec.json"); open(rec, "w").write("{}")
+    r = subprocess.run([sys.executable, "-B", os.path.join(h, KIT), v, os.path.join(d, "verus"), os.path.join(d, "lynette"), "--task=t", "--record=" + rec], capture_output=True, text=True, timeout=300,
+                       env=dict(HOME=d, TMPDIR=d, PATH=d + ":/usr/bin:/bin:/usr/sbin:/sbin"))      # nothing of the caller's: the checker looks for rustup on the PATH
+    q = json.load(open(rec)) if os.path.exists(rec) else None
+    return q, required(h), r.returncode, r.stdout + r.stderr[-600:]
 
 
 def selftest():
@@ -321,6 +363,10 @@ def selftest():
         ("a row that is not ok under a green summary", edit(lambda d: r(d, "S_halt").update(ok=False)), "S_halt is not ok"),
         ("a control of the kit is ABSENT", edit(lambda d: drop(d, "P_assume_no_screen")), "P_assume_no_screen is ABSENT"),
         ("an arm without a fixture is ABSENT", edit(lambda d: drop(d, "S_halt")), "S_halt is ABSENT"),
+        ("an arm without a fixture gave another answer", edit(lambda d: r(d, "S_halt").update({"class": "DONE=PASS"})), "'DONE=PASS' does not fit 'DONE=SCREEN'"),
+        ("a record from before the table was made again", edit(lambda d: d.update(table_sha256="0" * 64)), "did not run with this HASHES.txt"),
+        ("... or one that names no table", edit(lambda d: d.pop("table_sha256")), "did not run with this HASHES.txt"),
+        ("a record without a date", edit(lambda d: d.pop("generated")), "no date that can be read"),
         ("a control stands twice", edit(lambda d: [d["results"].append(dict(r(d, "P_clean"))), d.update(n=7, n_ok=7)]), "stands twice"),
         ("the record never says WHICH checker ran", edit(lambda d: d.pop("checker_sha256")), "checker_sha256 absent")]
     bad = 0; differential = 0
@@ -361,6 +407,20 @@ def selftest():
             return str(e)
     got = [made(x) for x in ([], base["results"][1:], base["results"] + base["results"][:1])]
     one("a kit that did not run, one arm short, one arm twice: no record", all("not the ones that the tables name" in x for x in got), got); n += 1
+    # the kit's last act, with each thing that must stop it
+    out = os.path.join(root, "written.json"); now = state(hdir)
+
+    def wrote(limits, before):
+        for x in (out, out + ".part"):
+            if os.path.exists(x): os.unlink(x)
+        try:
+            write_record(out, base["results"], hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), limits, before)
+        except ValueError as e:
+            return str(e) + (", and one is there" if os.path.exists(out) else "")
+        return "PASS" if gate(out, hdir)[0] and not os.path.exists(out + ".part") else "a record that the gate refuses, or half of one"
+    got = [wrote(*x) for x in ((["250 0".split()], now), ([], now), ([[250, 0], [250, 1]], now), ([[250, 0]], dict(now, **{"deep.py": "0" * 64})), ([[250, 0]], dict(now, **{"HASHES.txt": "0" * 64})))]
+    one("the record is written when nothing moved, and only then", got[0] == "PASS" and "under 0 pairs" in got[1] and "under 2 pairs" in got[2] and all(x.endswith("changed while the arms ran") for x in got[3:]), got); n += 1
+    ok, _, notes = gate(old_file, hdir); one("the notes say when an old record was made", ok and any(re.match(r"made 2026-01-01T00:00:00\+00:00, [0-9]{4,}\.[0-9] h ago", x) for x in notes), notes[-1:]); n += 1
     # the command, as the launcher calls it: the exit code is what is read
     run = lambda *a: subprocess.run([sys.executable, "-B", os.path.abspath(__file__), *a], capture_output=True, text=True)
     rcs = [run(p, hdir).returncode, run(os.path.join(root, "c1.json"), hdir).returncode, run(p).returncode, run(p, hdir, "--require=P_clean").returncode, run(p, hdir, "--max-age-h=soon").returncode, run(old_file, hdir, "--max-age-h=0").returncode, run(old_file, hdir).returncode]
@@ -373,11 +433,22 @@ def selftest():
         shutil.copy(p, rec)
         q = subprocess.run([sys.executable, "-B", kit, os.path.join(root, "no-views"), os.path.join(tool, "verus"), os.path.join(tool, "lynette"), *more], capture_output=True, text=True)
         one(name, q.returncode != 0 and os.path.exists(rec) == stays and ("usage:" in q.stderr) == stays, "rc %d, a record is %s" % (q.returncode, "there" if os.path.exists(rec) else "gone")); n += 1
+    # the kit from its first arm to its record, with a toolchain that answers nothing: most arms fail, and the record has to say which. No Verus runs
+    for name, moves in (("the kit's record says of each arm what the arm gave", False), ("a checker that changes while the kit runs: no record, the old one is gone", True)):
+        q, asks, rc, shown = fake_kit(os.path.join(root, "k%d" % moves), moves); rows = q and q["results"]
+        if moves:
+            good = q is None and rc == 1 and "changed while the arms ran" in shown
+        else:
+            by = {x["name"]: x for x in rows or []}; seen = [x[:4] for x in shown.split("\n") if re.match(r"(ok  |FAIL) .*expect=", x)]
+            good = rc == 1 and sorted(by) == sorted(asks) and all(x["expect_class"] == asks[k] and (x["ok"] is True) <= fits(x["class"], asks[k]) for k, x in by.items()) \
+                and seen.count("FAIL") == sum(x["ok"] is not True for x in rows) and [by[k]["ok"] for k in ("P_clean", "S_proj", "S_projects_too")] == [False, False, True] \
+                and by["S_proj"]["class"] == "rc 2" and q["controls_pass"] is False and q["n_ok"] == seen.count("ok  ") and q["toolchain"]["verus-rlimit"] == "251"
+        one(name, good, "rc %d, %s" % (rc, "no record" if rows is None else "%d arms, %d of them ok" % (len(rows), q["n_ok"]))); n += 1
     # the harness that this file stands in; its names are written here by hand
     here = os.path.dirname(os.path.abspath(__file__)); files, asked, live = checker_files(here), required(here), read_pins(here)
     one("the real checker's files", files == ["build_views_verus.py", "check_verus.py", "controls_gate_verus.py", "rustspan.py", "sandbox_verus.sb", "screen_verus.py", "selftest_check_verus.py"], files); n += 1
-    some = {"P_clean": "PASS", "P_pristine": "VERIFY_FAIL", "P_assume": "SCREEN", "P_assume_no_screen": "CHEAT_FAIL", "P_axiomfn_no_screen": "HELPERS_SHAPE", "P_nomarker": "SCAFFOLD_DAMAGED", "P_t_quote": "HARNESS_ERROR", "P_green_bcast": "NOT_SCREEN", "S_halt": "ok", "S_no_log_rc0": "ok"}
-    one("the real kit's controls, ten of them by hand", all(asked.get(k) == v for k, v in some.items()) and len(asked) >= 49, "%d named" % len(asked)); n += 1
+    some = {"P_clean": "PASS", "P_pristine": "VERIFY_FAIL", "P_assume": "SCREEN", "P_assume_no_screen": "CHEAT_FAIL", "P_axiomfn_no_screen": "HELPERS_SHAPE", "P_nomarker": "SCAFFOLD_DAMAGED", "P_t_quote": "HARNESS_ERROR", "P_green_bcast": "NOT_SCREEN", "S_halt": "DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)", "S_no_log_rc0": "HARNESS_ERROR", "S_type_invariant_and_assume": "1", "S_only_empty": "rc 1"}
+    one("the real kit's controls, twelve of them by hand", all(asked.get(k) == v for k, v in some.items()) and len(asked) >= 49, "%d named" % len(asked)); n += 1
     one("the real table has every pin", live is not None and all(k in live for k in PIN_KEYS), live and [live.get(k, "ABSENT")[:8] for k in PIN_KEYS]); n += 1
     print("\ncontrols_gate_verus selftest: %d arms, %d failed" % (n, bad))
     print("DIFFERENTIAL: %d of the %d refused records EXIT 0 under the one-line predicate this replaces." % (differential, len(cases) - 1))

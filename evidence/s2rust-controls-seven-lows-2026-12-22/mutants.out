@@ -1,0 +1,121 @@
+BASE [0, 0, 0]
+KILLED s2rust/controls_gate_verus.py: pins from s2rust/ again | FAIL a fresh, honest record                               REFUSE   ['no HASHES.txt beside /var/folders/mk/50jn1m212ps2g426tcs_r7pm
+KILLED s2rust/controls_gate_verus.py: rust_verify is not asked | FAIL ... a different rust_verify behind the same verus    PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: n_ok is not asked | FAIL one control was not ok                               PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: no answer is NOT_SCREEN | FAIL NOT_SCREEN, and the checker gave no answer           PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: blanks are a class | FAIL ... with a class of blanks                           REFUSE   <- old gate would have PASSED this   ["control S_halt class '  
+KILLED s2rust/controls_gate_verus.py: --quiet says it all | FAIL --quiet: no line for a clause that holds, each refusal [['   ok  checker check_verus.py matches (141d43f30413…)', '   ok  che
+KILLED s2rust/controls_gate_verus.py: an unknown option is passed over | FAIL the command: pass, refuse, an argument short, unknown, an hour's limit of none [0, 3, 2, 0, 0, 3, 0]
+KILLED s2rust/controls_gate_verus.py: the command: a limit of no hour is no limit | FAIL the command: pass, refuse, an argument short, unknown, an hour's limit of none [0, 3, 2, 2, 2, 0, 0]
+KILLED s2rust/episode_s2rust.sh: no stub at all | FAIL s2rust: a stub needs neither receipt nor record
+KILLED s2lean/episode_s2.sh: S2-Lean, the fence receipt: it asks and goes on | FAIL s2lean: no receipt
+KILLED episode.sh: S1, a stub need not be named | FAIL s1: a stub run that names no stub
+KILLED s2rust/episode_s2rust.sh: S2-Rust, LOW 1: any name is a stub's | FAIL s2rust: a stub run that names the client
+KILLED s2lean/episode_s2.sh: S2-Lean, LOW 5: any last word will do | FAIL s2lean: a last word that is not --dry
+KILLED s2rust/episode_s2rust.sh: LOW 5, the reader's B: an empty CLAUDE_BIN_STUB needs no record | FAIL s2rust: ... and an empty CLAUDE_BIN_STUB
+KILLED s2rust/controls_gate_verus.py: LOW 3: the record does not name the table | KeyError: 'table_sha256'
+KILLED s2rust/controls_gate_verus.py: LOW 4, F: the record is never put in its place | FAIL the record is written when nothing moved, and only then ['a record that the gate refuses, or half of one', 'no record: the ar
+KILLED s2rust/selftest_check_verus.py: LOW 4: the class in the record is the one that was asked for | FAIL the kit's record says of each arm what the arm gave  rc 1, 49 arms, 23 of them ok
+17 of 17
+rc 0
+BASE [0, 0, 0]
+KILLED s2rust/controls_gate_verus.py: the files that the record names, only | FAIL a record that leaves the screen out                  PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: an absent pin is a note | FAIL a binary that was not there to be measured           PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: twice is once | FAIL a control stands twice                               PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a harness error is NOT_SCREEN | FAIL NOT_SCREEN, and the harness broke                    PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a row outside the kit is passed over | FAIL a row that the kit does not know, and it failed      PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: --quiet hides the refusals | FAIL --quiet: no line for a clause that holds, each refusal [['CONTROLS GATE: PASS', ''], ['CONTROLS GATE: REFUSE', '']]
+KILLED s2rust/controls_gate_verus.py: lynette is taken from verus | FAIL a fresh, honest record                               REFUSE   ["toolchain DRIFT lynette-sha: record 'aa045e7677d277242ab2b16a
+KILLED s2rust/selftest_check_verus.py: the old record stays | FAIL a kit that ends early leaves no record               rc 1, a record is there
+KILLED s2rust/episode_s2rust.sh: the record is looked for elsewhere | FAIL s2rust: the usual folder, ~/work: let through
+KILLED s2rust/episode_s2rust.sh: a blind agent: it says so and goes on | FAIL s2rust: a folder in this run's root
+KILLED s2_owed.py: the last words do not name the record | 
+KILLED s2rust/episode_s2rust.sh: S2-Rust, LOW 1: any file is a stub | FAIL s2rust: a stub run that names the client
+KILLED s2lean/episode_s2.sh: S2-Lean, LOW 5: words after it are passed over | FAIL s2lean: a word after --dry
+KILLED s2rust/episode_s2rust.sh: ... and no receipt | FAIL s2rust: an empty CLAUDE_BIN_STUB is no stub, and needs its receipt
+KILLED s2rust/controls_gate_verus.py: LOW 3: a record without a date passes | FAIL a record without a date                              PASS   <- old gate would have PASSED this   []
+KILLED s2rust/selftest_check_verus.py: LOW 4, C: the kit looks at the state when it is over | FAIL a checker that changes while the kit runs: no record, the old one is gone rc 1, 49 arms, 23 of them ok
+KILLED s2rust/selftest_check_verus.py: LOW 4: a record that could not be made ends well | FAIL a checker that changes while the kit runs: no record, the old one is gone rc 0, no record
+17 of 17
+rc 0
+BASE [0, 0, 0]
+KILLED s2rust/controls_gate_verus.py: the live files, only | FAIL a file that the harness does not have                PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a pin absent from the table is a note | FAIL a pin is not in HASHES.txt                           ['the controls did not run with this HASHES.txt: record c097a2edde77… li
+KILLED s2rust/controls_gate_verus.py: an absent control is skipped | FAIL a control of the kit is ABSENT                       PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: no result line is NOT_SCREEN | FAIL NOT_SCREEN, and Verus gave no result line            PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a traceback for a refusal | AttributeError: 'list' object has no attribute 'get'
+KILLED s2rust/controls_gate_verus.py: OTHER is not asked | KeyError: 'S_halt'
+KILLED s2rust/controls_gate_verus.py: z3 is not measured | FAIL a fresh, honest record                               REFUSE   ['toolchain pin z3-sha absent from the record']
+KILLED s2rust/selftest_check_verus.py: an unknown option is passed over | FAIL an option that the kit does not know runs nothing    rc 1, a record is there
+KILLED s2rust/episode_s2rust.sh: the launcher does not ask | FAIL s2rust: no record of the checker's controls
+KILLED s2lean/episode_s2.sh: S2-Lean, a blind agent: it says so and goes on | FAIL s2lean: a folder in this run's root
+KILLED s2_owed.py: the record goes to the default place | 
+KILLED s2rust/episode_s2rust.sh: S2-Rust, LOW 5: any last word will do | FAIL s2rust: a last word that is not --dry
+KILLED episode.sh: S1, LOW 1: any name is a stub's | FAIL s1: a stub run that names the client
+KILLED s2lean/episode_s2.sh: ... S2-Lean, and no receipt | FAIL s2lean: an empty CLAUDE_BIN_STUB is no stub, and needs its receipt
+KILLED s2rust/controls_gate_verus.py: LOW 3: the notes do not say when it was made | FAIL the notes say when an old record was made            ['pin verus-seed matches (0)']
+KILLED s2rust/selftest_check_verus.py: LOW 4, C: the kit makes up the limits | FAIL the kit's record says of each arm what the arm gave  rc 1, 49 arms, 23 of them ok
+16 of 16
+rc 0
+BASE [0, 0, 0]
+KILLED s2rust/controls_gate_verus.py: no imports followed | KeyError: 'screen_verus.py'
+KILLED s2rust/controls_gate_verus.py: pins that differ pass | FAIL controls taken at a DIFFERENT RLIMIT                 PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: ok is not asked | FAIL a row that is not ok under a green summary           PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a time-out is NOT_SCREEN | FAIL NOT_SCREEN, and the time was over                    PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: what stops the reading is a pass | FAIL the pins are a list                                  PASS   <- old gate would have PASSED this   ["/var/folders/mk/50jn1m212p
+KILLED s2rust/controls_gate_verus.py: the options are not in the name | KeyError: 'P_assume_no_screen'
+KILLED s2rust/controls_gate_verus.py: a record is green whatever its rows say | FAIL a record of a kit with one red arm says so           (True, 6, 5)
+KILLED s2rust/selftest_check_verus.py: an empty value will do | FAIL ... nor a record without a name                      rc 1, a record is there
+KILLED s2rust/episode_s2rust.sh: it asks and goes on | FAIL s2rust: no record of the checker's controls
+KILLED s2lean/episode_s2.sh: S2-Lean, any word is a stub | FAIL s2lean: CLAUDE_BIN_STUB=0 is no stub
+KILLED s2_owed.py: the box step is gone | 
+KILLED s2rust/episode_s2rust.sh: S2-Rust, LOW 5: words after it are passed over | FAIL s2rust: a word after --dry
+KILLED episode.sh: S1, LOW 1: any file is a stub | FAIL s1: a stub run that names the client
+KILLED s2rust/controls_gate_verus.py: LOW 2: an arm without a fixture is believed | FAIL an arm without a fixture gave another answer         PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: LOW 4, C: two limits will do | FAIL the record is written when nothing moved, and only then ['PASS', 'no record: the arms ran under 0 pairs of rlimit and seed', 
+KILLED s2rust/selftest_check_verus.py: LOW 4, D: the arm's class is not handed on | FAIL the kit's record says of each arm what the arm gave  rc 1, no record
+16 of 16
+rc 0
+BASE [0, 0, 0]
+KILLED s2rust/controls_gate_verus.py: no strings followed | KeyError: 'sandbox_verus.sb'
+KILLED s2rust/controls_gate_verus.py: any true value will do | FAIL controls_pass is a word                              PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: the expectation is the record's | FAIL ... and the record says it was asked for that        PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a cheat is NOT_SCREEN | FAIL NOT_SCREEN, and it was taken for a cheat             PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: no hour is no clock | FAIL the clock: no hour allowed, and a record of the future [[], ['record is of 631364.9 h in the future'], True]
+KILLED s2rust/controls_gate_verus.py: the clock is not asked | FAIL the clock: an old record, and the fresh one          
+KILLED s2rust/controls_gate_verus.py: a kit that is not whole makes a record | FAIL a kit that did not run, one arm short, one arm twice: no record ['a record', 'a record', 'a record']
+KILLED s2rust/episode_s2rust.sh: any word is a stub | FAIL s2rust: CLAUDE_BIN_STUB=0 is no stub
+KILLED s2rust/episode_s2rust.sh: a dry run is asked too | FAIL s2rust: a dry run needs no record
+KILLED s2lean/episode_s2.sh: S2-Lean, a stub need not be named | FAIL s2lean: a stub run that names the client
+KILLED s2_owed.py: the kit writes no record | 
+KILLED s2lean/episode_s2.sh: S2-Lean, LOW 1: any name is a stub's | FAIL s2lean: a stub run that names the client
+KILLED episode.sh: S1, LOW 5: any last word will do | FAIL s1: a last word that is not --dry
+KILLED s2rust/controls_gate_verus.py: LOW 3: the table is not asked | FAIL a record from before the table was made again        PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: LOW 4, C: a checker that changed will do | FAIL the record is written when nothing moved, and only then ['PASS', 'no record: the arms ran under 0 pairs of rlimit and seed', 
+KILLED s2rust/selftest_check_verus.py: LOW 4, E: every arm is ok | FAIL the kit's record says of each arm what the arm gave  rc 0, 49 arms, 49 of them ok
+16 of 16
+rc 0
+BASE [0, 0, 0]
+KILLED s2rust/controls_gate_verus.py: drift is no refusal | FAIL CHECKER DRIFT (the live 09/01 defect)                PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: rows are not counted | FAIL more controls counted than there are rows            PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: the class is not asked | FAIL a control returned the WRONG class                   PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: a row that is no row is dropped | FAIL a row that is no row                                 PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: the future is young | FAIL the clock: no hour allowed, and a record of the future [['record is 8547.1 h old, limit 0 h'], [], True]
+KILLED s2rust/controls_gate_verus.py: a refusal exits 0 | FAIL the command: pass, refuse, an argument short, unknown, an hour's limit of none [0, 0, 2, 2, 2, 0, 0]
+KILLED s2rust/controls_gate_verus.py: an arm that ran twice ran once | FAIL a kit that did not run, one arm short, one arm twice: no record ["no record: 0 arms ran, and they are not the ones that the t
+KILLED s2rust/episode_s2rust.sh: a stub need not be named | FAIL s2rust: a stub run that names the client
+KILLED s2rust/episode_s2rust.sh: the fence receipt: it asks and goes on | FAIL s2rust: no receipt
+KILLED episode.sh: S1, any word is a stub | FAIL s1: CLAUDE_BIN_STUB=0 is no stub
+KILLED s2_owed.py: --record is taken anywhere | 
+KILLED s2lean/episode_s2.sh: S2-Lean, LOW 1: any file is a stub | FAIL s2lean: a stub run that names the client
+KILLED episode.sh: S1, LOW 5: words after it are passed over | FAIL s1: a word after --dry
+KILLED s2rust/controls_gate_verus.py: LOW 3: a record that names no table passes | FAIL ... or one that names no table                       PASS   <- old gate would have PASSED this   []
+KILLED s2rust/controls_gate_verus.py: LOW 4: the table is no part of the state | FAIL a record from before the table was made again        PASS   <- old gate would have PASSED this   []
+KILLED s2rust/selftest_check_verus.py: LOW 2: the kit does not compare the words | FAIL the kit's record says of each arm what the arm gave  rc 1, 49 arms, 24 of them ok
+16 of 16
+rc 0
+== the last three, added after the 98
+KILLED s2rust/episode_s2rust.sh: S2-Rust, LOW 1: the harness's own stub is not read far enough | FAIL s2rust: ... the harness's own stub
+KILLED s2lean/episode_s2.sh: S2-Lean, LOW 1: ... the same | FAIL s2lean: ... the harness's own stub
+KILLED episode.sh: S1, LOW 1: ... the same | FAIL s1: ... the harness's own
+rc=0 81s
