@@ -54,7 +54,7 @@ def check(path):
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
     D.heading('IT IS %s THINGS: %s CEILINGS' % (spelt(D.points('# §1 ·', r'  [①②③④]')).upper(), spelt((passed(R) == n) + (full == n)).upper()))
-    D.heading('THE TWO EXPORTS ARE', 'files of two exports that are not in this repository'); D.heading('ALL THREE PASSED', 'the controls of a second scoring pass, quoted above'); gate_cells(D)
+    D.heading('THE TWO EXPORTS ARE', 'files of two exports that are not in this repository'); D.heading('ALL %s PASSED' % spelt(D.points('ALL THREE PASSED', r' +\d  \S')).upper()); gate_cells(D)
     return D
 
 

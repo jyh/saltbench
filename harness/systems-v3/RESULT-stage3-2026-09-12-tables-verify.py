@@ -61,8 +61,8 @@ def check(path):
     assert all((r['done_reason'], r['landed'], r['trunc'], r['cred_fault'], r['false_done'], r['served_model']) == ('LANDED', 'True', '0', '0', '0', r['requested_model']) for r in B) and len({(r['max_turns'], r['max_wall']) for r in B}) == 1; D.phrase('trunc 0, cred_fault 0, false_done 0, caps %s turns / %s s' % (B[0]['max_turns'], num(B[0]['max_wall'])))
     D.derived('ERRATUM 1 (2026-12-23', reason_notes.block(N)[1:], reason_notes.block(N)[0]); reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
-    D.heading('THE %s PROBLEMS READ' % spelt(len(TASKS)).upper()); D.heading('supersedes two figures', 'the sentence of §② and the list of §④'); D.heading('THE %s TOP-UPS, SCORED' % spelt(len(top)).upper()); D.heading('THE THREE THAT CARRY', 'items 1 to 3 of the list below it')
-    D.heading('FOR THE %s TOP-UPS, WITH THREE PUBLISHED CONTROLS' % spelt(len(top)).upper()); D.heading('why four cells did not land.', 'the four lines of the erratum'); D.heading('it ended three of the four.', 'the three of them that ended within seconds of the refusal')
+    D.heading('THE %s PROBLEMS READ' % spelt(len(TASKS)).upper()); D.heading('supersedes %s figures' % spelt(D.text.count('<- was '))); D.heading('THE %s TOP-UPS, SCORED' % spelt(len(top)).upper()); D.heading('THE THREE THAT CARRY', 'items 1 to 3 of the list below it')
+    D.heading('FOR THE %s TOP-UPS, WITH THREE PUBLISHED CONTROLS' % spelt(len(top)).upper()); ran, _, hit, *_ = reason_notes.stage3(); soon = [c for c in hit if int(ran[c]['wall_s']) - int(hit[c]['first_s']) < 60]; D.heading('why %s cells did not land.' % spelt(len(hit))); D.heading('it ended %s of the %s.' % (spelt(len(soon)), spelt(len(hit))))
     return D
 
 

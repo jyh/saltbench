@@ -44,7 +44,7 @@ def check(path):
     subs = [m for m in METER if (m['cell'], m['lane']) == (two[0], 'exec')]; (other,) = [m for m in subs if m['model'] == 'claude-sonnet-5']
     D.phrase('In `%s` %s of the %s sub-agents ran on `%s`: %s of the cell\'s %s served messages.' % (two[0], WORD[int(other['sessions'])], WORD[sum(int(m['sessions']) for m in subs)], other['model'], other['records'], ROOTS[two[0]]['records']))
     # the numbers that the headings have in words
-    D.heading('the %s-cell LZW' % spelt(len(R))); D.heading('THE TWO PRIOR RUNS', 'runs 1 and 2, on the run box')
+    D.heading('the %s-cell LZW' % spelt(len(R))); D.heading('THE %s PRIOR RUNS' % spelt(D.points('PRIOR RUNS', r'- \*\*Run \d\*\*') - 1).upper())
     return D
 
 

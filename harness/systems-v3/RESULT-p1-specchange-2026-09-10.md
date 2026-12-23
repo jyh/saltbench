@@ -99,3 +99,8 @@ wave "16 passed". That is paper's ERRATUM candidate, and a posting is the Captai
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 4 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## NOTE (2026-12-23, bench) on §6: its heading and its text do not count the same discarded runs. APPENDED; everything above is unchanged.
+The heading says that three runs were made and that two were discarded. The text under it names one discarded start, Run 1, and Run 2 is the run of record. It gives two refusals for Run 1: settings that pointed at the folder of another wave,
+then a fence that had been sealed before those settings were repaired. Whether the second refusal was a start of its own is not on record: no log that is left counts the starts. What both have is that every refusal came before the client started, with
+16 held boots and no model spend. So no cell, verdict or cost of this result comes from a discarded run, whichever number is right.
