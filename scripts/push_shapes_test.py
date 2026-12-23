@@ -321,6 +321,11 @@ def pointer_in_a_message(r): return r.add("a.txt", msg="docs: x\n\n" + r.w.point
 def pointer_in_an_edited_line(r): r.add("a.txt", r.w.pointer); r.publish("main"); return r.add("a.txt", r.w.pointer + " and more")
 
 
+def pointer_that_a_branch_under_master_has(r):
+    """A branch whose name begins like a default branch's is one more branch: a line that it holds is new to the one that is pushed."""
+    r.branch("master/f"); r.add("a.txt", r.w.pointer); r.publish("master/f"); r.main(); r.branch("g"); return r.add("b.txt", r.w.pointer), ("origin", "g")
+
+
 def pointer_beside_a_merge(r):
     """The default branch is taken in, and the merge itself invents a line."""
     r.branch("f"); r.add("f.txt"); r.publish("f"); r.main(); r.add("m.txt"); r.publish("main"); r.g("checkout", "-q", "f")
@@ -460,6 +465,13 @@ def alone_name_in_a_message_by_its_line(r):
 # a row that the push itself brings, or that nobody has committed: the commit it names is not public yet, so the row accepts nothing
 def alone_listed_path_not_public(r): return listed(r, "path", message_path(r), r.w.what, want=1, public=False)
 def alone_listed_name_not_public(r): return listed(r, "name", message_name(r), "BODY", want=1, public=False)
+# what CI sees after the push: origin has the commit, on the branch that brought it and nowhere else. The caller says nothing, so the default branch is asked
+def on_its_branch(r, which, find, *row, on="f", want=1): r.branch("f"); s = find(r); r.publish("HEAD:" + on); return listed(r, which, s, *row, want=want, public=False)
+def alone_listed_path_that_its_own_branch_has(r): return on_its_branch(r, "path", message_path, r.w.what)
+def alone_listed_name_that_its_own_branch_has(r): return on_its_branch(r, "name", message_name, "BODY")
+def alone_listed_path_that_a_branch_named_like_it_has(r): return on_its_branch(r, "path", message_path, r.w.what, on="old/main")
+def alone_listed_path_that_a_branch_under_master_has(r): return on_its_branch(r, "path", message_path, r.w.what, on="master/f")
+def alone_listed_path_that_a_master_has(r): return on_its_branch(r, "path", message_path, r.w.what, on="master", want=0)
 def message_listed_path_of_its_own_push(r): s = message_path(r); r.accept("path message", s, r.w.what); return s
 def message_listed_name_of_its_own_push(r): s = message_name(r); r.accept("name message", s, "BODY"); return s
 
