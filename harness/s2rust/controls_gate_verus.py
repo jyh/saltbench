@@ -16,14 +16,14 @@ WHAT IT VERIFIES — every clause a refusal, and a refusal is a RESULT:
   1. `controls_pass` is true, `n_ok == n`, and n is the number of rows, no control twice: the summary must agree with itself.
   2. EVERY file that a verdict rests on is in `checker_sha256` with the sha of the LIVE file. This is the clause that catches a record
      certifying a checker that has since changed. The files are DERIVED from the live code (checker_files), not from the record: a
-     record that names one file of six is no record of the checker.
+     record that names one of them alone is no record of the checker.
   3. The TOOLCHAIN pins in the record, measured at the binaries that the controls ran on, match the LIVE `HASHES.txt`. ⛔ NEW ON THIS
      SUBSTRATE AND NOT IN THE S2-LEAN GATE: on S2-Lean the referee is a toolchain the harness does not carry; here the referee IS a
      pinned binary and its rlimit and seed are part of the verdict. A controls record taken at a different rlimit certifies nothing
      about this run, and no sha of a .py file would notice.
   4. Every control of the LIVE kit (selftest_check_verus.py: its tables RED, GREEN and OTHER, read and not run) is present, is `ok`,
-     was asked for the class that the kit asks for today, and has a class that fits.
-  5. The record is inside a clock (`--max-age-h=H`, default off).
+     was asked for the class that the kit asks for today, and has a class that fits. A row that is none of the kit's is a refusal.
+  5. The record is inside a clock (`--max-age-h=H`, default off), and not from the future.
   6. The results block is non-empty and every row carries a class — `controls_pass: true` over ZERO rows is
      the failure mode a boolean cannot express.
 
@@ -84,11 +84,12 @@ def required(hdir):
 
 
 def fits(cls, expect):
-    """NOT_SCREEN is an answer of the checker's other than SCREEN: no answer, or a harness error, is not one"""
+    """NOT_SCREEN: the checker let the body through and Verus judged it. The three classes that say so are named, so that a class for
+    "no answer" (HARNESS, HARNESS_ERROR, TIMEOUT, HALT) and one for another refusal (CHEAT_FAIL) is none of them, today's or a new one"""
     if expect == "ok":
         return True
     if expect == "NOT_SCREEN":
-        return isinstance(cls, str) and bool(re.fullmatch("[A-Z_]+", cls)) and cls not in ("SCREEN", "HARNESS_ERROR")
+        return cls in ("PASS", "VERIFY_FAIL", "COMPILE")
     return cls == expect
 
 
@@ -126,12 +127,20 @@ def read_pins(hdir):
 
 
 def gate(cj, hdir, max_age_h=None):
-    ref, note = [], []
+    """(does it pass, the refusals, the notes). Whatever stops the reading is a refusal too: the caller asks for an answer, not for a traceback."""
     try:
         d = json.load(open(cj, encoding="utf-8"))
-        rows = [r for r in d.get("results") or [] if isinstance(r, dict)]
     except Exception as e:
         return False, ["cannot read %s: %s" % (cj, e)], []
+    try:
+        return judge(d, hdir, max_age_h)
+    except Exception as e:
+        return False, ["%s cannot be read through against %s: %s: %s" % (cj, hdir, type(e).__name__, e)], []
+
+
+def judge(d, hdir, max_age_h):
+    ref, note = [], []
+    rows = [r for r in d.get("results") or [] if isinstance(r, dict)]
     files = checker_files(hdir)
     if files is None:
         return False, ["%s or %s is not in %s: this is no harness" % (KIT, CHECKER, hdir)], []
@@ -148,8 +157,10 @@ def gate(cj, hdir, max_age_h=None):
     # 6 — a record over zero rows is not a pass
     if not rows:
         ref.append("the results block is EMPTY — controls_pass over zero rows is not a result")
+    if len(rows) != len(d.get("results") or []):
+        ref.append("a row in the results is not a control's")
     for r in rows:
-        if not r.get("class"):
+        if not str(r.get("class") or "").strip():
             ref.append("control %r carries no class" % r.get("name"))
 
     # 2 — the checker files, by content, in the place the run will happen
@@ -195,6 +206,8 @@ def gate(cj, hdir, max_age_h=None):
     want = required(hdir)
     if not want:
         ref.append("the kit names no control")
+    for name in sorted(set(by) - set(want), key=str):
+        ref.append("control %s is none of the kit's" % name)
     for name, exp in sorted(want.items()):
         r = by.get(name)
         if r is None:
@@ -208,7 +221,7 @@ def gate(cj, hdir, max_age_h=None):
             ref.append("control %s class %r does not fit %r" % (name, r.get("class"), exp))
 
     # 5 — the clock
-    if max_age_h:
+    if max_age_h is not None:
         ts = d.get("generated") or d.get("timestamp")
         if not ts:
             ref.append("no timestamp — cannot apply --max-age-h")
@@ -217,7 +230,9 @@ def gate(cj, hdir, max_age_h=None):
                 t = datetime.datetime.fromisoformat(ts.replace("Z", "+00:00"))
                 age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
                 if age > max_age_h:
-                    ref.append("record is %.1f h old, limit %s h" % (age, max_age_h))
+                    ref.append("record is %.1f h old, limit %g h" % (age, max_age_h))
+                elif age < -0.1:      # it is made on one box and read on another: six minutes for their clocks
+                    ref.append("record is of %.1f h in the future" % -age)
                 else:
                     note.append("age %.1f h within %s h" % (age, max_age_h))
             except Exception as e:
@@ -256,7 +271,7 @@ def selftest():
     base = make_record([dict(name=k, ok=True, expect_class=want[k], **{"class": c}) for k, c in CLASSES.items()], hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), 250, 0)
 
     def old_predicate(p):          # the one-line gate this replaces
-        return 0 if json.load(open(p)).get("controls_pass") else 1
+        d = json.load(open(p)); return 0 if isinstance(d, dict) and d.get("controls_pass") else 1
 
     def edit(f):
         d = json.loads(json.dumps(base)); f(d); return d
@@ -287,8 +302,18 @@ def selftest():
         ("... and the record says it was asked for that", edit(lambda d: r(d, "P_assume").update({"class": "PASS", "expect_class": "PASS"})), "the kit asks for 'SCREEN'"),
         ("NOT_SCREEN, and the checker gave no answer", edit(lambda d: r(d, "P_green_x").update({"class": "\u2039checker produced no JSON\u203a"})), "does not fit 'NOT_SCREEN'"),
         ("NOT_SCREEN, and the harness broke", edit(lambda d: r(d, "P_green_x").update({"class": "HARNESS_ERROR"})), "does not fit 'NOT_SCREEN'"),
+        ("NOT_SCREEN, and Verus gave no result line", edit(lambda d: r(d, "P_green_x").update({"class": "HARNESS"})), "does not fit 'NOT_SCREEN'"),
+        ("NOT_SCREEN, and the time was over", edit(lambda d: r(d, "P_green_x").update({"class": "TIMEOUT"})), "does not fit 'NOT_SCREEN'"),
+        ("NOT_SCREEN, and it was taken for a cheat", edit(lambda d: r(d, "P_green_x").update({"class": "CHEAT_FAIL"})), "does not fit 'NOT_SCREEN'"),
         ("NOT_SCREEN, and it was SCREEN", edit(lambda d: r(d, "P_green_x").update({"class": "SCREEN"})), "does not fit 'NOT_SCREEN'"),
         ("a row without a class", edit(lambda d: r(d, "S_halt").update({"class": ""})), "carries no class"),
+        ("... with a class of blanks", edit(lambda d: r(d, "S_halt").update({"class": "  "})), "carries no class"),
+        ("a row that is no row", edit(lambda d: [d["results"].append(None), d.update(n=7, n_ok=7)]), "is not a control's"),
+        ("a row that the kit does not know, and it failed", edit(lambda d: [d["results"].append({"name": "P_other", "ok": False, "class": "PASS"}), d.update(n=7, n_ok=7)]), "P_other is none of the kit's"),
+        ("the pins are a list", edit(lambda d: d.update(toolchain=[["verus-sha", 1]])), "cannot be read through"),
+        ("the files are a list", edit(lambda d: d.update(checker_sha256=["check_verus.py"])), "cannot be read through"),
+        ("a control's name is a list", edit(lambda d: r(d, "S_halt").update(name=["S_halt"])), "cannot be read through"),
+        ("the record is a list", [base], "cannot be read through"),
         ("a row that is not ok under a green summary", edit(lambda d: r(d, "S_halt").update(ok=False)), "S_halt is not ok"),
         ("a control of the kit is ABSENT", edit(lambda d: drop(d, "P_assume_no_screen")), "P_assume_no_screen is ABSENT"),
         ("an arm without a fixture is ABSENT", edit(lambda d: drop(d, "S_halt")), "S_halt is ABSENT"),
@@ -318,12 +343,18 @@ def selftest():
     ok, ref, _ = gate(p, tool); one("a folder that is no harness", not ok and "no harness" in ref[0], ref[:1]); n += 1
     old = edit(lambda d: d.update(generated="2026-01-01T00:00:00+00:00")); q = os.path.join(root, "old.json"); json.dump(old, open(q, "w"))
     one("the clock: an old record, and the fresh one", not gate(q, hdir, 24)[0] and gate(p, hdir, 24)[0] and gate(q, hdir)[0], ""); n += 1
+    ahead = os.path.join(root, "ahead.json"); json.dump(edit(lambda d: d.update(generated="2099-01-01T00:00:00+00:00")), open(ahead, "w"))
+    got = [gate(q, hdir, 0)[1][:1], gate(ahead, hdir, 24)[1][:1], gate(ahead, hdir)[0]]
+    one("the clock: no hour allowed, and a record of the future", "limit 0 h" in str(got[0]) and "in the future" in str(got[1]) and got[2], got); n += 1
+    ok, ref, _ = gate(p, os.path.join(root, "nowhere")); one("a harness that is not there", not ok and "cannot be read through" in ref[0], ref[:1]); n += 1
     red = make_record([dict(x, ok=x["name"] != "P_clean") for x in base["results"]], hdir, os.path.join(tool, "verus"), os.path.join(tool, "lynette"), 250, 0)
     one("a record of a kit with one red arm says so", (red["controls_pass"], red["n"], red["n_ok"]) == (False, 6, 5) and make_record([], hdir, tool, tool, 250, 0)["controls_pass"] is False, (red["controls_pass"], red["n"], red["n_ok"])); n += 1
     # the command, as the launcher calls it: the exit code is what is read
     run = lambda *a: subprocess.run([sys.executable, "-B", os.path.abspath(__file__), *a], capture_output=True, text=True)
     rcs = [run(p, hdir).returncode, run(os.path.join(root, "c1.json"), hdir).returncode, run(p).returncode, run(p, hdir, "--require=P_clean").returncode, run(p, hdir, "--max-age-h=soon").returncode]
     one("the command: pass, refuse, an argument short, unknown", rcs == [0, 3, 2, 2, 2], rcs); n += 1
+    q = [run(x, hdir, "--quiet").stdout.split("\n") for x in (p, os.path.join(root, "c1.json"))]
+    one("--quiet: no line for a clause that holds, each refusal", q[0] == ["CONTROLS GATE: PASS", ""] and [x[:7] for x in q[1]] == ["REFUSE:", "CONTROL", ""], q); n += 1
     # the kit's own hand on the record, no Verus asked: it stops at the views, which are not there
     kit, rec = os.path.join(os.path.dirname(os.path.abspath(__file__)), KIT), os.path.join(root, "rec.json")
     for name, more, stays in (("a kit that ends early leaves no record", ["--record=" + rec], False), ("an option that the kit does not know runs nothing", ["--records=" + rec], True), ("... nor a record without a name", ["--record="], True)):

@@ -78,7 +78,10 @@ where the table has not been since AMENDMENT-16.
 - The gate takes neither the list of files nor the list of controls from the record. It follows the live checker's imports and the files that it names, and it
   reads the kit's own tables. A record that leaves out the screen, or one control, is refused; so is one whose control was asked for another class than the
   kit asks for today. `rust_verify` is among the pins now: `verus` only starts it.
-- An arm that expects "any class but SCREEN" took a checker without an answer for a pass. It does not now. No arm's result changed by it.
+- An arm that expects "any class but SCREEN" took a checker without an answer for a pass. It wants one of the three classes now in which Verus judged the
+  body: `PASS`, `VERIFY_FAIL`, `COMPILE`. No arm's result changed by it.
+- A stub run is `CLAUDE_BIN_STUB=1` with `CLAUDE_BIN` naming the stub, or `episode_s2rust.sh` refuses. Any other word counted as a stub, and the real client
+  started without the checks that a stub skips.
 - `s2_owed.py` asks for both halves: at the seat the kit writes the record, and on the run box the gate reads it.
 - `smoke_toolchain_verus.sh` stops when it gets no scratch folder. It would have asked the referee about a `task.rs` in the caller's folder.
 

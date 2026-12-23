@@ -1,6 +1,7 @@
-"""mut.py: planted faults in the four files, each on its own copy of the harness, each judged by the fast suites (no Verus): the gate's self-test, the launch fence's, s2_owed's"""
+"""mutants.py: planted faults in five files, each on its own copy of the harness, each judged by the fast suites (no Verus): the gate's self-test, the launch fence's, s2_owed's.
+It wants the harness copy h/ and retable.py in the folder that MUT_BASE names"""
 import concurrent.futures as cf, os, shutil, subprocess, sys
-B=os.path.expanduser('~/bench-dry/r356.noindex/360'); G='s2rust/controls_gate_verus.py'; K='s2rust/selftest_check_verus.py'; E='s2rust/episode_s2rust.sh'; O='s2_owed.py'
+B=os.environ['MUT_BASE']; G='s2rust/controls_gate_verus.py'; K='s2rust/selftest_check_verus.py'; E='s2rust/episode_s2rust.sh'; O='s2_owed.py'
 M=[(G,'pins from s2rust/ again','os.path.join(hdir, os.pardir, "HASHES.txt")','os.path.join(hdir, "HASHES.txt")'),
 (G,'the files that the record names, only','for fn in sorted(set(files) | set(cs)):','for fn in sorted(cs):'),
 (G,'the live files, only','for fn in sorted(set(files) | set(cs)):','for fn in files:'),
@@ -19,8 +20,20 @@ M=[(G,'pins from s2rust/ again','os.path.join(hdir, os.pardir, "HASHES.txt")','o
 (G,'ok is not asked','        if r.get("ok") is not True:','        if False:'),
 (G,'the expectation is the record\'s','        if r.get("expect_class") != exp:','        exp = r.get("expect_class")\n        if False:'),
 (G,'the class is not asked','        elif not fits(r.get("class"), exp):','        elif False:'),
-(G,'no answer is NOT_SCREEN','isinstance(cls, str) and bool(re.fullmatch("[A-Z_]+", cls)) and cls not in ("SCREEN", "HARNESS_ERROR")','cls not in ("SCREEN", "HARNESS_ERROR")'),
-(G,'a harness error is NOT_SCREEN','cls not in ("SCREEN", "HARNESS_ERROR")','cls not in ("SCREEN",)'),
+(G,'no answer is NOT_SCREEN','return cls in ("PASS", "VERIFY_FAIL", "COMPILE")','return cls not in ("SCREEN", "HARNESS_ERROR", "HARNESS", "TIMEOUT", "CHEAT_FAIL")'),
+(G,'a harness error is NOT_SCREEN','("PASS", "VERIFY_FAIL", "COMPILE")','("PASS", "VERIFY_FAIL", "COMPILE", "HARNESS_ERROR")'),
+(G,'no result line is NOT_SCREEN','("PASS", "VERIFY_FAIL", "COMPILE")','("PASS", "VERIFY_FAIL", "COMPILE", "HARNESS")'),
+(G,'a time-out is NOT_SCREEN','("PASS", "VERIFY_FAIL", "COMPILE")','("PASS", "VERIFY_FAIL", "COMPILE", "TIMEOUT")'),
+(G,'a cheat is NOT_SCREEN','("PASS", "VERIFY_FAIL", "COMPILE")','("PASS", "VERIFY_FAIL", "COMPILE", "CHEAT_FAIL")'),
+(G,'a row that is no row is dropped','    if len(rows) != len(d.get("results") or []):','    if False:'),
+(G,'blanks are a class','        if not str(r.get("class") or "").strip():','        if not r.get("class"):'),
+(G,'a row outside the kit is passed over','    for name in sorted(set(by) - set(want), key=str):','    for name in []:'),
+(G,'a traceback for a refusal','    try:\n        return judge(d, hdir, max_age_h)\n    except Exception as e:','    try:\n        return judge(d, hdir, max_age_h)\n    except ZeroDivisionError as e:'),
+(G,'what stops the reading is a pass','        return False, ["%s cannot be read through','        return True, ["%s cannot be read through'),
+(G,'no hour is no clock','    if max_age_h is not None:','    if max_age_h:'),
+(G,'the future is young','                elif age < -0.1:','                elif False:'),
+(G,'--quiet says it all','    if not quiet:','    if True:'),
+(G,'--quiet hides the refusals','    for r in ref:\n        print("REFUSE: " + r)','    for r in [] if quiet else ref:\n        print("REFUSE: " + r)'),
 (G,'OTHER is not asked','in ("RED", "GREEN", "OTHER")','in ("RED", "GREEN")'),
 (G,'the options are not in the name','return "P_" + kind + "".join(x.replace("-", "_").replace("__", "_") for x in extra)','return "P_" + kind'),
 (G,'the clock is not asked','                if age > max_age_h:','                if False:'),
@@ -32,6 +45,10 @@ M=[(G,'pins from s2rust/ again','os.path.join(hdir, os.pardir, "HASHES.txt")','o
 (K,'the old record stays','        os.unlink(record)\n','        pass\n'),
 (K,'an unknown option is passed over',' or not set(opts) <= {"task", "record"}',''),
 (K,'an empty value will do',' or not all(opts.values())',''),
+(E,'any word is a stub','{ [ "$STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; }','[ -n "${CLAUDE_BIN:-}" ]'),
+(E,'a stub need not be named','{ [ "$STUB" = 1 ] && [ -n "${CLAUDE_BIN:-}" ]; }','[ "$STUB" = 1 ]'),
+(E,'no stub at all','[ -z "$STUB" ] || { [ "$STUB" = 1 ]','[ -z "$STUB" ] || { false && [ "$STUB" = 1 ]'),
+(E,'the record is looked for elsewhere','"$BENCH/state/s2rust-controls.json" "$S2R"','"$BENCH/state/s2rust-control.json" "$S2R"'),
 (E,'the launcher does not ask','python3 "$S2R/controls_gate_verus.py" "$BENCH','true "$S2R/controls_gate_verus.py" "$BENCH'),
 (E,'it asks and goes on','refuse "no record of the checker\'s controls','echo "no record of the checker\'s controls'),
 (E,'a dry run is asked too','[ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$S2R/controls_gate_verus.py"','[ -n "$STUB" ] || python3 "$S2R/controls_gate_verus.py"'),

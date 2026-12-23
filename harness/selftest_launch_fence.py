@@ -7,7 +7,7 @@ usage: exit 0 iff every arm is as expected"""
 import concurrent.futures as cf, json, os, shutil, subprocess, sys, tempfile
 H = os.path.realpath(sys.argv[1]) if len(sys.argv) == 2 else sys.exit(__doc__)
 CLIENT = "/usr/bin/true"
-BLIND, NONE, OTHER = "is inside its own fence", "ABSENT", "of ANOTHER client"
+BLIND, NONE, OTHER, STUB = "is inside its own fence", "ABSENT", "of ANOTHER client", "a stub run is CLAUDE_BIN_STUB=1"
 NO_RECORD, DRIFT = "cannot read", "checker DRIFT check_verus.py"
 LATER = {"s2lean": "is not a lake project", "s2rust": "toolchain gate FAILED"}
 
@@ -57,7 +57,10 @@ ARMS += [("s2lean: the shared project inside the fence", "s2lean", BLIND, dict(e
          ("s2rust: the toolchain inside the fence", "s2rust", BLIND, dict(eproot="/work", extra={"VERUS_ROOT": "@/bench-src/verus"})),
          ("s2rust: no record of the checker's controls", "s2rust", NO_RECORD, dict(eproot="/work", controls="none")),
          ("s2rust: a record of another checker", "s2rust", DRIFT, dict(eproot="/work", controls="other")),
-         ("s2rust: a dry run needs no record", "s2rust", LATER["s2rust"], dict(eproot="/work", controls="none", dry=True))]
+         ("s2rust: a dry run needs no record", "s2rust", LATER["s2rust"], dict(eproot="/work", controls="none", dry=True)),
+         ("s2rust: a stub needs neither receipt nor record", "s2rust", LATER["s2rust"], dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1"})),
+         ("s2rust: CLAUDE_BIN_STUB=0 is no stub", "s2rust", STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "0"})),
+         ("s2rust: a stub run that names no stub", "s2rust", STUB, dict(eproot="/work", receipt="none", controls="none", extra={"CLAUDE_BIN_STUB": "1", "CLAUDE_BIN": ""}))]
 FORMS = [("a plain entry, the folder itself", ["/a/b"], [], "/a/b", 2), ("a plain entry, below it", ["/a/b"], [], "/a/b/c", 2), ("a plain entry, a longer name", ["/a/b"], [], "/a/bc", 0),
          ("a star, a longer name", ["/a/b*"], [], "/a/bc/d", 2), ("a star, another name", ["/a/b*"], [], "/a/c", 0), ("a Read rule alone, /**", [], ["Read(//a/b/**)"], "/a/b/c", 2),
          ("a Read rule alone, with a star", [], ["Read(//a/b*)"], "/a/bc", 2), ("an Edit rule is not a Read rule", ["/z"], ["Edit(//a/b/**)"], "/a/b/c", 0),

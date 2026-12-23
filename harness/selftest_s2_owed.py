@@ -141,7 +141,7 @@ def arms(top):
     r = harness(top)
     for w in WHERE:
         gone = [c.split(" ")[0] for c in planned(r, *w) if not os.path.isfile(os.path.join(REAL, c.split(" ")[0]))]; arm("%s %s: every script of the plan is in the real harness" % w, not gone, gone)
-    for f, c, w in (("s2lean/episode_s2.sh", "state/agent-fence.receipt", ("s2lean", "box")), ("s2rust/episode_s2rust.sh", "state/agent-fence.receipt", ("s2rust", "box")), ("s2lean/run_s2_stage0.sh", "state/s2-controls.json", ("s2lean", "box"))):
+    for f, c, w in (("s2lean/episode_s2.sh", "state/agent-fence.receipt", ("s2lean", "box")), ("s2rust/episode_s2rust.sh", "state/agent-fence.receipt", ("s2rust", "box")), ("s2rust/episode_s2rust.sh", "state/s2rust-controls.json", ("s2rust", "box")), ("s2lean/run_s2_stage0.sh", "state/s2-controls.json", ("s2lean", "box"))):
         arm("%s looks for %s, and that is the one the step names" % (f, c), "$BENCH/" + c in open(os.path.join(REAL, f), encoding="utf-8").read() and any(r + "/run/" + c in x for x in planned(r, *w)), planned(r, *w))
     return out
 

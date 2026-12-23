@@ -61,15 +61,15 @@ ok   logs, and a failing exit code          expect=HARNESS_ERROR     got=HARNESS
 ok   no log, and an exit code of 0          expect=HARNESS_ERROR     got=HARNESS_ERROR
 
 selftest_check_verus: 49 arms, 0 failed
-RECORD ~/bench-dry/r356.noindex/360/rec.json: controls_pass True
-KIT rc=0 12s
+RECORD ~/bench-dry/r357.noindex/583/rec.json: controls_pass True
+KIT rc=0 9s
    ok  checker build_views_verus.py matches (47986913ae1b…)
    ok  checker check_verus.py matches (e2f068b06db9…)
-   ok  checker controls_gate_verus.py matches (9d4e04201154…)
+   ok  checker controls_gate_verus.py matches (8a8f6fc854b9…)
    ok  checker rustspan.py matches (b842e3d2370b…)
    ok  checker sandbox_verus.sb matches (833c6da8766b…)
    ok  checker screen_verus.py matches (dd35a8e8d200…)
-   ok  checker selftest_check_verus.py matches (ddeca3c6b469…)
+   ok  checker selftest_check_verus.py matches (cfbead24bbc9…)
    ok  pin verus-sha matches (7a7b319b1706)
    ok  pin rust_verify-sha matches (43bfcd7c36bc)
    ok  pin z3-sha matches (bbb24b8fed27)

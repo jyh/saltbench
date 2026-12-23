@@ -307,14 +307,14 @@
    "expect_class": "ok"
   }
  ],
- "generated": "2026-12-22T23:48:19+00:00",
+ "generated": "2026-12-23T00:13:12+00:00",
  "checker_sha256": {
   "build_views_verus.py": "47986913ae1be3794ae66c225d0e9b695d8fe8c4d587afb6e3cfe8db73aa7840",
   "check_verus.py": "e2f068b06db9e0a3b48333e49e83dad9bede18104ea564319a190d239115b1a4",
-  "controls_gate_verus.py": "9d4e04201154971743c8c6b7ae024fe152c2f504c51dce7e8d76a03ce59fe20f",
+  "controls_gate_verus.py": "8a8f6fc854b94f6c0f3149b7eab0cb0c93b1a23b7b5cf00fbe9b3804c5d7cdca",
   "rustspan.py": "b842e3d2370bf182a7064c6e9a14e51ee138167543be833bff6dae2f1acc49f3",
   "sandbox_verus.sb": "833c6da8766ba5fa00dc774c6202cb6663a447d2887e6240517df0dc9c67479d",
   "screen_verus.py": "dd35a8e8d20060ae04c5dcf897ecd5d231cff4968b06b4622961648c77f1235f",
-  "selftest_check_verus.py": "ddeca3c6b469120f75b7c99db99ffc63d47087852f5aaa483817f2e4c966aba9"
+  "selftest_check_verus.py": "cfbead24bbc9517675ab08d2445cd6c5f222640aa7c04403c20ea022f360dd3c"
  }
 }

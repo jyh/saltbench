@@ -23,6 +23,9 @@ ok   s2rust: the toolchain inside the fence
 ok   s2rust: no record of the checker's controls
 ok   s2rust: a record of another checker
 ok   s2rust: a dry run needs no record
+ok   s2rust: a stub needs neither receipt nor record
+ok   s2rust: CLAUDE_BIN_STUB=0 is no stub
+ok   s2rust: a stub run that names no stub
 ok   a plain entry, the folder itself
 ok   a plain entry, below it
 ok   a plain entry, a longer name
@@ -40,5 +43,4 @@ ok   a relative entry
 ok   a fence that denies nothing
 ok   a receipt in place, and the self-test fails: none is left
 ok   a receipt of another build of the system
-selftest_launch_fence: 42 arms, 0 failed
-rc=0
+selftest_launch_fence: 45 arms, 0 failed

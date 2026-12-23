@@ -19,20 +19,33 @@ ok   a control returned the WRONG class                   REFUSE   <- old gate w
 ok   ... and the record says it was asked for that        REFUSE   <- old gate would have PASSED this
 ok   NOT_SCREEN, and the checker gave no answer           REFUSE   <- old gate would have PASSED this
 ok   NOT_SCREEN, and the harness broke                    REFUSE   <- old gate would have PASSED this
+ok   NOT_SCREEN, and Verus gave no result line            REFUSE   <- old gate would have PASSED this
+ok   NOT_SCREEN, and the time was over                    REFUSE   <- old gate would have PASSED this
+ok   NOT_SCREEN, and it was taken for a cheat             REFUSE   <- old gate would have PASSED this
 ok   NOT_SCREEN, and it was SCREEN                        REFUSE   <- old gate would have PASSED this
 ok   a row without a class                                REFUSE   <- old gate would have PASSED this
+ok   ... with a class of blanks                           REFUSE   <- old gate would have PASSED this
+ok   a row that is no row                                 REFUSE   <- old gate would have PASSED this
+ok   a row that the kit does not know, and it failed      REFUSE   <- old gate would have PASSED this
+ok   the pins are a list                                  REFUSE   <- old gate would have PASSED this
+ok   the files are a list                                 REFUSE   <- old gate would have PASSED this
+ok   a control's name is a list                           REFUSE   <- old gate would have PASSED this
+ok   the record is a list                                 REFUSE
 ok   a row that is not ok under a green summary           REFUSE   <- old gate would have PASSED this
 ok   a control of the kit is ABSENT                       REFUSE   <- old gate would have PASSED this
 ok   an arm without a fixture is ABSENT                   REFUSE   <- old gate would have PASSED this
 ok   a control stands twice                               REFUSE   <- old gate would have PASSED this
 ok   the record never says WHICH checker ran              REFUSE   <- old gate would have PASSED this
 ok   a pin is not in HASHES.txt                           ['toolchain pin lynette-sha absent from HASHES.txt']
-ok   the table in s2rust/, where nothing writes it        ['no HASHES.txt beside TMP/harness/s2rust — cannot verify the toolchain pins']
-ok   no record at all                                     ["cannot read TMP/none.json: [Errno 2] No such file or directory: 'TMP/none.json'"]
-ok   a folder that is no harness                          ['selftest_check_verus.py or check_verus.py is not in TMP/verus: this is no harness']
+ok   the table in s2rust/, where nothing writes it        ['no HASHES.txt beside <tmp>/cgv.mwtbfidu/harness/s2rust — cannot verify the toolchain pins']
+ok   no record at all                                     ["cannot read <tmp>/cgv.mwtbfidu/none.json: [Errno 2] No such file or directory: '<tmp>/cgv.mwtbfidu/none.json'"]
+ok   a folder that is no harness                          ['selftest_check_verus.py or check_verus.py is not in <tmp>/cgv.mwtbfidu/verus: this is no harness']
 ok   the clock: an old record, and the fresh one          
+ok   the clock: no hour allowed, and a record of the future [['record is 8544.2 h old, limit 0 h'], ['record is of 631367.8 h in the future'], True]
+ok   a harness that is not there                          ["<tmp>/cgv.mwtbfidu/c0.json cannot be read through against <tmp>/cgv.mwtbfidu/nowhere: FileNotFoundError: [Errno 2] No such file or directory: '<tmp>/cgv.mwtbfidu/nowhere'"]
 ok   a record of a kit with one red arm says so           (False, 6, 5)
 ok   the command: pass, refuse, an argument short, unknown [0, 3, 2, 2, 2]
+ok   --quiet: no line for a clause that holds, each refusal [['CONTROLS GATE: PASS', ''], ['REFUSE: checker DRIFT check_verus.py: record 000000000000… live 141d43f30413…', 'CONTROLS GATE: REFUSE', '']]
 ok   a kit that ends early leaves no record               rc 1, a record is gone
 ok   an option that the kit does not know runs nothing    rc 1, a record is there
 ok   ... nor a record without a name                      rc 1, a record is there
@@ -40,5 +53,5 @@ ok   the real checker's files                             ['build_views_verus.py
 ok   the real kit's controls, ten of them by hand         49 named
 ok   the real table has every pin                         ['7a7b319b', '43bfcd7c', 'bbb24b8f', 'b3ab83d2', '8e2e4d96', '250', '0']
 
-controls_gate_verus selftest: 41 arms, 0 failed
-DIFFERENTIAL: 27 of the 27 refused records EXIT 0 under the one-line predicate this replaces.
+controls_gate_verus selftest: 54 arms, 0 failed
+DIFFERENTIAL: 36 of the 37 refused records EXIT 0 under the one-line predicate this replaces.
