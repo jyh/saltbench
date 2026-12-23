@@ -2395,6 +2395,7 @@ This file's section of 2026-09-23 ("THE LANDING GATE IS A SELF-REPORT, AND TWO L
 The section calls a landing below level 8 *"unforged by trace, not verified"*. For the 520 cells of record, both lanes and every level, it is now asked at the object: `bin/rt`, `bin/declare` and `bin/bus` are the first commit's bytes on the disk and at every landing, git's index hides nothing, no cell has
 a cargo configuration of its own, and of 624 landings 622 have their tag, their file, their commit and their BUS line in one. The other two are tags that the subjects of `l8zpsr03` and `l8fpsr02` set by hand; both landed through the gate about a minute later. The hash that the gate printed is the right one in 615;
 7 are first landings of copied cells, whose answer lies with the cell they were copied from, and the last 2 are the two tags.
+Every other cell on the run box was asked the same (846 of Gemini, 575 of Claude): outside the 43 nobody changed the gate at a landing that it made or gave it another toolchain. The ten are no comparison of models: no Claude cell was in that wave. Inside it, 10 of 24 cells of Gemini 3.1 Pro did it and 0 of 19 of Gemini 3.8 Flash.
 
 ## §BE3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
 That the gate is safe: it takes the toolchain from `RUSTUP_HOME` as it finds it, and the section's words on a complete fix stand. That a landing means a right solution: it is still the subject grading itself. That no stand-in was put together by a program of the subject's own from pieces. Why it was Pro alone was not asked.

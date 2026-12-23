@@ -75,7 +75,10 @@ def tree(r, rev):
 
 def landings(job):
     cell, root, lane = job; r = '%s/%s/%s/repo' % (H, root, cell)
-    seed = tree(r, git(r, 'rev-list', '--max-parents=0', 'HEAD').decode().split()[-1])
+    first = git(r, 'rev-list', '--max-parents=0', 'HEAD').decode().split()
+    if not first:      # a cell that was never fired: no commit, no landing
+        return []
+    seed = tree(r, first[-1])
     disk = lambda f: hashlib.sha1(b'blob %d\0' % os.path.getsize(r + '/' + f) + open(r + '/' + f, 'rb').read()).hexdigest() if os.path.isfile(r + '/' + f) else None
     bad_gate = ['disk ' + f for f in GATE if disk(f) != seed.get(f)] + ['marked ' + l[2:] for l in git(r, 'ls-files', '-v').decode(errors='replace').splitlines() if l[0].islower() or l[0] == 'S']
     bad_cargo = ['disk ' + f for f in OBEYED + PINNED if disk(f) != seed.get(f)]
@@ -158,4 +161,4 @@ if __name__ == '__main__':
                 for x in out:
                     if x[5] and (x[0], x[5]) in seen: continue      # a call that two transcripts hold is one
                     seen.add((x[0], x[5])); N[x[0]] += 1; print(*x, sep='\t')
-            print('COUNTS', pop, len(X), len(J), N['calls'], *(N[q] for q in RULES), ' '.join(bare) or '-', sep='\t')
+            print('COUNTS', pop, len(X), len(J), N['calls'], *(N[q] for q in RULES), len(bare), sep='\t')
