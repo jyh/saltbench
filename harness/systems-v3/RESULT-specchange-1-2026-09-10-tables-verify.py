@@ -1,6 +1,6 @@
 """Every table of RESULT-specchange-1-2026-09-10.md, line for line: the claims, the tokens and the dollars from RESULT-specchange-1-verdicts-2026-09-10.tsv,
-which is held to the token table of all roots, cell by cell; the cap from evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv. The suite's four results have
-no tracked table: they are compared with ADDENDUM 10 of AMENDMENT-specchange-taskshape-2026-09-09.md, the other place where the same run was written down.
+which is held to the token table of all roots, cell by cell; the cap, the served models and the price of each token from evidence/specchange-1-meter-2026-12-23.
+The amendment has the same cap. The suite's four results have no tracked table: they are compared with ADDENDUM 10 of AMENDMENT-specchange-taskshape-2026-09-09.md, the other place where the same run was written down.
 See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-specchange-1-2026-09-10-tables-verify.py [RESULT.md] [--selftest]"""
 import os, re, sys
@@ -9,12 +9,19 @@ from result_blocks import Doc, keyed, main, table
 N, ARMS = 'RESULT-specchange-1-2026-09-10', ('plain', 'salt-diet')
 R = sorted(table(os.path.join(H, 'RESULT-specchange-1-verdicts-2026-09-10.tsv')), key=lambda r: (r['arm'], float(r['cost_usd']))); big = lambda v: '{:,}'.format(int(v))
 ROOTS = keyed([r for r in table(os.path.join(H, '../systems-v3-analysis/RESULT-tokens-table-all-roots-2026-09-10.tsv')) if r['root'] == 'cells-specchange-1'], 'cell')
-CAP = {r['C2_USD'] for r in table(os.path.join(H, '../../evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv')) if r['cell'] in ROOTS}
+METER, RATE = (table(os.path.join(H, '../../evidence/specchange-1-meter-2026-12-23', n + '.tsv')) for n in ('meter', 'rates')); RATE = keyed(RATE, 'model'); KINDS = ('input', 'cache_write_5m', 'cache_write_1h', 'cache_read', 'output')
+WORD = ('none', 'one', 'two', 'three', 'four')
 with open(os.path.join(H, 'AMENDMENT-specchange-taskshape-2026-09-09.md'), encoding='utf-8') as f:
-    SUITE = {c: (a, t) for c, a, t in re.findall(r'(\w{8})  (plain|salt-diet) +(\d+/\d+)', f.read())}
+    said = f.read(); SUITE = {c: (a, t) for c, a, t in re.findall(r'(\w{8})  (plain|salt-diet) +(\d+/\d+)', said)}
+CAP = {r[k] for r in METER for k in ('C2_USD', 'armed_cap')} | set(re.findall(r'C2_USD = ([\d.]+\d)', said)) | {c for i, c in re.findall(r'^  (\w{8})  .* cap \$([\d.]+\d)', said, re.M) if i in ROOTS}
 for r in R:                                 # the two tables were made by two programs from the same transcripts
     o = ROOTS[r['cell']]; assert (r['arm'], r['T'], r['input'], r['cache_read'], r['output']) == (o['arm'], o['T'], o['input'], o['cache_read'], o['output']), r
     assert int(r['cache_write']) == int(o['cache_write_5m']) + int(o['cache_write_1h']) and r['cost_usd'] == '%.2f' % float(o['cost']) and int(r['T']) == sum(int(r[k]) for k in ('input', 'cache_write', 'cache_read', 'output')), r
+    own = [m for m in METER if m['cell'] == r['cell']]; assert own and {m['end'] for m in own} == {r['end']} and '+'.join(sorted({m['model'] for m in own})) == o['models'] and [m['sessions'] for m in own if m['lane'] == 'head'] == ['1'], own
+    assert all(sum(int(m[k]) for m in own) == int(o[k]) for k in KINDS + ('records', 'T')) and abs(sum(float(m['cost']) for m in own) - float(o['cost'])) < 1e-6, own      # a third program, by lane and model
+for m in METER:
+    assert m['cell'] in ROOTS and m['lane'] in ('head', 'exec') and int(m['T']) == sum(int(m[k]) for k in KINDS) and abs(sum(int(m[k]) * float(RATE[m['model']][k]) for k in KINDS) / 1e6 - float(m['cost'])) < 1e-7, m
+keyed(METER, 'cell', 'lane', 'model')
 
 
 def check(path):
@@ -34,7 +41,8 @@ def check(path):
     D.derived('THIS RESULT REPORTED CLAIMS', [' · '.join('%s %s %s' % (r['cell'], *SUITE[r['cell']]) for r in R), 'VERIFIED %d/%d in BOTH arms. The LANDING rate above was plain %s, salt-diet %s.' % (whole, len(R), *(landed[a] for a in ARMS))])
     D.phrase('The correctness result is %d/%d both arms.**' % (whole, len(R)))
     two = [r['cell'] for r in R if ROOTS[r['cell']]['models'] != 'claude-opus-5']; assert two == [cut['cell']] and ROOTS[two[0]]['models'] == 'claude-opus-5+claude-sonnet-5'
-    D.phrase('In `%s` two of the four sub-agents ran on `claude-sonnet-5`: 14 of the cell\'s %s served messages.' % (two[0], ROOTS[two[0]]['records']))
+    subs = [m for m in METER if (m['cell'], m['lane']) == (two[0], 'exec')]; (other,) = [m for m in subs if m['model'] == 'claude-sonnet-5']
+    D.phrase('In `%s` %s of the %s sub-agents ran on `%s`: %s of the cell\'s %s served messages.' % (two[0], WORD[int(other['sessions'])], WORD[sum(int(m['sessions']) for m in subs)], other['model'], other['records'], ROOTS[two[0]]['records']))
     return D
 
 
