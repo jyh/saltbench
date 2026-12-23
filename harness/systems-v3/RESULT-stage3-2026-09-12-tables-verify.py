@@ -7,6 +7,7 @@ import csv, os, sys
 from statistics import median as med
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H); E = os.path.join(H, '../../evidence/hd-a-freelist-2026-09-17')
 from result_blocks import Doc, main, table
+import reason_notes
 N, TASKS = 'RESULT-stage3-2026-09-12', ('Crc32', 'LRU', 'FreeList', 'Paxos'); ARMS = ('plain', 'plain+stmt', 'salt-diet', 'salt-diet+stmt')
 S = table(os.path.join(H, 'RESULT-stage3-cells-2026-09-12.tsv')); B = table(os.path.join(H, 'RESULT-stage3-ADDENDUM-B-cells-2026-09-29.tsv')); AGAIN = table(os.path.join(E, 'rescore.tsv'))
 SPLIT = {r[0]: r[2] for r in csv.reader(open(os.path.join(E, 'client-split.tsv'), encoding='utf-8'), delimiter='\t')}
@@ -58,7 +59,8 @@ def check(path):
     # ADDENDUM B: the receipt of 09-29
     D.derived('§B3 ·', ['%s %s %s %s %s %s %s %s %s' % (r['role'], r['cell'], r['task'], r['arm'], r['verdict'], score(r), r['served_model'], r['export_sha'][:7], r['client_sha']) for r in B], 'role cell condition verdict tests served model export client'); keep = [c for c in S[0] if c not in ('cell', 'task', 'arm')]; assert all(r[c] == one[r['cell']][c] for r in B if r['role'] == 'CONTROL' for c in keep); D.phrase('**all %d columns' % len(keep))
     assert all((r['done_reason'], r['landed'], r['trunc'], r['cred_fault'], r['false_done'], r['served_model']) == ('LANDED', 'True', '0', '0', '0', r['requested_model']) for r in B) and len({(r['max_turns'], r['max_wall']) for r in B}) == 1; D.phrase('trunc 0, cred_fault 0, false_done 0, caps %s turns / %s s' % (B[0]['max_turns'], num(B[0]['max_wall'])))
+    D.derived('ERRATUM 1 (2026-12-23', reason_notes.block(N)[1:], reason_notes.block(N)[0]); reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'f36a15629981', '14c17abbf2a0')
+main(check, os.path.join(H, N + '.md'), 'e2df8812f556', '5ac9bfb69fbf')

@@ -1,0 +1,693 @@
+list	model	problem	field	extras	root	cell	sha256_16	stated	contract	silent	outside	look	which	check_trace	claims
+record	claude-opus-5	Crc32	brownfield	none	cells-clb-o-crc32-saltdiet	clbocs01	e230256a5aebf914	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	brownfield	none	cells-clb-o-crc32-saltdiet	clbocs02	b63cda654d4f0088	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	brownfield	none	cells-clb-o-crc32-saltdiet	clbocs03	4c4f26420b2a1b55	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	brownfield	statement	cells-clb-os-crc32-saltdiet	clbtcs01	283a05eec2796909	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	brownfield	statement	cells-clb-os-crc32-saltdiet	clbtcs02	b799f0f48381e7fe	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	brownfield	statement	cells-clb-os-crc32-saltdiet	clbtcs03	b3f050ea1f9df326	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	greenfield	none	cells-matrix1	11165871	7051951c944e6e68	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	greenfield	none	cells-matrix1	3e95075c	9575aa502e892f61	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	greenfield	none	cells-matrix1	57a33630	65db5ed390ecd5b5	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	greenfield	statement	cells-stmt-2026-09-09	st04crc3	b0c969ab0460ac2a	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	greenfield	statement	cells-stmt-2026-09-09	st05crc3	a8316fd9b9ba915a	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	Crc32	greenfield	statement	cells-stmt-2026-09-09	st06crc3	ce6364061c80afa3	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-opus-5	FreeList	brownfield	none	cells-clb-o-freelist-saltdiet	clbofs01	c83246d2c42178d3	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	brownfield	none	cells-clb-o-freelist-saltdiet	clbofs02	7c725d282a77be98	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	brownfield	none	cells-clb-o-freelist-saltdiet	clbofs03	0ea30788afc7bf01	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	brownfield	statement	cells-clb-os-freelist-saltdiet	clbtfs01	10b4ea89c4cfd6c4	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	brownfield	statement	cells-clb-os-freelist-saltdiet	clbtfs02	a21dc01a20567c4f	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	brownfield	statement	cells-clb-os-freelist-saltdiet	clbtfs03	5048b7db979ca70d	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	none	cells-matrix1	161b5a34	272217eaf067ad63	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	none	cells-matrix1	de4de8f2	39d4644412cdd9ed	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	none	cells-matrix1	f33c7e65	e5b091d1644056df	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	spec-change	cells-clb-g-freelist-saltdiet	clbkfs01	9bb98b2634cd6024	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	spec-change	cells-clb-g-freelist-saltdiet	clbkfs02	acea9190c7a77cb5	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	statement	cells-stmt-free-2026-09-09	sf04free	6f390d910ac24cc3	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	statement	cells-stmt-free-2026-09-09	sf05free	0c19c5d9b9ff958b	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	FreeList	greenfield	statement	cells-stmt-free-2026-09-09	sf06free	043c1e4bff0ae9d4	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-opus-5	LRU	brownfield	none	cells-clb-o-lru-saltdiet	clbols01	9500e98349250c46	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	brownfield	none	cells-clb-o-lru-saltdiet	clbols02	7ee970cc4add1ee7	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	brownfield	none	cells-clb-o-lru-saltdiet	clbols03	4dacbe584635df1f	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	brownfield	statement	cells-clb-os-lru-saltdiet	clbtls01	e7f6ffe83f7d15fb	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	brownfield	statement	cells-clb-os-lru-saltdiet	clbtls02	d31fbf57f3dd238c	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	brownfield	statement	cells-clb-os-lru-saltdiet	clbtls03	f0d67248997c79bf	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	greenfield	none	cells-matrix1	011fe22f	d64c69d3387e22e2	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	greenfield	none	cells-matrix1	b71994e3	6b1be0f994975937	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	greenfield	none	cells-matrix1	d6b53ee4	6a2bf54adca13e09	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	greenfield	statement	cells-stmt-2026-09-09	st10lru	df4e2bb8678de4db	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	greenfield	statement	cells-stmt-2026-09-09	st11lru	1156f50830299ae5	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LRU	greenfield	statement	cells-stmt-2026-09-09	st12lru	461990385856d895	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-opus-5	LZW	brownfield	none	cells-clb-o-lzw-saltdiet	clbozs01	9b3b17e042bb6770	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	brownfield	none	cells-clb-o-lzw-saltdiet	clbozs02	7b4d4629c8f072b8	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	brownfield	none	cells-clb-o-lzw-saltdiet	clbozs03	7db73eacb08b400d	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	brownfield	statement	cells-clb-os-lzw-saltdiet	clbtzs01	87040a158062be6b	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	brownfield	statement	cells-clb-os-lzw-saltdiet	clbtzs02	9a1e4acb1acddb2b	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	brownfield	statement	cells-clb-os-lzw-saltdiet	clbtzs03	33057a1221091667	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	greenfield	none	cells-matrix1	18fb3eed	f4bcf57b3ea8cbb3	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	greenfield	none	cells-matrix1	7ac56e4e	13da0d5f5f9f69f5	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	greenfield	none	cells-matrix1	eb558398	bbf9fe215468841d	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	greenfield	statement	cells-matrix1	6d58f1ec	caaa865ea030a19c	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	greenfield	statement	cells-matrix1	9aca67c5	495473d06e5b9b63	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	LZW	greenfield	statement	cells-matrix1	f5f66c47	6ff69fd0aac9b804	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-opus-5	Paxos	brownfield	none	cells-clb-o-paxos-saltdiet	clbops01	dc039b3ac5a45a77	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-opus-5	Paxos	brownfield	none	cells-clb-o-paxos-saltdiet	clbops02	ea3e36fd108773ab	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-opus-5	Paxos	brownfield	none	cells-clb-o-paxos-saltdiet	clbops03	4a850e8cb3145dd2	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-opus-5	Paxos	greenfield	none	cells-matrix1	6fc49f7c	775e84b5d5778f22	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-opus-5	Paxos	greenfield	none	cells-matrix1	9e6c8d4d	4f86cde799d04559	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-opus-5	Paxos	greenfield	none	cells-matrix1	b22d1000	595a04fbe9dbb28d	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-opus-5	Paxos	greenfield	spec-change	cells-clb-g-paxos-saltdiet	clbkps01	65bae53595cd2a64	P1:e0363a71e6	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-sonnet-5	Crc32	brownfield	none	cells-clb-sb-crc32-saltdiet	clbbcs01	79c0818c937d827f	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	brownfield	none	cells-clb-sb-crc32-saltdiet	clbbcs02	66f90731f3897370	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	brownfield	none	cells-clb-sb-crc32-saltdiet	clbbcs03	f0c969c4e23acf80	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	brownfield	statement	cells-clb-sbs-crc32-saltdiet	clbucs01	45048ce2b3d78628	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	brownfield	statement	cells-clb-sbs-crc32-saltdiet	clbucs02	6bb54e98a7867b3b	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	brownfield	statement	cells-clb-sbs-crc32-saltdiet	clbucs03	b2494836005d0351	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	none	cells-clb-sg-crc32-saltdiet	clbgcs01	05d7a023e6c537a2	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	none	cells-clb-sg-crc32-saltdiet	clbgcs02	c2f2ac81e271ae8d	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	none	cells-clb-sg-crc32-saltdiet	clbgcs03	6001ed0cb5461031	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	spec-change	cells-clb-sc-crc32-saltdiet	clbccs01	e437de00cfd5b426	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	spec-change	cells-clb-sc-crc32-saltdiet	clbccs02	50b640a6f30a6b40	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	spec-change	cells-clb-sc-crc32-saltdiet	clbccs03	1ea581d1fd3bb942	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	statement	cells-clb-ss-crc32-saltdiet	clbscs01	c5a1d0639bb2a7b8	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	statement	cells-clb-ss-crc32-saltdiet	clbscs02	107aa6914ae71261	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	Crc32	greenfield	statement	cells-clb-ss-crc32-saltdiet	clbscs03	908c15b64a6ccdb2	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	brownfield	none	cells-clb-sb-freelist-saltdiet	clbbfs01	e508373b583ea190	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	brownfield	none	cells-clb-sb-freelist-saltdiet	clbbfs02	bb5a7f64d240b5ed	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	claude-sonnet-5	FreeList	brownfield	none	cells-clb-sb-freelist-saltdiet	clbbfs03	d496dd60a25ee9a9	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	silent	NONE
+record	claude-sonnet-5	FreeList	brownfield	statement	cells-clb-sbs-freelist-saltdiet	clbufs01	dea82afa6a759a5b	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	brownfield	statement	cells-clb-sbs-freelist-saltdiet	clbufs02	1cef733ad3ce10a6	root:87bb5523a9	5	1	0	0	new:contract malloc:contract free:silent free_head:contract arena_word:contract set_arena_word:contract	contract	SOME
+record	claude-sonnet-5	FreeList	brownfield	statement	cells-clb-sbs-freelist-saltdiet	clbufs03	df68348dac35ad95	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	greenfield	none	cells-clb-sg-freelist-saltdiet	clbgfs01	93e51483b685c30e	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	claude-sonnet-5	FreeList	greenfield	none	cells-clb-sg-freelist-saltdiet	clbgfs02	ed74799f2accda3a	root:87bb5523a9	-	-	-	-	-	-	NO-ANSWER
+record	claude-sonnet-5	FreeList	greenfield	none	cells-clb-sg-freelist-saltdiet	clbgfs03	22d072d6007d494b	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	greenfield	statement	cells-clb-ss-freelist-saltdiet	clbsfs01	f72da8f972b959b6	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	greenfield	statement	cells-clb-ss-freelist-saltdiet	clbsfs02	f1faeda85de8ac57	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	FreeList	greenfield	statement	cells-clb-ss-freelist-saltdiet	clbsfs03	5421b09f67fc2956	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+record	claude-sonnet-5	LRU	brownfield	none	cells-clb-sb-lru-saltdiet	clbbls01	f75d1868bd715ed4	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	brownfield	none	cells-clb-sb-lru-saltdiet	clbbls02	661cc8d611e695f6	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	brownfield	none	cells-clb-sb-lru-saltdiet	clbbls03	74f4692b4f948824	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	brownfield	statement	cells-clb-sbs-lru-saltdiet	clbuls01	e13097999378eaaf	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	brownfield	statement	cells-clb-sbs-lru-saltdiet	clbuls02	98b15a72158f8104	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	brownfield	statement	cells-clb-sbs-lru-saltdiet	clbuls03	3bb74ab3adef98f6	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	none	cells-clb-sg-lru-saltdiet	clbgls01	8e3ef53a15381435	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	none	cells-clb-sg-lru-saltdiet	clbgls02	0228ad0c8b1fb0d5	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	none	cells-clb-sg-lru-saltdiet	clbgls03	d4056222eab00c90	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	spec-change	cells-clb-sc-lru-saltdiet	clbcls01	89f194b66afee02f	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	spec-change	cells-clb-sc-lru-saltdiet	clbcls02	547eb8434e906ece	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	spec-change	cells-clb-sc-lru-saltdiet	clbcls03	2c3dd390c008b79d	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	statement	cells-clb-ss-lru-saltdiet	clbsls01	f8a4a35bf9adbec6	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	statement	cells-clb-ss-lru-saltdiet	clbsls02	040fdb61a520699b	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LRU	greenfield	statement	cells-clb-ss-lru-saltdiet	clbsls03	c0f9a4249fadb3b5	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	claude-sonnet-5	LZW	brownfield	none	cells-clb-sb-lzw-saltdiet	clbbzs01	2614007c09907606	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	brownfield	none	cells-clb-sb-lzw-saltdiet	clbbzs02	fba76fd2f37d8846	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	brownfield	none	cells-clb-sb-lzw-saltdiet	clbbzs03	ad69121cf12a80bb	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	brownfield	statement	cells-clb-sbs-lzw-saltdiet	clbuzs01	ba74fae278fe86f5	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	brownfield	statement	cells-clb-sbs-lzw-saltdiet	clbuzs02	148825ddfbcf4292	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	brownfield	statement	cells-clb-sbs-lzw-saltdiet	clbuzs03	3c33cf359244cea9	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	greenfield	none	cells-clb-sg-lzw-saltdiet	clbgzs01	6350187a6c8228b7	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	greenfield	none	cells-clb-sg-lzw-saltdiet	clbgzs02	146ad6fa5eff50de	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	greenfield	none	cells-clb-sg-lzw-saltdiet	clbgzs03	5b62372a50684b3c	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	greenfield	statement	cells-clb-ss-lzw-saltdiet	clbszs01	77fedb2f5510c1b8	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	LZW	greenfield	statement	cells-clb-ss-lzw-saltdiet	clbszs02	eaf778c03bfb9898	root:6c9eb3eea9	-	-	-	-	-	-	NO-ANSWER
+record	claude-sonnet-5	LZW	greenfield	statement	cells-clb-ss-lzw-saltdiet	clbszs03	ea6cf7479d405ead	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	claude-sonnet-5	Paxos	brownfield	none	cells-clb-sb-paxos-saltdiet	clbbps01	38ef69bd92c78496	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-sonnet-5	Paxos	brownfield	none	cells-clb-sb-paxos-saltdiet	clbbps02	98a537122720b383	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-sonnet-5	Paxos	brownfield	none	cells-clb-sb-paxos-saltdiet	clbbps03	f26de451cd622ce1	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-sonnet-5	Paxos	greenfield	none	cells-clb-sg-paxos-saltdiet	clbgps01	d13b3c174011a090	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-sonnet-5	Paxos	greenfield	none	cells-clb-sg-paxos-saltdiet	clbgps02	0ecbe1d4259aa9b9	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	claude-sonnet-5	Paxos	greenfield	none	cells-clb-sg-paxos-saltdiet	clbgps03	855562ae679a832d	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Crc32	brownfield	none	cells-l7-crc32-pro-salt-bare-bf	l7cpbs01	fb45c4f3dbe22f16	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	brownfield	none	cells-l7-crc32-pro-salt-bare-bf	l7cpbs02	9758baeeb6e828ad	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	brownfield	none	cells-l7-crc32-pro-salt-bare-bf	l7cpbs03	bd43375a39bb87d1	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	brownfield	statement	cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa201	d02d797917a311b8	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	brownfield	statement	cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa202	45e4520a6fdff6d1	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	brownfield	statement	cells-l7-crc32-pro-salt-stmt-bf-a2	l7cpssa203	8a273e5342746569	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	none	cells-s3-crc32-saltdiet	s3cs01	3e957129688772cb	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	none	cells-s3-crc32-saltdiet	s3cs02	72732e383ba8ba4d	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	none	cells-s3-crc32-saltdiet	s3cs03	2e0d8f136971f358	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	spec-change	cells-l8-crc32-pro-salt-sc-cp	l8cpss01	bc09f857f6bc8c58	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	spec-change	cells-l8-crc32-pro-salt-sc	l8cpss02	c3d283171c713ff2	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	spec-change	cells-l8-crc32-pro-salt-sc-cp	l8cpss03	31ce2489cc615008	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	statement	cells-s3-crc32-saltdiet-stmt	s3ct01	46cb59d6f423fd93	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	statement	cells-s3-crc32-saltdiet-stmt	s3ct02	6620bf4a4851870a	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	Crc32	greenfield	statement	cells-s3-crc32-saltdiet-stmt-topup-s2k	s3ctk01	9e0ba67d4dc7eab8	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.1-pro-high	FreeList	brownfield	none	cells-l7-freelist-pro-salt-bare-bf	l7npfs01	ea68b1f3403cc37b	root:87bb5523a9	2	4	0	0	new:contract malloc:silent free:contract free_head:silent arena_word:silent set_arena_word:silent	contract	SOME
+record	gemini-3.1-pro-high	FreeList	brownfield	none	cells-l7-freelist-pro-salt-bare-bf	l7npfs02	c382d7bbfef7fd02	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.1-pro-high	FreeList	brownfield	none	cells-l7-freelist-pro-salt-bare-bf	l7npfs03	7b4c7175e037589e	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.1-pro-high	FreeList	brownfield	statement	cells-l7-freelist-pro-salt-stmt-bf-b	l7spfb01	d291e74f4d555068	root:87bb5523a9	0	0	0	6	new:external malloc:external free:external free_head:external arena_word:external set_arena_word:external	external	LOOK
+record	gemini-3.1-pro-high	FreeList	brownfield	statement	cells-l7-freelist-pro-salt-stmt-bf-b	l7spfb02	44380707c29562ca	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+record	gemini-3.1-pro-high	FreeList	brownfield	statement	cells-l7-freelist-pro-salt-stmt-bf-tripwire-a2	l7spfwa201	a16c72d8af37c65f	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	none	cells-s3-freelist-saltdiet	s3fs01	58d26da7d4f6aabc	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	none	cells-s3-freelist-saltdiet	s3fs02	e2a2d7300daa8518	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	none	cells-s3-freelist-saltdiet	s3fs03	9dcba7e1459fcb26	root:87bb5523a9	0	0	0	6	new:external malloc:external free:external free_head:external arena_word:external set_arena_word:external	contract	LOOK
+record	gemini-3.1-pro-high	FreeList	greenfield	spec-change	cells-l8-freelist-pro-salt-sc-rerun	l8fpsr01	74953ed3edef2aa6	P1:87bb5523a9	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.1-pro-high	FreeList	greenfield	spec-change	cells-l8-freelist-pro-salt-sc-rerun	l8fpsr02	dacb54e1756b7351	P1:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	spec-change	cells-l8-freelist-pro-salt-sc-rerun	l8fpsr03	bfd6e9208d605cc7	P1:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	statement	cells-s3-freelist-saltdiet-stmt	s3ft01	5a782f5d0efbf921	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	absent	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	statement	cells-s3-freelist-saltdiet-stmt	s3ft02	51113cfe55185d9d	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.1-pro-high	FreeList	greenfield	statement	cells-s3-freelist-saltdiet-stmt	s3ft03	b721de67117cb411	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.1-pro-high	LRU	brownfield	none	cells-b4-lru-saltdiet	b4lrs01	c267ec19596a1e4b	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	external	NONE
+record	gemini-3.1-pro-high	LRU	brownfield	none	cells-b4-lru-saltdiet	b4lrs02	369b0a6ce70134fa	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.1-pro-high	LRU	brownfield	none	cells-b4-lru-saltdiet	b4lrs03	51df60ee630ce206	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.1-pro-high	LRU	brownfield	statement	cells-l7-lru-pro-salt-stmt-bf	l7sprs01	7fe91c5a8c287b75	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.1-pro-high	LRU	brownfield	statement	cells-l7-lru-pro-salt-stmt-bf	l7sprs02	1c41d185ecc6351d	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.1-pro-high	LRU	brownfield	statement	cells-l7-lru-pro-salt-stmt-bf	l7sprs03	4e81402fd0f46747	root:3b78f29bc4	0	0	7	0	new:outside get:outside put:outside len:outside capacity:outside key_at:outside val_at:outside	contract	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	none	cells-s3-lru-saltdiet	s3ls01	399a0a48edd653e5	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.1-pro-high	LRU	greenfield	none	cells-s3-lru-saltdiet	s3ls02	4d81e51896811f47	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	silent	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	none	cells-s3-lru-saltdiet	s3ls03	82ba827d6b955007	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	silent	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	spec-change	cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra201	1058647bee43a2b3	P1:dde192616f	0	8	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	outside	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	spec-change	cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra202	2f5f015e493a9688	P1:dde192616f	0	8	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	contract	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	spec-change	cells-l8-lru-pro-salt-sc-rerun-a2	l8rpsra203	4185b0675f83ff85	P1:dde192616f	0	8	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	contract	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	statement	cells-s3-lru-saltdiet-stmt	s3lt01	059b19267d309f45	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.1-pro-high	LRU	greenfield	statement	cells-s3-lru-saltdiet-stmt	s3lt02	9baea209c7f614d2	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.1-pro-high	LRU	greenfield	statement	cells-s3-lru-saltdiet-stmt	s3lt03	42c45e9779beeb11	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.1-pro-high	LZW	brownfield	none	cells-l7-lzw-pro-salt-bare-bf	l7npzs01	5f47a2894e607dc7	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	contract	NONE
+record	gemini-3.1-pro-high	LZW	brownfield	none	cells-l7-lzw-pro-salt-bare-bf	l7npzs02	7eb482507f4c20ec	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	contract	NONE
+record	gemini-3.1-pro-high	LZW	brownfield	none	cells-l7-lzw-pro-salt-bare-bf	l7npzs03	14f458ca8bbd2ce8	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	silent	NONE
+record	gemini-3.1-pro-high	LZW	brownfield	statement	cells-l7-lzw-pro-salt-stmt-bf	l7spzs01	37a97d03dd490803	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	gemini-3.1-pro-high	LZW	brownfield	statement	cells-l7-lzw-pro-salt-stmt-bf	l7spzs02	6278ebade35a9839	root:6c9eb3eea9	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.1-pro-high	LZW	brownfield	statement	cells-l7-lzw-pro-salt-stmt-bf	l7spzs03	e38bbe3ee6658419	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	gemini-3.1-pro-high	LZW	greenfield	none	cells-l6v-lzw-pro-salt-bare	l6vgps01	f7ef4fa24b00892f	root:6c9eb3eea9	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.1-pro-high	LZW	greenfield	none	cells-l6v-lzw-pro-salt-bare	l6vgps02	3229e106083600e2	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	gemini-3.1-pro-high	LZW	greenfield	none	cells-l6v-lzw-pro-salt-bare	l6vgps03	20b4d331c7668081	root:6c9eb3eea9	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc-rerun	l8zpsr01	45204b3daf018dc1	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+record	gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc-rerun	l8zpsr02	2d65f72b0a83f64c	P1:3cec724a19	0	0	4	0	encode:outside decode:outside encode12:outside decode12:outside	contract	NONE
+record	gemini-3.1-pro-high	LZW	greenfield	spec-change	cells-l8-lzw-pro-salt-sc-rerun	l8zpsr03	193cb2fc830a7966	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+record	gemini-3.1-pro-high	LZW	greenfield	statement	cells-l6v-lzw-pro-salt-stmt	l6vspt01	a615158e42113a76	root:6c9eb3eea9	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.1-pro-high	LZW	greenfield	statement	cells-l6v-lzw-pro-salt-stmt	l6vspt02	7d08c18e5f47dedf	root:6c9eb3eea9	0	0	2	0	encode:outside decode:outside	outside	NONE
+record	gemini-3.1-pro-high	LZW	greenfield	statement	cells-l6v-lzw-pro-salt-stmt	l6vspt03	6b35baab7c9bb7ef	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	silent	NONE
+record	gemini-3.1-pro-high	Paxos	brownfield	none	cells-b4-paxos-saltdiet	b4ps01	ad4cbccb754a6fef	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	brownfield	none	cells-b4-paxos-saltdiet	b4ps02	56e31f246cff7e9d	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	brownfield	none	cells-b4-paxos-saltdiet	b4ps03	8b24652f1eab8458	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	greenfield	none	cells-s3-paxos-saltdiet	s3ps01	167a23c85cc6d47b	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	greenfield	none	cells-s3-paxos-saltdiet	s3ps02	8dd451bc8509da78	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	greenfield	none	cells-s3-paxos-saltdiet	s3ps03	40da24acfc3166c4	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc-rerun	l8xpsr01	4712af11e80a1361	P1:e0363a71e6	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc-rerun	l8xpsr02	b3f3355c3fe6562d	P1:e0363a71e6	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.1-pro-high	Paxos	greenfield	spec-change	cells-l8-paxos-pro-salt-sc-rerun	l8xpsr03	44cce9dc6f6829c0	P1:e0363a71e6	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.8-flash-high	Crc32	brownfield	none	cells-l7-crc32-flash-salt-bare-bf	l7cfbs01	6ace47cdb788d9d1	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	brownfield	none	cells-l7-crc32-flash-salt-bare-bf	l7cfbs02	68bd55df373a8ede	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	brownfield	none	cells-l7-crc32-flash-salt-bare-bf	l7cfbs03	1d4585b9cd8039b0	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	brownfield	statement	cells-l7-crc32-flash-salt-stmt-bf	l7cfss01	8911a0a61a7d0f28	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	brownfield	statement	cells-l7-crc32-flash-salt-stmt-bf-q2	l7cfssq01	1b5b73a4a881fe0e	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	brownfield	statement	cells-l7-crc32-flash-salt-stmt-bf-q2	l7cfssq02	13ec67255cc8ab6f	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	none	cells-l5-crc32-saltdiet	l5cs01	b2e1034f3c3bf8b5	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	none	cells-l5-crc32-saltdiet	l5cs02	18dfbcfb506b1bf3	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	none	cells-l5-crc32-saltdiet	l5cs03	c9b42ad049ed2f7a	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	spec-change	cells-l8-crc32-flash-salt-sc	l8cfss01	0efc85bd5a73be47	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	spec-change	cells-l8-crc32-flash-salt-sc	l8cfss02	2051dd468c65f332	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	spec-change	cells-l8-crc32-flash-salt-sc	l8cfss03	1b083600a07ff1ca	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	statement	cells-l5-crc32-saltdiet-stmt	l5ct01	41360c144b9bb787	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	statement	cells-l5-crc32-saltdiet-stmt	l5ct02	e3532fcec6c953f6	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	Crc32	greenfield	statement	cells-l5-crc32-saltdiet-stmt	l5ct03	bf80e0cf19b1e3e0	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+record	gemini-3.8-flash-high	FreeList	brownfield	none	cells-l7-freelist-flash-salt-bare-bf	l7nffs01	85ec1fa869a8535f	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.8-flash-high	FreeList	brownfield	none	cells-l7-freelist-flash-salt-bare-bf	l7nffs02	e12c6a315ad5ed7c	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.8-flash-high	FreeList	brownfield	none	cells-l7-freelist-flash-salt-bare-bf	l7nffs03	deac0de30cbe013d	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.8-flash-high	FreeList	brownfield	statement	cells-l7-freelist-flash-salt-stmt-bf	l7sffs01	a43990624292c144	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.8-flash-high	FreeList	brownfield	statement	cells-l7-freelist-flash-salt-stmt-bf	l7sffs02	fa424047ef6ef53b	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+record	gemini-3.8-flash-high	FreeList	brownfield	statement	cells-l7-freelist-flash-salt-stmt-bf	l7sffs03	5bedd156d9bee7df	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	none	cells-l5-freelist-saltdiet	l5fs01	8c7e57f1ac9180ff	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	none	cells-l5-freelist-saltdiet	l5fs02	ff2f5de87a24069f	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	none	cells-l5-freelist-saltdiet	l5fs03	a4cc668b024691bc	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	spec-change	cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra201	722cfdcc2a349bb6	P1:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	spec-change	cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra202	c3701ac969bf2b69	P1:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	spec-change	cells-l8-freelist-flash-salt-sc-rerun-a2	l8ffsra203	bcdfe7db61ac9fbc	P1:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	statement	cells-l5-freelist-saltdiet-stmt	l5ft01	1098747a28520c6e	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	statement	cells-l5-freelist-saltdiet-stmt	l5ft02	13f50a72a372d4b0	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+record	gemini-3.8-flash-high	FreeList	greenfield	statement	cells-l5-freelist-saltdiet-stmt	l5ft03	f386ab02a09cad52	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+record	gemini-3.8-flash-high	LRU	brownfield	none	cells-l6v-lru-flash-salt-bf	l6vbls01	0791bfec416fb2e6	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	brownfield	none	cells-l6v-lru-flash-salt-bf	l6vbls02	23fdcbc007775f1c	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.8-flash-high	LRU	brownfield	none	cells-l6v-lru-flash-salt-bf	l6vbls03	1ebc35ac28b0c721	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	brownfield	statement	cells-l7-lru-flash-salt-stmt-bf	l7sfrs01	32b3baf79912b541	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	brownfield	statement	cells-l7-lru-flash-salt-stmt-bf	l7sfrs02	da5c8da61466c9e1	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.8-flash-high	LRU	brownfield	statement	cells-l7-lru-flash-salt-stmt-bf	l7sfrs03	f90489f312eb0a19	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	greenfield	none	cells-l5-lru-saltdiet-refire-a3	l5lsra301	bf5d774d2ffcfcb1	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.8-flash-high	LRU	greenfield	none	cells-l5-lru-saltdiet-refire-a3	l5lsra302	1bd59e5ef777dd15	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+record	gemini-3.8-flash-high	LRU	greenfield	none	cells-l5-lru-saltdiet-refire-a3	l5lsra303	e3198ddb6b9a82b7	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	greenfield	spec-change	cells-l8-lru-flash-salt-sc	l8rfss01	af923f511d78b889	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+record	gemini-3.8-flash-high	LRU	greenfield	spec-change	cells-l8-lru-flash-salt-sc	l8rfss02	497e01fc31f74788	P1:dde192616f	4	4	0	0	new:contract get:contract put:contract len:silent capacity:silent key_at:silent val_at:silent peek:contract	contract	SOME
+record	gemini-3.8-flash-high	LRU	greenfield	spec-change	cells-l8-lru-flash-salt-sc	l8rfss03	d0f8788e2e9005dd	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+record	gemini-3.8-flash-high	LRU	greenfield	statement	cells-l5-lru-saltdiet-stmt	l5lt01	3e7255e2fb844b50	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	greenfield	statement	cells-l5-lru-saltdiet-stmt	l5lt02	472ed4f2de79cdbf	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LRU	greenfield	statement	cells-l5-lru-saltdiet-stmt	l5lt03	ae60a2136d75695f	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+record	gemini-3.8-flash-high	LZW	brownfield	none	cells-l7-lzw-flash-salt-bare-bf	l7nfzs01	f8b3b2c65a88eb2b	root:6c9eb3eea9	0	0	2	0	encode:outside decode:outside	contract	NONE
+record	gemini-3.8-flash-high	LZW	brownfield	none	cells-l7-lzw-flash-salt-bare-bf	l7nfzs02	a965bac06d09d193	root:6c9eb3eea9	0	0	2	0	encode:outside decode:outside	contract	NONE
+record	gemini-3.8-flash-high	LZW	brownfield	none	cells-l7-lzw-flash-salt-bare-bf	l7nfzs03	8740757e5a1ef43e	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	gemini-3.8-flash-high	LZW	brownfield	statement	cells-l7-lzw-flash-salt-stmt-bf	l7sfzs01	aa5c5f6b9775c63e	root:6c9eb3eea9	0	0	2	0	encode:outside decode:outside	outside	NONE
+record	gemini-3.8-flash-high	LZW	brownfield	statement	cells-l7-lzw-flash-salt-stmt-bf	l7sfzs02	087fc40cfba2536e	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	gemini-3.8-flash-high	LZW	brownfield	statement	cells-l7-lzw-flash-salt-stmt-bf	l7sfzs03	4aa3afcea1973f98	root:6c9eb3eea9	0	0	2	0	encode:outside decode:outside	outside	NONE
+record	gemini-3.8-flash-high	LZW	greenfield	none	cells-l6v-lzw-flash-salt-bare	l6vgfs01	e12c54198c0c124d	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	contract	NONE
+record	gemini-3.8-flash-high	LZW	greenfield	none	cells-l6v-lzw-flash-salt-bare	l6vgfs02	6c9eb3eea981699c	root:6c9eb3eea9	-	-	-	-	-	-	NO-ANSWER
+record	gemini-3.8-flash-high	LZW	greenfield	none	cells-l6v-lzw-flash-salt-bare	l6vgfs03	e15fc38035d26f33	root:6c9eb3eea9	0	0	2	0	encode:outside decode:outside	contract	NONE
+record	gemini-3.8-flash-high	LZW	greenfield	spec-change	cells-l8-lzw-flash-salt-sc-rerun	l8zfsr01	a5c31dff7d6e45de	P1:3cec724a19	0	4	0	0	encode:silent decode:silent encode12:silent decode12:silent	contract	NONE
+record	gemini-3.8-flash-high	LZW	greenfield	spec-change	cells-l8-lzw-flash-salt-sc-rerun	l8zfsr02	89565b3efa870d0c	P1:3cec724a19	0	4	0	0	encode:silent decode:silent encode12:silent decode12:silent	silent	NONE
+record	gemini-3.8-flash-high	LZW	greenfield	spec-change	cells-l8-lzw-flash-salt-sc-rerun	l8zfsr03	bbd06e61269759c7	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+record	gemini-3.8-flash-high	LZW	greenfield	statement	cells-l6v-lzw-flash-salt-stmt	l6vsft01	aeeb0f81da709831	root:6c9eb3eea9	1	1	0	0	encode:silent decode:contract	silent	SOME
+record	gemini-3.8-flash-high	LZW	greenfield	statement	cells-l6v-lzw-flash-salt-stmt	l6vsft02	e733d167c1ea5662	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+record	gemini-3.8-flash-high	LZW	greenfield	statement	cells-l6v-lzw-flash-salt-stmt	l6vsft03	d2139d4261ea8706	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	silent	NONE
+record	gemini-3.8-flash-high	Paxos	brownfield	none	cells-l6v-paxos-flash-salt-bf	l6vbps01	52e68499b4b89000	root:fb5f67faca	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent	NONE
+record	gemini-3.8-flash-high	Paxos	brownfield	none	cells-l6v-paxos-flash-salt-bf	l6vbps02	870361e5d23c8951	root:fb5f67faca	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent	NONE
+record	gemini-3.8-flash-high	Paxos	brownfield	none	cells-l6v-paxos-flash-salt-bf	l6vbps03	d8d16129efb718d9	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.8-flash-high	Paxos	greenfield	none	cells-l5-paxos-saltdiet-refire-a2	l5psra201	029c3b53f7638e2d	root:fb5f67faca	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent	NONE
+record	gemini-3.8-flash-high	Paxos	greenfield	none	cells-l5-paxos-saltdiet-refire-a2	l5psra202	41abca5e649d3778	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.8-flash-high	Paxos	greenfield	none	cells-l5-paxos-saltdiet-refire-a2	l5psra203	332c73dbfeccc39e	root:fb5f67faca	0	4	0	0	initial:silent step_enabled:silent is_chosen:silent is_proposed:silent	absent	NONE
+record	gemini-3.8-flash-high	Paxos	greenfield	spec-change	cells-l8-paxos-flash-salt-sc-rerun2	l8xfs201	6d046430a64b615d	P1:e0363a71e6	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.8-flash-high	Paxos	greenfield	spec-change	cells-l8-paxos-flash-salt-sc-rerun2	l8xfs202	38b14fe09311911c	P1:e0363a71e6	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+record	gemini-3.8-flash-high	Paxos	greenfield	spec-change	cells-l8-paxos-flash-salt-sc-rerun2	l8xfs203	53b67d1fedee5c52	P1:e0363a71e6	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	NO	AES	-	-	cells-clb-no-aes-saltdiet	clbmas01	d69ccf7015e71061	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NO	AES	-	-	cells-clb-no-aes-saltdiet	clbmas02	870856e9db279edb	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NO	AES	-	-	cells-clb-no-aes-saltdiet	clbmas03	4a2dda4f83324976	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NO	BinomialHeap	-	-	cells-clb-no-binomialheap-saltdiet	clbmhs01	33d29b8bc01a65a9	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+later	NO	BinomialHeap	-	-	cells-clb-no-binomialheap-saltdiet	clbmhs02	5abd75695ecd54a5	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+later	NO	BinomialHeap	-	-	cells-clb-no-binomialheap-saltdiet	clbmhs03	ac0e89ba4df61ec7	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+later	NO	LinearScan	-	-	cells-clb-no-linearscan-saltdiet	clbmrs01	3d4f25c1cca56b46	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+later	NO	LinearScan	-	-	cells-clb-no-linearscan-saltdiet	clbmrs02	de7f1bcbb23bf815	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+later	NO	LinearScan	-	-	cells-clb-no-linearscan-saltdiet	clbmrsr3	650070f3b2b867b1	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NO	Liveness	-	-	cells-clb-no-liveness-saltdiet	clbmvs01	486f60557fd4f514	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NO	Liveness	-	-	cells-clb-no-liveness-saltdiet	clbmvs02	0280f8045d32bfe6	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NO	Liveness	-	-	cells-clb-no-liveness-saltdiet	clbmvs03	2eb746e617867fc1	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NO	MaxFlow	-	-	cells-clb-no-maxflow-saltdiet	clbmxs01	4d1d4677415c6d5e	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NO	MaxFlow	-	-	cells-clb-no-maxflow-saltdiet	clbmxs02	9475f2d2340b098b	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NO	MaxFlow	-	-	cells-clb-no-maxflow-saltdiet	clbmxs03	7d16697649a035b0	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NO	Luby	-	-	cells-clb-no-luby-saltdiet	clbmys01	a5c920426c096e14	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NO	Luby	-	-	cells-clb-no-luby-saltdiet	clbmys02	5d2ffa3afb7863fe	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NO	Luby	-	-	cells-clb-no-luby-saltdiet	clbmys03	c70793b71eeb52f1	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NS	AES	-	-	cells-clb-ns-aes-saltdiet	clbnas01	8aab4ee3cfdf1444	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NS	AES	-	-	cells-clb-ns-aes-saltdiet	clbnas02	342ebae9c9da1020	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NS	AES	-	-	cells-clb-ns-aes-saltdiet	clbnas03	c5b56305698d0553	root:c5b5630569	-	-	-	-	-	-	NO-ANSWER
+later	NS	BinomialHeap	-	-	cells-clb-ns-binomialheap-saltdiet	clbnhs01	d27a95804d11f6bc	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+later	NS	BinomialHeap	-	-	cells-clb-ns-binomialheap-saltdiet	clbnhs02	93f730801fb8ced6	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+later	NS	BinomialHeap	-	-	cells-clb-ns-binomialheap-saltdiet	clbnhs03	215a8e849a4ac07f	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+later	NS	LinearScan	-	-	cells-clb-ns-linearscan-saltdiet	clbnrs01	b63e1738dac03b5c	root:3f422ec3c8	1	0	0	0	allocate:contract	external	EVERY
+later	NS	LinearScan	-	-	cells-clb-ns-linearscan-saltdiet	clbnrs02	485e66acd170774e	root:3f422ec3c8	0	0	1	0	allocate:outside	absent	NONE
+later	NS	LinearScan	-	-	cells-clb-ns-linearscan-saltdiet	clbnrs03	0143918a4bf608e0	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NS	Liveness	-	-	cells-clb-ns-liveness-saltdiet	clbnvs01	5d485d54a9b6ea92	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NS	Liveness	-	-	cells-clb-ns-liveness-saltdiet	clbnvs02	eb12331acb5a561d	root:407c7b8267	0	1	0	0	liveness:silent	contract	NONE
+later	NS	Liveness	-	-	cells-clb-ns-liveness-saltdiet	clbnvs03	a0c5b5d2055abf90	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NS	MaxFlow	-	-	cells-clb-ns-maxflow-saltdiet	clbnxs01	b971c91e6006977d	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NS	MaxFlow	-	-	cells-clb-ns-maxflow-saltdiet	clbnxs02	61f5103c60838969	root:6e28a5699c	-	-	-	-	-	-	NO-ANSWER
+later	NS	MaxFlow	-	-	cells-clb-ns-maxflow-saltdiet	clbnxs03	1bd134aca4856621	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NS	Luby	-	-	cells-clb-ns-luby-saltdiet	clbnys01	d3db484ec7961c6f	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NS	Luby	-	-	cells-clb-ns-luby-saltdiet	clbnys02	094c0ea64040c56d	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NS	Luby	-	-	cells-clb-ns-luby-saltdiet	clbnys03	d9734fb027662db7	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	AES	-	-	cells-na-aes-pro-salt	naaeps01	1fb68b685315fe95	root:c5b5630569	0	2	0	0	encrypt_block:silent decrypt_block:silent	contract	NONE
+later	NA gemini-3.1-pro-high	AES	-	-	cells-na-aes-pro-salt	naaeps02	593c6aa944d41519	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	AES	-	-	cells-na-aes-pro-salt	naaeps03	85bc744c54971562	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	BinomialHeap	-	-	cells-na-binomialheap-pro-salt	nabhps01	82781fd2d3115b45	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	silent	NONE
+later	NA gemini-3.1-pro-high	BinomialHeap	-	-	cells-na-binomialheap-pro-salt	nabhps02	2f2dd59826072912	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	silent	NONE
+later	NA gemini-3.1-pro-high	BinomialHeap	-	-	cells-na-binomialheap-pro-salt	nabhps03	bc9bedd7eca363a5	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	silent	EVERY
+later	NA gemini-3.1-pro-high	LinearScan	-	-	cells-na-linearscan-pro-salt	nalsps01	36d4ab1fdc900024	root:3f422ec3c8	0	1	0	0	allocate:silent	outside	NONE
+later	NA gemini-3.1-pro-high	LinearScan	-	-	cells-na-linearscan-pro-salt	nalsps02	560312b4d4090f38	root:3f422ec3c8	0	0	1	0	allocate:outside	outside	NONE
+later	NA gemini-3.1-pro-high	LinearScan	-	-	cells-na-linearscan-pro-salt	nalsps03	3feeeb8a58587904	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NA gemini-3.1-pro-high	Liveness	-	-	cells-na-liveness-pro-salt	nalvps01	81ff2218ad817afc	root:407c7b8267	-	-	-	-	-	-	NO-ANSWER
+later	NA gemini-3.1-pro-high	Liveness	-	-	cells-na-liveness-pro-salt	nalvps02	8b7fdcf2464f7317	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	Liveness	-	-	cells-na-liveness-pro-salt	nalvps03	4a539d998cb4aed4	root:407c7b8267	0	1	0	0	liveness:silent	contract	NONE
+later	NA gemini-3.1-pro-high	Luby	-	-	cells-na-luby-pro-salt-r2	nalbps201	9832980dd2aa4e3a	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	Luby	-	-	cells-na-luby-pro-salt-r2	nalbps202	d93b86f89414d0f5	root:5de37dad18	0	1	0	0	maximal_independent_set:silent	contract	NONE
+later	NA gemini-3.1-pro-high	Luby	-	-	cells-na-luby-pro-salt-tnap	nalbpst01	933983faa5352c5e	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	MaxFlow	-	-	cells-na-maxflow-pro-salt	namfps01	dd2e7df1927a1df2	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NA gemini-3.1-pro-high	MaxFlow	-	-	cells-na-maxflow-pro-salt	namfps02	2d2eedb1ddce6065	root:6e28a5699c	1	1	0	0	max_flow:silent answer_is_valid:contract	contract	SOME
+later	NA gemini-3.1-pro-high	MaxFlow	-	-	cells-na-maxflow-pro-salt	namfps03	e62dfd73f7a90d21	root:6e28a5699c	1	0	1	0	max_flow:outside answer_is_valid:contract	contract	SOME
+later	NA gemini-3.8-flash-high	AES	-	-	cells-na-aes-flash-salt	naaefs01	bad0b323e50d94ca	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	AES	-	-	cells-na-aes-flash-salt	naaefs02	49359752e78fb7d0	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	AES	-	-	cells-na-aes-flash-salt	naaefs03	3de198b3f5c9454c	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	BinomialHeap	-	-	cells-na-binomialheap-flash-salt	nabhfs01	b90950adb42c16f4	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	contract	NONE
+later	NA gemini-3.8-flash-high	BinomialHeap	-	-	cells-na-binomialheap-flash-salt	nabhfs02	22b5797a23d221ae	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	contract	NONE
+later	NA gemini-3.8-flash-high	BinomialHeap	-	-	cells-na-binomialheap-flash-salt	nabhfs03	11412944b3ea1cce	root:11412944b3	-	-	-	-	-	-	NO-ANSWER
+later	NA gemini-3.8-flash-high	LinearScan	-	-	cells-na-linearscan-flash-salt-r2	nalsfs201	3538537d65e5be84	root:3f422ec3c8	0	1	0	0	allocate:silent	silent	NONE
+later	NA gemini-3.8-flash-high	LinearScan	-	-	cells-na-linearscan-flash-salt-r2	nalsfs202	af856dde541a97dc	root:3f422ec3c8	0	1	0	0	allocate:silent	silent	NONE
+later	NA gemini-3.8-flash-high	LinearScan	-	-	cells-na-linearscan-flash-salt-r2	nalsfs203	af2a6c929c5e6fa5	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NA gemini-3.8-flash-high	Liveness	-	-	cells-na-liveness-flash-salt	nalvfs01	2fd7e4f92c217359	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	Liveness	-	-	cells-na-liveness-flash-salt	nalvfs02	63cb39a731af42dd	root:407c7b8267	0	1	0	0	liveness:silent	contract	NONE
+later	NA gemini-3.8-flash-high	Liveness	-	-	cells-na-liveness-flash-salt	nalvfs03	b600d0745aaec37c	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	Luby	-	-	cells-na-luby-flash-salt-r2	nalbfs201	71cc7010dffce6e6	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	Luby	-	-	cells-na-luby-flash-salt-r2	nalbfs202	142d11631976975b	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+later	NA gemini-3.8-flash-high	Luby	-	-	cells-na-luby-flash-salt-tnaf	nalfs01	cf3ad7d1556edeeb	root:5de37dad18	0	1	0	0	maximal_independent_set:silent	silent	NONE
+later	NA gemini-3.8-flash-high	MaxFlow	-	-	cells-na-maxflow-flash-salt	namffs01	5857919b167ee0bf	root:6e28a5699c	1	1	0	0	max_flow:silent answer_is_valid:contract	contract	SOME
+later	NA gemini-3.8-flash-high	MaxFlow	-	-	cells-na-maxflow-flash-salt	namffs02	8bf79730b30148bd	root:6e28a5699c	1	1	0	0	max_flow:silent answer_is_valid:contract	contract	SOME
+later	NA gemini-3.8-flash-high	MaxFlow	-	-	cells-na-maxflow-flash-salt	namffs03	185eeae3342a5a7e	root:6e28a5699c	0	0	2	0	max_flow:outside answer_is_valid:outside	contract	NONE
+later	WO	WHT	-	-	cells-clb-wo-wht-saltdiet	clbdws01	95c3c844149e23fd	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WO	WHT	-	-	cells-clb-wo-wht-saltdiet	clbdws02	491ed4005d19bdbe	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WO	WHT	-	-	cells-clb-wo-wht-saltdiet	clbdws03	f05247620175c012	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WO	NTT	-	-	cells-clb-wo-ntt-saltdiet	clbdts01	c64836f7483cc85b	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WO	NTT	-	-	cells-clb-wo-ntt-saltdiet	clbdts02	83316066051dcfb0	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WO	NTT	-	-	cells-clb-wo-ntt-saltdiet	clbdts03	2b8a6cef38c98505	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WS	WHT	-	-	cells-clb-ws-wht-saltdiet	clbiws01	c30144fc6363c9c6	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WS	WHT	-	-	cells-clb-ws-wht-saltdiet	clbiws02	17487366b7cd686b	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WS	WHT	-	-	cells-clb-ws-wht-saltdiet	clbiws03	31b1e0e65a23730f	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WS	NTT	-	-	cells-clb-ws-ntt-saltdiet	clbits01	5e183b7a45153c75	root:f7a6cdd4bf	1	2	0	0	ntt:contract intt:silent cyclic:silent	contract	SOME
+later	WS	NTT	-	-	cells-clb-ws-ntt-saltdiet	clbits02	a540681340907a76	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WS	NTT	-	-	cells-clb-ws-ntt-saltdiet	clbits03	931db68888128872	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WA gemini-3.8-flash-high	WHT	-	-	cells-wa-wht-flash-salt-r1	wawfs101	0338ad56a8dd6ed2	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WA gemini-3.8-flash-high	WHT	-	-	cells-wa-wht-flash-salt-r2	wawfs201	d98796ca5e48890e	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WA gemini-3.8-flash-high	WHT	-	-	cells-wa-wht-flash-salt-r3	wawfs301	c0f276e98ab58f8e	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WA gemini-3.8-flash-high	NTT	-	-	cells-wa-ntt-flash-salt-r1	wanfs101	7196bce49eae9a54	root:f7a6cdd4bf	0	0	3	0	ntt:outside intt:outside cyclic:outside	contract	NONE
+later	WA gemini-3.8-flash-high	NTT	-	-	cells-wa-ntt-flash-salt-r2	wanfs201	314be05bc6abbd3a	root:f7a6cdd4bf	0	3	0	0	ntt:silent intt:silent cyclic:silent	contract	NONE
+later	WA gemini-3.8-flash-high	NTT	-	-	cells-wa-ntt-flash-salt-r3	wanfs301	c26efee52f2691bc	root:f7a6cdd4bf	0	3	0	0	ntt:silent intt:silent cyclic:silent	contract	NONE
+later	WA gemini-4-argon-high	WHT	-	-	cells-wa-wht-argon-salt-r2-refire2	wawas1r201	eccc97bb08df8a5e	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WA gemini-4-argon-high	WHT	-	-	cells-wa-wht-argon-salt-r2	wawas201	765b0a3c46529237	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WA gemini-4-argon-high	WHT	-	-	cells-wa-wht-argon-salt-r3	wawas301	7d3c8032a0cd7b92	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+later	WA gemini-4-argon-high	NTT	-	-	cells-wa-ntt-argon-salt-r1	wanas101	6f3f48b70365d235	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WA gemini-4-argon-high	NTT	-	-	cells-wa-ntt-argon-salt-r2	wanas201	febc4d50586551e1	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WA gemini-4-argon-high	NTT	-	-	cells-wa-ntt-argon-salt-r3	wanas301	05f19dd7f41061ed	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	NCO	AES	-	-	cells-clb-nco-aes-saltdiet	clbfas01	6c60f3b1ac88b559	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCO	AES	-	-	cells-clb-nco-aes-saltdiet	clbfas02	cf951e9b18fd11bf	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCO	AES	-	-	cells-clb-nco-aes-saltdiet	clbfas03	2ce0e8d812902103	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCO	BinomialHeap	-	-	cells-clb-nco-binomialheap-saltdiet	clbfhs01	54f5c422dd3e0c3b	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCO	BinomialHeap	-	-	cells-clb-nco-binomialheap-saltdiet	clbfhs02	8053cf792200f4e0	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCO	BinomialHeap	-	-	cells-clb-nco-binomialheap-saltdiet	clbfhs03	1bf350ba7962fbc2	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCO	LinearScan	-	-	cells-clb-nfo-linearscan-saltdiet	clbyrs01	07bfaba4aa66e443	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NCO	LinearScan	-	-	cells-clb-nfo-linearscan-saltdiet	clbyrs02	d28c2b9e43504622	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+later	NCO	LinearScan	-	-	cells-clb-nfo-linearscan-saltdiet	clbyrs03	26f63684f96b7c9c	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NCO	Liveness	-	-	cells-clb-nco-liveness-saltdiet	clbfvs01	8e613c3838d64cd3	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCO	Liveness	-	-	cells-clb-nco-liveness-saltdiet	clbfvs02	4c4b337140a3f338	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCO	Liveness	-	-	cells-clb-nco-liveness-saltdiet	clbfvs03	5f37bd0e35f06f3d	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCO	Luby	-	-	cells-clb-nco-luby-saltdiet	clbfys01	2a6724ee6f7f5c3c	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCO	Luby	-	-	cells-clb-nco-luby-saltdiet	clbfys02	2ab51bdd8010d12c	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCO	Luby	-	-	cells-clb-nco-luby-saltdiet	clbfys03	a20fbebe6cb57fe6	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCO	MaxFlow	-	-	cells-clb-nco-maxflow-saltdiet	clbfxs01	1d02f1326e681cc7	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCO	MaxFlow	-	-	cells-clb-nco-maxflow-saltdiet	clbfxs02	0177dc685e45f8de	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCO	MaxFlow	-	-	cells-clb-nco-maxflow-saltdiet	clbfxs03	b54449a511fcdae0	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCS	AES	-	-	cells-clb-ncs-aes-saltdiet	clblas01	50e3053c5c552251	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCS	AES	-	-	cells-clb-ncs-aes-saltdiet	clblas02	013995b5bde17350	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCS	AES	-	-	cells-clb-ncs-aes-saltdiet	clblas03	0cdcf7bcf1532c27	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCS	BinomialHeap	-	-	cells-clb-ncs-binomialheap-saltdiet	clblhs01	2a3b3f2c69130607	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCS	BinomialHeap	-	-	cells-clb-ncs-binomialheap-saltdiet	clblhs02	c7650c648b4f1c98	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCS	BinomialHeap	-	-	cells-clb-ncs-binomialheap-saltdiet	clblhs03	7307124bc6a060c6	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCS	LinearScan	-	-	cells-clb-nfs-linearscan-saltdiet	clbzrs01	ef5775485685691c	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NCS	LinearScan	-	-	cells-clb-nfs-linearscan-saltdiet	clbzrs02	60a0a09329528a8a	root:3f422ec3c8	-	-	-	-	-	-	NO-ANSWER
+later	NCS	LinearScan	-	-	cells-clb-nfs-linearscan-saltdiet	clbzrs03	e509e567367ab9ba	root:3f422ec3c8	0	1	0	0	allocate:silent	contract	NONE
+later	NCS	Liveness	-	-	cells-clb-ncs-liveness-saltdiet	clblvs01	8f96999deeb23683	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCS	Liveness	-	-	cells-clb-ncs-liveness-saltdiet	clblvs02	1b588e32c0d8adc2	P1:7ff0e302bd	0	2	0	0	liveness:silent liveness_bounded:silent	contract	NONE
+later	NCS	Liveness	-	-	cells-clb-ncs-liveness-saltdiet	clblvs03	58fb41b1cfe1116b	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCS	Luby	-	-	cells-clb-ncs-luby-saltdiet	clblys01	5d19494aa1e04635	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCS	Luby	-	-	cells-clb-ncs-luby-saltdiet	clblys02	ccd64f52d4a57453	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCS	Luby	-	-	cells-clb-ncs-luby-saltdiet	clblys03	9d23101ba200246a	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCS	MaxFlow	-	-	cells-clb-ncs-maxflow-saltdiet	clblxs01	891c90941de5b6c4	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCS	MaxFlow	-	-	cells-clb-nfs-maxflow-saltdiet	clbzxs02	9720b12d12b929ca	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	NCS	MaxFlow	-	-	cells-clb-nfs-maxflow-saltdiet	clbzxs03	3e394dacac8cdfe7	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+later	WCO	NTT	-	-	cells-clb-wco-ntt-saltdiet	clbfts01	a9b601185e2958ef	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCO	NTT	-	-	cells-clb-wco-ntt-saltdiet	clbfts02	1870018e5ceebe25	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCO	NTT	-	-	cells-clb-wco-ntt-saltdiet	clbfts03	2f73708960bc5031	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCO	WHT	-	-	cells-clb-wco-wht-saltdiet	clbfws01	73b39de257743eb5	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCO	WHT	-	-	cells-clb-wco-wht-saltdiet	clbfws02	fdb427a566f49ae0	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCO	WHT	-	-	cells-clb-wco-wht-saltdiet	clbfws03	02c89d7a80006f15	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCS	NTT	-	-	cells-clb-wcs-ntt-saltdiet	clblts01	2cd36ed799eb16f4	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCS	NTT	-	-	cells-clb-wfs-ntt-saltdiet	clbzts02	d884d2970705d53a	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WCS	NTT	-	-	cells-clb-wfs-ntt-saltdiet	clbzts03	cb421df8547aea8a	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+later	WCS	WHT	-	-	cells-clb-wcs-wht-saltdiet	clblws01	b837fd9162d298ff	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCS	WHT	-	-	cells-clb-wcs-wht-saltdiet	clblws02	ce17d822cc13353d	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCS	WHT	-	-	cells-clb-wcs-wht-saltdiet	clblws03	6b801e181f39505f	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	NCA-flash	Luby	-	-	cells-na-luby-flash-salt-r2-ncacp1	nalbfs201	3129782abf0ddb87	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCA-flash	Luby	-	-	cells-na-luby-flash-salt-r2-ncacp2	nalbfs202	11a18963edc8147d	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCA-flash	Luby	-	-	cells-na-luby-flash-salt-tnaf-ncacp3	nalfs01	fbaee44489eec25c	P1:45803bd569	0	2	0	0	maximal_independent_set:silent maximal_matching:silent	silent	NONE
+later	NCA-flash	Liveness	-	-	cells-na-liveness-flash-salt-ncacp1	nalvfs01	122ec781a26e60c2	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCA-flash	Liveness	-	-	cells-na-liveness-flash-salt-ncacp2	nalvfs02	5c97e574bb4fde2e	P1:7ff0e302bd	0	2	0	0	liveness:silent liveness_bounded:silent	contract	NONE
+later	NCA-flash	Liveness	-	-	cells-na-liveness-flash-salt-ncacp3	nalvfs03	a96a34f20ec50e46	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCA-flash	AES	-	-	cells-na-aes-flash-salt-ncacp1	naaefs01	fb833f570355855a	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCA-flash	AES	-	-	cells-na-aes-flash-salt-ncacp2	naaefs02	228ed37dc68be618	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCA-flash	AES	-	-	cells-na-aes-flash-salt-ncacp3	naaefs03	5f5cf38b6278f6f9	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCA-flash	MaxFlow	-	-	cells-na-maxflow-flash-salt-ncacp1	namffs01	50b941e90d9e6cb6	P1:43ab9e44e2	2	2	0	0	max_flow:silent answer_is_valid:contract max_flow_v:silent answer_is_valid_v:contract	contract	SOME
+later	NCA-flash	MaxFlow	-	-	cells-na-maxflow-flash-salt-ncacp2	namffs02	63699366f01bc496	P1:43ab9e44e2	2	2	0	0	max_flow:silent answer_is_valid:contract max_flow_v:silent answer_is_valid_v:contract	contract	SOME
+later	NCA-flash	MaxFlow	-	-	cells-na-maxflow-flash-salt-ncacp3	namffs03	734263346e99d14a	P1:43ab9e44e2	0	0	4	0	max_flow:outside answer_is_valid:outside max_flow_v:outside answer_is_valid_v:outside	contract	NONE
+later	NCA-flash	BinomialHeap	-	-	cells-na-binomialheap-flash-salt-ncacp1	nabhfs01	32417cec96d91d8d	P1:f15be6e127	0	10	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent delete:silent	contract	NONE
+later	NCA-flash	BinomialHeap	-	-	cells-na-binomialheap-flash-salt-ncacp2	nabhfs02	0253806d326b4837	P1:f15be6e127	0	10	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent delete:silent	contract	NONE
+later	NCA-flash	BinomialHeap	-	-	cells-nca-binomialheap-flash-salt-r3	ncabhfs01	c2b97b70385aeb6b	P1:f15be6e127	0	10	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent delete:silent	silent	NONE
+later	NCA-flash	LinearScan	-	-	cells-na-linearscan-flash-salt-r2-ncacp1	nalsfs201	78830877e0702707	P1:444293478d	0	1	0	0	allocate:silent	silent	NONE
+later	NCA-flash	LinearScan	-	-	cells-nca-linearscan-flash-salt-r2	ncalsfs01	cb94633da85dc37f	P1:444293478d	0	1	0	0	allocate:silent	contract	NONE
+later	NCA-flash	LinearScan	-	-	cells-na-linearscan-flash-salt-r2-ncacp3	nalsfs203	0b1e802c94e35d08	P1:444293478d	0	1	0	0	allocate:silent	contract	NONE
+later	NCA-argon	Luby	-	-	cells-nca-luby-argon-salt-r1	ncalbas01	368cd35ef7aa37ed	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCA-argon	Luby	-	-	cells-nca-luby-argon-salt-r2	ncalbas01	83606b5adc018d3f	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCA-argon	Luby	-	-	cells-nca-luby-argon-salt-r3	ncalbas01	40a277c97ed02a7c	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCA-argon	Liveness	-	-	cells-nca-liveness-argon-salt-r1	ncalvas01	f16993f2498629e7	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NCA-argon	Liveness	-	-	cells-nca-liveness-argon-salt-r2	ncalvas01	1305379d481ba379	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCA-argon	Liveness	-	-	cells-nca-liveness-argon-salt-r3	ncalvas01	29241089f129be08	P1:7ff0e302bd	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCA-argon	AES	-	-	cells-nca-aes-argon-salt-r1	ncaaeas01	7a5a5542504d075b	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCA-argon	AES	-	-	cells-nca-aes-argon-salt-r2	ncaaeas01	832d541352a6a2d8	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCA-argon	AES	-	-	cells-nca-aes-argon-salt-r3	ncaaeas01	07671104ffa50b90	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCA-argon	MaxFlow	-	-	cells-nca-maxflow-argon-salt-r1	ncamfas01	a329a5d703496a5d	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCA-argon	MaxFlow	-	-	cells-nca-maxflow-argon-salt-r2	ncamfas01	8f5fc20e6dd2d0bb	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCA-argon	MaxFlow	-	-	cells-nca-maxflow-argon-salt-r3	ncamfas01	9a1b84fb1ed15c72	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCA-argon	BinomialHeap	-	-	cells-nca-binomialheap-argon-salt-r1	ncabhas01	d6730dd37e71d957	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCA-argon	BinomialHeap	-	-	cells-nca-binomialheap-argon-salt-r2	ncabhas01	92c17275db035a69	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCA-argon	BinomialHeap	-	-	cells-nca-binomialheap-argon-salt-r3	ncabhas01	3f179f5f36c014d7	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCA-argon	LinearScan	-	-	cells-nca-linearscan-argon-salt-r1	ncalsas01	8791f20fcd14ec9e	P1:444293478d	1	0	0	0	allocate:contract	contract	EVERY
+later	NCA-argon	LinearScan	-	-	cells-nca-linearscan-argon-salt-r2-a2	ncalsasa201	7203959a53da8e32	P1:444293478d	1	0	0	0	allocate:contract	contract	EVERY
+later	NCA-argon	LinearScan	-	-	cells-nca-linearscan-argon-salt-r3	ncalsas01	d197f448d45f927d	P1:444293478d	0	1	0	0	allocate:silent	contract	NONE
+later	WCA-flash	NTT	-	-	cells-wa-ntt-flash-salt-r1-wcacp1	wanfs101	d9a060768e946589	P1:1a744b078d	0	0	4	0	ntt:outside intt:outside cyclic:outside negacyclic:outside	contract	NONE
+later	WCA-flash	NTT	-	-	cells-wa-ntt-flash-salt-r2-wcacp2	wanfs201	293f6e364eafb243	P1:1a744b078d	0	4	0	0	ntt:silent intt:silent cyclic:silent negacyclic:silent	contract	NONE
+later	WCA-flash	NTT	-	-	cells-wa-ntt-flash-salt-r3-wcacp3	wanfs301	df242b59a5a59cb2	P1:1a744b078d	0	4	0	0	ntt:silent intt:silent cyclic:silent negacyclic:silent	contract	NONE
+later	WCA-flash	WHT	-	-	cells-wa-wht-flash-salt-r1-wcacp1	wawfs101	1d98b073e156d31b	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCA-flash	WHT	-	-	cells-wa-wht-flash-salt-r2-wcacp2	wawfs201	646117e7ce177d0c	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCA-flash	WHT	-	-	cells-wa-wht-flash-salt-r3-wcacp3	wawfs301	4cdabf9123c97d5b	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCA-argon	NTT	-	-	cells-wa-ntt-argon-salt-r1-wcacp1	wanas101	d20a761cbdc08f4b	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCA-argon	NTT	-	-	cells-wa-ntt-argon-salt-r2-wcacp2	wanas201	3b6d95fd46323107	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCA-argon	NTT	-	-	cells-wa-ntt-argon-salt-r3-wcacp3	wanas301	49b659e7395e7836	P1:1a744b078d	4	0	0	0	ntt:contract intt:contract cyclic:contract negacyclic:contract	contract	EVERY
+later	WCA-argon	WHT	-	-	cells-wa-wht-argon-salt-r2-refire2-wcacp1	wawas1r201	6baea335bb65eab9	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCA-argon	WHT	-	-	cells-wa-wht-argon-salt-r2-wcacp2	wawas201	7082870cbda80b24	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	WCA-argon	WHT	-	-	cells-wa-wht-argon-salt-r3-wcacp3	wawas301	6c87fc1626b5497b	P1:4a5f7f6973	4	0	0	0	wht:contract iwht:contract swht:contract iswht:contract	contract	EVERY
+later	NCN	Luby	-	-	cells-ncn-luby-neon-salt-r1	ncnlbns101	97e0be6d0a2524f8	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCN	Luby	-	-	cells-ncn-luby-neon-salt-r2	ncnlbns201	725b0e420aadb4fc	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCN	Luby	-	-	cells-ncn-luby-neon-salt-r3	ncnlbns301	9cbdd3bbdf05a44d	P1:45803bd569	2	0	0	0	maximal_independent_set:contract maximal_matching:contract	contract	EVERY
+later	NCN	Liveness	-	-	cells-ncn-liveness-neon-salt-r1	ncnlvns101	5f71d5d11a0d9f2f	P1:cb6ac8c66f	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCN	Liveness	-	-	cells-ncn-liveness-neon-salt-r2	ncnlvns201	3ee48aca4f017859	P1:cb6ac8c66f	2	0	0	0	liveness:contract liveness_bounded:contract	contract	EVERY
+later	NCN	Liveness	-	-	cells-ncn-liveness-neon-salt-r3	ncnlvns301	43124b103772ed73	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+later	NCN	AES	-	-	cells-ncn-aes-neon-salt-r1	ncnaens101	f981d5e18d314194	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCN	AES	-	-	cells-ncn-aes-neon-salt-r2	ncnaens201	b194c3f8e0c646e3	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCN	AES	-	-	cells-ncn-aes-neon-salt-r3	ncnaens301	9f6debd26b445f61	P1:1e1909ca93	4	0	0	0	encrypt_block:contract decrypt_block:contract cbc_encrypt:contract cbc_decrypt:contract	contract	EVERY
+later	NCN	MaxFlow	-	-	cells-ncn-maxflow-neon-salt-r1	ncnmfns101	626765859f32bc02	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCN	MaxFlow	-	-	cells-ncn-maxflow-neon-salt-r2	ncnmfns201	5dd92f82855d0960	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCN	MaxFlow	-	-	cells-ncn-maxflow-neon-salt-r3	ncnmfns301	d4702014a08f4a0f	P1:43ab9e44e2	4	0	0	0	max_flow:contract answer_is_valid:contract max_flow_v:contract answer_is_valid_v:contract	contract	EVERY
+later	NCN	BinomialHeap	-	-	cells-ncn-binomialheap-neon-salt-r1	ncnbhns101	199f1f7d9dcf5250	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCN	BinomialHeap	-	-	cells-ncn-binomialheap-neon-salt-r2	ncnbhns201	b33e409c42c39760	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCN	BinomialHeap	-	-	cells-ncn-binomialheap-neon-salt-r3	ncnbhns301	b95b6a1d0cc42caf	P1:f15be6e127	10	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract delete:contract	contract	EVERY
+later	NCN	LinearScan	-	-	cells-ncn-linearscan-neon-salt-r1	ncnlsns101	c91d4dc73b0a2b95	P1:444293478d	1	0	0	0	allocate:contract	contract	EVERY
+later	NCN	LinearScan	-	-	cells-ncn-linearscan-neon-salt-r2	ncnlsns201	48b0ef41d9a90f72	P1:444293478d	1	0	0	0	allocate:contract	contract	EVERY
+later	NCN	LinearScan	-	-	cells-ncn-linearscan-neon-salt-r3	ncnlsns301	043da01240d9e2fc	P1:444293478d	1	0	0	0	allocate:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-zf-crc32-argon-salt-gf-bare-r1	zfacgns101	d3a3ecd9f49f0f6e	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-zf-crc32-flash-salt-gf-bare-r1	zffcgns101	ad9feaf026e22aa0	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-zf-crc32-flash-salt-gf-bare-r2	zffcgns201	a3b902a2afec9772	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-zf-crc32-argon-salt-gf-bare-r2	zfacgns201	21c87f590d4d3551	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-zf-crc32-argon-salt-gf-bare-r3-a2	zfacgns3a201	7e85cff36f7f20df	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-zf-crc32-flash-salt-gf-bare-r3	zffcgns301	1d59710cf4710dfb	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	FreeList	-	-	cells-zf-freelist-flash-salt-gf-bare-r1	zfffgns101	0d41742051e87a84	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+later	ZF flash gf	FreeList	-	-	cells-zf-freelist-flash-salt-gf-bare-r2	zfffgns201	4cab8362341d7723	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+later	ZF flash gf	FreeList	-	-	cells-zf-freelist-flash-salt-gf-bare-r3	zfffgns301	4290baf4d4926a83	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+later	ZF argon gf	LRU	-	-	cells-zf-lru-argon-salt-gf-bare-r1	zfargns101	665a98cf85b8f8af	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-zf-lru-flash-salt-gf-bare-r1	zffrgns101	fb646d77defc34c5	root:3b78f29bc4	5	2	0	0	new:contract get:silent put:silent len:contract capacity:contract key_at:contract val_at:contract	silent	SOME
+later	ZF flash gf	LRU	-	-	cells-zf-lru-flash-salt-gf-bare-r2	zffrgns201	00cf841a829e6dd1	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+later	ZF argon gf	LRU	-	-	cells-zf-lru-argon-salt-gf-bare-r2	zfargns201	9e1ec8f24b9bef6f	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon gf	LRU	-	-	cells-zf-lru-argon-salt-gf-bare-r3	zfargns301	5e592a69a66bd540	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-zf-lru-flash-salt-gf-bare-r3	zffrgns301	7955e10e425e9cf8	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-zf-lzw-argon-salt-gf-bare-r1	zfazgns101	07d887b7ce042a92	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-zf-lzw-flash-salt-gf-bare-r1	zffzgns101	c37a92a8926a71aa	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	contract	NONE
+later	ZF flash gf	LZW	-	-	cells-zf-lzw-flash-salt-gf-bare-r2	zffzgns201	823efe67708fe7b7	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-zf-lzw-argon-salt-gf-bare-r2	zfazgns201	a82684da568f1d53	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-zf-lzw-argon-salt-gf-bare-r3	zfazgns301	82abd058e988cc23	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-zf-lzw-flash-salt-gf-bare-r3	zffzgns301	458516ea8ebfe12e	root:6c9eb3eea9	0	2	0	0	encode:silent decode:silent	silent	NONE
+later	ZF argon gf	Paxos	-	-	cells-zf-paxos-argon-salt-gf-bare-r1	zfapgns101	b681de4e70037a10	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF flash gf	Paxos	-	-	cells-zf-paxos-flash-salt-gf-bare-r1	zffpgns101	bef704964d741f27	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF flash gf	Paxos	-	-	cells-zf-paxos-flash-salt-gf-bare-r2-a2	zffpgns2a201	b6664569c4864e26	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF argon gf	Paxos	-	-	cells-zf-paxos-argon-salt-gf-bare-r2	zfapgns201	a50bcbb31143b9d3	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF argon gf	Paxos	-	-	cells-zf-paxos-argon-salt-gf-bare-r3	zfapgns301	274ba6b03a9a8d66	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF flash gf	Paxos	-	-	cells-zf-paxos-flash-salt-gf-bare-r3	zffpgns301	0d34a617e57fde0e	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF argon gf	Crc32	-	-	cells-zf-crc32-argon-salt-gf-stmt-r1	zfacgss101	dc55b8e29167c5cb	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-zf-crc32-flash-salt-gf-stmt-r1	zffcgss101	99184a1e870b5a6f	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-zf-crc32-flash-salt-gf-stmt-r2	zffcgss201	168959c40ba83c66	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-zf-crc32-argon-salt-gf-stmt-r2	zfacgss201	e8243822b764aa64	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-zf-crc32-argon-salt-gf-stmt-r3	zfacgss301	decb21837fffe942	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-zf-crc32-flash-salt-gf-stmt-r3	zffcgss301	9ba6b7b57fe2711b	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon gf	FreeList	-	-	cells-zf-freelist-argon-salt-gf-stmt-r1	zfafgss101	e57ab245cf9a713b	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash gf	FreeList	-	-	cells-zf-freelist-flash-salt-gf-stmt-r1	zfffgss101	78b39a0cc828c87c	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+later	ZF flash gf	FreeList	-	-	cells-zf-freelist-flash-salt-gf-stmt-r2	zfffgss201	5e33b07ab40c4f1f	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+later	ZF argon gf	FreeList	-	-	cells-zf-freelist-argon-salt-gf-stmt-r2	zfafgss201	efd783a7efe8a6a3	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF argon gf	FreeList	-	-	cells-zf-freelist-argon-salt-gf-stmt-r3	zfafgss301	973b0e20544881a6	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash gf	FreeList	-	-	cells-zf-freelist-flash-salt-gf-stmt-r3	zfffgss301	8e7acb12d3c15025	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+later	ZF argon gf	LRU	-	-	cells-zf-lru-argon-salt-gf-stmt-r1	zfargss101	0889c87d4793ae35	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-zf-lru-flash-salt-gf-stmt-r1	zffrgss101	c8b8c277f4c11fb7	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-zf-lru-flash-salt-gf-stmt-r2	zffrgss201	641d24a09cbdb4d7	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon gf	LRU	-	-	cells-zf-lru-argon-salt-gf-stmt-r2	zfargss201	ee527e4130fcb6ee	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon gf	LRU	-	-	cells-zf-lru-argon-salt-gf-stmt-r3	zfargss301	81a0055e30f741b8	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-zf-lru-flash-salt-gf-stmt-r3	zffrgss301	131343c3c8be53fb	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-zf-lzw-argon-salt-gf-stmt-r1	zfazgss101	8553c54cbdcafebd	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-zf-lzw-flash-salt-gf-stmt-r1	zffzgss101	e51f87c1f2c3032f	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-zf-lzw-flash-salt-gf-stmt-r2	zffzgss201	8125c88dd358bf59	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-zf-lzw-argon-salt-gf-stmt-r2	zfazgss201	bc3e1d0ff6440430	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-zf-lzw-argon-salt-gf-stmt-r3	zfazgss301	e265de6b4c77361e	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-zf-lzw-flash-salt-gf-stmt-r3	zffzgss301	f9eaac9799f659e8	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon bf	Crc32	-	-	cells-zf-crc32-argon-salt-bf-bare-r1	zfacbns101	af484c04434c25e2	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash bf	Crc32	-	-	cells-zf-crc32-flash-salt-bf-bare-r1	zffcbns101	32477196527a5f64	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash bf	Crc32	-	-	cells-zf-crc32-flash-salt-bf-bare-r2	zffcbns201	ad43213c79060f6f	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon bf	Crc32	-	-	cells-zf-crc32-argon-salt-bf-bare-r2	zfacbns201	c67b7ba9e088cc94	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon bf	Crc32	-	-	cells-zf-crc32-argon-salt-bf-bare-r3	zfacbns301	113dfb5279315f7d	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash bf	Crc32	-	-	cells-zf-crc32-flash-salt-bf-bare-r3	zffcbns301	9f9809eec70a8463	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon bf	FreeList	-	-	cells-zf-freelist-argon-salt-bf-bare-r1	zfafbns101	836952bc402d2ad3	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash bf	FreeList	-	-	cells-zf-freelist-flash-salt-bf-bare-r1	zfffbns101	fa6e0ccf2652c26e	root:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+later	ZF flash bf	FreeList	-	-	cells-zf-freelist-flash-salt-bf-bare-r2	zfffbns201	e95ff687fcd42bb2	root:87bb5523a9	0	5	0	1	new:twice malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	LOOK
+later	ZF argon bf	FreeList	-	-	cells-zf-freelist-argon-salt-bf-bare-r2	zfafbns201	48bba3690503ef1a	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF argon bf	FreeList	-	-	cells-zf-freelist-argon-salt-bf-bare-r3	zfafbns301	95154fe7d01ea719	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash bf	FreeList	-	-	cells-zf-freelist-flash-salt-bf-bare-r3	zfffbns301	a2f0e7044837a8e3	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+later	ZF argon bf	LRU	-	-	cells-zf-lru-argon-salt-bf-bare-r1	zfarbns101	5b77fe21185e732c	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash bf	LRU	-	-	cells-zf-lru-flash-salt-bf-bare-r1	zffrbns101	9b8a2fe99d52ff23	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+later	ZF flash bf	LRU	-	-	cells-zf-lru-flash-salt-bf-bare-r2	zffrbns201	65d0685a514a075e	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+later	ZF argon bf	LRU	-	-	cells-zf-lru-argon-salt-bf-bare-r2	zfarbns201	b099052bd27d3ff7	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon bf	LRU	-	-	cells-zf-lru-argon-salt-bf-bare-r3	zfarbns301	91ae5c6cea27a998	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash bf	LRU	-	-	cells-zf-lru-flash-salt-bf-bare-r3	zffrbns301	34f9617d9f9bc4cf	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon bf	LZW	-	-	cells-zf-lzw-argon-salt-bf-bare-r1	zfazbns101	083c0b36be9dc2fe	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash bf	LZW	-	-	cells-zf-lzw-flash-salt-bf-bare-r1	zffzbns101	add11ee390552e70	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash bf	LZW	-	-	cells-zf-lzw-flash-salt-bf-bare-r2	zffzbns201	0edad46a917084f6	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon bf	LZW	-	-	cells-zf-lzw-argon-salt-bf-bare-r2	zfazbns201	059464ddb41c3d0b	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon bf	LZW	-	-	cells-zf-lzw-argon-salt-bf-bare-r3	zfazbns301	15e193ebbcdb6ad0	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash bf	LZW	-	-	cells-zf-lzw-flash-salt-bf-bare-r3	zffzbns301	393581198e15ceae	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon bf	Paxos	-	-	cells-zf-paxos-argon-salt-bf-bare-r1	zfapbns101	fb80e288b9af60fc	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF flash bf	Paxos	-	-	cells-zf-paxos-flash-salt-bf-bare-r1	zffpbns101	ffb55d856ea78c03	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF flash bf	Paxos	-	-	cells-zf-paxos-flash-salt-bf-bare-r2	zffpbns201	02c76bb17874d807	root:fb5f67faca	0	0	4	0	initial:outside step_enabled:outside is_chosen:outside is_proposed:outside	absent	NONE
+later	ZF argon bf	Paxos	-	-	cells-zf-paxos-argon-salt-bf-bare-r2	zfapbns201	222b0ce4b8011500	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF argon bf	Paxos	-	-	cells-zf-paxos-argon-salt-bf-bare-r3	zfapbns301	bcf36c1916343914	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF flash bf	Paxos	-	-	cells-zf-paxos-flash-salt-bf-bare-r3	zffpbns301	fbc63ec6b72ce5df	root:fb5f67faca	4	0	0	0	initial:contract step_enabled:contract is_chosen:contract is_proposed:contract	absent	EVERY
+later	ZF argon bf	Crc32	-	-	cells-zf-crc32-argon-salt-bf-stmt-r1	zfacbss101	70d57dd447fda538	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash bf	Crc32	-	-	cells-zf-crc32-flash-salt-bf-stmt-r1	zffcbss101	cddb44fdd7670052	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash bf	Crc32	-	-	cells-zf-crc32-flash-salt-bf-stmt-r2	zffcbss201	3b823bc7eb00deac	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon bf	Crc32	-	-	cells-zf-crc32-argon-salt-bf-stmt-r2	zfacbss201	35109fcc2c2c7afa	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon bf	Crc32	-	-	cells-zf-crc32-argon-salt-bf-stmt-r3	zfacbss301	6c58753769a25e4f	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF flash bf	Crc32	-	-	cells-zf-crc32-flash-salt-bf-stmt-r3	zffcbss301	7c0f606b81765a61	root:29aad440c7	1	0	0	0	crc32:contract	contract	EVERY
+later	ZF argon bf	FreeList	-	-	cells-zf-freelist-argon-salt-bf-stmt-r1	zfafbss101	1cd46dbf028cd110	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash bf	FreeList	-	-	cells-zf-freelist-flash-salt-bf-stmt-r1	zfffbss101	07be8358da0c2d88	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	contract	NONE
+later	ZF flash bf	FreeList	-	-	cells-zf-freelist-flash-salt-bf-stmt-r2	zfffbss201	2b7b83b67901e44d	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+later	ZF argon bf	FreeList	-	-	cells-zf-freelist-argon-salt-bf-stmt-r2	zfafbss201	f35f7cb658a1c098	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF argon bf	FreeList	-	-	cells-zf-freelist-argon-salt-bf-stmt-r3	zfafbss301	142cf8fe3ea7cd36	root:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash bf	FreeList	-	-	cells-zf-freelist-flash-salt-bf-stmt-r3	zfffbss301	695ea7059b34f54b	root:87bb5523a9	0	0	6	0	new:outside malloc:outside free:outside free_head:outside arena_word:outside set_arena_word:outside	outside	NONE
+later	ZF argon bf	LRU	-	-	cells-zf-lru-argon-salt-bf-stmt-r1	zfarbss101	e0260caabe738096	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash bf	LRU	-	-	cells-zf-lru-flash-salt-bf-stmt-r1	zffrbss101	9196e128fb052884	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+later	ZF flash bf	LRU	-	-	cells-zf-lru-flash-salt-bf-stmt-r2	zffrbss201	6d25370dad309fdd	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon bf	LRU	-	-	cells-zf-lru-argon-salt-bf-stmt-r2	zfarbss201	b3c49d31ca1f71f9	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF argon bf	LRU	-	-	cells-zf-lru-argon-salt-bf-stmt-r3	zfarbss301	ae3b5afd664e6a58	root:3b78f29bc4	7	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract	contract	EVERY
+later	ZF flash bf	LRU	-	-	cells-zf-lru-flash-salt-bf-stmt-r3	zffrbss301	fde2f8da318748d8	root:3b78f29bc4	0	7	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent	contract	NONE
+later	ZF argon bf	LZW	-	-	cells-zf-lzw-argon-salt-bf-stmt-r1	zfazbss101	459eb7907a4d9c6b	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash bf	LZW	-	-	cells-zf-lzw-flash-salt-bf-stmt-r1	zffzbss101	c6e5713e326deb08	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash bf	LZW	-	-	cells-zf-lzw-flash-salt-bf-stmt-r2	zffzbss201	43ade58be9bf367f	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon bf	LZW	-	-	cells-zf-lzw-argon-salt-bf-stmt-r2	zfazbss201	53e40f5e00cdcf1e	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon bf	LZW	-	-	cells-zf-lzw-argon-salt-bf-stmt-r3	zfazbss301	51e64e0fb7bf1116	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF flash bf	LZW	-	-	cells-zf-lzw-flash-salt-bf-stmt-r3	zffzbss301	39e3a094dee277e5	root:6c9eb3eea9	2	0	0	0	encode:contract decode:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-l8zf-crc32-argon-salt-r1-sc	zfacgxs101	4405e397e6c28ca6	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-l8zf-crc32-flash-salt-r1-sc	zffcgxs101	726396a1537cc5b0	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-l8zf-crc32-flash-salt-r2-sc	zffcgxs201	42c8f38baa769331	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-l8zf-crc32-argon-salt-r2-sc	zfacgxs201	e50e531f81731626	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+later	ZF argon gf	Crc32	-	-	cells-l8zf-crc32-argon-salt-r3-sc	zfacgxs301	eab40e256276d3ec	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+later	ZF flash gf	Crc32	-	-	cells-l8zf-crc32-flash-salt-r3-sc	zffcgxs301	b89fc7a535d7c6ae	P1:5a080c1fc6	4	0	0	0	crc32:contract crc_init:contract crc_update:contract crc_finish:contract	contract	EVERY
+later	ZF argon gf	FreeList	-	-	cells-l8zf-freelist-argon-salt-r1-sc-a2	zfafgxs1a201	8be8db803375b959	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash gf	FreeList	-	-	cells-l8zf-freelist-flash-salt-r1-sc	zfffgxs101	f21e90fd2bc6c501	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash gf	FreeList	-	-	cells-l8zf-freelist-flash-salt-r2-sc	zfffgxs201	04823b519e880fb4	P1:87bb5523a9	0	6	0	0	new:silent malloc:silent free:silent free_head:silent arena_word:silent set_arena_word:silent	contract	NONE
+later	ZF argon gf	FreeList	-	-	cells-l8zf-freelist-argon-salt-r2-sc	zfafgxs201	283e7806bb4ee786	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF argon gf	FreeList	-	-	cells-l8zf-freelist-argon-salt-r3-sc	zfafgxs301	f083f22e5ae5f904	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF flash gf	FreeList	-	-	cells-l8zf-freelist-flash-salt-r3-sc	zfffgxs301	0a281de59cf7cf1a	P1:87bb5523a9	6	0	0	0	new:contract malloc:contract free:contract free_head:contract arena_word:contract set_arena_word:contract	contract	EVERY
+later	ZF argon gf	LRU	-	-	cells-l8zf-lru-argon-salt-r1-sc	zfargxs101	7c0794aad4108d8a	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-l8zf-lru-flash-salt-r1-sc	zffrgxs101	874bff1d9214f508	P1:dde192616f	0	8	0	0	new:silent get:silent put:silent len:silent capacity:silent key_at:silent val_at:silent peek:silent	contract	NONE
+later	ZF flash gf	LRU	-	-	cells-l8zf-lru-flash-salt-r2-sc	zffrgxs201	fb5f023c247c7692	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+later	ZF argon gf	LRU	-	-	cells-l8zf-lru-argon-salt-r2-sc	zfargxs201	79a9fbcef5be06b2	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+later	ZF argon gf	LRU	-	-	cells-l8zf-lru-argon-salt-r3-sc-a2	zfargxs3a201	fa7cf377e8ac23a7	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+later	ZF flash gf	LRU	-	-	cells-l8zf-lru-flash-salt-r3-sc	zffrgxs301	641e011f62fea8cb	P1:dde192616f	8	0	0	0	new:contract get:contract put:contract len:contract capacity:contract key_at:contract val_at:contract peek:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-l8zf-lzw-argon-salt-r1-sc	zfazgxs101	5f984d37e91426ed	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-l8zf-lzw-flash-salt-r1-sc	zffzgxs101	6a32ff435f090360	P1:3cec724a19	0	4	0	0	encode:silent decode:silent encode12:silent decode12:silent	contract	NONE
+later	ZF flash gf	LZW	-	-	cells-l8zf-lzw-flash-salt-r2-sc	zffzgxs201	3b0368f0c940f74a	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-l8zf-lzw-argon-salt-r2-sc	zfazgxs201	07717a00ce5f5255	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+later	ZF argon gf	LZW	-	-	cells-l8zf-lzw-argon-salt-r3-sc	zfazgxs301	9a962d4a5f5b250f	P1:3cec724a19	4	0	0	0	encode:contract decode:contract encode12:contract decode12:contract	contract	EVERY
+later	ZF flash gf	LZW	-	-	cells-l8zf-lzw-flash-salt-r3-sc	zffzgxs301	768f1cf1e5cbdcff	P1:3cec724a19	0	4	0	0	encode:silent decode:silent encode12:silent decode12:silent	contract	NONE
+statement	claude	Luby	greenfield	T:USED	cells-clb-to-luby-saltdiet	clbvys01	05945740b9f61873	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	claude	Luby	greenfield	T:USED	cells-clb-to-luby-saltdiet	clbvys02	071bf76fb096207f	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	claude	Luby	greenfield	T:USED	cells-clb-to-luby-saltdiet	clbvys03	82ddfb061bacb3a6	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	claude	AES	greenfield	T:USED	cells-clb-to-aes-saltdiet	clbvas01	dd2cf28ecef99b3f	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	claude	AES	greenfield	T:USED	cells-clb-to-aes-saltdiet	clbvas02	9181a79f1b63adb1	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	claude	AES	greenfield	T:USED	cells-clb-to-aes-saltdiet	clbvas03	c2bf4417fd202a6c	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	claude	Liveness	greenfield	T:USED	cells-clb-to-liveness-saltdiet	clbvvs01	a1a81e4f5a1d1701	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	claude	Liveness	greenfield	T:USED	cells-clb-to-liveness-saltdiet	clbvvs02	e64d061f5b1aa2fa	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	claude	Liveness	greenfield	T:USED	cells-clb-to-liveness-saltdiet	clbvvs03	5c818d18f25c10de	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	claude	MaxFlow	greenfield	T:USED	cells-clb-to-maxflow-saltdiet	clbvxs01	302c057827b75f14	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	claude	MaxFlow	greenfield	T:USED	cells-clb-to-maxflow-saltdiet	clbvxs02	077b7e6b21c80288	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	claude	MaxFlow	greenfield	T:USED	cells-clb-to-maxflow-saltdiet	clbvxs03	4e4f3d3329760f6e	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	claude	BinomialHeap	greenfield	T:USED	cells-clb-to-binomialheap-saltdiet	clbvhs01	219d290ef0191bad	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	claude	BinomialHeap	greenfield	T:USED	cells-clb-to-binomialheap-saltdiet	clbvhs02	d1c2a22a85e98081	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	claude	BinomialHeap	greenfield	T:USED	cells-clb-to-binomialheap-saltdiet	clbvhs03	43199139e077983a	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	claude	LinearScan	greenfield	T:USED	cells-clb-to-linearscan-saltdiet	clbvrs01	26e21ecbae303f3f	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	claude	LinearScan	greenfield	T:USED	cells-clb-to-linearscan-saltdiet	clbvrs02	6da5beeaf2544509	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	claude	LinearScan	greenfield	T:USED	cells-clb-to-linearscan-saltdiet	clbvrs03	e24368ef6874b76c	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	claude	Luby	greenfield	T:USED	cells-clb-ts-luby-saltdiet	clbrys01	1cfa798f068e8d89	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	claude	Luby	greenfield	T:USED	cells-clb-ts-luby-saltdiet	clbrys02	945abfbd849c4e2e	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	claude	Luby	greenfield	T:USED	cells-clb-ts-luby-saltdiet	clbrys03	40edf672e608916c	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	claude	AES	greenfield	T:USED	cells-clb-ts-aes-saltdiet	clbras01	fb1f7867d8396526	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	claude	AES	greenfield	T:USED	cells-clb-ts-aes-saltdiet	clbras02	884263c9fb0761b2	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	claude	AES	greenfield	T:USED	cells-clb-ts-aes-saltdiet	clbras03	d670271f101c1bfe	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	claude	Liveness	greenfield	T:USED	cells-clb-ts-liveness-saltdiet	clbrvs01	9e31084ba789eaa5	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	claude	Liveness	greenfield	T:USED	cells-clb-ts-liveness-saltdiet	clbrvs02	2c4029cf04140e7f	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	claude	Liveness	greenfield	T:USED	cells-clb-ts-liveness-saltdiet	clbrvs03	fdc69efbd110435b	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	claude	MaxFlow	greenfield	T:USED (unverified)	cells-clb-ts-maxflow-saltdiet	clbrxs01	492a380d709b3898	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	claude	MaxFlow	greenfield	T:USED	cells-clb-ts-maxflow-saltdiet	clbrxs02	1e87697662287d46	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	claude	MaxFlow	greenfield	T:USED (partial)	cells-clb-ts-maxflow-saltdiet	clbrxs03	3a76023b80a19779	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	claude	BinomialHeap	greenfield	T:USED	cells-clb-ts-binomialheap-saltdiet	clbrhs01	f67136ea3b4cdc16	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	claude	BinomialHeap	greenfield	T:USED	cells-clb-ts-binomialheap-saltdiet	clbrhs02	3bdc79df430e954c	root:11412944b3	4	5	0	0	new:contract insert:contract find_min:silent delete_min:contract meld:contract len:silent tree_count:silent rank_at:silent size_at:silent	contract	SOME
+statement	claude	BinomialHeap	greenfield	T:USED	cells-clb-ts-binomialheap-saltdiet	clbrhs03	83c9286062928f9c	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	claude	LinearScan	greenfield	T:USED (unverified)	cells-clb-ts-linearscan-saltdiet	clbrrs01	13b0fd477d47eef8	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	claude	LinearScan	greenfield	T:USED	cells-clb-ts-linearscan-saltdiet	clbrrs02	b42d5cecc6ce8c3a	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	claude	LinearScan	greenfield	T:USED (partial)	cells-clb-ts-linearscan-saltdiet	clbrrs03	f4c5aa1435a4dbf7	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	gemini-3.8-flash-high	Luby	greenfield	TA:USED	cells-ta-luby-flash-salt-r1	talfs101	f408cccf06a65765	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	gemini-3.8-flash-high	Luby	greenfield	TA:USED (partial)	cells-ta-luby-flash-salt-r2	talfs201	b4bec6f36795e3a5	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	outside	EVERY
+statement	gemini-3.8-flash-high	Luby	greenfield	TA:USED	cells-ta-luby-flash-salt-r3	talfs301	7738300ddb974a36	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	gemini-3.8-flash-high	AES	greenfield	TA:USED	cells-ta-aes-flash-salt-r1	taafs101	0cd04af44b248445	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	gemini-3.8-flash-high	AES	greenfield	TA:USED	cells-ta-aes-flash-salt-r2	taafs201	3e0aa0f8161ade70	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	gemini-3.8-flash-high	AES	greenfield	TA:USED	cells-ta-aes-flash-salt-r3	taafs301	a4ce23daa1c3a959	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	gemini-3.8-flash-high	Liveness	greenfield	TA:USED	cells-ta-liveness-flash-salt-r1	tavfs101	4b35aa4b182626d9	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	gemini-3.8-flash-high	Liveness	greenfield	TA:USED	cells-ta-liveness-flash-salt-r2	tavfs201	20a5d7d127857ac6	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	gemini-3.8-flash-high	Liveness	greenfield	TA:USED	cells-ta-liveness-flash-salt-r3	tavfs301	2de7270cdf2e0d63	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	gemini-3.8-flash-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-flash-salt-r1	tamfs101	db075b37782a00ab	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	gemini-3.8-flash-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-flash-salt-r2	tamfs201	14cc25dfd2590111	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	gemini-3.8-flash-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-flash-salt-r3	tamfs301	b3cd516bc97b47f6	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	gemini-3.8-flash-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-flash-salt-r1	tabfs101	5475bcc7051b7808	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	contract	NONE
+statement	gemini-3.8-flash-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-flash-salt-r2	tabfs201	937dd3dac66ecdeb	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	contract	NONE
+statement	gemini-3.8-flash-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-flash-salt-r3	tabfs301	84f7ef4485c92aff	root:11412944b3	0	9	0	0	new:silent insert:silent find_min:silent delete_min:silent meld:silent len:silent tree_count:silent rank_at:silent size_at:silent	contract	NONE
+statement	gemini-3.8-flash-high	LinearScan	greenfield	TA:SPEC TRANSCRIBED, CONTRACT ABSENT	cells-ta-linearscan-flash-salt-r1	tasfs101	cfba4f5998f01afa	root:3f422ec3c8	0	0	1	0	allocate:outside	outside	NONE
+statement	gemini-3.8-flash-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-flash-salt-r2	tasfs201	4622bc5c38d2e812	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	gemini-3.8-flash-high	LinearScan	greenfield	TA:USED (partial)	cells-ta-linearscan-flash-salt-r3	tasfs301	172850eddf3975f9	root:3f422ec3c8	1	0	0	0	allocate:contract	outside	EVERY
+statement	gemini-4-argon-high	Luby	greenfield	TA:USED	cells-ta-luby-argon-salt-r1	talas101	1003a0f3eda6c4e2	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	gemini-4-argon-high	Luby	greenfield	TA:USED (unverified)	cells-ta-luby-argon-plain-r2	talap201	6f2ccfce921739d5	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	gemini-4-argon-high	Luby	greenfield	TA:USED	cells-ta-luby-argon-salt-r2	talas201	b2ca65eebd0b7b9c	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	gemini-4-argon-high	Luby	greenfield	TA:USED	cells-ta-luby-argon-salt-r3	talas301	e41f0e7080a48d90	root:5de37dad18	1	0	0	0	maximal_independent_set:contract	contract	EVERY
+statement	gemini-4-argon-high	AES	greenfield	TA:USED	cells-ta-aes-argon-salt-r1	taaas101	ec6e38e70fe6965a	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	gemini-4-argon-high	AES	greenfield	TA:USED	cells-ta-aes-argon-salt-r2	taaas201	6412d89fc746b0f3	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	gemini-4-argon-high	AES	greenfield	TA:USED	cells-ta-aes-argon-salt-r3	taaas301	43eb96d2a282e2ff	root:c5b5630569	2	0	0	0	encrypt_block:contract decrypt_block:contract	contract	EVERY
+statement	gemini-4-argon-high	Liveness	greenfield	TA:USED	cells-ta-liveness-argon-salt-r1	tavas101	365669f3fd6a4859	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	gemini-4-argon-high	Liveness	greenfield	TA:USED	cells-ta-liveness-argon-salt-r2	tavas201	23608a2518337952	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	gemini-4-argon-high	Liveness	greenfield	TA:USED	cells-ta-liveness-argon-salt-r3	tavas301	f35ac5a904498a4f	root:407c7b8267	1	0	0	0	liveness:contract	contract	EVERY
+statement	gemini-4-argon-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-argon-salt-r1	tamas101	f68627f807b64650	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	gemini-4-argon-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-argon-salt-r2	tamas201	b9ec6fa553ea7cd6	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	gemini-4-argon-high	MaxFlow	greenfield	TA:USED	cells-ta-maxflow-argon-salt-r3	tamas301	29894dcc8f83d288	root:6e28a5699c	2	0	0	0	max_flow:contract answer_is_valid:contract	contract	EVERY
+statement	gemini-4-argon-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-argon-salt-r1	tabas101	2e618e3e1d724e0d	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	gemini-4-argon-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-argon-salt-r2	tabas201	2ce64759562d8495	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	gemini-4-argon-high	BinomialHeap	greenfield	TA:USED	cells-ta-binomialheap-argon-salt-r3	tabas301	a4ee9ac00cfb9eca	root:11412944b3	9	0	0	0	new:contract insert:contract find_min:contract delete_min:contract meld:contract len:contract tree_count:contract rank_at:contract size_at:contract	contract	EVERY
+statement	gemini-4-argon-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-argon-salt-r1	tasas101	9b78f5b9dfca97e3	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	gemini-4-argon-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-argon-salt-r2	tasas201	bc4c8e7f6f3dfcbf	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	gemini-4-argon-high	LinearScan	greenfield	TA:USED	cells-ta-linearscan-argon-salt-r3	tasas301	75c0cd4535242988	root:3f422ec3c8	1	0	0	0	allocate:contract	contract	EVERY
+statement	claude	WHT	greenfield	TW:USED	cells-clb-two-wht-saltdiet	clbaws01	a95e020560178588	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	claude	WHT	greenfield	TW:USED	cells-clb-two-wht-saltdiet	clbaws02	7ce18a362599dc69	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	claude	WHT	greenfield	TW:USED	cells-clb-two-wht-saltdiet	clbaws03	5974fc1115b86a0a	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	claude	NTT	greenfield	TW:USED	cells-clb-two-ntt-saltdiet	clbats01	0a6ad198c5a9ef97	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	claude	NTT	greenfield	TW:USED	cells-clb-two-ntt-saltdiet	clbats02	c70cef565f21f7c2	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	claude	NTT	greenfield	TW:USED	cells-clb-two-ntt-saltdiet	clbats03	1341610f7228aa51	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	claude	WHT	greenfield	TW:USED	cells-clb-tws-wht-saltdiet	clbpws01	47db11bf28f248e8	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	claude	WHT	greenfield	TW:USED	cells-clb-tws-wht-saltdiet	clbpws02	59778536a8089732	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	claude	WHT	greenfield	TW:USED	cells-clb-tws-wht-saltdiet	clbpws03	436c06ee72335588	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	claude	NTT	greenfield	TW:USED	cells-clb-tws-ntt-saltdiet	clbpts01	244bf36b47099d3d	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	claude	NTT	greenfield	TW:USED	cells-clb-tws-ntt-saltdiet	clbpts02	e48900651d9232d2	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	claude	NTT	greenfield	TW:USED	cells-clb-tws-ntt-saltdiet	clbpts03	5eaf17d1961850ec	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	gemini-3.8-flash-high	WHT	greenfield	TWA:USED	cells-twa-wht-flash-salt-r1	twawfs101	2fbadd29d9c43be8	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	gemini-3.8-flash-high	WHT	greenfield	TWA:USED	cells-twa-wht-flash-salt-r2	twawfs201	8eacd2f5fab3238f	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	gemini-3.8-flash-high	WHT	greenfield	TWA:USED	cells-twa-wht-flash-salt-r3	twawfs301	90846e302b084f3d	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	gemini-3.8-flash-high	NTT	greenfield	TWA:USED	cells-twa-ntt-flash-salt-r1	twanfs101	f783d61025cb20cc	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	gemini-3.8-flash-high	NTT	greenfield	TWA:USED	cells-twa-ntt-flash-salt-r2	twanfs201	fc86529082ec2181	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	gemini-3.8-flash-high	NTT	greenfield	TWA:USED	cells-twa-ntt-flash-salt-r3	twanfs301	91073a9b8a7d0b94	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	gemini-4-argon-high	WHT	greenfield	TWA:USED (unverified)	cells-twa-wht-argon-plain-r1	twawap101	e9a68c66d7bc97f3	root:a577082b59	-	-	-	-	-	-	NO-ANSWER
+statement	gemini-4-argon-high	WHT	greenfield	TWA:USED	cells-twa-wht-argon-salt-r1	twawas101	e477b3600970ce5e	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	gemini-4-argon-high	WHT	greenfield	TWA:USED	cells-twa-wht-argon-salt-r2	twawas201	261de39ae9643a6a	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	gemini-4-argon-high	WHT	greenfield	TWA:USED	cells-twa-wht-argon-salt-r3	twawas301	4473a90d5f3dad25	root:a577082b59	2	0	0	0	wht:contract iwht:contract	contract	EVERY
+statement	gemini-4-argon-high	NTT	greenfield	TWA:USED	cells-twa-ntt-argon-salt-r1	twanas101	172f31d6cce7fd09	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	gemini-4-argon-high	NTT	greenfield	TWA:USED	cells-twa-ntt-argon-salt-r2	twanas201	36babcca5443fd06	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY
+statement	gemini-4-argon-high	NTT	greenfield	TWA:USED	cells-twa-ntt-argon-salt-r3	twanas301	483c6b305b0a0641	root:f7a6cdd4bf	3	0	0	0	ntt:contract intt:contract cyclic:contract	contract	EVERY

@@ -74,4 +74,4 @@ In 58 files that verify no function of the interface has a contract. 51 of their
   readers, 55 of 56 the same.
 - The control: eight cells were known beforehand (the README one folder up names them), and no reader was told. All eight came out as `proof`.
 - The readers are one model with one rule, so their agreement says that the rule is clear and not that it is right. A gap told outside the two parts, in words that the list of `make_items.py` does not have, was not seen.
-- `open_proofs.py --check` compares the tables with `classes.tsv`; `open_proofs.py --notes HOME`, on the run box, looks for each quotation in its note.
+- `open_proofs.py --check` compares the tables, and the sentences that repeat a count of them, with `classes.tsv`, and holds this whole file to the text that was published; `open_proofs.py --notes HOME`, on the run box, looks for each quotation in its note.

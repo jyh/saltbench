@@ -4,6 +4,7 @@ usage, from any folder: python3 RESULT-claude-blockSC-2026-09-21-tables-verify.p
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main, table
+import reason_notes
 N = 'RESULT-claude-blockSC-2026-09-21'; T = os.path.join(H, '../../evidence/claude-lane-blocks-2026-09-21/blockSC-cells.tsv')
 R, med, ARMS = table(T), statistics.median, ('plain', 'salt-diet')
 OUT = re.findall(r'^# EXCLUDED\t(\w+)\t.*?phase 1 ended (\S+) at ([\d.]+) of the uniform C1_USD cap ([\d.]+); its own withheld suite was (\w+ \d+/\d+)', open(T, encoding='utf-8').read(), re.M)
@@ -43,7 +44,8 @@ def check(path):
     D.derived('ERRATUM 1', ['phase-2 regressions 0 on %d of %d rows; `%s` on %s (both FreeList PLAIN); no reading on %s (both LZW SALT-DIET)' % (n - len(back) - len(blind), n, back[0]['p2_regressions'], name(back), name(blind))])
     money = lambda a, ph: '{:,} T ${:.2f} median ${:.2f}'.format(sum(int(r[ph + '_T']) for r in rows(a)), sum(f(r, ph + '_COST') for r in rows(a)), med(f(r, ph + '_COST') for r in rows(a)))
     D.derived('§6 ·', ['%s n=%d %s %s' % (a, len(rows(a)), money(a, 'p1'), money(a, 'p2')) for a in ARMS], 'phase 1 phase 2')
+    reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'c5222e50c587', '686e61ffadb5')
+main(check, os.path.join(H, N + '.md'), 'c5222e50c587', '6d50cbda38c7')

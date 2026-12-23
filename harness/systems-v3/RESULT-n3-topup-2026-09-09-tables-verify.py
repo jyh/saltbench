@@ -6,6 +6,7 @@ usage, from any folder: python3 RESULT-n3-topup-2026-09-09-tables-verify.py [RES
 import collections, hashlib, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main
+import reason_notes
 from matrix1_prices import CELL, FLOOR, POWER, RAW, SIGMA, TASKS, key, med, of, prices, reading, sources, tail
 N = 'RESULT-n3-topup-2026-09-09'
 
@@ -48,7 +49,8 @@ def check(path):
     D.derived('§A3 ·', ['%s %s %s %d %s' % (*k, len(CA[k]), tok(k)) for k in sorted(CA)], 'task arm extras n cells ($cost / tokens)'); D.quoted('§A1 ·', 3, 'the state of the archive on 2026-09-11, which is not in this repository', '952bf498bb29'); D.quoted('§A2 ·', 3, 'counts of harvest folders in the private archive', '0b4526f2cf39')
     flag = {r['cell'] for r in A if RAW.get(r['cell'], {}).get('void', '-') != '-'}; arm = collections.Counter(r['arm'] for r in A if r['cell'] in flag); D.quoted('§A4 ·', 1, 'superseded: the note above it has the right count', 'ed154af51769')
     D.phrase('does not reproduce (%d over the §A3 table, plain %d · diet %d)' % (len(flag), arm['plain'], arm['salt-diet']))
+    D.heading('closest to 1.0', 'the words of §5'); reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '71965d6ae4a6', '1b8a4a9f488f')
+main(check, os.path.join(H, N + '.md'), '71965d6ae4a6', 'c3422a1ba241')

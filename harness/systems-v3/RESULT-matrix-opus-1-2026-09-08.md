@@ -301,3 +301,12 @@ The rest of the file has both figures right: the scoring section says 37 cells, 
 registered 0.30458 gates the test, not this figure, so no premium, no sign and no p-value moves. Found by
 `RESULT-matrix-opus-1-2026-09-08-tables-verify.py`, which compares every row of this file's tables with the
 tracked prices, and a line that no tracked file has with its published text.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): three problems are below the floor, not two; and two remarks. APPENDED; everything above is unchanged.
+1. **The qualifiers name Crc32 and LZW as below the registered floor, twice.** LRU is below the floor too, at 1.4465x here and at 1.2826x and 1.1521x after the top-up: three of the five are.
+   The rule that follows from it, that no ratio may be reported as the finding, is the same.
+2. **"The gate was not conservative" is the wrong way round.** The registered sd, 0.30458, is 1.23 times the 0.2468 of the run. A gate with the larger sd asks for more.
+   With the sd of the run the floor would be 1.76x and not 2.0072x, and the same three problems would be below it.
+3. **"The closest to 1.0 any premium has come in this campaign" was overtaken on the day that it was written.** The statement arm, whose result came later on the same day, has 0.9384x for Crc32, which is nearer to 1.0 than 1.1521x.
+
+What does not move: every price, premium, sign and p-value. Found by the seat `paper`, which held the reasons of the published results against their tables.

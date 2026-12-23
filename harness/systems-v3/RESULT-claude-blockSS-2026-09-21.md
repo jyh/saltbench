@@ -84,3 +84,13 @@ another way, and whether any outcome or cost above moved, is NOT read; its sign 
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 25 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): §2 ends with a cause that the two blocks do not show. APPENDED; everything above is unchanged.
+§2's last sentence says of blocks SG and SS that "the cap is the common cause rather than the treatment". §2 itself says, a few lines higher, that this block can not separate
+the two, and §4 says it again. In this block the cap stopped 2 cells, both salt-diet, and neither passes its suite. In block SG it stopped 5, all salt-diet, and 4 of them pass. So a cell that was stopped is not a cell that fails, and
+no cell of either block ran under another cap than $37.21. The sentence should read:
+
+> Two blocks, and in both the cap stops cells of the salt-diet arm alone. Whether a cell that it stopped would have passed with more to spend is not measured.
+
+What does not move: every count, cost and ratio, and the bound of §2. Found by the seat `paper`, which held the reasons of the published results against their tables.
+The census has the sentence too, and has a note now (its ADDENDUM 58).

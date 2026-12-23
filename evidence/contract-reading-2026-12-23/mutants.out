@@ -1,0 +1,58 @@
+a cell twice                                   killed by 1: a cell twice is refused
+a file that does not build is read             killed by 1: a file that does not build
+a macro is no matter                           killed by 1: a macro makes the method of a trait
+a method is as good as a function              killed by 2: a method has the name, a use the function
+a module is the root                           killed by 4: a use gives the name to another
+a specification function counts                killed by 1: a specification function of that name
+absent is a plain word                         killed by 7: not there
+an enum is no type                             killed by 1: the type is an enum
+another file is joined                         killed by 1: another file is refused
+another file is no matter                      killed by 1: the trait stands in another file
+any tag that begins so                         killed by 1: the tags of the subject are not asked
+cfg counts before a bracket only               killed by 2: cfg, a space and !
+cfg is no matter                               killed by 5: another function in the build without Verus
+cfg on a use of vstd is a matter               killed by 1: cfg on a use of vstd alone
+cfg on any use is no matter                    killed by 1: cfg on two uses: the body calls another helper
+cfg_attr is no matter                          killed by 1: an attribute that asks for the build
+cfg_select is no matter                        killed by 1: the word cfg_select
+comments of the file                           killed by 1: ensures in a comment
+comments of the interface                      killed by 1: a name in a comment of the interface
+elsewhere is a plain word                      killed by 39: a use gives the name to another
+env is no matter                               killed by 1: a variable that has to be there
+every cell is counted                          killed by 2: the tally counts the cells that read PROVED
+external is a contract                         killed by 1: a contract taken on trust
+include is no matter                           killed by 1: a file is taken in
+no function is a method                        killed by 4: a function where the interface has a method
+no interface is no matter                      killed, it crashes: AttributeError: 'NoneType' object has no attribute 'decode'
+no question for other ways                     killed by 13: another function in the build without Verus
+no question where it stands                    killed by 16: a use gives the name to another
+none is some                                   killed by 9: nothing said
+nothing is for a person                        killed by 53: not there
+one interface only                             killed by 1: two interfaces under one tag
+one model for all                              killed by 1: the tally by model
+option_env is no matter                        killed by 1: a variable of the build
+other cells are joined                         killed, it crashes: KeyError: ('r', 'c0')
+r# is no matter                                killed by 1: r# in the name of the method of a trait
+replacements are followed                      killed by 1: the interface was replaced behind the tag
+requires is one                                killed by 1: only a precondition
+returns is no contract                         killed by 1: returns
+sets, not lists                                killed by 1: two with a contract, and one of them is passed over
+some is every                                  killed by 1: one of two
+the best of two                                killed by 2: a helper of that name has the contract
+the first statement                            killed by 1: the tenth comes after the ninth
+the folder is asked                            killed by 3: no change request: the first commit
+the last by letters                            killed by 1: the tenth comes after the ninth
+the link is followed                           killed by 1: solution.rs is a link
+the log alone                                  killed by 8: outside
+the newest commit, not the first               killed by 2: no change request: the first commit
+the tags of the subject                        killed by 1: the tags of the subject are not asked
+the text alone                                 killed by 4: a module that Verus is told to pass over
+the type is no matter                          killed by 9: a function has the name, a constant the method
+the type may be a name for another             killed by 2: the type is another name for one of the file
+the type may have it twice                     killed by 1: two types of that name, a macro makes one
+the type may stand twice                       killed by 1: two types of that name
+the type need not have it                      killed by 5: a function has the name, a constant the method
+the whole rest of the file is the signature    killed by 2: ensures of a loop in the body
+two statements are two interfaces              killed by 2: two interfaces under one tag
+two types are as good as one                   killed by 1: two types of the interface have it
+57 mutants, not killed: 0

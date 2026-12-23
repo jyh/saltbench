@@ -8,6 +8,7 @@ usage, from any folder: python3 RESULT-gemini-brownfield-level4-2026-09-14-table
 import glob, os, re, sys
 from statistics import mean
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, keyed, main, table
 N = 'RESULT-gemini-brownfield-level4-2026-09-14'; E = os.path.join(H, '../../evidence')
 C = keyed(table(os.path.join(E, 'level4-cells-2026-12-23/cells.tsv')), 'cell')
@@ -126,7 +127,8 @@ def check(path):
     apart, = [c for c in C if (like(c) < KEPT) != (num(c, 'kept') / num(c, 'seed_lines') < KEPT)]; assert {c for c in C if like(c) < KEPT} == set(GONE); D.phrase('`%s` has %d of the %d, and is REPLACED at %.3f' % (apart, num(apart, 'kept'), num(apart, 'seed_lines'), like(apart)))
     whole = [c for c in lost if home(c) == 'the given one']; D.phrase('- `%s` and `%s` fail exactly what the given file fails' % tuple(whole)); assert all(G[c]['fails'] == G[c]['both'] == G[c]['given_fails'] for c in whole)
     D.phrase('The %d that pass hold another body' % len(PASS)); assert all({x.split(':')[1] for x in G[c]['functions'].split()} <= {'other', 'gone'} for c in PASS)
+    reason_notes.stand(D, N)      # the figures of the note of 2026-12-23
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'da6decb0f878', '60d8c00f57ed')
+main(check, os.path.join(H, N + '.md'), 'da6decb0f878', 'ecba35e965e9')

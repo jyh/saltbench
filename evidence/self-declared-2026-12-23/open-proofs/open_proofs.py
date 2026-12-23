@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """open_proofs.py [--check] | --notes HOME_OF_THE_CELLS
-Without an argument: the tables of README.md, counted from classes.tsv. --check: each of those lines has to stand in README.md, and the table has to keep its own rules. --notes, ON THE RUN BOX: the words
+Without an argument: the tables of README.md, counted from classes.tsv. --check: each of those lines has to stand in README.md, the table has to keep its own rules, and README.md is the published one, byte for byte (WHOLE): a change of it changes the pin. --notes, ON THE RUN BOX: the words
 of each row stand in the cell's LANDING.md, as it is on the disk today. Reads only."""
-import collections, csv, os, re, sys
+import collections, csv, hashlib, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(H, '../../verus-hidden-assumes-2026-12-22')); sys.dont_write_bytecode = True
 import tally      # what Verus itself said of each salt-diet cell's file, and its classes
 MODELS = ('claude-opus-5', 'claude-sonnet-5', 'gemini-3.1-pro-high', 'gemini-3.8-flash-high')
+WHOLE = 'c9744c268056'      # the sha256 of README.md, 12 characters: no program derives each of its sentences
 KINDS = ('component', 'checker', 'link', 'other')
 
 
@@ -96,4 +97,5 @@ if __name__ == '__main__':
     with open(os.path.join(H, 'README.md'), encoding='utf-8') as f:
         have = f.read()
     fails = rules(R) + (['the tables do not stand in README.md as they are counted'] if '\n'.join(T) not in have else []) + ['not in the prose once: ' + p for p in prose(R) if ' '.join(have.split()).count(p) != 1]
+    mine = hashlib.sha256(have.encode()).hexdigest()[:12]; fails += ['README.md is not the published one: its pin is %s, not %s' % (mine, WHOLE)] if mine != WHOLE else []
     print('FAILS: %s' % (fails or 'NONE')); sys.exit(1 if fails else 0)
