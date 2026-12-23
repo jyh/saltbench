@@ -1290,3 +1290,11 @@ treatment cost as it ran with this client. They overstate the time in which the 
    `AMENDMENT-ZF-gemini4-argon-2026-10-13.md` counts the cell among four that wedged, and says that the cause is unmeasured. No command was open in it, so it is still none of the 13.
 
 Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE 2 (2026-12-23, gemini) on the addendum of 2026-10-13: the phases that had been set aside did leave a record — appended; no figure of the tables moves
+The addendum on sub-agents says that the first phases of the level-8 cells "left no record". They did leave one, and our program looked past it (`evidence/agy-meter-tail-2026-12-23/README.md`). With them its totals are:
+- salt-diet: 497,433,075 tokens of sub-agents that no meter saw, and not 434,359,169, in 87 of 137 cells (17.4 % of the metered);
+- plain: 1,090,939 tokens of sub-agents that no meter saw, and not 884,196, in 3 of 135 cells (0.2 % of the metered).
+
+By model it is 40.6 % for `gemini-3.1-pro-high` and 4.4 % for `gemini-3.8-flash-high` in the salt-diet arm, where NOTE 1 has the lower figures of O57's list. Of the token ratios that NOTE 1 counts, the nine ratios that were printed as
+bounds only have their signs again, and all nine are above 1. The dollars of this file were not priced again.
