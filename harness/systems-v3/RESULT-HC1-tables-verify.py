@@ -4,8 +4,8 @@ and with the cost column of the budget census; ends and landing times from the e
 bands, points, anchors, cap and the falsification rules from PREDICTIONS-HC-stage1-2026-09-13.md. See result_blocks.py for what this sees and what it does not.
 Compared with nothing, for no tracked file has it: the share of COST that an interrupted turn has (the share of T is derived), in which bucket and of which model that turn was, the quota brackets, the times of a fire,
 and the 35 cells with fire receipts. A ratio of two medians is taken of the two printed medians, as the files took it.
-usage, from any folder: python3 RESULT-HC1-tables-verify.py crc32|freelist|lru|lzw|paxos|stage1 [RESULT.md] [--selftest]; with --selftest alone, the self-tests of all six"""
-import collections, contextlib, importlib.util, io, math, os, re, statistics, subprocess, sys
+usage, from any folder: python3 RESULT-HC1-tables-verify.py crc32|freelist|lru|lzw|paxos|stage1 [RESULT.md] [--selftest]; the path of a copy does for the name; with --selftest alone, the self-tests of all six"""
+import collections, contextlib, importlib.util, io, math, os, re, statistics, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, keyed, main, spelt, table
 E = os.path.join(H, '../../evidence'); TOK, INS = os.path.join(E, 'hc1-token-record-2026-09-17'), os.path.join(E, 'hc1-stage1-instruments-2026-09-16')
@@ -232,10 +232,21 @@ SECTIONS = dict(crc32='0 1 2 3 4 5 6 7 8', freelist='0 1 2 2.1 3 4 5 6 7 8', lru
 if sys.argv[1:] == ['--selftest']:      # as CI calls every program of the list, without a name: all six, side by side
     runs = {k: subprocess.Popen([sys.executable, os.path.abspath(__file__), k, '--selftest'], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True) for k in CHECK}; said = {k: r.communicate()[0] for k, r in runs.items()}
     for k in CHECK: print('== %s, rc %d\n%s' % (k, runs[k].returncode, said[k]))
-    sys.exit(any(r.returncode for r in runs.values()))
-WHICH = {**{k: k for k in CHECK}, **{f + '.md': k for k, f in FILES.items()}}.get(os.path.basename(sys.argv.pop(1)) if len(sys.argv) > 1 else '')      # a short name, or the path of the file itself
+    blind = []
+    with tempfile.TemporaryDirectory() as d:      # a path is a file to read: a copy that somebody hands in, whole and with one digit changed, by its path and after the short name
+        for k, f in FILES.items():
+            whole = read(H, f + '.md'); i = [m.start() for m in re.finditer(r'\d', whole)][-1]; copy = os.path.join(d, f + '.md')
+            for text, want in ((whole, 0), (whole[:i] + str((int(whole[i]) + 1) % 10) + whole[i + 1:], 1)):
+                with open(copy, 'w', encoding='utf-8') as g: g.write(text)
+                for how in ([copy], [k, copy]):
+                    if (subprocess.run([sys.executable, os.path.abspath(__file__), *how], capture_output=True).returncode != 0) != bool(want): blind.append('%s, %d words, a %s copy' % (k, len(how), 'broken' if want else 'whole'))
+    print('== a copy by its path, read as it is: %s' % (blind or 'yes, each'))
+    sys.exit(bool(blind) or any(r.returncode for r in runs.values()))
+WHICH = {**{k: k for k in CHECK}, **{f + '.md': k for k, f in FILES.items()}}.get(os.path.basename(sys.argv[1]) if len(sys.argv) > 1 else '')      # a short name, or the path of the file itself, which stays: main reads it
 if not WHICH:
     sys.exit(__doc__)
+if sys.argv[1] in CHECK:
+    del sys.argv[1]
 
 
 def check(path):
