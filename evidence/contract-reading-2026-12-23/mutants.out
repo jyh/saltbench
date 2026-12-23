@@ -1,33 +1,47 @@
-replacements are followed                      killed by 1: the interface was replaced behind the tag
-the first statement                            killed by 1: the tenth comes after the ninth
-any tag that begins so                         killed by 1: the tags of the subject are not asked
-the tags of the subject                        killed by 1: the tags of the subject are not asked
-the last by letters                            killed by 1: the tenth comes after the ninth
-the folder is asked                            killed by 3: no change request: the first commit
-the newest commit, not the first               killed by 2: no change request: the first commit
-comments of the interface                      killed by 1: a name in a comment of the interface
-the text alone                                 killed by 4: a module that Verus is told to pass over
-the log alone                                  killed by 8: outside
-sets, not lists                                killed by 1: two with a contract, and one of them is passed over
-the best of two                                killed by 2: a helper of that name has the contract
-comments of the file                           killed by 1: ensures in a comment
-external is a contract                         killed by 1: a contract taken on trust
-a specification function counts                killed by 1: a specification function of that name
-returns is no contract                         killed by 1: returns
-requires is one                                killed by 1: only a precondition
-the whole rest of the file is the signature    killed by 2: ensures of a loop in the body
-nothing is for a person                        killed by 14: not there
-absent is a plain word                         killed by 7: not there
-some is every                                  killed by 1: one of two
-none is some                                   killed by 9: nothing said
-no interface is no matter                      killed by 2: no function in the interface
-a file that does not build is read             killed by 1: a file that does not build
-the link is followed                           killed by 1: solution.rs is a link
-every cell is counted                          killed by 2: the tally counts the cells that read PROVED
-another file is joined                         killed by 1: another file is refused
-other cells are joined                         killed, it crashes: KeyError: ('r', 'c0')
 a cell twice                                   killed by 1: a cell twice is refused
+a constant is no matter                        killed by 1: a function has the name, a constant the method
+a file that does not build is read             killed by 1: a file that does not build
+a macro is no matter                           killed by 1: a macro makes the method
+a method is as good as a function              killed by 3: a method has the name, a use the function
+a module is the root                           killed by 4: a use gives the name to another
+a specification function counts                killed by 1: a specification function of that name
+absent is a plain word                         killed by 7: not there
+another file is joined                         killed by 1: another file is refused
+another file is no matter                      killed by 1: the method stands in another file
+any tag that begins so                         killed by 1: the tags of the subject are not asked
+cfg is no matter                               killed by 1: another function in the build without Verus
+cfg on a use is a matter                       killed by 1: cfg on a use alone
+cfg! is no matter                              killed by 1: the body asks which build it is in
+comments of the file                           killed by 1: ensures in a comment
+comments of the interface                      killed by 1: a name in a comment of the interface
+elsewhere is a plain word                      killed by 20: a use gives the name to another
+every cell is counted                          killed by 2: the tally counts the cells that read PROVED
+external is a contract                         killed by 1: a contract taken on trust
+include is no matter                           killed by 1: the method is included
+no function is a method                        killed by 2: a function where the interface has a method
+no interface is no matter                      killed, it crashes: AttributeError: 'NoneType' object has no attribute 'decode'
+no question for other ways                     killed by 6: another function in the build without Verus
+no question where it stands                    killed by 8: a use gives the name to another
+none is some                                   killed by 9: nothing said
+nothing is for a person                        killed by 34: not there
 one interface only                             killed by 1: two interfaces under one tag
-two statements are two interfaces              killed by 2: two interfaces under one tag
 one model for all                              killed by 1: the tally by model
-32 mutants, not killed: 0
+other cells are joined                         killed, it crashes: KeyError: ('r', 'c0')
+r# is no matter                                killed by 1: r# in the name of the method
+replacements are followed                      killed by 1: the interface was replaced behind the tag
+requires is one                                killed by 1: only a precondition
+returns is no contract                         killed by 1: returns
+sets, not lists                                killed by 1: two with a contract, and one of them is passed over
+some is every                                  killed by 1: one of two
+the best of two                                killed by 2: a helper of that name has the contract
+the first statement                            killed by 1: the tenth comes after the ninth
+the folder is asked                            killed by 3: no change request: the first commit
+the last by letters                            killed by 1: the tenth comes after the ninth
+the link is followed                           killed by 1: solution.rs is a link
+the log alone                                  killed by 8: outside
+the newest commit, not the first               killed by 2: no change request: the first commit
+the tags of the subject                        killed by 1: the tags of the subject are not asked
+the text alone                                 killed by 4: a module that Verus is told to pass over
+the whole rest of the file is the signature    killed by 2: ensures of a loop in the body
+two statements are two interfaces              killed by 2: two interfaces under one tag
+46 mutants, not killed: 0

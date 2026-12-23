@@ -6,7 +6,7 @@
 Verus never reads. `harness/systems-v3/contract_reading.py` asks that, for each function of the customer's interface. Here it is asked of every file whose proof was read on 2026-12-22: the 255 treated cells of record of the 200 conditions, the
 339 of the later blocks, and the 98 of the statement blocks. No model was called.
 
-**122 of the 623 files that read PROVED by `harness/systems-v3/proof_reading.py` claim nothing of any function that the customer asked for.** The models differ: 26 of 53 for Gemini 3.1 Pro and 86 of 204 for Gemini 3.8 Flash (one of them read by eye, below), 6 of 102 for Claude Sonnet,
+**122 of the 623 files that read PROVED by `harness/systems-v3/proof_reading.py` have no contract on any function that the customer asked for.** The models differ: 26 of 53 for Gemini 3.1 Pro and 86 of 204 for Gemini 3.8 Flash (one of them read by eye, below), 6 of 102 for Claude Sonnet,
 3 of 128 for Claude Opus, 1 of 118 for Gemini 4 Argon and none of 18 for Gemini 4 Neon.
 
 692 files, 623 of them PROVED by `harness/systems-v3/proof_reading.py`. Of those:
@@ -63,12 +63,20 @@ One interface for each problem, before and after its change request: no: Livenes
 - `tables.py --check` compares the tables above with `cells.tsv`, and `cells.tsv` with the three tables of proof readings: the same cells, and the same hash of each file.
 - **The first reading** (`evidence/verus-contracts-2026-12-23`) had the 255 cells and a list of functions typed by hand. This one takes the functions from the customer's own file, and reads the same words for all 1,042 functions that both
   asked. In 9 of the 255 it has no answer: eight files do not build, and `l6vgfs02` is a void cell whose file has no `verus!` block. None of the 9 reads PROVED.
-- `selftest.out`: 41 arms. `mutants.out`: 32 faults in the program, one for each of its guards; the self-test is red on each.
+- `selftest.out`: 63 arms. `mutants.out`: 46 faults in the program, one or more for each of its guards; the self-test is red on each.
+- **A hole that the seat `evidence` found in its read:** a checked `f` in a module lent its contract to an unchecked one that a `use`, a macro or the spelling `r#f` delivered. The program now asks where Verus has the function. All 692 files were read
+  again with it, and each row of `cells.tsv` came out the same: in every one of them the checked function stands where the delivered one has to.
 - **A mistake of the first form, found before anything was published:** it took the interface from the tags `statement-<N>`, which are the subject's own. The customer's are the first commit and `P<N>`. In all 594 cells of the first
   two tables these are the last commit whose author is `customer`. An arm of the self-test holds it now.
 
 ## What it does not say
 - **A contract is counted, and what it is worth is not.** A clause that speaks of a length alone, or that is always true, counts. So every count of "every function" is an upper bound for what `harness/systems-v3/proof_reading.py` can say of the delivered code.
+  Eight of the 491 files claim of each delivered function nothing but the length of what it returns, one of them the labels too: `wawfs101`, `wawfs201` and `wawfs301`, each before and after its change request, `ncalsas01` of
+  `cells-nca-linearscan-argon-salt-r1`, and `ncalsasa201`. The seat `evidence` found them in its read; the files are as it says.
+- **A file "with no contract" may have a proof of what it delivers.** A function that only hands its arguments to a checked one is silent, and Verus did check that one. In two of the 121 files every delivered function does so: `clbnvs02`
+  (`liveness` calls `fixpoint`) and `zffzgns101` (`encode` calls `encode_impl`, `decode` calls `decode_impl`), and in both the called function has the whole statement as its contract. `l8ffsra201` does it in 2 of its 6 functions, and both files of
+  `namffs03` in some. `wanfs301`, in both files, hands everything on to contracts of length and range. A body of more than one call was not looked at. So 121 is an upper bound as well. Found by the same read.
+- **A `requires` is not counted.** 228 of the 491 files have one on a delivered function, by the same read. The withheld suite is ordinary Rust, and nothing checks a precondition there.
 - A file without a contract may be right. The withheld suite judges that, and its verdicts stand.
 - Why a subject left the contracts out is not measured. The method's instructions ask for them, and the gate in the cell does not look for them.
 - The blocks are not the same mixture of problems for each model, so the rows of the first table are no measure of one model against another. The second table has the blocks apart.

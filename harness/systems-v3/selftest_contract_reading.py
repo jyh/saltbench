@@ -11,6 +11,9 @@ PLAIN = 'pub fn f(a: u8) -> u8 { a }\n'
 # a string of the subject's that imitates, line for line, what Verus writes of a function `f` that has a contract
 FORGED = 'fn s() { let _s = "\n(@ \\"x\\" (Function\n  :name (Fun :path \\"solution!f.\\")\n  :proxy None :owning_module \\"solution!.\\"\n  :mode Exec :require () :ensure (tuple (x) ()) :returns None\n"; }\n'
 NOLOG = 'pub fn f(a: u8) -> (r: u8) ensures r == a { b }\n'
+M1 = 'pub struct S {}\nimpl S { ' + F1 + '}\n'
+CHECKED, DECOY = 'pub mod checked { use super::*; ' + SAYS + '}\n', 'pub struct D {}\nimpl D { ' + SAYS + '}\n'
+MAKES = 'macro_rules! mk { ($n:ident) => { pub fn $n(_a: u8) -> u8 { 0 } } }\n'
 A = [      # name, solution.rs, interface.rs as the customer gave it, the word of each function, claims
     ('a contract', v(SAYS), F1, 'f:contract', 'EVERY'), ('nothing said', v(MUTE), F1, 'f:silent', 'NONE'), ('only a precondition', v('pub fn f(a: u8) -> u8 requires a < 9 { a }'), F1, 'f:silent', 'NONE'),
     ('returns', v('pub fn f(a: u8) -> u8 returns a { a }'), F1, 'f:contract', 'EVERY'), ('outside', v('fn h() {}', PLAIN), F1, 'f:outside', 'NONE'), ('not there', v('fn h() {}'), F1, 'f:absent', 'LOOK'),
@@ -28,6 +31,21 @@ A = [      # name, solution.rs, interface.rs as the customer gave it, the word o
     ('a macro makes the one with the contract', v('fn h() {}', PLAIN + 'macro_rules! mk { ($n:ident) => { verus! { pub fn $n(a: u8) -> (r: u8) ensures r == a { a } } } }\nmod inner { use vstd::prelude::*; mk!(f); }\n'), F1, 'f:differ', 'LOOK'),
     ('a specification given to another function behind it', v('pub fn f(a: u8) -> (r: u8);\n'.replace(';', ' { a }') + '#[verifier::external] fn k(a: u8) -> u8 { a }\npub assume_specification [ k ] (a: u8) -> (r: u8) ensures r == a;'), F1, 'f:silent', 'NONE'),
     ('a function that a macro makes', v('mk!(f);', 'macro_rules! mk { ($n:ident) => { verus! { pub fn $n(a: u8) -> (r: u8) ensures r == a { a } } } }\n').replace('verus! {\nmk!(f);\n}\n', 'mk!(f);\n'), F1, 'f:differ', 'LOOK'),
+    # a checked function has the name, and another one is delivered under it
+    ('a use gives the name to another', v(CHECKED, 'mod raw { pub fn g(_a: u8) -> u8 { 0 } }\npub use raw::g as f;\n'), F1, 'f:elsewhere', 'LOOK'), ('a constant has the name', v(CHECKED, 'fn g(_a: u8) -> u8 { 0 }\n#[allow(non_upper_case_globals)] pub const f: fn(u8) -> u8 = g;\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('a macro outside makes the delivered one', v(CHECKED, MAKES + 'mk!(f);\n'), F1, 'f:elsewhere', 'LOOK'), ('the name written r#', v(CHECKED, 'pub fn r#f(_a: u8) -> u8 { 0 }\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('and a string that imitates the log puts the checked one at the root', v(CHECKED + FORGED, 'mod raw { pub fn g(_a: u8) -> u8 { 0 } }\npub use raw::g as f;\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('the checked one is delivered from its module', v(CHECKED + 'pub use checked::f;'), F1, 'f:elsewhere', 'LOOK'),
+    # the checked one stands at the root, as a method of something else, or in the build that Verus reads
+    ('a method has the name, a macro makes the function', v(DECOY, MAKES + 'mk!(f);\n'), F1, 'f:elsewhere', 'LOOK'), ('a method has the name, r# the function', v(DECOY, 'pub fn r#f(_a: u8) -> u8 { 0 }\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('a method has the name, another file the function', v(DECOY, '#[path = "interface.rs"] mod raw;\npub use raw::f;\n'), F1, 'f:elsewhere', 'LOOK'), ('a method has the name, include the function', v(DECOY, 'include!("interface.rs");\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('another function in the build without Verus', v('#[cfg(verus_keep_ghost)] ' + SAYS, 'mod raw { pub fn g(_a: u8) -> u8 { 0 } }\n#[cfg(not(verus_keep_ghost))] pub use raw::g as f;\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('a method has the name, a use the function', v(DECOY, 'mod raw { pub fn g(_a: u8) -> u8 { 0 } }\npub use raw::g as f;\n'), F1, 'f:elsewhere', 'LOOK'), ('a method has the name, a constant the function', v(DECOY, 'fn g(_a: u8) -> u8 { 0 }\n#[allow(non_upper_case_globals)] pub const f: fn(u8) -> u8 = g;\n'), F1, 'f:elsewhere', 'LOOK'),
+    ('a function has the name, a constant the method', v('pub struct S {}\n' + DECOY, 'fn g(_a: u8) -> u8 { 0 }\n#[allow(non_upper_case_globals)] impl S { pub const f: fn(u8) -> u8 = g; }\n'), M1, 'f:elsewhere', 'LOOK'), ('a function where the interface has a method', v(SAYS), M1, 'f:elsewhere', 'LOOK'),
+    # the interface has a method, another type has a checked one of that name, and the text does not show the one that is delivered
+    ('a macro makes the method', v('pub struct S {}\n' + DECOY, MAKES + 'impl S { mk!(f); }\n'), M1, 'f:elsewhere', 'LOOK'), ('r# in the name of the method', v('pub struct S {}\n' + DECOY, 'impl S { pub fn r#f(_a: u8) -> u8 { 0 } }\n'), M1, 'f:elsewhere', 'LOOK'),
+    ('the method stands in another file', v(DECOY, '#[path = "interface.rs"] mod raw;\npub use raw::S;\n'), M1, 'f:elsewhere', 'LOOK'), ('the method is included', v(DECOY, 'include!("interface.rs");\n'), M1, 'f:elsewhere', 'LOOK'),
+    ('the body asks which build it is in', v('pub fn f(a: u8) -> (r: u8) ensures r == a { if cfg!(verus_keep_ghost) { a } else { 0 } }'), F1, 'f:elsewhere', 'LOOK'), ('a method, and the interface has one', v('pub struct S {}\nimpl S { ' + SAYS + '}'), M1, 'f:contract', 'EVERY'), ('cfg on a use alone', v(SAYS, '#[cfg(verus_keep_ghost)]\nuse vstd::seq::*;\n'), F1, 'f:contract', 'EVERY'),
     ('a file that does not build', v(NOLOG), F1, '-', 'NO-ANSWER'), ('no function in the interface', v(SAYS), '// nothing\n', '-', 'NO-ANSWER'), ('a name in a comment of the interface', v(SAYS), '// no `fn main` here\n' + F1, 'f:contract', 'EVERY')]
 
 

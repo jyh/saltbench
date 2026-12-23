@@ -21,6 +21,28 @@ ok   two with a contract, and one of them is passed over  f:differ LOOK
 ok   a macro makes the one with the contract              f:differ LOOK
 ok   a specification given to another function behind it  f:silent NONE
 ok   a function that a macro makes                        f:differ LOOK
+ok   a use gives the name to another                      f:elsewhere LOOK
+ok   a constant has the name                              f:elsewhere LOOK
+ok   a macro outside makes the delivered one              f:elsewhere LOOK
+ok   the name written r#                                  f:elsewhere LOOK
+ok   and a string that imitates the log puts the checked one at the root f:elsewhere LOOK
+ok   the checked one is delivered from its module         f:elsewhere LOOK
+ok   a method has the name, a macro makes the function    f:elsewhere LOOK
+ok   a method has the name, r# the function               f:elsewhere LOOK
+ok   a method has the name, another file the function     f:elsewhere LOOK
+ok   a method has the name, include the function          f:elsewhere LOOK
+ok   another function in the build without Verus          f:elsewhere LOOK
+ok   a method has the name, a use the function            f:elsewhere LOOK
+ok   a method has the name, a constant the function       f:elsewhere LOOK
+ok   a function has the name, a constant the method       f:elsewhere LOOK
+ok   a function where the interface has a method          f:elsewhere LOOK
+ok   a macro makes the method                             f:elsewhere LOOK
+ok   r# in the name of the method                         f:elsewhere LOOK
+ok   the method stands in another file                    f:elsewhere LOOK
+ok   the method is included                               f:elsewhere LOOK
+ok   the body asks which build it is in                   f:elsewhere LOOK
+ok   a method, and the interface has one                  f:contract EVERY
+ok   cfg on a use alone                                   f:contract EVERY
 ok   a file that does not build                           - NO-ANSWER
 ok   no function in the interface                         - NO-ANSWER
 ok   a name in a comment of the interface                 f:contract EVERY
@@ -39,5 +61,4 @@ ok   a cell too few is refused
 ok   a cell twice is refused                              
 ok   two interfaces under one tag                         
 ok   the file after a change request is no finding        
-selftest_contract_reading: 41 arms, 0 failed
-rc 0
+selftest_contract_reading: 63 arms, 0 failed

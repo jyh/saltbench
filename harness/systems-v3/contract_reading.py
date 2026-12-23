@@ -6,10 +6,11 @@ WHICH FUNCTIONS: those of `interface.rs`, the customer's own file, as the custom
 cell without one with the first commit. The file in the working tree and the tags `statement-<N>` are the subject's own and are not asked. OUT gets one row for each cell, for part K of N:
   stated      `root` or the tag, and the hash of that interface.rs. The cells of one task in one block were given one file: two hashes under one tag are a finding
   contract    how many of those functions stand inside `verus!` with an `ensures` or a `returns` clause
-  silent      how many stand inside it with neither: nothing is claimed of what they return or leave behind
+  silent      how many stand inside it with neither: they claim nothing themselves of what they return or leave behind
   outside     how many stand outside it: Verus never reads them
   look        how many a person has to look at: `absent`, not there by that name; `external`, whose contract is assumed; `twice`, when the name stands more than once and not in the same way; `differ`,
-              when the two methods do not agree
+              when the two methods do not agree; `elsewhere`, when a checked function has the name and it is not certain that it is the one that is delivered: it stands in a module, or is a method where
+              the interface has a function, or the file has a way to give the name to one that neither method shows (WAYS)
   which       each function with its word
   check_trace the word of the function that judges a trace by the statement: it is no function of the interface
   claims      EVERY function has a contract | SOME have | NONE has | LOOK: one of them at least is for a person | NO-ANSWER: Verus wrote no log, or there is no file or no interface to read
@@ -18,14 +19,19 @@ TWO METHODS, and a word is given only when both say it: the text of the file wit
 shows neither, and the log does. The subject's strings stand in the log too, each on one line, so none can begin a function there; the text has none.
 --tally PROOFS OUT: the lines for the result. PROOFS is the table of proof_reading.py over the same cells; the two are joined by cell, and the hash of the file has to be the same in both.
 It is not a score: a pass is the withheld suite's.
-LIMIT: `contract` says that a clause is there, and not what it is worth: a clause that speaks of a length alone, or that is always true, counts. So EVERY is an upper bound. The tags are in the
+LIMIT: `contract` says that a clause is there, and not what it is worth: a clause that speaks of a length alone, or that is always true, counts, and so does one behind a `requires` that is never so. So EVERY is an
+upper bound. NONE is one too: a delivered function that only hands its arguments to a checked one is `silent` or `outside`. The tags are in the
 cell's own repository, where a subject could move them: `stated` is there to show it.
 The two methods are those of evidence/verus-contracts-2026-12-23, and this program takes them from there: run it from a checkout."""
 import collections, concurrent.futures as cf, csv, hashlib, os, re, shutil, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../../evidence/verus-contracts-2026-12-23')]
 import proof_reading as P, contracts as C, vir as V
-WORDS = ('contract', 'silent', 'outside'); LOOK = ('absent', 'external', 'twice', 'differ')
+WORDS = ('contract', 'silent', 'outside'); LOOK = ('absent', 'external', 'twice', 'differ', 'elsewhere')
+# a function at the root of the file, or a method in an `impl` there, by the path that Verus gives it. Rust has room for one `f` at the root: beside a checked one no `use`, constant or macro can put another there
+ROOT = re.compile(r'(?m)^\(@ "[^"\n]*" \(Function\n\s*:name \(Fun :path "solution!(impl&%\d+\.)?(\w+)\."\)')
+# but for a build that is not the one that Verus reads (an attribute on a `use` alone gives no function). A method leaves room for one of another type, which the text shows unless a macro makes it, its name is written `r#f`, or it stands in another file
+WAYS = re.compile(r'\bcfg(?:_attr)?\s*\((?![^\]]*\]\s*(?:pub\s+)?use\b)|\bcfg!|\bfn\s+\$|\br#\w|\bmod\s+\w+\s*;|\binclude!')
 HEAD = 'model problem field extras root cell sha256_16 stated contract silent outside look which check_trace claims'.split()
 
 
@@ -46,6 +52,12 @@ def asked(rs):
     return list(dict.fromkeys(re.findall(r'\bfn\s+(\w+)', C.bare(rs.decode('utf-8', 'replace')))))
 
 
+def methods(rs):
+    """the names that are functions of an `impl` in the interface; the others stand by themselves"""
+    t = C.bare(rs.decode('utf-8', 'replace')); spans = [(m.end() - 1, C.close(t, m.end() - 1)) for m in re.finditer(r'\bimpl\b[^{;]*\{', t)]
+    return {m[1] for m in re.finditer(r'\bfn\s+(\w+)', t) if any(a < m.start() < b for a, b in spans)}
+
+
 def in_text(t, name):
     """the word of every executable function of that name in the blanked text; contracts.says takes the best of them, and here a second one is not to be lost"""
     spans = [(m.end() - 1, C.close(t, m.end() - 1)) for m in re.finditer(r'\bverus!\s*[({\[]', t)]; got = []
@@ -63,6 +75,12 @@ def word(text, log):
     return 'absent' if not text else text[0] if len(set(text)) == 1 else 'twice'
 
 
+def placed(w, name, method, t, log):
+    """the word, but for a contract that may be another function's than the one that is delivered: of its kind there has to be a checked one at the root. A method leaves room for a constant of its type by that name"""
+    here = (method, name) in {(bool(m), n) for m, n in ROOT.findall(log)} and not (method and re.search(r'\bconst\s+%s\b' % name, t))
+    return 'elsewhere' if w == 'contract' and (not here or WAYS.search(t)) else w
+
+
 def claims(words):
     if any(w in LOOK for w in words): return 'LOOK'
     n = words.count('contract'); return 'EVERY' if n == len(words) else 'SOME' if n else 'NONE'
@@ -77,9 +95,10 @@ def one(r):
         row += [hashlib.sha256(raw).hexdigest()[:16], stated]; log = os.path.join(d, 'vir')
         rc, _ = P.run(d, '--crate-type=lib', '--crate-name', 'solution', '--no-verify', '--log', 'vir', '--log-dir', log); held = None
         if rc == 0 and os.path.isfile(log + '/crate.vir'):
-            with open(log + '/crate.vir', encoding='utf-8', errors='replace') as f: held = V.functions(f.read())
+            with open(log + '/crate.vir', encoding='utf-8', errors='replace') as f: vir = f.read()
+            held = V.functions(vir)
         if held is None or not F: return row + ['-'] * 6 + ['NO-ANSWER']
-        t = C.bare(raw.decode('utf-8', 'replace')); W = {f: word(in_text(t, f), held.get(f, [])) for f in F + ['check_trace']}; c = collections.Counter(W[f] for f in F)
+        t = C.bare(raw.decode('utf-8', 'replace')); M = methods(rs); W = {f: placed(word(in_text(t, f), held.get(f, [])), f, f in M, t, vir) for f in F + ['check_trace']}; c = collections.Counter(W[f] for f in F)
         return row + [str(c[w]) for w in WORDS] + [str(sum(c[w] for w in LOOK)), ' '.join('%s:%s' % (f, W[f]) for f in F), W['check_trace'], claims([W[f] for f in F])]
     except AssertionError:      # the log holds something that no function of Verus looks like
         return row[:8] + ['-'] * 6 + ['NO-ANSWER']
