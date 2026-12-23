@@ -8,5 +8,7 @@ the run box; these tables are what it needs. No model was called.
 | `episodes.tsv` | the 20 landed episodes of the run's folder: tokens by class, the model that served, the referee's last line, the gates of the check, and how much each episode had written |
 | `quota-constant-episodes.tsv` | the 45 S2-Lean episodes behind the constant 2.19, with their tokens by class |
 | `read_run_box.py` | the program that made both |
+| `functions-ep-34aa0535.tsv` | added 2026-12-23: the verifier's answer for each function of the one unfinished proof that reads above zero |
+| `by_function.py` | the program that made it |
 
 `harness/s2rust/RESULT-DT-sonnet-probe-2026-09-02-tables-verify.py` runs `dt_quote.py` on these tables and compares its output with the RESULT, line for line.
