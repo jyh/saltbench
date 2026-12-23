@@ -1,0 +1,15 @@
+# deep-swe at 0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea, licence Apache-2.0. manifest.json has sha256 f987b656fe75e20eeb7a050ec1b3c5d692cc8f102dfe7caca45906616b5ae879
+# source `entries`: what stands in the folder tasks/, directories and files. The two others: tasks by language
+source	what	n
+entries	directories	113
+entries	files	4
+manifest.json	typescript	35
+manifest.json	python	34
+manifest.json	go	34
+manifest.json	rust	5
+manifest.json	javascript	5
+task.toml	typescript	35
+task.toml	go	34
+task.toml	python	34
+task.toml	rust	5
+task.toml	javascript	5

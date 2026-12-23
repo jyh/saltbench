@@ -27,7 +27,7 @@
 # SOMEWHERE harness/systems-v3/RESULT-gemini-blockWA-pro-2026-11-15.md
 result	command
 RESULT-DT-sonnet-probe-2026-09-02.md	python3 harness/s2rust/RESULT-DT-sonnet-probe-2026-09-02-tables-verify.py
-RESULT-DY-deepswe-scout-2026-09-02.md	NONE
+RESULT-DY-deepswe-scout-2026-09-02.md	python3 harness/s2rust/RESULT-DY-deepswe-scout-2026-09-02-tables-verify.py
 RESULT-amend11-stageC-2026-09-01.md	python3 harness/s2lean/RESULT-amend11-stageC-2026-09-01-tables-verify.py
 RESULT-amend13-AW-2026-09-02.md	python3 harness/s2lean/RESULT-amend13-AW-2026-09-02-tables-verify.py
 RESULT-amend15-stage0-2026-09-01.md	NONE

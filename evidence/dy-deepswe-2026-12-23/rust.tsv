@@ -1,0 +1,9 @@
+# deep-swe at 0b9fabbb63b9104d678fe965e1632f2dd9eaa2ea, licence Apache-2.0. manifest.json has sha256 f987b656fe75e20eeb7a050ec1b3c5d692cc8f102dfe7caca45906616b5ae879
+# crates: the folders that hold the src/ of the files. added: added lines; with_headers: every line that begins with +, the names of the files too. The markers are counted on the added
+# lines, as words; but `thread` is counted inside a longer word too, and Cell_anywhere counts `Cell<` in `RefCell<` too
+task	repo	files	crates	added	with_headers	async	unsafe	RefCell	Cell	Rc	SystemTime	thread	Cell_anywhere
+boa-hierarchical-evaluation-cancellation	boa-dev/boa	7	1	546	553	2	1	8	1	1	0	0	6
+fd-deterministic-multi-key-sorting	sharkdp/fd	5	1	642	647	0	0	0	0	0	6	1	0
+oxvg-structural-selector-preservation	noahbald/oxvg	3	2	816	819	0	0	1	0	0	0	0	1
+pest-character-class-coalescing	pest-parser/pest	5	4	471	476	0	0	0	0	0	0	0	0
+wasmi-trap-coredumps	wasmi-labs/wasmi	11	1	596	607	0	3	0	0	0	0	0	0

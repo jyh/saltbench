@@ -107,4 +107,4 @@ def check(path):
     D.phrase('`%s` wrote %d helpers and reads %s, so' % (e, len(helpers), R[e]['verified'])); D.phrase('a helper, `%s`, whose body is empty' % bad['function']); return D
 
 
-main(check, os.path.join(ROOT, N + '.md'), '670647102a52')
+main(check, os.path.join(ROOT, N + '.md'), '670647102a52', '02aa4510a9ce')

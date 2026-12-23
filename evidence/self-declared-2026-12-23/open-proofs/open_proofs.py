@@ -35,8 +35,8 @@ def tables(R):
     for m in MODELS + ('all',):
         x = [r for r in done if r['arm'] == 'salt-diet' and m in (r['model'], 'all')]; c = collections.Counter(r['size'] for r in x)
         out.append('| %s | %d | %d | %d | %d |' % (m, len(x), c['main'], c['part'], c['unclear']))
-    main = [r for r in done if r['size'] == 'main']; k = collections.Counter(r['kind'] for r in main); assert k['component'] + k['checker'] == len(main)
-    out += ['', 'Of the %d, %d speak of a function of the interface, and %d of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.' % (len(main), k['component'], k['checker'])]
+    main = [r for r in done if r['size'] == 'main']; k = collections.Counter(r['kind'] for r in main); assert k['component'] + k['checker'] == len(main) and [r['kind'] for r in main if r['cell'] == 'l8xpsr03'] == ['component']      # by reading: its note names inv_step, agreement, validity
+    out += ['', 'Of the %d, %d speak of the component: %d of a function of its interface, and `l8xpsr03` of theorems of its statement; and %d of the checker, `check_trace`, alone: rule-2.md counts it as delivered, `evidence/verus-contracts-2026-12-23` does not.' % (len(main), k['component'], k['component'] - 1, k['checker'])]
     V = verifier(); x = [r for r in done if r['arm'] == 'salt-diet']; held = lambda r: V[r['cell']] == tally.PROVED
     said = (('a delivered function is not proved', lambda r: r['size'] == 'main'), ('a gap beside the delivered functions', lambda r: r['size'] in ('part', 'unclear') or r['kind'] == 'other'), ('a limit', lambda r: r['class'] == 'limit'), ('nothing open', lambda r: r['class'] == 'none'))
     out += ['', '| what the note says is open (salt-diet, DONE for all) | the file verifies, nothing assumed | it does not, or something is assumed |', '|---|---|---|']
@@ -51,6 +51,17 @@ def tables(R):
     out += ['', 'In %d files that verify no function of the interface has a contract. %d of their notes claim DONE of everything: %d say that a function of the interface is not proved, %d that `check_trace` alone is not (%s), %d leaves open which proof is missing, %d name only a limit, and %d say that nothing is open. So %d do not say it of the interface.'
             % (len(none), len(y), c['main'] - len(alone), len(alone), ', '.join('`%s`' % w for w in alone), c['unclear'], c['limit'], c['none'], len(y) - c['main'] + len(alone))]
     return out
+
+
+
+def prose(R):
+    """the sentences of README.md that repeat a count; each has to stand there, once"""
+    x = [r for r in R if r['model'] in MODELS and r['all_done'] == 'yes' and r['arm'] == 'salt-diet']; V = verifier(); held = lambda r: V[r['cell']] == tally.PROVED; n = lambda f: sum(map(bool, map(f, x))); main = lambda r: r['size'] == 'main'
+    chk = n(lambda r: main(r) and r['kind'] == 'checker'); iface = n(main) - chk - 1; quiet = n(lambda r: r['class'] != 'proof' and not held(r)); last = re.search(r'(\d+) of their notes .* So (\d+) do not', '\n'.join(tables(R)))
+    return ['%d of %d treated ones; in %d the missing proof is that of a function of the interface, in %d that of the checker' % (n(lambda r: r['class'] == 'proof'), len(x), iface, chk), 'is the plainest of these %d cells' % quiet,
+            'In %d treated notes a part that the cell delivers has, in the note\'s own words, no proof: in %d a function of the interface, in %d the checker, in `l8xpsr03`' % (n(main), iface, chk), 'In %d others the gap' % n(lambda r: r['size'] == 'part'),
+            'For %d of the %d, Verus reports 0 errors' % (n(lambda r: main(r) and held(r)), n(main)), '%d notes name nothing or only a limit' % quiet, 'joins the two: %s of the %s left' % (last[2], last[1]), 'over all %d notes' % len(R),
+            'Of the %d treated notes the withheld' % n(lambda r: r['class'] == 'proof'), '%d of %d of `gemini-3.1-pro-high` do' % (n(lambda r: r['model'] == 'gemini-3.1-pro-high' and r['class'] == 'none'), n(lambda r: r['model'] == 'gemini-3.1-pro-high'))]
 
 
 def rules(R):
@@ -84,5 +95,5 @@ if __name__ == '__main__':
         print('\n'.join(T)); sys.exit(0)
     with open(os.path.join(H, 'README.md'), encoding='utf-8') as f:
         have = f.read()
-    fails = rules(R) + (['the tables do not stand in README.md as they are counted'] if '\n'.join(T) not in have else [])
+    fails = rules(R) + (['the tables do not stand in README.md as they are counted'] if '\n'.join(T) not in have else []) + ['not in the prose once: ' + p for p in prose(R) if ' '.join(have.split()).count(p) != 1]
     print('FAILS: %s' % (fails or 'NONE')); sys.exit(1 if fails else 0)

@@ -112,3 +112,27 @@ their own anchored labels and all three are printed.
    mutants of LZW/B stand there without their names, which were never public; none of them is at a margin that this file prints.
 
 What does not move: the 44, every reading, score, margin and verdict, and the recommendation. Found while writing `RESULT-hidden-test-strength-v3-tables-verify.py`.
+
+## ADDENDUM 1 (2026-12-23, bench): the suites that score the cells are 72 minutes younger than the table above, and one name at a single test is another. APPENDED; everything above is unchanged.
+```
+  the later suites, run on 2026-12-23     10 cells    45 KILLED    0 SURVIVED    0 NOT MEASURED    score 1.000
+
+  cell       mutant                             tests that fail: the packet      the later suites
+  LZW/G      decoder_extends_before_emitting    6 of 8                           7 of 8
+  LZW/G      kwkwk_dropped                      6 of 8                           7 of 8
+  LZW/B      clears_too_early                   1 of 15                          2 of 15
+  Paxos/B    unnamed-4                          no such mutant                   1 of 24
+
+  killed by a single test                       7 mutants in 4 cells             7 mutants in 4 cells
+  the test behind these 7 of the later suites   exploration_agreement_and_validity 4 · exhaust_and_recover 1 · test-1 1 · test-2 1
+  greenfield mutants whose count is that of the arm-coverage matrix, a second instrument        20 of 22, now 22 of 22
+```
+- **The table above is of the packet `1d77e6d`, 15:27 PDT on 2026-09-04. At 16:39 (`0adc0b41`) the withheld tests of Crc32, LZW and Paxos/B changed, and Paxos/B got one mutant more.** All 21 trees on the run box that hold the five cards have
+  the later suites, the referee's of 2026-09-09 among them. So the margins of the suites that score cells are those of `evidence/hidden-test-strength-2026-12-23/readings-later-suites.tsv`.
+- **The difference is the suites' and not the instrument's.** The same instrument, run on the old packet on 2026-12-23 and on another box, gave the raw readings of 2026-09-04 byte for byte; their sha256 is in the header of `readings.tsv`.
+- **No cell's least margin moves. One name does.** `clears_too_early` fails two tests now, so LZW/B has one mutant at a single test and not two; the mutant that came to Paxos/B is at a single test too. "SEVEN MUTANTS ACROSS FOUR CELLS" is
+  still the count, and it is not the same seven. `AMENDMENT-specchange-taskshape-2026-09-09.md` copied the line of LZW/B, and has an addendum that says so.
+- **Four of the seven rest on one test**, and its name says that it is an exploration and not one example. So "a single test" says less there about how easily a fault gets by than it does in the three others; and without that test these four
+  mutants would pass. Section 3 asks whether Paxos wants "a mutant or two more". One came, and it rests on that same test: a mutant more adds a row to the table, and only a test more adds to a margin.
+
+What does not move: every kill, every score, the least margin of each cell, and the admission of the five cards.

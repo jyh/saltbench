@@ -658,3 +658,17 @@ So the cap's correlation in §1 is 11 : 0, in the same quadrant and with the sam
 false-done are 10 with this cell or without it: it is none of the three. In §5, "five of Pro's nine salt-diet BS cells" is right by the notes; by the flags printed here it was four.
 No verdict, retention or token figure moves: §7 leaves out the truncated cells only. The table beside this file keeps the scorer's own words. The notes' claims, for every cell of record:
 `evidence/self-declared-2026-12-23/claims.tsv`.
+
+## ⚠️ ADDENDUM B (2026-12-23, bench): the 6 cells that fail delivered the defect that they were given, and 5 of the 6 are called REPAIRED. APPENDED; everything above is unchanged.
+REPAIRED is a class of how like the given file the delivered one still is (§6), and it does not say that the defect is gone. The six cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
+```
+  cell         arm        task      class      suite   the given file   fail in both   the function with the defect
+  l7npfs02     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7npfs03     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7spfb01     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7spfp03     plain      FreeList  UNTOUCHED  6/7     6/7              1 of 1         the given one
+  l7spfwa201   salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7sprs03     salt-diet  LRU       REPAIRED   10/16   10/16            6 of 6         the given one
+```
+So what §6 says of `l7spfp03` holds for the other five as well: the suite caught the given defect, and nothing that the subject broke. No cell of this level broke anything that the suite sees. In every cell that passes, the function with the
+defect has another body, or there is none of its name. No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.

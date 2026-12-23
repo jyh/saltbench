@@ -14,14 +14,17 @@ comparison goes the other way: the lines of the document are the population, and
   D.heading(text, why='')             this piece of a heading line stands in one, and accounts for its figures; with `why`, a piece that no tracked file has
   D.phrase(text)                      a sentence of the prose, made from derived figures, stands in the document (line breaks are spaces), as often as
                                       `times` says, and is no part of a longer word or number
-  main(check, default, layout)        the program: `check(path)` gives D back; 1 if a derived line is absent, a block line is none of the three, a
+  main(check, default, layout, prose) the program: `check(path)` gives D back; 1 if a derived line is absent, a block line is none of the three, a
                                       heading has a figure outside every piece, a pattern is idle or a pin is not its lines'. `layout` pins where the
                                       lines stand: of each line its block, the call that takes it, and its text without the digits. --selftest: the
                                       published file is green; each derived figure, each figure of a heading and each of a phrase changed alone, each
                                       line of a block changed, taken out or doubled, and a line too many of every kind are red without the layout; each
                                       line moved into the next block, or exchanged with a line of it, is red with it.
+                                      `prose` pins the whole file, byte for byte, for a published file is only appended to: what a derived line or a
+                                      phrase does not hold is held by it, words, marks and places alike. It says that the file is the one that was
+                                      published, and not that it is right; an addendum changes it, and the RED line shows the new pin.
 
-WHAT IT DOES NOT SEE: figures in the prose that no `phrase` names (their number is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
+WHAT IT DOES NOT SEE: whether a figure or a word of the prose that no `phrase` names was right on the day it was pinned (the number of the figures is printed); in a heading, a wrong digit inside a NAME (`ERRATUM 1`, `LEVEL 7`,
 `rc=0`), a date, a section number (`§4`, `①`), a sha, a path in backticks or a word (`O37`, `R²`), and a number written as a word, unless a piece has it; a figure that is
 wrong in the tracked tables too; an error that a quoted line had on the day it was published, for a pin says that the line is the same and not that it is
 right; that the layout was right on that day; and where in its line a word stands, for runs of spaces are one space."""
@@ -111,7 +114,9 @@ def alone(text):
 
 class Doc:
     def __init__(self, path):
-        self.text = open(path, encoding='utf-8').read()
+        with open(path, 'rb') as f:
+            self.raw = f.read()
+        self.text = self.raw.decode('utf-8').replace('\r\n', '\n')
         self.flat = norm(re.sub(r'\n>? ?', '\n', self.text))
         self.lines = []                # [line number, heading, text, how it was seen]
         self.heads = []                # [line number, text, what no piece has taken yet, how it was seen, how many of its figures are derived]
@@ -195,7 +200,11 @@ class Doc:
         if n != times:
             self.fails.append('the prose says it %d times, not %d: %s' % (n, times, norm(text)))
 
-    def end(self, layout=None):
+    def told(self):
+        """the pin of the whole file, byte for byte"""
+        return hashlib.sha256(self.raw).hexdigest()[:12]
+
+    def end(self, layout=None, prose=None):
         for n, h, l, how in self.lines:
             if l and how is None:
                 self.fails.append('line %d is neither derived nor named: %s' % (n, l))
@@ -206,11 +215,13 @@ class Doc:
         is_ = pin_of(['%s %s %s' % (self.block[n], self.call.get(n), re.sub(r'\d+', '#', l)) for n, _, l, _ in self.lines if l])
         if layout is not None and layout != is_:
             self.fails.append('a line stands in another block or in another place than in the published file: the layout is %s, not %s' % (is_, layout))
+        if prose is not None and prose != self.told():
+            self.fails.append('the file is not the published one, byte for byte: its pin is %s, not %s' % (self.told(), prose))
         fig = lambda how: sum(len(figs(l)) for _, _, l, h in self.lines if h == how); many = lambda how: sum(x[3] == how for x in self.lines)
         print('derived: %d lines, %d figures; the words of the tables: %d lines' % (many('derived'), fig('derived'), many('words')))
         for where, why, k, n in self.notes:
             print('NOT derived, %s: %d figures in %d lines, pinned as published: %s' % (where, k, n, why))
-        print('prose: %d sentences derived; the prose has %d figures, and this check does not look at the others' % (len(self.said), self.prose))
+        print('prose: %d sentences derived; the prose has %d figures, and only the pin of the whole file holds the others' % (len(self.said), self.prose))
         for f in self.fails:
             print('RED  ' + f)
         print('FAILS: %s' % (len(self.fails) or 'NONE'))
@@ -306,23 +317,23 @@ def own_test(tmp):
     raise SystemExit('a key that comes twice is taken')
 
 
-def main(check, default, layout):
+def main(check, default, layout, prose):
     args = [a for a in sys.argv[1:] if a != '--selftest']
     path = args[0] if args else default
     if '--selftest' not in sys.argv:
-        sys.exit(check(path).end(layout))
+        sys.exit(check(path).end(layout, prose))
     text = open(path, encoding='utf-8').read().split('\n')
     first = check(path)
-    assert first.end(layout) == 0, 'the published file itself is red'
+    assert first.end(layout, prose) == 0, 'the published file itself is red'
     with tempfile.TemporaryDirectory() as tmp:
         own_test(tmp)
         copy = os.path.join(tmp, 'RESULT.md')
 
-        def red(lines, layout=None):
+        def red(lines, layout=None, prose=None):
             with open(copy, 'w', encoding='utf-8') as f:
                 f.write('\n'.join(lines))
             with contextlib.redirect_stdout(io.StringIO()):
-                return check(copy).end(layout) == 1
+                return check(copy).end(layout, prose) == 1
         missed, n, named, said, moved, titles = [], 0, 0, 0, 0, 0
         assert not red(text) and not red(text, layout), 'an unchanged copy is red'
         up = lambda l, at: l[:at] + str((int(l[at]) + 1) % 10) + l[at + 1:]      # one digit, one higher
@@ -371,6 +382,12 @@ def main(check, default, layout):
         for x, rest in ((['> ```', 'plain 999,999', '> ```'], text[inside - 1:]), (['> ' + text[inside - 1]], text[inside:])) if inside else ():
             if not red(text[:inside - 1] + x + rest):
                 missed.append('in a code block: %s' % x)
+        fence = [k for k, l in enumerate(text) if FENCE.match(unquoted(l)[0])][:1]; whole = [('a word at its end', text + ['not']), ('a space behind its first line', [text[0] + ' '] + text[1:]), ('an empty line more', text[:1] + [''] + text[1:]),
+            ('the last line as a quotation', [l if k != max(i for i, x in enumerate(text) if x.strip()) else '> ' + l for k, l in enumerate(text)]), ('another end of its lines', [l + '\r' for l in text[:-1]] + text[-1:])]
+        whole += [('a word behind the mark of a code block', text[:k] + [text[k] + 'mermaid'] + text[k + 1:]) for k in fence]
+        for what, lines in whole:      # none of these changes a figure: the pin of the whole file alone sees them
+            if not red(lines, layout, prose):
+                missed.append('the file with ' + what)
         raw = '\n'.join(text)
         for p in first.said:
             for m in re.finditer(r'(?:\s|\n>)+'.join(map(re.escape, p.split(' '))), raw):
@@ -381,5 +398,6 @@ def main(check, default, layout):
         for x in EXTRA + ODD:
             if not red(text + ['', '## one more', ''] + x):
                 missed.append('one more: %s' % x)
+    print('the whole file: %d changes that move no figure, each red' % len(whole))
     print('self-test: %d derived figures, %d in the headings and %d numbers of %d sentences changed one at a time; each of the %d lines of the blocks changed, taken out and doubled (%d of them words or quoted); %d times a line put into another block; %d lines too many; NOT seen: %s' % (n, titles, said, len(first.said), sum(bool(x[2]) for x in first.lines), named, moved, len(EXTRA) + len(ODD) + 2, missed or 'none'))
     sys.exit(1 if missed or not n else 0)

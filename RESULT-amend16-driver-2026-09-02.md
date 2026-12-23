@@ -370,3 +370,14 @@ same early stop. My one adopted caveat: **quote it from Sonnet's own curve**, ne
 The two blind episodes are derived here for the first time: their manifests are still on the run box, and the fields that this file quotes are in
 `evidence/amend16-regime-boundary-2026-09-02/run-box-manifests-2026-12-22.tsv`. What does not move: P0 = 9 of 10, every token, every price, the
 predictions and the 81%. Found by `harness/s2rust/RESULT-amend16-driver-2026-09-02-tables-verify.py`.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): the 8 of `ep-34aa0535` in §6.1 is no distance, and "plausibly 10/10" has nothing under it. APPENDED; everything above is unchanged.
+§6.1 reads the last line of the one failure, `8 verified, 1 errors`, as one obligation short, and takes from it that the true ceiling is plausibly 10/10. The file, asked function by function:
+```
+  the 8 that verify    the task's own lemma, and 7 of the 8 helper lemmas that the agent wrote
+  the 1 error          the other helper, on which the task's own lemma rests: its body is empty
+  the first write      call 36 of 40
+```
+The task's own lemma verifies because it may use what the helper states, and that helper is the step that had to be shown. Nothing of it was written. So the count says how many small lemmas stood beside the open step, and not how much was
+left. What stands of §6.1: a higher cap can only raise the count of passes, so 9 of 10 is a lower bound. Whether the tenth would have passed is not measured, and neither is that the room for `a2` is smaller than the read showed.
+No verdict, token or price moves. Sources: `evidence/dt-sonnet-probe-2026-12-22/functions-ep-34aa0535.tsv` and `episodes.tsv` there; `RESULT-DT-sonnet-probe-2026-09-02.md`, ERRATUM 2, says the same of the figure where that file quotes it.
