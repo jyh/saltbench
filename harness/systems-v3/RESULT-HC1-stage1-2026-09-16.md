@@ -314,3 +314,13 @@ different route, reproduced to the cent from a capture taken in a different unit
 three distinct ways when I break it. **A2.3's two units disagree and the addendum explains the disagreement with
 arithmetic rather than interpretation, refuses to let a bigger number resolve an unresolved reading, and states
 that every figure in it is a lower bound. Nothing here re-opens §2's three kinds, and nothing should.**
+
+---
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): how many placebo readings sit below parity, who saw the countdown, and one ratio that is no floor. APPENDED; everything above is unchanged.
+1. **§3, "Four of five sit below parity and one above": three of the five sit below parity (FreeList, LRU, Paxos) and two above (Crc32, LZW).** The line of figures above that sentence is right, and so is what follows it: no reading is taken from the pattern.
+2. **§4, "the countdown was actually seen in 12": that is the count for the main conversation alone.** In the same file (`budget-read-column/census-45.out`) in six more cells a sub-agent read the file and saw it. Either way of seeing it was open in 18 of 45: placebo 6 · plain 6 · salt-diet 6. What the main agent learned from its sub-agent is not measured. §3b's outcome does not rest on it.
+3. **ADDENDUM 2, A2.3, "every figure here is a lower bound, and the bias runs one way": true of the premiums in dollars and in T, not shown for the output premium of Paxos, which is also the MEDIAN of that column (1.324×).** An interrupted turn loses its output, and three plain cells have one. `hc1pp03`, with three cut turns, has 242,432 output tokens, 1.8 % under the median of its arm.
+   With a little more it would pass that median, and the ratio could be as low as 1.153×; the capped cell `hc1ps01`, which is the salt-diet median, pulls the other way. So the direction of that one ratio is not known.
+
+What does not move: every price, token count, median, ratio and verdict.

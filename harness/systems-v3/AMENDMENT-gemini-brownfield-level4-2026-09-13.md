@@ -748,3 +748,6 @@ two names and a question each, rather than a warning to be careful.
 The text above counts them as stopped by the limit of a turn. That is the word of the turn loop for them, and it is right for `s3ft02` alone. `s3ft03`, `s3ps02`, `s3ps03` ended within 23 s of the first refusal, 3,574 s after their start:
 the fence of that wave did not let the client fetch a new token. The fence of this level does. The caps stay as they were registered.
 `RESULT-stage3-2026-09-12.md`, ERRATUM 1, has the table.
+
+## NOTE (2026-12-23, gemini) on row 1 of §L6, the served model — appended; nothing registered moves
+Row 1 was read of the main conversation of each cell, and from the model that the launch asked for, because no result of the client names one. There it holds for all of them. The client's own record agrees on the model, and on the high setting as what was sent. Row 1 had not been asked of the sub-agents. In 3 of the 12 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.

@@ -1,0 +1,80 @@
+
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | LZW | 1,232,089 | ≥ 16,675,231 | 1,598,032 | 23,814,589 |
+  NEW  | gemini-3.1-pro-high | LZW | 1,232,089 | ≥ 12,231,100 | 1,598,032 | ≥ 16,822,956 |
+  OLD  | gemini-3.8-flash-high | LZW | 4,244,069 | ≥ 23,941,795 | 5,147,496 | 18,215,862 |
+  NEW  | gemini-3.8-flash-high | LZW | 4,244,069 | ≥ 12,057,256 | 5,147,496 | 18,215,862 |
+
+## T2 · brownfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | FreeList | 1,949,814 | ≥ 15,550,480 | 1,822,259 | 34,282,120 |
+  NEW  | gemini-3.1-pro-high | FreeList | 1,949,814 | ≥ 15,550,480 | 1,822,259 | ≥ 27,490,143 |
+
+## T3 · spec-change (greenfield only) — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | LZW | 2,828,970 | 37,878,357 |
+  NEW  | gemini-3.1-pro-high | LZW | 2,828,970 | 27,516,354 |
+  OLD  | gemini-3.1-pro-high | Paxos | 2,986,585 | ≥ 26,227,771 |
+  NEW  | gemini-3.1-pro-high | Paxos | 2,986,585 | 27,212,086 |
+  OLD  | gemini-3.8-flash-high | Paxos | 13,889,277 | 129,996,488 |
+  NEW  | gemini-3.8-flash-high | Paxos | 13,889,277 | 168,157,732 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  OLD  | gemini-3.1-pro-high | LZW | ≥ 13.53 | 14.90 | 13.39 |
+  NEW  | gemini-3.1-pro-high | LZW | ≥ 9.93 | ≥ 10.53 | 9.73 |
+  OLD  | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | ≥ 8.78 |
+  NEW  | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | 9.11 |
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | 4.05 |
+  NEW  | gemini-3.8-flash-high | LZW | ≥ 2.84 | 3.54 | 4.05 |
+  OLD  | gemini-3.8-flash-high | Paxos | — | — | 9.36 |
+  NEW  | gemini-3.8-flash-high | Paxos | — | — | 12.11 |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 2 |
+  NEW  | gemini-3.1-pro-high | bare | 5 of 5 | none | 11.24 | 2 |
+  OLD  | gemini-3.1-pro-high | statement | 4 of 4 | none | 14.69 | 2 |
+  NEW  | gemini-3.1-pro-high | statement | 4 of 4 | none | 12.50 | 3 |
+  OLD  | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 9.74 | 1 |
+  NEW  | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 9.42 | 0 |
+  OLD  | gemini-3.8-flash-high | bare | 3 of 3 | none | 3.03 | 1 |
+  NEW  | gemini-3.8-flash-high | bare | 3 of 3 | none | 2.84 | 1 |
+
+### brownfield ratios (in the file, not in T4)
+  OLD  | gemini-3.1-pro-high | FreeList | ≥ 7.98 | 18.81 |
+  NEW  | gemini-3.1-pro-high | FreeList | ≥ 7.98 | ≥ 15.09 |
+
+## Per-condition medians of OUTPUT tokens (same rule; not in the tables)
+  OLD  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | statement | 3 | 71,265 |  |
+  NEW  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | statement | 2 | 121,728 | ≥ |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | 3 | unmeasured | - |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | 2 | unmeasured | - |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | spec-change | 3 | unmeasured | - |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | spec-change | 2 | unmeasured | - |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | statement | 3 | unmeasured | - |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | statement | 2 | unmeasured | - |
+  OLD  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | 3 | unmeasured | - |
+  NEW  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | 2 | unmeasured | - |
+  OLD  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 3 | unmeasured | - |
+  NEW  | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | 2 | unmeasured | - |
+  OLD  | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | 3 | unmeasured | - |
+  NEW  | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | 1 | unmeasured | - |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  GONE | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps03 | 16,675,231 | - | - | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:138 field 5 + O57 sub-agent T 4204119 |
+  GONE | gemini-3.1-pro-high | LZW | greenfield | salt-diet | statement | l6vspt03 | 23,814,589 | - | - | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:144 field 5 + O57 sub-agent T 5036526 |
+  GONE | gemini-3.8-flash-high | LZW | greenfield | salt-diet | none | l6vgfs03 | 39,478,521 | - | - | harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:135 field 5 + O57 sub-agent T 3924523 |
+  GONE | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | statement | l7spfwa201 | 34,282,120 | 57,347 | - | harness/systems-v3/RESULT-gemini-level7-2026-09-19-cells.tsv [cell=l7spfwa201].T + O57 sub-agent T 20108046 |
+  GONE | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | 18,931,952 | - | DEADLINE; METER-MISSED-TAIL: 5 requests after the last result | evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8xpsr01,phase=1].T + evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8xpsr01,phase=2].T + O57 sub-agent T 7214917 |
+  GONE | gemini-3.1-pro-high | LZW | greenfield | salt-diet | spec-change | l8zpsr01 | 48,428,752 | - | - | evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8zpsr01,phase=1].T + evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8zpsr01,phase=2].T + O57 sub-agent T 12402901 |
+  GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 129,996,488 | - | - | evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8xfs201,phase=1].T + evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8xfs201,phase=2].T + O57 sub-agent T 7472474 |
+  GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs202 | 112,465,694 | - | - | evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8xfs202,phase=1].T + evidence/l8-chainF-2026-09-24/phase_facts.json [id=l8xfs202,phase=2].T + O57 sub-agent T 1649901 |
+
+## Cells in the map but OUTSIDE a condition's population (the result of record's scored cells govern, ADDENDUM 1 A1.4)
+  ADDED | gemini-3.1-pro-high / LZW / greenfield / salt-diet / none | l6vgps03 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:142 fields T=4 output=6 |
+  ADDED | gemini-3.1-pro-high / LZW / greenfield / salt-diet / statement | l6vspt03 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:148 fields T=4 output=6; cond: l6vspt01 TRUNCATED (cost out of pool) |
+  ADDED | gemini-3.8-flash-high / LZW / greenfield / salt-diet / none | l6vgfs03 | result of record (census ADDENDUM 9) harness/systems-v3/RESULT-gemini-level6-2026-09-17.md:107 header, T = field 5; companion copy with output: harness/systems-v3/RECORD-l6-agy-tokens-2026-09-17.md:139 fields T=4 output=6; cond: l6vgfs02 VOID (arm never delivered; DONE on 2 of 3; T present but out of cost pool) |
+  ADDED | gemini-3.1-pro-high / FreeList / brownfield / salt-diet / statement | l7spfwa201 |  |
+  ADDED | gemini-3.1-pro-high / Paxos / greenfield / salt-diet / spec-change | l8xpsr01 | DEADLINE: harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md:72-75 phase-2 turn cut by per-turn deadline, score file flags TRUNCATED; cond: l8xpsr01 TRUNCATED phase 2 (rc -9): token figures not poolable |
+  ADDED | gemini-3.1-pro-high / LZW / greenfield / salt-diet / spec-change | l8zpsr01 |  |
+  ADDED | gemini-3.8-flash-high / Paxos / greenfield / salt-diet / spec-change | l8xfs201 | cond: ran on successor export 2a674d7662b9 |
+  ADDED | gemini-3.8-flash-high / Paxos / greenfield / salt-diet / spec-change | l8xfs202 | cond: ran on successor export 2a674d7662b9 |
+
+#RECUT descriptive-v2-O57: key width 0; old 853 rows, new 853; moved 22, gone 8, added 8
