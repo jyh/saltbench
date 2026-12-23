@@ -2672,6 +2672,12 @@ Prediction (iii), that no cell is killed outside a declared 503 episode, holds i
 Whether a helper on another model made a result better or worse was not measured. The names are the client's own word; no answer of the server was read (ADDENDUM 59, §BF1).
 **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
 
+## NOTE (2026-12-23, gemini) on §P2, §Q4 and §BF3: the arm did reach the two void cells of levels 6 and 7 — appended; no count moves
+- **§Q4, `l7cpbs03`:** the agent read its briefing in its first minute and said the token late. By the lead's ruling it is scored, PASS 6/6. Its condition is DONE on 3 of 3 cells with it and on 2 of 3 without it, and full passes are 3 of 3 or 2 of 2. The ruling was not blind; level 7's ERRATUM 6 has both readings.
+- **§P2, `l6vgfs02`:** it had read its briefing too. It stays VOID because it never said the token in a reply, and it did no work after its first minute. Its condition stays DONE on 2 of its 3 cells (level 6, ERRATUM 3).
+- **§BF3, the row "Flash, LZW greenfield":** it still counts `l6vgfs02`. Without it one cell is left there, `l6vgfs01`, and the ratios after the arrows read 5.64 in tokens, 4.28 in dollars and 2.70 in wall time, and not ≥ 2.84, ≥ 2.20 and ≥ 36.56. The ≥ 36.56 was the clock of the void cell. No sign turns.
+Found afterwards, not registered. The tables of tokens, dollars, wall time and correctness each have a note. Source: `evidence/agy-void-cells-2026-12-23/`. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
 ## ADDENDUM 16, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
 Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` that are corrected there, in its ERRATUM 1. ADDENDUM 58 has two others of §V2 already ("preserved more of the seed", and the
 gap that "can only move further"); these are not those. (1) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which

@@ -86,17 +86,21 @@ harness/systems-v3/RESULT-claude-blockWO-2026-11-15.md	cd harness/systems-v3/ &&
 harness/systems-v3/RESULT-claude-blockWS-2026-11-15.md	cd harness/systems-v3/ && python3 RESULT-claude-blockW-2026-11-15-verify.py --block WS --check RESULT-claude-blockWS-2026-11-15.md
 harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md
 harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
+harness/systems-v3/RESULT-correctness-tables-v3-2026-10-01.md	python3 evidence/agy-void-cells-2026-12-23/void_cells.py --check
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 evidence/agy-held-turns-2026-12-23/recut.py --check
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 evidence/agy-three-cells-priced-2026-12-23/price.py --check
 harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md
+harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md	python3 evidence/agy-void-cells-2026-12-23/void_cells.py --check
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md
 harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
+harness/systems-v3/RESULT-descriptive-tables-v2-2026-09-27.md	python3 evidence/agy-void-cells-2026-12-23/void_cells.py --check
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 harness/systems-v3/generated-tables-verify.py --recuts
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 evidence/agy-meter-tail-2026-12-23/recut.py --check
 harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 evidence/agy-subagent-models-2026-12-23/seam.py --check
+harness/systems-v3/RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md	python3 evidence/agy-void-cells-2026-12-23/void_cells.py --check
 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	LOCAL python3 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28-verify.py
 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28.md	python3 harness/systems-v3/RESULT-gemini-blockNA-2026-09-28-prose-verify.py
 harness/systems-v3/RESULT-gemini-blockNCA-argon-2026-11-28.md	LOCAL python3 evidence/blockNCA-WCA-result-2026-11-24/nca_result_gen.py --check .
@@ -114,9 +118,11 @@ harness/systems-v3/RESULT-gemini-blockWCA-flash-2026-11-28.md	LOCAL python3 evid
 harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14.md	python3 harness/systems-v3/RESULT-gemini-brownfield-level4-2026-09-14-tables-verify.py
 harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md	python3 harness/systems-v3/reason_notes.py --check harness/systems-v3/RESULT-gemini-flash-level5-2026-09-15.md
 harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	python3 harness/systems-v3/RESULT-gemini-level6-2026-09-17-tables-verify.py
+harness/systems-v3/RESULT-gemini-level6-2026-09-17.md	python3 evidence/agy-void-cells-2026-12-23/void_cells.py --check
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-q2-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	LOCAL python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-verify.py
 harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	python3 harness/systems-v3/RESULT-gemini-level7-2026-09-19-tables-verify.py
+harness/systems-v3/RESULT-gemini-level7-2026-09-19.md	python3 evidence/agy-void-cells-2026-12-23/void_cells.py --check
 harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24.md	python3 harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24-verify.py
 harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24.md	python3 harness/systems-v3/RESULT-gemini-level8-chainD-2026-09-24-tables-verify.py
 harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24.md	python3 harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-verify.py

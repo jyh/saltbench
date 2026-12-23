@@ -13,4 +13,6 @@ For the ADDENDUM of 2026-12-23 on these cells in `harness/systems-v3/RESULT-cost
 
 **One of the three is void.** Level 7 and census §Q4 have `l7cpbs03` as VOID(NO-BRIEFING), because no result line of the client has the token of the briefing; the client's own transcript shows that the agent did read it. The tables of cost count it, and the addendum has the median and the ratio of its condition with it and without it.
 
+**Later on 2026-12-23: it is void no more.** By the lead's ruling `l7cpbs03` is scored, and it passes (`harness/systems-v3/RESULT-gemini-level7-2026-09-19.md`, ERRATUM 6; `evidence/agy-void-cells-2026-12-23/`). Of the addendum's two figures the one with the cell is the one to read.
+
 **What this does not show.** The client is the only source of the requests that the stream lost. The sub-agents of these cells, and of all others, have no price here.
