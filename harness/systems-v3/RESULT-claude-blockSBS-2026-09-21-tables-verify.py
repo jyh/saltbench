@@ -1,6 +1,6 @@
 """Every table of RESULT-claude-blockSBS-2026-09-21.md, line for line, from the tracked tables that it names:
 evidence/claude-lane-blocks-2026-09-21/blockSBS-cells.tsv and blockSBS-retention-decomp.tsv.
-ERRATUM 1 is derived from the tables of blocks O, OS, SB, SG and SS as well. See result_blocks.py for what this sees and what it does not.
+ERRATUM 1 is derived from the tables of blocks O, OS, SB, SC, SG and SS as well. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-claude-blockSBS-2026-09-21-tables-verify.py [RESULT.md] [--selftest]"""
 import collections, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -50,12 +50,16 @@ def check(path):
     D.phrase("median `surv` %.3f against plain's %.3f, and total `kept` %d against %d of %d seed lines each" % (med(col(arm(S), 'surv')), med(col(arm(L), 'surv')), kept(S), kept(L), seed)); D.phrase("salt-diet's worst `surv` (%.3f) is above plain's worst (%.3f)" % (lo(S, 'surv'), lo(L, 'surv')))
     # ERRATUM 1: beside the other blocks
     X = {k: table(E + 'block%s-cells.tsv' % k) for k in ('O', 'OS', 'SG', 'SS')}; X['SBS'] = R; sb = table(os.path.join(H, 'sb-retention-decomp.tsv')); X['SB'] = table(os.path.join(H, 'RESULT-claude-blockSB-2026-09-19-cells.tsv'))
-    gone = lambda rows: max(col([r for r in rows if r['arm'] == S], 'retained')) < min(col([r for r in rows if r['arm'] == L], 'retained')); assert all(inside(X[k]) and gone(X[k]) for k in ('O', 'OS', 'SBS')) and not inside(sb)
+    gone = lambda rows: max(col([r for r in rows if r['arm'] == S], 'retained')) < min(col([r for r in rows if r['arm'] == L], 'retained')); assert all(inside(X[k]) and gone(X[k]) for k in ('O', 'OS', 'SBS')) and gone(sb) and not inside(sb); D.phrase('in each of the four `retained` separates the arms without overlap')
     far = lambda rows: lo(S, 'surv', rows) - lo(L, 'surv', rows); rng = lambda a, rows: '%.3f–%.3f' % (lo(a, 'surv', rows), hi(a, 'surv', rows)); same = X['O'], X['OS']
     D.phrase("salt-diet's `surv` (%s) lies inside plain's (%s), with a floor that is %.3f higher; here it is %.3f higher." % (rng(S, same[0]), rng(L, same[0]), far(same[0]), far(R))); D.phrase('has the same shape (%s inside %s)' % (rng(S, same[1]), rng(L, same[1])))
-    D.phrase("%s beside plain's %s" % (rng(S, sb), rng(L, sb))); cut = lambda k, a: [sum('CAP' in r['run_state'] for r in X[k] if r['arm'] == a), sum(r['arm'] == a for r in X[k])]; five = ('SB', 'O', 'SG', 'SS', 'SBS')
-    assert all(cut(k, S)[0] > 0 == cut(k, L)[0] for k in five); D.phrase('Block SB has %d capped salt-diet cells of %d and block O has %d of %d' % (*cut('SB', S), *cut('O', S))); D.phrase('should read %d/%d' % (passed(R), n - 1)); D.phrase('it is the fifth block of five'); assert len(five) == 5
+    D.phrase("%s beside plain's %s" % (rng(S, sb), rng(L, sb))); cut = lambda k, a: (sum('CAP' in r['run_state'] for r in X[k] if r['arm'] == a), sum(r['arm'] == a for r in X[k]))
+    # every Claude block of the matrix that has a result here; the cells of SC that the cap stopped have no second phase and no row in its table: the line that its own checker derives has them
+    sc = re.search(r'incidence: (\d+) of (\d+) salt-diet · (\d+) of (\d+) plain', open(os.path.join(H, 'RESULT-claude-blockSC-2026-09-21.md'), encoding='utf-8').read()); hit = {k: (cut(k, S), cut(k, L)) for k in X}; hit['SC'] = tuple(map(int, sc.groups()[:2])), tuple(map(int, sc.groups()[2:]))
+    here = {m[1] for f in os.listdir(H) for m in [re.fullmatch(r'RESULT-claude-block([A-Z]+)-2026-09-(?:19|21)\.md', f)] if m}; assert here == set(hit) and len(hit) == 7 and not any(p[0] for _, p in hit.values()) and [k for k in hit if not hit[k][0][0]] == ['OS']
+    assert not any('yes' in (r['p1_capped'], r['p2_capped']) for r in table(E + 'blockSC-cells.tsv') if r['arm'] == L)
+    D.phrase('Of the seven Claude blocks of the matrix six have salt-diet cells that the cap stopped: ' + ', '.join('%s %d of %d' % (k, *hit[k][0]) for k in ('SB', 'O', 'SG', 'SS', 'SBS')) + ', and SC %d of %d in its first phase. Block OS has none.' % hit['SC'][0]); D.phrase('should read %d/%d' % (passed(R), n - 1))
     return D
 
 
-main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', 'd6798d073baa')
+main(check, os.path.join(H, N + '.md'), 'bf7a8bf99d27', '4d0a949f92f0')
