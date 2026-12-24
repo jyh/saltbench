@@ -1,0 +1,192 @@
+#!/usr/bin/env python3
+"""printed-tables-verify.py RESULT.md | --selftest: the 23 results whose figure lines a program of their own prints, and the argon refuter's, whose checker derives pieces of its sentences. Until 2026-12-23 their checkers asked whether each printed line stands somewhere in the file,
+so a second line that says the opposite was green beside the true one; and in a clone alone six of them (blocks WA, NCA and WCA) had no check of their main tables: theirs read receipts of the runs.
+Here the lines of the file are the population: each printed line stands in it once, in the place where it was published, and every other line of a block or a table is derived from another tracked file, or
+quoted: named, with the reason why no program prints it, and pinned. Every figure of a heading is counted from the table of the cells, or named. The file is pinned whole, byte for byte.
+For blocks WA, NCA and WCA the printing program is given its own tracked table, cells.tsv, in place of the receipts: that the table is what the receipts say is asked by their LOCAL rows alone.
+The tables of blocks TA, TWA and NCN, which their programs print from tracked receipts and do not read, are compared with what they print.
+See result_blocks.py for what this sees and what it does not. Not seen: an error in a printing program or in its inputs; a column of a table that no printed line uses; the prose, but for its pin."""
+import csv, functools, importlib.util, os, re, subprocess, sys
+H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+from result_blocks import Doc, main, norm, pin_of, spelt, table
+E = os.path.join(H, '..', '..', 'evidence', ''); C, G, N = 'RESULT-claude-block', 'RESULT-gemini-block', E + 'claude-lane-blockN-2026-09-28/block'
+NC, WC, W, T, TW, NCA = E + 'blockNC-2026-11-13/result/', E + 'blockWC-2026-11-15/result/', E + 'blockW-2026-11-14/', E + 'blockT-result-2026-11-22/', E + 'blockTW-result-2026-11-24/', E + 'blockNCA-WCA-result-2026-11-24/'
+# the file: (the program that prints, with its words; or a module that is given the table), the table of the cells, which of its rows are the file's
+FILES = {'RESULT-claude-OD-identity-2026-10-17': ([H + '/RESULT-claude-OD-identity-2026-10-17-verify.py', '--print'], E + 'od-identity-triple-2026-10-17/od-identity-cells.tsv', {})}
+for b, day, prog, cells in (('NC', '2026-11-17', H + '/RESULT-claude-blockNC-2026-11-17-verify.py', NC), ('WC', '2026-11-17', H + '/RESULT-claude-blockWC-2026-11-17-verify.py', WC),
+                            ('W', '2026-11-15', H + '/RESULT-claude-blockW-2026-11-15-verify.py', W), ('T', '2026-11-22', T + 't_result_gen.py', T), ('TW', '2026-11-24', TW + 'tw_result_gen.py', TW)):
+    for m in 'OS':
+        FILES['%s%s%s-%s' % (C, b, m, day)] = ([prog, '--block', b + m, '--print'], cells + 'cells.tsv', {'model_block': b + m})
+for m in 'OS':
+    FILES['%sN%s-2026-09-28' % (C, m)] = ([H + '/%sN%s-2026-09-28-verify.py' % (C, m), '--print'], N + 'N%s-cells.tsv' % m, {})
+FILES[G + 'TA-2026-11-20'] = ([E + 'blockTA-result-2026-11-20/ta_result_gen.py', '--summary'], E + 'blockTA-result-2026-11-20/cells.tsv', {})
+FILES[G + 'TWA-2026-11-29'] = ([E + 'blockTWA-result-2026-11-28/twa_result_gen.py', '--summary'], E + 'blockTWA-result-2026-11-28/cells.tsv', {})
+FILES[G + 'NA-2026-09-28'] = ([H + '/%sNA-2026-09-28-prose-verify.py' % G, '--print'], H + '/%sNA-2026-09-28-cells.tsv' % G, {})
+FILES[G + 'NCN-neon-2026-12-03'] = ([E + 'blockO109-neon-2026-11-30/result/neon_cells_gen.py', '--summary'], E + 'blockO109-neon-2026-11-30/result/cells.tsv', {'block': 'NCN'})
+for m, f, p in (('flash-2026-11-14', 'blockWA-2026-11-14', 'wa_cells_gen'), ('pro-2026-11-15', 'blockWA-pro-2026-11-15', 'wa_pro_cells_gen')):
+    FILES['%sWA-%s' % (G, m)] = (E + f + '/' + p + '.py', E + f + '/cells.tsv', {})
+for b in ('NCA', 'WCA'):
+    for m in ('flash', 'argon'):
+        FILES['%s%s-%s-2026-11-28' % (G, b, m)] = (NCA + 'nca_result_gen.py', NCA + 'cells.tsv', '%s-%s' % (b, m))
+
+REFUTER = 'RESULT-argon-refuter-2026-10-19'; FILES[REFUTER] = None      # no program prints its lines: its checker derives pieces of its sentences, see refuter()
+
+
+@functools.lru_cache(None)
+def module(path):
+    s = importlib.util.spec_from_file_location(os.path.basename(path)[:-3], path); m = importlib.util.module_from_spec(s); s.loader.exec_module(m); return m
+
+
+@functools.lru_cache(None)
+def run(*how, bare=False):
+    r = subprocess.run([sys.executable, '-B', *how], cwd=os.path.dirname(how[0]), env=dict(os.environ, NEON_RUNS='receipts'), capture_output=True, text=True, encoding='utf-8')
+    if r.returncode:
+        sys.exit('%s ends with %d: %s' % (os.path.basename(how[0]), r.returncode, r.stderr[-300:]))
+    return r.stdout if bare else [norm(l) for l in r.stdout.split('\n') if l.strip()]
+
+
+@functools.lru_cache(None)
+def printed(name):
+    """the lines that the file's own program prints today, without those of another block"""
+    how, cells, which = FILES[name]
+    if isinstance(how, str):
+        m = module(how); number = lambda v: int(v) if re.fullmatch(r'-?\d+', v) else float(v) if re.fullmatch(r'-?\d+\.\d+', v) else v      # as the program has them before it writes its table
+        with open(cells, encoding='utf-8') as f: rows = [{k: number(v) for k, v in r.items()} if isinstance(which, str) else dict(r) for r in csv.DictReader(f, delimiter='\t')]
+        out = m.mine(which, m.g.summary(rows)) if isinstance(which, str) else m.summary(rows)
+    else:
+        out = [l for l in run(*how) if not l.startswith('WCN')]
+    out = [norm(l) for l in out if l.strip()]
+    if len(out) < 10 or len(set(out)) != len(out):
+        sys.exit('%s: %d lines printed, %d of them different' % (name, len(out), len(set(out))))
+    return tuple(out)
+
+
+def take(D, lines, what):
+    """each line stands in the file; in which place is the layout's to say"""
+    D.calls += 1
+    for k, l in enumerate(lines):
+        hit = next((x for x in D.lines if x[2] == l and x[3] is None), None)
+        if hit:
+            hit[3] = 'derived'; D.call[hit[0]] = '%d.%d' % (D.calls, k)
+        else:
+            D.fails.append('%s, and not in the document: %s' % (what, l))
+
+
+def headings(D, name):
+    """the figures of the headings: what the table of the cells counts, then what only has a name. A piece that no heading has is passed over: a figure that no
+    piece takes is red at the end, and the pieces that were found, how often each, are pinned, so a heading taken out or doubled and another number in a name are red too"""
+    how, cells, which = FILES[name]; every = table(cells); L = printed(name); found = []; sib = [f for f in FILES if f[:-12].rstrip('OS') == name[:-12].rstrip('OS')] if 'claude' in name else []
+    rows = [r for r in every if all(r[k] == v for k, v in which.items())] if isinstance(which, dict) else [r for r in every if r['block'] == which]
+
+    def piece(text, why=''):
+        while True:
+            k = len(D.fails); D.heading(text, why)
+            if len(D.fails) > k:
+                del D.fails[k:]; return
+            found.append(text if why else re.sub(r'\d+', '#', text))
+    if 'problem' in rows[0] and 'arm' in rows[0]:
+        p = len({r['problem'] for r in rows}); n = len(rows); model = next((c for c in ('served', 'requested_model', 'model') if c in rows[0]), None)
+        cond = {}
+        for r in rows: cond.setdefault((r['problem'], r['arm'], r[model] if model else ''), []).append(r)
+        reps = {len(v) for v in cond.values()}
+        for t in ('n = %d' % min(reps), '%d conditions' % len(cond), '%d condition-cells' % n, '%d cells' % n, '(%d rows' % len(every), '%d rows' % len(every), '%s problems' % spelt(p), '%s new problems' % spelt(p), 'of the %s others' % spelt(p - 1), 'ALL %d FLASH CELLS' % n, 'the %s block-N problems' % spelt(p)): piece(t)
+    if sib: piece("%s results of record" % spelt(len(sib)))
+    said = {m[1] for m in (re.match(r'\((i+)\)', l) for l in L) if m}
+    if said: piece('%s REGISTERED PREDICTIONS' % spelt(len(said)).upper())
+    for h in list(D.heads):
+        for m in re.finditer(r'ADDENDA \d+(?:(?:–|, | and )\d+)*', h[1]): piece(m[0], 'the numbers of addenda')
+        for m in re.finditer(r'(?:bus offset|at offset|at offsets|and) (\d{3},\d{3},\d{3})', h[1]): piece(m[1], 'a place on the bus')
+    for t, why in (('those two tables', 'the two that the line above names'), ('bench row 11', 'the number of a row'), ('§C6 item 4', 'the number of an item'), ('AMENDMENT-O37-nine-greenfield', "a word of a file's name"), ('AMENDMENT-O37-statement-six', "a word of a file's name"),
+                   ('--block TWO', 'the name of a block'), ('PRO HALF', 'one of the two halves of the block'), ('FLASH HALF', 'one of the two halves of the block'), ('Pro half', 'one of the two halves of the block'), ('#503', 'the number of a pull request'), ('THE 11-22 RULE', 'the day of a rule'), ('PR #265', 'the number of a pull request'), ('0 REGRESSIONS failed, 0 CLAUSE_TESTS failed', 'what PASS means')): piece(t, why)
+    if pin_of(found) != PINS[name[7:]][2]: D.fails.append('the pieces of its headings are not the published ones: their pin is %s, not %s' % (pin_of(found), PINS[name[7:]][2]))
+
+
+def more(D, name):
+    """what one file alone has: the lines of a second program or table, and the figures of its headings that its own tables count"""
+    every = table(FILES[name][1]); web = lambda f: [l.rstrip('\n').split('\t') for l in open(E + 'o37-agy-web-served-2026-11-20/' + f, encoding='utf-8') if not l.startswith('#')]
+    if FILES[name][0][-1] == '--summary':      # these three print from the receipts, and their table, which the file calls the one of record, is a second thing that they print
+        with open(FILES[name][1], encoding='utf-8', newline='') as f:
+            if f.read() != run(*FILES[name][0][:-1], bare=True): D.fails.append('%s is not the table that %s prints' % (os.path.relpath(FILES[name][1], os.path.join(H, '../..')), os.path.basename(FILES[name][0][0])))
+    if 'OD-identity' in name:
+        D.heading('the %s identity cells' % spelt(len({r['config'] for r in every}))); D.heading('(%d rows)' % len(every)); D.heading('the 27 cells', 'the size of the whole block, by its registration'); D.heading('two mutants', 'those of the older checker')
+    if 'blockTS' in name:
+        now, then = ({r['cell']: r['category'] for r in table(T + f)} for f in ('categories-audited-2026-11-22.tsv', 'categories.tsv')); moved = [c for c in then if now[c] != then[c]]; assert now.keys() == then.keys()
+        D.heading('%s SONNET PLAIN CELLS MOVE' % spelt(len(moved)).upper()); again = run(T + 't_result_gen.py', '--block', 'TS', '--categories', 'categories-audited-2026-11-22.tsv', '--print')
+        take(D, [l for l in again if l not in printed(name)], 'printed by t_result_gen.py from the audited categories')
+    if 'blockTA' in name:
+        seam = spelt(sum('claude' in r['swarm_added_models'] for r in every)); D.heading("§1.4's %s cells" % seam); D.heading('%s cells FLAGGED' % seam); D.heading('THE REACH IS %d PLAIN CELLS' % len(table(E + 'blockTA-result-2026-11-20/audit-2026-11-22/audit-2026-11-22.tsv')))
+        D.heading('the two tallies', 'the two that the line names'); D.heading('two read-only censuses', 'the two that the line names')
+    if 'blockTWA' in name:
+        D.heading("the lead's two rulings", 'the two that the line names'); D.heading('four read-only censuses', 'the four that the line names')
+    if 'blockNA-' in name:
+        its = {r[1] for r in web('records.tsv') if r[0] == 'NA'}; got = [r for r in web('census.tsv') if os.path.basename(r[0]) in its]; five = spelt(len({r[0] for r in got})).upper()
+        D.heading('%s LinearScan FLASH CELLS' % five); D.heading('(WEB-SERVED), %d RESULTS' % sum(int(r[4]) for r in got)); D.heading('THE %s WEB-SERVED LinearScan' % five); D.heading('%d cells in n' % sum(r['in_registered_n'] == 'yes' for r in every))
+        D.heading('(%d receipts' % sum(r['score_receipt'] not in ('', '-') for r in every)); D.heading('0 problems, selftest 6/6', "what the hand's checker said of itself"); D.heading('THE %s REGISTERED PREDICTIONS' % spelt(D.points('PER MODEL AND ARM', r'- \*\*\(i+\)')).upper())
+        with open(E + 'o37-agy-web-served-2026-11-20/recut/blockNA-moved.txt', encoding='utf-8') as f: take(D, [norm(l) for l in f if l.strip()], 'in recut/blockNA-moved.txt')
+    if 'blockNCN' in name:
+        has = lambda b, *s: sum(r['block'] == b and (not s or r['state'] in s) for r in every)
+        for t in ("NCN's %d" % has('NCN'), "WCN's %d" % has('WCN'), 'its other %d cells' % has('WCN', 'NOT-RUN', 'IN-FLIGHT'), 'IN-FLIGHT %d · NOT-RUN %d' % (has('NCN', 'IN-FLIGHT'), has('NCN', 'NOT-RUN'))): D.heading(t)
+    if 'blockWA-' in name:
+        cut = [norm(l) for l in module(E + 'cut-turns-unit-2026-11-20/cut_unit_gen.py').summary() if l.startswith('WA Flash' if 'flash' in name else 'WA argon')]; take(D, cut, 'printed by cut_unit_gen.py')
+        if 'flash' in name:
+            for t, why in (('two sources', 'the two that the line names'), ('adds three columns', 'the columns of another program'), ('the two git tree hashes', 'the two that §1 prints')): D.heading(t, why)
+        else:
+            events, lines = (sum(int(m[k]) for m in (re.search(r'cut turns (\d+) of .* printed (\d+) ', l) for l in cut) if m) for k in (1, 2)); assert events and not lines % events
+            D.heading('%s PER CUT TURN' % spelt(lines // events).upper()); D.heading('the three run dirs', 'the folders of the runs'); D.heading("the Flash half's", 'one of the two halves of the block')
+    for where, n, why, pin in QUOTED.get(name[7:], ()): D.quoted(where, n, why, pin)
+
+
+@functools.lru_cache(None)
+def pieces():
+    of = module(os.path.join(H, REFUTER + '-verify.py')).checks(); assert len(dict(of)) == len(of); return dict(of)
+
+
+def refuter(D):
+    """the 36 pieces of its own checker, as sentences that the file says as often as it does here, and the two lines of the verdict; which findings are REFUTED or CONFIRMED is the scorer's reading, and in the pins alone"""
+    has = dict(pieces())
+    D.phrase('NOT DERIVABLE: Argon %s, kent %s, and' % (has.pop('Argon notder'), has.pop('kent notder'))); D.phrase('Argon declares %s figures and kent %s' % (has.pop('Argon figures').split()[-1], has.pop('kent figures').split()[-1]))
+    for who in ('Argon', 'kent'): take(D, [norm(has.pop('verdict ' + who)) + ' YES'], 'the verdict of ' + who)
+    times = {'S1 row': 2, 'coverage': 3}      # the same words for both readers: said twice, and three times
+    for text in dict.fromkeys(norm(v) for v in has.values()): D.phrase(text, next((n for k, n in times.items() if any(l.endswith(k) and norm(v) == text for l, v in has.items())), 1))
+    D.words('## Verdict', ['S1 THE PLANT S2 REFUTED S2 CONFIRMED S3 COVERAGE NOT DERIVABLE (all truly absent) SCORES']); D.heading('%s found at scoring' % spelt(D.points('## Limits', r'\d+\. \*\(found at scoring\)')))
+    for where, n, why, pin in QUOTED[REFUTER[7:]]: D.quoted(where, n, why, pin)
+
+
+MADE, TEXT = 'how the cells were made, copied, scored and checked', 'sentences that stand indented, so that they are read as a block'
+# the lines that no program prints: (under which heading, how many, why, their pin)
+QUOTED = {'argon-refuter-2026-10-19': [('## S4', 6, 'the two readers side by side, as the scorer read them', '1b0084b1e0ce')],
+          'claude-OD-identity-2026-10-17': [('§4 · THE QUOTA', 1, 'the meter of the account, read by hand', 'e0be898954d3')],
+          'claude-blockWO-2026-11-15': [('§8', 15, MADE, '8bf2e2f42b9d')], 'claude-blockWS-2026-11-15': [('§8', 15, MADE, '8bf2e2f42b9d')], 'claude-blockNO-2026-09-28': [('§8', 16, MADE, '2b73dccfba71')], 'claude-blockNS-2026-09-28': [('§8', 12, MADE, '9368141b67b1')],
+          'gemini-blockTA-2026-11-20': [('# §1 ·', 9, TEXT, '80165743312a'), ('# §2 ·', 11, TEXT, '34afd8f5756c')], 'gemini-blockNA-2026-09-28': [('# §4 ·', 14, TEXT, 'dd0f397c447e'), ('# §6 ·', 6, MADE, 'b35298250ad1')]}
+# for each file the pins of its layout, of the whole file, byte for byte (see result_blocks.py), and of the pieces that headings() found
+PINS = {'claude-OD-identity-2026-10-17': ('dbb6b17455ea', '13af83415781', 'ebf502742f2a'), 'claude-blockNCO-2026-11-17': ('f35ef15210f1', 'a27aaac7d8d8', 'cbc7144afbd9'), 'claude-blockNCS-2026-11-17': ('10fa43d73c9f', '83e3188834cd', 'cbc7144afbd9'),
+        'claude-blockWCO-2026-11-17': ('b7a4e5985f45', 'e1cf8692d168', 'e745cb006c31'), 'claude-blockWCS-2026-11-17': ('24868e00d430', 'c495b79c7cb3', 'e745cb006c31'), 'claude-blockWO-2026-11-15': ('76c1d34768b2', '0b2abdf5d1ef', '8d429441970b'),
+        'claude-blockWS-2026-11-15': ('c20792ba6eff', '7dd314ef4ed2', '8d429441970b'), 'claude-blockTO-2026-11-22': ('c06c5a661c22', '08862bc757f5', 'c5f32d5df2fe'), 'claude-blockTS-2026-11-22': ('dce175f49dba', '32baec6abc14', 'c5f32d5df2fe'),
+        'claude-blockTWO-2026-11-24': ('59c0aeb6fe26', 'be35ac602019', '815b83b0673b'), 'claude-blockTWS-2026-11-24': ('6505081df2ae', 'd00e1b34749d', '09ef53e5fad8'), 'claude-blockNO-2026-09-28': ('14e3d34fb5a1', 'da375df535a0', '326a2cc5e88a'),
+        'claude-blockNS-2026-09-28': ('1a7fa6070cc7', '1721294e5af8', '9a56b1234628'), 'gemini-blockTA-2026-11-20': ('8ee3f81b21e4', 'f7ff76c8470a', 'b58f0ff08f96'), 'gemini-blockTWA-2026-11-29': ('f0a82426fc1b', '9c0fe035d2f8', 'a1cf62fde954'),
+        'gemini-blockNA-2026-09-28': ('7a9c693d8061', '4b77d0792087', 'fd772c72c0df'), 'gemini-blockNCN-neon-2026-12-03': ('b6bb620f58d7', '26b53d0956bc', '0147cf62833c'), 'gemini-blockWA-flash-2026-11-14': ('872b66271ca6', '5d61fffaaadf', '05721c786a03'),
+        'gemini-blockWA-pro-2026-11-15': ('8ee11d3b9656', '6c84cbbe861b', '6ad05cb11c43'), 'gemini-blockNCA-flash-2026-11-28': ('18e703783288', 'd187d03c645d', '66678af90d45'), 'gemini-blockNCA-argon-2026-11-28': ('8c236e98e6eb', 'f8aa18352398', '66678af90d45'),
+        'gemini-blockWCA-flash-2026-11-28': ('0c8f3bce4bf6', '9374f0656ea0', '3c407a443935'), 'gemini-blockWCA-argon-2026-11-28': ('eafcfcd254d1', 'c0db1b85e7ad', '3c407a443935'), 'argon-refuter-2026-10-19': ('c66e467e3333', 'f1c2965413f8', '')}
+RULE = '**A mechanical cross-check** (`t_used_check.py`'      # in TO and TS a line of --- stands right under this sentence, so that a page shows the sentence as a heading: known, and pinned with the file
+
+
+def check(path, name):
+    D = Doc(path)
+    if name == REFUTER:
+        refuter(D); return D
+    how = FILES[name][0]; take(D, printed(name), 'printed by %s' % os.path.basename(how if isinstance(how, str) else how[0])); more(D, name); headings(D, name); L = D.text.split('\n')
+    if name[-13:-11] in ('TO', 'TS'):
+        for n in [n for n, l in enumerate(L[1:], 2) if l == '---' and L[n - 2].startswith(RULE)][:1]: D.fails.remove('line %d is of a heading in a form that this check does not read: ---' % n)
+    return D
+
+
+if __name__ == '__main__':
+    a = [x for x in sys.argv[1:] if x != '--selftest']
+    if not a and '--selftest' in sys.argv:
+        from concurrent.futures import ThreadPoolExecutor
+        one = lambda n: subprocess.run([sys.executable, '-B', os.path.abspath(__file__), os.path.join(H, n + '.md'), '--selftest'], capture_output=True, text=True, encoding='utf-8')
+        with ThreadPoolExecutor(max(2, (os.cpu_count() or 4) // 2)) as pool: got = dict(zip(FILES, pool.map(one, FILES)))
+        for n, r in got.items(): print(n, r.returncode, (r.stdout.strip().split('\n') or [''])[-1], r.stderr[-300:])
+        sys.exit(any(r.returncode for r in got.values()) or len(got) != len(FILES))
+    if len(a) != 1 or os.path.basename(a[0])[:-3] not in FILES: sys.exit('usage: printed-tables-verify.py RESULT.md [--selftest] | --selftest; the files: %s' % ', '.join(FILES))
+    NAME = os.path.basename(a[0])[:-3]; main(lambda path: check(path, NAME), a[0], *PINS[NAME[7:]][:2])

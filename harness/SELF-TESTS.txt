@@ -63,6 +63,7 @@ harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29-tables-verify.py
 harness/systems-v3/RESULT-stepg-opus-specchange-2026-09-29-verify.py
 harness/systems-v3/generated-tables-verify.py
 harness/systems-v3/od_d9_result.py
+harness/systems-v3/printed-tables-verify.py
 harness/systems-v3/ratio-correction-2026-10-19-verify.py
 harness/systems-v3/reason_notes.py
 harness/systems-v3/zf_result.py
