@@ -2,11 +2,11 @@
 """printed-tables-verify.py RESULT.md | --selftest: the 23 results whose figure lines a program of their own prints, and the argon refuter's, whose checker derives pieces of its sentences. Until 2026-12-23 their checkers asked whether each printed line stands somewhere in the file,
 so a second line that says the opposite was green beside the true one; and in a clone alone six of them (blocks WA, NCA and WCA) had no check of their main tables: theirs read receipts of the runs.
 Here the lines of the file are the population: each printed line stands in it once, in the place where it was published, and every other line of a block or a table is derived from another tracked file, or
-quoted: named, with the reason why no program prints it, and pinned. Every figure of a heading is counted from the table of the cells, or named. The file is pinned whole, byte for byte.
+quoted: named, with a reason, and pinned; that no program prints a line does not say that no table has its figures (see QUOTED). Every figure of a heading is counted from the table of the cells, or named. The file is pinned whole, byte for byte.
 For blocks WA, NCA and WCA the printing program is given its own tracked table, cells.tsv, in place of the receipts: that the table is what the receipts say is asked by their LOCAL rows alone.
 The tables of blocks TA, TWA and NCN, which their programs print from tracked receipts and do not read, are compared with what they print.
 See result_blocks.py for what this sees and what it does not. Not seen: an error in a printing program or in its inputs; a column of a table that no printed line uses; the prose, but for its pin."""
-import csv, functools, importlib.util, os, re, subprocess, sys
+import csv, functools, importlib.util, os, re, subprocess, sys, tempfile
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main, norm, pin_of, spelt, table
 E = os.path.join(H, '..', '..', 'evidence', ''); C, G, N = 'RESULT-claude-block', 'RESULT-gemini-block', E + 'claude-lane-blockN-2026-09-28/block'
@@ -72,6 +72,12 @@ def take(D, lines, what):
             D.fails.append('%s, and not in the document: %s' % (what, l))
 
 
+def rows_of(cells, every):
+    """the count of the rows of the table of the cells, as a heading says it; where a table of further facts stands beside it, each file's own count behind its own name"""
+    facts = cells.replace('cells.tsv', 'cellfacts.tsv')
+    return ['%s` (%d rows' % (os.path.basename(f), len(table(f))) for f in (cells, facts)] if os.path.exists(facts) else ['(%d rows' % len(every)]
+
+
 def headings(D, name):
     """the figures of the headings: what the table of the cells counts, then what only has a name. A piece that no heading has is passed over: a figure that no
     piece takes is red at the end, and the pieces that were found, how often each, are pinned, so a heading taken out or doubled and another number in a name are red too"""
@@ -89,7 +95,7 @@ def headings(D, name):
         cond = {}
         for r in rows: cond.setdefault((r['problem'], r['arm'], r[model] if model else ''), []).append(r)
         reps = {len(v) for v in cond.values()}
-        for t in ('n = %d' % min(reps), '%d conditions' % len(cond), '%d condition-cells' % n, '%d cells' % n, '(%d rows' % len(every), '%d rows' % len(every), '%s problems' % spelt(p), '%s new problems' % spelt(p), 'of the %s others' % spelt(p - 1), 'ALL %d FLASH CELLS' % n, 'the %s block-N problems' % spelt(p)): piece(t)
+        for t in ('n = %d' % min(reps), '%d conditions' % len(cond), '%d condition-cells' % n, '%d cells' % n, *rows_of(cells, every), '%d rows' % len(every), '%s problems' % spelt(p), '%s new problems' % spelt(p), 'of the %s others' % spelt(p - 1), 'ALL %d FLASH CELLS' % n, 'the %s block-N problems' % spelt(p)): piece(t)
     if sib: piece("%s results of record" % spelt(len(sib)))
     said = {m[1] for m in (re.match(r'\((i+)\)', l) for l in L) if m}
     if said: piece('%s REGISTERED PREDICTIONS' % spelt(len(said)).upper())
@@ -101,11 +107,23 @@ def headings(D, name):
     if pin_of(found) != PINS[name[7:]][2]: D.fails.append('the pieces of its headings are not the published ones: their pin is %s, not %s' % (pin_of(found), PINS[name[7:]][2]))
 
 
+OTHER = {}      # for the self-test: another table in the place of a file's own
+
+
+def own_table_changed(name):
+    """the self-test of that comparison, which `main` can not make, for it changes the document alone: one letter more in the table is red, and for that reason"""
+    with tempfile.TemporaryDirectory() as d:
+        OTHER[name] = os.path.join(d, 'cells.tsv')
+        with open(FILES[name][1], 'rb') as f, open(OTHER[name], 'wb') as g: g.write(f.read().replace(b'\n', b'x\n', 1))
+        D = check(os.path.join(H, name + '.md'), name); del OTHER[name]
+    if not any('is not the table that' in f for f in D.fails): sys.exit('SELF-TEST FAIL: a letter more in %s is not seen' % os.path.basename(FILES[name][1]))
+
+
 def more(D, name):
     """what one file alone has: the lines of a second program or table, and the figures of its headings that its own tables count"""
     every = table(FILES[name][1]); web = lambda f: [l.rstrip('\n').split('\t') for l in open(E + 'o37-agy-web-served-2026-11-20/' + f, encoding='utf-8') if not l.startswith('#')]
     if FILES[name][0][-1] == '--summary':      # these three print from the receipts, and their table, which the file calls the one of record, is a second thing that they print
-        with open(FILES[name][1], encoding='utf-8', newline='') as f:
+        with open(OTHER.get(name) or FILES[name][1], encoding='utf-8', newline='') as f:
             if f.read() != run(*FILES[name][0][:-1], bare=True): D.fails.append('%s is not the table that %s prints' % (os.path.relpath(FILES[name][1], os.path.join(H, '../..')), os.path.basename(FILES[name][0][0])))
     if 'OD-identity' in name:
         D.heading('the %s identity cells' % spelt(len({r['config'] for r in every}))); D.heading('(%d rows)' % len(every)); D.heading('the 27 cells', 'the size of the whole block, by its registration'); D.heading('two mutants', 'those of the older checker')
@@ -152,18 +170,20 @@ def refuter(D):
     for where, n, why, pin in QUOTED[REFUTER[7:]]: D.quoted(where, n, why, pin)
 
 
-MADE, TEXT = 'how the cells were made, copied, scored and checked', 'sentences that stand indented, so that they are read as a block'
-# the lines that no program prints: (under which heading, how many, why, their pin)
+MADE = 'how the cells were made, copied, scored and checked: words with their figures. Some of these a tracked table has (served, scored); no program prints them, and they are pinned only'
+TEXT = 'sentences that stand indented, so that they are read as a block. Some of their figures a tracked table has (caps, clients, clocks); no program prints them, and they are pinned only'
+# the lines that no program prints: (under which heading, how many, why, their pin). NOT TIED to a table, and so not seen if the table moves: in NA the fire logs, roots, caps and the two gaps of §4 and
+# the counts of §6; in TA the clients of §1; in NO §8, WO §8 and WS §8 the cells whose served model is clean. Each agreed with its table on 2026-12-23, by a reader's hand
 QUOTED = {'argon-refuter-2026-10-19': [('## S4', 6, 'the two readers side by side, as the scorer read them', '1b0084b1e0ce')],
           'claude-OD-identity-2026-10-17': [('§4 · THE QUOTA', 1, 'the meter of the account, read by hand', 'e0be898954d3')],
           'claude-blockWO-2026-11-15': [('§8', 15, MADE, '8bf2e2f42b9d')], 'claude-blockWS-2026-11-15': [('§8', 15, MADE, '8bf2e2f42b9d')], 'claude-blockNO-2026-09-28': [('§8', 16, MADE, '2b73dccfba71')], 'claude-blockNS-2026-09-28': [('§8', 12, MADE, '9368141b67b1')],
           'gemini-blockTA-2026-11-20': [('# §1 ·', 9, TEXT, '80165743312a'), ('# §2 ·', 11, TEXT, '34afd8f5756c')], 'gemini-blockNA-2026-09-28': [('# §4 ·', 14, TEXT, 'dd0f397c447e'), ('# §6 ·', 6, MADE, 'b35298250ad1')]}
 # for each file the pins of its layout, of the whole file, byte for byte (see result_blocks.py), and of the pieces that headings() found
 PINS = {'claude-OD-identity-2026-10-17': ('dbb6b17455ea', '13af83415781', 'ebf502742f2a'), 'claude-blockNCO-2026-11-17': ('f35ef15210f1', 'a27aaac7d8d8', 'cbc7144afbd9'), 'claude-blockNCS-2026-11-17': ('10fa43d73c9f', '83e3188834cd', 'cbc7144afbd9'),
-        'claude-blockWCO-2026-11-17': ('b7a4e5985f45', 'e1cf8692d168', 'e745cb006c31'), 'claude-blockWCS-2026-11-17': ('24868e00d430', 'c495b79c7cb3', 'e745cb006c31'), 'claude-blockWO-2026-11-15': ('76c1d34768b2', '0b2abdf5d1ef', '8d429441970b'),
-        'claude-blockWS-2026-11-15': ('c20792ba6eff', '7dd314ef4ed2', '8d429441970b'), 'claude-blockTO-2026-11-22': ('c06c5a661c22', '08862bc757f5', 'c5f32d5df2fe'), 'claude-blockTS-2026-11-22': ('dce175f49dba', '32baec6abc14', 'c5f32d5df2fe'),
-        'claude-blockTWO-2026-11-24': ('59c0aeb6fe26', 'be35ac602019', '815b83b0673b'), 'claude-blockTWS-2026-11-24': ('6505081df2ae', 'd00e1b34749d', '09ef53e5fad8'), 'claude-blockNO-2026-09-28': ('14e3d34fb5a1', 'da375df535a0', '326a2cc5e88a'),
-        'claude-blockNS-2026-09-28': ('1a7fa6070cc7', '1721294e5af8', '9a56b1234628'), 'gemini-blockTA-2026-11-20': ('8ee3f81b21e4', 'f7ff76c8470a', 'b58f0ff08f96'), 'gemini-blockTWA-2026-11-29': ('f0a82426fc1b', '9c0fe035d2f8', 'a1cf62fde954'),
+        'claude-blockWCO-2026-11-17': ('b7a4e5985f45', 'e1cf8692d168', 'e745cb006c31'), 'claude-blockWCS-2026-11-17': ('24868e00d430', 'c495b79c7cb3', 'e745cb006c31'), 'claude-blockWO-2026-11-15': ('76c1d34768b2', '0b2abdf5d1ef', '6c6a8ccdc478'),
+        'claude-blockWS-2026-11-15': ('c20792ba6eff', '7dd314ef4ed2', '6c6a8ccdc478'), 'claude-blockTO-2026-11-22': ('c06c5a661c22', '08862bc757f5', 'c5f32d5df2fe'), 'claude-blockTS-2026-11-22': ('dce175f49dba', '32baec6abc14', 'c5f32d5df2fe'),
+        'claude-blockTWO-2026-11-24': ('59c0aeb6fe26', 'be35ac602019', '815b83b0673b'), 'claude-blockTWS-2026-11-24': ('6505081df2ae', 'd00e1b34749d', '09ef53e5fad8'), 'claude-blockNO-2026-09-28': ('14e3d34fb5a1', 'da375df535a0', '5a4c02b09c3b'),
+        'claude-blockNS-2026-09-28': ('1a7fa6070cc7', '1721294e5af8', '46e68dd01c77'), 'gemini-blockTA-2026-11-20': ('8ee3f81b21e4', 'f7ff76c8470a', 'b58f0ff08f96'), 'gemini-blockTWA-2026-11-29': ('f0a82426fc1b', '9c0fe035d2f8', 'a1cf62fde954'),
         'gemini-blockNA-2026-09-28': ('7a9c693d8061', '4b77d0792087', 'fd772c72c0df'), 'gemini-blockNCN-neon-2026-12-03': ('b6bb620f58d7', '26b53d0956bc', '0147cf62833c'), 'gemini-blockWA-flash-2026-11-14': ('872b66271ca6', '5d61fffaaadf', '05721c786a03'),
         'gemini-blockWA-pro-2026-11-15': ('8ee11d3b9656', '6c84cbbe861b', '6ad05cb11c43'), 'gemini-blockNCA-flash-2026-11-28': ('18e703783288', 'd187d03c645d', '66678af90d45'), 'gemini-blockNCA-argon-2026-11-28': ('8c236e98e6eb', 'f8aa18352398', '66678af90d45'),
         'gemini-blockWCA-flash-2026-11-28': ('0c8f3bce4bf6', '9374f0656ea0', '3c407a443935'), 'gemini-blockWCA-argon-2026-11-28': ('eafcfcd254d1', 'c0db1b85e7ad', '3c407a443935'), 'argon-refuter-2026-10-19': ('c66e467e3333', 'f1c2965413f8', '')}
@@ -189,4 +209,6 @@ if __name__ == '__main__':
         for n, r in got.items(): print(n, r.returncode, (r.stdout.strip().split('\n') or [''])[-1], r.stderr[-300:])
         sys.exit(any(r.returncode for r in got.values()) or len(got) != len(FILES))
     if len(a) != 1 or os.path.basename(a[0])[:-3] not in FILES: sys.exit('usage: printed-tables-verify.py RESULT.md [--selftest] | --selftest; the files: %s' % ', '.join(FILES))
-    NAME = os.path.basename(a[0])[:-3]; main(lambda path: check(path, NAME), a[0], *PINS[NAME[7:]][:2])
+    NAME = os.path.basename(a[0])[:-3]
+    if '--selftest' in sys.argv and FILES[NAME] and FILES[NAME][0][-1] == '--summary': own_table_changed(NAME)
+    main(lambda path: check(path, NAME), a[0], *PINS[NAME[7:]][:2])
