@@ -2,11 +2,12 @@
 """printed-tables-verify.py RESULT.md | --selftest: the 23 results whose figure lines a program of their own prints, and the argon refuter's, whose checker derives pieces of its sentences. Until 2026-12-23 their checkers asked whether each printed line stands somewhere in the file,
 so a second line that says the opposite was green beside the true one; and in a clone alone six of them (blocks WA, NCA and WCA) had no check of their main tables: theirs read receipts of the runs.
 Here the lines of the file are the population: each printed line stands in it once, in the place where it was published, and every other line of a block or a table is derived from another tracked file, or
-quoted: named, with a reason, and pinned; that no program prints a line does not say that no table has its figures (see QUOTED). Every figure of a heading is counted from the table of the cells, or named. The file is pinned whole, byte for byte.
+quoted: named, with a reason, and pinned; where a tracked table has the figures of such a line, its sentence is made from that table and has to stand in the file (see tied). Every figure of a heading is counted from the table of the cells, or named. The file is pinned whole, byte for byte.
 For blocks WA, NCA and WCA the printing program is given its own tracked table, cells.tsv, in place of the receipts: that the table is what the receipts say is asked by their LOCAL rows alone.
 The tables of blocks TA, TWA and NCN, which their programs print from tracked receipts and do not read, are compared with what they print.
 See result_blocks.py for what this sees and what it does not. Not seen: an error in a printing program or in its inputs; a column of a table that no printed line uses; the prose, but for its pin."""
 import csv, functools, importlib.util, os, re, subprocess, sys, tempfile
+from datetime import datetime
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
 from result_blocks import Doc, main, norm, pin_of, spelt, table
 E = os.path.join(H, '..', '..', 'evidence', ''); C, G, N = 'RESULT-claude-block', 'RESULT-gemini-block', E + 'claude-lane-blockN-2026-09-28/block'
@@ -152,6 +153,67 @@ def more(D, name):
             events, lines = (sum(int(m[k]) for m in (re.search(r'cut turns (\d+) of .* printed (\d+) ', l) for l in cut) if m) for k in (1, 2)); assert events and not lines % events
             D.heading('%s PER CUT TURN' % spelt(lines // events).upper()); D.heading('the three run dirs', 'the folders of the runs'); D.heading("the Flash half's", 'one of the two halves of the block')
     for where, n, why, pin in QUOTED.get(name[7:], ()): D.quoted(where, n, why, pin)
+    for t in tied(name): D.phrase(t)
+
+
+ROWS = {}       # for the self-test: other rows in the place of a table's own
+SERVED, TA, NA, NAC = N + 'NO-served.tsv', E + 'blockTA-result-2026-11-20/', E + 'blockNA-2026-09-28/', H + '/RESULT-gemini-blockNA-2026-09-28-cells.tsv'
+
+
+def tied(name):
+    """the sentences of the quoted lines whose figures a tracked table has, made from that table. The order of the problems in a sentence is the sentence's own; what the tables do not say (whose word a figure is, what follows from it) is in the pins alone"""
+    of = lambda p: ROWS[p] if p in ROWS else table(p); vals = lambda rows, c: sorted({r[c] for r in rows}); one = lambda rows, c: '/'.join(vals(rows, c))
+    big = lambda n: '{:,}'.format(n) if n > 9999 else '%d' % n; sec = lambda v: '%s s' % big(int(v[:-1])) if re.fullmatch(r'\d+s', v) else v; both = lambda l: ' and '.join(filter(None, [', '.join(l[:-1]), *l[-1:]]))
+    if name[7:19] in ('claude-block',) and name[19:21] in ('NO', 'WO', 'WS'):
+        got = [r['verdict'] for r in of(SERVED)] if name[19:21] == 'NO' else [r['served_verdict'] for r in of(W + 'cells.tsv') if r['model_block'] == name[19:21]]
+        return ["over each cell's transcript (%d of %d clean)" % (got.count('clean'), len(got))]
+    if 'blockNA-' in name:
+        L, cell, every = of(NA + 'caps_lines.tsv'), of(NA + 'caps_cells.tsv'), of(NAC); arm = {r['id']: r['arm'] for r in every}; at = lambda t: datetime.strptime(t, '%Y-%m-%dT%H:%M:%SZ'); gap = lambda a, b: big(int((at(b) - at(a)).total_seconds()))
+        same = sum((r['max_wall'] + 's', r['max_turns'], r['print_timeout'], r['turn_timeout'] + 's') == tuple(one(L, c) for c in ('wall', 'turns', 'per_turn', 'controller_patience')) for r in cell)
+        ends = [dict(r, id=r['cell'].split('/')[-1]) for r in of(NA + 'wall_ends.tsv')]; hit = [r for r in ends if r['bound_by'].startswith('WALL')]; free = [r for r in ends if r not in hit]; by = [sum(arm[r['id']] == a for r in hit) for a in ('salt-diet', 'plain')]
+        inside = [r for r in L if r['in_table'] == 'True']; out = [r for r in L if r not in inside]; alone_ = [r for r in out if r['export'] not in vals(inside, 'export')]; code = lambda r: '`%s`' % r['id']; mine = {r['id']: r for r in every}
+        return ['the %d NA fire logs carry one CAPS line each, covering all %d table roots.' % (len(vals(L, 'fire_log')), len(vals(inside, 'root'))),
+                'Every line reads %s · %s · %s · %s turns, and **%s differs from A7.2.**' % (*(sec(one(L, c)) for c in ('per_turn', 'controller_patience', 'wall')), one(L, 'turns'), 'no wave' if all(r['vs_A7.2'].startswith('SAME (4 of 4)') for r in L) else 'a wave'),
+                "Each cell's own `ctl/caps.tsv` agrees (%d of %d)." % (same, len(every)), 'Each line also prints `probe patience %s`' % one(L, 'probe_patience'),
+                '**The wall bound %s salt-diet cells and %s plain cells**' % tuple(spelt(n).upper() for n in by), 'never by label: **%d salt-diet, %d plain.**' % tuple(by),
+                '%s each reached W = start + %s s while waiting on a turn, and the awaited result arrived %s after W.' % (both([code(r) for r in hit]), '/'.join(sorted({gap(r['loop_on'], r['W_wall_deadline']) for r in hit})), both([r['awaited_minus_W_s'].lstrip('+') + ' s' for r in hit])),
+                '%s, ended its TURN-TIMEOUT %s s before its wall.' % (both([code(r) for r in free]), both([gap(r['loop_end'], r['W_wall_deadline']) for r in free])),
+                'among the %s out-of-table roots is `%s`, whose CAPS line is at export `%s`.' % (spelt(len(vals(out, 'root'))), one(alone_, 'root'), one(alone_, 'export')[:7]),
+                '%s LANDED before it stopped (%s, a floor). %s did not.' % (both([code(r) for r in hit if mine[r['id']]['landed'] == 'True']), both(['%s %s%s' % (m['verdict'], m['TESTS'], ', truncated' * (m['truncated'] == 'yes')) for r in hit for m in [mine[r['id']]] if m['landed'] == 'True']), both([code(r) for r in hit if mine[r['id']]['landed'] != 'True'])),
+                'by label it HELD** (%d cells).' % sum(r['done_reason'] == 'CELL-KILLED' for r in every), '%d cells, %d receipts re-read' % (len(every), sum(r['score_receipt'] not in ('', '-') for r in every))]
+    if 'blockTA-' in name:
+        every = of(TA + 'cells.tsv'); swarm = of(TA + 'swarm.tsv'); mine = {r['id']: r for r in every}; flash, argon = ([r for r in every if m in r['requested_model']] for m in ('flash', 'argon')); on = {}; short = lambda l: '/'.join(x[:8] for x in l)
+        for p in ('Luby', 'AES', 'Liveness', 'BinomialHeap', 'LinearScan', 'MaxFlow'): on.setdefault(short(vals([r for r in flash if r['problem'] == p], 'client_sha256')), []).append(p)
+        three = [r for r in flash if r['problem'] == 'MaxFlow']; most, *few = sorted(vals(three, 'client_sha256'), key=lambda c: -sum(r['client_sha256'] == c for r in three)); used = [mine.get(r['id'], {}) for r in swarm if r['added_models'] != '-']
+        return ['**Flash carries a declared CLIENT SEAM**: %s on `780ee763`; %s holds all %s clients (%d cells on `%s`, %s,' % (both(on.get('780ee763', ['-'])), both([p for k, l in on.items() if '/' in k for p in l]), spelt(1 + len(few)), sum(r['client_sha256'] == most for r in three), most[:8], ', '.join('`%s` on `%s`' % (r['id'], r['client_sha256'][:8]) for r in three if r['client_sha256'] != most)),
+                '%s on `62f21027`. **Argon is on %s client, `%s`, in all %d.**' % (both(on.get('62f21027', ['-'])), spelt(len(vals(argon, 'client_sha256'))), short(vals(argon, 'client_sha256')), len(argon)),
+                'The census covers every TA cell dir (%d): %d Flash %scells used the tool, and %s argon cell did.' % (len(swarm), sum(r in flash for r in used), 'salt-diet ' * all(r['arm'].startswith('salt') for r in used if r in flash), 'no' if all(r in flash for r in used) else 'an')]
+    return []
+
+
+# for the self-test: the tables of tied(), and of each the columns that a sentence is made from (None: the row is taken out), in every row or in those that the test takes
+LAST = lambda v: re.sub(r'\d(?=\D*$)', lambda m: str((int(m[0]) + 1) % 10), v)       # another last digit: a time stays a time
+WALL, FREE, OUT = (lambda r: r['bound_by'].startswith('WALL')), (lambda r: not r['bound_by'].startswith('WALL')), (lambda r: r['root'] == 'cells-na-luby-flash-plain')
+USED = {'claude-blockNO-2026-09-28': [(SERVED, ('verdict', None), None)], 'claude-blockWO-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WO')], 'claude-blockWS-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WS')],
+        'gemini-blockNA-2026-09-28': [(NA + 'caps_lines.tsv', ('in_table', 'per_turn', 'controller_patience', 'probe_patience', 'wall', 'turns', 'vs_A7.2', None), None), (NA + 'caps_lines.tsv', ('root', 'export'), OUT), (NA + 'caps_cells.tsv', ('max_wall', 'max_turns', 'print_timeout', 'turn_timeout', None), None),
+                                      (NA + 'wall_ends.tsv', ('bound_by', 'W_wall_deadline', None), None), (NA + 'wall_ends.tsv', ('loop_on', 'awaited_minus_W_s'), WALL), (NA + 'wall_ends.tsv', ('loop_end',), FREE)],
+        'gemini-blockTA-2026-11-20': [(TA + 'cells.tsv', ('client_sha256',), None), (TA + 'cells.tsv', ('arm',), lambda r: r['swarm_added_models'] != '-'), (TA + 'cells.tsv', (None,), lambda r: 'flash' in r['requested_model'] and r['problem'] == 'MaxFlow'), (TA + 'swarm.tsv', ('added_models', None), None)]}
+
+
+def tied_tables_changed(name):
+    """every value of those columns changed in the table, one after the other, and rows taken out: a sentence is then not in the file"""
+    D = Doc(os.path.join(H, name + '.md')); missing = lambda: [k for k, t in enumerate(tied(name)) if (len(D.fails), D.phrase(t))[0] < len(D.fails)]
+    if missing(): sys.exit('SELF-TEST FAIL: a sentence of the tables as they are is not in the file')
+    n = 0
+    for path, columns, which in USED[name[7:]]:
+        rows = table(path); assert rows
+        for k, r in enumerate(rows):
+            for c in columns if which is None or which(r) else ():
+                v = r[c] if c else ''; new = LAST(v) if c in ('loop_on', 'loop_end', 'W_wall_deadline', 'awaited_minus_W_s') else '-' if c == 'added_models' and v != '-' else 'WALL, not ' + v if c == 'bound_by' and not v.startswith('WALL') else {'True': 'False', 'False': 'True'}.get(v, 'x' + v); assert new != v
+                ROWS[path] = rows[:k] + [dict(r, **{c: new})] + rows[k + 1:] if c else rows[:k] + rows[k + 1:]; n += 1
+                if not missing(): sys.exit('SELF-TEST FAIL: %s of row %d in %s is changed, and no sentence is red' % (c or 'the whole', k + 1, os.path.basename(path)))
+        ROWS.clear()
+    print('SELF-TEST: %d changes in the tables of the quoted lines, each seen' % n)
 
 
 @functools.lru_cache(None)
@@ -170,10 +232,9 @@ def refuter(D):
     for where, n, why, pin in QUOTED[REFUTER[7:]]: D.quoted(where, n, why, pin)
 
 
-MADE = 'how the cells were made, copied, scored and checked: words with their figures. Some of these a tracked table has (served, scored); no program prints them, and they are pinned only'
-TEXT = 'sentences that stand indented, so that they are read as a block. Some of their figures a tracked table has (caps, clients, clocks); no program prints them, and they are pinned only'
-# the lines that no program prints: (under which heading, how many, why, their pin). NOT TIED to a table, and so not seen if the table moves: in NA the fire logs, roots, caps and the two gaps of §4 and
-# the counts of §6; in TA the clients of §1; in NO §8, WO §8 and WS §8 the cells whose served model is clean. Each agreed with its table on 2026-12-23, by a reader's hand
+MADE = 'how the cells were made, copied, scored and checked: words with their figures. No program prints them; those that a tracked table has are asked of it (see tied), and the others are pinned only'
+TEXT = 'sentences that stand indented, so that they are read as a block. No program prints them; the figures that a tracked table has (caps, clients, clocks) are asked of it (see tied), and the others are pinned only'
+# the lines that no program prints: (under which heading, how many, why, their pin). What a table has of them is tied to it by tied()
 QUOTED = {'argon-refuter-2026-10-19': [('## S4', 6, 'the two readers side by side, as the scorer read them', '1b0084b1e0ce')],
           'claude-OD-identity-2026-10-17': [('§4 · THE QUOTA', 1, 'the meter of the account, read by hand', 'e0be898954d3')],
           'claude-blockWO-2026-11-15': [('§8', 15, MADE, '8bf2e2f42b9d')], 'claude-blockWS-2026-11-15': [('§8', 15, MADE, '8bf2e2f42b9d')], 'claude-blockNO-2026-09-28': [('§8', 16, MADE, '2b73dccfba71')], 'claude-blockNS-2026-09-28': [('§8', 12, MADE, '9368141b67b1')],
@@ -211,4 +272,5 @@ if __name__ == '__main__':
     if len(a) != 1 or os.path.basename(a[0])[:-3] not in FILES: sys.exit('usage: printed-tables-verify.py RESULT.md [--selftest] | --selftest; the files: %s' % ', '.join(FILES))
     NAME = os.path.basename(a[0])[:-3]
     if '--selftest' in sys.argv and FILES[NAME] and FILES[NAME][0][-1] == '--summary': own_table_changed(NAME)
+    if '--selftest' in sys.argv and NAME[7:] in USED: tied_tables_changed(NAME)
     main(lambda path: check(path, NAME), a[0], *PINS[NAME[7:]][:2])
