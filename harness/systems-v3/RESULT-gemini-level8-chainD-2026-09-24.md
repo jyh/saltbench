@@ -280,5 +280,5 @@ Every verdict stays, and so does UNRESOLVED-BY-CEILING. The freeze has the same 
    (`evidence/l8-chainD-2026-09-24/copies-dispatch.tsv`). The words are those of §A9.4 of the freeze, which was written before the copies ran.
 3. **§1: "the LRU and Crc32 halves of level 8's twenty conditions".** The two problems have 8 of the 20 and not half of them. §7, item 5, is right: twelve others.
 
-With it, on the ADDENDUM of 2026-11-15: the 2 cells that it counts are those that this text names. Of all the cells of the chain, 4 of 12 salt-diet and 0 of 11 plain printed that failure, those 2 in the second phase of their copies.
+With it, on the ADDENDUM of 2026-11-15: the 2 cells that it counts are those that this text names. Of all the cells of the chain, 4 of 12 salt-diet (the two ambiguous ids counted) and 0 of 11 plain printed that failure, those 2 in the second phase of their copies.
 What does not move: every verdict, reach, token figure and census row. Found when the sentences of this file were derived from its tables.

@@ -2,8 +2,9 @@
 …-q2-cells.tsv and l7-retention-decomp.tsv, and (ERRATUM 4) from what the cells' notes claim, evidence/self-declared-2026-12-23/claims.tsv. No file outside this repository is read (the older -verify.py also reads score files of the run).
 See result_blocks.py for what is derived, what is only pinned to its published text, and what this does not see.
 usage, from any folder: python3 RESULT-gemini-level7-2026-09-19-tables-verify.py [RESULT.md] [--selftest]"""
-import collections, csv, os, re, statistics, sys
+import collections, csv, functools, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
+import reason_notes
 from result_blocks import Doc, keyed, main, table, spelt
 N = 'RESULT-gemini-level7-2026-09-19'
 R = list(csv.DictReader(open(os.path.join(H, N + '-cells.tsv')), delimiter='\t'))
@@ -135,7 +136,55 @@ def check(path):
     D.heading('AND **TEN** RECEIPTS DESCRIBE IT', 'WRONG, and it stays: ERRATUM 5 has the right number'); D.heading("§2's heading says TEN receipts", 'the word that is wrong'); D.heading('and its table has %s.' % spelt(len(there)))
     D.phrase('The table under that heading has %s rows.' % spelt(len(told))); D.phrase('so %s of them are receipts' % spelt(len(there)))
     head = next((l.split() for l in D.text.split('\n') if l.split()[:2] == ['leg', 'conds']), []); D.heading('AND %s RECEIPTS AGREE' % spelt(len(head[2:])).upper()); D.heading('%s THINGS THIS RESULT DECLARES' % spelt(D.points('# §8 ')).upper())
+    prose(D, band, quad, short, bs, own, judged)
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '84ea92c17d9f', 'b380dafb6e73')
+# the tracked files that the sentences are made from: read once, for the self-test asks thousands of times and changes only the RESULT's text
+once = functools.lru_cache(None)
+W = once(lambda name: open(os.path.join(H, name), encoding='utf-8').read())
+beside = once(lambda name: tuple(table(os.path.join(H, '../../evidence', name))))
+notes = once(lambda: tuple(reason_notes.tmp_claude(N) + reason_notes.say(N)))
+
+
+def prose(D, band, quad, short, bs, own, judged):
+    """the sentences: each is made from the tracked tables and stands in the text"""
+    say = D.phrase; C = keyed(R, 'cell'); V = 'l7cpbs03'; num = lambda r, k: float(r[k]); rows = '%d cells' % len(R); ok = lambda r: 'PASS' in r['verdicts'].split('|')
+    show = lambda v: '%.3f [%.3f-%.3f]' % (med(v), min(v), max(v)); key = ('Pro', 'Crc32', 'salt-diet'); old = band[key] + [num(C[V], 'retained')]; plain = band[key[:2] + ('plain',)]; (odd,) = [k[:2] for k in band if k[2] == 'plain' and med(band[k]) < med(band[k[:2] + ('salt-diet',)])]
+    say("So Pro's `%d/%d` is confounded" % (sum(map(passed, quad['Pro', 'salt-diet'])), len(quad['Pro', 'salt-diet']))); say('**`%s × %s` IS THE EXCEPTION' % odd); say('salt-diet median (%.3f) is ABOVE its plain median (%.3f).**' % tuple(med(band[odd + (a,)]) for a in ARMS[::-1]))
+    say('`Pro × Crc32 × salt-diet %s n=%d` UNTIL THIS' % (show(old), len(old))); say('**all %s bands**' % spelt(len(band))); say("the excluded cell's `%s`" % C[V]['retained']); say('ONE BAND MOVES AND %s ARE BIT-IDENTICAL:** `%s n=%d`.' % (spelt(len(band) - 1).upper(), show(band[key]), len(band[key])))
+    say("against plain's `[%.3f-%.3f]` the salt edge moves from %.3f to %.3f" % (min(plain), max(plain), max(old), max(band[key]))); gone = [r for r in short if r not in ran]; assert {(r['retained'], r['ret_class']) for r in gone} == {('1.000', 'UNTOUCHED')}; names = '/'.join('`%s`' % r['cell'] for r in gone); say('%s carry `retained=1.000 · UNTOUCHED`' % names); say('%s read `UNTOUCHED` / retained 1.000 in' % names)
+    pool = {a: [r for r in arm(a, scored) if not flag(r, 'TRUNCATED')] for a in ARMS}; m = lambda a, k, p=pool: med(num(r, k) for r in p[a]); x = lambda k, p=pool: m('salt-diet', k, p) / m('plain', k, p); say('`%.3fx` TOTAL TOKENS, `%.3fx` OUTPUT.**' % (x('T'), x('out'))); say('(%.2fx vs %.2fx)' % (x('T'), x('out')))
+    did, = [r for r in short if r in ran]; cond = did['cond']; say('`%s` declared %d cells and ran **%s**.' % (cond, len(short), spelt(1))); say('IT STAYS `OWED`, AT n = 1 OF %d.** Its one cell (`%s`, LANDED, PASS %s, retained %s)' % (len(short), did['cell'], did['tests'], did['retained'])); assert ok(did)
+    cf = [r for r in R if r['leg'] == 'C-flash']; ended = [r for r in cf if r['end_marker'].startswith('ENDED')]; say('C-flash reads **%d** for `ENDED` while only **%d** cells ended' % (sum('ENDED' in r['end_marker'] for r in cf), len(ended)))
+    others = collections.Counter(r['cond'] for r in cf if r['cond'] != cond); assert set(others.values()) == {3} and all(ok(r) and ' LANDED' in r['end_marker'] for r in cf if r['cond'] != cond); say('THE OTHER %s C-flash CONDITIONS ARE UNAFFECTED** — 3/3 cells each, all LANDED, all PASS.' % spelt(len(others)).upper())
+    # §2b, from the log's lines as they are quoted there
+    log = (D.text.split('## §2b')[1:] or [''])[0].partition('```')[2].partition('```')[0]; low_ = re.findall(r'(\S+)Z  CREDENTIAL WINDOW (\d+)s remaining, below the (\d+)s', log); held = re.findall(r'(\S+)Z  the client .*waiting (\d+)s', log); left = need = 1
+    if len(low_) != 2 or len(held) != 1: D.fails.append('§2b: the log has %d windows that are too short and %d waits, not 2 and 1' % (len(low_), len(held)))
+    else:
+        (at, left, need), (t1, then, _) = low_; t0, wait = held[0]; left, need, wait = int(left), int(need), int(wait); sec = lambda t: sum(int(v) * w for v, w in zip(t.split(':'), (3600, 60, 1))); D.fails += ['§2b: %s and %d s are not %s' % (t0, wait, t1)] * (sec(t0) + wait != sec(t1))
+        say('%s + %d s = %s, and %d − %d = %d ≈ the %s s it then read.' % (t0, wait, t1, left, wait, left - wait, then)); say('DECLINED TO FIRE AT %d s BECAUSE THAT WAS %d s SHORT OF ITS %d s BUDGET, AND THEN SPENT %d s OF THAT SAME %d s WAITING.' % (left, need - left, need, wait, left))
+    wall = [r['wall_s'] for r in cf if r['arm'] == 'salt-diet' and r in ran and r is not did]; say('took **%s s** wall, and the other %s Crc32-Flash-salt cells took %s s.' % (did['wall_s'], spelt(len(wall)), ' · '.join(wall))); say('would have had %d s against an observed median near %d s.' % (left, round(med(float(w) for w in wall + [did['wall_s']]), -1))); say('the %d s budget is ~%.1f× the observed cost' % (need, need / num(did, 'wall_s')))
+    say('DRIVEN ROW BY ROW OVER ALL %d:' % len(R)); say('ZERO §K7 VOIDS IN %d CELLS.' % len(R)); say('It burned `{:,}` T'.format(int(C[V]['T']))); say('(%d of %d cells: exactly one conversation each)' % (len(ran), len(R))); say('IS UNMEASURED FOR ALL %s.' % rows.upper()); say('§K6 rule 13 is unmet for all %s.' % rows); say('computed over %s,' % rows)
+    B = lambda mo, a: (lambda v: '%d/%d' % (sum(map(passed, v)), len(v)))([r for r in scored if r['leg'].startswith('BS') and model(r) == mo and r['arm'] == a]); say("Flash %s plain and %s salt-diet — a ceiling. Pro %s plain and %s salt-diet, with **%s of Pro's %s salt-diet BS cells" % (B('Flash', 'plain'), B('Flash', 'salt-diet'), B('Pro', 'plain'), B('Pro', 'salt-diet'), spelt(sum(flag(r, 'TRUNCATED') or r['cell'] in own for r in bs)), spelt(len(bs))))
+    # §6 and §7
+    turns, total, per, wait2 = map(int, re.search(r'AGY_MAX_TURNS (\d+) · AGY_MAX_WALL (\d+) s · AGY_PRINT_TIMEOUT (\d+)s · AGY_TURN_TIMEOUT (\d+) s', ' '.join(W('AMENDMENT-gemini-level7-2026-09-16.md').split())).groups()); say('identical on all %d conditions**' % len({grid(r).replace('-trip', '') for r in R if r['leg'] != 'BS-trip'})); say('per-turn %d s · controller patience %d s · wall %d s · turns %d. **No cell exceeded the wall cap or the turn cap.**' % (per, wait2, total, turns)); assert max(num(r, 'wall_s') for r in ran) < total and max(num(r, 'turns_sent') for r in ran) < turns
+    four = {a: re.search(r'^  %s +(\d+) .*?(\d+) of (\d+) +(\d+) of \d+' % a, W('RESULT-gemini-brownfield-level4-2026-09-14.md').split('## §R2')[1], re.M) for a in ARMS}; six6 = {a: re.search(r'^  %s +18 .* (\d+)$' % a, W('RESULT-gemini-level6-2026-09-17.md').split('(scorer TRUNCATED)')[1], re.M)[1] for a in ARMS}
+    say('Level 4 measured %s of %s salt-diet and %s of %s plain; level 6 measured %s and %s.' % (four['salt-diet'][4], four['salt-diet'][1], four['plain'][4], four['plain'][1], six6['salt-diet'], six6['plain'])); limit = re.search(r'retained` < (0\.\d+)|retained < (0\.\d+)', W('AMENDMENT-brownfield-2026-09-13.md')); limit = next(filter(None, limit.groups())); say('threshold %s registered pre-data' % limit); say('`retained < %s → REPLACED`' % limit, 2)
+    rep = [r for r in R if r['ret_class'] == 'REPLACED']; assert all(ok(r) for r in rep) and {r['ret_class'] for r in ran if num(r, 'retained') < float(limit)} == {'REPLACED'} and all(num(r, 'retained') < float(limit) for r in rep); say('All %s REPLACED are salt-diet** (%s) and **all %s scored PASS**' % (spelt(len(rep)), ' · '.join('`%s` %s' % (r['cell'], r['retained']) for r in rep), spelt(len(rep))))
+    un, = [r for r in ran if r['ret_class'] == 'UNTOUCHED']; assert un['arm'] == 'plain' and not passed(un); say('The one plain UNTOUCHED is `%s`, retained %s, and it FAILED %s.**' % (un['cell'], un['retained'], un['tests'])); say('**%s CELLS ARE OUT OF THE COST POOL' % spelt(len(R) - sum(map(len, pool.values()))).upper())
+    l6 = re.search(r'salt-diet / plain +(\d\.\d+)x +(\d\.\d+)x', W('RESULT-gemini-level6-2026-09-17.md')).groups(); hc = re.search(r'^ *MEDIAN +\S+ +(\S+)x +(\S+)x', W('RESULT-HC1-stage1-2026-09-16.md'), re.M).groups(); say("after level 6 (%.2fx / %.2fx) and the Claude lane's HC1 (%sx / %sx)." % (*map(float, l6), *hc)); s = [num(r, 'T') for r in pool['salt-diet']]
+    say('n = %d–%d with one arm spanning %.1fM–%.1fM' % (len(pool['salt-diet']), len(pool['plain']), min(s) / 1e6, max(s) / 1e6)); fp = len(quad['Flash', 'plain']); say('it is `%d / %d` (%d Flash-plain cells, not 24)' % (fp, fp, fp)); say('There are %d Flash-plain cells, not 24.' % fp)
+    # ERRATUM 2, ADDENDUM A, the addenda of November, the note on the served model
+    say('asserted all %d against it' % len(R)); say('(%d rows, `l7-retention-decomp.tsv`)' % len(R)); n = len(band) // 2; say('the published headline at %d of %d and the Flash × LZW' % (n - 1, n)); q = [did] + Q; say('**%d of %d LANDED · %d of %d FULL PASS (TESTS %s).**' % (*(len(q),) * 4, did['tests'])); low, = [r for r in Q if num(r, 'retained') < float(limit)]; say('`%s` reads `retained` %s,' % (low['cell'], low['retained'])); say('a single condition at n = %d cannot' % len(q)); assert {r['tests'] for r in q} == {did['tests']}
+    for t in notes(): say(t)      # the addendum on /tmp/claude, and ERRATUM 7
+    web = [l.split('\t') for l in W('../../evidence/o37-agy-web-served-2026-11-20/census.tsv').split('\n') if '\tsearch_web\t' in l]; k = [sum(int(r[i]) for r in web) for i in (3, 4)]; say('was served (%d of %d)' % (k[1], k[0])); w, = [r for r in web if '-l7-' in r[0]]; c = C[w[0].split('/')[-1]]; say('`%s` (%s, %s): %s search result(s) served; first query *%s*' % (c['cell'], c['served'], c['arm'], w[4], w[8]))
+    sub = [r for r in beside('agy-subagent-models-2026-12-23/cells.tsv') if r['cell'] in C]; seam = {r['cell'] for r in sub if r['flag'] == 'MODEL-SEAM'}; say('In %d of the %d cells of record' % (len({r['cell'] for r in sub}), len(R))); say('in %s of those on the other model of the pair (`%s`)' % (spelt(len(seam)), *seam))
+    # ERRATUM 6, a second time: evidence/agy-void-cells-2026-12-23/void_cells.py makes the same figures in its own way
+    late = {a: pool[a] + [C[V]] * (a == 'salt-diet') for a in ARMS}; P = quad['Pro', 'salt-diet']; f = lambda v, form='{:,.6g}': form.format(v).replace('.0', ''); full = sum(map(passed, scored)); say('Scorable cells %d → %d, full passes %d → %d. Pro salt-diet %d of %d → %d of %d.' % (len(scored), len(scored) + 1, full, full + 1, sum(map(passed, P)), len(P), sum(map(passed, P)) + 1, len(P) + 1))
+    say("Pro Crc32 salt-diet: %s, n = %d → %s, n = %d. Plain's is %.3f-%.3f," % (show(band[key]), len(band[key]), show(old), len(old), min(plain), max(plain))); two = lambda k, form: tuple(form(m('salt-diet', k, p)) for p in (pool, late)) + (x(k), x(k, late)); big = lambda v: ('{:,.1f}' if v % 1 else '{:,.0f}').format(v)
+    say("§7's pool: %d → %d salt-diet cells. Median T %s → %s (%.3fx → %.3fx), median output %s → %s (%.3fx → %.3fx), median wall %s → %s s (%.3fx → %.3fx)." % (len(pool['salt-diet']), len(late['salt-diet']), *two('T', big), *two('out', big), *two('wall_s', lambda v: '%g' % round(v, 2)))); sc = {r['cell']: r for r in beside('agy-void-cells-2026-12-23/score.tsv')}; say('ran once, on a copy: %s, TESTS %s. The given file reads %s in the same run.' % (sc[V]['suite'], sc[V]['tests'], sc['the given file']['tests']))
+    D.heading('%s reasons given above do not hold' % spelt(D.points('## ⚠️ ERRATUM 7', r'\*\*§')))
+
+
+main(check, os.path.join(H, N + '.md'), '84ea92c17d9f', '997722be044c')

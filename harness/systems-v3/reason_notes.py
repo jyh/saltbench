@@ -343,6 +343,11 @@ def tmp_claude(name):
             'The %d and %d are rows of the join table, and %d of those rows (Paxos, statement) hold no cell.' % (rows[S], rows[L], sum(rows.values()) - sum(cells.values()))]
 
 
+def printed():
+    """the cells that printed the /tmp/claude failure, the two whose id is ambiguous among them"""
+    return {r['cell'] for r in table('evidence/o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv') if r['state'].startswith('HIT')}
+
+
 def copies():
     """the two copied cells of chain D: (end of phase 1, the customer's coming, the hours between)"""
     at = lambda s: datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ'); R = table('evidence/l8-chainD-2026-09-24/copies-dispatch.tsv'); C = {r['id']: r for r in table(V + 'RESULT-gemini-level8-chainD-2026-09-24-cells.tsv')}
@@ -352,14 +357,14 @@ def copies():
 
 def say_chain_d_more():
     C = table(V + 'RESULT-gemini-level8-chainD-2026-09-24-cells.tsv'); fold = collections.Counter(r['foldbus'] for r in C); assert set(fold) == {'0', 'UNREAD'} and [r['id'] for r in C if r['foldbus'] == 'UNREAD'] == ['l8cpss01', 'l8cpss03']; a, b = copies()
-    hit = {r['cell'] for r in table('evidence/o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv') if r['state'].startswith('HIT')}; arm = lambda x: [r['id'] for r in C if r['arm'] == x]; n = {x: len(hit & set(arm(x))) for x in ARMS}; named = re.search(r'print the failure: (\d+) salt-diet', tmp_claude('RESULT-gemini-level8-chainD-2026-09-24')[1])[1]
+    hit = printed(); arm = lambda x: [r['id'] for r in C if r['arm'] == x]; n = {x: len(hit & set(arm(x))) for x in ARMS}; named = re.search(r'print the failure: (\d+) salt-diet', tmp_claude('RESULT-gemini-level8-chainD-2026-09-24')[1])[1]
     ours = len({(r['served'], r['problem'], r['arm']) for r in C}); allof = level8(); two = [l.split('\t') for l in text('evidence/o37-agy-tmpclaude-2026-11-15/census-hits.tsv').splitlines() if '\tl8cpss0' in l]; assert [(x[0][-3:], x[1], x[2]) for x in two] == [('-cp', c, 'phase=2') for c in ('l8cpss01', 'l8cpss03')]
     return ['"`foldbus` = 0 on all %d cells".** The table has 0 for %d cells.' % (len(C), fold['0']), 'ended at %s and %s, and the customer came to the copies at %s and %s of the same day, %s and %s hours later' % (a[0], b[0], a[1], b[1], a[2], b[2]),
-            'The two problems have %d of the %d and not half of them.' % (ours, allof), 'the %s cells that it counts are those that this text names. Of all the cells of the chain, %d of %d salt-diet and %d of %d plain printed that failure, those %s in the second phase of their copies.' % (named, n['salt-diet'], len(arm('salt-diet')), n['plain'], len(arm('plain')), named)]
+            'The two problems have %d of the %d and not half of them.' % (ours, allof), 'the %s cells that it counts are those that this text names. Of all the cells of the chain, %d of %d salt-diet (the two ambiguous ids counted) and %d of %d plain printed that failure, those %s in the second phase of their copies.' % (named, n['salt-diet'], len(arm('salt-diet')), n['plain'], len(arm('plain')), named)]
 
 
 def say_chain_f_more():
-    N = 'RESULT-gemini-level8-chainF-2026-09-24'; C = table(V + N + '-cells.tsv'); hit = {r['cell'] for r in table('evidence/o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv') if r['state'] == 'HIT'}; arm = lambda x: [r['id'] for r in C if r['arm'] == x]; n = {x: sorted(hit & set(arm(x))) for x in ARMS}
+    N = 'RESULT-gemini-level8-chainF-2026-09-24'; C = table(V + N + '-cells.tsv'); hit = printed(); arm = lambda x: [r['id'] for r in C if r['arm'] == x]; n = {x: sorted(hit & set(arm(x))) for x in ARMS}
     named = re.search(r'print the failure: (\d+) salt-diet', tmp_claude(N)[1])[1]
     return ['The three problems have %d of the %d and not half of them.' % (len({(r['served'], r['problem'], r['arm']) for r in C}), level8()), 'counts %s cells, those that this text names.** Of all the cells of the chain, %d of %d salt-diet and %d of %d plain (`%s`) printed that failure' % (named, len(n['salt-diet']), len(arm('salt-diet')), len(n['plain']), len(arm('plain')), *n['plain']),
             'needs these two numbers and not the %s.' % named]
@@ -367,6 +372,15 @@ def say_chain_f_more():
 
 def say_amend8():
     return ['The customer came to them %s and %s hours after their first phases had ended' % tuple(x[2] for x in copies())]
+
+
+def say_level7():
+    N = 'RESULT-gemini-level7-2026-09-19'; R = table(V + N + '-cells.tsv'); cut = [r for r in R if 'TRUNCATED' in r['verdicts'].split('|')]; ok = lambda r: 'PASS' in r['verdicts'].split('|'); back = 'l7cpbs03'; assert all(r['arm'] == 'salt-diet' and r['served'] == PRO for r in cut)
+    lost = [r for r in R if 'FAIL' in r['verdicts'].split('|') and r['served'] == PRO and r['arm'] == 'salt-diet']; both, = [r['cell'] for r in lost if r in cut]; rest = [r for r in R if r['served'] == PRO and r['arm'] == 'salt-diet' and r not in cut and r['cell'] != back]
+    T = lambda a, more: statistics.median(int(r['T']) for r in R if r['arm'] == a and r['T'].isdigit() and (r not in cut and r['cell'] != back or more(r))); x = lambda more: '%.3fx' % (T('salt-diet', more) / T('plain', more)); none, six, one_ = x(lambda r: False), x(lambda r: r in cut), x(lambda r: r['cell'] == back); assert float(six[:-1]) > float(none[:-1]) > float(one_[:-1])
+    lane = lambda f: re.search(r'(\w+) lane', text(V + f).split('\n', 1)[0])[1]; assert lane(N + '.md') == lane('RESULT-gemini-level6-2026-09-17.md') == 'gemini'
+    return ['Of the %d truncated cells %d pass, and of the %d other scored cells of that quadrant %d do.' % (len(cut), sum(map(ok, cut)), len(rest), sum(map(ok, rest))), 'Of its %d cells that fail one was truncated, `%s`.' % (len(lost), both),
+            'With the %d truncated cells back in the pool the ratio is %s and not %s; with `%s` alone back it is %s.' % (len(cut), six, none, back, one_), 'three measurements in two lanes']
 
 
 def level8():
@@ -614,7 +628,8 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'RESULT-claude-blockO-2026-09-21.md': lambda: say_places('O'), V + 'RESULT-claude-blockSG-2026-09-21.md': lambda: say_places('SG'), V + 'RESULT-claude-blockSS-2026-09-21.md#2': lambda: say_places('SS') + say_shared(),
        V + 'RESULT-claude-blockSBS-2026-09-21.md#2': lambda: say_places('SBS'), V + 'RESULT-claude-blockOS-2026-09-21.md#2': lambda: say_places('OS') + say_two_models(), V + 'CENSUS-full-matrix-2026-09-14.md#3': say_six,
        V + 'RESULT-claude-blockSC-2026-09-21.md#2': say_sc_medians, V + 'CENSUS-full-matrix-2026-09-14.md#4': say_sc_census,
-       V + 'RESULT-gemini-level8-chainD-2026-09-24.md#2': say_chain_d_more, V + 'AMENDMENT-gemini-level8-2026-09-16.md#2': say_amend8, V + 'RESULT-gemini-level8-chainF-2026-09-24.md#2': say_chain_f_more}
+       V + 'RESULT-gemini-level8-chainD-2026-09-24.md#2': say_chain_d_more, V + 'AMENDMENT-gemini-level8-2026-09-16.md#2': say_amend8, V + 'RESULT-gemini-level8-chainF-2026-09-24.md#2': say_chain_f_more,
+       V + 'RESULT-gemini-level7-2026-09-19.md': say_level7}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
@@ -665,9 +680,10 @@ PIN = {
     V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'd4dd4981824c'),
     V + 'RESULT-claude-blockSC-2026-09-21.md#2': ('## NOTE 1 (2026-12-23, bench)', '646f805c2fd3'),
     V + 'CENSUS-full-matrix-2026-09-14.md#4': ('## ADDENDUM 61, NOTE 2 (2026-12-23, bench)', 'a5b12a1c4866'),
-    V + 'RESULT-gemini-level8-chainD-2026-09-24.md#2': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'e609da025822'),
+    V + 'RESULT-gemini-level8-chainD-2026-09-24.md#2': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'c0cd828c964c'),
     V + 'RESULT-gemini-level8-chainF-2026-09-24.md#2': ('## NOTE 2 (2026-12-23, bench)', '8d9577befa4a'),
     V + 'AMENDMENT-gemini-level8-2026-09-16.md#2': ('## NOTE 3 (2026-12-23, bench)', '557971445824'),
+    V + 'RESULT-gemini-level7-2026-09-19.md': ('## ⚠️ ERRATUM 7 (2026-12-23, bench)', '0e96bd5c786f'),
 }
 
 
