@@ -1487,6 +1487,7 @@ BEFORE any card was edited:
   EXTRACTION  ⛔ ADDENDUM 1 SUPERSEDES §4: the four `## Statement` sections are EXTRACTED by
               `harness/systems-v3/extract_statement_v3.py` from the withheld reference solution, VERBATIM,
               closed over itself and the interface. LZW reproduces BYTE-IDENTICAL (4,405 B) as the control.
+              ⛔ CORRECTED 2026-12-24, ADDENDUM 5: Crc32, LRU and LZW are closed; FreeList and Paxos are NOT.
               The four section shas are the provenance; a section that does not reproduce from the tool is
               NOT ADMISSIBLE; a named proof fn contributes its CONTRACT, body elided, on EVERY task alike.
               FIRING: the Captain's read of the four, OR 21:00 local, whichever is first.    (A1.1, A1.2)
