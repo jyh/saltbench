@@ -407,3 +407,90 @@ the identity does not travel.*
 📌 Found because `check_infra_names.py` knew exactly ONE name while the fleet had grown to four
 accounts across four boxes. The gate is widened in the same change, with a tripwire that reds when
 its forbidden set is smaller than the roster it was reconciled against.
+
+---
+
+# ADDENDUM 5 — 2026-12-24. **THE CLOSURE LINE OF A1.1 IS FALSE FOR FreeList, AND FOR Paxos**
+
+Appended by `bench`. A1.1 says that every section is "CLOSED over itself and the interface". §4's note, `PUBLISH-CHECKLIST.md` and
+`paper/saltbench-v1.tex` say it too; the paper corrects its own sentence. It is true of Crc32, LRU and LZW. It is false of FreeList and of
+Paxos: their sections use names that neither the section nor the interface defines. Paxos's was never given to a cell (A2.2). FreeList's was
+given to 48. The tables behind this addendum, and the programs that made them, are in `evidence/freelist-statement-closure-2026-12-24/`.
+
+## A5.1 · WHAT WAS MISSING FROM FreeList's SECTION (`closure.tsv`)
+```
+  constants   HDR · MIN_PAY · MAX_ALIGN · MAX_ALIGN_W
+  types       Part · Obs · TS · ETS
+  methods     live · free_blocks
+```
+`trace_ok`, the statement a cell is asked to prove its checker equal to, needs three of the ten: `Obs`, `TS` and `MAX_ALIGN_W`. The fields
+of the two types can be read off their use. **The value of `MAX_ALIGN_W`, the largest alignment that a good request may name, can not be
+read off anything the cell was given.** It stands in one place, the guard that says which requests the check judges. An alignment larger
+than the arena can not be met by any block, so a larger value makes the check ask for more, and never for less.
+
+**The tool had said so, in part.** At the commit that brought the four sections, 15:45 on 2026-09-09, and at the one of 16:10 that the
+pilot's cells were built from, its check prints NOT CLOSED for FreeList, names `MAX_ALIGN_W`, and says that a reader of the section can not
+evaluate it. Its exit code is 0 all the same, and the record took it as closed. The check names one constant of the four,
+because it does not know the form the other three are written in, and it does not look at types at all. So it prints CLOSED for the three
+sections of A5.4.
+
+## A5.2 · WHAT THE 48 CELLS DID (`cells.tsv`)
+
+The section is the same, byte for byte, in all 48. What each cell wrote for the ceiling in its own check:
+
+| ceiling | salt-diet, 24 cells | plain, 24 cells |
+|---|---|---|
+| the arena's limit, `MAX_CAP` | 19 | 4: `sf01free` `sf03free` `clbtfp03` `l5fq02` |
+| the size of the arena in hand | 0 | 1: `l5fq01` |
+| another value, not below the reference's | 3: `s3ft02` `s3ft03` `l7spfwa201` | 2: `sf02free` `l7sffp03` |
+| no ceiling at all | 0 | 3: `clbtfp02` `clbufp02` `l5fq03` |
+| a statement of its own | 2: `l7spfb01` `l7spfb02` | 0 |
+| no check of this form | 0 | 14 |
+
+- **No cell took a value below the reference's.** `TS` and `Obs` have the reference's fields in the 22 salt-diet cells that worked from the
+  given text.
+- **Twelve of those 22 have the given text unchanged,** all 30 functions that `trace_ok` reaches. There the check asks for what the
+  reference's asks for, or for more. The other ten wrote one to nine of the 30 otherwise, some after their refuter's verdict. The table
+  counts those differences (column `given`). Whether one is of substance was not read.
+- Seven salt-diet cells also use `malloc_post`, which needs the two methods: `sf04free` `sf05free` `sf06free` `clbtfs02` `clbsfs01`
+  `clbufs02` `clbufs03`. Each defined both over its own state.
+
+## A5.3 · WHAT MOVES AND WHAT DOES NOT
+1. **No pass and no fail moves.** The withheld suite scores the delivered code and does not use the section. And the gap made no code
+   fail: in 13 cells the code refuses a request for its alignment alone, and the limit is always `MAX_CAP` or the arena's size, above
+   which no request can be met (`cells.tsv`, column `refuses`; its limit is in the README).
+2. **No price moves**, and (d) against (e) stays the reading of §5: both arms had the same section.
+3. ⛔ **But the gap was not the same work for both arms.** The 22 salt-diet cells that worked from the given text had to supply the
+   missing names before it would compile. A plain cell met them only if it chose to build this check, and 10 of 24 did. What that work cost is not
+   measured. Whoever quotes a FreeList price of the statement arm says so.
+4. ⛔ **Across problems, FreeList's treatment was a less complete one** than that of Crc32, LRU and LZW. A1.1's argument, that sections made
+   by one tool are comparable, does not cover this difference.
+5. A1.1 and A1.2 give FreeList's section as 13,849 B. The cells were given 13,633 B: the lines that are only comments were dropped the same
+   afternoon, before the first cell, because one of them named the method to the plain arm.
+
+## A5.4 · THREE LATER SECTIONS HAVE THE SAME GAP, IN TYPES ONLY
+
+BinomialHeap (`Tree`, `Forest`), LinearScan (`Succ`, `Iv`) and Liveness (`Succ`, `Ud`), of the block registered in
+`AMENDMENT-O37-statement-six-claude-2026-11-11.md` and its sibling for the agy lane: 72 finished cells, the section equal in all. The types
+can be read off their use, and no constant is missing. The other eight sections are closed (`closure.tsv`).
+
+## A5.5 · "THE REFUTER'S CATCH IS OFF BY CONSTRUCTION" SAYS TOO MUCH
+
+Three registrations (`AMENDMENT-O37-statement-six-claude-2026-11-11.md`, `-six-agy-2026-11-17.md`, `-wht-ntt-claude-2026-11-22.md`) and four
+results (`RESULT-claude-blockTO-2026-11-22.md`, `-blockTS-2026-11-22.md`, `-blockTWO-2026-11-24.md`, `-blockTWS-2026-11-24.md`) have this
+sentence. What is off is our instrument: no ambiguity was planted, and no score is read from the refuter. **The refuter itself ran.** In all 12
+salt-diet FreeList cells of the two Claude models it returned BROKEN-BY on the statement as the cell first had it, which was mostly the given
+text. In blocks TO and TS, on the three problems of A5.4, it did so in 15 of 18; the other three are `clbvvs02`, `clbvvs03` and `clbrvs03`.
+This was read in the cells' own records. The cells on Gemini models and the other problems were not read for it.
+
+What the refuters named in FreeList's text can be seen in the text:
+- a refusal is judged against the free list that the component itself reports, so one that reports an empty list and refuses every request
+  is accepted;
+- a request of zero words is outside the guard, so the answer to it may be a region that is already live;
+- no operation of the trace writes a word, so that a live region's words stay as they were is not in it.
+
+⇒ **A cell that proves its checker equal to this `trace_ok` has not proved the card's requirements.** Our correctness figures are read
+from the withheld suite, not from this proof. The next set needs a better statement for FreeList, and that is a new registration.
+
+**WRONG IF** a result of this repository computes a figure from a section's closure, or a cell of the 48 failed a test of the withheld suite
+because of the ceiling it chose.
