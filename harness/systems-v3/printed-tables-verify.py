@@ -160,14 +160,18 @@ ROWS = {}       # for the self-test: other rows in the place of a table's own
 SERVED, TA, NA, NAC = {b: N + b + '-served.tsv' for b in ('NO', 'NS')}, E + 'blockTA-result-2026-11-20/', E + 'blockNA-2026-09-28/', H + '/RESULT-gemini-blockNA-2026-09-28-cells.tsv'
 
 
+PART, FIXED = re.compile(r'CATEGORY: USED \(partial: (\d+ of \d+) contracts bound'), re.compile(r'CATEGORY: [A-Z ]+ \[CORRECTED [^\]]*? from (\w+) TRACE:')      # in the statement of a cell in TA's tally
+
+
 def tied(name):
     """the sentences of the quoted lines whose figures a tracked table has, made from that table. The order of the problems in a sentence is the sentence's own; what the tables do not say (whose word a figure is, what follows from it) is in the pins alone"""
     of = lambda p: ROWS[p] if p in ROWS else table(p); vals = lambda rows, c: sorted({r[c] for r in rows}); one = lambda rows, c: '/'.join(vals(rows, c))
     big = lambda n: '{:,}'.format(n) if n > 9999 else '%d' % n; sec = lambda v: '%s s' % big(int(v[:-1])) if re.fullmatch(r'\d+s', v) else v; both = lambda l: ' and '.join(filter(None, [', '.join(l[:-1]), *l[-1:]]))
     if name[7:19] in ('claude-block',) and name[19:21] in ('NO', 'NS', 'WO', 'WS'):
-        rows = of(SERVED[name[19:21]]) if name[19:21] in SERVED else []; got = [r['verdict'] for r in rows] if rows else [r['served_verdict'] for r in of(W + 'cells.tsv') if r['model_block'] == name[19:21]]
-        models = '/'.join(sorted({m.split('=')[0] for r in rows for c in ('head', 'sidechain') for m in r[c].split() if m != '-'})); clean = '%d of %d ' % (got.count('clean'), len(got))
-        return ["over each cell's transcript (%sclean)" % clean] + ['(%s`clean`; every head and sidechain record served `%s`)' % (clean, models)] * (name[19:21] == 'NS')
+        block = name[19:21]; own = block in SERVED; verdict = 'verdict' if own else 'served_verdict'; its = {r['cell'] for r in of(FILES[name][1]) if own or r['model_block'] == block}
+        rows = of(SERVED[block]) if own else [r for r in of(W + 'cells.tsv') if r['model_block'] == block]; clean = '%d of %d ' % (len({r['cell'] for r in rows if r[verdict] == 'clean'} & its), len(rows))      # a cell counts once, and only if it is one of the block's
+        models = '/'.join(sorted({m.split('=')[0] for r in rows if own for c in ('head', 'sidechain') for m in r[c].split() if m != '-'}))
+        return ["over each cell's transcript (%sclean)" % clean] + ['(%s`clean`; every head and sidechain record served `%s`)' % (clean, models)] * (block == 'NS')
     if 'blockNA-' in name:
         L, cell, every = of(NA + 'caps_lines.tsv'), of(NA + 'caps_cells.tsv'), of(NAC); arm = {r['id']: r['arm'] for r in every}; at = lambda t: datetime.strptime(t, '%Y-%m-%dT%H:%M:%SZ'); gap = lambda a, b: big(int((at(b) - at(a)).total_seconds()))
         same = sum((r['max_wall'] + 's', r['max_turns'], r['print_timeout'], r['turn_timeout'] + 's') == tuple(one(L, c) for c in ('wall', 'turns', 'per_turn', 'controller_patience')) for r in cell)
@@ -186,20 +190,25 @@ def tied(name):
         every = of(TA + 'cells.tsv'); swarm = of(TA + 'swarm.tsv'); mine = {r['id']: r for r in every}; flash, argon = ([r for r in every if m in r['requested_model']] for m in ('flash', 'argon')); on = {}; short = lambda l: '/'.join(x[:8] for x in l)
         for p in ('Luby', 'AES', 'Liveness', 'BinomialHeap', 'LinearScan', 'MaxFlow'): on.setdefault(short(vals([r for r in flash if r['problem'] == p], 'client_sha256')), []).append(p)
         three = [r for r in flash if r['problem'] == 'MaxFlow']; most, *few = sorted(vals(three, 'client_sha256'), key=lambda c: -sum(r['client_sha256'] == c for r in three)); used = [mine.get(r['id'], {}) for r in swarm if r['added_models'] != '-']
+        tally = of(TA + 'flash-tally.tsv'); part, fixed = ([(r['cell'], m[1]) for r in tally for m in [p.match(r['statement'])] if m] for p in (PART, FIXED)); stems = {}
+        for c, _ in sorted(fixed): stems.setdefault(c[:-3], []).append(c[-3:])
         return ['**Flash carries a declared CLIENT SEAM**: %s on `780ee763`; %s holds all %s clients (%d cells on `%s`, %s,' % (both(on.get('780ee763', ['-'])), both([p for k, l in on.items() if '/' in k for p in l]), spelt(1 + len(few)), sum(r['client_sha256'] == most for r in three), most[:8], ', '.join('`%s` on `%s`' % (r['id'], r['client_sha256'][:8]) for r in three if r['client_sha256'] != most)),
                 '%s on `62f21027`. **Argon is on %s client, `%s`, in all %d.**' % (both(on.get('62f21027', ['-'])), spelt(len(vals(argon, 'client_sha256'))), short(vals(argon, 'client_sha256')), len(argon)),
-                'The census covers every TA cell dir (%d): %d Flash %scells used the tool, and %s argon cell did.' % (len(swarm), sum(r in flash for r in used), 'salt-diet ' * all(r['arm'].startswith('salt') for r in used if r in flash), 'no' if all(r in flash for r in used) else 'an')]
+                'The census covers every TA cell dir (%d): %d Flash %scells used the tool, and %s argon cell did.' % (len(swarm), sum(r in flash for r in used), 'salt-diet ' * all(r['arm'].startswith('salt') for r in used if r in flash), 'no' if all(r in flash for r in used) else 'an'),
+                '**USED (partial)**: k of n contracts bound (%s, %s each).' % (', '.join('`%s`' % c for c, _ in part), '/'.join(sorted({k for _, k in part}))),
+                '(%s: %s TRACE → %s)' % (', '.join('`%s%s`' % (k, '/'.join(v)) for k, v in stems.items()), '/'.join(sorted({w for _, w in fixed}, reverse=True)), '/'.join(sorted({mine.get(c, {}).get('category', '-') for c, _ in fixed})))]
     return []
 
 
 # for the self-test: the tables of tied(), and of each the columns that a sentence is made from (None: the row is taken out), in every row or in those that the test takes
 LAST = lambda v: re.sub(r'\d(?=\D*$)', lambda m: str((int(m[0]) + 1) % 10), v)       # another last digit: a time stays a time
 WALL, FREE, OUT = (lambda r: r['bound_by'].startswith('WALL')), (lambda r: not r['bound_by'].startswith('WALL')), (lambda r: r['root'] == 'cells-na-luby-flash-plain')
-USED = {'claude-blockNO-2026-09-28': [(SERVED['NO'], ('verdict', None), None)], 'claude-blockNS-2026-09-28': [(SERVED['NS'], ('verdict', 'head', 'sidechain', None), None)],
+USED = {'claude-blockNO-2026-09-28': [(SERVED['NO'], ('cell', 'verdict', None), None)], 'claude-blockNS-2026-09-28': [(SERVED['NS'], ('cell', 'verdict', 'head', 'sidechain', None), None)],
         'claude-blockWO-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WO')], 'claude-blockWS-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WS')],
         'gemini-blockNA-2026-09-28': [(NA + 'caps_lines.tsv', ('in_table', 'per_turn', 'controller_patience', 'probe_patience', 'wall', 'turns', 'vs_A7.2', None), None), (NA + 'caps_lines.tsv', ('root', 'export'), OUT), (NA + 'caps_cells.tsv', ('max_wall', 'max_turns', 'print_timeout', 'turn_timeout', None), None),
                                       (NA + 'wall_ends.tsv', ('bound_by', 'W_wall_deadline', None), None), (NA + 'wall_ends.tsv', ('loop_on', 'awaited_minus_W_s'), WALL), (NA + 'wall_ends.tsv', ('loop_end',), FREE)],
-        'gemini-blockTA-2026-11-20': [(TA + 'cells.tsv', ('client_sha256',), None), (TA + 'cells.tsv', ('arm',), lambda r: r['swarm_added_models'] != '-'), (TA + 'cells.tsv', (None,), lambda r: 'flash' in r['requested_model'] and r['problem'] == 'MaxFlow'), (TA + 'swarm.tsv', ('added_models', None), None)]}
+        'gemini-blockTA-2026-11-20': [(TA + 'cells.tsv', ('client_sha256',), None), (TA + 'cells.tsv', ('arm',), lambda r: r['swarm_added_models'] != '-'), (TA + 'cells.tsv', (None,), lambda r: 'flash' in r['requested_model'] and r['problem'] == 'MaxFlow'), (TA + 'swarm.tsv', ('added_models', None), None),
+                                      (TA + 'flash-tally.tsv', ('cell', 'statement', None), lambda r: PART.match(r['statement']) or FIXED.match(r['statement'])), (TA + 'cells.tsv', ('category',), lambda r: r['id'] in ('taafp101', 'taafp201', 'taafp301', 'talfp201'))]}
 
 
 def tied_tables_changed(name):
@@ -211,7 +220,7 @@ def tied_tables_changed(name):
         rows = table(path); assert rows
         for k, r in enumerate(rows):
             for c in columns if which is None or which(r) else ():
-                v = r[c] if c else ''; new = LAST(v) if c in ('loop_on', 'loop_end', 'W_wall_deadline', 'awaited_minus_W_s') else '-' if c == 'added_models' and v != '-' else 'WALL, not ' + v if c == 'bound_by' and not v.startswith('WALL') else {'True': 'False', 'False': 'True'}.get(v, 'x' + v); assert new != v
+                v = r[c] if c else ''; new = LAST(v) if c in ('loop_on', 'loop_end', 'W_wall_deadline', 'awaited_minus_W_s') else '-' if c == 'added_models' and v != '-' else re.sub(r'\d+(?= contracts)', lambda m: str(int(m[0]) + 1), v, count=1) if c == 'statement' and PART.match(v) else 'WALL, not ' + v if c == 'bound_by' and not v.startswith('WALL') else {'True': 'False', 'False': 'True'}.get(v, 'x' + v); assert new != v
                 ROWS[path] = rows[:k] + [dict(r, **{c: new})] + rows[k + 1:] if c else rows[:k] + rows[k + 1:]; n += 1
                 if not missing(): sys.exit('SELF-TEST FAIL: %s of row %d in %s is changed, and no sentence is red' % (c or 'the whole', k + 1, os.path.basename(path)))
         ROWS.clear()
@@ -246,7 +255,7 @@ PINS = {'claude-OD-identity-2026-10-17': ('dbb6b17455ea', '13af83415781', 'ebf50
         'claude-blockWCO-2026-11-17': ('b7a4e5985f45', 'e1cf8692d168', 'e745cb006c31'), 'claude-blockWCS-2026-11-17': ('24868e00d430', 'c495b79c7cb3', 'e745cb006c31'), 'claude-blockWO-2026-11-15': ('76c1d34768b2', '0b2abdf5d1ef', '6c6a8ccdc478'),
         'claude-blockWS-2026-11-15': ('c20792ba6eff', '7dd314ef4ed2', '6c6a8ccdc478'), 'claude-blockTO-2026-11-22': ('c06c5a661c22', '08862bc757f5', 'c5f32d5df2fe'), 'claude-blockTS-2026-11-22': ('dce175f49dba', '32baec6abc14', 'c5f32d5df2fe'),
         'claude-blockTWO-2026-11-24': ('59c0aeb6fe26', 'be35ac602019', '815b83b0673b'), 'claude-blockTWS-2026-11-24': ('6505081df2ae', 'd00e1b34749d', '09ef53e5fad8'), 'claude-blockNO-2026-09-28': ('14e3d34fb5a1', 'da375df535a0', '5a4c02b09c3b'),
-        'claude-blockNS-2026-09-28': ('1a7fa6070cc7', '1721294e5af8', '46e68dd01c77'), 'gemini-blockTA-2026-11-20': ('8ee3f81b21e4', 'f7ff76c8470a', 'b58f0ff08f96'), 'gemini-blockTWA-2026-11-29': ('f0a82426fc1b', '9c0fe035d2f8', 'a1cf62fde954'),
+        'claude-blockNS-2026-09-28': ('1a7fa6070cc7', '64fdb4545c0c', '46e68dd01c77'), 'gemini-blockTA-2026-11-20': ('8ee3f81b21e4', 'f7ff76c8470a', 'b58f0ff08f96'), 'gemini-blockTWA-2026-11-29': ('f0a82426fc1b', '9c0fe035d2f8', 'a1cf62fde954'),
         'gemini-blockNA-2026-09-28': ('7a9c693d8061', '4b77d0792087', 'fd772c72c0df'), 'gemini-blockNCN-neon-2026-12-03': ('b6bb620f58d7', '26b53d0956bc', '0147cf62833c'), 'gemini-blockWA-flash-2026-11-14': ('872b66271ca6', '5d61fffaaadf', '05721c786a03'),
         'gemini-blockWA-pro-2026-11-15': ('8ee11d3b9656', '6c84cbbe861b', '6ad05cb11c43'), 'gemini-blockNCA-flash-2026-11-28': ('18e703783288', 'd187d03c645d', '66678af90d45'), 'gemini-blockNCA-argon-2026-11-28': ('8c236e98e6eb', 'f8aa18352398', '66678af90d45'),
         'gemini-blockWCA-flash-2026-11-28': ('0c8f3bce4bf6', '9374f0656ea0', '3c407a443935'), 'gemini-blockWCA-argon-2026-11-28': ('eafcfcd254d1', 'c0db1b85e7ad', '3c407a443935'), 'argon-refuter-2026-10-19': ('c66e467e3333', 'f1c2965413f8', '')}
