@@ -201,7 +201,8 @@ class Doc:
             self.notes.append(('the heading in line %d' % hit[0], why, len(counts(text)), 1))
 
     def phrase(self, text, times=1):
-        self.said.append(norm(text)); n = len(re.findall(alone(norm(text)), self.flat))
+        t = norm(text); self.said.append(t); edge = re.compile(alone(t)); n, i = 0, self.flat.find(t)      # the words first, then their edges: the same count as findall(alone(t)), and faster
+        while i >= 0: hit = bool(edge.match(self.flat, i)); n += hit; i = self.flat.find(t, i + (len(t) if hit else 1))
         if n != times:
             self.fails.append('the prose says it %d times, not %d: %s' % (n, times, norm(text)))
 
