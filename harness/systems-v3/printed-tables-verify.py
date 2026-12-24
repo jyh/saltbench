@@ -157,16 +157,17 @@ def more(D, name):
 
 
 ROWS = {}       # for the self-test: other rows in the place of a table's own
-SERVED, TA, NA, NAC = N + 'NO-served.tsv', E + 'blockTA-result-2026-11-20/', E + 'blockNA-2026-09-28/', H + '/RESULT-gemini-blockNA-2026-09-28-cells.tsv'
+SERVED, TA, NA, NAC = {b: N + b + '-served.tsv' for b in ('NO', 'NS')}, E + 'blockTA-result-2026-11-20/', E + 'blockNA-2026-09-28/', H + '/RESULT-gemini-blockNA-2026-09-28-cells.tsv'
 
 
 def tied(name):
     """the sentences of the quoted lines whose figures a tracked table has, made from that table. The order of the problems in a sentence is the sentence's own; what the tables do not say (whose word a figure is, what follows from it) is in the pins alone"""
     of = lambda p: ROWS[p] if p in ROWS else table(p); vals = lambda rows, c: sorted({r[c] for r in rows}); one = lambda rows, c: '/'.join(vals(rows, c))
     big = lambda n: '{:,}'.format(n) if n > 9999 else '%d' % n; sec = lambda v: '%s s' % big(int(v[:-1])) if re.fullmatch(r'\d+s', v) else v; both = lambda l: ' and '.join(filter(None, [', '.join(l[:-1]), *l[-1:]]))
-    if name[7:19] in ('claude-block',) and name[19:21] in ('NO', 'WO', 'WS'):
-        got = [r['verdict'] for r in of(SERVED)] if name[19:21] == 'NO' else [r['served_verdict'] for r in of(W + 'cells.tsv') if r['model_block'] == name[19:21]]
-        return ["over each cell's transcript (%d of %d clean)" % (got.count('clean'), len(got))]
+    if name[7:19] in ('claude-block',) and name[19:21] in ('NO', 'NS', 'WO', 'WS'):
+        rows = of(SERVED[name[19:21]]) if name[19:21] in SERVED else []; got = [r['verdict'] for r in rows] if rows else [r['served_verdict'] for r in of(W + 'cells.tsv') if r['model_block'] == name[19:21]]
+        models = '/'.join(sorted({m.split('=')[0] for r in rows for c in ('head', 'sidechain') for m in r[c].split() if m != '-'})); clean = '%d of %d ' % (got.count('clean'), len(got))
+        return ["over each cell's transcript (%sclean)" % clean] + ['(%s`clean`; every head and sidechain record served `%s`)' % (clean, models)] * (name[19:21] == 'NS')
     if 'blockNA-' in name:
         L, cell, every = of(NA + 'caps_lines.tsv'), of(NA + 'caps_cells.tsv'), of(NAC); arm = {r['id']: r['arm'] for r in every}; at = lambda t: datetime.strptime(t, '%Y-%m-%dT%H:%M:%SZ'); gap = lambda a, b: big(int((at(b) - at(a)).total_seconds()))
         same = sum((r['max_wall'] + 's', r['max_turns'], r['print_timeout'], r['turn_timeout'] + 's') == tuple(one(L, c) for c in ('wall', 'turns', 'per_turn', 'controller_patience')) for r in cell)
@@ -194,7 +195,8 @@ def tied(name):
 # for the self-test: the tables of tied(), and of each the columns that a sentence is made from (None: the row is taken out), in every row or in those that the test takes
 LAST = lambda v: re.sub(r'\d(?=\D*$)', lambda m: str((int(m[0]) + 1) % 10), v)       # another last digit: a time stays a time
 WALL, FREE, OUT = (lambda r: r['bound_by'].startswith('WALL')), (lambda r: not r['bound_by'].startswith('WALL')), (lambda r: r['root'] == 'cells-na-luby-flash-plain')
-USED = {'claude-blockNO-2026-09-28': [(SERVED, ('verdict', None), None)], 'claude-blockWO-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WO')], 'claude-blockWS-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WS')],
+USED = {'claude-blockNO-2026-09-28': [(SERVED['NO'], ('verdict', None), None)], 'claude-blockNS-2026-09-28': [(SERVED['NS'], ('verdict', 'head', 'sidechain', None), None)],
+        'claude-blockWO-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WO')], 'claude-blockWS-2026-11-15': [(W + 'cells.tsv', ('served_verdict', None), lambda r: r['model_block'] == 'WS')],
         'gemini-blockNA-2026-09-28': [(NA + 'caps_lines.tsv', ('in_table', 'per_turn', 'controller_patience', 'probe_patience', 'wall', 'turns', 'vs_A7.2', None), None), (NA + 'caps_lines.tsv', ('root', 'export'), OUT), (NA + 'caps_cells.tsv', ('max_wall', 'max_turns', 'print_timeout', 'turn_timeout', None), None),
                                       (NA + 'wall_ends.tsv', ('bound_by', 'W_wall_deadline', None), None), (NA + 'wall_ends.tsv', ('loop_on', 'awaited_minus_W_s'), WALL), (NA + 'wall_ends.tsv', ('loop_end',), FREE)],
         'gemini-blockTA-2026-11-20': [(TA + 'cells.tsv', ('client_sha256',), None), (TA + 'cells.tsv', ('arm',), lambda r: r['swarm_added_models'] != '-'), (TA + 'cells.tsv', (None,), lambda r: 'flash' in r['requested_model'] and r['problem'] == 'MaxFlow'), (TA + 'swarm.tsv', ('added_models', None), None)]}
