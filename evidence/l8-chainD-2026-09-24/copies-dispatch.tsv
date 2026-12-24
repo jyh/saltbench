@@ -1,0 +1,4 @@
+# the two copied cells of ADDENDUM A of RESULT-gemini-level8-chainD-2026-09-24.md, read on the run box 2026-12-23 in <copy root>/<cell>/ctl/: end-1 (the source's, copied), customer.log (one line each, and no line on a fold), end-2
+cell	copy_root	p1_end	p2_dispatched	p2_end	fold_lines
+l8cpss01	cells-l8-crc32-pro-salt-sc-cp	2026-09-24T09:12:47Z	2026-09-24T17:22:18Z	2026-09-24T17:45:36Z	0
+l8cpss03	cells-l8-crc32-pro-salt-sc-cp	2026-09-24T11:47:51Z	2026-09-24T17:45:36Z	2026-09-24T17:55:29Z	0

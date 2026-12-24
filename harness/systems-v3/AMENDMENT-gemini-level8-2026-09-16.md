@@ -1611,3 +1611,7 @@ Rule 12 took the word UNINFORMATIVE from `RESULT-p2-specchange-pair-2026-09-13.m
 that V2 says nothing: the suite's two planted defects of the stream are RED on V2 (3 and 4 of 4 clause tests fail) and GREEN on V1 (`evidence/hidden-test-strength-2026-12-23/readings-later-suites.tsv`, `evidence/p2-pair-receipts-2026-12-23/`).
 So a green V2 alone does not say that a Crc32 solution is right; beside a green V1 it says that the stream agrees with the whole-message checksum on what the suite tries. The same holds where §M2, the signatures and L8A1.4 repeat the word.
 The rule stays as it was registered: no pass rate of level 8 rests on V2 alone, and no verdict moves. Found by the seat `paper`.
+
+## NOTE 3 (2026-12-23, bench) on §A9.4: the copies' second phase came hours after the first, not "about a day" — appended; nothing above is edited
+§A9.4 was written before the two copies ran. The customer came to them 8.2 and 6.0 hours after their first phases had ended (ERRATUM 3 of `RESULT-gemini-level8-chainD-2026-09-24.md`).
+The other two declared differences, the path and the export, are as they were declared.

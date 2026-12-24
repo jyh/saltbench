@@ -272,3 +272,13 @@ The walls stay the figures of record. Found by the seat `paper`, which held the 
 §1 and ADDENDUM A call Crc32's V2 uninformative, by rule 12 of the freeze. The stub that both name is green on V2, and that is right. But the suite's two planted defects of the stream are RED on V2 and GREEN on V1 (ERRATUM 1 of
 `RESULT-p2-specchange-pair-2026-09-13.md`). In every scored Crc32 cell here V1 is green too, and the two together say that the stream agrees with the whole-message checksum on what the suite tries.
 Every verdict stays, and so does UNRESOLVED-BY-CEILING. The freeze has the same note.
+
+## ⚠️ ERRATUM 3 (2026-12-23, bench): a count of cells, a length of time and a word. APPENDED; everything above is unchanged.
+1. **§5, item 4: "`foldbus` = 0 on all 23 cells".** The table has 0 for 21 cells. For the other two, `l8cpss01` and `l8cpss03`, it has UNREAD, for in this chain no customer came to them.
+   The customer's record of their two copies (ADDENDUM A) names no fold either. That no fold is confounded stands.
+2. **ADDENDUM A: "phase 2 about a day after phase 1".** It was hours. The first phases ended at 09:12:47Z and 11:47:51Z, and the customer came to the copies at 17:22:18Z and 17:45:36Z of the same day, 8.2 and 6.0 hours later
+   (`evidence/l8-chainD-2026-09-24/copies-dispatch.tsv`). The words are those of §A9.4 of the freeze, which was written before the copies ran.
+3. **§1: "the LRU and Crc32 halves of level 8's twenty conditions".** The two problems have 8 of the 20 and not half of them. §7, item 5, is right: twelve others.
+
+With it, on the ADDENDUM of 2026-11-15: the 2 cells that it counts are those that this text names. Of all the cells of the chain, 4 of 12 salt-diet and 0 of 11 plain printed that failure, those 2 in the second phase of their copies.
+What does not move: every verdict, reach, token figure and census row. Found when the sentences of this file were derived from its tables.
