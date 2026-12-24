@@ -10,7 +10,7 @@ sentences, block(FILE) the lines of a code block, each made from tracked tables.
   reason_notes.py --selftest        each figure of each sentence changed, a word more, the erratum gone or there twice: each has to be red
 
 WHAT IT DOES NOT SEE: whether a reason is the right one. It says that the figures under it are those of the tables."""
-import collections, csv, hashlib, json, math, os, re, statistics, sys
+import collections, csv, datetime, hashlib, json, math, os, re, statistics, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); REPO = os.path.abspath(os.path.join(HERE, '..', '..'))
 ARMS, CLAUDE = ('plain', 'salt-diet'), 'evidence/claude-lane-blocks-2026-09-21/'
@@ -332,6 +332,49 @@ def say_chain_d():
             'ended %d turns of the chain, all in these two cells' % len(cut)]
 
 
+def tmp_claude(name):
+    """the ADDENDUM of 2026-11-15 on /tmp/claude and its NOTE 1, which stand in many files: the cells that this file names, and those of the complete matrix"""
+    X = 'evidence/o37-agy-tmpclaude-2026-11-15/'; hit = {tuple(a[:2]): {'salt': 'salt-diet'}.get(a[2], a[2]) for a in (l.split('\t') for l in text(X + 'result-files-map.tsv').split('\n')) if len(a) > 3 and V + name + '.md' in a[3].split(',')}
+    by = collections.Counter(hit.values()); assert by and set(by) <= set(ARMS); join = table(X + 'cellmap-join.tsv'); k = lambda a, *st: sum(r['arm'] == a and r['state'] in st for r in join); L, S = ARMS
+    rows = {a: sum(r['arm'] == a for r in join) for a in ARMS}; cells = {a: sum(r['arm'] == a and r['cell'] != '-' for r in join) for a in ARMS}; n, of = re.search(r"\((\d+) of the run box's (\d+) srt turn-loop env files", norm(text(X + 'README.md'))).groups()
+    assert k(S, 'HIT-AMBIG') == 2 and not k(L, 'HIT-AMBIG'); sure, both = k(S, 'HIT'), k(S, 'HIT', 'HIT-AMBIG')
+    return ["%s of the run box's %s agy srt turn-loop env files omit" % (n, of), 'Cells this file names that print the failure: %s (arm from' % ' and '.join('%d %s' % (by[a], a) for a in ARMS if by[a]),
+            '**salt-diet %d of %d (%d counting two ambiguous ids), plain %d of %d.**' % (sure, rows[S], both, k(L, 'HIT'), rows[L]), '**salt-diet %d of %d cells of record (%d counting the ambiguous ids), plain %d of %d.**' % (sure, cells[S], both, k(L, 'HIT'), cells[L]),
+            'The %d and %d are rows of the join table, and %d of those rows (Paxos, statement) hold no cell.' % (rows[S], rows[L], sum(rows.values()) - sum(cells.values()))]
+
+
+def copies():
+    """the two copied cells of chain D: (end of phase 1, the customer's coming, the hours between)"""
+    at = lambda s: datetime.datetime.strptime(s, '%Y-%m-%dT%H:%M:%SZ'); R = table('evidence/l8-chainD-2026-09-24/copies-dispatch.tsv'); C = {r['id']: r for r in table(V + 'RESULT-gemini-level8-chainD-2026-09-24-cells.tsv')}
+    assert all(C[r['cell']]['p1_end'].split()[0] == r['p1_end'] and r['fold_lines'] == '0' and r['p1_end'][:10] == r['p2_dispatched'][:10] for r in R) and [r['cell'] for r in R] == [i for i in C if C[i]['dispatchedP1'] != '1']
+    return [(r['p1_end'][11:], r['p2_dispatched'][11:], '%.1f' % ((at(r['p2_dispatched']) - at(r['p1_end'])).total_seconds() / 3600)) for r in R]
+
+
+def say_chain_d_more():
+    C = table(V + 'RESULT-gemini-level8-chainD-2026-09-24-cells.tsv'); fold = collections.Counter(r['foldbus'] for r in C); assert set(fold) == {'0', 'UNREAD'} and [r['id'] for r in C if r['foldbus'] == 'UNREAD'] == ['l8cpss01', 'l8cpss03']; a, b = copies()
+    hit = {r['cell'] for r in table('evidence/o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv') if r['state'].startswith('HIT')}; arm = lambda x: [r['id'] for r in C if r['arm'] == x]; n = {x: len(hit & set(arm(x))) for x in ARMS}; named = re.search(r'print the failure: (\d+) salt-diet', tmp_claude('RESULT-gemini-level8-chainD-2026-09-24')[1])[1]
+    ours = len({(r['served'], r['problem'], r['arm']) for r in C}); allof = level8(); two = [l.split('\t') for l in text('evidence/o37-agy-tmpclaude-2026-11-15/census-hits.tsv').splitlines() if '\tl8cpss0' in l]; assert [(x[0][-3:], x[1], x[2]) for x in two] == [('-cp', c, 'phase=2') for c in ('l8cpss01', 'l8cpss03')]
+    return ['"`foldbus` = 0 on all %d cells".** The table has 0 for %d cells.' % (len(C), fold['0']), 'ended at %s and %s, and the customer came to the copies at %s and %s of the same day, %s and %s hours later' % (a[0], b[0], a[1], b[1], a[2], b[2]),
+            'The two problems have %d of the %d and not half of them.' % (ours, allof), 'the %s cells that it counts are those that this text names. Of all the cells of the chain, %d of %d salt-diet and %d of %d plain printed that failure, those %s in the second phase of their copies.' % (named, n['salt-diet'], len(arm('salt-diet')), n['plain'], len(arm('plain')), named)]
+
+
+def say_chain_f_more():
+    N = 'RESULT-gemini-level8-chainF-2026-09-24'; C = table(V + N + '-cells.tsv'); hit = {r['cell'] for r in table('evidence/o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv') if r['state'] == 'HIT'}; arm = lambda x: [r['id'] for r in C if r['arm'] == x]; n = {x: sorted(hit & set(arm(x))) for x in ARMS}
+    named = re.search(r'print the failure: (\d+) salt-diet', tmp_claude(N)[1])[1]
+    return ['The three problems have %d of the %d and not half of them.' % (len({(r['served'], r['problem'], r['arm']) for r in C}), level8()), 'counts %s cells, those that this text names.** Of all the cells of the chain, %d of %d salt-diet and %d of %d plain (`%s`) printed that failure' % (named, len(n['salt-diet']), len(arm('salt-diet')), len(n['plain']), len(arm('plain')), *n['plain']),
+            'needs these two numbers and not the %s.' % named]
+
+
+def say_amend8():
+    return ['The customer came to them %s and %s hours after their first phases had ended' % tuple(x[2] for x in copies())]
+
+
+def level8():
+    """how many conditions level 8 has: models x problems x arms, from the table of its section M1, which prints the product too"""
+    row = next(l for l in text(V + 'AMENDMENT-gemini-level8-2026-09-16.md').split('## §M1 ·', 1)[1].splitlines() if l.startswith('  Pro')); c = re.split(r' {2,}', row.strip()); n = [len(x.split(' · ')) for x in (c[0], c[1], c[3])]
+    assert n[0] * n[1] * n[2] == int(c[5]); return int(c[5])
+
+
 def say_chain_f():
     P, T, cut = chain('F'); C = {r['id']: r for r in table('harness/systems-v3/RESULT-gemini-level8-chainF-2026-09-24-cells.tsv')}; cells = sorted({k[0] for k, _ in cut}); assert one(C[c]['arm'] for c in cells) == 'salt-diet' and 'l8xpsr01' in cells
     still = [t for _, t in cut if t[1] > STOP]; busy = [t for _, t in cut if t[1] <= STOP]; assert all(t[2] for t in still); G = collections.defaultdict(list); [G[C[c]['served'], C[c]['problem'], ph, C[c]['arm']].append(P[c, ph]['T']) for c, ph in P]
@@ -570,7 +613,8 @@ SAY = {V + 'RESULT-claude-blockSS-2026-09-21.md': say_ss, V + 'RESULT-stage3-202
        V + 'CENSUS-full-matrix-2026-09-14.md#2': say_tail, V + 'DIFF-O57-remeter-2026-10-13.md': say_tail,
        V + 'RESULT-claude-blockO-2026-09-21.md': lambda: say_places('O'), V + 'RESULT-claude-blockSG-2026-09-21.md': lambda: say_places('SG'), V + 'RESULT-claude-blockSS-2026-09-21.md#2': lambda: say_places('SS') + say_shared(),
        V + 'RESULT-claude-blockSBS-2026-09-21.md#2': lambda: say_places('SBS'), V + 'RESULT-claude-blockOS-2026-09-21.md#2': lambda: say_places('OS') + say_two_models(), V + 'CENSUS-full-matrix-2026-09-14.md#3': say_six,
-       V + 'RESULT-claude-blockSC-2026-09-21.md#2': say_sc_medians, V + 'CENSUS-full-matrix-2026-09-14.md#4': say_sc_census}
+       V + 'RESULT-claude-blockSC-2026-09-21.md#2': say_sc_medians, V + 'CENSUS-full-matrix-2026-09-14.md#4': say_sc_census,
+       V + 'RESULT-gemini-level8-chainD-2026-09-24.md#2': say_chain_d_more, V + 'AMENDMENT-gemini-level8-2026-09-16.md#2': say_amend8, V + 'RESULT-gemini-level8-chainF-2026-09-24.md#2': say_chain_f_more}
 # the heading that its erratum begins with, and the sha256 of the whole erratum, 12 characters
 PIN = {
     V + 'RESULT-claude-blockSS-2026-09-21.md': ('## ⚠️ ERRATUM 1 (2026-12-23, bench)', 'f31441cf868b'),
@@ -621,6 +665,9 @@ PIN = {
     V + 'CENSUS-full-matrix-2026-09-14.md#3': ('# ⚖️ ADDENDUM 61', 'd4dd4981824c'),
     V + 'RESULT-claude-blockSC-2026-09-21.md#2': ('## NOTE 1 (2026-12-23, bench)', '646f805c2fd3'),
     V + 'CENSUS-full-matrix-2026-09-14.md#4': ('## ADDENDUM 61, NOTE 2 (2026-12-23, bench)', 'a5b12a1c4866'),
+    V + 'RESULT-gemini-level8-chainD-2026-09-24.md#2': ('## ⚠️ ERRATUM 3 (2026-12-23, bench)', 'e609da025822'),
+    V + 'RESULT-gemini-level8-chainF-2026-09-24.md#2': ('## NOTE 2 (2026-12-23, bench)', '8d9577befa4a'),
+    V + 'AMENDMENT-gemini-level8-2026-09-16.md#2': ('## NOTE 3 (2026-12-23, bench)', '557971445824'),
 }
 
 

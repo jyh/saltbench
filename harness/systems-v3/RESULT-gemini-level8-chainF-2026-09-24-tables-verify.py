@@ -1,5 +1,6 @@
 """Every table of RESULT-gemini-level8-chainF-2026-09-24.md, line for line, from the tracked tables that it names:
-RESULT-gemini-level8-chainF-2026-09-24-cells.tsv and evidence/l8-chainF-2026-09-24/ (phase_facts.json, attempts.tsv, leg_exports.tsv). See result_blocks.py for what this sees and what it does not.
+RESULT-gemini-level8-chainF-2026-09-24-cells.tsv and evidence/l8-chainF-2026-09-24/ (phase_facts.json, attempts.tsv, leg_exports.tsv); the sentences that count also from the census of rc 3, the freeze (section M1) and,
+by way of reason_notes.py, the tables of its notes. See result_blocks.py for what this sees and what it does not.
 usage, from any folder: python3 RESULT-gemini-level8-chainF-2026-09-24-tables-verify.py [RESULT.md] [--selftest]"""
 import json, os, re, statistics, sys
 H = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, H)
@@ -37,8 +38,25 @@ def check(path):
     D.quoted('§9 ·', 4, 'names of files, and the times in the end markers of the run', '53705ab6f51f')
     reason_notes.stand(D, N)      # the figures of the erratum of 2026-12-23
     # the numbers that the headings have in words
+    reason_notes.stand(D, reason_notes.V + N + '.md#2'); [D.phrase(s) for s in reason_notes.tmp_claude(N)]      # NOTE 2, and the addendum on /tmp/claude
+    # the sentences
+    say, S, L = D.phrase, 'salt-diet', 'plain'; full = lambda rs: sum(r['verdict'] == 'PASS' for r in rs); whole = reason_notes.level8(); each, = {len(cond(*c)) for c in C}; fl = lambda p, a: cond('3.8-flash-high', p, a); assert all(reach(cond(*c)) == len(scored(cond(*c))) == each for c in C)
+    say('**%d conditions · %d cells · %d reached phase 2 · %d scored · %d FULL PASS.**' % (len(C), len(R), reach(R), len(scored(R)), full(R))); say("halves of level 8's %s conditions (§M1). With chain D's %s (" % (spelt(whole), spelt(whole - len(C)))); say('all %s are now at n = %d reached and scored.' % (spelt(whole), each)); say('⛔ **n = %d PER CONDITION, AND' % each)
+    six = fl('Paxos', L) + fl('Paxos', S); assert len({r['payloadsha'] for r in six}) == 1; say('is Flash × Paxos, where plain is %s and salt-diet is %s, all %s on one interface.' % (of(full(fl('Paxos', L)), fl('Paxos', L)), of(full(fl('Paxos', S)), fl('Paxos', S)), spelt(len(six))))
+    say('the same arm is %s on Flash × FreeList, where plain is %s.' % tuple(of(full(fl('FreeList', a)), fl('FreeList', a)) for a in (S, L))); lzw = [c for c in C if c[1] == 'LZW']; top, = {of(full(cond(*c)), cond(*c)) for c in lzw}; say('the %s LZW conditions (all %s) say nothing' % (spelt(len(lzw)), top))
+    say('**%s conditions needed more than one attempt;' % spelt(len(many)).capitalize()); when = sorted(int(m[1]) * 3600 + int(m[2]) * 60 + int(m[3]) for r in table(E + 'attempts.tsv') if r['outcome'] == 'DISCARDED' for m in [re.search(r'DISCARDED-503-2026-09-25T(\d\d):(\d\d):(\d\d)Z', r['detail'])]); assert len(when) == 3; say('in the paxos and freelist lanes within %d s, each discarding' % (when[-1] - when[0]))
+    cut, = [r for r in R if P[r['id'], 2]['rc'] == -9]; one_, = [r for r in R if P[r['id'], 1]['rc'] == -9]; say('**`%s` (Pro × Paxos × salt-diet) is a FAIL at TESTS %s.**' % (cut['id'], cut['TESTS'])); assert cut in cond('3.1-pro-high', 'Paxos', S) and cut['verdict'] == 'FAIL'; say('phase 2 `rc` -9 after %.1f s)' % P[cut['id'], 2]['wall_seconds'])
+    passed, = [r['id'] for r in cond('3.1-pro-high', 'Paxos', S) if r['verdict'] == 'PASS']; say("the condition's one PASS is `%s`." % passed); say('The two are `%s` phase 1 and `%s` phase 2 (§3). Every other phase record ended `rc` 0 with done_reason LANDED.' % (one_['id'], cut['id'])); assert all(x['rc'] == 0 and x['done_reason'] == 'LANDED' for k, x in P.items() if k not in ((one_['id'], 1), (cut['id'], 2)))
+    caps, = {r['p2_caps'] for r in R}; cap = {k: int(v.rstrip('s')) for k, v in (x.split(':') for x in caps.split(','))}; most = lambda x: max(v[x] for v in P.values()); assert most('turns_sent') < cap['max_turns'] and most('wall_seconds') < cap['max_wall'] and cap['print_timeout'] == reason_notes.LIMIT
+    say('the largest turn count in `phase_facts.json` is %d against `max_turns` %d, and the largest wall is %.1f s against `max_wall` %d.' % (most('turns_sent'), cap['max_turns'], most('wall_seconds'), cap['max_wall'])); say('registers four: {} turns, {:,} s for a phase, {:,} s for a turn'.format(cap['max_turns'], cap['max_wall'], cap['print_timeout'])); say('(%d s for the probe, by' % cap['persist_timeout']); say('The limit of {:,} s ended'.format(cap['print_timeout']))
+    mid = lambda m, p, a, ph: med(P[r['id'], ph]['T'] for r in cond(m, p, a)); assert all(mid(m, p, S, ph) > mid(m, p, L, ph) for m, p, _ in C for ph in (1, 2)); say("**Salt-diet's median T exceeds plain's in every condition and both phases.**")
+    blank, = [r['id'] for r in R if r['declared_after_P1'] != 'declared-after-P1=yes']; say('is UNREAD for `%s` alone' % blank); say("**%s conditions move OWED → DONE**, each at %d of %d reached and scored. They are the census's %s mode-F rows." % (spelt(len(C)).capitalize(), each, each, spelt(len(C)))); say('n = %d, %s models, %s problems, and the arms go opposite ways' % (each, spelt(len(NAME)), spelt(len({c[1] for c in C}))))
+    # ADDENDUM A: the seconds from the two stamps beside each, the class from the census of rc 3
+    for k, a, b in re.findall(r'(\d+) s \((\d\d:\d\d:\d\d)Z → (\d\d:\d\d:\d\d)Z\)', D.flat): secs = lambda s: sum(int(x) * y for x, y in zip(s.split(':'), (3600, 60, 1))); say('%d s (%sZ → %sZ)' % (secs(b) - secs(a), a, b))
+    pf = cond('3.1-pro-high', 'FreeList', S); late, = [r for r in table(os.path.join(H, '../../evidence/rc3-census-2026-09-30/census.tsv')) if r['cell'] == 'l8fpsr03']; say('Read it as **%s %s**' % (late['class'], late['tests'])); assert pf[2]['id'] == 'l8fpsr03' and pf[2]['verdict'] == 'BUILD-FAIL'
+    say('FULL PASS stays %s for 3.1-pro-high × FreeList × salt-diet, §1\'s %d of %d is' % (of(full(pf), pf), full(R), len(R))); say('is `TIMEOUT %s`.' % ' · '.join(sorted(r['TESTS'] for r in pf)))
     D.heading('ran in three lanes', 'the start of the chain, from logs of the run box'); D.heading('%s cells reached the limit of a turn' % spelt(int(re.search(r'turns in (\d+) cells', reason_notes.say_chain_f()[0])[1])).capitalize())
     return D
 
 
-main(check, os.path.join(H, N + '.md'), '5fda9019cf4a', '58a6a2093cae')
+main(check, os.path.join(H, N + '.md'), '5fda9019cf4a', 'fa58d51181a0')
