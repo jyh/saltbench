@@ -198,3 +198,10 @@ What does not move: every verdict, reach and token figure, and the kills by arm.
 
 ## NOTE (2026-12-23, gemini) on "One served model per leg" — appended; no figure above moves
 What is said of the model holds for the main conversation of each cell, and it is the model that the launch asked for: no result of the client names one. The client's own record agrees on the model, and on the high setting as what was sent. The sub-agents had not been asked. In 15 of the 60 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in four of those on the other model of the pair (`l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## NOTE 2 (2026-12-23, bench): a word of §1, and the cells behind the ADDENDUM of 2026-11-15. APPENDED; everything above is unchanged.
+1. **§1: "the Paxos, FreeList and LZW halves of level 8's twenty conditions".** The three problems have 12 of the 20 and not half of them. Chain D's eight are the others, as the next sentence there says.
+2. **The ADDENDUM on `/tmp/claude` counts 3 cells, those that this text names.** Of all the cells of the chain, 12 of 18 salt-diet and 1 of 18 plain (`l8zppr03`) printed that failure
+   (`evidence/o37-agy-tmpclaude-2026-11-15/cellmap-join.tsv`). Whoever reads the arms of this file against each other needs these two numbers and not the 3. Whether the failure moved an outcome is not measured, there or here.
+
+What does not move: every verdict, reach, token figure and census row. Found when the sentences of this file were derived from its tables.
