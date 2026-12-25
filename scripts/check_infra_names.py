@@ -113,10 +113,10 @@ def _git(args: list, cwd=None, raw: bool = False):
     (rc 3 at the CLI, via run_arm). git's stdout alone cannot tell "nothing" from "could not look": an
     unresolvable revision prints nothing, exactly like an empty diff. `raw` returns bytes (for `-z` lists)."""
     if raw:
-        r = subprocess.run(["git"] + args, cwd=cwd, capture_output=True)
+        r = subprocess.run(["git"] + args, cwd=cwd, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}, capture_output=True)
     else:
-        r = subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=True,
-                           encoding="utf-8", errors="replace")
+        r = subprocess.run(["git"] + args, cwd=cwd, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"},
+                           capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise GitReadError(f"`git {args[0]}` exited {r.returncode}")
     return r.stdout
@@ -1049,6 +1049,31 @@ def _self_test_hidden_lines(failures, tmp) -> None:
                                 f"charged {len(seen - want)} other(s) for nothing")
 
 
+    import contextlib as _cl, io as _io
+    enc_repo = tmp / "hidden-enc"
+    enc_repo.mkdir()
+    egit = lambda *a: _fixture_git(enc_repo, tmp / "no-hooks-hidden", *a)
+    egit("init", "-q")
+    (enc_repo / "clean.txt").write_text("clean\n", encoding="utf-8")
+    egit("add", "-A"); egit("commit", "-q", "--no-verify", "-m", "base"); ebase = egit("rev-parse", "HEAD")
+    egit("-c", "i18n.commitEncoding=IBM037", "commit", "-q", "--allow-empty", "--no-verify", "-m", "enc")
+    egit("config", "i18n.logOutputEncoding", "UTF-16")
+    ehi = egit("rev-parse", "HEAD")
+    ebase_tsv = tmp / "hidden-enc-base.tsv"
+    ebase_tsv.write_text("# empty\n", encoding="utf-8")
+    buf_r, buf_h = _io.StringIO(), _io.StringIO()
+    with _cl.redirect_stdout(buf_r):
+        rc_r = range_mode(f"{ebase}..{ehi}", cwd=str(enc_repo), baseline=str(ebase_tsv))
+    with _cl.redirect_stdout(buf_h):
+        rc_h = history_mode(False, cwd=str(enc_repo), baseline=str(ebase_tsv))
+    if rc_r != 1 or rc_h != 1:
+        failures.append(f"IBM037 commit encoding must be refused by range_mode ({rc_r}) and history_mode ({rc_h})")
+    if "IBM037" in buf_r.getvalue() or "IBM037" in buf_h.getvalue():
+        failures.append("encoding finding must withhold the encoding header name (free text)")
+    egit("config", "--unset", "i18n.logOutputEncoding")
+    egit("reset", "-q", "--soft", "HEAD~1")
+
+
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
     """--write-baseline MUST PRESERVE WHAT A READER WROTE (systems, 2026-10-17, O83 item 13; the sibling of
     check_private_paths' item 12, saltbench #356). Both writers REGENERATED their file from the scan, so an annotation
@@ -1616,7 +1641,7 @@ def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
     argv = [*ADDED_DIFF, base, sha, "--"]
     rows, path = [], "?"
     with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen(["git"] + argv, cwd=cwd, stdout=subprocess.PIPE, stderr=err)
+        p = subprocess.Popen(["git"] + argv, cwd=cwd, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}, stdout=subprocess.PIPE, stderr=err)
         with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
             hunk = False
             for physical in out:
@@ -1756,7 +1781,12 @@ def history_mode(write: bool, cwd=None, baseline=None, name=None) -> int:
               f"name that {os.path.basename(baseline)} does not accept by digest ({len(shas)} commits scanned):")
         for sha, p in new_paths[:20]:
             print(f"  {sha}  {path_digest(p)}  ({PATH_LABEL})")
-    if new or new_paths:
+    bad_enc = non_utf8_encodings(EMPTY_TREE, "HEAD", cwd)
+    if bad_enc:
+        print(f"FAIL: {len(bad_enc)} commit(s) in history declare a non-UTF-8 encoding header:")
+        for sha, _ in bad_enc[:20]:
+            print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
+    if new or new_paths or bad_enc:
         return 1
     print(f"check_infra_names --history: OK ({len(shas)} commits scanned; "
           f"{len(base_set) - n_path_rows} accepted historical (commit, file) pair(s), 0 new)"
@@ -1791,6 +1821,21 @@ def range_messages(lo: str, hi: str, cwd=None) -> list:
     return rows
 
 
+def non_utf8_encodings(lo: str, hi: str, cwd=None) -> list:
+    """(sha, encoding) for commits in lo..hi declaring a non-UTF-8 encoding header."""
+    revs = [hi] if lo == EMPTY_TREE else [f"{lo}..{hi}"]
+    out = _git(["log", "-z", "--reverse", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x1f%e", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    bad = []
+    for rec in out.decode("utf-8", "replace").split("\x00"):
+        rec = rec.lstrip("\n")
+        if rec:
+            sha, _, enc = rec.partition("\x1f")
+            enc = enc.strip()
+            if enc and enc.lower() not in ("utf-8", "utf8"):
+                bad.append((sha, enc))
+    return bad
+
+
 def message_hits(messages) -> list:
     """(sha, part) for each commit whose SUBJECT (the first line) or BODY (every later line) carries a declared name."""
     found = []
@@ -1816,6 +1861,7 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
     rows = added_rows(lo, hi, cwd)
     paths = added_paths(lo, hi, cwd)
     messages = range_messages(lo, hi, cwd)
+    bad_enc = non_utf8_encodings(lo, hi, cwd)
     msg_found = message_hits(messages)
     found = scan_with_lines(rows)
     # the ratchet's one allowance at the delta: an added line byte-identical to a baselined line of the SAME
@@ -1854,7 +1900,11 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
         print(f"FAIL: {len({s for s, _ in msg_found})} commit MESSAGE(s) in {rev_range} carry an infrastructure name "
               f"(named by commit above). Reword each before it is pushed (amend, or rebase and reword): a pushed "
               f"message is history.")
-    if found or path_found or msg_found:
+    if bad_enc:
+        for sha, _ in bad_enc:
+            print(f"  commit {sha[:12]}: an encoding header that is not UTF-8")
+        print(f"FAIL: {len(bad_enc)} commit(s) in {rev_range} declare a non-UTF-8 encoding header.")
+    if found or path_found or msg_found or bad_enc:
         return 1
     print(f"check_infra_names --range {rev_range}: OK ({len(rows)} added lines, 0 new occurrences;"
           f" PATH ARM: {len(paths)} added or renamed path(s), 0 new;"

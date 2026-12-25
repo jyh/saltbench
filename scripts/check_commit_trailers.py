@@ -96,20 +96,27 @@ ELSEWHERE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GI
 
 def here() -> dict[str, str]:
     """The environment for a call that must read ROOT's own repository."""
-    return {k: v for k, v in os.environ.items() if k not in ELSEWHERE}
+    return {**{k: v for k, v in os.environ.items() if k not in ELSEWHERE}, "GIT_NO_REPLACE_OBJECTS": "1"}
+
+
+def _commits_with_encoding(rev_range: str) -> list[tuple[str, str, str]]:
+    """(sha, encoding, message) for every commit in `rev_range`, newest first."""
+    out = subprocess.run(
+        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%B%x00", rev_range], cwd=ROOT, env=here(),
+        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
+    ).stdout
+    toks = out.split("\0")
+    return [(sha.strip(), enc.strip(), body.strip("\n")) for sha, enc, body in zip(toks[0::3], toks[1::3], toks[2::3]) if sha.strip()]
 
 
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    out = subprocess.run(
-        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%B%x00", rev_range], cwd=ROOT, env=here(),
-        capture_output=True, text=True, encoding="utf-8", check=True,
-    ).stdout
-    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
-    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*). The two options before the
-    # format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
-    toks = out.split("\0")
-    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
+    return [(sha, body) for sha, _, body in _commits_with_encoding(rev_range)]
+
+
+def non_utf8_encodings(rev_range: str) -> list[tuple[str, str]]:
+    """(sha, encoding) for commits declaring a non-UTF-8 encoding header."""
+    return [(sha, enc) for sha, enc, _ in _commits_with_encoding(rev_range) if enc and enc.lower() not in ("utf-8", "utf8")]
 
 
 def tracked_files() -> list[tuple[str, str]]:
@@ -372,6 +379,9 @@ def _self_test_inner() -> int:
     failures.extend(_withholds_arm())
     if ROOT != root_before or sys.argv != argv_before:
         failures.append("arm 6 did not restore ROOT and sys.argv")
+    failures.extend(_encoding_arm())
+    if ROOT != root_before or sys.argv != argv_before:
+        failures.append("encoding arm did not restore ROOT and sys.argv")
 
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
@@ -382,6 +392,35 @@ def _self_test_inner() -> int:
           f"{PRESERVED} preserved, self-describing message safe, cwd-independent, "
           "findings give their site and line and never their text)")
     return 0
+
+
+def _encoding_arm() -> list[str]:
+    """Non-UTF-8 commit encoding header (IBM037) under logOutputEncoding=UTF-16, --range and HEAD."""
+    import contextlib, io, tempfile
+    global ROOT
+    fails, orig_root, orig_argv = [], ROOT, list(sys.argv)
+    with tempfile.TemporaryDirectory(prefix="trailer-enc-") as td:
+        ROOT = pathlib.Path(td)
+        try:
+            g = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "-c", f"core.hooksPath={os.devnull}", *a], cwd=ROOT, env=here(), check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
+            g("init", "-q"); (ROOT / "a").write_text("1\n", encoding="utf-8"); g("add", "a"); g("commit", "-qm", "base"); b = g("rev-parse", "HEAD")
+            (ROOT / "a").write_text("2\n", encoding="utf-8"); g("add", "a"); g("-c", "i18n.commitEncoding=IBM037", "commit", "-qm", "encoded")
+            g("config", "i18n.logOutputEncoding", "UTF-16")
+            if len(non_utf8_encodings(f"{b}..HEAD")) != 1:
+                fails.append("non_utf8_encodings must report IBM037 commit encoding under logOutputEncoding=UTF-16")
+            for rev in (f"{b}..HEAD", "HEAD"):
+                sys.argv = ["check_commit_trailers.py", "--range", rev]
+                buf = io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = main()
+                if rc != 1:
+                    fails.append(f"--range {rev} must refuse IBM037 commit encoding (got {rc})")
+                if "IBM037" in buf.getvalue():
+                    fails.append(f"--range {rev} must withhold the encoding header name (free text)")
+            g("config", "--unset", "i18n.logOutputEncoding"); g("reset", "-q", "--soft", "HEAD~1")
+        finally:
+            ROOT, sys.argv = orig_root, orig_argv
+    return fails
 
 
 def _withholds_arm() -> list[str]:
@@ -503,7 +542,9 @@ def main() -> int:
         return 1
 
     try:
-        rows = commit_messages(args.range)
+        raw = _commits_with_encoding(args.range)
+        rows = [(sha, body) for sha, _, body in raw]
+        bad_enc = [(sha, enc) for sha, enc, _ in raw if enc and enc.lower() not in ("utf-8", "utf8")]
     except subprocess.CalledProcessError as e:
         print(f"FAIL [gate {self_id()}]: could not read history for '{args.range}': {e}")
         return 1
@@ -512,6 +553,12 @@ def main() -> int:
     if _is_empty_scan_fatal(rows):
         print(f"FAIL [gate {self_id()}]: scanned ZERO commits for '{args.range}'. An empty scan is "
               f"not a clean scan — this gate refuses to report success on it.")
+        return 1
+
+    if bad_enc:
+        print(f"FAIL [gate {self_id()}]: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header:")
+        for sha, _ in bad_enc:
+            print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
         return 1
 
     bad = scan(rows)

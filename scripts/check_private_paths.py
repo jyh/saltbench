@@ -658,7 +658,7 @@ def finding_lines(rows) -> list[str]:
     the verdict carries its scope or it carries nothing."""
     out = []
     for ident, what, line in rows:
-        out.append(f"  {str(ident)[:40]}  {what}")
+        out.append(f"  {ident}  {what}")
         if line:
             # ⛔ THE MATCHED TEXT IS NEVER PRINTED — council 2026-09-17 ⑲, desk PX.
             #    These verdicts land in PUBLIC CI logs. Until this landed the line
@@ -681,17 +681,29 @@ def finding_lines(rows) -> list[str]:
     return out
 
 
+def _git_env() -> dict[str, str]:
+    """Subprocess env with replace refs disabled (matches .githooks/gate_scan.py)."""
+    return {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}
+
+
+def _commits_with_encoding(rev_range: str) -> list[tuple[str, str, str]]:
+    """(sha, encoding, message) for every commit in `rev_range`, newest first."""
+    out = subprocess.run(
+        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%B%x00", rev_range],
+        env=_git_env(), capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
+    ).stdout
+    toks = out.split("\0")
+    return [(sha.strip(), enc.strip(), body.strip("\n")) for sha, enc, body in zip(toks[0::3], toks[1::3], toks[2::3]) if sha.strip()]
+
+
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
-    out = subprocess.run(
-        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%B%x00", rev_range],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    ).stdout
-    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
-    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*). The two options before the
-    # format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
-    toks = out.split("\0")
-    return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
+    return [(sha, body) for sha, _, body in _commits_with_encoding(rev_range)]
+
+
+def non_utf8_encodings(rev_range: str) -> list[tuple[str, str]]:
+    """(sha, encoding) for commits declaring a non-UTF-8 encoding header."""
+    return [(sha, enc) for sha, enc, _ in _commits_with_encoding(rev_range) if enc and enc.lower() not in ("utf-8", "utf8")]
 
 
 def range_is_two_dot(rev_range: str) -> bool:
@@ -729,7 +741,7 @@ def _stream_added(argv: list[str]):
     drained so that git can never block on a full pipe. Until 2026-11-14 the exit code went unread, and a diff that git could not
     produce read as a commit that added nothing."""
     with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=err)
+        p = subprocess.Popen(argv, env=_git_env(), stdout=subprocess.PIPE, stderr=err)
         path = "?"
         with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
             hunk = False
@@ -1614,6 +1626,9 @@ def _self_test_inner() -> int:
         failures.append("the digest line must carry the withheld text's length")
     if len(finding_lines([("x", "w", "")])) != 1:
         failures.append("an empty excerpt prints identity+shape alone, never a blank")
+    long8 = "harness/systems-v3/very-long-subdirectory/target-file-name.py"
+    if not any(long8 in l for l in finding_lines([(long8, "w", "excerpt")])):
+        failures.append("finding_lines must print file paths longer than 40 characters whole")
 
     # 8b. A PATH IS READ ONCE, WHATEVER STAGES THE INDEX HOLDS. In the middle of a conflicted merge `git ls-files` names the
     #     path once for each stage, and the working file was read that many times: every line in it then stood two or three times.
@@ -2291,6 +2306,22 @@ def _hidden_lines_arm(failures: list) -> None:
                     if seen != want:
                         failures.append(f"{arm} (after {key + '=' + value if key else 'no setting'}): "
                                         f"missed {sorted(want - seen)}, charged {len(seen - want)} other(s) for nothing")
+            with tempfile.TemporaryDirectory() as er:
+                eg = lambda *a: subprocess.run(["git", "-C", er, "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                                                "-c", "core.autocrlf=false", "-c", "core.hooksPath=/dev/null", *a],
+                                               check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
+                eg("init", "-q"); open(os.path.join(er, "ok.txt"), "w", encoding="utf-8").write("clean\n")
+                eg("add", "-A"); eg("commit", "-q", "-m", "clean"); eb = eg("rev-parse", "HEAD")
+                eg("-c", "i18n.commitEncoding=IBM037", "commit", "-q", "--allow-empty", "-m", "enc")
+                eg("config", "i18n.logOutputEncoding", "UTF-16")
+                me = os.path.abspath(__file__)
+                for mode_lbl, argv in (("--range", ["--range", f"{eb}..HEAD"]), ("--messages", ["--messages"]), ("--history", ["--history"])):
+                    r_enc = subprocess.run([sys.executable, me, *argv], cwd=er, capture_output=True, text=True, encoding="utf-8", errors="replace")
+                    if r_enc.returncode != 1:
+                        failures.append(f"{mode_lbl} must refuse IBM037 commit encoding (got {r_enc.returncode})")
+                    if "IBM037" in (r_enc.stdout + r_enc.stderr):
+                        failures.append(f"{mode_lbl} must withhold the encoding header name (free text)")
+                eg("config", "--unset", "i18n.logOutputEncoding"); eg("reset", "-q", "--soft", "HEAD~1")
         finally:
             os.chdir(here)
 
@@ -2678,6 +2709,12 @@ def history_mode(write: bool, name=None) -> int:
               f"finding(s) in {os.path.basename(HIST_BASELINE)} (APPEND-ONLY: {kept} kept, "
               f"{added} appended; every # line kept)")
         return 0
+    bad_enc = non_utf8_encodings("HEAD")
+    if bad_enc:
+        print(f"FAIL [gate {self_id()}] HISTORY RATCHET: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header:")
+        for sha, _ in bad_enc[:20]:
+            print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
+        return 1
     base = load_hist_baseline()
     try:
         fresh = not_landed(name)
@@ -2757,7 +2794,14 @@ def messages_mode(write: bool, name=None) -> int:
               "      CI must check out with `fetch-depth: 0` for this job.")
         return 1
     try:
-        rows = commit_messages("HEAD")
+        raw_rows = _commits_with_encoding("HEAD")
+        rows = [(sha, body) for sha, _, body in raw_rows]
+        bad_enc = [(sha, enc) for sha, enc, _ in raw_rows if enc and enc.lower() not in ("utf-8", "utf8")]
+        if bad_enc and not write:
+            print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header:")
+            for sha, _ in bad_enc[:20]:
+                print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
+            return 1
     except subprocess.CalledProcessError as e:
         print(f"FAIL: could not read history from HEAD: {e}")
         return 1
@@ -2881,7 +2925,9 @@ def main() -> int:
 
     file_arm = range_is_two_dot(args.range)
     try:
-        msgs = commit_messages(args.range)
+        raw_msgs = _commits_with_encoding(args.range)
+        msgs = [(sha, body) for sha, _, body in raw_msgs]
+        bad_enc = [(sha, "an encoding header that is not UTF-8", "") for sha, enc, _ in raw_msgs if enc and enc.lower() not in ("utf-8", "utf8")]
         lines = added_lines(args.range) if file_arm else []
         public, landed = mainline(args.range, args.default)
         fresh = scan([m for m in msgs if m[0] not in landed], NEW_ONLY)
@@ -2900,7 +2946,7 @@ def main() -> int:
 
     exempt = active_exemptions()
     bad, exempted = partition(scan(msgs) + scan(lines), exempt)
-    bad += fresh
+    bad += fresh + bad_enc
 
     # THE PIN AUDIT — the arm a delta scan cannot have. Run before the verdict,
     # because a drifted pin is a failure even on a push that touches nothing.
