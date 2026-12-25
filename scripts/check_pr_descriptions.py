@@ -630,15 +630,19 @@ def ref_mode(name: str) -> int:
         print(f"FAIL {tag}: --ref was given an EMPTY name. A check that read "
               "nothing is not a clean check.")
         return 1
-    bad = subject_scan([("the ref name", name, "subject")])
+    bad = subject_finding_lines(subject_scan([("the ref name", name, "subject")]))
+    # A host or account name too: the infra-name gate reads files and messages, and a branch's name is neither until it is merged.
+    if infra is not None and infra.scan([("the ref name", name)]):
+        bad.append("  the ref name: " + getattr(infra, "_FINDING_LABEL", "an infrastructure name"))
     if bad:
         print(f"REFUSED {tag}: the ref name carries a refused word (withheld).\n")
-        print("\n".join(subject_finding_lines(bad)))
+        print("\n".join(bad))
         print("\nA merge commit's subject will quote this name, and the forge writes")
         print("that subject where no hook runs. Push the work under a neutral name.")
         return 1
     print(f"check_pr_descriptions --ref {tag}: OK -- the ref name carries no "
-          f"refused word. {_vocab_id()}.")
+          f"refused word. {_vocab_id()}."
+          + ("" if infra is not None else " Host and account names: NOT COVERED here, there is no check_infra_names.py."))
     return 0
 
 
@@ -1281,6 +1285,7 @@ def _subject_arms() -> list[str]:
             ("two modes at once", ["--history", "--msg-file", m_clean], 2),
             ("--ref <clean>", ["--ref", "refs/heads/main"], 0),
             ("--ref <family word>", ["--ref", "tidy-" + k0], 1),
+            *([("--ref <infrastructure name>", ["--ref", f"refs/heads/x/{infra.FORBIDDEN[1]}-fix"], 1)] if infra else []),
             ("--ref <empty>", ["--ref", ""], 1),
             ("--range <empty>", ["--range", ""], COULD_NOT_LOOK),
             ("--msg-file <empty>", ["--msg-file", ""], 1),

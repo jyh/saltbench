@@ -887,6 +887,16 @@ def message_chat_url_without_its_scheme(r): return r.add("a.txt", msg="docs: x\n
 def message_windows_path_that_ends_at_a_root(r): return r.add("a.txt", msg="docs: x\n\nin ..\\" + r.w.path.split("/")[0])
 
 
+def tip_under_a_ref_named_after_a_box(r):
+    """The name of the branch is the finding: a merge's subject will quote it."""
+    return r.add("a.txt"), ("origin", f"HEAD:refs/heads/x/{r.w.name}-fix"), "the pushed ref name carries a refused word"
+
+
+def tip_under_a_tag_named_after_a_box(r):
+    """A tag without an object of its own: its name is all that there is to read."""
+    return r.add("a.txt"), ("origin", f"HEAD:refs/tags/{r.w.name}-1"), "the pushed tag name carries a refused word"
+
+
 def alone_every_message_is_read(r):
     """Each gate over two commits, with the leak in the message of the OLDER one: a reader that stops at the first message says clean."""
     wrong = []
