@@ -368,7 +368,9 @@ def load_subject_baseline(path: str) -> set[tuple[str, str]]:
 def at_origin(tips=None, name=None, cwd=None):
     """commit -> did origin have it before this push? gate_scan.py's question of the same name, and its answer: `tips` is a file of the
     caller's, `^<sha>` a line (the hook asks origin). None: does the default branch have the commit, by this clone's copy of that ref? `name`
-    is that branch's; with no name it is main or master. No such ref: no commit is public. A line that is no commit id raises ValueError."""
+    is that branch's; with no name it is main or master. No such ref: no commit is public. A line that is no commit id raises ValueError.
+    LIMIT: when tips is None on the default branch's own CI push, the pushed tip is already on refs/remotes/origin/<default>;
+    the pre-push hook passes --public from pre-push ls-remote tips instead."""
     if tips is None:
         default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
         have = [f for f in _git(["for-each-ref", "--format=%(refname)", *default], cwd).split() if f in default]
@@ -449,7 +451,9 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
         print("\n".join(subject_finding_lines(bad)))
         early = sum(1 for sha, subject, _ in recs if subject_key(sha, subject) in listed - baseline)
         if early:
-            print(f"\n{early} subject(s) of this range stand in the accepted-debt baseline, and origin does not have the commit: a row accepts"
+            print(f"\n{early} subject(s) of this range stand in the accepted-debt baseline, and origin does not have the commit "
+                  + ("(if origin holds it on a branch that has moved on, run `git fetch origin` first)" if tips is not None else
+                     "(by this clone's copy of its default branch; no other branch is asked)") + ": a row accepts"
                   "\nwhat is public already, never what a push publishes.")
         _debt_remedy()
         return 1
@@ -1119,12 +1123,14 @@ def _subject_arms() -> list[str]:
             _git(["update-ref", "refs/remotes/origin/" + ref_name, at], d)
         t_all, t_old = bl("tips-all.txt", f"^{shas[4]}\n"), bl("tips-old.txt", f"^{shas[0]}\n")
         t_none, t_bad = bl("tips-none.txt", ""), bl("tips-bad.txt", f"^{shas[0]}\n--all\n")
+        t_short = bl("tips-short.txt", f"^{shas[0][:7]}\n")
         modes = [
             ("range baselined, the caller's tips hold the commit", range_mode, (r_kin, d, b_debt, t_all), 0),
             ("range baselined, the caller's tips do not hold it", range_mode, (r_kin, d, b_debt, t_old), 1),
             ("range baselined, the caller has no tip", range_mode, (r_kin, d, b_debt, t_none), 1),
             ("range baselined, a tip that is an option of git", range_mode, (r_kin, d, b_debt, t_bad), COULD_NOT_LOOK),
             ("a clean range, a tip that is an option of git", range_mode, (shas[1] + ".." + shas[2], d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("a clean range, a 7-hex short tip (must require 40..64 hex)", range_mode, (shas[1] + ".." + shas[2], d, b_debt, t_short), COULD_NOT_LOOK),
             ("range baselined, no file of tips", range_mode, (r_kin, d, b_debt, b_none), COULD_NOT_LOOK),
             ("range baselined, the default branch holds the commit", range_mode, (r_kin, d, b_debt, None, "main"), 0),
             ("range baselined, the default branch does not hold it", range_mode, (r_kin, d, b_debt, None, "master"), 1),
