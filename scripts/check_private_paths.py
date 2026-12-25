@@ -708,6 +708,44 @@ def range_is_two_dot(rev_range: str) -> bool:
     return ".." in rev_range
 
 
+# EVERY DIFF THAT A VERDICT READS (salt's cure, from gemini and math-gemini, 2026-12-24). git prints "Binary files differ" in place of
+# the lines when an attribute says so (a .gitattributes in the pushed tree itself, `*.md -diff`), when a NUL byte stands in the file, or
+# under a driver; diff.noprefix and diff.dstPrefix take the "b/" away from the name; git quotes a name that holds a letter outside ASCII;
+# diff.relative shows only the folder that git stands in; diff.renames=copies prints no line of a file that was copied, and with `false`
+# a file that only moved is charged for all of its lines. The options leave none of these to the repository or to the reader's own
+# configuration. (A name with a tab, a quotation mark or a backslash is still printed in git's quotes; its lines are read.)
+ADDED_DIFF = ["git", "-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/",
+              "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative", "-M"]
+
+
+def _stream_added(argv: list[str]):
+    """(path, added text) for every added line of the diff that `argv` prints, read through a pipe.
+
+    ⛔ THE DIFF IS NEVER HELD WHOLE (port of jyh/vir#67; the memory arm of the self-test). A `+` line is a line of the
+    FILE only behind its `@@`: a text that begins with "++" prints as "+++", which is a header only before it. The text is then
+    split again at every other line-break character (a carriage return, a form feed, U+2028), so what stands behind one is read too.
+    ⛔ A GIT ERROR RAISES (self-test arm 14): CalledProcessError with git's own words, after the stream is
+    drained so that git can never block on a full pipe. Until 2026-11-14 the exit code went unread, and a diff that git could not
+    produce read as a commit that added nothing."""
+    with tempfile.TemporaryFile() as err:
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=err)
+        path = "?"
+        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
+            hunk = False
+            for physical in out:
+                line = physical.rstrip("\n").replace("\0", "")      # what stands between the letters of UTF-16, as gate_scan.py reads it
+                if line.startswith(("diff --git ", "@@")):
+                    hunk = line.startswith("@@")
+                elif not hunk and line.startswith("+++ "):
+                    path = line[4:].removesuffix("\t").removeprefix("b/")   # git ends a name that holds a blank with a tab
+                elif hunk and line.startswith("+"):
+                    yield from ((path, part) for part in line[1:].splitlines() or [""])
+        rc = p.wait()
+        if rc != 0:
+            err.seek(0)
+            raise subprocess.CalledProcessError(rc, argv, stderr=err.read().decode("utf-8", "replace"))
+
+
 def added_lines(rev_range: str) -> list[tuple[str, str]]:
     """(path:line-ish, added text) for lines this delta ADDS to tracked files.
 
@@ -720,18 +758,7 @@ def added_lines(rev_range: str) -> list[tuple[str, str]]:
 
     A deletion is never a finding: removing a forbidden path is the repair.
     """
-    out = subprocess.run(
-        ["git", "diff", "--unified=0", "--no-color", rev_range],
-        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
-    ).stdout
-    rows: list[tuple[str, str]] = []
-    path = "?"
-    for line in out.splitlines():
-        if line.startswith("+++ b/"):
-            path = line[6:]
-        elif line.startswith("+") and not line.startswith("+++"):
-            rows.append((path, line[1:]))
-    return rows
+    return list(_stream_added([*ADDED_DIFF, rev_range]))
 
 
 def scan(rows: list[tuple[str, str]], shapes=None) -> list[tuple[str, str, str]]:
@@ -1943,6 +1970,7 @@ def _self_test_inner() -> int:
         shutil.rmtree(tmp15, ignore_errors=True)
 
     mem_receipt = _history_memory_arm(failures)
+    _hidden_lines_arm(failures)
 
     # 16. THE SELF-TEST WRITES NOTHING IN ITS OWN CHECKOUT (row 309). The --history arm wrote the tracked history list and put it back:
     #     two runs at once in one checkout read each other's half (5 of 6 failed), and a run killed between the two left the list changed.
@@ -2203,6 +2231,67 @@ def _history_memory_arm(failures: list) -> str:
     shown = f"{cost // 1024} KiB" if cost > 0 else "0 KiB (below the idle noise)"
     return (f"history walk cost {shown} over a {size // (1024 * 1024)} MiB diff (budget: under one copy; "
             f"walk peak {peaks['walk'] // 1024} KiB, idle peak {peaks['idle'] // 1024} KiB)")
+
+
+def _hidden_lines_arm(failures: list) -> None:
+    """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (salt's arm, from gemini and math-gemini, 2026-12-24).
+
+    One commit adds one forbidden line to each file of `names`, every one in a shape that --range and --history read as nothing: an
+    attribute, a driver, a NUL byte, a line-break character inside the line, a text that begins with "++", a file copied from another.
+    Both must charge every line, --range by its own file's name, whatever the configuration of the reader's git says. A file that only
+    MOVES adds nothing (its text is public already), and that too is no matter of configuration."""
+    names = ["plain.md", "attr.md", "binary.md", "driver.md", "conv.md", "nul.md", "a blank.md", "\u0142.md", "cr.md", "ff.md", "ls.md", "plus.md", "plusb.md",
+             "copy.md", "utf16.md"]
+    before = {"nul.md": "\0\n", "cr.md": "fine\r", "ff.md": "fine\f", "ls.md": "fine\u2028", "plus.md": "++ ", "plusb.md": "++ b/x ", "utf16.md": "fine\n"}
+    bad = {n: f"cited at {_SEAT}/briefs/hidden-{i}.md" for i, n in enumerate(names + ["mv.md"])}       # each file's own line: --history names no file
+    long = "".join(f"clean line {i} of a file that is long enough to be known again\n" for i in range(30))
+    attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
+    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("color.diff", "always"), ("diff.renames", "copies"), ("diff.renames", "false"),
+                ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+    here = os.getcwd()
+    with tempfile.TemporaryDirectory() as repo:
+        def git(*a):
+            return subprocess.run(["git", "-C", repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "commit.gpgsign=false",
+                                   "-c", "core.autocrlf=false", "-c", "core.hooksPath=/dev/null", *a],
+                                  check=True, capture_output=True, text=True, encoding="utf-8").stdout.strip()
+
+        def put(name, text):
+            with open(os.path.join(repo, name), "w", encoding="utf-16" if name == "utf16.md" else "utf-8", newline="") as fh:
+                fh.write(text + "\n")
+
+        def numbers(found):
+            return {names[int(n)] if int(n) < len(names) else "moved.md" for line in found for n in re.findall(r"hidden-(\d+)", line)}
+        git("init", "-q", "-b", "trunk")
+        put("old.md", long + bad["copy.md"]), put("mv.md", long.replace("clean", "moved") + bad["mv.md"])
+        git("add", "-A"), git("commit", "-q", "-m", "base")
+        base = git("rev-parse", "HEAD")
+        put(".gitattributes", attributes), put("old.md", long + bad["copy.md"] + "\none clean line more")
+        os.rename(os.path.join(repo, "mv.md"), os.path.join(repo, "moved.md"))
+        text = {n: (long if n == "copy.md" else before.get(n, "")) + bad[n] for n in names} | {"blank.md": ""}
+        for name in text:
+            put(name, text[name])
+        whole = {(n, (t.splitlines() or [""])[-1]) for n, t in text.items()}              # what stands behind a break is a line of its own
+        git("add", "-A"), git("commit", "-q", "-m", "hidden")
+        tip = git("rev-parse", "HEAD")[:12]
+        try:
+            os.chdir(repo)
+            for key, value in [("", "")] + settings:
+                if key:
+                    git("config", key, value)
+                if key == "diff.relative":           # git then shows the folder that it stands in, alone
+                    os.mkdir("below"), os.chdir("below")
+                got, past = added_lines(f"{base}..HEAD"), [(sha, l) for sha, l in history_rows() if sha == tip]
+                for arm, seen, want in (("--range must charge each hidden line to its own file", {f for f, _, _ in scan(got)}, set(names)),
+                                        ("--range must charge each hidden line", numbers(l for _, _, l in scan(got)), set(names)),
+                                        ("--history must charge each hidden line", numbers(l for _, _, l in scan(past)), set(names)),
+                                        ("--range must give each line as it stands in its file", {f for f, _ in whole & set(got)}, set(text)),
+                                        ("--history must give each line as it stands in its file", {f for f, l in whole if (tip, l) in past}, set(text))):
+                    if seen != want:
+                        failures.append(f"{arm} (after {key + '=' + value if key else 'no setting'}): "
+                                        f"missed {sorted(want - seen)}, charged {len(seen - want)} other(s) for nothing")
+        finally:
+            os.chdir(here)
 
 
 # ---------------------------------------------------------------------------
@@ -2481,25 +2570,7 @@ def history_rows(keep=None, counter=None) -> list:
     EMPTY_TREE = "4b825dc642cb6eb9a060e54bf8d69288fbee4904"
 
     def added_against(base, sha, filt=None):
-        # ⛔ A GIT ERROR RAISES (self-test arm 14, STATUS-systems row 161). Until 2026-11-14 stderr was discarded
-        #   and the exit code unread, so a diff git could not produce read as a commit that added nothing and
-        #   passed clean. The stream is drained first, so git can never block on a full pipe, then a nonzero
-        #   exit raises CalledProcessError, which history_mode reports as FAIL.
-        argv = ["git", "diff", "--unified=0", "--no-color", base, sha]
-        got = []
-        with tempfile.TemporaryFile() as err:
-            p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=err)
-            with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="") as out:
-                for physical in out:
-                    for l in physical.splitlines():
-                        if l.startswith("+") and not l.startswith("+++"):
-                            if filt is None or filt(l[1:]):
-                                got.append(l[1:])
-            rc = p.wait()
-            if rc != 0:
-                err.seek(0)
-                raise subprocess.CalledProcessError(rc, argv, stderr=err.read().decode("utf-8", "replace"))
-        return got
+        return [l for _, l in _stream_added([*ADDED_DIFF, base, sha]) if filt is None or filt(l)]
 
     def kept(sha, line):
         if counter is not None:

@@ -1438,7 +1438,7 @@ note "ARM 32d the same push with the real gates (control)              expect 0"
 run_push 0 green-32d-real origin b32
 commit_file again32.txt "nothing wrong with this line" "b32: a second clean commit"; R32="refs/heads/b32 $(git -C "$W" rev-parse HEAD) refs/heads/b32 $(remote_tip b32)"
 note "ARM 32e git can not read the range for the real paths gate        expect 1"
-run_hook 1 red-32e-no-range "diff --unified=0 --no-color" 1 "$R32"
+run_hook 1 red-32e-no-range "--unified=0 --no-color" 1 "$R32"
 fired red-32e-no-range
 expect_out red-32e-no-range "the private-paths gate could NOT RUN"; no_advice red-32e-no-range
 note "ARM 32f a clean push from a shallow clone                         expect 1"

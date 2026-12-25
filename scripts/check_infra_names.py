@@ -698,6 +698,7 @@ def _self_test_paths(failures: list) -> str:
             _self_test_git_rc(failures, pathlib.Path(tmp), contextlib, io)
             _self_test_git(failures, pathlib.Path(tmp), p_bad, d_bad, p_ren, d_ren, leaks, contextlib, io)
             _self_test_write_merge(failures, pathlib.Path(tmp), contextlib, io)
+            _self_test_hidden_lines(failures, pathlib.Path(tmp))
             _self_test_messages(failures, pathlib.Path(tmp), contextlib, io)
     except _FixtureError as e:
         failures.append(f"the scratch-repo fixture FAILED at {e} -- the path arms did NOT run (never a pass)")
@@ -982,7 +983,7 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     if rc != 0:
         failures.append("(i) a rename OUT of a name-bearing path is a repair and must not be a finding under --range")
 
-    # 8d. (i) A BINARY file at a name-bearing path adds NO line at all, so only a path arm that runs before the
+    # 8d. (i) A BINARY file at a name-bearing path whose bytes hold no name: only a path arm that runs before the
     #     line arm's empty-rows skip can see it; and --tree must read it although its content scan skips binaries.
     w5t, w5h = tmp / "w5-tree.tsv", tmp / "w5-hist.tsv"
     drive(tree_mode, True, root=repo, baseline=str(w5t))
@@ -991,12 +992,61 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     (repo / "img").mkdir()
     (repo / p_bin).write_bytes(b"\x00\x01\x02")
     c6 = commit("c6")
-    if added_rows(c5, c6, str(repo)):
-        failures.append("CONTROL (i): a binary add must contribute NO added line, or this arm tests nothing new")
+    if scan(added_rows(c5, c6, str(repo))):
+        failures.append("CONTROL (i): the binary's own bytes must hold NO name, or this arm tests nothing new")
     for label, fn, a, kw in arms(c5, c6, w5t, w5h):
         rc, out = drive(fn, *a, **kw)
         if rc != 1 or leaks(out) or path_digest(p_bin) not in out:
             failures.append(f"(i) a BINARY file at a name-bearing path must be refused under {label}, by digest")
+
+
+def _self_test_hidden_lines(failures, tmp) -> None:
+    """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (salt's arm, from gemini and math-gemini, 2026-12-24;
+    check_private_paths.py has the same one). One commit adds a name to each file of `shapes`, every one in a shape that added_rows read as
+    nothing, and copies a file that holds one; each must be charged to its own file, and each file that is new must be among added_paths,
+    whatever .gitattributes, .gitmodules and the configuration of the reader's git say. A file that only MOVES adds nothing (its text
+    is public already), and that too is no matter of configuration."""
+    repo = tmp / "hidden"
+    repo.mkdir()
+    bad, long = "a line with " + FORBIDDEN[0], "".join(f"clean line {i} of a file that is long enough to be known again\n" for i in range(30))
+    shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
+              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad,
+              "plusb.md": "++ b/x " + bad, "copy.md": long + bad, "utf16.md": "fine\n" + bad}
+    attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
+    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("color.diff", "always"), ("diff.renames", "copies"), ("diff.renames", "false"),
+                ("diff.ignoreSubmodules", "all"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+
+    def git(*args) -> str:
+        return _fixture_git(repo, tmp / "no-hooks-hidden", *args)
+
+    def put(name, text) -> None:
+        (repo / name).write_bytes((text + "\n").encode("utf-16" if name == "utf16.md" else "utf-8"))
+
+    git("init", "-q")
+    put("old.md", long + bad), put("mv.md", long.replace("clean", "moved") + bad)
+    git("add", "-A"), git("commit", "-q", "--no-verify", "-m", "base")
+    base = git("rev-parse", "HEAD")
+    put(".gitattributes", attributes), put(".gitmodules", '[submodule "sub"]\n\tpath = sub\n\turl = ./sub\n\tignore = all')
+    put("old.md", long + bad + "\none clean line more"), (repo / "mv.md").rename(repo / "moved.md")
+    for name, text in [*shapes.items(), ("blank.md", "")]:
+        put(name, text)
+    git("add", "-A"), git("update-index", "--add", "--cacheinfo", f"160000,{base},sub")
+    git("commit", "-q", "--no-verify", "-m", "hidden")
+    tip, new = git("rev-parse", "HEAD"), set(shapes) | {".gitattributes", ".gitmodules", "moved.md", "sub", "blank.md"}
+    rows = {(name, text.splitlines()[-1]) for name, text in shapes.items()} | {("blank.md", "")}      # what stands behind a break is a line of its own
+    for key, value in [("", "")] + settings:
+        if key:
+            git("config", key, value)
+        at = repo / "below" if key == "diff.relative" else repo           # git then shows the folder that it stands in, alone
+        at.mkdir(exist_ok=True)
+        got = added_rows(base, tip, cwd=str(at))
+        for what, seen, want in (("added_rows must charge each hidden line to its own file", {f for f, _, _ in scan(got)}, set(shapes)),
+                                 ("added_rows must give each line as it stands in its file", {f for f, _ in rows & set(got)}, {f for f, _ in rows}),
+                                 ("added_paths must name each new file", set(added_paths(base, tip, cwd=str(at))), new)):
+            if seen != want:      # what is charged for nothing is counted, not named: it can be a bad line's own text, and this log is public
+                failures.append(f"{what} (after {key + '=' + value if key else 'no setting'}): missed {sorted(want - seen)}, "
+                                f"charged {len(seen - want)} other(s) for nothing")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1547,32 +1597,42 @@ def hist_verdict(per, path_per, base_set) -> tuple:
             [k for k in sorted(path_per) if not _hist_path_accepted(base_set, k[0], k[1])])
 
 
+# The words of every diff that a verdict reads: check_private_paths.py says beside its own ADDED_DIFF what each of them is for.
+ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/",
+              "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative", "-M"]
+
+
 def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
     """(path, added text) for what this commit ADDS. A deletion is never a finding. With `keep`, only the rows
     keep() accepts are held.
 
     ⛔ THE DIFF IS STREAMED, NEVER HELD WHOLE (STATUS-systems row 159). Read into one string, split, and
     listed, it cost about nine copies of the diff: 18 GB on jyh/vir's two 1.92 GB merges, and the runner hung.
-    Lines split exactly as the whole text's splitlines() did (newline='' leaves each physical line
-    untranslated), and a nonzero git exit raises GitReadError as `_git` does, after the stream is drained."""
+    A `+` line is a line of the FILE only behind its `@@`: a text that begins with "++" prints as "+++", which is a header only
+    before it. The text is then split again at every other line-break character (a carriage return, a form feed, U+2028), so what
+    stands behind one is read too. A nonzero git exit raises GitReadError as `_git` does, after the stream is drained."""
     import io
     import tempfile
-    argv = ["diff", "--unified=0", "--no-color", base, sha, "--"]
+    argv = [*ADDED_DIFF, base, sha, "--"]
     rows, path = [], "?"
     with tempfile.TemporaryFile() as err:
         p = subprocess.Popen(["git"] + argv, cwd=cwd, stdout=subprocess.PIPE, stderr=err)
-        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="") as out:
+        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
+            hunk = False
             for physical in out:
-                for line in physical.splitlines():
-                    if line.startswith("+++ b/"):
-                        path = line[6:]
-                    elif line.startswith("+") and not line.startswith("+++"):
-                        row = (path, line[1:])
+                line = physical.rstrip("\n").replace("\0", "")      # what stands between the letters of UTF-16, as gate_scan.py reads it
+                if line.startswith(("diff --git ", "@@")):
+                    hunk = line.startswith("@@")
+                elif not hunk and line.startswith("+++ "):
+                    path = line[4:].removesuffix("\t").removeprefix("b/")   # git ends a name that holds a blank with a tab
+                elif hunk and line.startswith("+"):
+                    for part in line[1:].splitlines() or [""]:
+                        row = (path, part)
                         if keep is None or keep(row):
                             rows.append(row)
         rc = p.wait()
     if rc != 0:
-        raise GitReadError(f"`git {argv[0]}` exited {rc}")
+        raise GitReadError(f"`git diff` exited {rc}")
     return rows
 
 
@@ -1584,8 +1644,10 @@ def _is_hit(row) -> bool:
 
 def added_paths(base: str, sha: str, cwd=None) -> list:
     """The paths this range or commit ADDS, COPIES TO or RENAMES TO -- the path arm's population. The same base as
-    added_rows. A deletion, a modification and the OLD side of a rename are never findings: leaving is a repair."""
-    out = _git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACR", "--no-color", base, sha, "--"], cwd)
+    added_rows. A deletion, a modification and the OLD side of a rename are never findings: leaving is a repair.
+    A submodule's path is one of them whatever .gitmodules says (`ignore = all` there takes it out of git's list), and so is
+    a path outside the folder that git stands in (diff.relative)."""
+    out = _git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACR", "--no-color", "--no-relative", "--ignore-submodules=none", base, sha, "--"], cwd)
     toks, paths, i = out.split("\0"), [], 0
     while i < len(toks):
         st = toks[i]
