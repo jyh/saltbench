@@ -206,6 +206,9 @@ SUBJECT_BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "subject_debt_baseline.tsv")
 
 _SCISSORS = "# ------------------------ >8 ------------------------"
+# git's own words, below a message that it opened in an editor. They say what happens to a line that begins with `#`, and no other sign does.
+_CUT_HERE = "# Do not modify or remove the line above."
+_NOTES_GO = "# with '#' will be ignored, and an empty message aborts the commit."
 
 
 def _pieces(text) -> list[str]:
@@ -275,14 +278,21 @@ def pr_rows(pr) -> list[tuple[str, str, str]]:
 
 
 def message_rows(text, where: str = "the message") -> list[tuple[str, str, str]]:
-    """A commit-message FILE as git will store it under the default cleanup:
-    `#` lines dropped, everything below the scissors line dropped, and the
-    subject is the first paragraph joined by spaces (what `%s` prints)."""
+    """A commit-message FILE as git will store it. `git commit -F` and `-m` KEEP a
+    line that begins with `#` ("#652 ..." is a subject like any other); git drops
+    such lines when it opened an editor, and its template then says so in the file.
+    So they are dropped here when that line stands in it, and the part below a
+    scissors line when git's own words follow it. The subject is the first
+    paragraph joined by spaces (what `%s` prints). LIMIT: a `--cleanup` of the
+    caller's, another comment character and a template in another language are not
+    known here: a line that git drops is then read, never the other way."""
+    given = (text or "").splitlines()
+    notes_go = _NOTES_GO in given
     lines = []
-    for line in (text or "").splitlines():
-        if line.startswith(_SCISSORS):
+    for i, line in enumerate(given):
+        if line.startswith(_SCISSORS) and given[i + 1:i + 2] == [_CUT_HERE]:
             break
-        if not line.startswith("#"):
+        if not (notes_go and line.startswith("#")):
             lines.append(line)
     while lines and not lines[0].strip():
         lines.pop(0)
@@ -293,10 +303,10 @@ def message_rows(text, where: str = "the message") -> list[tuple[str, str, str]]
             (f"{where} BODY", "\n".join(lines), "body")]
 
 
-def _git(args: list[str], cwd=None) -> str:
+def _git(args: list[str], cwd=None, env=None) -> str:
     out = subprocess.run(["git"] + (["-C", cwd] if cwd else []) + args,
                          capture_output=True, text=True, encoding="utf-8",
-                         errors="replace")
+                         errors="replace", env={**os.environ, **env} if env else None)
     if out.returncode != 0:
         raise RuntimeError(f"git {args[0]} exit {out.returncode}: "
                            f"{out.stderr.strip()[:200]}")
@@ -818,6 +828,27 @@ def _scratch_repo(spec):
     return d, shas
 
 
+def _git_commit_says(how, text, added):
+    """(the file git hands its commit-msg hook, the commit as stored) for one `git commit HOW`. Where it opens an editor, that puts TEXT in front of
+    git's template. ADDED is a line of the change, which -v shows below the scissors line."""
+    d, _ = _scratch_repo([("base", "")])
+    try:
+        def put(name, content):
+            with open(os.path.join(d, name), "w", encoding="utf-8", newline="") as fh:
+                fh.write(content)
+            os.chmod(os.path.join(d, name), 0o755)
+        put("msg", text); put("change", added + "\n")
+        put("no-hooks/commit-msg", '#!/bin/sh\ncp "$1" handed\n')
+        put("ed", '#!/bin/sh\ncat msg "$1" > both && cp both "$1"\n')
+        _git(["add", "change"], d)
+        _git(["-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.commentChar=#",
+              "-c", "core.hooksPath=no-hooks", "-c", "core.editor=./ed", "commit", "-q"] + how, d, {"LC_ALL": "C", "GIT_EDITOR": "./ed"})
+        with open(os.path.join(d, "handed"), encoding="utf-8") as fh:
+            return fh.read(), commits("HEAD~1..HEAD", d)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def _quiet(fn, *args):
     """(return code, printed text) -- a mode's output is itself under test."""
     buf = io.StringIO()
@@ -924,10 +955,18 @@ def _subject_arms() -> list[str]:
     for i, (pr, want) in enumerate(cases):
         if subject_scan(pr_rows(pr)) != want:
             failures.append(f"PR surface case {i} must yield exactly its planted findings")
+    # git's own words, typed: with them it opened an editor and drops the lines that begin with `#`, without them it keeps them (-F, -m)
+    notes = ("\n# Please enter the commit message for your changes. Lines starting\n"
+             "# with '#' will be ignored, and an empty message aborts the commit.\n#\n")
+    below = _SCISSORS + "\n# Do not modify or remove the line above.\n# Everything below it will be ignored.\n"
     mcases = [
-        ("clean subject\n\nclean body\n# the " + k0 + " and " + w0 + " in a comment\n", []),
-        ("clean\n\nbody\n" + _SCISSORS + "\ndiff --git " + w0 + "\n", []),
-        ("# a comment\n\ntidy " + w0 + "\n\nbody\n", [("the message SUBJECT", LANE)]),
+        ("clean subject\n\nclean body\n# the " + k0 + " and " + w0 + " in a comment\n" + notes, []),
+        ("clean\n\nbody\n" + below + "diff --git " + w0 + "\n", []),
+        ("# a comment\n\ntidy " + w0 + "\n\nbody\n" + notes, [("the message SUBJECT", LANE)]),
+        ("clean subject\n\n#652 for " + w0 + "\n", [("the message BODY", LANE)]),
+        ("#652 for " + w0 + "\n", [("the message SUBJECT", LANE)]),
+        ("clean\n\nbody\n" + _SCISSORS + "\nsee " + w0 + "\n", [("the message BODY", LANE)]),
+        ("clean\n\n#652 for " + w0 + "\n" + notes.replace("will be ignored, and an", "will be kept; you may remove them yourself if you want to.\n# An"), [("the message BODY", LANE)]),
         ("first line\nsecond line, the " + k0 + "\n\nbody\n", [("the message SUBJECT", KIN)]),
         ("clean\n\nsee " + w0 + "\n", [("the message BODY", LANE)]),
     ]
@@ -989,9 +1028,10 @@ def _subject_arms() -> list[str]:
         m_kin = bl("msg-kin.txt", "the " + k0 + " agreed\n\nbody\n")
         m_clean = bl("msg-clean.txt", "clean\n\nbody\n")
         m_void = bl("msg-void.txt", "")
-        m_notes = bl("msg-notes.txt", "\n# Please enter the commit message\n#\n")
+        m_notes = bl("msg-notes.txt", notes)
         d_void = bl("body-void.md", " \n\n")
-        m_bom = bl("msg-bom.txt", chr(0xFEFF) + "# a comment behind a byte-order mark\n")
+        m_bom = bl("msg-bom.txt", chr(0xFEFF) + "# a comment behind a byte-order mark\n" + notes)
+        m_num = bl("msg-num.txt", "#652: a clean subject\n")
         d_bom = bl("body-bom.md", chr(0xFEFF) + "\n<!-- say what changed\nand why -->\n")
         d_zw = bl("body-zw.md", chr(0xFEFF) * 2 + chr(0x200B) + "\n")
         d_open = bl("body-open.md", "<!-- say what changed\nand why\n")
@@ -1013,6 +1053,13 @@ def _subject_arms() -> list[str]:
             failures.append("history must RE-FIND baselined subjects and call nothing new")
         if history_verdict({k1, k4, fake}, d)[1] != [fake]:
             failures.append("a baseline entry history no longer carries must be STALE")
+
+        # GIT IS ASKED what it keeps, in each way of committing: the file that its commit-msg hook is handed, read here, against the commit it stored
+        for how, kept in ((["-F", "msg"], [LANE]), ([], []), (["-v"], []), (["--cleanup=whitespace"], [LANE]), (["--cleanup=scissors"], [LANE])):
+            handed, stored = _git_commit_says(how, "clean\n\n#652 for " + w0 + "\n", w0)
+            got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
+            if got != [kept, kept]:
+                failures.append(f"git commit {' '.join(how) or '(an editor)'}: the message file reads {len(got[0])} finding(s) and the stored commit {len(got[1])}, not {len(kept)} each")
 
         r0 = shas[0] + ".." + shas[3]
         r_kin = shas[3] + ".." + shas[4]
@@ -1056,6 +1103,7 @@ def _subject_arms() -> list[str]:
             ("msg-file, unreadable", msg_file_mode, (b_none,), 1),
             ("msg-file, an EMPTY file (x86lean D760)", msg_file_mode, (m_void,), 1),
             ("msg-file, git's comments and no message", msg_file_mode, (m_notes,), 1),
+            ("msg-file, a subject that begins with a number sign", msg_file_mode, (m_num,), 0),
             ("msg-file, a session URL in the BODY", msg_file_mode, (m_sess,), 1),
             ("body-file, a rootless private path (the #923 shape)", body_file_mode, (d_path,), 1),
             ("body-file, a clean draft", body_file_mode, (d_clean,), 0),
