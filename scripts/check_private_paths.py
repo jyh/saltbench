@@ -2656,6 +2656,10 @@ def messages_mode(write: bool) -> int:
     return 0
 
 
+# --range could not look (a shallow clone, a range that git could not read): no commit was judged. The same 3 as in the two sibling gates.
+COULD_NOT_LOOK = 3
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description="council 5b firewall gate")
     ap.add_argument("--range", default=None,
@@ -2700,7 +2704,7 @@ def main() -> int:
         print("FAIL: this is a SHALLOW clone. A delta gate on a one-commit "
               "checkout scans one commit and reports success.\n"
               "      CI must check out with `fetch-depth: 0` for this job.")
-        return 1
+        return COULD_NOT_LOOK
 
     file_arm = range_is_two_dot(args.range)
     try:
@@ -2712,7 +2716,7 @@ def main() -> int:
             fresh += only_new(scan(lines, NEW_ONLY), public)
     except subprocess.CalledProcessError as e:
         print(f"FAIL: could not read '{args.range}': {e}")
-        return 1
+        return COULD_NOT_LOOK
 
     # FAIL CLOSED: nothing scanned is not the same as nothing wrong. A push that
     # genuinely adds no commit does not reach this gate at all.
