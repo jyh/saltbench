@@ -966,7 +966,7 @@ def _self_test_inner() -> int:
             break
     if min(said1b) < 3000:
         failures.append(f"the random strings must hold both verdicts often, or the comparison tests nothing: {said1b}")
-    for unit1b in ("x", "./", "/", "a/", "a:", "~/", ".", "\\", "a-", "a.b-", " ", "jyh/" + root1b + " "):
+    for unit1b in ("x", "./", "/", "a/", "a:", "~/", ".", "\\", "a-", "a.b-", "a$", "a>", " ", "jyh/" + root1b + " "):
         for pat1b, what1b in FORBIDDEN + NEW_ONLY:
             t1b = []
             for n1b in (32000, 64000):
@@ -2853,7 +2853,7 @@ def main() -> int:
               "separate baselines; run them as separate steps so a red names its arm.")
         return 1
 
-    if args.default is not None and args.tree:
+    if args.default is not None and (args.tree or args.self_test):
         ap.error("--default applies only to --range, --messages and --history")       # a flag that is taken and ignored runs another check
 
     if args.history:

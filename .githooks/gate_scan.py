@@ -266,7 +266,9 @@ def accepted_names(infra, public, tree):
 def at_origin(tips, name=None):
     """commit -> did origin have it before this push? `tips` is a file of the caller's, `^<sha>` a line. None: does the default branch have
     it, by this clone's copy of that ref? No other branch is asked, for the pushed one may be among them; no such ref: no commit is public.
-    `name` is the default branch's, where the caller knows it."""
+    `name` is the default branch's, where the caller knows it.
+    LIMIT: with tips=None on the default branch's own CI push, the pushed tip is already on refs/remotes/origin/<default>;
+    the pre-push hook passes --public from pre-push ls-remote tips."""
     have = default_refs(name) if tips is None else []
     if tips is not None:
         with open(tips, encoding="utf-8") as fh:

@@ -221,8 +221,15 @@ def tied_tables_changed(name):
         for k, r in enumerate(rows):
             for c in columns if which is None or which(r) else ():
                 v = r[c] if c else ''; new = LAST(v) if c in ('loop_on', 'loop_end', 'W_wall_deadline', 'awaited_minus_W_s') else '-' if c == 'added_models' and v != '-' else re.sub(r'\d+(?= contracts)', lambda m: str(int(m[0]) + 1), v, count=1) if c == 'statement' and PART.match(v) else 'WALL, not ' + v if c == 'bound_by' and not v.startswith('WALL') else {'True': 'False', 'False': 'True'}.get(v, 'x' + v); assert new != v
-                ROWS[path] = rows[:k] + [dict(r, **{c: new})] + rows[k + 1:] if c else rows[:k] + rows[k + 1:]; n += 1
-                if not missing(): sys.exit('SELF-TEST FAIL: %s of row %d in %s is changed, and no sentence is red' % (c or 'the whole', k + 1, os.path.basename(path)))
+                alts = [new]
+                if c == 'cell' and path in SERVED.values() and len(rows) > 1:
+                    alts.append(rows[(k + 1) % len(rows)]['cell'])
+                if c == 'statement' and FIXED.match(v):
+                    alts.append(FIXED.sub(lambda m: m.group(0).replace('from ' + m.group(1) + ' TRACE:', 'from OTHER TRACE:'), v, count=1))
+                for val in alts:
+                    assert val != v
+                    ROWS[path] = rows[:k] + [dict(r, **{c: val})] + rows[k + 1:] if c else rows[:k] + rows[k + 1:]; n += 1
+                    if not missing(): sys.exit('SELF-TEST FAIL: %s of row %d in %s is changed, and no sentence is red' % (c or 'the whole', k + 1, os.path.basename(path)))
         ROWS.clear()
     print('SELF-TEST: %d changes in the tables of the quoted lines, each seen' % n)
 
