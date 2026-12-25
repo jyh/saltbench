@@ -101,7 +101,7 @@ import tempfile
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_private_paths as gate  # noqa: E402  (the pattern owner)
+import check_private_paths as gate  # noqa: E402  (the pattern owner; it also sets GIT_NO_REPLACE_OBJECTS for every git call here)
 import check_commit_trailers as trailers  # noqa: E402  (the session-shape owner)
 try:  # the infra-name gate is a sibling in the repos that carry it; a repo without it is DECLARED in the OK line, never skipped silently
     import check_infra_names as infra  # noqa: E402  (the infra-name owner)
@@ -319,13 +319,24 @@ def _git(args: list[str], cwd=None, env=None) -> str:
     return out.stdout
 
 
+def _commits_with_encoding(rev: str, cwd=None) -> list[tuple[str, str, str, str]]:
+    """(sha, encoding, subject, body) for every commit `git log <rev>` lists."""
+    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*).
+    # The two options before the format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
+    toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%s%x00%b%x00", rev], cwd).split("\0")
+    return [(sha.strip(), enc.strip(), subject, body.strip("\n"))
+            for sha, enc, subject, body in zip(toks[0::4], toks[1::4], toks[2::4], toks[3::4]) if sha.strip()]
+
+
 def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
-    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*).
-    # The two options before the format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
-    toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
-    return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
+    return [(sha, subject, body) for sha, _, subject, body in _commits_with_encoding(rev, cwd)]
+
+
+def non_utf8_encodings(rev: str, cwd=None) -> list[tuple[str, str]]:
+    """(sha, encoding) for commits declaring a non-UTF-8 encoding header."""
+    return [(sha, enc) for sha, enc, _, _ in _commits_with_encoding(rev, cwd) if enc and enc.lower() not in ("utf-8", "utf8")]
 
 
 def commit_rows(recs, baseline=frozenset()) -> list[tuple[str, str, str]]:
@@ -431,7 +442,10 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
     tag = f"[pr-gate {self_id()}]"
     try:
         listed = load_subject_baseline(baseline_path or SUBJECT_BASELINE)
-        recs = commits(rev, cwd)
+        raw_recs = _commits_with_encoding(rev, cwd)
+        recs = [(sha, subject, body) for sha, _, subject, body in raw_recs]
+        bad_enc = [(f"commit {sha[:12]} ENCODING", "an encoding header that is not UTF-8: unset i18n.commitEncoding, then make the commit again")
+                   for sha, enc, _, _ in raw_recs if enc and enc.lower() not in ("utf-8", "utf8")]
         public = at_origin(tips, name, cwd)
         baseline = {k for k in (subject_key(sha, subject) for sha, subject, _ in recs) if k in listed and public(k[0])}
     except (OSError, ValueError, RuntimeError) as e:
@@ -442,7 +456,7 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
         print(f"FAIL {tag}: --range {rev} lists NO commit. A scan that read "
               "nothing is not a clean scan; the range is wrong.")
         return 1
-    bad = subject_scan(commit_rows(recs, baseline))
+    bad = subject_scan(commit_rows(recs, baseline)) + bad_enc
     accepted = sum(1 for sha, subject, _ in recs
                    if subject_key(sha, subject) in baseline)
     if bad:
@@ -476,6 +490,7 @@ def history_mode(cwd=None, baseline_path=None, name=None) -> int:
                   "cannot see are exactly the ones it must. Fetch full depth.")
             return COULD_NOT_LOOK
         baseline = load_subject_baseline(path)
+        bad_enc = non_utf8_encodings("HEAD", cwd)
         new, stale, refound, n = history_verdict(baseline, cwd)
         fresh = gate.not_landed(name, cwd)
     except FileNotFoundError:
@@ -505,7 +520,11 @@ def history_mode(cwd=None, baseline_path=None, name=None) -> int:
               "history -- the vocabulary lost a word, or history was rewritten:\n")
         for sha, digest in stale:
             print(f"  {sha}\t{digest}")
-    if new or stale:
+    if bad_enc:
+        print(f"FAIL {tag}: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header:")
+        for sha, _ in bad_enc:
+            print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
+    if new or stale or bad_enc:
         return 1
     control = (f"{len(refound)} accepted subject(s) re-found, which is this "
                "repository's real-bytes control" if refound else
@@ -613,15 +632,19 @@ def ref_mode(name: str) -> int:
         print(f"FAIL {tag}: --ref was given an EMPTY name. A check that read "
               "nothing is not a clean check.")
         return 1
-    bad = subject_scan([("the ref name", name, "subject")])
+    bad = subject_finding_lines(subject_scan([("the ref name", name, "subject")]))
+    # A host or account name too: the infra-name gate reads files and messages, and a branch's name is neither until it is merged.
+    if infra is not None and infra.scan([("the ref name", name)]):
+        bad.append("  the ref name: " + getattr(infra, "_FINDING_LABEL", "an infrastructure name"))
     if bad:
         print(f"REFUSED {tag}: the ref name carries a refused word (withheld).\n")
-        print("\n".join(subject_finding_lines(bad)))
+        print("\n".join(bad))
         print("\nA merge commit's subject will quote this name, and the forge writes")
         print("that subject where no hook runs. Push the work under a neutral name.")
         return 1
     print(f"check_pr_descriptions --ref {tag}: OK -- the ref name carries no "
-          f"refused word. {_vocab_id()}.")
+          f"refused word. {_vocab_id()}."
+          + ("" if infra is not None else " Host and account names: NOT COVERED here, there is no check_infra_names.py."))
     return 0
 
 
@@ -1205,6 +1228,16 @@ def _subject_arms() -> list[str]:
         _git(["clone", "-q", "--depth", "1", pathlib.Path(d).as_uri(), s])
         if _quiet(history_mode, s, b_k4)[0] != COULD_NOT_LOOK:
             failures.append("history of a SHALLOW clone must refuse")
+        _git(["-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false", "-c", "i18n.commitEncoding=IBM037", "commit", "-q", "--allow-empty", "-m", "encoded"], d)
+        _git(["config", "i18n.logOutputEncoding", "UTF-16"], d)
+        r_enc, o_r = _quiet(range_mode, shas[-1] + "..HEAD", d, b_empty)
+        h_enc, o_h = _quiet(history_mode, d, b_debt)
+        if r_enc != 1 or h_enc != 1:
+            failures.append("IBM037 commit encoding header must be refused by --range and --history even under logOutputEncoding=UTF-16")
+        if "IBM037" in o_r or "IBM037" in o_h:
+            failures.append("encoding finding must withhold the encoding header name (free text)")
+        _git(["config", "--unset", "i18n.logOutputEncoding"], d)
+        _git(["reset", "-q", "--soft", "HEAD~1"], d)
 
         def forge(prs):
             def fake_gh(args):
@@ -1254,6 +1287,7 @@ def _subject_arms() -> list[str]:
             ("two modes at once", ["--history", "--msg-file", m_clean], 2),
             ("--ref <clean>", ["--ref", "refs/heads/main"], 0),
             ("--ref <family word>", ["--ref", "tidy-" + k0], 1),
+            *([("--ref <infrastructure name>", ["--ref", f"refs/heads/x/{infra.FORBIDDEN[1]}-fix"], 1)] if infra else []),
             ("--ref <empty>", ["--ref", ""], 1),
             ("--range <empty>", ["--range", ""], COULD_NOT_LOOK),
             ("--msg-file <empty>", ["--msg-file", ""], 1),
@@ -1266,6 +1300,13 @@ def _subject_arms() -> list[str]:
                 failures.append(f"CLI case '{label}' must exit {want_rc}, got {r.returncode}")
             if "Traceback" in r.stdout + r.stderr:
                 failures.append(f"CLI case '{label}' crashed instead of answering")
+        have = globals()["infra"]
+        try:
+            globals()["infra"] = None
+            if "NOT COVERED" not in _quiet(ref_mode, "refs/heads/main")[1]:
+                failures.append("--ref in a repository without the infrastructure gate must say that it did not ask")
+        finally:
+            globals()["infra"] = have
     except (OSError, RuntimeError) as err:
         failures.append(f"the scratch-repository arms could not run: {err}")
     finally:

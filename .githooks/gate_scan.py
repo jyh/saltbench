@@ -149,9 +149,10 @@ def lines_of(data: bytes) -> list:
 
 def changes(sha: str, parents: list) -> list:
     """(path, mode, blob, [the parents' (mode, blob)]) for every path this commit brings or changes against ALL its parents.
-    The plumbing command: no attribute, diff driver, prefix or colour of the clone's configuration reaches it."""
+    The plumbing command: no attribute, diff driver, prefix or colour of the clone's configuration reaches it. What does is
+    `ignore = all` in .gitmodules, committed or not, and a submodule's path is a name like any other."""
     how = ["-c"] if len(parents) > 1 else ["--root"]
-    out = subprocess.run(["git", "diff-tree", "-r", "-z", "--no-commit-id", "--no-renames", *how, sha],
+    out = subprocess.run(["git", "diff-tree", "-r", "-z", "--no-commit-id", "--no-renames", "--ignore-submodules=none", *how, sha],
                          capture_output=True, check=True, env=ENV).stdout
     toks, rows, n = out.split(b"\0"), [], max(1, len(parents))
     for meta, path in zip(toks[0::2], toks[1::2]):
@@ -322,6 +323,9 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None, tip=
         short = sha[:10]
         head, message = commit_text(objs, sha)       # no list accepts a header
         text = [(short, head + "\n\n" + message)]
+        encoding = next((l[9:].strip() for l in head.split("\n") if l.startswith("encoding ")), "UTF-8")
+        if encoding.lower() not in ("utf-8", "utf8"):       # the bytes above were read as UTF-8, so what they say was not read
+            msg_bad.append((short, "an encoding header that is not UTF-8: unset i18n.commitEncoding, then make the commit again", ""))
         msg_bad += [(short, what, ln) for _, what, ln in trailers.scan(text)]
         msg_bad += [(short, what, "") for _, what, _ in paths.scan([(short, head)])]
         msg_bad += [(short, "an infrastructure name", ln) for _, ln, _ in infra.scan([(short, head)])]
