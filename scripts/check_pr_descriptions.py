@@ -488,12 +488,18 @@ def msg_file_mode(path: str) -> int:
     """One commit-message file, as the commit-msg hook hands it over."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with open(path, encoding="utf-8-sig", errors="replace") as fh:   # a byte-order mark is no text (x86lean D763)
             text = fh.read()
     except OSError as e:
         print(f"REFUSED {tag}: cannot read the message file: {e}")
         return 1
-    bad = subject_scan(message_rows(text))
+    rows = message_rows(text)
+    if not any(t.strip() for _w, t, _c in rows):
+        # x86lean D760: an empty file (a redirect that wrote nothing, a wrong path) read "OK -- clean".
+        print(f"REFUSED {tag}: the message file holds no message ({len(text)} character(s) "
+              "read, nothing left without git's comments): nothing was checked")
+        return 1
+    bad = subject_scan(rows)
     if bad:
         print(f"REFUSED {tag}: this commit message carries a refused word "
               "(withheld).\n")
@@ -512,7 +518,7 @@ def msg_file_mode(path: str) -> int:
         print("\n".join(session_finding_lines(sess)))
         return 1
     print(f"check_pr_descriptions --msg-file {tag}: OK -- subject words and "
-          "session shapes clean (subject arm + session arm).")
+          f"session shapes clean (subject arm + session arm), {len(text.splitlines())} line(s) read.")
     return 0
 
 
@@ -526,10 +532,15 @@ def body_file_mode(path: str, title: str = "") -> int:
     passed #923's first body, which named a rootless private-record path."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with open(path, encoding="utf-8-sig", errors="replace") as fh:
             text = fh.read()
     except OSError as e:
         print(f"REFUSED {tag}: cannot read the draft: {e}")
+        return 1
+    if not rendered_text(text).strip():
+        # x86lean D760: as in msg_file_mode; a PR without a body needs no check of a draft. A comment alone shows nothing, closed or not, and so do
+        # characters without a width (D768). NOT SEEN: tags with nothing between them.
+        print(f"REFUSED {tag}: the draft is empty ({len(text)} character(s) read): nothing was checked")
         return 1
     pr = {"number": "draft", "title": title, "body": text, "head": {"ref": ""}}
     bad = scan_description("draft", title, text)
@@ -554,7 +565,7 @@ def body_file_mode(path: str, title: str = "") -> int:
         print("\nRewrite the draft before `gh pr create` / `gh pr edit`.")
         return 1
     print(f"check_pr_descriptions --body-file {tag}: OK -- the draft is clean "
-          "(the --open rules: private paths, session, infra names, lane words).")
+          f"(the --open rules: private paths, session, infra names, lane words), {len(text.splitlines())} line(s) read.")
     return 0
 
 
@@ -971,6 +982,13 @@ def _subject_arms() -> list[str]:
         m_lane = bl("msg-lane.txt", "tidy " + w0 + "\n")
         m_kin = bl("msg-kin.txt", "the " + k0 + " agreed\n\nbody\n")
         m_clean = bl("msg-clean.txt", "clean\n\nbody\n")
+        m_void = bl("msg-void.txt", "")
+        m_notes = bl("msg-notes.txt", "\n# Please enter the commit message\n#\n")
+        d_void = bl("body-void.md", " \n\n")
+        m_bom = bl("msg-bom.txt", chr(0xFEFF) + "# a comment behind a byte-order mark\n")
+        d_bom = bl("body-bom.md", chr(0xFEFF) + "\n<!-- say what changed\nand why -->\n")
+        d_zw = bl("body-zw.md", chr(0xFEFF) * 2 + chr(0x200B) + "\n")
+        d_open = bl("body-open.md", "<!-- say what changed\nand why\n")
         # ASSEMBLED from the sibling gate's host pattern, never spelled out: this
         # file is itself scanned, and a literal fixture is caught by its own gate.
         m_sess = bl("msg-sess.txt", "clean subject\n\nhttps://"
@@ -1030,10 +1048,18 @@ def _subject_arms() -> list[str]:
             ("msg-file, a family-reference subject", msg_file_mode, (m_kin,), 1),
             ("msg-file, a clean message", msg_file_mode, (m_clean,), 0),
             ("msg-file, unreadable", msg_file_mode, (b_none,), 1),
+            ("msg-file, an EMPTY file (x86lean D760)", msg_file_mode, (m_void,), 1),
+            ("msg-file, git's comments and no message", msg_file_mode, (m_notes,), 1),
             ("msg-file, a session URL in the BODY", msg_file_mode, (m_sess,), 1),
             ("body-file, a rootless private path (the #923 shape)", body_file_mode, (d_path,), 1),
             ("body-file, a clean draft", body_file_mode, (d_clean,), 0),
             ("body-file, unreadable", body_file_mode, (b_none,), 1),
+            ("body-file, an EMPTY draft (x86lean D760)", body_file_mode, (m_void,), 1),
+            ("body-file, a draft of blank lines", body_file_mode, (d_void,), 1),
+            ("msg-file, a byte-order mark and git's comments (x86lean D763)", msg_file_mode, (m_bom,), 1),
+            ("body-file, a byte-order mark and a comment that nobody sees", body_file_mode, (d_bom,), 1),
+            ("body-file, characters without a width", body_file_mode, (d_zw,), 1),
+            ("body-file, a comment that is never closed", body_file_mode, (d_open,), 1),
             ("body-file, a seat word and a rootless private dir (the desk AHA plant)", body_file_mode, (d_aha,), 1),
             ("ref, a lane word joined into a branch name", ref_mode, (ref,), 1),
             ("ref, a family word", ref_mode, ("refs/heads/tidy-" + k0,), 1),
