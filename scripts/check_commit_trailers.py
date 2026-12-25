@@ -62,6 +62,10 @@ import pathlib
 import subprocess
 import sys
 
+# `git replace` shows another object than the one that is public. For every git call of this program, the ones of a program that it
+# starts too: one call that is written without it walks past a commit.
+os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
+
 # The forbidden shapes. Assembled from parts so that this file's own source can
 # be grepped for the literal without matching, and so a commit message
 # DESCRIBING the rule (like the one that adds this gate) does not trip it.
@@ -96,7 +100,7 @@ ELSEWHERE = ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR", "GI
 
 def here() -> dict[str, str]:
     """The environment for a call that must read ROOT's own repository."""
-    return {**{k: v for k, v in os.environ.items() if k not in ELSEWHERE}, "GIT_NO_REPLACE_OBJECTS": "1"}
+    return {k: v for k, v in os.environ.items() if k not in ELSEWHERE}
 
 
 def _commits_with_encoding(rev_range: str) -> list[tuple[str, str, str]]:
@@ -105,6 +109,9 @@ def _commits_with_encoding(rev_range: str) -> list[tuple[str, str, str]]:
         ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%B%x00", rev_range], cwd=ROOT, env=here(),
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*). The two options before the
+    # format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
     toks = out.split("\0")
     return [(sha.strip(), enc.strip(), body.strip("\n")) for sha, enc, body in zip(toks[0::3], toks[1::3], toks[2::3]) if sha.strip()]
 
@@ -556,7 +563,7 @@ def main() -> int:
         return 1
 
     if bad_enc:
-        print(f"FAIL [gate {self_id()}]: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header:")
+        print(f"FAIL [gate {self_id()}]: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header (unset i18n.commitEncoding, then make the commit again):")
         for sha, _ in bad_enc:
             print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
         return 1

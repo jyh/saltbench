@@ -126,6 +126,10 @@ import sys
 import tempfile
 import time
 
+# `git replace` shows another object than the one that is public. For every git call of this program, the ones of a program that it
+# starts too: one call that is written without it walks past a commit.
+os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
+
 def self_id() -> str:
     """This file's own content hash, printed in every verdict.
 
@@ -681,17 +685,15 @@ def finding_lines(rows) -> list[str]:
     return out
 
 
-def _git_env() -> dict[str, str]:
-    """Subprocess env with replace refs disabled (matches .githooks/gate_scan.py)."""
-    return {**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}
-
-
 def _commits_with_encoding(rev_range: str) -> list[tuple[str, str, str]]:
     """(sha, encoding, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
         ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%B%x00", rev_range],
-        env=_git_env(), capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
+        capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
+    # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*). The two options before the
+    # format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
     toks = out.split("\0")
     return [(sha.strip(), enc.strip(), body.strip("\n")) for sha, enc, body in zip(toks[0::3], toks[1::3], toks[2::3]) if sha.strip()]
 
@@ -741,7 +743,7 @@ def _stream_added(argv: list[str]):
     drained so that git can never block on a full pipe. Until 2026-11-14 the exit code went unread, and a diff that git could not
     produce read as a commit that added nothing."""
     with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen(argv, env=_git_env(), stdout=subprocess.PIPE, stderr=err)
+        p = subprocess.Popen(argv, stdout=subprocess.PIPE, stderr=err)
         path = "?"
         with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
             hunk = False
@@ -2927,7 +2929,7 @@ def main() -> int:
     try:
         raw_msgs = _commits_with_encoding(args.range)
         msgs = [(sha, body) for sha, _, body in raw_msgs]
-        bad_enc = [(sha, "an encoding header that is not UTF-8", "") for sha, enc, _ in raw_msgs if enc and enc.lower() not in ("utf-8", "utf8")]
+        bad_enc = [(sha, "an encoding header that is not UTF-8: unset i18n.commitEncoding, then make the commit again", "") for sha, enc, _ in raw_msgs if enc and enc.lower() not in ("utf-8", "utf8")]
         lines = added_lines(args.range) if file_arm else []
         public, landed = mainline(args.range, args.default)
         fresh = scan([m for m in msgs if m[0] not in landed], NEW_ONLY)

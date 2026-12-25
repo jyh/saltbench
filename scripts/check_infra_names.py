@@ -100,6 +100,10 @@ import re
 import subprocess
 import sys
 
+# `git replace` shows another object than the one that is public. For every git call of this program, the ones of a program that it
+# starts too: one call that is written without it walks past a commit.
+os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
+
 GIT_UNREADABLE = 3   # the exit code when git could not read what an arm was asked to scan (EXIT CODES above)
 
 
@@ -113,10 +117,10 @@ def _git(args: list, cwd=None, raw: bool = False):
     (rc 3 at the CLI, via run_arm). git's stdout alone cannot tell "nothing" from "could not look": an
     unresolvable revision prints nothing, exactly like an empty diff. `raw` returns bytes (for `-z` lists)."""
     if raw:
-        r = subprocess.run(["git"] + args, cwd=cwd, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}, capture_output=True)
+        r = subprocess.run(["git"] + args, cwd=cwd, capture_output=True)
     else:
-        r = subprocess.run(["git"] + args, cwd=cwd, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"},
-                           capture_output=True, text=True, encoding="utf-8", errors="replace")
+        r = subprocess.run(["git"] + args, cwd=cwd, capture_output=True, text=True,
+                           encoding="utf-8", errors="replace")
     if r.returncode != 0:
         raise GitReadError(f"`git {args[0]}` exited {r.returncode}")
     return r.stdout
@@ -1641,7 +1645,7 @@ def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
     argv = [*ADDED_DIFF, base, sha, "--"]
     rows, path = [], "?"
     with tempfile.TemporaryFile() as err:
-        p = subprocess.Popen(["git"] + argv, cwd=cwd, env={**os.environ, "GIT_NO_REPLACE_OBJECTS": "1"}, stdout=subprocess.PIPE, stderr=err)
+        p = subprocess.Popen(["git"] + argv, cwd=cwd, stdout=subprocess.PIPE, stderr=err)
         with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
             hunk = False
             for physical in out:
@@ -1903,7 +1907,7 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
     if bad_enc:
         for sha, _ in bad_enc:
             print(f"  commit {sha[:12]}: an encoding header that is not UTF-8")
-        print(f"FAIL: {len(bad_enc)} commit(s) in {rev_range} declare a non-UTF-8 encoding header.")
+        print(f"FAIL: {len(bad_enc)} commit(s) in {rev_range} declare a non-UTF-8 encoding header: unset i18n.commitEncoding, then make the commit again.")
     if found or path_found or msg_found or bad_enc:
         return 1
     print(f"check_infra_names --range {rev_range}: OK ({len(rows)} added lines, 0 new occurrences;"

@@ -101,7 +101,7 @@ import tempfile
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_private_paths as gate  # noqa: E402  (the pattern owner)
+import check_private_paths as gate  # noqa: E402  (the pattern owner; it also sets GIT_NO_REPLACE_OBJECTS for every git call here)
 import check_commit_trailers as trailers  # noqa: E402  (the session-shape owner)
 try:  # the infra-name gate is a sibling in the repos that carry it; a repo without it is DECLARED in the OK line, never skipped silently
     import check_infra_names as infra  # noqa: E402  (the infra-name owner)
@@ -312,7 +312,7 @@ def message_rows(text, where: str = "the message") -> list[tuple[str, str, str]]
 def _git(args: list[str], cwd=None, env=None) -> str:
     out = subprocess.run(["git"] + (["-C", cwd] if cwd else []) + args,
                          capture_output=True, text=True, encoding="utf-8",
-                         errors="replace", env={**os.environ, **(env or {}), "GIT_NO_REPLACE_OBJECTS": "1"})
+                         errors="replace", env={**os.environ, **env} if env else None)
     if out.returncode != 0:
         raise RuntimeError(f"git {args[0]} exit {out.returncode}: "
                            f"{out.stderr.strip()[:200]}")
@@ -321,6 +321,8 @@ def _git(args: list[str], cwd=None, env=None) -> str:
 
 def _commits_with_encoding(rev: str, cwd=None) -> list[tuple[str, str, str, str]]:
     """(sha, encoding, subject, body) for every commit `git log <rev>` lists."""
+    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*).
+    # The two options before the format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
     toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%e%x00%s%x00%b%x00", rev], cwd).split("\0")
     return [(sha.strip(), enc.strip(), subject, body.strip("\n"))
             for sha, enc, subject, body in zip(toks[0::4], toks[1::4], toks[2::4], toks[3::4]) if sha.strip()]
@@ -442,7 +444,7 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
         listed = load_subject_baseline(baseline_path or SUBJECT_BASELINE)
         raw_recs = _commits_with_encoding(rev, cwd)
         recs = [(sha, subject, body) for sha, _, subject, body in raw_recs]
-        bad_enc = [(f"commit {sha[:12]} ENCODING", "an encoding header that is not UTF-8")
+        bad_enc = [(f"commit {sha[:12]} ENCODING", "an encoding header that is not UTF-8: unset i18n.commitEncoding, then make the commit again")
                    for sha, enc, _, _ in raw_recs if enc and enc.lower() not in ("utf-8", "utf8")]
         public = at_origin(tips, name, cwd)
         baseline = {k for k in (subject_key(sha, subject) for sha, subject, _ in recs) if k in listed and public(k[0])}
@@ -1298,6 +1300,13 @@ def _subject_arms() -> list[str]:
                 failures.append(f"CLI case '{label}' must exit {want_rc}, got {r.returncode}")
             if "Traceback" in r.stdout + r.stderr:
                 failures.append(f"CLI case '{label}' crashed instead of answering")
+        have = globals()["infra"]
+        try:
+            globals()["infra"] = None
+            if "NOT COVERED" not in _quiet(ref_mode, "refs/heads/main")[1]:
+                failures.append("--ref in a repository without the infrastructure gate must say that it did not ask")
+        finally:
+            globals()["infra"] = have
     except (OSError, RuntimeError) as err:
         failures.append(f"the scratch-repository arms could not run: {err}")
     finally:
