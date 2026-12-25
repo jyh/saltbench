@@ -3,6 +3,7 @@
 import concurrent.futures as cf, csv, os, shutil, subprocess, sys, tempfile
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE); os.environ['VERUS'] = os.path.abspath(sys.argv[1])
+for k in [k for k in os.environ if k.startswith('GIT_')]: del os.environ[k]      # a caller's GIT_DIR outranks `git -C`: the cells below would be made in the caller's repository
 import contract_reading as R
 F1, F2 = 'pub fn f(a: u8) -> u8 { unimplemented!() }\n', 'pub fn g(a: u8) -> u8 { unimplemented!() }\n'
 v = lambda body, out='': 'use vstd::prelude::*;\n' + out + 'verus! {\n' + body + '\n}\n'

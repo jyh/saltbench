@@ -6,7 +6,8 @@
   run_selftests.py --found       the programs that are found, one a line, sorted: what the list has to hold
   run_selftests.py --share K/N   as the first, for the K-th of N shares of the programs; the N shares together are all of them
   run_selftests.py --self-test   in a small repository: a program lost, new, twice or out of order on the list, an empty list, no list, a red program, one that does not end, one
-                                 that is not there, and a program list that cannot be read are each refused; the list as it stands is accepted
+                                 that is not there, and a program list that cannot be read are each refused; the list as it stands is accepted;
+                                 and the repository that a caller names in GIT_DIR keeps every byte, under this test and under the others that make a repository
 
 FOUND is a tracked harness/*verify*.py, or a program that harness/RESULT-CHECKERS.tsv runs in a clone, that has the word --selftest in it.
 WHY A LIST AND NOT A NUMBER: two changes that each add a program both wrote the next number, and git joined them without a conflict to a number that was wrong. Two new lines
@@ -18,6 +19,12 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LIST, WORD = 'harness/SELF-TESTS.txt', '--selftest'
 LIMIT = 600                            # seconds for one program; the slowest took 75 on the day this was written, on a busy machine
+
+
+def drop_git_env():
+    """git gives a hook GIT_DIR and GIT_INDEX_FILE, any caller can export them, and neither `cwd` nor `git -C` outranks them."""
+    for k in [k for k in os.environ if k.startswith('GIT_')]:
+        del os.environ[k]
 
 
 class CannotLook(Exception):
@@ -98,7 +105,60 @@ def main(root, argv, limit=LIMIT):
     return 0 if green == len(mine) and not bad else 1
 
 
+def held(folder):
+    """every file under it, and its bytes"""
+    out = {}
+    for at, _, files in os.walk(folder):
+        for f in files:
+            with open(os.path.join(at, f), 'rb') as h:
+                out[os.path.relpath(os.path.join(at, f), folder)] = h.read()
+    return out
+
+
+# The self-tests outside of scripts/ and .githooks/ that make a repository. Two get a program that does nothing in the place of the client and of
+# the verifier: they end red, behind the call that makes the repository. Only what they wrote is asked here.
+MAKERS = (['bash', 'harness/check2b.selftest.sh'], [sys.executable, 'harness/selftest_agent_fence.py', '/usr/bin/true'],
+          [sys.executable, 'harness/systems-v3/selftest_contract_reading.py', '/usr/bin/true'], ['bash', 'harness/systems-v3/bin/gate_x_x3_drive.sh'])
+
+
 def self_test():
+    """the arms of the list, and every maker, each under a caller that names its own repository"""
+    drop_git_env()
+    wrote = []
+    with tempfile.TemporaryDirectory() as t:
+        def caller(name):
+            """a repository, and what names it. Its `description` is gone, so that a bare `git init` writes there too"""
+            at = os.path.join(t, name)
+            subprocess.run(['git', 'init', '-q', at], check=True)
+            with contextlib.suppress(FileNotFoundError):
+                os.remove(os.path.join(at, '.git', 'description'))
+            return at, held(at), {'GIT_DIR': os.path.join(at, '.git'), 'GIT_INDEX_FILE': os.path.join(at, '.git', 'index')}
+
+        def ask(k):
+            at, before, named = caller('m%d' % k)
+            home = os.path.join(t, 'home%d' % k); os.mkdir(home)
+            subprocess.run(MAKERS[k], cwd=HERE, env=dict(os.environ, HOME=home, TMPDIR=home, JOBS='2', **named), stdin=subprocess.DEVNULL,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=LIMIT)
+            return held(at) == before
+
+        with ThreadPoolExecutor(len(MAKERS)) as pool:
+            wrote += [' '.join(m[1:]) for m, kept in zip(MAKERS, pool.map(ask, range(len(MAKERS)))) if not kept]
+        at, before, named = caller('own')
+        astray = subprocess.run([sys.executable, 'scripts/check_result_files.py', '--self-test'], cwd=HERE, env=dict(os.environ, **named), capture_output=True).returncode
+        os.environ.update(named)
+        drop_git_env()
+        rc = arms_of_the_list()
+        if held(at) != before:
+            wrote.append('this self-test')
+    if astray:
+        print('FAIL: check_result_files.py asks the repository that its caller names in GIT_DIR, and not its own: exit %d' % astray)
+    for w in wrote:
+        print('FAIL: %s wrote into the repository that its caller names in GIT_DIR' % w)
+    print("run_selftests self-test: %d of %d programs that make a repository leave the caller's alone" % (1 + len(MAKERS) - len(wrote), 1 + len(MAKERS)))
+    return 1 if rc or wrote or astray else 0
+
+
+def arms_of_the_list():
     GREEN, RED, SLOW = 'import sys\n# --selftest\nsys.exit(0)\n', 'import sys\n# --selftest\nprint("the planted word")\nsys.exit("and the other one")\n', 'import time\n# --selftest\ntime.sleep(20)\n'
     base = {'harness/a-verify.py': GREEN, 'harness/b-verify.py': GREEN, 'harness/c.py': GREEN, 'harness/d-verify.py': 'import sys\nsys.exit(1)\n', 'harness/e.py': RED,
             'harness/RESULT-CHECKERS.tsv': 'result\tcommand\nharness/RESULT-c.md\tpython3 harness/c.py --check\nharness/RESULT-l.md\tLOCAL python3 harness/e.py\n'}
@@ -161,4 +221,5 @@ def self_test():
 
 
 if __name__ == '__main__':
+    drop_git_env()
     sys.exit(self_test() if sys.argv[1:] == ['--self-test'] else main(HERE, sys.argv[1:]))

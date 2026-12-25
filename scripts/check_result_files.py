@@ -22,6 +22,12 @@ LIST = os.path.join(ROOT, 'harness', 'RESULT-CHECKERS.tsv')
 LIMIT = 120                            # seconds for one command; the slowest took 6 on the day this was written
 
 
+def drop_git_env():
+    """git gives a hook GIT_DIR and GIT_INDEX_FILE, any caller can export them, and neither `cwd` nor `git -C` outranks them."""
+    for k in [k for k in os.environ if k.startswith('GIT_')]:
+        del os.environ[k]
+
+
 def everything():
     return subprocess.run(['git', '-C', ROOT, 'ls-files', '-z'], capture_output=True, text=True, check=True).stdout.split('\0')
 
@@ -161,6 +167,7 @@ def self_test():
 
 
 if __name__ == '__main__':
+    drop_git_env()
     if '--self-test' in sys.argv:
         sys.exit(0 if self_test() else 1)
     if '--red' in sys.argv:

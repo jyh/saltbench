@@ -324,7 +324,7 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None, tip=
         head, message = commit_text(objs, sha)       # no list accepts a header
         text = [(short, head + "\n\n" + message)]
         encoding = next((l[9:].strip() for l in head.split("\n") if l.startswith("encoding ")), "UTF-8")
-        if encoding.lower() not in ("utf-8", "utf8"):       # the bytes above were read as UTF-8, so what they say was not read
+        if encoding and encoding.lower() not in ("utf-8", "utf8"):       # the bytes above were read as UTF-8, so what they say was not read
             msg_bad.append((short, "an encoding header that is not UTF-8: unset i18n.commitEncoding, then make the commit again", ""))
         msg_bad += [(short, what, ln) for _, what, ln in trailers.scan(text)]
         msg_bad += [(short, what, "") for _, what, _ in paths.scan([(short, head)])]

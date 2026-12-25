@@ -10,7 +10,7 @@
 #   and S3 OK/OK, the new one FAIL/FAIL, OK/OK and OK/FAIL.
 set -u
 # a hook, or any caller, can export GIT_DIR and GIT_INDEX_FILE, and the scratch repository below would then be made in the caller's
-for v in $(env | sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
+for v in $(env | LC_ALL=C sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
 HERE=$(cd "$(dirname "$0")" && pwd -P)
 D=$(mktemp -d "${TMPDIR:-/tmp}/gate-x-x3-drive.XXXXXX") || exit 2
 trap 'rm -rf -- "${D:?}"' EXIT
