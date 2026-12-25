@@ -1,6 +1,8 @@
 #!/bin/bash
 # drives every state both ways on scratch trees; prints arms fired
 set -u
+# a hook, or any caller, can export GIT_DIR, and the repository of ARM5 would then be the caller's
+for v in $(env | LC_ALL=C sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
 H=$(cd "$(dirname "$0")" && pwd); T=$(mktemp -d); fired=0; total=6
 mk() { rm -rf "$T/d"; mkdir -p "$T/d/sub"; echo x > "$T/d/sub/f"; }
 mk; bash "$H/check2b.sh" "$T/d" >/dev/null 2>&1 && fired=$((fired+1)) || echo "ARM1 clean tree must PASS"

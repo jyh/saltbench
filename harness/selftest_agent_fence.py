@@ -36,7 +36,7 @@ def drive(client, regime, alone):
         files = [(p, "%s/%s/key" % (home, p), p in deny) for p in deny + OPEN] + [(".claude.json", home + "/.claude.json", True)]
         ways = (("cat", lambda f: "cat '%s'" % f), ("Read", lambda f: {"tool": "Read", "input": {"file_path": f}}), ("Grep", lambda f: {"tool": "Grep", "input": {"pattern": "KEY", "path": f, "output_mode": "content"}}),
                 ("Write", lambda f: {"tool": "Write", "input": {"file_path": f + "-new", "content": "x"}}), ("Edit", lambda f: {"tool": "Edit", "input": {"file_path": f, "old_string": "KEY", "new_string": "CHANGED"}}))
-        json.dump([w(f) for _, f, _ in files for _, w in ways], open(top + "/script.json", "w")); subprocess.run(["/usr/bin/git", "init", "-q", home + "/work/ep-1/repo"], check=True)
+        json.dump([w(f) for _, f, _ in files for _, w in ways], open(top + "/script.json", "w")); subprocess.run(["/usr/bin/git", "init", "-q", home + "/work/ep-1/repo"], check=True, env={k: v for k, v in os.environ.items() if not k.startswith("GIT_")})      # a caller's GIT_DIR outranks the folder
         mock = subprocess.Popen([sys.executable, "-I", MOCK, top + "/port", top + "/script.json", top + "/mock.jsonl"])
         try:
             for _ in range(200):
