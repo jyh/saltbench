@@ -371,9 +371,13 @@ def tip_path_behind_a_clean_ref(r): return two_refs(r, "ok", "main")
 def clean_two_refs(r): r.branch("ok"); r.add("ok.txt"); r.main(); r.add("m.txt"); return None, ("origin", "main", "ok")
 
 
-# accepted in the TREE: a line of one file, byte for byte, or a file's name; taken out and put back it is no new occurrence
+# accepted in the TREE: a line of one file, byte for byte, or a file's name, once its row is on the default branch; taken out and put back it is no new occurrence
+def tree_row(r, *row, commit=True):
+    r.accept("tree", *row, "residue"); commit and (r.g("add", "-f", "scripts/" + BASE["tree"]), r.commit())
+
+
 def put_back(r, path, text, *row, to=None):
-    r.accept("tree", *row, "residue"); r.add(path, text); r.publish("main"); r.drop(path); r.publish("main"); return r.add(to or path, text)
+    tree_row(r, *row); r.add(path, text); r.publish("main"); r.drop(path); r.publish("main"); return r.add(to or path, text)
 
 
 def clean_pinned_line_put_back(r):
@@ -392,6 +396,26 @@ def clean_pinned_line_put_back(r):
 def box(r): return f"the box {r.w.name} ran it"
 def clean_accepted_name_put_back(r): put_back(r, "leak.txt", box(r), "leak.txt", r.w.infra.line_sha(box(r)))
 def clean_accepted_file_name_put_back(r): f = f"notes-{r.w.name}.txt"; put_back(r, f, CLEAN, r.w.infra.path_digest(f), r.w.infra.PATH_KIND)
+def name_row(r): return "leak.txt", r.w.infra.line_sha(box(r))
+def clean_accepted_name_whose_row_came_first(r): r.branch("rows"); tree_row(r, *name_row(r)); r.publish("HEAD:main"); r.add("leak.txt", box(r)); return None, ("origin", "HEAD:f")
+def accepted_name_in_a_tree_row_that_the_push_brings(r): s = r.add("leak.txt", box(r)); tree_row(r, *name_row(r)); return s
+def accepted_name_in_a_tree_row_that_nobody_committed(r): s = r.add("leak.txt", box(r)); tree_row(r, *name_row(r), commit=False); return s
+def accepted_name_in_a_tree_row_that_its_own_branch_has(r): r.branch("f"); tree_row(r, *name_row(r)); r.publish("f"); return r.add("leak.txt", box(r)), ("origin", "f")
+def accepted_file_name_in_a_tree_row_that_the_push_brings(r): f = f"notes-{r.w.name}.txt"; s = r.add(f); tree_row(r, r.w.infra.path_digest(f), r.w.infra.PATH_KIND); return s
+def accepted_name_in_a_tree_row_while_origin_is_out_of_reach(r): tree_row(r, *name_row(r)); r.publish("main"); s = r.add("leak.txt", box(r)); out_of_reach(r); return s, ("second", "HEAD:main")
+def accepted_name_in_a_tree_row_of_a_branch_named_master(r):
+    """Origin's default branch is main, and a branch with the other usual name has the row: the hook names the default branch."""
+    r.g("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main")
+    r.branch("rows"); tree_row(r, *name_row(r)); r.publish("HEAD:master"); r.main(); r.branch("g"); return r.add("leak.txt", box(r)), ("origin", "g")
+
+
+def alone_accepted_name_by_the_tree_row_of_the_named_default_branch(r):
+    """What CI asks: the row is on `main` alone, and the caller names the default branch."""
+    r.branch("rows"); tree_row(r, *name_row(r)); r.publish("HEAD:main"); r.g("push", "-q", "--no-verify", "origin", r.A + ":refs/heads/master"); r.add("leak.txt", box(r))
+    got = [(n, want, scan_alone(r, "HEAD~1..HEAD", "--default", n)[0]) for n, want in (("main", 0), ("master", 1), ("gone", 1), ("", 1))]
+    return Alone(f"the default branch is {n!r}: exit {rc}, not {want}" for n, want, rc in got if rc != want)
+
+
 def accepted_name_in_another_file(r): return put_back(r, "leak.txt", box(r), "leak.txt", r.w.infra.line_sha(box(r)), to="other.txt")
 
 
