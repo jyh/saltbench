@@ -765,6 +765,25 @@ def mainline(rev_range: str, name=None) -> tuple:
     return (trees + refs, set(git_out("rev-list", rev_range)) - set(new)) if new else (trees, set())
 
 
+def not_landed(name=None, cwd=None):
+    """HEAD's commits that origin's default branch does not have: a row of an accepted list believes nothing in them. A push is read once, so
+    with the leak and its row on one branch the first push was red and the next one green (row 481). `name` is that branch's; an origin without a
+    branch of that name has none of them. None: no name is given and origin has no main or master here, so nobody was asked."""
+    def git_out(*a):
+        return subprocess.run(["git", *a], cwd=cwd, capture_output=True, text=True, encoding="utf-8", errors="replace", check=True).stdout.split()
+    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
+    have = [f for f in git_out("for-each-ref", "--format=%(refname)", *default) if f in default]
+    return set(git_out("rev-list", "HEAD", "--not", *have, "--")) if have or name is not None else None
+
+
+def landed_words(early: int, fresh) -> str:
+    """What a scan of the whole history prints about that question: how many findings it did not accept, or that nobody was asked."""
+    if fresh is None:
+        return "NOT ASKED: origin has no main or master in this clone, so whether an accepted commit is public is not known."
+    return (f"{early} finding(s) stand in the accepted list, and origin's default branch does not have the commit: "
+            "a row accepts what is public already, never what a branch brings.") if early else ""
+
+
 def only_new(hits: list, trees: list) -> list:
     """The hits whose line stands in no tracked file of these commits. A line that is moved, or indented anew, was public before."""
     want = sorted({line for _, _, line in hits})
@@ -2045,6 +2064,66 @@ def _self_test_inner() -> int:
         os.chdir(here17)
         shutil.rmtree(tmp17, ignore_errors=True)
 
+    # 18. A ROW BELIEVES NOTHING IN A COMMIT THAT origin's DEFAULT BRANCH DOES NOT HAVE (row 481). The leak and its row are on the branch and a
+    #     clean commit stands on top, which is all that a second push brings. Both scans of the whole history, every answer to that question.
+    tmp18, here18, saved18 = tempfile.mkdtemp(prefix="ppgate-landed-"), os.getcwd(), (MSG_BASELINE, HIST_BASELINE, sys.argv)
+    try:
+        os.chdir(tmp18)
+        g18 = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+        subprocess.run(["git", "init", "-q"], check=True)
+        leak18, at18 = "see projects/claude/" + "saltbench-sys" + "tems" + "/tasks/c.md", []
+        for name18, text18, msg18 in (("a", "clean", "c0"), ("b", leak18, "c1 " + leak18), ("c", "clean too", "c2")):
+            with open(name18, "w", encoding="utf-8", newline="") as fh:
+                fh.write(text18 + "\n")
+            subprocess.run(["git", "add", name18], check=True)
+            subprocess.run(g18 + ["commit", "-q", "-m", msg18], check=True)
+            at18.append(subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip())
+        globals()["MSG_BASELINE"], globals()["HIST_BASELINE"] = os.path.join(tmp18, "messages.tsv"), os.path.join(tmp18, "history.tsv")
+
+        def say18(*argv):
+            buf, sys.argv = io.StringIO(), ["check_private_paths.py", *argv]
+            try:
+                with contextlib.redirect_stdout(buf), contextlib.redirect_stderr(io.StringIO()):
+                    rc = main()
+            except SystemExit as e:          # argparse refuses by leaving
+                rc = e.code
+            return rc, buf.getvalue()
+        for kind18 in ("--history", "--messages"):
+            if say18(kind18)[0] != 1:
+                failures.append(f"CONTROL {kind18}: with no list the planted finding must be red")
+            say18(kind18, "--write-baseline")
+        for refs18, given18, want18, word18 in (
+                ({}, None, 0, "NOT ASKED"), ({}, "main", 1, "does not have the commit"),
+                ({"main": 0}, None, 1, "does not have the commit"), ({"main": 0}, "main", 1, "does not have the commit"),
+                ({"main": 0, "side/x": 2}, "side", 1, "does not have the commit"),
+                ({"main": 1}, "main", 0, None), ({"main": 1}, None, 0, None), ({"master": 2}, None, 0, None),
+                ({"main": 0, "master": 2}, "main", 1, "does not have the commit"), ({"main": 0, "trunk": 2}, "trunk", 0, None)):
+            for ref18 in ("main", "master", "side/x", "trunk"):
+                subprocess.run(["git", "update-ref", *(["refs/remotes/origin/" + ref18, at18[refs18[ref18]]] if ref18 in refs18
+                                                       else ["-d", "refs/remotes/origin/" + ref18])], check=True)
+            for kind18 in ("--history", "--messages"):
+                rc18, out18 = say18(kind18, *(["--default", given18] if given18 else []))
+                said18 = [w for w in ("NOT ASKED", "does not have the commit") if w in out18]
+                if rc18 != want18 or said18 != ([word18] if word18 else []):
+                    failures.append(f"{kind18}, origin has {refs18}, told {given18}: an accepted finding in the second commit of three must give "
+                                    f"rc {want18} and say {word18!r} (got rc {rc18}, {said18})")
+        def deaf18(*_a):
+            raise subprocess.CalledProcessError(128, ["git", "for-each-ref"])
+        real18, globals()["not_landed"] = not_landed, deaf18
+        try:
+            for kind18 in ("--history", "--messages"):
+                rc18, out18 = say18(kind18, "--default", "trunk")
+                if rc18 != 1 or "could not read what origin's default branch has" not in out18:
+                    failures.append(f"{kind18}: where git can not say what the default branch has, the scan must say so and end with 1 (got rc {rc18})")
+        finally:
+            globals()["not_landed"] = real18
+        if say18("--tree", "--default", "main")[0] != 2:
+            failures.append("--default beside --tree must be refused (2): that scan does not ask the question")
+    finally:
+        os.chdir(here18)
+        globals()["MSG_BASELINE"], globals()["HIST_BASELINE"], sys.argv = saved18
+        shutil.rmtree(tmp18, ignore_errors=True)
+
     for f in failures:
         print(f"SELF-TEST FAIL: {f}")
     if failures:
@@ -2485,7 +2564,7 @@ def _is_hit(row) -> bool:
     return bool(scan([row]))
 
 
-def history_mode(write: bool) -> int:
+def history_mode(write: bool, name=None) -> int:
     if is_shallow():
         print("FAIL: this is a SHALLOW clone. A full-history ratchet on a "
               "truncated history scans the truncation, not the history.\n"
@@ -2528,6 +2607,16 @@ def history_mode(write: bool) -> int:
               f"{added} appended; every # line kept)")
         return 0
     base = load_hist_baseline()
+    try:
+        fresh = not_landed(name)
+    except subprocess.CalledProcessError as e:
+        print(f"FAIL: could not read what origin's default branch has: {e}")
+        return 1
+    young = {sha[:12] for sha in fresh or ()}       # a row and a finding hold 12 digits; the commits were asked with all of theirs
+    early = {k for k in per if k in base and k[0] in young}
+    if landed_words(len(early), fresh):
+        print(landed_words(len(early), fresh))
+    base = base - early
     new = [k for k in sorted(per) if k not in base]
     # ⛔⛔ TWO NUMBERS, BECAUSE ONE OF THEM USED TO CARRY THE OTHER'S LABEL.
     #   This line said "N commits scanned" and reported `len(set(sha for sha in rows))` —
@@ -2547,7 +2636,7 @@ def history_mode(write: bool) -> int:
                                  text=True, encoding="utf-8", errors="replace", check=True).stdout.split())
     ncommits = len(set(r[0] for r in rows))
     if new:
-        print(f"FAIL: {len(new)} NEW private-record path(s) in history, not in "
+        print(f"FAIL: {len(new)} NEW private-record path(s) in history, not accepted by "
               f"{os.path.basename(HIST_BASELINE)} ({nwalked} commits walked):")
         for sha, what in new[:20]:
             print(f"  {sha}  {what}")
@@ -2589,7 +2678,7 @@ def _msg_unarmed_fatal(baseline, finding_count: int) -> bool:
     return baseline is None and finding_count > 0
 
 
-def messages_mode(write: bool) -> int:
+def messages_mode(write: bool, name=None) -> int:
     if is_shallow():
         print("FAIL: this is a SHALLOW clone. A full-history ratchet on a "
               "truncated history scans the truncation, not the history.\n"
@@ -2636,7 +2725,15 @@ def messages_mode(write: bool) -> int:
         print("\n".join(finding_lines(
             [(sha, per_sha[sha][0], per_sha[sha][1]) for sha in sorted(per_sha)])))
         return 1
-    new, absent = msg_ratchet_verdict(list(per_sha), base or set())
+    try:
+        fresh = not_landed(name)
+    except subprocess.CalledProcessError as e:
+        print(f"FAIL: could not read what origin's default branch has: {e}")
+        return 1
+    early = {sha for sha in per_sha if sha in (base or ()) and sha in (fresh or ())}
+    if landed_words(len(early), fresh):
+        print(landed_words(len(early), fresh))
+    new, absent = msg_ratchet_verdict(list(per_sha), (base or set()) - early)
     if new:
         print(f"FAIL [gate {self_id()}] MESSAGE RATCHET: {len(new)} commit message(s) "
               f"citing the private record that the baseline does not accept.\n")
@@ -2665,7 +2762,8 @@ def main() -> int:
     ap.add_argument("--range", default=None,
                     help="git revision range to scan (messages + added lines)")
     ap.add_argument("--default", default=None, metavar="NAME",
-                    help="with --range: origin's default branch, where the caller knows it (else main or master, whichever origin has)")
+                    help="with --range, --messages and --history: origin's default branch, where the caller knows it (else main or master, "
+                         "whichever origin has)")
     ap.add_argument("--self-test", action="store_true")
     ap.add_argument("--tree", action="store_true",
                     help="ratchet: whole-tree residue vs the committed baseline")
@@ -2683,14 +2781,17 @@ def main() -> int:
               "separate baselines; run them as separate steps so a red names its arm.")
         return 1
 
+    if args.default is not None and args.tree:
+        ap.error("--default applies only to --range, --messages and --history")       # a flag that is taken and ignored runs another check
+
     if args.history:
-        return history_mode(args.write_baseline)
+        return history_mode(args.write_baseline, args.default)
 
     if args.tree:
         return tree_mode(args.write_baseline)
 
     if args.messages:
-        return messages_mode(args.write_baseline)
+        return messages_mode(args.write_baseline, args.default)
 
     if args.self_test:
         return self_test()

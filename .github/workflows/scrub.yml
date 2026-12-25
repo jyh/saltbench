@@ -334,13 +334,14 @@ jobs:
           # history rewrite, then close the laundering. This arm scans EVERY message
           # reachable from HEAD against scripts/private_paths_message_baseline.tsv
           # (sha + shape only -- never the line, which would trip the tree ratchet).
-          # Anything NEW reds, on every push, on every branch.
-          python scripts/check_private_paths.py --messages
+          # Anything NEW reds, on every push, on every branch. A row accepts a commit that the
+          # default branch has, never one that this branch brings with its row (row 481).
+          python scripts/check_private_paths.py --messages --default "${{ github.event.repository.default_branch }}"
 
       - name: every commit subject against the accepted-debt baseline (desk QA)
         # Red in both directions: a subject carrying a refused word that the
         # owner has not accepted, and a baseline row history no longer carries.
-        run: python scripts/check_pr_descriptions.py --history
+        run: python scripts/check_pr_descriptions.py --history --default "${{ github.event.repository.default_branch }}"
       - name: history (added lines of every commit) vs the committed baseline
         run: |
           # ⛔⛔ ADDED 2026-09-11 ON THE HELM'S RULING. Until tonight this repo ran
@@ -359,7 +360,7 @@ jobs:
           # a RATCHET AND NOT A REPAIR: a pushed commit's content cannot be changed
           # without a force-push, ruled out 08/30 and a Captain-level call on a public
           # repo that an arXiv paper now cites. This stops the NEXT one.
-          python scripts/check_private_paths.py --history
+          python scripts/check_private_paths.py --history --default "${{ github.event.repository.default_branch }}"
 
   infra-names:
     name: no infrastructure name (host, account) in the public tree
@@ -394,7 +395,7 @@ jobs:
           # Measured the first time this ran on 360 commits: the tree carries 0, and
           # history carries 107 occurrences across 36 commits, NONE still in the tree.
           # Frozen and counted here; the repair is not this arm's to make.
-          python scripts/check_infra_names.py --history
+          python scripts/check_infra_names.py --history --default "${{ github.event.repository.default_branch }}"
 
   paper-sources:
     name: every source marker in the paper resolves

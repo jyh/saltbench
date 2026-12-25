@@ -285,8 +285,11 @@ def message_rows(text, where: str = "the message") -> list[tuple[str, str, str]]
     scissors line when git's own words follow it. The subject is the first
     paragraph joined by spaces (what `%s` prints). LIMIT: a `--cleanup` of the
     caller's, another comment character and a template in another language are not
-    known here: a line that git drops is then read, never the other way."""
-    given = (text or "").splitlines()
+    known here: a line that git drops is then read. The other way there is one: a
+    file that an editor wrote and a hook refused, given again with `-F`. git's
+    template stands in it, and git keeps now what is dropped here."""
+    # a line ends at a line feed alone, as for git (str.splitlines ends one at U+2028, a form feed, a lone CR too: `see<U+2028>#652 ...`)
+    given = [l.rstrip("\r") for l in (text or "").split("\n")]
     notes_go = _NOTES_GO in given
     lines = []
     for i, line in enumerate(given):
@@ -453,7 +456,7 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
     return 0
 
 
-def history_mode(cwd=None, baseline_path=None) -> int:
+def history_mode(cwd=None, baseline_path=None, name=None) -> int:
     """Every subject reachable from HEAD against the accepted-debt baseline,
     in both directions: new debt reds, and so does an entry no longer found
     (a vocabulary that lost a word, or a history that was rewritten)."""
@@ -466,19 +469,25 @@ def history_mode(cwd=None, baseline_path=None) -> int:
             return COULD_NOT_LOOK
         baseline = load_subject_baseline(path)
         new, stale, refound, n = history_verdict(baseline, cwd)
+        fresh = gate.not_landed(name, cwd)
     except FileNotFoundError:
         print(f"FAIL {tag}: no baseline at {os.path.basename(path)}. A missing "
               "baseline is no statement; one holding only comments says that "
               "nothing is accepted.")
         return COULD_NOT_LOOK
-    except (OSError, ValueError, RuntimeError) as e:
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as e:
         print(f"FAIL {tag}: --history could not run: {e}")
         return COULD_NOT_LOOK
+    # A row accepts what origin's default branch has, never what a branch brings (row 481; the question is the paths gate's).
+    early = [k for k in refound if k[0] in (fresh or ())]
+    new, refound = sorted(new + early), [k for k in refound if k not in early]
+    if gate.landed_words(len(early), fresh):
+        print(gate.landed_words(len(early), fresh))
     # No `n == 0` guard: a HEAD that resolves has at least one commit, and a
     # repository with none fails in `git log` above (the self-test drives it).
     if new:
         print(f"FAIL {tag}: {len(new)} commit subject(s) carry a refused word "
-              "and are NOT in the accepted-debt baseline:\n")
+              "and the accepted-debt baseline does not accept them:\n")
         for sha, digest in new:
             print(f"  {sha}\t{digest}")
         print("\nOnly the owner accepts debt. If accepted, the lines above are the")
@@ -504,7 +513,7 @@ def msg_file_mode(path: str) -> int:
     """One commit-message file, as the commit-msg hook hands it over."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        with open(path, encoding="utf-8-sig", errors="replace") as fh:   # a byte-order mark is no text (x86lean D763)
+        with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:   # a byte-order mark is no text (x86lean D763); a lone CR ends no line
             text = fh.read()
     except OSError as e:
         print(f"REFUSED {tag}: cannot read the message file: {e}")
@@ -842,8 +851,9 @@ def _git_commit_says(how, text, added):
         put("ed", '#!/bin/sh\ncat msg "$1" > both && cp both "$1"\n')
         _git(["add", "change"], d)
         _git(["-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.commentChar=#",
+              "-c", "commit.cleanup=default", "-c", "commit.status=true",      # the author's own settings change what git keeps
               "-c", "core.hooksPath=no-hooks", "-c", "core.editor=./ed", "commit", "-q"] + how, d, {"LC_ALL": "C", "GIT_EDITOR": "./ed"})
-        with open(os.path.join(d, "handed"), encoding="utf-8") as fh:
+        with open(os.path.join(d, "handed"), encoding="utf-8", newline="") as fh:
             return fh.read(), commits("HEAD~1..HEAD", d)
     finally:
         shutil.rmtree(d, ignore_errors=True)
@@ -1060,6 +1070,26 @@ def _subject_arms() -> list[str]:
             got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
             if got != [kept, kept]:
                 failures.append(f"git commit {' '.join(how) or '(an editor)'}: the message file reads {len(got[0])} finding(s) and the stored commit {len(got[1])}, not {len(kept)} each")
+        def deaf(*_a):
+            raise subprocess.CalledProcessError(128, ["git", "for-each-ref"])
+        real, gate.not_landed = gate.not_landed, deaf
+        try:
+            if _quiet(history_mode, d, b_debt, "main")[0] != COULD_NOT_LOOK:
+                failures.append("history, where git can not say what the default branch has, must end with 'could not look'")
+        except subprocess.CalledProcessError:
+            failures.append("history, where git can not say what the default branch has, must not end in a traceback")
+        finally:
+            gate.not_landed = real
+        # ... and what ends a line for git: the line feed alone. Behind any of these "#652" stands inside a line, and git keeps it
+        for mark in (0x2028, 0x85, 0x0C, 0x0B, 0x0D):
+            handed, stored = _git_commit_says([], "clean\n\nsee" + chr(mark) + "#652 for " + w0 + "\n", w0)
+            got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
+            door = _quiet(msg_file_mode, bl("msg-mark.txt", handed))[0]
+            if got != [[LANE], [LANE]] or door != 1:
+                failures.append(f"a line that holds U+{mark:04X} before a number sign: the message file reads {len(got[0])} finding(s), the stored commit {len(got[1])}, not 1 each, and --msg-file ends with {door}, not 1")
+        crlf = [[c for _, c in subject_scan(message_rows(t.replace("\n", "\r\n")))] for t in ("clean\n# On branch " + w0 + notes, "clean\n\n#652 for " + w0 + "\n")]
+        if crlf != [[], [LANE]]:
+            failures.append(f"a message file with CR LF at its line ends must read as the same file without: git's own comments go, a line of the author's stays (got {crlf})")
 
         r0 = shas[0] + ".." + shas[3]
         r_kin = shas[3] + ".." + shas[4]
@@ -1093,6 +1123,10 @@ def _subject_arms() -> list[str]:
             ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), COULD_NOT_LOOK),
             ("history, all debt baselined", history_mode, (d, b_debt), 0),
             ("history, no debt baselined", history_mode, (d, b_empty), 1),
+            ("history, all debt baselined, the default branch holds it", history_mode, (d, b_debt, "main"), 0),
+            ("history, all debt baselined, the default branch does not hold it", history_mode, (d, b_debt, "master"), 1),
+            ("history, all debt baselined, no such default branch", history_mode, (d, b_debt, "gone"), 1),
+            ("history, all debt baselined, a folder of the default branch's name", history_mode, (d, b_debt, "side"), 1),
             ("history, half the debt baselined", history_mode, (d, b_k4), 1),
             ("history, a stale entry", history_mode, (d, b_stale), 1),
             ("history, a malformed baseline line", history_mode, (d, b_bad), COULD_NOT_LOOK),
@@ -1178,6 +1212,8 @@ def _subject_arms() -> list[str]:
         clis = [
             ("--history --baseline <all debt>", ["--history", "--baseline", b_debt], 0),
             ("--history --baseline <none accepted>", ["--history", "--baseline", b_empty], 1),
+            ("--history --baseline <all debt> --default main", ["--history", "--baseline", b_debt, "--default", "main"], 0),
+            ("--history --baseline <all debt> --default master", ["--history", "--baseline", b_debt, "--default", "master"], 1),
             ("--range --baseline <all debt>", ["--range", r_subj, "--baseline", b_debt], 0),
             ("--range --baseline <none accepted>", ["--range", r_subj, "--baseline", b_empty], 1),
             ("--range --baseline <all debt> --default main", ["--range", r_subj, "--baseline", b_debt, "--default", "main"], 0),
@@ -1694,15 +1730,15 @@ def main() -> int:
     ap.add_argument("--public", metavar="FILE",
                     help="with --range: the tips that origin has now, `^<sha>` a line; a baselined subject is accepted in a commit "
                          "that one of them reaches (without it: that this clone's copy of origin's default branch reaches)")
-    ap.add_argument("--default", metavar="NAME", help="with --range: the name of origin's default branch (without it: main or master)")
+    ap.add_argument("--default", metavar="NAME", help="with --range and --history: the name of origin's default branch (without it: main or master)")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""),
                     help="owner/name for --open; defaults to GITHUB_REPOSITORY")
     args = ap.parse_args()
     if args.baseline is not None and not (args.range is not None or args.history):
         # A flag accepted and ignored runs a different check than the one asked.
         ap.error("--baseline applies only to --range and --history")
-    if (args.public is not None or args.default is not None) and args.range is None:
-        ap.error("--public and --default apply only to --range")
+    if args.range is None and (args.public is not None or (args.default is not None and not args.history)):
+        ap.error("--public applies only to --range, --default only to --range and --history")
     if args.self_test:
         return self_test()
     # `is not None`: an EMPTY value was asked for, and must reach the mode that
@@ -1710,7 +1746,7 @@ def main() -> int:
     if args.range is not None:
         return range_mode(args.range, None, args.baseline, args.public, args.default)
     if args.history:
-        return history_mode(None, args.baseline)
+        return history_mode(None, args.baseline, args.default)
     if args.msg_file is not None:
         return msg_file_mode(args.msg_file)
     if args.body_file is not None:
