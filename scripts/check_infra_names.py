@@ -100,9 +100,10 @@ import re
 import subprocess
 import sys
 
-# `git replace` shows another object than the one that is public. For every git call of this program, the ones of a program that it
-# starts too: one call that is written without it walks past a commit.
-os.environ["GIT_NO_REPLACE_OBJECTS"] = "1"
+# `git replace` and .git/info/grafts show another object, or other parents, than the public ones. For every git call of this program, the
+# ones of a program that it starts too: one call that is written without them walks past a commit. (A path that can not be there: git
+# prints a hint about grafts for every file that it can open.)
+os.environ.update(GIT_NO_REPLACE_OBJECTS="1", GIT_GRAFT_FILE=os.path.join(os.devnull, "none"))
 
 GIT_UNREADABLE = 3   # the exit code when git could not read what an arm was asked to scan (EXIT CODES above)
 

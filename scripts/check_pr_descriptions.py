@@ -101,7 +101,7 @@ import tempfile
 import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import check_private_paths as gate  # noqa: E402  (the pattern owner; it also sets GIT_NO_REPLACE_OBJECTS for every git call here)
+import check_private_paths as gate  # noqa: E402  (the pattern owner; it also sets GIT_NO_REPLACE_OBJECTS and GIT_GRAFT_FILE for every git call here)
 import check_commit_trailers as trailers  # noqa: E402  (the session-shape owner)
 try:  # the infra-name gate is a sibling in the repos that carry it; a repo without it is DECLARED in the OK line, never skipped silently
     import check_infra_names as infra  # noqa: E402  (the infra-name owner)
