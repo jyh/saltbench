@@ -127,6 +127,13 @@ def non_utf8_encodings(rev_range: str) -> list[tuple[str, str]]:
     return [(sha, enc) for sha, enc, _ in _commits_with_encoding(rev_range) if enc and enc.lower() not in ("utf-8", "utf8")]
 
 
+def twice_encoded(rev_range: str) -> list[str]:
+    """The commits with more than one encoding header. git goes by the first, which can be blank or UTF-8, and writes one itself."""
+    out = subprocess.run(["git", "rev-list", "--header", "--encoding=none", rev_range], cwd=ROOT, env=here(), capture_output=True, check=True).stdout
+    commits = [r.split(b"\n") for r in out.split(b"\0") if r.strip()]        # the message stands four blanks to the right there, the header does not
+    return [c[0].decode("ascii") for c in commits if sum(l.startswith(b"encoding ") for l in c) > 1]
+
+
 def tracked_files() -> list[tuple[str, str]]:
     """Every tracked file, as (path, contents). A byte that is not UTF-8 is read as U+FFFD and the file is scanned: one such byte
     beside a forbidden string used to pass the whole file by as "binary", without a word (math-gemini, 2026-12-24).
@@ -406,7 +413,7 @@ def _self_test_inner() -> int:
 
 
 def _encoding_arm() -> list[str]:
-    """Non-UTF-8 commit encoding header (IBM037) under logOutputEncoding=UTF-16, --range and HEAD."""
+    """Non-UTF-8 commit encoding header (IBM037) under logOutputEncoding=UTF-16, --range and HEAD. Two headers in one commit."""
     import contextlib, io, tempfile
     global ROOT
     fails, orig_root, orig_argv = [], ROOT, list(sys.argv)
@@ -428,6 +435,15 @@ def _encoding_arm() -> list[str]:
                     fails.append(f"--range {rev} must refuse IBM037 commit encoding (got {rc})")
                 if "IBM037" in buf.getvalue():
                     fails.append(f"--range {rev} must withhold the encoding header name (free text)")
+            # two headers: git goes by the first. A header alone, blank or UTF-8, is no finding.
+            made = lambda *names: subprocess.run(["git", "hash-object", "-t", "commit", "-w", "--stdin"], cwd=ROOT, env=here(), check=True, capture_output=True, text=True, encoding="utf-8",
+                                                 input=f"tree {g('rev-parse', 'HEAD^{tree}')}\nparent {b}\nauthor t <t@t> 1 +0000\ncommitter t <t@t> 1 +0000\n" + "".join(f"encoding {n}\n" for n in names) + "\nx\n\nencoding a\nencoding b\n").stdout.strip()
+            for names, want in ((("", "IBM037"), 1), (("UTF-8", "IBM037"), 1), (("UTF-8", "UTF-8"), 1), (("",), 0), (("UTF-8",), 0), ((), 0)):
+                sys.argv, buf = ["check_commit_trailers.py", "--range", f"{b}..{made(*names)}"], io.StringIO()
+                with contextlib.redirect_stdout(buf):
+                    rc = main()
+                if rc != want or want and "two encoding headers" not in buf.getvalue() or "IBM037" in buf.getvalue():
+                    fails.append(f"--range over a commit with the encoding headers {names} must exit {want}, and name no header (got {rc})")
             g("config", "--unset", "i18n.logOutputEncoding"); g("reset", "-q", "--soft", "HEAD~1")
         finally:
             ROOT, sys.argv = orig_root, orig_argv
@@ -557,6 +573,7 @@ def main() -> int:
         raw = _commits_with_encoding(args.range)
         rows = [(sha, body) for sha, _, body in raw]
         bad_enc = [(sha, enc) for sha, enc, _ in raw if enc and enc.lower() not in ("utf-8", "utf8")]
+        twice = twice_encoded(args.range)
     except subprocess.CalledProcessError as e:
         print(f"FAIL [gate {self_id()}]: could not read history for '{args.range}': {e}")
         return 1
@@ -571,6 +588,12 @@ def main() -> int:
         print(f"FAIL [gate {self_id()}]: {len(bad_enc)} commit(s) declare a non-UTF-8 encoding header (unset i18n.commitEncoding, then make the commit again):")
         for sha, _ in bad_enc:
             print(f"  {sha[:12]}  (its encoding header is not UTF-8)")
+        return 1
+
+    if twice:
+        print(f"FAIL [gate {self_id()}]: {len(twice)} commit(s) with two encoding headers (make the commit again):")
+        for sha in twice:
+            print(f"  {sha[:12]}  (git goes by the first header; what the second one says was not read)")
         return 1
 
     bad = scan(rows)

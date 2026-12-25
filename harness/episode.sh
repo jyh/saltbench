@@ -12,6 +12,8 @@
 #    the audit permits while claude runs (manifest is written AFTER exit); <EPROOT> holds ONLY this episode; every
 #    tool call is audited post hoc (meter.py) and an escape VOIDs. Any abnormal exit still lands (EXIT trap).
 set -u
+# a hook, or any caller, can export GIT_DIR and GIT_INDEX_FILE, and --git-dir does not outrank the second: the shadow repository's `add` would write the caller's index
+for v in $(env | LC_ALL=C sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
 IID="${1:?instance_id}"; DRY="${2:-}"
 # --dry or nothing: another word there, or an empty one ("$FLAG" with FLAG not set), was no dry run and no refusal, and the real client started
 [ $# = 1 ] || { [ $# = 2 ] && [ "$DRY" = "--dry" ]; } || { echo "REFUSE: after the instance comes --dry or nothing"; exit 4; }
