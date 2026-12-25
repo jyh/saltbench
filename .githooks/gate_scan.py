@@ -25,10 +25,11 @@ no parent has. Each row goes to all three gates: session trailers, private paths
 The message is read from the object as well: `git log` with a mark of our own between two messages ends one early where the
 mark stands in its text, and git itself prints a message only as far as its first NUL.
 
-ACCEPTED: a line or a file name with an infrastructure name that the baseline of the tree holds for that file, as the gate's --range does,
-and a line that one of the paths gate's pins keeps; these two name no commit. And what a list names for one very commit, if ORIGIN HAS THAT
-COMMIT: a finding of the gates' history baselines, and a finding in a MESSAGE, where the gate has a list of published messages. Every list
-is read from the working tree, so a push could bring, or merely hold, the row that accepts what it publishes itself. What origin has
+ACCEPTED: a line or a file name with an infrastructure name that the baseline of the TREE holds for that file, and a line that one of the
+paths gate's pins keeps; these two name no commit. The baseline of the tree is read AS THE DEFAULT BRANCH HAS IT, so a row is merged
+before the line that it accepts; the gate's own --range and --tree read the working tree's. And what a list names for one very commit, if
+ORIGIN HAS THAT COMMIT: a finding of the gates' history baselines, and a finding in a MESSAGE, where the gate has a list of published
+messages. These lists are read from the working tree, so a push could bring, or merely hold, the row that accepts what it publishes itself. What origin has
 is what the caller's --public says (the hook asks origin). With no such word it is what the default branch has, by this clone's copy of it:
 in CI the pushed branch is a ref of origin already, so "origin has it" is true of every commit that a branch brings. --default names that
 branch (the workflow knows it); with no name it is origin/main or origin/master, and a branch pushed under the other one is its own witness.
@@ -53,6 +54,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import types
 
 
@@ -220,11 +222,35 @@ def accepted_paths(paths, public):
     return lambda sha, path, line, what: (listed(sha, path, line, what) and public(sha)) or not paths.partition([(path, what, line)], pins)[0]
 
 
-def accepted_names(infra, public):
+def default_refs(name=None):
+    """The default branch as this clone last fetched it: `name`'s ref where the caller knows the name, else the two usual ones; those that exist."""
+    refs = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]     # git takes each as a folder too: a branch master/x is no default branch
+    return [f for f in git("for-each-ref", "--format=%(refname)", *refs).split() if f in refs]
+
+
+def tree_rows(infra, tips, name=None):
+    """The residue list of the TREE as the default branch has it, by the gate's own reader: a row that a branch brings, or that nobody has
+    committed, accepts nothing. No such branch here, no list in it, or a --public file that names no tip (origin could not be asked): no row."""
+    rows, path = set(), "scripts/" + os.path.basename(infra.TREE_BASELINE)
+    if tips is not None:
+        with open(tips, encoding="utf-8") as fh:
+            if not fh.read().strip():
+                return rows
+    for ref in default_refs(name):
+        if git("ls-tree", "--name-only", ref, "--", path).strip():
+            with tempfile.TemporaryDirectory() as d:
+                copy = os.path.join(d, "rows.tsv")
+                with open(copy, "w", encoding="utf-8", newline="") as fh:
+                    fh.write(git("show", f"{ref}:{path}"))
+                rows.update(infra.load_tree_baseline(copy) or ())      # a set in one repository, a Counter in another
+    return rows
+
+
+def accepted_names(infra, public, tree):
     """(commit, path, line; None for the file's name) -> does the infrastructure-name gate accept it? By either of its lists: the
-    residue of that very commit, which has to be public, or the residue of the TREE, which is a line of one file, byte for byte, or a file's name. A line
-    of that list taken out and put back is no new occurrence, and the gate's own --range says the same."""
-    hist, tree = infra.load_hist_baseline(), infra.load_tree_baseline() or set()
+    residue of that very commit, which has to be public, or the residue of the TREE (`tree`: tree_rows), which is a line of one file, byte for byte,
+    or a file's name. A line of that list taken out and put back is no new occurrence."""
+    hist = infra.load_hist_baseline()
 
     def ask(sha, path, line):
         if line is None:
@@ -237,8 +263,7 @@ def at_origin(tips, name=None):
     """commit -> did origin have it before this push? `tips` is a file of the caller's, `^<sha>` a line. None: does the default branch have
     it, by this clone's copy of that ref? No other branch is asked, for the pushed one may be among them; no such ref: no commit is public.
     `name` is the default branch's, where the caller knows it."""
-    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]     # git takes each as a folder too: a branch master/x is no default branch
-    have = [f for f in git("for-each-ref", "--format=%(refname)", *default).split() if f in default] if tips is None else []
+    have = default_refs(name) if tips is None else []
     if tips is not None:
         with open(tips, encoding="utf-8") as fh:
             have = [l.strip().removeprefix("^") for l in fh if l.strip()]
@@ -276,7 +301,7 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> i
         return 2
     objs = Objects()
     had = at_origin(tips, name)
-    accepted, accepted_name, in_message = accepted_paths(paths, had), accepted_names(infra, had), accepted_messages(paths, infra, had)
+    accepted, accepted_name, in_message = accepted_paths(paths, had), accepted_names(infra, had, tree_rows(infra, tips, name)), accepted_messages(paths, infra, had)
     msg_bad, line_bad = [], []
     # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
     # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.
