@@ -1779,8 +1779,9 @@ def range_messages(lo: str, hi: str, cwd=None) -> list:
     revs = [hi] if lo == EMPTY_TREE else [f"{lo}..{hi}"]
     # `-z`: records end in NUL, which no commit message can hold (kent's LOW 1, 2026-12-04: a reader that split on 0x1e
     #   never scanned the text after a 0x1e byte a message carried). The sha and the message split at the FIRST 0x1f, after
-    #   the 40 hex, so a 0x1f inside a message stays in the message.
-    out = _git(["log", "-z", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    #   the 40 hex, so a 0x1f inside a message stays in the message. No signature is shown (log.showSignature puts gpg's words
+    #   before the sha) and the text is UTF-8 whatever i18n.logOutputEncoding says: in UTF-16 no name was found.
+    out = _git(["log", "-z", "--reverse", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
     rows = []
     for rec in out.decode("utf-8", "replace").split("\x00"):
         rec = rec.lstrip("\n")

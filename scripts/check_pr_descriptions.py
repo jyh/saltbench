@@ -319,8 +319,9 @@ def _git(args: list[str], cwd=None, env=None) -> str:
 def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
-    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*)
-    toks = _git(["log", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
+    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*).
+    # The two options before the format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
+    toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
     return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
 
 

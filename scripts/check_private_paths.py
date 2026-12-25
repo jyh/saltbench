@@ -684,11 +684,12 @@ def finding_lines(rows) -> list[str]:
 def commit_messages(rev_range: str) -> list[tuple[str, str]]:
     """(sha, message) for every commit in `rev_range`, newest first."""
     out = subprocess.run(
-        ["git", "log", "--format=%H%x00%B%x00", rev_range],
+        ["git", "log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%B%x00", rev_range],
         capture_output=True, text=True, encoding="utf-8", errors="replace", check=True,
     ).stdout
     # NUL between the fields, the one byte that git prints in no message: a mark of our own stands in a message as soon as
-    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*).
+    # somebody writes it there, and what followed it was not read (scripts/push_shapes_test.py, alone_*). The two options before the
+    # format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
     toks = out.split("\0")
     return [(sha.strip(), body.strip("\n")) for sha, body in zip(toks[0::2], toks[1::2])]
 
