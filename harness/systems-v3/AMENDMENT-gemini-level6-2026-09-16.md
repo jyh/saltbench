@@ -1019,3 +1019,13 @@ The client's main stream records `search_web` as a step that goes ACTIVE then DO
 A5.2's owed per-cell receipt (*"before any result of record is described as untouched on the web route"*) is now that file: `evidence/o37-agy-web-served-2026-11-20/`. Over 705 agy cells of record (levels 5-8 in the matrix, blocks NA, ZF, WA, TA), 10 are WEB-SERVED and 695 were served nothing; 0 are unmeasured. **A5.2's registered wording stands and now carries a measured counterexample:** the agy fence does not deny `search_web`. `read_url_content` was denied by the client's permission layer (4 of 4).
 
 No cell is voided (level 6 A5.2 registered that the agy fence makes no web-isolation claim and voids only FENCE-TAMPER). A WEB-SERVED cell keeps its verdict and **leaves every comparison**: an input from outside the arm, of unknown sign. The table re-cuts, where a comparison loses a cell, are a separate change; no figure above is re-read here.
+
+## NOTE (2026-12-23, bench) on A7.3: the walls quoted for Pro greenfield are another experiment's — appended; nothing registered moves
+A7.3 quotes 3,635–13,700 s against 738–798 s from `RESULT-p1-greenfield-2026-09-13.md`. Those are LZW cells of 2026-09-11, which that wave did not have; the result has an erratum of today.
+The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one, so what A7.3 concludes from them holds.
+
+## NOTE (2026-12-23, gemini) on row 1 of §H6, the served model — appended; nothing registered moves
+Row 1 was read of the main conversation of each cell, and from the model that the launch asked for, because no result of the client names one. There it holds for all of them. The client's own record agrees on the model, and on the high setting as what was sent. Row 1 had not been asked of the sub-agents. In 4 of the 36 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in three of those on the other model of the pair (`l6vgfs03`, `l6vgps03`, `l6vspt03`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## NOTE (2026-12-23, paper) on the nine LZW cells "with no briefing" — appended; nothing registered moves
+Two places above take the words NO SHELL, NO BUILD and NO BRIEFING from the errata of `RESULT-agy-lzw-scored-2026-09-10.md`: the row of priors that keeps its 8/9 out, and the line "the 8/9 exclusion". The third is wrong, and that file has an ERRATUM 3 of today: the nine cells were given their briefing as the first turn. The exclusion stands on the other two.

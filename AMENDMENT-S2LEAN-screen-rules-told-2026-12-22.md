@@ -36,3 +36,8 @@ The Verus screen has had such a rule since amendment 16. There a table is kept b
 - The test holds the words to the screen. It does not hold the sentences: a rule could name every word and still say too little, and only the bodies beside it would show that.
 - That an agent was told a rule does not mean that it follows it. A refusal stays class `SCREEN`, apart from a failed proof.
 - The long list of words may make some agents careful about things that they would never have written. No measurement of that exists. All arms read the same text.
+
+---
+## ADDENDUM 1 (2026-12-22): the text after ADDENDUM 2 of the screen's amendment
+The screen refuses more (`AMENDMENT-S2LEAN-screen-code-forms-2026-12-22.md`, ADDENDUM 2), so the text in `base.md` was made again by `screen.py --rules`: 7,681 bytes where it had 3,878, most of it the names of the options. Fourteen rules, 27 patterns, 389 words, and 90 bodies beside the rules;
+`selftest_prompt_coverage.py` passes. All arms read the same text. The limit above weighs more now: whether so long a list makes some agents careful about things that they would never have written has not been measured.

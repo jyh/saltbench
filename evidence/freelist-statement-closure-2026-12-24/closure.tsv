@@ -1,0 +1,14 @@
+problem	section_bytes	items	verdict	constants	types	functions
+AES	8881	35	closed	-	-	-
+BinomialHeap	6543	26	NOT-CLOSED	-	Forest Tree	-
+Crc32	1166	10	closed	-	-	-
+FreeList	13633	47	NOT-CLOSED	HDR MAX_ALIGN MAX_ALIGN_W MIN_PAY	ETS Obs Part TS	free_blocks live
+LRU	3082	11	closed	-	-	-
+LZW	4405	24	closed	-	-	-
+LinearScan	15813	57	NOT-CLOSED	-	Iv Succ	-
+Liveness	8430	38	NOT-CLOSED	-	Succ Ud	-
+Luby	5436	24	closed	-	-	-
+MaxFlow	4140	22	closed	-	-	-
+NTT	3286	22	closed	-	-	-
+Paxos	9699	48	NOT-CLOSED	-	9	-
+WHT	3466	23	closed	-	-	-

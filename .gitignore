@@ -10,4 +10,5 @@ harness/data/
 *.jsonl
 .env
 __pycache__/
+*.py[cod]
 harness/FREEZE-COMMIT

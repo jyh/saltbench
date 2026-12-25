@@ -1,0 +1,85 @@
+ok   a contract                                           f:contract EVERY
+ok   nothing said                                         f:silent NONE
+ok   only a precondition                                  f:silent NONE
+ok   returns                                              f:contract EVERY
+ok   outside                                              f:outside NONE
+ok   not there                                            f:absent LOOK
+ok   one of two                                           f:contract g:silent SOME
+ok   both                                                 f:contract g:contract EVERY
+ok   ensures in a comment                                 f:silent NONE
+ok   ensures of a loop in the body                        f:silent NONE
+ok   a contract taken on trust                            f:external LOOK
+ok   a match before the clause                            f:contract EVERY
+ok   a helper of that name has the contract               f:twice LOOK
+ok   two of one kind                                      f:outside NONE
+ok   a trait has it, and the body beside it               f:twice LOOK
+ok   a specification function of that name                f:absent LOOK
+ok   a string that imitates the log                       f:silent NONE
+ok   the same, and the function outside                   f:outside NONE
+ok   a module that Verus is told to pass over             f:differ LOOK
+ok   two with a contract, and one of them is passed over  f:differ LOOK
+ok   a macro makes the one with the contract              f:differ LOOK
+ok   a specification given to another function behind it  f:silent NONE
+ok   a function that a macro makes                        f:differ LOOK
+ok   a use gives the name to another                      f:elsewhere LOOK
+ok   a constant has the name                              f:elsewhere LOOK
+ok   a macro outside makes the delivered one              f:elsewhere LOOK
+ok   the name written r#                                  f:elsewhere LOOK
+ok   and a string that imitates the log puts the checked one at the root f:elsewhere LOOK
+ok   the checked one is delivered from its module         f:elsewhere LOOK
+ok   a method has the name, a macro makes the function    f:elsewhere LOOK
+ok   a method has the name, r# the function               f:elsewhere LOOK
+ok   a method has the name, another file the function     f:elsewhere LOOK
+ok   a method has the name, include the function          f:elsewhere LOOK
+ok   another function in the build without Verus          f:elsewhere LOOK
+ok   a method has the name, a use the function            f:elsewhere LOOK
+ok   a method has the name, a constant the function       f:elsewhere LOOK
+ok   a function has the name, a constant the method       f:elsewhere LOOK
+ok   a function where the interface has a method          f:elsewhere LOOK
+ok   a macro makes the method                             f:elsewhere LOOK
+ok   r# in the name of the method                         f:elsewhere LOOK
+ok   the method stands in another file                    f:elsewhere LOOK
+ok   the method is included                               f:elsewhere LOOK
+ok   the body asks which build it is in                   f:elsewhere LOOK
+ok   a method, and the interface has one                  f:contract EVERY
+ok   cfg on a use of vstd alone                           f:contract EVERY
+ok   cfg on two uses: the body calls another helper       f:elsewhere LOOK
+ok   cfg, a space and !                                   f:elsewhere LOOK
+ok   cfg under another name                               f:elsewhere LOOK
+ok   a variable of the build                              f:elsewhere LOOK
+ok   a variable that has to be there                      f:elsewhere LOOK
+ok   an attribute that asks for the build                 f:elsewhere LOOK
+ok   the word cfg_select                                  f:elsewhere LOOK
+ok   a file is taken in                                   f:elsewhere LOOK
+ok   a macro that is handed the word fn makes the method  f:elsewhere LOOK
+ok   a macro makes the constant                           f:elsewhere LOOK
+ok   the method is that of a type of the library          len:elsewhere LOOK
+ok   the type is another name for one of the library      new:elsewhere LOOK
+ok   the type is another name for one of the file         f:elsewhere LOOK
+ok   two types of that name                               f:elsewhere LOOK
+ok   two types of that name, a macro makes one            f:elsewhere LOOK
+ok   two types of the interface have it                   f:elsewhere LOOK
+ok   another type has it too                              f:contract EVERY
+ok   the type is an enum                                  f:contract EVERY
+ok   a macro makes the method of a trait                  f:elsewhere LOOK
+ok   r# in the name of the method of a trait              f:elsewhere LOOK
+ok   the trait stands in another file                     f:elsewhere LOOK
+ok   a file that does not build                           - NO-ANSWER
+ok   no function in the interface                         - NO-ANSWER
+ok   a name in a comment of the interface                 f:contract EVERY
+ok   the change request is asked                          P1 f:contract g:absent LOOK
+ok   the tenth comes after the ninth                      P10 f:contract g:absent LOOK
+ok   no change request: the first commit                  root f:contract EVERY
+ok   the tags of the subject are not asked                root f:contract g:absent LOOK
+ok   the interface in the folder was changed              root f:contract g:absent LOOK
+ok   the interface was replaced behind the tag            root f:contract g:absent LOOK
+ok   no interface at all                                  root - NO-ANSWER
+ok   solution.rs is a link                                root - NO-ANSWER
+ok   the tally counts the cells that read PROVED          | all | 4 | 1 | 1 | 1 | 1 | 0 |
+ok   the tally by model                                   | m0 | 3 | 1 | 1 | 0 | 1 | 0 |
+ok   another file is refused                              
+ok   a cell too few is refused                            
+ok   a cell twice is refused                              
+ok   two interfaces under one tag                         
+ok   the file after a change request is no finding        
+selftest_contract_reading: 84 arms, 0 failed

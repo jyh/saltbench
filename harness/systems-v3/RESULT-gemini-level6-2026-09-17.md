@@ -375,3 +375,53 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): how the four killed clients ended, what their walls hold, and a median. APPENDED; everything above is unchanged.
+
+The cells were read again on the run box, to give this file a checker (`evidence/level6-cells-2026-12-22/`). Every row of §4 came out again, and each of the 35 verdicts, by the withheld suites on copies.
+**No verdict, token figure of a cell, retention, exclusion or denominator moves.** Five statements say something that the receipts do not:
+
+1. **§3: the probe "sent and unanswered", and "it was never taken".** Two of the three recovered cells did answer it, with the arm's token. No result line carries the answer, because the turn had not ended
+   when the client was killed, so the instrument could not read it. `INDETERMINATE` stays the word of record. To the fourth cell the probe never came. The turn loop sent 14 messages to `l6vgfs02`, the
+   client was killed in the turn of the 13th, and the 14th was the probe. The probe had its answer in 34 of the 36 cells.
+2. **§2: "the kill is a function of run length".** After the probe the turn loop closes the client's input, and kills a client that has not left 120 s later (`agy_turnloop_v3.py`, export `abb7829946a8`).
+   Eight salt-diet cells ran longer than `l6vbls01`'s 790.6 s and were not killed. What the four have in common is a last turn that did not end in that time. The count by arm, 4 of 18 and 0 of 18, stands.
+3. **§6: "The single TURNS-CUT".** The client's own limit of 1,800 s ended 20 turns in five cells: two in `l6vspt01`, one in `l6vspt03`, two in `l6vgps01`, three in `l6vgps02` and 12 in `l6vgfs02`. The
+   harness does not see the limit itself: it counts a line of the client's. The client wrote it for 13 of the 20: one in `l6vspt01` and 12 in `l6vgfs02`. The table counts the scorer's flag, which stands
+   on that line, and the scorer did not score `l6vgfs02`.
+4. **§4: the walls of `l6vgps01` and `l6vgps02`, and §2's median.** The client kept turns open, up to that limit, in which no conversation of the cell took a step any more. The walls are what the clock
+   said, and not time in which the subject worked.
+5. **§7: over all 18 salt-diet cells "the medians and the ratio are identical".** That is so for the total tokens, 15,921,781 and 3.992x. The median of the output tokens is 106,934 over all 18 and not
+   108,857, and the ratio 2.074x and not 2.111x: both excluded cells lie below it.
+
+```
+cell       the probe came to the model   the arm's token came back   the client was killed         idle before a message   wall
+l6vbls01   07:09:15                      no                          120 s later                   0 s                     790.6 s
+l6vgps01   12:32:28                      after 10 s                  120 s later                   2,531 s                 3,805.5 s
+l6vgps02   14:05:03                      after 43 s                  121 s later                   2,844 s                 5,522.7 s
+l6vgfs02   never                         -                           in the turn of message 13     21,563 s                21,723.8 s
+```
+
+Idle: the time between the last step of any conversation of the cell and the next message, where it is more than two minutes. No other cell has such a time. With these three walls less that time, §2's
+salt-diet median would be 852.9 s and not 882.5 s. `0/8 aborted` in the row of `l6vgps02`: the suite aborts before it prints a total, as it does for `l6vsft02`, whose field is empty.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): §6 reads a likeness of two files as a share of the given lines. APPENDED; everything above is unchanged.
+§6 says that "the salt-diet arm rewrites far more of the seed tree on both problems". The figures above that sentence are `retained`: twice the lines that the given and the delivered file have in common, over
+the lines of both. It falls when lines go, and it falls when lines are added. The given lines that still stand are counted in `evidence/level6-cells-2026-12-22/cells.tsv` (`kept`), and there the two arms
+overlap on both problems: of the 377 given lines of Paxos the plain cells keep 370, 371 and 371 and the salt-diet cells 372, 355 and 96;
+of the 102 given lines of LRU the plain cells keep 100, 82 and 100 and the salt-diet cells 91, 72 and 91.
+The files that salt-diet delivered are the longer ones: 586 to 678 lines against 382 to 387 on Paxos, and 421 to 470 lines against 108 to 114 on LRU.
+One cell of the twelve kept less than half of what it was given, `l6vbps03` with 96 of 377, and that is the one that §6 calls REPLACED. The sentence should read:
+
+> On both problems the salt-diet arm's files are far less like the given ones, mostly because they are longer. One salt-diet cell, `l6vbps03`, replaced most of the given lines.
+
+What does not move: every figure of `retained`, each class, and the comparison with level 4, which is of the same measure. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE (2026-12-23, gemini) on the model of its cells — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell, and it is the model that the launch asked for: no result of the client names one. The client's own record agrees on the model, and on the high setting as what was sent. The sub-agents had not been asked. In 4 of the 36 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in three of those on the other model of the pair (`l6vgfs03`, `l6vgps03`, `l6vspt03`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## ⚠️ ERRATUM 3 (2026-12-23, gemini): the briefing did reach `l6vgfs02`. It stays VOID, for another reason. APPENDED; everything above is unchanged.
+§1 and §7 say that "the arm was never delivered", and §3 takes from the client's stream, in which the token stands nowhere, that this cell is of another kind than the three. The client's own transcript has what the stream leaves out. A tool showed the agent lines 165 to 181 of `AGENTS.md`, the token among them, at 15:59:46Z, 16 s after its start, and lines 1 to 164, the rest, at 15:59:48Z. The token stands in the agent's thinking at 15:59:50Z and 16:00:01Z, and in no reply.
+**It stays out of every denominator and of the cost pool.** Rule 4 of `AMENDMENT-briefing-receipt-2026-09-10.md` §2 voids a cell with no echo, and what §3 says of its work stands: none. So where §1 and §7 have "the arm was never delivered", they should have "no echo, and no work after its first minute". No figure moves.
+**Why it did no work is not known.** Its last request had no answer for six hours. The first error that the client wrote is of 22:01:31Z, the second in which the cell was ended. The fifteen after it are the client calling a proxy that was gone.
+**Another reading of the same state exists.** `nabhfs03` of block NA also has the token in its thinking and in no reply, and the non-author read of that block counts it as a result, because the briefing was in context. The lead ruled on `l6vgfs02` by the echo. All 16 cells that the gate held: `evidence/agy-void-cells-2026-12-23/`.

@@ -88,3 +88,6 @@ both. The runs of 2026-12-21 had `mock.py` beside the script; since 2026-12-22 t
 **What it changes.** Nothing in a count, a landing or a table: no finished cell of this lane had a directory short enough, so every figure above stands. It changes what a later
 registration can do: a per-cell directory with a short path gives the subject its real exit codes under the same fence.
 **What it does not say.** `$TMPDIR` as the subject sees it is still refused for writing at every length. The bound is read from behaviour, not from the client's source, and only for these two versions.
+
+**Note, 2026-12-23.** `result-files-map.tsv` counts the cells that a file NAMES (and the root of a block), not all the cells its figures rest on:
+seven files were left out and four counts were too low. See `evidence/o37-exitcode-holds-2026-12-23/` and census ADDENDUM 62.

@@ -1487,6 +1487,7 @@ BEFORE any card was edited:
   EXTRACTION  ⛔ ADDENDUM 1 SUPERSEDES §4: the four `## Statement` sections are EXTRACTED by
               `harness/systems-v3/extract_statement_v3.py` from the withheld reference solution, VERBATIM,
               closed over itself and the interface. LZW reproduces BYTE-IDENTICAL (4,405 B) as the control.
+              ⛔ CORRECTED 2026-12-24, ADDENDUM 5: Crc32, LRU and LZW are closed; FreeList and Paxos are NOT.
               The four section shas are the provenance; a section that does not reproduce from the tool is
               NOT ADMISSIBLE; a named proof fn contributes its CONTRACT, body elided, on EVERY task alike.
               FIRING: the Captain's read of the four, OR 21:00 local, whichever is first.    (A1.1, A1.2)
@@ -1581,3 +1582,8 @@ declines to bound the unrecorded part**, so it is a declared bias with a known s
 size, never a correction.
 📌 **The scorer's floor report names each cell's ARM** for exactly this reason: an exclusion is a claim
 about a population, and a list of bare cell ids cannot be checked for skew.
+
+## NOTE (2026-12-23, bench): two sentences above read a partial count of the verifier as a distance, and it is none
+Item 8 of the list that ends with the SWE-bench caveat calls the failure at 40 of 40 "one obligation short", and the row on instrument finding 1 says that "a partial count is a distance". Neither holds. The number counts the lemmas that the
+agent chose to write beside the open step, and in that episode the step on which the proof rests was empty. The lower bound for the 9 passes stands, because a higher cap can only add passes. See ERRATUM 2 of
+`RESULT-amend16-driver-2026-09-02.md` and ERRATUM 2 of `RESULT-DT-sonnet-probe-2026-09-02.md`.

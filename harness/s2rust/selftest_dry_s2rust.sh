@@ -27,8 +27,9 @@
 # usage: selftest_dry_s2rust.sh [--keep]        env: VERUS_ROOT LYNETTE_BIN VIEWS_SRC H
 set -u
 HERE="$(cd "$(dirname "$0")" && pwd)"; H="${H:-$(cd "$HERE/.." && pwd)}"
-VERUS_ROOT="${VERUS_ROOT:-$HOME/bench-src/verus-release-pin/verus-arm64-macos}"
-LYNETTE_BIN="${LYNETTE_BIN:-$HOME/bench-src/verus-proof-synthesis/utils/lynette/source/target/release/lynette}"
+# The launcher's own defaults. ~/bench-src, where they were taken from until 2026-12-22, is inside the agent's fence now (~/bench*), and the launcher refuses a toolchain there, in a dry run too.
+VERUS_ROOT="${VERUS_ROOT:-$HOME/verus-pin/verus-arm64-macos}"
+LYNETTE_BIN="${LYNETTE_BIN:-$HOME/verus-pin/lynette}"
 VIEWS_SRC="${VIEWS_SRC:-}"
 KEEP=0; [ "${1:-}" = "--keep" ] && KEEP=1
 

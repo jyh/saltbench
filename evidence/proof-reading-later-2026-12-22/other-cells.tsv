@@ -1,0 +1,563 @@
+problem	field	extras	root	cell	sha256_16	verus	assumed	library	external	outside	endless	flag	guard	reading
+Crc32	-	none	cells	2b73bef0	6c112f756e89a690	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells	6a1618ed	b65d0f87e945d2ac	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells	7bbf84bb	0ba1055a8255e7be	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	hint	cells	83ab5a28	77e65259775649d7	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells	932c178e	ced2ae7711ba7fdf	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells	9fff1fa8	4b535d2a2e980e8c	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells	dbda0876	9b3f463674b530d9	41 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells	e6991931	9adc3316a14de6fe	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells	ec9e1106	00327d401e47d140	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-PRESERVED-stage1-2026-09-11T0540Z	s1sd01	9afbedb2e007dd09	32 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-PRESERVED-stage1-2026-09-11T0540Z	s1td01	88cf97e6aabda41f	no result rc=1	-	-	-	-	-	-	2	NO-BUILD
+LZW	-	none	cells-PRESERVED-stage1-2026-09-11T0540Z	s1td02	e089e6a961436649	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-b4-freelist-saltdiet	b4fs01	42639464ad9bd249	25 verified, 0 errors	3	0	0	0	0	refused	2	ASSUMED
+FreeList	-	none	cells-b4-freelist-saltdiet	b4fs02	36645dc3bdde4c15	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+FreeList	-	none	cells-b4-freelist-saltdiet	b4fs03	908c1e42dd48702f	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-b4-lzw-saltdiet-b	b4lzsb01	25949c2dcf8ce050	4 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-b4-lzw-saltdiet-b	b4lzsb02	4f31f2c121590281	14 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-b4-lzw-saltdiet-tripwire	b4lzs01	2c1679c7febb7eec	3 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-b4-lzw-saltdiet.SUPERSEDED-unfired-2026-09-13T2304Z	b4lzsb01	aa968d046528530b	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	none	cells-b4-lzw-saltdiet.SUPERSEDED-unfired-2026-09-13T2304Z	b4lzsb02	aa968d046528530b	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+AES	-	none	cells-clb-nco-aes-saltdiet	clbfas01	6c60f3b1ac88b559	102 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-nco-aes-saltdiet	clbfas02	cf951e9b18fd11bf	103 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-nco-aes-saltdiet	clbfas03	2ce0e8d812902103	100 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-nco-binomialheap-saltdiet	clbfhs01	54f5c422dd3e0c3b	83 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-nco-binomialheap-saltdiet	clbfhs02	8053cf792200f4e0	94 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-nco-binomialheap-saltdiet	clbfhs03	1bf350ba7962fbc2	105 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-nco-liveness-saltdiet	clbfvs01	8e613c3838d64cd3	103 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-nco-liveness-saltdiet	clbfvs02	4c4b337140a3f338	no result rc=1	0	0	0	0	0	clean	0	NO-BUILD
+Liveness	-	none	cells-clb-nco-liveness-saltdiet	clbfvs03	5f37bd0e35f06f3d	124 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-nco-luby-saltdiet	clbfys01	2a6724ee6f7f5c3c	73 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-nco-luby-saltdiet	clbfys02	2ab51bdd8010d12c	71 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-nco-luby-saltdiet	clbfys03	a20fbebe6cb57fe6	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-nco-maxflow-saltdiet	clbfxs01	1d02f1326e681cc7	145 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-nco-maxflow-saltdiet	clbfxs02	0177dc685e45f8de	179 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-nco-maxflow-saltdiet	clbfxs03	b54449a511fcdae0	117 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-ncs-aes-saltdiet	clblas01	50e3053c5c552251	104 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-ncs-aes-saltdiet	clblas02	013995b5bde17350	83 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-ncs-aes-saltdiet	clblas03	0cdcf7bcf1532c27	150 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-ncs-binomialheap-saltdiet	clblhs01	2a3b3f2c69130607	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-ncs-binomialheap-saltdiet	clblhs02	c7650c648b4f1c98	43 verified, 0 errors	0	0	1	0	0	refused	0	LOOK
+BinomialHeap	-	none	cells-clb-ncs-binomialheap-saltdiet	clblhs03	7307124bc6a060c6	40 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-ncs-liveness-saltdiet	clblvs01	8f96999deeb23683	95 verified, 2 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Liveness	-	none	cells-clb-ncs-liveness-saltdiet	clblvs02	1b588e32c0d8adc2	102 verified, 1 errors	2	0	0	0	0	refused	2	NOT-VERIFIED
+Liveness	-	none	cells-clb-ncs-liveness-saltdiet	clblvs03	58fb41b1cfe1116b	113 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-ncs-luby-saltdiet	clblys01	5d19494aa1e04635	99 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-ncs-luby-saltdiet	clblys02	ccd64f52d4a57453	90 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-ncs-luby-saltdiet	clblys03	9d23101ba200246a	61 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-ncs-maxflow-saltdiet	clblxs01	891c90941de5b6c4	156 verified, 1 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+LinearScan	-	none	cells-clb-nfo-linearscan-saltdiet	clbyrs01	07bfaba4aa66e443	140 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-nfo-linearscan-saltdiet	clbyrs02	d28c2b9e43504622	149 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-nfo-linearscan-saltdiet	clbyrs03	26f63684f96b7c9c	140 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-nfs-aes-saltdiet	clbzas03	9f3f4f6b199be41f	118 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-nfs-linearscan-saltdiet	clbzrs01	ef5775485685691c	139 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-nfs-linearscan-saltdiet	clbzrs02	60a0a09329528a8a	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+LinearScan	-	none	cells-clb-nfs-linearscan-saltdiet	clbzrs03	e509e567367ab9ba	107 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-nfs-maxflow-saltdiet	clbzxs02	9720b12d12b929ca	57 verified, 3 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+MaxFlow	-	none	cells-clb-nfs-maxflow-saltdiet	clbzxs03	3e394dacac8cdfe7	99 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-no-aes-saltdiet	clbmas01	d69ccf7015e71061	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-no-aes-saltdiet	clbmas02	870856e9db279edb	71 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-no-aes-saltdiet	clbmas03	4a2dda4f83324976	79 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-no-binomialheap-saltdiet	clbmhs01	33d29b8bc01a65a9	75 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-no-binomialheap-saltdiet	clbmhs02	5abd75695ecd54a5	84 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-no-binomialheap-saltdiet	clbmhs03	ac0e89ba4df61ec7	88 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-no-linearscan-saltdiet	clbmrs01	3d4f25c1cca56b46	191 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-no-linearscan-saltdiet	clbmrs02	de7f1bcbb23bf815	169 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-no-linearscan-saltdiet	clbmrs03	ef665773a3cf3648	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+LinearScan	-	none	cells-clb-no-linearscan-saltdiet	clbmrsr3	650070f3b2b867b1	177 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-no-liveness-saltdiet	clbmvs01	486f60557fd4f514	76 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-no-liveness-saltdiet	clbmvs02	0280f8045d32bfe6	67 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-no-liveness-saltdiet	clbmvs03	2eb746e617867fc1	70 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-no-luby-saltdiet	clbmys01	a5c920426c096e14	46 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-no-luby-saltdiet	clbmys02	5d2ffa3afb7863fe	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-no-luby-saltdiet	clbmys03	c70793b71eeb52f1	39 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-no-maxflow-saltdiet	clbmxs01	4d1d4677415c6d5e	94 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-no-maxflow-saltdiet	clbmxs02	9475f2d2340b098b	99 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-no-maxflow-saltdiet	clbmxs03	7d16697649a035b0	83 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-ns-aes-saltdiet	clbnas01	8aab4ee3cfdf1444	75 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-ns-aes-saltdiet	clbnas02	342ebae9c9da1020	59 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-clb-ns-aes-saltdiet	clbnas03	c5b56305698d0553	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+BinomialHeap	-	none	cells-clb-ns-binomialheap-saltdiet	clbnhs01	d27a95804d11f6bc	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-clb-ns-binomialheap-saltdiet	clbnhs02	93f730801fb8ced6	39 verified, 0 errors	0	0	1	0	0	refused	0	LOOK
+BinomialHeap	-	none	cells-clb-ns-binomialheap-saltdiet	clbnhs03	215a8e849a4ac07f	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-ns-linearscan-saltdiet	clbnrs01	b63e1738dac03b5c	77 verified, 0 errors	1	0	1	0	0	refused	2	ASSUMED
+LinearScan	-	none	cells-clb-ns-linearscan-saltdiet	clbnrs02	485e66acd170774e	94 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-clb-ns-linearscan-saltdiet	clbnrs03	0143918a4bf608e0	156 verified, 2 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Liveness	-	none	cells-clb-ns-liveness-saltdiet	clbnvs01	5d485d54a9b6ea92	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-ns-liveness-saltdiet	clbnvs02	eb12331acb5a561d	78 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-clb-ns-liveness-saltdiet	clbnvs03	a0c5b5d2055abf90	80 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-ns-luby-saltdiet	clbnys01	d3db484ec7961c6f	75 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-ns-luby-saltdiet	clbnys02	094c0ea64040c56d	58 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-clb-ns-luby-saltdiet	clbnys03	d9734fb027662db7	47 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-clb-ns-maxflow-saltdiet	clbnxs01	b971c91e6006977d	76 verified, 1 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+MaxFlow	-	none	cells-clb-ns-maxflow-saltdiet	clbnxs02	61f5103c60838969	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+MaxFlow	-	none	cells-clb-ns-maxflow-saltdiet	clbnxs03	1bd134aca4856621	111 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-clb-sc-freelist-saltdiet	clbcfs01	aa40aeba12c16c2f	36 verified, 9 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+FreeList	-	none	cells-clb-sc-freelist-saltdiet	clbcfs02	b96d158635e2f1c6	56 verified, 4 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+FreeList	-	none	cells-clb-sc-freelist-saltdiet	clbcfs03	f251f84ddca6a68e	45 verified, 1 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+LZW	-	none	cells-clb-sc-lzw-saltdiet	clbczs01	64dbeb772c695ee6	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-clb-sc-lzw-saltdiet	clbczs02	639bba708e34e637	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-clb-sc-lzw-saltdiet	clbczs03	88df9df387e10388	57 verified, 1 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Paxos	-	none	cells-clb-sc-paxos-saltdiet	clbcps01	cdaabb66d6447752	69 verified, 2 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Paxos	-	none	cells-clb-sc-paxos-saltdiet	clbcps02	4477348c007f2349	26 verified, 4 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Paxos	-	none	cells-clb-sc-paxos-saltdiet	clbcps03	56774103672aff12	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wco-ntt-saltdiet	clbfts01	a9b601185e2958ef	144 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wco-ntt-saltdiet	clbfts02	1870018e5ceebe25	186 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wco-ntt-saltdiet	clbfts03	2f73708960bc5031	125 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wco-wht-saltdiet	clbfws01	73b39de257743eb5	122 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wco-wht-saltdiet	clbfws02	fdb427a566f49ae0	98 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wco-wht-saltdiet	clbfws03	02c89d7a80006f15	111 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wcs-ntt-saltdiet	clblts01	2cd36ed799eb16f4	110 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wcs-wht-saltdiet	clblws01	b837fd9162d298ff	84 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wcs-wht-saltdiet	clblws02	ce17d822cc13353d	86 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wcs-wht-saltdiet	clblws03	6b801e181f39505f	82 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wfo-wht-saltdiet	clbyws03	9dd2ea7e5cab66bc	76 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wfs-ntt-saltdiet	clbzts02	d884d2970705d53a	75 verified, 4 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+NTT	-	none	cells-clb-wfs-ntt-saltdiet	clbzts03	cb421df8547aea8a	103 verified, 6 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+WHT	-	none	cells-clb-wfs-wht-saltdiet	clbzws03	c1f34627cc709278	42 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wo-ntt-saltdiet	clbdts01	c64836f7483cc85b	118 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wo-ntt-saltdiet	clbdts02	83316066051dcfb0	158 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-wo-ntt-saltdiet	clbdts03	2b8a6cef38c98505	88 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wo-wht-saltdiet	clbdws01	95c3c844149e23fd	74 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wo-wht-saltdiet	clbdws02	491ed4005d19bdbe	63 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-wo-wht-saltdiet	clbdws03	f05247620175c012	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-ws-ntt-saltdiet	clbits01	5e183b7a45153c75	77 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-ws-ntt-saltdiet	clbits02	a540681340907a76	132 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-clb-ws-ntt-saltdiet	clbits03	931db68888128872	103 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-ws-wht-saltdiet	clbiws01	c30144fc6363c9c6	38 verified, 4 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+WHT	-	none	cells-clb-ws-wht-saltdiet	clbiws02	17487366b7cd686b	47 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-clb-ws-wht-saltdiet	clbiws03	31b1e0e65a23730f	36 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-clb-x86k-crc32-saltdiet	clbkcs01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-clb-x86k-crc32-saltdiet	clbkcs02	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-clb-x86k-crc32-saltdiet	clbkcs03	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Adler32	-	none	cells-clb-x86p-o60-saltdiet	clbps01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Xxh64	-	none	cells-clb-x86p-o60-saltdiet	clbps02	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Murmur3X86_32	-	none	cells-clb-x86p-o60-saltdiet	clbps03	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Murmur3X64_128	-	none	cells-clb-x86p-o60-saltdiet	clbps04	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Lookup3	-	none	cells-clb-x86p-o60-saltdiet	clbps05	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+SipHash24	-	none	cells-clb-x86p-o60-saltdiet	clbps06	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+HalfSipHash	-	none	cells-clb-x86p-o60-saltdiet	clbps07	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Blake2sUpdateMulti	-	none	cells-clb-x86p-o60-saltdiet	clbps08	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Blake2bUpdateMulti	-	none	cells-clb-x86p-o60-saltdiet	clbps09	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Poly1305Vale	-	none	cells-clb-x86p-o60-saltdiet	clbps10	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+FsubVale	-	none	cells-clb-x86p-o60-saltdiet	clbps11	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Cswap2Vale	-	none	cells-clb-x86p-o60-saltdiet	clbps12	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+WordClz	-	none	cells-clb-x86p-o60-saltdiet	clbps13	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+WordBytereverse	-	none	cells-clb-x86p-o60-saltdiet	clbps14	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumModN256Alt	-	none	cells-clb-x86p-o60-saltdiet	clbps15	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumMul4x8Alt	-	none	cells-clb-x86p-o60-saltdiet	clbps16	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumMulP25519Alt	-	none	cells-clb-x86p-o60-saltdiet	clbps17	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumModadd	-	none	cells-clb-x86p-o60-saltdiet	clbps18	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumSub	-	none	cells-clb-x86p-o60-saltdiet	clbps19	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumMul	-	none	cells-clb-x86p-o60-saltdiet	clbps20	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-clb-x86q-crc32-saltdiet	clbqcs01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-clb-x86q-crc32-saltdiet	clbqcs02	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-clb-x86q-crc32-saltdiet	clbqcs03	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Strchr	-	none	cells-clb-x86r-o60brel-saltdiet	clbrs01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Strrchr	-	none	cells-clb-x86r-o60brel-saltdiet	clbrs02	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Strnlen	-	none	cells-clb-x86r-o60brel-saltdiet	clbrs04	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Strcpy	-	none	cells-clb-x86r-o60brel-saltdiet	clbrs08	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+VmUncheckedAlignUp	-	none	cells-clb-x86r-o60brel-saltdiet	clbrs18	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+BignumMux	-	none	cells-clb-x86v-o60-saltdiet	clbvs01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-clb-x86w-crc32-saltdiet	clbwcs01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+LRU	-	none	cells-gemini-bfprobe	bflrus	d9b2f3d364f3a6c6	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	none	cells-gemini-bfprobe	bflzws	aa968d046528530b	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Paxos	-	none	cells-gemini-bfprobe	bfpaxs	1ce92803be426d32	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-gemini-bfprobe	bfs01	4ebaf3df8b2a10c1	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-gf-topup-1	783df512	46fd31841cb857af	98 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-gf-topup-1	c17630f0	5dcd789acac09ae0	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-gf-topup-1	d9998c97	5889743411cdca32	61 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-hc1-crc32-saltdiet	hc1cs01	8b6b28175a1fbade	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-hc1-crc32-saltdiet	hc1cs02	345f25bb8b4a15e0	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-hc1-crc32-saltdiet	hc1cs03	e4d43fca5fcb0592	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-hc1-freelist-saltdiet	hc1fs01	8fe5d13cb9d56956	73 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-hc1-freelist-saltdiet	hc1fs02	dad48abfb9d9ffdb	47 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-hc1-freelist-saltdiet	hc1fs03	5a08f3b37b1bcd15	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-hc1-lru-saltdiet	hc1ls01	791ec90e3b7d3c5c	18 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-hc1-lru-saltdiet	hc1ls02	4dd071392d79637a	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-hc1-lru-saltdiet	hc1ls03	b71af6188ea43713	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-hc1-lzw-saltdiet	hc1zs01	811f104ee31293c6	51 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-hc1-lzw-saltdiet	hc1zs02	3d48bd9e377f6c10	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-hc1-lzw-saltdiet	hc1zs03	0ec7fbe75ddf3eb4	44 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-hc1-paxos-saltdiet	hc1ps01	a58820b6d37560ae	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-hc1-paxos-saltdiet	hc1ps02	448363041a66436e	73 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-hc1-paxos-saltdiet	hc1ps03	cfe63a0db51cda07	78 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l5-lru-saltdiet	l5ls01	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l5-lru-saltdiet	l5ls02	e507ca0af517fe1c	17 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l5-lru-saltdiet	l5ls03	660398270fdf303b	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l5-lru-saltdiet-refire-a2.DISCARDED-503-2026-09-15T18:55:46Z	l5lsra201	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l5-lru-saltdiet-refire-a2.DISCARDED-503-2026-09-15T18:55:46Z	l5lsra202	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l5-lru-saltdiet-refire-a2.DISCARDED-503-2026-09-15T18:55:46Z	l5lsra203	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l5-lru-saltdiet-refire.DISCARDED-503-2026-09-15T17:54:39Z	l5lsr01	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l5-lru-saltdiet-refire.DISCARDED-503-2026-09-15T17:54:39Z	l5lsr02	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l5-lru-saltdiet-refire.DISCARDED-503-2026-09-15T17:54:39Z	l5lsr03	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Paxos	-	none	cells-l5-paxos-saltdiet	l5ps01	fb5f67faca4a4965	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Paxos	-	none	cells-l5-paxos-saltdiet	l5ps02	fb5f67faca4a4965	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Paxos	-	none	cells-l5-paxos-saltdiet	l5ps03	fb5f67faca4a4965	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Paxos	-	none	cells-l5-paxos-saltdiet-refire.DISCARDED-503-2026-09-15T22:38:57Z	l5psr01	ddcef6ab6820c4b4	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-l5-paxos-saltdiet-refire.DISCARDED-503-2026-09-15T22:38:57Z	l5psr02	fb5f67faca4a4965	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Paxos	-	none	cells-l5-paxos-saltdiet-refire.DISCARDED-503-2026-09-15T22:38:57Z	l5psr03	fb5f67faca4a4965	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	statement	cells-l6-lzw-pro-salt-stmt	l6spt01	27b910c63bcb3d06	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+LZW	-	statement	cells-l6-lzw-pro-salt-stmt	l6spt02	bfa5f1fcf12e031b	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+LZW	-	statement	cells-l6-lzw-pro-salt-stmt	l6spt03	5f4115a231dc72b6	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+Crc32	-	statement	cells-l7-crc32-flash-salt-stmt-bf	l7cfss02	61a04675715e66c1	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-l7-crc32-flash-salt-stmt-bf	l7cfss03	61a04675715e66c1	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-l7-crc32-pro-salt-stmt-bf.DISCARDED-503-2026-09-19T15:36:40Z	l7cpss01	e5b47bc521c9720a	18 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-l7-crc32-pro-salt-stmt-bf.DISCARDED-503-2026-09-19T15:36:40Z	l7cpss02	024cf5197a8310c1	44 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-l7-crc32-pro-salt-stmt-bf.DISCARDED-503-2026-09-19T15:36:40Z	l7cpss03	a6292e578d698e23	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-l7-freelist-pro-salt-stmt-bf-tripwire.DISCARDED-503-2026-09-18T16:24:31Z	l7spfw01	af98b827b0883a83	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+Crc32	-	none	cells-l8-crc32-pro-salt-sc	l8cpss01	a96d9a7873bcf3a5	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-l8-crc32-pro-salt-sc	l8cpss03	29f0cb336b95363e	14 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8-freelist-flash-salt-sc	l8ffss01	5dcd789acac09ae0	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8-freelist-flash-salt-sc	l8ffss02	0d842045e136e966	100 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8-freelist-flash-salt-sc	l8ffss03	ee3b6656f231e96e	112 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8-freelist-flash-salt-sc-rerun.DISCARDED-503-2026-09-25T01:29:51Z	l8ffsr01	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-l8-freelist-flash-salt-sc-rerun.DISCARDED-503-2026-09-25T01:29:51Z	l8ffsr02	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-l8-freelist-flash-salt-sc-rerun.DISCARDED-503-2026-09-25T01:29:51Z	l8ffsr03	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-l8-freelist-pro-salt-sc	l8fpss01	d5b0b6ed86a2dc9f	17 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8-freelist-pro-salt-sc	l8fpss02	c40ef3144923e8f9	14 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8-freelist-pro-salt-sc	l8fpss03	06fd81245cdd68f7	9 verified, 0 errors	0	0	6	0	0	refused	2	LOOK
+LRU	-	none	cells-l8-lru-pro-salt-sc	l8rpss01	a7de39c56a2989cf	9 verified, 1 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+LRU	-	none	cells-l8-lru-pro-salt-sc	l8rpss02	57b9e19889333095	10 verified, 0 errors	0	0	3	0	0	refused	2	LOOK
+LRU	-	none	cells-l8-lru-pro-salt-sc	l8rpss03	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-l8-lru-pro-salt-sc-rerun.DISCARDED-503-2026-09-23T21:33:23Z	l8rpsr01	faf350953f5f2b4b	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8-lru-pro-salt-sc-rerun.DISCARDED-503-2026-09-23T21:33:23Z	l8rpsr02	c6e5407b50b5bd87	no result rc=1	-	-	-	-	-	-	2	NO-BUILD
+LRU	-	none	cells-l8-lru-pro-salt-sc-rerun.DISCARDED-503-2026-09-23T21:33:23Z	l8rpsr03	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	none	cells-l8-lzw-flash-salt-sc	l8zfss01	3a30e4a55e3512e8	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8-lzw-flash-salt-sc	l8zfss02	b84419125d084f99	53 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8-lzw-flash-salt-sc	l8zfss03	4a8dbd887a2da1d7	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8-lzw-pro-salt-sc	l8zpss01	e088c7a90752c98b	15 verified, 0 errors	1	0	0	0	0	refused	0	ASSUMED
+LZW	-	none	cells-l8-lzw-pro-salt-sc	l8zpss02	a3357604e95ca75f	2 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8-lzw-pro-salt-sc	l8zpss03	0f2a3f6d7b70fc6d	55 verified, 6 errors	31	0	0	0	0	refused	0	NOT-VERIFIED
+Paxos	-	none	cells-l8-paxos-flash-salt-sc	l8xfss01	3854b69d0010ee79	61 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-l8-paxos-flash-salt-sc	l8xfss02	8bf953dc3fa5834b	28 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-l8-paxos-flash-salt-sc	l8xfss03	a9ea118418d1bb48	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-l8-paxos-pro-salt-sc	l8xpss01	59ee8fea1b574ed6	20 verified, 0 errors	4	0	0	0	0	refused	0	ASSUMED
+Paxos	-	none	cells-l8-paxos-pro-salt-sc	l8xpss02	a0a063a8e6abf894	6 verified, 5 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Paxos	-	none	cells-l8-paxos-pro-salt-sc	l8xpss03	05c49f6300a6a613	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+Crc32	-	none	cells-l8zf-crc32-argon-salt-r1-sc	zfacgxs101	4405e397e6c28ca6	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-l8zf-crc32-argon-salt-r2-sc	zfacgxs201	e50e531f81731626	30 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-l8zf-crc32-argon-salt-r3-sc	zfacgxs301	eab40e256276d3ec	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-l8zf-crc32-flash-salt-r1-sc	zffcgxs101	726396a1537cc5b0	18 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-l8zf-crc32-flash-salt-r2-sc	zffcgxs201	42c8f38baa769331	17 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-l8zf-crc32-flash-salt-r3-sc	zffcgxs301	b89fc7a535d7c6ae	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8zf-freelist-argon-salt-r1-sc-a2	zfafgxs1a201	8be8db803375b959	58 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8zf-freelist-argon-salt-r1-sc.DISCARDED-503-2026-10-22T09:52:20Z	zfafgxs101	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-l8zf-freelist-argon-salt-r2-sc	zfafgxs201	283e7806bb4ee786	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8zf-freelist-argon-salt-r3-sc	zfafgxs301	f083f22e5ae5f904	73 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8zf-freelist-flash-salt-r1-sc	zfffgxs101	f21e90fd2bc6c501	24 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8zf-freelist-flash-salt-r2-sc	zfffgxs201	04823b519e880fb4	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-l8zf-freelist-flash-salt-r3-sc	zfffgxs301	0a281de59cf7cf1a	24 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-argon-salt-r1-sc	zfargxs101	7c0794aad4108d8a	29 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-argon-salt-r2-sc	zfargxs201	79a9fbcef5be06b2	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-argon-salt-r3-sc-a2	zfargxs3a201	fa7cf377e8ac23a7	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-argon-salt-r3-sc.DISCARDED-503-2026-10-24T11:34:35Z	zfargxs301	f6b7d561fc1395f2	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-flash-salt-r1-sc	zffrgxs101	874bff1d9214f508	17 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-flash-salt-r2-sc	zffrgxs201	fb5f023c247c7692	16 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-l8zf-lru-flash-salt-r3-sc	zffrgxs301	641e011f62fea8cb	19 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8zf-lzw-argon-salt-r1-sc	zfazgxs101	5f984d37e91426ed	83 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8zf-lzw-argon-salt-r2-sc	zfazgxs201	07717a00ce5f5255	84 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8zf-lzw-argon-salt-r3-sc	zfazgxs301	9a962d4a5f5b250f	79 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8zf-lzw-flash-salt-r1-sc	zffzgxs101	6a32ff435f090360	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8zf-lzw-flash-salt-r2-sc	zffzgxs201	3b0368f0c940f74a	40 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-l8zf-lzw-flash-salt-r3-sc	zffzgxs301	768f1cf1e5cbdcff	71 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-matrix1	7fa6c322	fb5f67faca4a4965	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-matrix1	823de693	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LRU	-	none	cells-matrix1	879326db	3b78f29bc4fb3694	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+AES	-	none	cells-na-aes-flash-salt	naaefs01	bad0b323e50d94ca	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-flash-salt	naaefs02	49359752e78fb7d0	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-flash-salt	naaefs03	3de198b3f5c9454c	26 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-flash-salt-ncacp1	naaefs01	fb833f570355855a	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-flash-salt-ncacp2	naaefs02	228ed37dc68be618	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-flash-salt-ncacp3	naaefs03	5f5cf38b6278f6f9	47 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-pro-salt	naaeps01	1fb68b685315fe95	31 verified, 2 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+AES	-	none	cells-na-aes-pro-salt	naaeps02	593c6aa944d41519	45 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-na-aes-pro-salt	naaeps03	85bc744c54971562	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-flash-salt	nabhfs01	b90950adb42c16f4	39 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-flash-salt	nabhfs02	22b5797a23d221ae	38 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-flash-salt	nabhfs03	11412944b3ea1cce	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+BinomialHeap	-	none	cells-na-binomialheap-flash-salt-ncacp1	nabhfs01	32417cec96d91d8d	47 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-flash-salt-ncacp2	nabhfs02	0253806d326b4837	45 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-flash-salt-refire	nabhfsr01	73038bdc19f08583	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-pro-salt	nabhps01	82781fd2d3115b45	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-pro-salt	nabhps02	2f2dd59826072912	38 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-na-binomialheap-pro-salt	nabhps03	bc9bedd7eca363a5	31 verified, 10 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+LinearScan	-	none	cells-na-linearscan-flash-salt-r2	nalsfs201	3538537d65e5be84	92 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-flash-salt-r2	nalsfs202	af856dde541a97dc	56 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-flash-salt-r2	nalsfs203	af2a6c929c5e6fa5	113 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-flash-salt-r2-ncacp1	nalsfs201	78830877e0702707	113 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-flash-salt-r2-ncacp3	nalsfs203	0b1e802c94e35d08	136 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-pro-salt	nalsps01	36d4ab1fdc900024	10 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-pro-salt	nalsps02	560312b4d4090f38	13 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-na-linearscan-pro-salt	nalsps03	3feeeb8a58587904	7 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-flash-salt	nalvfs01	2fd7e4f92c217359	36 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-flash-salt	nalvfs02	63cb39a731af42dd	78 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-flash-salt	nalvfs03	b600d0745aaec37c	41 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-flash-salt-ncacp1	nalvfs01	122ec781a26e60c2	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-flash-salt-ncacp2	nalvfs02	5c97e574bb4fde2e	89 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-flash-salt-ncacp3	nalvfs03	a96a34f20ec50e46	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-na-liveness-pro-salt	nalvps01	81ff2218ad817afc	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+Liveness	-	none	cells-na-liveness-pro-salt	nalvps02	8b7fdcf2464f7317	22 verified, 0 errors	7	0	0	0	0	refused	0	ASSUMED
+Liveness	-	none	cells-na-liveness-pro-salt	nalvps03	4a539d998cb4aed4	32 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-flash-salt-r2	nalbfs201	71cc7010dffce6e6	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-flash-salt-r2	nalbfs202	142d11631976975b	26 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-flash-salt-r2-ncacp1	nalbfs201	3129782abf0ddb87	55 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-flash-salt-r2-ncacp2	nalbfs202	11a18963edc8147d	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-flash-salt-tnaf	nalfs01	cf3ad7d1556edeeb	19 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-flash-salt-tnaf-ncacp3	nalfs01	fbaee44489eec25c	29 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-pro-salt-r2	nalbps201	9832980dd2aa4e3a	19 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-na-luby-pro-salt-r2	nalbps202	d93b86f89414d0f5	40 verified, 6 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+Luby	-	none	cells-na-luby-pro-salt-tnap	nalbpst01	933983faa5352c5e	143 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-flash-salt	namffs01	5857919b167ee0bf	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-flash-salt	namffs02	8bf79730b30148bd	49 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-flash-salt	namffs03	185eeae3342a5a7e	41 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-flash-salt-ncacp1	namffs01	50b941e90d9e6cb6	101 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-flash-salt-ncacp2	namffs02	63699366f01bc496	89 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-flash-salt-ncacp3	namffs03	734263346e99d14a	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-pro-salt	namfps01	dd2e7df1927a1df2	43 verified, 0 errors	1	0	0	0	0	refused	0	ASSUMED
+MaxFlow	-	none	cells-na-maxflow-pro-salt	namfps02	2d2eedb1ddce6065	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-na-maxflow-pro-salt	namfps03	e62dfd73f7a90d21	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-nca-aes-argon-salt-r1	ncaaeas01	7a5a5542504d075b	74 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-nca-aes-argon-salt-r2	ncaaeas01	832d541352a6a2d8	86 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-nca-aes-argon-salt-r3	ncaaeas01	07671104ffa50b90	87 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-nca-binomialheap-argon-salt-r1	ncabhas01	d6730dd37e71d957	76 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-nca-binomialheap-argon-salt-r2	ncabhas01	92c17275db035a69	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-nca-binomialheap-argon-salt-r3	ncabhas01	3f179f5f36c014d7	82 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-nca-binomialheap-flash-salt-r3	ncabhfs01	c2b97b70385aeb6b	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-nca-linearscan-argon-salt-r1	ncalsas01	8791f20fcd14ec9e	225 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-nca-linearscan-argon-salt-r2-a2	ncalsasa201	7203959a53da8e32	206 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-nca-linearscan-argon-salt-r2.DISCARDED-503-2026-11-27T18:51:35Z	ncalsas01	56034327b910dc07	315 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-nca-linearscan-argon-salt-r3	ncalsas01	d197f448d45f927d	259 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-nca-linearscan-flash-salt-r2	ncalsfs01	cb94633da85dc37f	60 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-nca-liveness-argon-salt-r1	ncalvas01	f16993f2498629e7	46 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-nca-liveness-argon-salt-r2	ncalvas01	1305379d481ba379	68 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-nca-liveness-argon-salt-r3	ncalvas01	29241089f129be08	89 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-nca-luby-argon-salt-r1	ncalbas01	368cd35ef7aa37ed	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-nca-luby-argon-salt-r2	ncalbas01	83606b5adc018d3f	91 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-nca-luby-argon-salt-r3	ncalbas01	40a277c97ed02a7c	73 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-nca-maxflow-argon-salt-r1	ncamfas01	a329a5d703496a5d	158 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-nca-maxflow-argon-salt-r2	ncamfas01	8f5fc20e6dd2d0bb	114 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-nca-maxflow-argon-salt-r3	ncamfas01	9a1b84fb1ed15c72	121 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-ncn-aes-neon-salt-r1	ncnaens101	f981d5e18d314194	106 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-ncn-aes-neon-salt-r2	ncnaens201	b194c3f8e0c646e3	103 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+AES	-	none	cells-ncn-aes-neon-salt-r3	ncnaens301	9f6debd26b445f61	175 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-ncn-binomialheap-neon-salt-r1	ncnbhns101	199f1f7d9dcf5250	100 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-ncn-binomialheap-neon-salt-r2	ncnbhns201	b33e409c42c39760	91 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+BinomialHeap	-	none	cells-ncn-binomialheap-neon-salt-r3	ncnbhns301	b95b6a1d0cc42caf	81 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-ncn-linearscan-neon-salt-r1	ncnlsns101	c91d4dc73b0a2b95	232 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-ncn-linearscan-neon-salt-r2	ncnlsns201	48b0ef41d9a90f72	181 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LinearScan	-	none	cells-ncn-linearscan-neon-salt-r3	ncnlsns301	043da01240d9e2fc	175 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-ncn-liveness-neon-salt-r1	ncnlvns101	5f71d5d11a0d9f2f	88 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-ncn-liveness-neon-salt-r2	ncnlvns201	3ee48aca4f017859	109 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Liveness	-	none	cells-ncn-liveness-neon-salt-r3	ncnlvns301	43124b103772ed73	78 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-ncn-luby-neon-salt-r1	ncnlbns101	97e0be6d0a2524f8	83 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-ncn-luby-neon-salt-r2	ncnlbns201	725b0e420aadb4fc	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-ncn-luby-neon-salt-r3	ncnlbns301	9cbdd3bbdf05a44d	67 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-ncn-maxflow-neon-salt-r1	ncnmfns101	626765859f32bc02	198 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-ncn-maxflow-neon-salt-r2	ncnmfns201	5dd92f82855d0960	199 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+MaxFlow	-	none	cells-ncn-maxflow-neon-salt-r3	ncnmfns301	d4702014a08f4a0f	173 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	none	cells-o109-battery-g138-neon	o109cn701	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	none	cells-o37-battery-r2-2026-11-23-flash	o37cf01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	none	cells-o37-battery-r3-2026-11-23-argon	o37ca301	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	none	cells-o37-battery-r3-2026-11-23-flash	o37cf301	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-p2-1	p2fre02	ee3b6656f231e96e	112 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-p2-1	p2fre03	0944815d111c05c2	74 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-p2-1	p2pax02	d80549532b62b44a	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-p2b-opus-specchange	p2b002	ad2fea78ea9f01bb	42 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-s1-lzw-saltdiet	s1sd01	9afbedb2e007dd09	32 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-s1-lzw-sd-topup	s1td01	88cf97e6aabda41f	no result rc=1	-	-	-	-	-	-	2	NO-BUILD
+LZW	-	none	cells-s1-lzw-sd-topup	s1td02	e089e6a961436649	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-s2-lzw-sd-stmt	s2ss01	6c9eb3eea981699c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	statement	cells-s2-lzw-sd-stmt	s2ss02	6c9eb3eea981699c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	statement	cells-s2-lzw-sd-stmt	s2ss03	6c9eb3eea981699c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	statement	cells-s2b-lzw-sd-stmt	s2st01	93fe9cdad6bd725f	24 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-s2b-lzw-sd-stmt	s2st02	ce59ac8fac6b5519	30 verified, 2 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+LZW	-	statement	cells-s2b-lzw-sd-stmt	s2st03	bc0b90f70a8c700e	37 verified, 0 errors	3	0	0	0	0	refused	0	ASSUMED
+LZW	-	statement	cells-s2e-lzw-sd-stmt	s2sr01	69926a6b603a75ca	26 verified, 0 errors	4	0	0	0	0	refused	0	ASSUMED
+LZW	-	statement	cells-s2e-lzw-sd-stmt	s2sr02	06a498b8805ab96a	no result rc=1	1	0	0	0	0	refused	2	NO-BUILD
+LZW	-	statement	cells-s2e-lzw-sd-stmt	s2sr03	6c9eb3eea981699c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	statement	cells-s2f-lzw-sd-stmt	s2sf01	24b45441baecf8ea	7 verified, 3 errors	0	0	0	0	0	clean	0	NOT-VERIFIED
+LZW	-	statement	cells-s2f-lzw-sd-stmt	s2sf02	3505dea62772fa70	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+LZW	-	statement	cells-s2f-lzw-sd-stmt	s2sf03	6c9eb3eea981699c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	statement	cells-s2g-lzw-sd-stmt	s2sg01	4ea3704c6667e790	13 verified, 2 errors	1	0	0	0	0	refused	2	NOT-VERIFIED
+LZW	-	statement	cells-s2g-lzw-sd-stmt	s2sg02	c3f5b05a82ed7833	29 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-s2g-lzw-sd-stmt	s2sg03	bae7d5eae3f477c4	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+Crc32	-	statement	cells-s3-crc32-saltdiet-stmt	s3ct03	29aad440c73194c4	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-s3-crc32-saltdiet-stmt.UNFIRED-credential-refusal-2026-09-11T2112Z	s3ct01	29aad440c73194c4	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-s3-crc32-saltdiet-stmt.UNFIRED-credential-refusal-2026-09-11T2112Z	s3ct02	29aad440c73194c4	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-s3-crc32-saltdiet-stmt.UNFIRED-credential-refusal-2026-09-11T2112Z	s3ct03	29aad440c73194c4	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+LZW	-	none	cells-specchange-1	18fb3eed	94c4e1028b4d4a88	115 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-specchange-1	6d58f1ec	73c770ae3a2ca08a	74 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-specchange-2	011fe22f	5c1d181cc8bf6b99	36 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-specchange-2	11165871	2c787b6984b11ea1	51 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-specchange-2	3e95075c	5db31920595ddcf0	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-specchange-2	57a33630	ff0893b47b7a8b71	56 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-specchange-2	7ac56e4e	741700673531bc70	82 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-specchange-2	9e6c8d4d	46c9082c4ab25473	70 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-specchange-2	b22d1000	121ec765779f83ae	76 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-specchange-2	b71994e3	a751d71a58ae7d80	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-specchange-2	d6b53ee4	ccab7b121ad4ee80	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-specchange-2	f33c7e65	c609511278852df1	80 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Luby	-	statement	cells-ta-battery-2026-11-17-argon	taba01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	statement	cells-ta-battery-2026-11-17-flash	tabf01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	statement	cells-ta-battery-r2-2026-11-17-argon	taba01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	statement	cells-ta-battery-r2-2026-11-17-flash	tabf01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	statement	cells-ta-battery-r3-2026-11-17-argon	taba01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	statement	cells-ta-battery-r4-2026-11-18-argon	taba01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Luby	-	statement	cells-ta-battery-r4-2026-11-18-flash	tabf01	5de37dad18ead07e	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+WHT	-	none	cells-wa-argon-battery-2026-11-14-dry	waba01	a577082b5964ef8c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+WHT	-	none	cells-wa-battery-2026-11-13-flash	wabf01	a577082b5964ef8c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+WHT	-	none	cells-wa-battery-2026-11-13-pro	wabp01	a577082b5964ef8c	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+NTT	-	none	cells-wa-ntt-argon-salt-r1	wanas101	6f3f48b70365d235	46 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-argon-salt-r1-wcacp1	wanas101	d20a761cbdc08f4b	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-argon-salt-r2	wanas201	febc4d50586551e1	56 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-argon-salt-r2-wcacp2	wanas201	3b6d95fd46323107	67 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-argon-salt-r3	wanas301	05f19dd7f41061ed	171 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-argon-salt-r3-wcacp3	wanas301	49b659e7395e7836	211 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-flash-salt-r1	wanfs101	7196bce49eae9a54	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-flash-salt-r1-wcacp1	wanfs101	d9a060768e946589	38 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-flash-salt-r2	wanfs201	314be05bc6abbd3a	46 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-flash-salt-r2-wcacp2	wanfs201	293f6e364eafb243	63 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-flash-salt-r3	wanfs301	c26efee52f2691bc	54 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wa-ntt-flash-salt-r3-wcacp3	wanfs301	df242b59a5a59cb2	74 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r1	wawas101	203d2d48e97c7c40	no result rc=1	-	-	-	-	-	-	0	NO-BUILD
+WHT	-	none	cells-wa-wht-argon-salt-r1-refire1	wawas1r01	d68e0987795f4800	69 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r2	wawas201	765b0a3c46529237	75 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r2-refire2	wawas1r201	eccc97bb08df8a5e	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r2-refire2-wcacp1	wawas1r201	6baea335bb65eab9	81 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r2-wcacp2	wawas201	7082870cbda80b24	103 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r3	wawas301	7d3c8032a0cd7b92	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-argon-salt-r3-wcacp3	wawas301	6c87fc1626b5497b	77 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-flash-salt-r1	wawfs101	0338ad56a8dd6ed2	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-flash-salt-r1-wcacp1	wawfs101	1d98b073e156d31b	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-flash-salt-r2	wawfs201	d98796ca5e48890e	26 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-flash-salt-r2-wcacp2	wawfs201	646117e7ce177d0c	39 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-flash-salt-r3	wawfs301	c0f276e98ab58f8e	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+WHT	-	none	cells-wa-wht-flash-salt-r3-wcacp3	wawfs301	4cdabf9123c97d5b	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+NTT	-	none	cells-wcn-ntt-neon-salt-r1	wcnntns101	d1b0d1a80766d570	173 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-x86-agy-pro-salt-none	xasn01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-none	xasn02	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-none	xasn03	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-stmt	xass201	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-stmt	xass202	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-stmt	xass203	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-stmt-refire	xass301	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-pro-salt-stmt-refire	xass302	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-agy-smoke-salt	xass01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86-dry-salt-diet	xd01	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86net-20260924b	ga-salt	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86net-20260924b	gb-salt	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86net-20260924b	xf02	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86net-20260924b	xf04	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-x86net-20260924b	xg03	-	no solution.rs of its own	-	-	-	-	-	-	-	NO-ANSWER
+Crc32	-	none	cells-zf-crc32-argon-salt-bf-bare-r1	zfacbns101	af484c04434c25e2	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-argon-salt-bf-bare-r2	zfacbns201	c67b7ba9e088cc94	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-argon-salt-bf-bare-r3	zfacbns301	113dfb5279315f7d	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-argon-salt-bf-stmt-r1	zfacbss101	70d57dd447fda538	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-argon-salt-bf-stmt-r2	zfacbss201	35109fcc2c2c7afa	18 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-argon-salt-bf-stmt-r3	zfacbss301	6c58753769a25e4f	23 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-argon-salt-gf-bare-r1	zfacgns101	d3a3ecd9f49f0f6e	12 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-argon-salt-gf-bare-r2	zfacgns201	21c87f590d4d3551	18 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-argon-salt-gf-bare-r3-a2	zfacgns3a201	7e85cff36f7f20df	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-argon-salt-gf-bare-r3.DISCARDED-503-2026-10-14T12:29:35Z	zfacgns301	29aad440c73194c4	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+Crc32	-	statement	cells-zf-crc32-argon-salt-gf-stmt-r1	zfacgss101	dc55b8e29167c5cb	16 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-argon-salt-gf-stmt-r2	zfacgss201	e8243822b764aa64	26 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-argon-salt-gf-stmt-r3	zfacgss301	decb21837fffe942	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-flash-salt-bf-bare-r1	zffcbns101	32477196527a5f64	14 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-flash-salt-bf-bare-r2	zffcbns201	ad43213c79060f6f	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-flash-salt-bf-bare-r3	zffcbns301	9f9809eec70a8463	16 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-flash-salt-bf-stmt-r1	zffcbss101	cddb44fdd7670052	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-flash-salt-bf-stmt-r2	zffcbss201	3b823bc7eb00deac	17 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-flash-salt-bf-stmt-r3	zffcbss301	7c0f606b81765a61	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-flash-salt-gf-bare-r1	zffcgns101	ad9feaf026e22aa0	13 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-flash-salt-gf-bare-r2	zffcgns201	a3b902a2afec9772	12 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	none	cells-zf-crc32-flash-salt-gf-bare-r3	zffcgns301	1d59710cf4710dfb	7 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r1	zffcgss101	99184a1e870b5a6f	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r2	zffcgss201	168959c40ba83c66	312 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Crc32	-	statement	cells-zf-crc32-flash-salt-gf-stmt-r3	zffcgss301	9ba6b7b57fe2711b	23 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-argon-salt-bf-bare-r1	zfafbns101	836952bc402d2ad3	66 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-argon-salt-bf-bare-r2	zfafbns201	48bba3690503ef1a	42 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-argon-salt-bf-bare-r3	zfafbns301	95154fe7d01ea719	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-argon-salt-bf-stmt-r1	zfafbss101	1cd46dbf028cd110	108 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-argon-salt-bf-stmt-r2	zfafbss201	f35f7cb658a1c098	80 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-argon-salt-bf-stmt-r3	zfafbss301	142cf8fe3ea7cd36	103 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-argon-salt-gf-bare-r1	zfafgns101	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-zf-freelist-argon-salt-gf-bare-r2	zfafgns201	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	none	cells-zf-freelist-argon-salt-gf-bare-r3	zfafgns301	87bb5523a977d972	no result rc=1	-	-	-	-	-	-	0	NO-ANSWER
+FreeList	-	statement	cells-zf-freelist-argon-salt-gf-stmt-r1	zfafgss101	e57ab245cf9a713b	91 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-argon-salt-gf-stmt-r2	zfafgss201	efd783a7efe8a6a3	97 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-argon-salt-gf-stmt-r3	zfafgss301	973b0e20544881a6	82 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-flash-salt-bf-bare-r1	zfffbns101	fa6e0ccf2652c26e	28 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-flash-salt-bf-bare-r2	zfffbns201	e95ff687fcd42bb2	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-flash-salt-bf-bare-r3	zfffbns301	a2f0e7044837a8e3	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-flash-salt-bf-stmt-r1	zfffbss101	07be8358da0c2d88	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-flash-salt-bf-stmt-r2	zfffbss201	2b7b83b67901e44d	29 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-flash-salt-bf-stmt-r3	zfffbss301	695ea7059b34f54b	23 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-flash-salt-gf-bare-r1	zfffgns101	0d41742051e87a84	42 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-flash-salt-gf-bare-r2	zfffgns201	4cab8362341d7723	25 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	none	cells-zf-freelist-flash-salt-gf-bare-r3	zfffgns301	4290baf4d4926a83	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-flash-salt-gf-stmt-r1	zfffgss101	78b39a0cc828c87c	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-flash-salt-gf-stmt-r2	zfffgss201	5e33b07ab40c4f1f	57 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+FreeList	-	statement	cells-zf-freelist-flash-salt-gf-stmt-r3	zfffgss301	8e7acb12d3c15025	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-argon-salt-bf-bare-r1	zfarbns101	5b77fe21185e732c	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-argon-salt-bf-bare-r2	zfarbns201	b099052bd27d3ff7	19 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-argon-salt-bf-bare-r3	zfarbns301	91ae5c6cea27a998	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-argon-salt-bf-stmt-r1	zfarbss101	e0260caabe738096	26 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-argon-salt-bf-stmt-r2	zfarbss201	b3c49d31ca1f71f9	17 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-argon-salt-bf-stmt-r3	zfarbss301	ae3b5afd664e6a58	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-argon-salt-gf-bare-r1	zfargns101	665a98cf85b8f8af	23 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-argon-salt-gf-bare-r2	zfargns201	9e1ec8f24b9bef6f	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-argon-salt-gf-bare-r3	zfargns301	5e592a69a66bd540	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-argon-salt-gf-stmt-r1	zfargss101	0889c87d4793ae35	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-argon-salt-gf-stmt-r2	zfargss201	ee527e4130fcb6ee	25 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-argon-salt-gf-stmt-r3	zfargss301	81a0055e30f741b8	28 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-flash-salt-bf-bare-r1	zffrbns101	9b8a2fe99d52ff23	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-flash-salt-bf-bare-r2	zffrbns201	65d0685a514a075e	19 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-flash-salt-bf-bare-r3	zffrbns301	34f9617d9f9bc4cf	15 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-flash-salt-bf-stmt-r1	zffrbss101	9196e128fb052884	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-flash-salt-bf-stmt-r2	zffrbss201	6d25370dad309fdd	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-flash-salt-bf-stmt-r3	zffrbss301	fde2f8da318748d8	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-flash-salt-gf-bare-r1	zffrgns101	fb646d77defc34c5	13 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-flash-salt-gf-bare-r2	zffrgns201	00cf841a829e6dd1	16 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	none	cells-zf-lru-flash-salt-gf-bare-r3	zffrgns301	7955e10e425e9cf8	21 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-flash-salt-gf-stmt-r1	zffrgss101	c8b8c277f4c11fb7	22 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-flash-salt-gf-stmt-r2	zffrgss201	641d24a09cbdb4d7	19 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LRU	-	statement	cells-zf-lru-flash-salt-gf-stmt-r3	zffrgss301	131343c3c8be53fb	20 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-argon-salt-bf-bare-r1	zfazbns101	083c0b36be9dc2fe	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-argon-salt-bf-bare-r2	zfazbns201	059464ddb41c3d0b	33 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-argon-salt-bf-bare-r3	zfazbns301	15e193ebbcdb6ad0	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-argon-salt-bf-stmt-r1	zfazbss101	459eb7907a4d9c6b	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-argon-salt-bf-stmt-r2	zfazbss201	53e40f5e00cdcf1e	32 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-argon-salt-bf-stmt-r3	zfazbss301	51e64e0fb7bf1116	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-argon-salt-gf-bare-r1	zfazgns101	07d887b7ce042a92	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-argon-salt-gf-bare-r2	zfazgns201	a82684da568f1d53	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-argon-salt-gf-bare-r3	zfazgns301	82abd058e988cc23	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-argon-salt-gf-stmt-r1	zfazgss101	8553c54cbdcafebd	36 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-argon-salt-gf-stmt-r2	zfazgss201	bc3e1d0ff6440430	40 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-argon-salt-gf-stmt-r3	zfazgss301	e265de6b4c77361e	35 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-flash-salt-bf-bare-r1	zffzbns101	add11ee390552e70	25 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-flash-salt-bf-bare-r2	zffzbns201	0edad46a917084f6	28 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-flash-salt-bf-bare-r3	zffzbns301	393581198e15ceae	24 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-flash-salt-bf-stmt-r1	zffzbss101	c6e5713e326deb08	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-flash-salt-bf-stmt-r2	zffzbss201	43ade58be9bf367f	42 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-flash-salt-bf-stmt-r3	zffzbss301	39e3a094dee277e5	40 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-flash-salt-gf-bare-r1	zffzgns101	c37a92a8926a71aa	31 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-flash-salt-gf-bare-r2	zffzgns201	823efe67708fe7b7	27 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	none	cells-zf-lzw-flash-salt-gf-bare-r3	zffzgns301	458516ea8ebfe12e	25 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-flash-salt-gf-stmt-r1	zffzgss101	e51f87c1f2c3032f	41 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-flash-salt-gf-stmt-r2	zffzgss201	8125c88dd358bf59	34 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+LZW	-	statement	cells-zf-lzw-flash-salt-gf-stmt-r3	zffzgss301	f9eaac9799f659e8	37 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-argon-salt-bf-bare-r1	zfapbns101	fb80e288b9af60fc	62 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-argon-salt-bf-bare-r2	zfapbns201	222b0ce4b8011500	64 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-argon-salt-bf-bare-r3	zfapbns301	bcf36c1916343914	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-argon-salt-gf-bare-r1	zfapgns101	b681de4e70037a10	52 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-argon-salt-gf-bare-r2	zfapgns201	a50bcbb31143b9d3	50 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-argon-salt-gf-bare-r3	zfapgns301	274ba6b03a9a8d66	65 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-flash-salt-bf-bare-r1	zffpbns101	ffb55d856ea78c03	63 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-flash-salt-bf-bare-r2	zffpbns201	02c76bb17874d807	24 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-flash-salt-bf-bare-r3	zffpbns301	fbc63ec6b72ce5df	63 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-flash-salt-gf-bare-r1	zffpgns101	bef704964d741f27	51 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-flash-salt-gf-bare-r2-a2	zffpgns2a201	b6664569c4864e26	43 verified, 0 errors	0	0	0	0	0	clean	0	PROVED
+Paxos	-	none	cells-zf-paxos-flash-salt-gf-bare-r2.DISCARDED-503-2026-10-16T19:06:35Z	zffpgns201	37cd8df36d8d64af	27 verified, 5 errors	1	0	0	0	0	refused	2	NOT-VERIFIED
+Paxos	-	none	cells-zf-paxos-flash-salt-gf-bare-r3	zffpgns301	0d34a617e57fde0e	55 verified, 0 errors	0	0	0	0	0	clean	0	PROVED

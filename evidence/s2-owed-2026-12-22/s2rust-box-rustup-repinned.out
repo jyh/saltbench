@@ -1,0 +1,20 @@
+S2 OWED s2rust box: 14 steps, harness ~/bench-dry/r351-575/box/h2, run folder ~/bench-dry/r351-575/box/run-r, config folder ~/bench-dry/r351-575/box/cfg-r
+GREEN 1/14 the table names every file as it stands (0 s)
+GREEN 2/14 the folders are there (0 s)
+GREEN 3/14 the client is the pinned one (0 s)
+GREEN 4/14 the toolchain is the pinned one (1 s)
+GREEN 5/14 the agent's settings, in its config folder (0 s)
+GREEN 6/14 the agent is told what the checker refuses (0 s)
+GREEN 7/14 the settings as rendered (0 s)
+GREEN 8/14 the checker's fence (1 s)
+GREEN 9/14 the agent's one command (0 s)
+GREEN 10/14 each launcher refuses a blind agent and a missing receipt (5 s)
+GREEN 11/14 the agent's fence, by the pinned client; writes the receipt (3 s)
+GREEN 12/14 no finished body lies in the run's folder (0 s)
+GREEN 13/14 nor in the views (0 s)
+GREEN 14/14 the run-shaped dry (235 s)
+NOT ASKED HERE: what else lies in the config folder: a launcher refuses a CLAUDE.md, a hook, a skill or an old session there, at each episode
+NOT ASKED HERE: a record of the controls: s2rust/controls_gate_verus.py reads one, and nothing in this harness writes it; the kit at the seat is what stands for it
+NOT ASKED HERE: gt_pass_verus.py over the drawn tasks
+ALL 14 GREEN
+exit 0

@@ -19,6 +19,8 @@
 # `<none> <task> B <arm> NOT_PROVEN(no_stage_A_pass) 0` when it is absent; this script only refuses.
 set -u
 PID="${1:?problem_id}"; STAGE="${2:?A|B|C}"; DRY="${3:-}"
+# --dry or nothing: another word there, or an empty one ("$FLAG" with FLAG not set), was no dry run and no refusal, and the real client started
+[ $# = 2 ] || { [ $# = 3 ] && [ "$DRY" = "--dry" ]; } || { echo "REFUSE: after the stage comes --dry or nothing"; exit 4; }
 read -r arm || true; [ -n "${arm:-}" ] || { echo "REFUSE: the arm must arrive on stdin"; exit 4; }
 case "$arm" in a[0-9]|a[0-9][0-9]|s[0-9]) ;; *) echo "REFUSE: bad arm id '$arm'"; exit 4 ;; esac
 case "$STAGE" in A|B|C) ;; *) echo "REFUSE: stage must be A, B or C"; exit 4 ;; esac
@@ -35,6 +37,8 @@ LEANPROJ="${LEANPROJ:-$HOME/lean-shared/clever}"; VIEWS="${VIEWS:-$BENCH/s2views
 MODEL="${MODEL:-claude-sonnet-5}"; EFFORT="${EFFORT:-high}"; MAX_TURNS="${MAX_TURNS:-40}"
 WALL_S="${WALL_S:-5400}"; TOKEN_CEILING="${TOKEN_CEILING:-8000000}"; LANDINGS="${LANDINGS:-s2-landings.log}"
 PROMPT_OVERRIDE="${PROMPT_OVERRIDE:-}"; REAL_HOME="$HOME"; STUB="${CLAUDE_BIN_STUB:-}"
+# a stub run skips the client's pinned version and the receipt of the agent fence's self-test, so the stub says itself that it is one: CLAUDE_BIN_STUB=0, no CLAUDE_BIN, or CLAUDE_BIN=claude would start the real client past both. By its absolute path: a bare name is read in this folder and run from the PATH
+[ -z "${CLAUDE_BIN_STUB:-}" ] || { [ "${CLAUDE_BIN_STUB}" = 1 ] && head -c 4000 "${CLAUDE_BIN:-}" 2>/dev/null | LC_ALL=C grep -q CLAUDE_BIN_STUB && [[ "$CLAUDE_BIN" = /* ]] && [ -x "$CLAUDE_BIN" ]; } || { echo "REFUSE: a stub run is CLAUDE_BIN_STUB=1 with CLAUDE_BIN=<the stub, by its absolute path>, a file that can be run and says CLAUDE_BIN_STUB in its first lines"; exit 4; }
 # a stub-driven run can never land where the driver reads, nor seed real state (refuter RI3-F1, M5)
 SROOT="$BENCH/state/s2"; [ -n "$STUB" ] && { LANDINGS="dryexec.log"; SROOT="$BENCH/state/s2-dry"; }
 GITCHK="${REFUSE_GIT_CHECK:-}"
@@ -67,6 +71,11 @@ done
 want_s=$(pin2 settings.s2.json); [ -n "$want_s" ] && [ "$want_s" = "$(sha "$CFG/settings.json")" ] || refuse "$CFG/settings.json is not the pinned settings.s2.json (want '$want_s')"
 want_h=$(pin2 hook-deny-network.sh); [ -n "$want_h" ] && [ "$want_h" = "$(sha "$H/hook-deny-network.sh")" ] || refuse "hook sha drift"
 want_m=$(pin2 meter.py); [ -n "$want_m" ] && [ "$want_m" = "$(sha "$H/meter.py")" ] || refuse "meter.py sha drift"
+for f in workspace_fence.py selftest_agent_fence.py mock_api.py; do want=$(pin2 "$f"); [ -n "$want" ] && [ "$want" = "$(sha "$H/$f")" ] || refuse "$f sha drift, or no pin"; done
+python3 "$H/workspace_fence.py" "$CFG/settings.json" "$EP" "$LEANPROJ" || refuse "a folder that the agent needs is inside its own fence (see above): it would work blind"
+# NO EPISODE WITHOUT THE FENCE'S SELF-TEST (AMENDMENT-S2-agent-fence-2026-12-22, rule 3): the receipt names this client and the files that the test rests on, by digest. Make it once on the run box:
+#   python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --receipt "$BENCH/state/agent-fence.receipt"     (no model, no credential, about 15 s). A dry run and a stub start no agent and need none.
+[ -n "$STUB" ] || [ "$DRY" = "--dry" ] || python3 "$H/selftest_agent_fence.py" "$CLAUDE_BIN" --check "$BENCH/state/agent-fence.receipt" || refuse "no receipt of the agent fence's self-test for this client (see the line above)"
 command -v perl >/dev/null 2>&1 || refuse "perl missing (rt bound)"; command -v lsof >/dev/null 2>&1 || refuse "lsof missing (orphan sweep)"
 # ── 1. THE SHARED PROJECT (D2): an export, not a clone; no ground truth above or below it; its three files pinned ──
 [ -d "$LEANPROJ" ] && [ -f "$LEANPROJ/lakefile.lean" ] || refuse "LEANPROJ $LEANPROJ is not a lake project"

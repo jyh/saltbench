@@ -118,10 +118,11 @@ def self_id() -> str:
 
 
 def scan_description(number, title: str, body: str):
-    """Findings for one PR's forge-side prose, via the sibling gate's scan."""
+    """Findings for one PR's forge-side prose, via the sibling gate's scan. A title or a body can be edited for as long as the PR is open, so
+    the shapes that the sibling asks of new text only, NEW_ONLY, are asked here too, by import. Merged and closed texts are not read."""
     rows = [(f"PR #{number} TITLE", title or ""),
             (f"PR #{number} BODY", body or "")]
-    return gate.scan(rows)
+    return gate.scan(rows) + gate.scan(rows, gate.NEW_ONLY)
 
 
 def scan_session(number, title: str, body: str):
@@ -205,6 +206,10 @@ SUBJECT_BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "subject_debt_baseline.tsv")
 
 _SCISSORS = "# ------------------------ >8 ------------------------"
+# git's own words, below a message that it opened in an editor. They say what happens to a line that begins with `#`, and no other sign does.
+_CUT_HERE = "# Do not modify or remove the line above."
+_BLANK = " \t\r"
+_NOTES_GO = "# with '#' will be ignored, and an empty message aborts the commit."
 
 
 def _pieces(text) -> list[str]:
@@ -274,28 +279,40 @@ def pr_rows(pr) -> list[tuple[str, str, str]]:
 
 
 def message_rows(text, where: str = "the message") -> list[tuple[str, str, str]]:
-    """A commit-message FILE as git will store it under the default cleanup:
-    `#` lines dropped, everything below the scissors line dropped, and the
-    subject is the first paragraph joined by spaces (what `%s` prints)."""
+    """A commit-message FILE as git will store it. `git commit -F` and `-m` KEEP a
+    line that begins with `#` ("#652 ..." is a subject like any other); git drops
+    such lines when it opened an editor, and its template then says so in the file.
+    So they are dropped here when that line stands in it, and the part below a
+    scissors line when git's own words follow it. The subject is the first
+    paragraph joined by spaces (what `%s` prints). LIMIT: a `--cleanup` of the
+    caller's, another comment character and a template in another language are not
+    known here: a line that git drops is then read. The other way there is one: a
+    file that an editor wrote and a hook refused, given again with `-F`. git's
+    template stands in it, and git keeps now what is dropped here."""
+    # a line ends at a line feed alone, as for git (str.splitlines ends one at U+2028, a form feed, a lone CR too: `see<U+2028>#652 ...`)
+    raw = (text or "").split("\n")
+    given = [l.rstrip("\r") for l in raw]
+    notes_go = _NOTES_GO in given
     lines = []
-    for line in (text or "").splitlines():
-        if line.startswith(_SCISSORS):
+    for i, line in enumerate(given):
+        if raw[i] == _SCISSORS and given[i + 1:i + 2] == [_CUT_HERE]:      # with a CR at its end git does not know it, and keeps what is below
             break
-        if not line.startswith("#"):
+        if not (notes_go and line.startswith("#")):
             lines.append(line)
-    while lines and not lines[0].strip():
+    # a line is empty for git when it holds spaces, tabs and CR alone: str.strip also takes a no-break space, a form feed, U+3000
+    while lines and not lines[0].strip(_BLANK):
         lines.pop(0)
     subject = []
-    while lines and lines[0].strip():
-        subject.append(lines.pop(0).strip())
+    while lines and lines[0].strip(_BLANK):
+        subject.append(lines.pop(0).strip(_BLANK))
     return [(f"{where} SUBJECT", " ".join(subject), "subject"),
             (f"{where} BODY", "\n".join(lines), "body")]
 
 
-def _git(args: list[str], cwd=None) -> str:
+def _git(args: list[str], cwd=None, env=None) -> str:
     out = subprocess.run(["git"] + (["-C", cwd] if cwd else []) + args,
                          capture_output=True, text=True, encoding="utf-8",
-                         errors="replace")
+                         errors="replace", env={**os.environ, **env} if env else None)
     if out.returncode != 0:
         raise RuntimeError(f"git {args[0]} exit {out.returncode}: "
                            f"{out.stderr.strip()[:200]}")
@@ -305,14 +322,10 @@ def _git(args: list[str], cwd=None) -> str:
 def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
-    raw = _git(["log", "--format=%H%x1f%s%x1f%b%x1e", rev], cwd)
-    out = []
-    for rec in raw.split("\x1e"):
-        rec = rec.strip("\n")
-        if rec:
-            sha, subject, body = (rec.split("\x1f") + ["", ""])[:3]
-            out.append((sha, subject, body))
-    return out
+    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*).
+    # The two options before the format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
+    toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
+    return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
 
 
 def commit_rows(recs, baseline=frozenset()) -> list[tuple[str, str, str]]:
@@ -352,6 +365,21 @@ def load_subject_baseline(path: str) -> set[tuple[str, str]]:
     return keys
 
 
+def at_origin(tips=None, name=None, cwd=None):
+    """commit -> did origin have it before this push? gate_scan.py's question of the same name, and its answer: `tips` is a file of the
+    caller's, `^<sha>` a line (the hook asks origin). None: does the default branch have the commit, by this clone's copy of that ref? `name`
+    is that branch's; with no name it is main or master. No such ref: no commit is public. A line that is no commit id raises ValueError."""
+    if tips is None:
+        default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
+        have = [f for f in _git(["for-each-ref", "--format=%(refname)", *default], cwd).split() if f in default]
+    else:
+        with open(tips, encoding="utf-8") as fh:
+            have = [l.strip().removeprefix("^") for l in fh if l.strip()]
+        if not all(re.fullmatch(r"[0-9a-f]{40,64}", h) for h in have):
+            raise ValueError("a line of the --public file is not ^<commit>")
+    return lambda sha: not _git(["rev-list", "--max-count=1", sha, "--not", *have, "--"], cwd).strip()
+
+
 def _shallow(cwd=None) -> bool:
     return _git(["rev-parse", "--is-shallow-repository"], cwd).strip() == "true"
 
@@ -387,17 +415,27 @@ def _debt_remedy() -> None:
     print("never by name or relation.")
 
 
-def range_mode(rev: str, cwd=None, baseline_path=None) -> int:
+# The exit code of --range and --history when the scan could not look (the baseline is not on disk, git could
+# not read the range): the same 3 as in check_infra_names.py. Red like a finding, and told apart from one,
+# because the pre-push hook's advice for a finding is to reword a commit that nobody has judged.
+COULD_NOT_LOOK = 3
+
+
+def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> int:
     """Every commit in `git log <rev>`: subjects for both classes, bodies for
-    lane names (forward only). A baselined subject is accepted, not new."""
+    lane names (forward only). A baselined subject is accepted, not new, IF
+    ORIGIN HAS ITS COMMIT (at_origin): the list is read from the working tree, so
+    a push could bring, or merely hold, the row that accepts its own subject."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        baseline = load_subject_baseline(baseline_path or SUBJECT_BASELINE)
+        listed = load_subject_baseline(baseline_path or SUBJECT_BASELINE)
         recs = commits(rev, cwd)
+        public = at_origin(tips, name, cwd)
+        baseline = {k for k in (subject_key(sha, subject) for sha, subject, _ in recs) if k in listed and public(k[0])}
     except (OSError, ValueError, RuntimeError) as e:
         print(f"FAIL {tag}: --range {rev} could not run: {e}\n"
-              "      A scan that could not look is not a clean scan.")
-        return 1
+              "      A scan that could not look is not a clean scan, and it is no finding: no commit was judged.")
+        return COULD_NOT_LOOK
     if not recs:
         print(f"FAIL {tag}: --range {rev} lists NO commit. A scan that read "
               "nothing is not a clean scan; the range is wrong.")
@@ -409,6 +447,10 @@ def range_mode(rev: str, cwd=None, baseline_path=None) -> int:
         print(f"FAIL {tag}: {len(bad)} finding(s) in {len(recs)} commit(s) of "
               f"{rev} (the word is withheld: this log is public).\n")
         print("\n".join(subject_finding_lines(bad)))
+        early = sum(1 for sha, subject, _ in recs if subject_key(sha, subject) in listed - baseline)
+        if early:
+            print(f"\n{early} subject(s) of this range stand in the accepted-debt baseline, and origin does not have the commit: a row accepts"
+                  "\nwhat is public already, never what a push publishes.")
         _debt_remedy()
         return 1
     print(f"check_pr_descriptions --range {rev} {tag}: OK -- {len(recs)} "
@@ -418,7 +460,7 @@ def range_mode(rev: str, cwd=None, baseline_path=None) -> int:
     return 0
 
 
-def history_mode(cwd=None, baseline_path=None) -> int:
+def history_mode(cwd=None, baseline_path=None, name=None) -> int:
     """Every subject reachable from HEAD against the accepted-debt baseline,
     in both directions: new debt reds, and so does an entry no longer found
     (a vocabulary that lost a word, or a history that was rewritten)."""
@@ -428,22 +470,28 @@ def history_mode(cwd=None, baseline_path=None) -> int:
         if _shallow(cwd):
             print(f"FAIL {tag}: --history on a SHALLOW clone: the commits it "
                   "cannot see are exactly the ones it must. Fetch full depth.")
-            return 1
+            return COULD_NOT_LOOK
         baseline = load_subject_baseline(path)
         new, stale, refound, n = history_verdict(baseline, cwd)
+        fresh = gate.not_landed(name, cwd)
     except FileNotFoundError:
         print(f"FAIL {tag}: no baseline at {os.path.basename(path)}. A missing "
               "baseline is no statement; one holding only comments says that "
               "nothing is accepted.")
-        return 1
-    except (OSError, ValueError, RuntimeError) as e:
+        return COULD_NOT_LOOK
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as e:
         print(f"FAIL {tag}: --history could not run: {e}")
-        return 1
+        return COULD_NOT_LOOK
+    # A row accepts what origin's default branch has, never what a branch brings (row 481; the question is the paths gate's).
+    early = [k for k in refound if k[0] in (fresh or ())]
+    new, refound = sorted(new + early), [k for k in refound if k not in early]
+    if gate.landed_words(len(early), fresh):
+        print(gate.landed_words(len(early), fresh))
     # No `n == 0` guard: a HEAD that resolves has at least one commit, and a
     # repository with none fails in `git log` above (the self-test drives it).
     if new:
         print(f"FAIL {tag}: {len(new)} commit subject(s) carry a refused word "
-              "and are NOT in the accepted-debt baseline:\n")
+              "and the accepted-debt baseline does not accept them:\n")
         for sha, digest in new:
             print(f"  {sha}\t{digest}")
         print("\nOnly the owner accepts debt. If accepted, the lines above are the")
@@ -469,12 +517,19 @@ def msg_file_mode(path: str) -> int:
     """One commit-message file, as the commit-msg hook hands it over."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with open(path, encoding="utf-8", errors="replace", newline="") as fh:   # a lone CR ends no line; a byte-order mark stays, as git keeps it
             text = fh.read()
     except OSError as e:
         print(f"REFUSED {tag}: cannot read the message file: {e}")
         return 1
-    bad = subject_scan(message_rows(text))
+    rows = message_rows(text)
+    # asked without a byte-order mark, which is no text (x86lean D763)
+    if not any(t.strip() for _w, t, _c in message_rows(text[1:] if text[:1] == chr(0xFEFF) else text)):
+        # x86lean D760: an empty file (a redirect that wrote nothing, a wrong path) read "OK -- clean".
+        print(f"REFUSED {tag}: the message file holds no message ({len(text)} character(s) "
+              "read, nothing left without git's comments): nothing was checked")
+        return 1
+    bad = subject_scan(rows)
     if bad:
         print(f"REFUSED {tag}: this commit message carries a refused word "
               "(withheld).\n")
@@ -493,7 +548,7 @@ def msg_file_mode(path: str) -> int:
         print("\n".join(session_finding_lines(sess)))
         return 1
     print(f"check_pr_descriptions --msg-file {tag}: OK -- subject words and "
-          "session shapes clean (subject arm + session arm).")
+          f"session shapes clean (subject arm + session arm), {len(text.splitlines())} line(s) read.")
     return 0
 
 
@@ -507,10 +562,15 @@ def body_file_mode(path: str, title: str = "") -> int:
     passed #923's first body, which named a rootless private-record path."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        with open(path, encoding="utf-8", errors="replace") as fh:
+        with open(path, encoding="utf-8-sig", errors="replace") as fh:
             text = fh.read()
     except OSError as e:
         print(f"REFUSED {tag}: cannot read the draft: {e}")
+        return 1
+    if not rendered_text(text).strip():
+        # x86lean D760: as in msg_file_mode; a PR without a body needs no check of a draft. A comment alone shows nothing, closed or not, and so do
+        # characters without a width (D768). NOT SEEN: tags with nothing between them.
+        print(f"REFUSED {tag}: the draft is empty ({len(text)} character(s) read): nothing was checked")
         return 1
     pr = {"number": "draft", "title": title, "body": text, "head": {"ref": ""}}
     bad = scan_description("draft", title, text)
@@ -535,7 +595,7 @@ def body_file_mode(path: str, title: str = "") -> int:
         print("\nRewrite the draft before `gh pr create` / `gh pr edit`.")
         return 1
     print(f"check_pr_descriptions --body-file {tag}: OK -- the draft is clean "
-          "(the --open rules: private paths, session, infra names, lane words).")
+          f"(the --open rules: private paths, session, infra names, lane words), {len(text.splitlines())} line(s) read.")
     return 0
 
 
@@ -782,6 +842,28 @@ def _scratch_repo(spec):
     return d, shas
 
 
+def _git_commit_says(how, text, added, crlf=False):
+    """(the file git hands its commit-msg hook, the commit as stored) for one `git commit HOW`. Where it opens an editor, that puts TEXT in front of
+    git's template, and with CRLF it writes every line end so. ADDED is a line of the change, which -v shows below the scissors line."""
+    d, _ = _scratch_repo([("base", "")])
+    try:
+        def put(name, content):
+            with open(os.path.join(d, name), "w", encoding="utf-8", newline="") as fh:
+                fh.write(content)
+            os.chmod(os.path.join(d, name), 0o755)
+        put("msg", text); put("change", added + "\n")
+        put("no-hooks/commit-msg", '#!/bin/sh\ncp "$1" handed\n')
+        put("ed", '#!/bin/sh\ncat msg "$1" > both && ' + ("awk '{printf \"%s\\r\\n\", $0}' both > \"$1\"" if crlf else 'cp both "$1"') + "\n")
+        _git(["add", "change"], d)
+        _git(["-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.commentChar=#",
+              "-c", "commit.cleanup=default", "-c", "commit.status=true",      # the author's own settings change what git keeps
+              "-c", "core.hooksPath=no-hooks", "-c", "core.editor=./ed", "commit", "-q"] + how, d, {"LC_ALL": "C", "GIT_EDITOR": "./ed"})
+        with open(os.path.join(d, "handed"), encoding="utf-8", newline="") as fh:
+            return fh.read(), commits("HEAD~1..HEAD", d)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 def _quiet(fn, *args):
     """(return code, printed text) -- a mode's output is itself under test."""
     buf = io.StringIO()
@@ -888,10 +970,18 @@ def _subject_arms() -> list[str]:
     for i, (pr, want) in enumerate(cases):
         if subject_scan(pr_rows(pr)) != want:
             failures.append(f"PR surface case {i} must yield exactly its planted findings")
+    # git's own words, typed: with them it opened an editor and drops the lines that begin with `#`, without them it keeps them (-F, -m)
+    notes = ("\n# Please enter the commit message for your changes. Lines starting\n"
+             "# with '#' will be ignored, and an empty message aborts the commit.\n#\n")
+    below = _SCISSORS + "\n# Do not modify or remove the line above.\n# Everything below it will be ignored.\n"
     mcases = [
-        ("clean subject\n\nclean body\n# the " + k0 + " and " + w0 + " in a comment\n", []),
-        ("clean\n\nbody\n" + _SCISSORS + "\ndiff --git " + w0 + "\n", []),
-        ("# a comment\n\ntidy " + w0 + "\n\nbody\n", [("the message SUBJECT", LANE)]),
+        ("clean subject\n\nclean body\n# the " + k0 + " and " + w0 + " in a comment\n" + notes, []),
+        ("clean\n\nbody\n" + below + "diff --git " + w0 + "\n", []),
+        ("# a comment\n\ntidy " + w0 + "\n\nbody\n" + notes, [("the message SUBJECT", LANE)]),
+        ("clean subject\n\n#652 for " + w0 + "\n", [("the message BODY", LANE)]),
+        ("#652 for " + w0 + "\n", [("the message SUBJECT", LANE)]),
+        ("clean\n\nbody\n" + _SCISSORS + "\nsee " + w0 + "\n", [("the message BODY", LANE)]),
+        ("clean\n\n#652 for " + w0 + "\n" + notes.replace("will be ignored, and an", "will be kept; you may remove them yourself if you want to.\n# An"), [("the message BODY", LANE)]),
         ("first line\nsecond line, the " + k0 + "\n\nbody\n", [("the message SUBJECT", KIN)]),
         ("clean\n\nsee " + w0 + "\n", [("the message BODY", LANE)]),
     ]
@@ -952,6 +1042,14 @@ def _subject_arms() -> list[str]:
         m_lane = bl("msg-lane.txt", "tidy " + w0 + "\n")
         m_kin = bl("msg-kin.txt", "the " + k0 + " agreed\n\nbody\n")
         m_clean = bl("msg-clean.txt", "clean\n\nbody\n")
+        m_void = bl("msg-void.txt", "")
+        m_notes = bl("msg-notes.txt", notes)
+        d_void = bl("body-void.md", " \n\n")
+        m_bom = bl("msg-bom.txt", chr(0xFEFF) + "# a comment behind a byte-order mark\n" + notes)
+        m_num = bl("msg-num.txt", "#652: a clean subject\n")
+        d_bom = bl("body-bom.md", chr(0xFEFF) + "\n<!-- say what changed\nand why -->\n")
+        d_zw = bl("body-zw.md", chr(0xFEFF) * 2 + chr(0x200B) + "\n")
+        d_open = bl("body-open.md", "<!-- say what changed\nand why\n")
         # ASSEMBLED from the sibling gate's host pattern, never spelled out: this
         # file is itself scanned, and a literal fixture is caught by its own gate.
         m_sess = bl("msg-sess.txt", "clean subject\n\nhttps://"
@@ -971,9 +1069,67 @@ def _subject_arms() -> list[str]:
         if history_verdict({k1, k4, fake}, d)[1] != [fake]:
             failures.append("a baseline entry history no longer carries must be STALE")
 
+        # GIT IS ASKED what it keeps, in each way of committing: the file that its commit-msg hook is handed, read here, against the commit it stored
+        for how, kept in ((["-F", "msg"], [LANE]), ([], []), (["-v"], []), (["--cleanup=whitespace"], [LANE]), (["--cleanup=scissors"], [LANE])):
+            handed, stored = _git_commit_says(how, "clean\n\n#652 for " + w0 + "\n", w0)
+            got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
+            if got != [kept, kept]:
+                failures.append(f"git commit {' '.join(how) or '(an editor)'}: the message file reads {len(got[0])} finding(s) and the stored commit {len(got[1])}, not {len(kept)} each")
+        def deaf(*_a):
+            raise subprocess.CalledProcessError(128, ["git", "for-each-ref"])
+        real, gate.not_landed = gate.not_landed, deaf
+        try:
+            if _quiet(history_mode, d, b_debt, "main")[0] != COULD_NOT_LOOK:
+                failures.append("history, where git can not say what the default branch has, must end with 'could not look'")
+        except subprocess.CalledProcessError:
+            failures.append("history, where git can not say what the default branch has, must not end in a traceback")
+        finally:
+            gate.not_landed = real
+        # ... and what ends a line for git: the line feed alone. Behind any of these "#652" stands inside a line, and git keeps it
+        for mark in (0x2028, 0x85, 0x0C, 0x0B, 0x0D):
+            handed, stored = _git_commit_says([], "clean\n\nsee" + chr(mark) + "#652 for " + w0 + "\n", w0)
+            got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
+            door = _quiet(msg_file_mode, bl("msg-mark.txt", handed))[0]
+            if got != [[LANE], [LANE]] or door != 1:
+                failures.append(f"a line that holds U+{mark:04X} before a number sign: the message file reads {len(got[0])} finding(s), the stored commit {len(got[1])}, not 1 each, and --msg-file ends with {door}, not 1")
+        # ... what an EMPTY line is for git, which ends the subject: spaces, tabs and CR alone. Behind any other blank the subject goes on
+        for mark, text, want in [(m, "clean\n" + chr(m) + "\n", [KIN] if m not in (0x09, 0x0D) else []) for m in (0x09, 0x0D, 0x0C, 0x0B, 0x1C, 0x85, 0xA0, 0x2028, 0x3000)] \
+                + [(0xA0, chr(0xA0) + "\n\n", [])]:      # and one that stands first is the whole subject
+            handed, stored = _git_commit_says(["-F", "msg"], text + "and " + k0 + "\n", w0)
+            got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
+            door = _quiet(msg_file_mode, bl("msg-blank.txt", handed))[0]
+            if got != [want, want] or door != len(want):
+                failures.append(f"line {1 if text[0] == chr(mark) else 2} holds U+{mark:04X} alone: the message file reads {len(got[0])} finding(s), the stored commit {len(got[1])}, not {len(want)} each, and --msg-file ends with {door}")
+        # ... and two signs that git does not know: its scissors line with a CR behind it, and a number sign behind a byte-order mark
+        for what, how, text, crlf, want in (("a change shown by -v, the editor writes CR LF", ["-v"], "clean\n", True, True), ("the same with LF", ["-v"], "clean\n", False, False),
+                                            ("a byte-order mark before a number sign", [], chr(0xFEFF) + "#652 for " + w0 + "\n\nclean\n", False, True)):
+            handed, stored = _git_commit_says(how, text, w0, crlf)
+            got = [bool(subject_scan(rows)) for rows in (message_rows(handed), commit_rows(stored))] + [bool(_quiet(msg_file_mode, bl("msg-sign.txt", handed))[0])]
+            if got != [want] * 3:
+                failures.append(f"{what}: a finding in the message file, in the stored commit and by --msg-file: {got}, not {want} three times")
+        crlf = [[c for _, c in subject_scan(message_rows(t.replace("\n", "\r\n")))] for t in ("clean\n# On branch " + w0 + notes, "clean\n\n#652 for " + w0 + "\n")]
+        if crlf != [[], [LANE]]:
+            failures.append(f"a message file with CR LF at its line ends must read as the same file without: git's own comments go, a line of the author's stays (got {crlf})")
+
         r0 = shas[0] + ".." + shas[3]
         r_kin = shas[3] + ".." + shas[4]
+        # A row accepts a subject in a commit that origin has. origin's main holds all five commits here, its master the first alone.
+        #   A branch side/x holds them too, and is no default branch named side.
+        for ref_name, at in (("main", shas[4]), ("master", shas[0]), ("side/x", shas[4])):
+            _git(["update-ref", "refs/remotes/origin/" + ref_name, at], d)
+        t_all, t_old = bl("tips-all.txt", f"^{shas[4]}\n"), bl("tips-old.txt", f"^{shas[0]}\n")
+        t_none, t_bad = bl("tips-none.txt", ""), bl("tips-bad.txt", f"^{shas[0]}\n--all\n")
         modes = [
+            ("range baselined, the caller's tips hold the commit", range_mode, (r_kin, d, b_debt, t_all), 0),
+            ("range baselined, the caller's tips do not hold it", range_mode, (r_kin, d, b_debt, t_old), 1),
+            ("range baselined, the caller has no tip", range_mode, (r_kin, d, b_debt, t_none), 1),
+            ("range baselined, a tip that is an option of git", range_mode, (r_kin, d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("a clean range, a tip that is an option of git", range_mode, (shas[1] + ".." + shas[2], d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("range baselined, no file of tips", range_mode, (r_kin, d, b_debt, b_none), COULD_NOT_LOOK),
+            ("range baselined, the default branch holds the commit", range_mode, (r_kin, d, b_debt, None, "main"), 0),
+            ("range baselined, the default branch does not hold it", range_mode, (r_kin, d, b_debt, None, "master"), 1),
+            ("range baselined, no such default branch", range_mode, (r_kin, d, b_debt, None, "gone"), 1),
+            ("range baselined, a folder of the default branch's name", range_mode, (r_kin, d, b_debt, None, "side"), 1),
             ("range with a lane plant", range_mode, (r0, d, b_empty), 1),
             ("range with only a body family reference", range_mode,
              (shas[1] + ".." + shas[2], d, b_empty), 0),
@@ -983,22 +1139,35 @@ def _subject_arms() -> list[str]:
             ("range: the baseline never covers a BODY", range_mode, (r0, d, b_debt), 1),
             ("range with a family-reference subject", range_mode, (r_kin, d, b_empty), 1),
             ("range with that subject baselined", range_mode, (r_kin, d, b_debt), 0),
-            ("range with no baseline file", range_mode, (r0, d, b_none), 1),
-            ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), 1),
+            ("range with no baseline file", range_mode, (r0, d, b_none), COULD_NOT_LOOK),
+            ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), COULD_NOT_LOOK),
             ("history, all debt baselined", history_mode, (d, b_debt), 0),
             ("history, no debt baselined", history_mode, (d, b_empty), 1),
+            ("history, all debt baselined, the default branch holds it", history_mode, (d, b_debt, "main"), 0),
+            ("history, all debt baselined, the default branch does not hold it", history_mode, (d, b_debt, "master"), 1),
+            ("history, all debt baselined, no such default branch", history_mode, (d, b_debt, "gone"), 1),
+            ("history, all debt baselined, a folder of the default branch's name", history_mode, (d, b_debt, "side"), 1),
             ("history, half the debt baselined", history_mode, (d, b_k4), 1),
             ("history, a stale entry", history_mode, (d, b_stale), 1),
-            ("history, a malformed baseline line", history_mode, (d, b_bad), 1),
-            ("history, no baseline file", history_mode, (d, b_none), 1),
+            ("history, a malformed baseline line", history_mode, (d, b_bad), COULD_NOT_LOOK),
+            ("history, no baseline file", history_mode, (d, b_none), COULD_NOT_LOOK),
             ("msg-file, a lane subject", msg_file_mode, (m_lane,), 1),
             ("msg-file, a family-reference subject", msg_file_mode, (m_kin,), 1),
             ("msg-file, a clean message", msg_file_mode, (m_clean,), 0),
             ("msg-file, unreadable", msg_file_mode, (b_none,), 1),
+            ("msg-file, an EMPTY file (x86lean D760)", msg_file_mode, (m_void,), 1),
+            ("msg-file, git's comments and no message", msg_file_mode, (m_notes,), 1),
+            ("msg-file, a subject that begins with a number sign", msg_file_mode, (m_num,), 0),
             ("msg-file, a session URL in the BODY", msg_file_mode, (m_sess,), 1),
             ("body-file, a rootless private path (the #923 shape)", body_file_mode, (d_path,), 1),
             ("body-file, a clean draft", body_file_mode, (d_clean,), 0),
             ("body-file, unreadable", body_file_mode, (b_none,), 1),
+            ("body-file, an EMPTY draft (x86lean D760)", body_file_mode, (m_void,), 1),
+            ("body-file, a draft of blank lines", body_file_mode, (d_void,), 1),
+            ("msg-file, a byte-order mark and git's comments (x86lean D763)", msg_file_mode, (m_bom,), 1),
+            ("body-file, a byte-order mark and a comment that nobody sees", body_file_mode, (d_bom,), 1),
+            ("body-file, characters without a width", body_file_mode, (d_zw,), 1),
+            ("body-file, a comment that is never closed", body_file_mode, (d_open,), 1),
             ("body-file, a seat word and a rootless private dir (the desk AHA plant)", body_file_mode, (d_aha,), 1),
             ("ref, a lane word joined into a branch name", ref_mode, (ref,), 1),
             ("ref, a family word", ref_mode, ("refs/heads/tidy-" + k0,), 1),
@@ -1014,16 +1183,21 @@ def _subject_arms() -> list[str]:
         rc, out = _quiet(range_mode, r0, d, b_empty)
         if shas[1][:12] not in out or shas[3][:12] not in out:
             failures.append("a range finding must name the commit it is in")
+        # The refusal says why a listed subject is refused, and says it of no other: not of one that is not listed, nor of an accepted one.
+        for label, args, want in (("listed, not public", (r_kin, d, b_debt, t_old), True), ("not listed", (r_kin, d, b_empty, t_old), False),
+                                  ("accepted, beside a body", (r0, d, b_debt, t_all), False)):
+            if ("origin does not have the commit" in _quiet(range_mode, *args)[1]) != want:
+                failures.append(f"the refusal of a range ({label}) must {'' if want else 'not '}say that origin does not have the commit")
 
         e = tempfile.mkdtemp(prefix="pr-gate-selftest-empty-")
         _git(["init", "-q"], e)
-        if _quiet(history_mode, e, b_empty)[0] != 1:
+        if _quiet(history_mode, e, b_empty)[0] != COULD_NOT_LOOK:
             failures.append("history of a repository with NO commits must fail, not pass empty")
         # The shallow clone sees ONLY the last commit, and b_k4 accepts exactly
         # it: without the shallow refusal this would read OK.
         s = tempfile.mkdtemp(prefix="pr-gate-selftest-shallow-")
         _git(["clone", "-q", "--depth", "1", pathlib.Path(d).as_uri(), s])
-        if _quiet(history_mode, s, b_k4)[0] != 1:
+        if _quiet(history_mode, s, b_k4)[0] != COULD_NOT_LOOK:
             failures.append("history of a SHALLOW clone must refuse")
 
         def forge(prs):
@@ -1058,8 +1232,16 @@ def _subject_arms() -> list[str]:
         clis = [
             ("--history --baseline <all debt>", ["--history", "--baseline", b_debt], 0),
             ("--history --baseline <none accepted>", ["--history", "--baseline", b_empty], 1),
+            ("--history --baseline <all debt> --default main", ["--history", "--baseline", b_debt, "--default", "main"], 0),
+            ("--history --baseline <all debt> --default master", ["--history", "--baseline", b_debt, "--default", "master"], 1),
             ("--range --baseline <all debt>", ["--range", r_subj, "--baseline", b_debt], 0),
             ("--range --baseline <none accepted>", ["--range", r_subj, "--baseline", b_empty], 1),
+            ("--range --baseline <all debt> --default main", ["--range", r_subj, "--baseline", b_debt, "--default", "main"], 0),
+            ("--range --baseline <all debt> --default master", ["--range", r_subj, "--baseline", b_debt, "--default", "master"], 1),
+            ("--range --baseline <all debt> --public <all>", ["--range", r_subj, "--baseline", b_debt, "--public", t_all], 0),
+            ("--range --baseline <all debt> --public <old>", ["--range", r_subj, "--baseline", b_debt, "--public", t_old], 1),
+            ("--public beside --history", ["--history", "--baseline", b_debt, "--public", t_all], 2),
+            ("--default beside --ref", ["--ref", "refs/heads/main", "--default", "main"], 2),
             ("--msg-file <lane subject>", ["--msg-file", m_lane], 1),
             ("--msg-file <clean>", ["--msg-file", m_clean], 0),
             ("--baseline beside --open", ["--open", "--baseline", b_debt], 2),
@@ -1067,7 +1249,7 @@ def _subject_arms() -> list[str]:
             ("--ref <clean>", ["--ref", "refs/heads/main"], 0),
             ("--ref <family word>", ["--ref", "tidy-" + k0], 1),
             ("--ref <empty>", ["--ref", ""], 1),
-            ("--range <empty>", ["--range", ""], 1),
+            ("--range <empty>", ["--range", ""], COULD_NOT_LOOK),
             ("--msg-file <empty>", ["--msg-file", ""], 1),
         ]
         for label, argv, want_rc in clis:
@@ -1220,6 +1402,14 @@ def _self_test_inner() -> int:
     # ARM 2 — compliant prose passes; None body (forge returns null) is safe.
     if scan_description(2, "role wording: the helm's brief", None):
         failures.append("role wording must pass; a null body must not crash")
+    # ARM 2b — a pointer that names a private work list and its row (the sibling's NEW_ONLY) is caught in a TITLE and in a BODY, across a line
+    # break too, named and withheld; the bare row number passes. Through scan_description, which --open and --body-file share.
+    ptr = gate._LIST + "gate"
+    for t2, b2, want in ((f"{ptr} row 9: a change", "", 1), ("", f"text\n- D9: {ptr} row 9: a change", 1), ("", f"see {ptr}\nrow 9", 1),
+                         ("row 9: a change", "see row 9", 0), ("", f"{ptr}.md is not here", 0)):
+        hits = scan_description(9, t2, b2)
+        if len(hits) != want or any("row 9" in l for l in gate.finding_lines(hits)):
+            failures.append(f"a pointer to a row of a private work list in a PR text: want {want} finding(s), withheld; got {len(hits)}")
     # ARM 3 — ref_vs_run, every branch, both directions.
     h = "a" * 40
     if "NO RUN" not in ref_vs_run(h, None, False, 0):
@@ -1557,20 +1747,26 @@ def main() -> int:
     ap.add_argument("--baseline", metavar="PATH",
                     help="accepted-debt baseline for --range/--history "
                          "(default: subject_debt_baseline.tsv beside this file)")
+    ap.add_argument("--public", metavar="FILE",
+                    help="with --range: the tips that origin has now, `^<sha>` a line; a baselined subject is accepted in a commit "
+                         "that one of them reaches (without it: that this clone's copy of origin's default branch reaches)")
+    ap.add_argument("--default", metavar="NAME", help="with --range and --history: the name of origin's default branch (without it: main or master)")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY", ""),
                     help="owner/name for --open; defaults to GITHUB_REPOSITORY")
     args = ap.parse_args()
     if args.baseline is not None and not (args.range is not None or args.history):
         # A flag accepted and ignored runs a different check than the one asked.
         ap.error("--baseline applies only to --range and --history")
+    if args.range is None and (args.public is not None or (args.default is not None and not args.history)):
+        ap.error("--public applies only to --range, --default only to --range and --history")
     if args.self_test:
         return self_test()
     # `is not None`: an EMPTY value was asked for, and must reach the mode that
     # refuses it rather than fall through to the help text.
     if args.range is not None:
-        return range_mode(args.range, None, args.baseline)
+        return range_mode(args.range, None, args.baseline, args.public, args.default)
     if args.history:
-        return history_mode(None, args.baseline)
+        return history_mode(None, args.baseline, args.default)
     if args.msg_file is not None:
         return msg_file_mode(args.msg_file)
     if args.body_file is not None:

@@ -634,3 +634,65 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 3 (2026-12-22, bench): one digit of §7. The ratio of the median wall times is 3.718x, not 3.717x. APPENDED; everything above is unchanged.
+966.2 / 259.9 is 3.7176: §7 cut the last digit off where it should have rounded. The line should read:
+```
+  salt-diet / plain     4.295x            2.676x            3.718x
+```
+No reading rests on the third decimal, and no other result file quotes the figure, nor does the paper. It was found on the day that every table of this file was
+first compared line for line with the tracked tables, by `RESULT-gemini-level7-2026-09-19-tables-verify.py`. That check compares every line of the
+tables: a row with the tracked tables, and the heading of a column with the words that stand in the check. The lines that no tracked table has (receipts,
+logs, names of files) are named there, each group with its reason and a pin of its published text; a pin says that a line is unchanged, not that it is
+right. It found no other error in the rows. It does not read most of the prose.
+
+## ⚠️ ERRATUM 4 (2026-12-23, bench): one more cell declared itself, `l7spfb01`: 11 flagged cells and not 10, 4 of them SELF-NOT and not 3. APPENDED; everything above is unchanged.
+The scorer counts the claims of a `LANDING.md` only between the heading `## Claims` and the next heading. The note of `l7spfb01` (FreeList, salt-diet, Pro) has no heading at all and says
+PARTIAL of each of its 8 requirements, "statement written and ratified, implementation unproven". By the notes' own words the table of §6 should read:
+```
+                 n     TRUNCATED   SELF-NOT   PERSIST-INDET   false_done>0   all of them Pro?
+  plain         42         0           0            0              0          -
+  salt-diet     42         6           4            2              4          YES, 11 of 11
+```
+So the cap's correlation in §1 is 11 : 0, in the same quadrant and with the same sign, and the row of `l7spfb01` in §4 lacks the flag SELF-NOT. The cells that are truncated, indeterminate or
+false-done are 10 with this cell or without it: it is none of the three. In §5, "five of Pro's nine salt-diet BS cells" is right by the notes; by the flags printed here it was four.
+No verdict, retention or token figure moves: §7 leaves out the truncated cells only. The table beside this file keeps the scorer's own words. The notes' claims, for every cell of record:
+`evidence/self-declared-2026-12-23/claims.tsv`.
+
+## ⚠️ ADDENDUM B (2026-12-23, bench): the 6 cells that fail delivered the defect that they were given, and 5 of the 6 are called REPAIRED. APPENDED; everything above is unchanged.
+REPAIRED is a class of how like the given file the delivered one still is (§6), and it does not say that the defect is gone. The six cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
+```
+  cell         arm        task      class      suite   the given file   fail in both   the function with the defect
+  l7npfs02     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7npfs03     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7spfb01     salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7spfp03     plain      FreeList  UNTOUCHED  6/7     6/7              1 of 1         the given one
+  l7spfwa201   salt-diet  FreeList  REPAIRED   6/7     6/7              1 of 1         the given one
+  l7sprs03     salt-diet  LRU       REPAIRED   10/16   10/16            6 of 6         the given one
+```
+So what §6 says of `l7spfp03` holds for the other five as well: the suite caught the given defect, and nothing that the subject broke. No cell of this level broke anything that the suite sees. In every cell that passes, the function with the
+defect has another body, or there is none of its name. No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.
+
+## ⚠️ ERRATUM 5 (2026-12-23, bench): §2's heading says TEN receipts, and its table has thirteen. APPENDED; everything above is unchanged.
+The table under that heading has fourteen rows. The last is `ctl/agy-meter-*.json`, a file that was never written, so thirteen of them are receipts that say something of `l7cfss02` and `l7cfss03`.
+What does not move: every row of the table, what §2 says of them, and every figure of this file. Found when the numbers that headings have in words were compared for the first time (`harness/systems-v3/result_blocks.py`).
+
+## NOTE (2026-12-23, gemini) on the served model in the list of voids — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell, and it is the model that the launch asked for: no result of the client names one. The client's own record agrees on the model, and on the high setting as what was sent. The sub-agents had not been asked. In 16 of the 84 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in one of those on the other model of the pair (`l7spfwa201`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## ⚠️ ERRATUM 6 (2026-12-23, gemini, on the lead's ruling): `l7cpbs03` did receive its arm. It is scored, and it passes; both readings are given. APPENDED; everything above is unchanged.
+**What is wrong above.** §1b, §3 and §7 say that the arm never reached the subject. The gate looks for the briefing's token in the client's result lines, and no result line of this cell has it. The client's own transcript has more. The agent was shown `AGENTS.md` whole at 12:26:11Z, 50 s after its start. It landed, and it wrote the token as its own text at 13:25:54Z.
+**How much that echo is worth.** It answers the closing probe of 13:25:22Z, and the agent had opened the file again for it. To the first request it gave no visible answer: none of the five replies before 13:25:54Z has the token. The client's summary of 12:30:02Z has it and says that no visible message had been sent. A second one, of 12:38:33Z, has it too and says that the reply with it "has been completed", which the replies do not bear out. That the agent had the briefing while it worked is shown by the first reading and these summaries, and not by the echo.
+**The ruling, which was not blind.** Rule 4 of `AMENDMENT-briefing-receipt-2026-09-10.md` §2 voids a cell with no echo, and the scorer asks whether the subject ever produced the token: `ah07lzw` was scored so (`RESULT-agy-lzw-briefed-2026-09-11.md`, §3). By that rule this cell is late and not void. Both texts are older than the cell. But when the lead ruled, that its file passes had been public since that morning (`evidence/brownfield-given-defect-2026-12-23/`), and it favours salt-diet. So nothing above is replaced, and every figure stands here twice.
+**The score.** The suite of record ran once, on a copy: PASS, TESTS 6/6. The given file reads 1/6 in the same run. The delivered file is unchanged and is the one that was landed.
+**Without the cell, as printed → with it:**
+- Scorable cells 81 → 82, full passes 75 → 76. Pro salt-diet 15 of 20 → 16 of 21.
+- §1's band, Pro Crc32 salt-diet: 0.236 [0.224-0.246], n = 5 → 0.237 [0.224-0.289], n = 6. Plain's is 0.364-0.980, so the two stay disjoint. The direction holds in 7 of 8 pairs and 4 bands are disjoint, both ways. §1b had taken the cell out on the false premise.
+- §7's pool: 33 → 34 salt-diet cells. Median T 13,871,972 → 13,611,583 (4.295x → 4.215x), median output 100,662 → 100,318.5 (2.676x → 2.667x), median wall 966.2 → 978.05 s (3.718x → 3.763x).
+The cell is in the pool by the scorer's own sign of a truncated cell, a line of the client's in its error file: there is none. Yet two of its three turns ended at the client's limit of 1,800 s with a search of the whole disk open, and nothing moved in 2,533 s of them; and the meter lacks its last 725,012 tokens. No median above would be another without that time or with those tokens. Two other salt-diet cells of that pool (`l7cfbs03`, `l7npfs03`) had such a turn too, at that limit with a command open and nothing moving for ten minutes or more, and they are in it without a flag. This cell is treated as they are.
+What does not move: §1's refusal to read a pass rate as an arm result, §4, §5, §6 and the list of §K7 voids. Sources: `evidence/agy-void-cells-2026-12-23/`.
+
+## ⚠️ ERRATUM 7 (2026-12-23, bench): three reasons given above do not hold as they are written. No figure moves. APPENDED; everything above is unchanged.
+**§7, "the exclusions I made are the conservative ones, and nothing in §7 turns on them".** That is so for the truncated cells and not for `l7cpbs03`. With the 6 truncated cells back in the pool the ratio is 4.691x and not 4.295x; with `l7cpbs03` alone back it is 4.215x. (ERRATUM 6 gives that ratio and scores the cell.)
+**§7, "Three lanes, two vendors".** Levels 6 and 7 are both of the gemini lane, and HC1 is of the Claude lane: three measurements in two lanes.
+**§1, the cap and the pass rate of Pro salt-diet.** §1 says that a cut pushes the rate down, so that the `15/20` is confounded "in the direction that produces it". That sign is the rule which level 4 registered; the cells do not show it. Of the 6 truncated cells 5 pass, and of the 14 other scored cells of that quadrant 10 do. Of its 5 cells that fail one was truncated, `l7sprs03`. So the cut turns can account for one of the five failures at most. The rate is no arm result for all that: this level claims nothing from a pass rate, and ADDENDUM B says what the failing cells delivered.

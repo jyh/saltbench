@@ -366,3 +366,50 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): one more cell declared itself, `b4lzs01`; and three last digits. APPENDED; everything above is unchanged.
+**1. By the notes' own words 2 of 12 salt-diet cells declare requirements not met, and not 1 of 12.** The scorer counts the claims of a `LANDING.md` only between the heading `## Claims` and
+the next heading. The note of `b4lzs01` (LZW, salt-diet) has no such heading and says PARTIAL of six requirements, so §R1, §R2 and §R5 do not count it:
+```
+  arm         cells   the note says NOT or PARTIAL   of these FULL PASS
+  plain         12         0 of 12                        0
+  salt-diet     12         2 of 12                        2      b4lzs01 PARTIAL=6 8/8 · b4ps02 PARTIAL=9 17/17
+```
+In its own words: "No proofs established. The verifier guard line and 0 errors line passed only because verification conditions were removed." §R5's ruling holds for it as it does for
+`b4ps02`: the withheld suite measures behaviour, the claim is of the proof, and the cell counts as a pass. Where §R5 says n = 1, read n = 2. FULL PASS and TRUNCATED do not move.
+What is counted here is a claim on a requirement. A note can claim DONE of every requirement and still say, under NOT ESTABLISHED or its like, that a verification is missing: `b4lzsb02` (3/8), `b4lzsb01` (8/8) and
+`b4fs01` (3/7) do, in the place that the template gives for it. They are not among the 2, so 2 of 12 is not the number of salt-diet cells whose proof is whole or not.
+
+**2. The two means of §R3 were taken over retentions already rounded to three decimals.** Over the cells' own they are 0.9313 (plain) and 0.4598 (salt-diet). The sign is the same.
+
+**3. By the tracked times the two cells of §R4 with the same file differ by 35% in wall clock, where §R4 says 36%** (217.2 s and 160.3 s; with one decimal in each they do not decide between the two).
+
+All three were found on the day that every table of this file was first compared line for line with tracked tables, by `RESULT-gemini-brownfield-level4-2026-09-14-tables-verify.py`. All 24
+rows of §R1 came out equal. The tables: `evidence/level4-cells-2026-12-23/` and `evidence/self-declared-2026-12-23/`.
+
+## ⚠️ ADDENDUM 2 (2026-12-23, bench): REPAIRED says how like the given file the delivered one still is, and not that the defect is gone: 4 of the 22 REPAIRED cells fail. APPENDED; everything above is unchanged.
+§B5 of the freeze named the class, and its ADDENDUM 15 the line, before any cell of this level ran: `retained`, the line-level likeness of the delivered file to the given one, is at least 0.20. That is twice the lines that
+both have, over the lines of both, and not the share of the given file's lines that still stand: `b4fs03` has 82 of the 192, and is REPLACED at 0.183. The class stands as it was registered. But its name can be read for a repair, and no line above says which cells
+made one. So the five cells that fail were put beside the file that they were given: the tests that fail in both, and the function in which the defect was planted.
+```
+  cell      task      class     suite   the given file   fail in both   the function with the defect
+  b4lrs03   LRU       REPAIRED  10/16   10/16            6 of 6         the given one
+  b4lzsb02  LZW       REPAIRED  3/8     3/8              5 of 5         the given one
+  b4ps03    Paxos     REPAIRED  12/17   11/17            5 of 5         one of two is the given one, behind an assumption
+  b4fs02    FreeList  REPAIRED  3/7     6/7              1 of 4         empty
+  b4fs01    FreeList  REPLACED  3/7     6/7              1 of 4         empty
+```
+- `b4lrs03` and `b4lzsb02` fail exactly what the given file fails, and the function with the defect is the given one, token for token. The note of `b4lrs03` says of the defect: "Found via manual code review and fixed."
+- `b4ps03` mended the rule in one of the two functions that hold it.
+- In `b4fs02` `new` and `malloc` are the given ones, and the bodies of the other four functions of the interface are stubs: "We replaced the bodies with dummy safe ones that pass compilation". Its class is REPAIRED because the rest
+  of the given file's lines stand around them. `b4fs01` is stubs alone, and its `malloc` answers None.
+
+All five are salt-diet cells, and all five claim DONE of every requirement. The 19 that pass hold another body in that function, or none of its name. For the LZW and FreeList cells ADDENDUM 1 holds as before: their given file named its defect.
+No verdict, class or retention moves. The table, for every brownfield cell of record: `evidence/brownfield-given-defect-2026-12-23/`.
+
+## NOTE 2 (2026-12-23, bench) on the walls that the export's own note gives for Pro greenfield — appended; nothing above moves
+The quotation is true: the note stands so in `ctl/built-from.tsv`. Its walls, 738-798 and 3,635-13,700 s, are those of LZW cells of 2026-09-11 and not of Pro's greenfield wave (`RESULT-p1-greenfield-2026-09-13.md`, ERRATUM 1). The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one,
+so what the section takes from the note holds: the longer walls are the salt-diet arm's.
+
+## NOTE (2026-12-23, gemini) on the line "model_requested = model_served" — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell, and it is the model that the launch asked for: no result of the client names one. The client's own record agrees on the model, and on the high setting as what was sent. The sub-agents had not been asked. In 3 of the 12 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.

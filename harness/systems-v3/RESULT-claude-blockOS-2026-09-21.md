@@ -88,3 +88,29 @@ one is a lower bound and every one is far above this block's ratio. `ratio-corre
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): the two sentences under §2's table still have the figures of 22 cells. APPENDED; everything above is unchanged.
+When `clbtcp02` and `clbtcp03` landed on 2026-09-22, §2's table was made again for 24 cells. The sentences under it were not, and neither was §5.
+The note at the top says that §1 states the change of the headline ratio; §1 does not give it. By `blockOS-cells.tsv` they should read:
+```
+  §2, the headline   the median COST ratio is 1.40x         (printed 1.23×: the rounded medians of the cells without the two late ones; unrounded, 1.22×)
+  §2, the next line  plain's median COST is $10.57          (printed $12.08: the median of the 10 plain cells without them)
+  §5, the cells      24 of 24 fired and landed; retention 24 cells, 0 REFUSED, class and retained equal on all 24; claude-opus-5 on 24 of 24
+```
+The printed ratio was the lower one, so the slip flattered salt-diet. What the sentences say holds with 1.40x: it is still far below the three Sonnet
+ratios, and this block still cannot say why. The census has had 1.40x since its ADDENDUM 18 (§X4). Found by
+`RESULT-claude-blockOS-2026-09-21-tables-verify.py`, which compares every row of
+this file's tables with the tracked tables, and their headings with the words that stand in the check, but for two blocks: §1's comparison of the
+two exports and §5's lines are held to their published text only. A later change of one is seen; an error that it had when it was published is not.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): the cap is not what sets this block's ratio of medians apart. APPENDED; everything above is unchanged.
+1. **The title and §2 call this cost ratio "a measurement rather than a bound", because no cap bound here, and call those of blocks SG, SS and SBS lower bounds.** For the ratios of totals the cap does make that difference. For the ratios of medians it makes none: in none of the three does a cell that it stopped hold the median of its arm or stand below it (their errata of today).
+2. **Nor is the ratio of this block exact.** The meter also marks a cell in which a turn was interrupted: the client stops writing the usage of such a turn where the interrupt lands, so the cell cost more than the meter has, and how much more is not measured. Four such cells stand at or below a median here, and two of them hold it.
+   In dollars: `clbtcp01` (plain, place 3 of 12, x1.077), `clbtzp03` (plain, place 6 of 12, which holds the median), `clbtcs01` (salt-diet, place 2 of 12, x2.068) and `clbtls01` (salt-diet, place 7 of 12, which holds the median).
+   In T: `clbtcp01` (plain, place 4 of 12, x1.008), `clbtzp03` (plain, place 5 of 12, x1.004), `clbtcs01` (salt-diet, place 3 of 12, x2.066) and `clbtls01` (salt-diet, place 7 of 12, which holds the median). (After the x: how many times the meter's own figure for the cell the median is, of the two cells that hold it the lower one. The mark matters only if the cell cost that much.)
+   Both arms have them, so the true ratio can be higher or lower than 1.40x.
+3. **§2 leaves open whether the low ratio comes from Opus, from a measurement without a cap, or from both.** For the medians the second is out. Block SBS has the same 4 problems, the same field and the same treatment on Sonnet, with 12 cells an arm in both blocks: 4.70x there and 1.40x here in dollars, 7.21x and 1.60x in T.
+   Of the factors of the design only the model differs between the two, and the model is a team here: an Opus condition is an Opus head with Sonnet and Fable workers, a Sonnet condition is Sonnet in every role (`AMENDMENT-claude-lane-B-2026-09-16.md`, §Q5 item 1).
+   The same freeze registers what goes with the model: the role text is the same in both and is false in a Sonnet cell (§Q5 item 2), a cap in dollars is another budget in tokens for each model (§Q5 item 3), and in a Sonnet cell the model of every sub-agent is forced and the Agent tool has no `model` parameter (A2.2).
+   It is a reading of two blocks after their results were known. The registered reading is the arm within a condition (§Q6 rule 7), and the freeze says that it can establish nothing about Opus versus Sonnet as models (§Q8 item 2).
+No count, cost or ratio moves. Found by the seat `paper`.

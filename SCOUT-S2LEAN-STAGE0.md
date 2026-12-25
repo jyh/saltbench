@@ -1879,3 +1879,19 @@ The clause governs **future** runs only.
 The understanding arm (`a5`, P+U), the reuse probe (stage C with the stage-B artifact beside the view: `a6`, `a7`; C0 = `a0`),
 the thirty ids (U15 + the next fifteen unflagged, k = 66), the client re-pin and the stage's own config dir and state root.
 Cited by name and date, not by a number, because this repository already has four amendment registries.
+
+#### Addendum to amendment 5's RESULT (2026-12-22, bench): one of the treatment's seven failures had a whole proof, in another file. APPENDED; everything above is unchanged.
+
+`ep-f0b0b555` (problem 73, `a2`, cap 100) worked in `scratch.lean`. At call 99 that file compiled with no message, and call 100 looked in it for the word `sorry` and found none. The cap fell there: the
+task's own file still said `by sorry`, and the referee read that file. **The class of record stays `AXIOMS_FAIL`**, by the rule that the task's file is what counts, and the rule was the same for every arm.
+
+Put where the task wants it, that proof is a **PASS** of the referee of record: the three standard axioms, statements identical, the kernel's replay good (2026-12-22, `evidence/s2lean-unproven-2026-12-22/referee.tsv`, with
+two controls). So three sentences above say more than was known:
+
+- "`a2` matched the control's SET", fifteen agreements out of fifteen, is true of the classes. With this proof counted the treatment has 9 of 15, and `a2` vs `a0` reads b = 0, c = 1. **The registered reading does not move: INDISTINGUISHABLE.**
+- "Not detectable at k = 15" stands for the same reason; one episode is no effect, and the plain arm's two attempts at problem 73 were cut as well, with less written.
+- `sorryAx` in the referee's answer says what the task's file held. It does not say how far an episode was.
+
+**How it was looked for:** all 49 unproven episodes of stage B, every arm, both models, every Lean file that they left (20), by what a declaration says and not by its name: both specifications in it, however it joins them. Five files state the equivalence or deny it. One is this
+proof. One is Opus's (`ep-2714f8d2`, placebo, problem 112) and does not compile, neither as it stands (two `rewrite` steps fail) nor in the template. One has two holes. Two are disproofs on problems 96 and 127, which the triage already calls looser than the agent's text. A proof that was
+overwritten, or that never stood in one file, is not seen by this.

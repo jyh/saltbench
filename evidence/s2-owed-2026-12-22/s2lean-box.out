@@ -1,0 +1,16 @@
+S2 OWED s2lean box: 12 steps, harness ~/bench-dry/r351-575/box/h, run folder ~/bench-dry/r351-575/box/run-l, config folder ~/bench-dry/r351-575/box/cfg-l
+GREEN 1/12 the table names every file as it stands (0 s)
+GREEN 2/12 the folders are there (0 s)
+GREEN 3/12 the client is the pinned one (0 s)
+GREEN 4/12 the agent's settings, in its config folder (0 s)
+GREEN 5/12 the screen's own test (0 s)
+GREEN 6/12 the agent is told what the screen refuses (0 s)
+GREEN 7/12 ground truth on the box is refused (107 s)
+GREEN 8/12 each launcher refuses a blind agent and a missing receipt (5 s)
+GREEN 9/12 the agent's fence, by the pinned client; writes the receipt (3 s)
+RED   10/12 the controls' record is this checker's, stage A (0 s)
+    rc 3 · ~/bench-dry/r351-575/box/logs-s2lean-box/10.log
+      REFUSE: cannot read ~/bench-dry/r351-575/box/run-l/state/s2-controls.json: [Errno 2] No such file or directory: '~/bench-dry/r351-575/box/run-l/state/s2-controls.json'
+      CONTROLS GATE REFUSE (~/bench-dry/r351-575/box/run-l/state/s2-controls.json, 0 checked, 2 required)
+STOPPED at 10 of 12: 2 not run
+exit 1

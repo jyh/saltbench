@@ -1,0 +1,128 @@
+CALLER Aesop.Frontend.Command | _private.Aesop.Frontend.Command.0.Aesop.Frontend.Parser.evalStatsReport?.unsafe_1 | [Lean.evalConstCheck] | Name → CoreM Aesop.StatsReport
+CALLER Aesop.Frontend.Tactic | Aesop.Frontend.elabConfigUnsafe | [Lean.Meta.evalExpr'] | {α : Type} → Name → Syntax → TermElabM α
+CALLER Aesop.RuleTac.Tactic | Aesop.RuleTac.ruleTacImpl | [Lean.evalConst] | Name → Aesop.RuleTac
+CALLER Aesop.RuleTac.Tactic | Aesop.RuleTac.singleRuleTacImpl | [Lean.evalConst] | Name → Aesop.RuleTac
+CALLER Aesop.RuleTac.Tactic | Aesop.RuleTac.tacGenImpl | [Lean.evalConst] | Name → Aesop.RuleTac
+CALLER Aesop.RuleTac.Tactic | Aesop.RuleTac.tacticMImpl | [Lean.evalConst] | Name → Aesop.RuleTac
+CALLER Batteries.CodeAction.Attr | Batteries.CodeAction.mkTacticCodeAction.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id Batteries.CodeAction.TacticCodeAction
+CALLER Batteries.CodeAction.Attr | Batteries.CodeAction.mkTacticSeqCodeAction.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id Batteries.CodeAction.TacticSeqCodeAction
+CALLER Batteries.Tactic.Congr | Batteries.Tactic.evalUnsafe._@.Batteries.Tactic.Congr.2210341248._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Batteries.Tactic.Congr.Config
+CALLER Batteries.Tactic.GeneralizeProofs | Batteries.Tactic.GeneralizeProofs.evalUnsafe._@.Batteries.Tactic.GeneralizeProofs.1855569299._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Batteries.Tactic.GeneralizeProofs.Config
+CALLER Batteries.Tactic.Lint.Basic | _private.Batteries.Tactic.Lint.Basic.0.Batteries.Tactic.Lint.getLinter.unsafe_1 | [Lean.evalConstCheck] | Name → Name → CoreM Batteries.Tactic.Lint.NamedLinter
+CALLER Batteries.Tactic.PrintPrefix | Batteries.Tactic.evalUnsafe._@.Batteries.Tactic.PrintPrefix.656406671._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Batteries.Tactic.PrintPrefixConfig
+CALLER Lean.Attributes | Lean.mkAttributeImplOfConstantUnsafe | [Lean.Environment.evalConst] | Environment → Options → Name → Except String AttributeImpl
+CALLER Lean.Compiler.InitAttr | _private.Lean.Compiler.InitAttr.0.Lean.runInitAttrs | [Lean.Environment.evalConst] | Environment → Options → IO Unit
+CALLER Lean.Compiler.LCNF.PassManager | _private.Lean.Compiler.LCNF.PassManager.0.Lean.Compiler.LCNF.PassInstaller.getPassInstallerUnsafe | [Lean.Environment.evalConstCheck] | Name → CoreM Compiler.LCNF.PassInstaller
+CALLER Lean.Compiler.LCNF.Simp.ConstantFold | _private.Lean.Compiler.LCNF.Simp.ConstantFold.0.Lean.Compiler.LCNF.Simp.ConstantFold.getFolderCoreUnsafe | [Lean.Environment.evalConstCheck] | Environment → Options → Name → ExceptT String Id Compiler.LCNF.Simp.ConstantFold.Folder
+CALLER Lean.Elab.BuiltinEvalCommand | Lean.Elab.Command.elabEvalCoreUnsafe | [Lean.evalConst] | Bool → Syntax → Syntax → Option Expr → CommandElabM Unit
+CALLER Lean.Elab.BuiltinNotation | _private.Lean.Elab.BuiltinNotation.0.Lean.Elab.Term.elabRunElab.unsafe_3 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM (Option Expr → TermElabM Expr)
+CALLER Lean.Elab.BuiltinNotation | _private.Lean.Elab.BuiltinNotation.0.Lean.Elab.Term.elabRunElab.unsafe_6 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM (TermElabM Expr)
+CALLER Lean.Elab.BuiltinTerm | _private.Lean.Elab.BuiltinTerm.0.Lean.Elab.Term.evalFilePathUnsafe | [Lean.Elab.Term.evalTerm] | Syntax → TermElabM System.FilePath
+CALLER Lean.Elab.DocString | _private.Lean.Elab.DocString.0.Lean.Doc.codeBlockExpandersForUnsafe | [Lean.evalConst] | Ident →   TermElabM (Array (Name × (StrLit → StateT (Array (TSyntax `doc_arg)) Doc.DocM (Doc.Block ElabInline ElabBlock))))
+CALLER Lean.Elab.DocString | _private.Lean.Elab.DocString.0.Lean.Doc.codeBlockSuggestionsUnsafe | [Lean.evalConst] | TermElabM (Array (StrLit → Doc.DocM (Array Doc.CodeBlockSuggestion)))
+CALLER Lean.Elab.DocString | _private.Lean.Elab.DocString.0.Lean.Doc.codeSuggestionsUnsafe | [Lean.evalConst] | TermElabM (Array (StrLit → Doc.DocM (Array Doc.CodeSuggestion)))
+CALLER Lean.Elab.DocString | _private.Lean.Elab.DocString.0.Lean.Doc.commandExpandersForUnsafe | [Lean.evalConst] | Ident → TermElabM (Array (Name × StateT (Array (TSyntax `doc_arg)) Doc.DocM (Doc.Block ElabInline ElabBlock)))
+CALLER Lean.Elab.DocString | _private.Lean.Elab.DocString.0.Lean.Doc.directiveExpandersForUnsafe | [Lean.evalConst] | Ident →   TermElabM     (Array (Name × (TSyntaxArray `block → StateT (Array (TSyntax `doc_arg)) Doc.DocM (Doc.Block ElabInline ElabBlock))))
+CALLER Lean.Elab.DocString | _private.Lean.Elab.DocString.0.Lean.Doc.roleExpandersForUnsafe | [Lean.evalConst] | Ident →   TermElabM (Array (Name × (TSyntaxArray `inline → StateT (Array (TSyntax `doc_arg)) Doc.DocM (Doc.Inline ElabInline))))
+CALLER Lean.Elab.DocString.Builtin.Keywords | _private.Lean.Elab.DocString.Builtin.Keywords.0.Lean.Doc.namedParserHasAtomPrefixUnsafe | [Lean.evalConstCheck] | List String → Name → TermElabM Bool
+CALLER Lean.Elab.DocString.Builtin.Keywords | _private.Lean.Elab.DocString.Builtin.Keywords.0.Lean.Doc.parserDescrNameHasAtomsUnsafe | [Lean.evalConstCheck] | List String → Name → TermElabM Bool
+CALLER Lean.Elab.DocString.Builtin.Postponed | _private.Lean.Elab.DocString.Builtin.Postponed.0.Lean.Doc.getHandlerUnsafe | [Lean.evalConstCheck] | Name → TermElabM Doc.PostponedCheckHandler
+CALLER Lean.Elab.ErrorExplanation | _private.Lean.Elab.ErrorExplanation.0.Lean.Elab.ErrorExplanation.elabRegisterErrorExplanation.unsafe_1 | [Lean.Meta.evalExpr] | TSyntax `term → Expr → TermElabM ErrorExplanation.Metadata
+CALLER Lean.Elab.Eval | Lean.Elab.Term.evalTerm | [Lean.Meta.evalExpr] | (α : Type) → Expr → Syntax → optParam DefinitionSafety DefinitionSafety.safe → TermElabM α
+CALLER Lean.Elab.Tactic.BuiltinTactic | _private.Lean.Elab.Tactic.BuiltinTactic.0.Lean.Elab.Tactic.evalRunTac.unsafe_1 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM (Tactic.TacticM Unit)
+CALLER Lean.Elab.Tactic.BVDecide.Frontend.Attr | Lean.Elab.Tactic.BVDecide.Frontend.evalUnsafe._@.Lean.Elab.Tactic.BVDecide.Frontend.Attr.644698046._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Tactic.BVDecide.Frontend.BVDecideConfig
+CALLER Lean.Elab.Tactic.Do.VCGen.Basic | Lean.Elab.Tactic.Do.evalUnsafe._@.Lean.Elab.Tactic.Do.VCGen.Basic.3659318125._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Tactic.Do.VCGen.Config
+CALLER Lean.Elab.Tactic.ElabTerm | _private.Lean.Elab.Tactic.ElabTerm.0.Lean.Elab.Tactic.elabNativeDecideCoreUnsafe | [Lean.evalConst] | Name → Expr → Tactic.TacticM Expr
+CALLER Lean.Elab.Tactic.ElabTerm | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.ElabTerm.1350635058._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Parser.Tactic.DecideConfig
+CALLER Lean.Elab.Tactic.Grind.Main | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Grind.Main.2210493511._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Grind.ConfigInteractive
+CALLER Lean.Elab.Tactic.Grind.Main | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Grind.Main.2289994934._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Grind.Config
+CALLER Lean.Elab.Tactic.Grind.Main | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Grind.Main.3698851736._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Grind.GrobnerConfig
+CALLER Lean.Elab.Tactic.Grind.Main | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Grind.Main.84924930._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Grind.CutsatConfig
+CALLER Lean.Elab.Tactic.Guard | _private.Lean.Elab.Tactic.Guard.0.Lean.Elab.Tactic.GuardExpr.evalGuardCmd.unsafe_1 | [Lean.Meta.evalExpr] | Expr → MetaM Bool
+CALLER Lean.Elab.Tactic.Lets | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Lets.3494133133._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM LiftLetsConfig
+CALLER Lean.Elab.Tactic.Lets | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Lets.747541921._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM ExtractLetsConfig
+CALLER Lean.Elab.Tactic.LibrarySearch | Lean.Elab.LibrarySearch.evalUnsafe._@.Lean.Elab.Tactic.LibrarySearch.3101845204._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Parser.Tactic.LibrarySearchConfig
+CALLER Lean.Elab.Tactic.NormCast | Lean.Elab.Tactic.NormCast.evalUnsafe._@.Lean.Elab.Tactic.NormCast.121220554._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Simp.NormCastConfig
+CALLER Lean.Elab.Tactic.Omega.Frontend | Lean.Elab.Tactic.Omega.evalUnsafe._@.Lean.Elab.Tactic.Omega.Frontend.557348481._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Omega.OmegaConfig
+CALLER Lean.Elab.Tactic.Rewrite | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Rewrite.3370143866._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Rewrite.Config
+CALLER Lean.Elab.Tactic.Simp | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Simp.3154681474._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM DSimp.Config
+CALLER Lean.Elab.Tactic.Simp | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Simp.3843638147._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Simp.ConfigCtx
+CALLER Lean.Elab.Tactic.Simp | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Simp.787730192._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Simp.Config
+CALLER Lean.Elab.Tactic.SolveByElim | Lean.Elab.Tactic.SolveByElim.evalUnsafe._@.Lean.Elab.Tactic.SolveByElim.1139721728._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM SolveByElim.SolveByElimConfig
+CALLER Lean.Elab.Tactic.SolveByElim | Lean.Elab.Tactic.SolveByElim.evalUnsafe._@.Lean.Elab.Tactic.SolveByElim.2355134626._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM SolveByElim.ApplyRulesConfig
+CALLER Lean.Elab.Tactic.Try | _private.Lean.Elab.Tactic.Try.0.Lean.Elab.Tactic.Try.mkTryEvalSuggestStxUnsafe | [Lean.evalConst] | MVarId → Try.Info → MetaM (TSyntax `tactic)
+CALLER Lean.Elab.Tactic.Try | Lean.Elab.Tactic.evalUnsafe._@.Lean.Elab.Tactic.Try.1887040225._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Try.Config
+CALLER Lean.Elab.Util | _private.Lean.Elab.Util.0.Lean.Elab.evalSyntaxConstantUnsafe | [Lean.Environment.evalConstCheck] | Environment → Options → Name → ExceptT String Id Syntax
+CALLER Lean.Environment | Lean.Environment.evalConstCheck | [Lean.Environment.evalConst] | (α : Type) → Environment → Options → Name → Name → ExceptT String Id α
+CALLER Lean.KeyedDeclsAttribute | Lean.KeyedDeclsAttribute.init | [Lean.Environment.evalConstCheck, Lean.evalConstCheck] | {γ : Type} → KeyedDeclsAttribute.Def γ → autoParam Name KeyedDeclsAttribute.init._auto_1 → IO (KeyedDeclsAttribute γ)
+CALLER Lean.LibrarySuggestions.Basic | Lean.LibrarySuggestions.getSelectorImpl | [Lean.evalConstCheck] | MetaM (Option LibrarySuggestions.Selector)
+CALLER Lean.LibrarySuggestions.SineQuaNon | Lean.LibrarySuggestions.SineQuaNon.initFn._@.Lean.LibrarySuggestions.SineQuaNon.3150116579._hygCtx._hyg.2 | [Lean.Environment.unsafeRunMetaM] | IO (PersistentEnvExtension (NameMap (List (Name × Float))) Empty (Array (Array (NameMap (List (Name × Float))))))
+CALLER Lean.LibrarySuggestions.SymbolFrequency | Lean.LibrarySuggestions.initFn._@.Lean.LibrarySuggestions.SymbolFrequency.2500448450._hygCtx._hyg.2 | [Lean.Environment.unsafeRunMetaM] | IO (PersistentEnvExtension (NameMap ℕ) Empty (Array (Array (NameMap ℕ))))
+CALLER Lean.Linter.MissingDocs | Lean.Linter.MissingDocs.mkHandlerUnsafe | [Lean.Environment.evalConst] | Name → ImportM Linter.MissingDocs.Handler
+CALLER Lean.Linter.UnusedVariables | Lean.Linter.mkIgnoreFnImpl | [Lean.Environment.evalConst] | Name → ImportM Linter.IgnoreFunction
+CALLER Lean.Meta.Eval | Lean.Meta.evalExprCore | [Lean.evalConst] | (α : Type) → Expr → (Expr → MetaM Unit) → optParam DefinitionSafety DefinitionSafety.safe → optParam Bool true → MetaM α
+CALLER Lean.Meta.Offset | _private.Lean.Meta.Offset.0.Lean.Meta.isNatZero | [Lean.Meta.evalNat] | Expr → MetaM Bool
+CALLER Lean.Meta.Offset | Lean.Meta.isDefEqOffset | [Lean.Meta.evalNat] | Expr → Expr → MetaM LBool
+CALLER Lean.Meta.Offset | Lean.Meta.isOffset?._unsafe_rec | [Lean.Meta.evalNat] | Expr → OptionT MetaM (Expr × ℕ)
+CALLER Lean.Meta.ReduceEval | Lean.Meta.instReduceEvalNat._private_1 | [Lean.Meta.evalNat] | Expr → MetaM ℕ
+CALLER Lean.Meta.Tactic.Grind.EMatch | _private.Lean.Meta.Tactic.Grind.EMatch.0.Lean.Meta.Grind.EMatch.processOffset | [Lean.Meta.evalNat] | Grind.EMatch.Choice → Option Grind.GenPatternInfo → Expr → ℕ → Expr → Grind.EMatch.M Unit
+CALLER Lean.Meta.Tactic.Simp.Arith.Nat.Basic | _private.Lean.Meta.Tactic.Simp.Arith.Nat.Basic.0.Lean.Meta.Simp.Arith.Nat.ToLinear.toLinearExpr.visit._unsafe_rec | [Lean.Meta.evalNat] | Expr → Simp.Arith.Nat.ToLinear.M Simp.Arith.Nat.LinearExpr
+CALLER Lean.Meta.Tactic.Simp.BuiltinSimprocs.BitVec | BitVec.reduceBitVecOfFin | [Lean.Meta.evalNat] | Simp.DSimproc
+CALLER Lean.Meta.Tactic.Simp.BuiltinSimprocs.Fin | Fin.reduceFinMk | [Lean.Meta.evalNat] | Simp.DSimproc
+CALLER Lean.Meta.Tactic.Simp.Simproc | Lean.Meta.Simp.getSimprocFromDeclImpl | [Lean.Environment.evalConst] | Name → ImportM (Simp.Simproc ⊕ Simp.DSimproc)
+CALLER Lean.Meta.Tactic.UnifyEq | _private.Lean.Meta.Tactic.UnifyEq.0.Lean.Meta.toOffset? | [Lean.Meta.evalNat] | Expr → MetaM (Option (Expr × ℕ))
+CALLER Lean.Meta.WHNF | Lean.Meta.reduceBoolNativeUnsafe | [Lean.evalConstCheck] | Name → MetaM Bool
+CALLER Lean.Meta.WHNF | Lean.Meta.reduceNative? | [Lean.Meta.reduceBoolNative, Lean.Meta.reduceNatNative] | Expr → MetaM (Option Expr)
+CALLER Lean.Meta.WHNF | Lean.Meta.reduceNatNativeUnsafe | [Lean.evalConstCheck] | Name → MetaM ℕ
+CALLER Lean.MonadEnv | Lean.evalConst | [Lean.Environment.evalConst] | {m : Type → Type} →   [Monad m] → [MonadEnv m] → [MonadError m] → [MonadOptions m] → (α : Type) → Name → optParam Bool true → m α
+CALLER Lean.MonadEnv | Lean.evalConstCheck | [Lean.Environment.evalConstCheck] | {m : Type → Type} → [Monad m] → [MonadEnv m] → [MonadError m] → [MonadOptions m] → (α : Type) → Name → Name → m α
+CALLER Lean.Parser.Extension | Lean.Parser.mkParserOfConstantUnsafe | [Lean.Environment.evalConst] | Name → (ParserDescr → ImportM Parser.Parser) → ImportM (Bool × Parser.Parser)
+CALLER Lean.ParserCompiler | Lean.ParserCompiler.registerParserCompiler | [Lean.evalConstCheck] | {α : Type} → ParserCompiler.Context α → IO Unit
+CALLER Lean.ParserCompiler.Attribute | Lean.ParserCompiler.CombinatorAttribute.runDeclFor | [Lean.evalConst] | {α : Type} → ParserCompiler.CombinatorAttribute → Name → CoreM α
+CALLER Lean.PrettyPrinter.Basic | Lean.PrettyPrinter.runForNodeKind | [Lean.evalConst] | {α : Type} → KeyedDeclsAttribute α → SyntaxNodeKind → (ParserDescr → CoreM α) → CoreM α
+CALLER Lean.PrettyPrinter.Delaborator.Builtins | _private.Lean.PrettyPrinter.Delaborator.Builtins.0.Lean.PrettyPrinter.Delaborator.evalSyntaxConstantUnsafe | [Lean.Environment.evalConstCheck] | Environment → Options → Name → ExceptT String Id Syntax
+CALLER Lean.Server.CodeActions.Attr | _private.Lean.Server.CodeActions.Attr.0.Lean.CodeAction.mkCommandCodeAction.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id CodeAction.CommandCodeAction
+CALLER Lean.Server.CodeActions.Attr | _private.Lean.Server.CodeActions.Attr.0.Lean.CodeAction.mkHoleCodeAction.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id CodeAction.HoleCodeAction
+CALLER Lean.Server.CodeActions.Basic | _private.Lean.Server.CodeActions.Basic.0.Lean.Server.evalCodeActionProviderUnsafe | [Lean.evalConstCheck] | {M : Type → Type} → [MonadEnv M] → [MonadOptions M] → [MonadError M] → [Monad M] → Name → M Server.CodeActionProvider
+CALLER Lean.Server.Rpc.RequestHandling | _private.Lean.Server.Rpc.RequestHandling.0.Lean.Server.evalRpcProcedureUnsafe | [Lean.Environment.evalConstCheck] | Environment → Options → Name → Except String Server.RpcProcedure
+CALLER Lean.Util.TestExtern | elabTestExtern | [Lean.Meta.evalExpr] | CommandElab
+CALLER Lean.Widget.UserWidget | _private.Lean.Widget.UserWidget.0.Lean.Widget.evalModuleUnsafe | [Lean.Meta.evalExpr'] | Expr → MetaM Widget.Module
+CALLER Lean.Widget.UserWidget | _private.Lean.Widget.UserWidget.0.Lean.Widget.evalUserWidgetDefinitionUnsafe | [Lean.Environment.evalConstCheck] | {m : Type → Type} → [Monad m] → [MonadEnv m] → [MonadOptions m] → [MonadError m] → Name → m Widget.UserWidgetDefinition
+CALLER Lean.Widget.UserWidget | _private.Lean.Widget.UserWidget.0.Lean.Widget.evalWidgetInstanceUnsafe | [Lean.Meta.evalExpr'] | Expr → MetaM Widget.WidgetInstance
+CALLER Mathlib.Analysis.Real.Pi.Bounds | _private.Mathlib.Analysis.Real.Pi.Bounds.0.Real.«_aux_Mathlib_Analysis_Real_Pi_Bounds___elabRules_Real_tacticPi_lower_bound[_,,]_1».unsafe_1 | [Lean.Meta.evalExpr] | Expr → MetaM ℚ
+CALLER Mathlib.Analysis.Real.Pi.Bounds | _private.Mathlib.Analysis.Real.Pi.Bounds.0.Real.«_aux_Mathlib_Analysis_Real_Pi_Bounds___elabRules_Real_tacticPi_upper_bound[_,,]_1».unsafe_1 | [Lean.Meta.evalExpr] | Expr → MetaM ℚ
+CALLER Mathlib.Tactic.Abel | Mathlib.Tactic.Abel.evalUnsafe._@.Mathlib.Tactic.Abel.2521403003._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.Abel.AbelNF.Config
+CALLER Mathlib.Tactic.Algebraize | Mathlib.Tactic.Algebraize.evalUnsafe._@.Mathlib.Tactic.Algebraize.533490557._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.Algebraize.Config
+CALLER Mathlib.Tactic.ApplyWith | _private.Mathlib.Tactic.ApplyWith.0.Mathlib.Tactic._aux_Mathlib_Tactic_ApplyWith___elabRules_Mathlib_Tactic_applyWith_1.unsafe_1 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM ApplyConfig
+CALLER Mathlib.Tactic.CC | Mathlib.Tactic.CC.evalUnsafe._@.Mathlib.Tactic.CC.1486134598._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.CC.CCConfig
+CALLER Mathlib.Tactic.CongrExclamation | Congr!.evalUnsafe._@.Mathlib.Tactic.CongrExclamation.2646670727._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Congr!.Config
+CALLER Mathlib.Tactic.DepRewrite | Mathlib.Tactic.DepRewrite.evalUnsafe._@.Mathlib.Tactic.DepRewrite.441888585._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.DepRewrite.Config
+CALLER Mathlib.Tactic.Eval | Mathlib.Meta.elabEvalExpr | [Lean.Meta.evalExpr] | Term.TermElab
+CALLER Mathlib.Tactic.FunProp.Elab | Mathlib.Meta.FunProp.evalUnsafe._@.Mathlib.Tactic.FunProp.Elab.142356271._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Meta.FunProp.Config
+CALLER Mathlib.Tactic.GCongr.ForwardAttr | _private.Mathlib.Tactic.GCongr.ForwardAttr.0.Mathlib.Tactic.GCongr.mkForwardExt.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id Mathlib.Tactic.GCongr.ForwardExt
+CALLER Mathlib.Tactic.GRewrite.Elab | Mathlib.Tactic.evalUnsafe._@.Mathlib.Tactic.GRewrite.Elab.1373484378._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.GRewrite.Config
+CALLER Mathlib.Tactic.Linarith.Frontend | Mathlib.Tactic.evalUnsafe._@.Mathlib.Tactic.Linarith.Frontend.3485179979._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.Linarith.LinarithConfig
+CALLER Mathlib.Tactic.NormNum.Core | _private.Mathlib.Tactic.NormNum.Core.0.Mathlib.Meta.NormNum.mkNormNumExt.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id Mathlib.Meta.NormNum.NormNumExt
+CALLER Mathlib.Tactic.Positivity.Core | _private.Mathlib.Tactic.Positivity.Core.0.Mathlib.Meta.Positivity.mkPositivityExt.unsafe_1 | [Lean.Environment.evalConstCheck] | Name → Environment → Options → ExceptT String Id Mathlib.Meta.Positivity.PositivityExt
+CALLER Mathlib.Tactic.Push | Mathlib.Tactic.Push.evalUnsafe._@.Mathlib.Tactic.Push.3152877193._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.Push.Config
+CALLER Mathlib.Tactic.Ring.RingNF | Mathlib.Tactic.RingNF.evalUnsafe._@.Mathlib.Tactic.Ring.RingNF.1034913080._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.RingNF.Config
+CALLER Mathlib.Tactic.Sat.FromLRAT | Mathlib.Tactic.Sat._aux_Mathlib_Tactic_Sat_FromLRAT___elabRules_Mathlib_Tactic_Sat_commandLrat_proof_Example_____1.unsafe_1 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM String
+CALLER Mathlib.Tactic.Sat.FromLRAT | Mathlib.Tactic.Sat._aux_Mathlib_Tactic_Sat_FromLRAT___elabRules_Mathlib_Tactic_Sat_commandLrat_proof_Example_____1.unsafe_4 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM String
+CALLER Mathlib.Tactic.Sat.FromLRAT | Mathlib.Tactic.Sat._aux_Mathlib_Tactic_Sat_FromLRAT___elabRules_Mathlib_Tactic_Sat_termFrom_lrat____1.unsafe_1 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM String
+CALLER Mathlib.Tactic.Sat.FromLRAT | Mathlib.Tactic.Sat._aux_Mathlib_Tactic_Sat_FromLRAT___elabRules_Mathlib_Tactic_Sat_termFrom_lrat____1.unsafe_4 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM String
+CALLER Mathlib.Tactic.Simps.Basic | _private.Mathlib.Tactic.Simps.Basic.0.Simps.findAutomaticProjectionsAux.unsafe_1 | [Lean.evalConst] | Name → TermElabM Simps.findArgType
+CALLER Mathlib.Tactic.Simps.Basic | Simps.evalUnsafe._@.Mathlib.Tactic.Simps.Basic.2200791535._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Simps.Config
+CALLER Mathlib.Tactic.SuccessIfFailWithMsg | _private.Mathlib.Tactic.SuccessIfFailWithMsg.0.Mathlib.Tactic._aux_Mathlib_Tactic_SuccessIfFailWithMsg___elabRules_Mathlib_Tactic_successIfFailWithMsg_1.unsafe_1 | [Lean.Elab.Term.evalTerm] | TSyntax `term → TermElabM String
+CALLER Mathlib.Tactic.TacticAnalysis | _private.Mathlib.Tactic.TacticAnalysis.0.Mathlib.TacticAnalysis.Entry.import.unsafe_1 | [Lean.Environment.evalConstCheck] | Mathlib.TacticAnalysis.Entry → Environment → Options → ExceptT String Id Mathlib.TacticAnalysis.Config
+CALLER Mathlib.Tactic.TacticAnalysis | _private.Mathlib.Tactic.TacticAnalysis.0.Mathlib.TacticAnalysis.Entry.import.unsafe_4 | [Lean.Environment.evalConst] | Mathlib.TacticAnalysis.Entry → Environment → Options → Except String (Lean.Option Bool)
+CALLER Mathlib.Tactic.Tauto | Mathlib.Tactic.Tauto.evalUnsafe._@.Mathlib.Tactic.Tauto.1055794184._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Mathlib.Tactic.Tauto.Config
+CALLER Mathlib.Tactic.Trace | _private.Mathlib.Tactic.Trace.0._aux_Mathlib_Tactic_Trace___elabRules_Lean_Parser_Tactic_trace_1.unsafe_1 | [Lean.Meta.evalExpr] | Expr → MetaM String
+CALLER Plausible.Sampleable | _private.Plausible.Sampleable.0.Plausible.«_aux_Plausible_Sampleable___elabRules_Plausible_command#sample__1».unsafe_1 | [Lean.Meta.evalExpr] | Expr → MetaM (IO PUnit.{1})
+CALLER Plausible.Tactic | _private.Plausible.Tactic.0._aux_Plausible_Tactic___elabRules_plausibleSyntax_1.unsafe_1 | [Lean.Meta.evalExpr] | Expr → MetaM (CoreM PUnit.{1})
+CALLER Plausible.Testable | Plausible.evalUnsafe._@.Plausible.Testable.3577115493._hygCtx._hyg.3 | [Lean.Meta.evalExpr'] | Expr → TermElabM Plausible.Configuration
+CALLER ProofWidgets.Component.HtmlDisplay | ProofWidgets.HtmlCommand.evalCommandMHtmlUnsafe | [Lean.Elab.Term.evalTerm] | Term → TermElabM (CommandElabM ProofWidgets.Html)
+CALLER ProofWidgets.Presentation.Expr | _private.ProofWidgets.Presentation.Expr.0.ProofWidgets.evalExprPresenterUnsafe | [Lean.Environment.evalConstCheck] | Environment → Options → Name → Except String ProofWidgets.ExprPresenter
+CALLER Qq.Commands | _private.Qq.Commands.0.Qq.«_aux_Qq_Commands___elabRules_Qq_tacticRun_tacq_=>__1».unsafe_6 | [Lean.Meta.evalExpr] | Expr → MetaM (Tactic.TacticM Unit)
+CALLER Qq.Commands | _private.Qq.Commands.0.Qq._aux_Qq_Commands___elabRules_Qq_termBy_elabq__1.unsafe_3 | [Lean.Meta.evalExpr] | Expr → MetaM (TermElabM Expr)
+PRESENT [Lean.Meta.evalExpr, Lean.Meta.evalExpr', Lean.Elab.Term.evalTerm, Lean.Environment.evalConst, Lean.Environment.evalConstCheck, Lean.evalConst, Lean.evalConstCheck, Lean.Environment.evalConstCheck, Lean.Meta.evalNat, Lean.Environment.unsafeRunMetaM, Lean.Meta.reduceBoolNative, Lean.Meta.reduceNatNative]
+CALLERS 126

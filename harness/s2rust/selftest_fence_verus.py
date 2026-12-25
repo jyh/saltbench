@@ -282,7 +282,7 @@ def main():
     full = json.loads(R.render("/Users/jyh/bench-rust", None, SIB_CFG))
     dr2 = (full.get("sandbox") or {}).get("filesystem", {}).get("denyRead") or []
     rules = ((full.get("permissions") or {}).get("deny")) or []
-    missing = [d for d in dr2 if not any(r.startswith("Read(//%s/" % d.lstrip("/")) for r in rules)]
+    missing = [d for d in dr2 if not {"Read(//%s/**)" % d.lstrip("/"), "Read(//%s)" % d.lstrip("/") if d.endswith("*") else ""} & set(rules)]      # a name that ends in `*` needs no `/**` (evidence/agent-fence-2026-12-22)
     arm("A15a every denied path is denied to the TOOLS too", not missing,
         "%d sandbox paths, %d tool rules, %d uncovered" % (len(dr2), len(rules), len(missing)))
     arm("A15b the config dir has tool rules",

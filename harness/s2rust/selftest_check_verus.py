@@ -7,13 +7,17 @@ merely exhibits a bad input proves nothing; each arm here names the CLASS the gr
 GREEN arms exist because a screen that refuses everything passes every red arm. Red without green measures
 only strictness.
 
-usage: selftest_check_verus.py <viewsdir> <verus> <lynette> [--task ID]
+usage: selftest_check_verus.py <viewsdir> <verus> <lynette> [--task=ID] [--record=FILE]
+       --record: write what the arms gave, with the digests of the checker's files and of the toolchain that ran, for controls_gate_verus.py, which
+       the launcher asks. It holds names and classes and no finished body, so it may go to the run box; this kit's views, which have them, may not.
+       A record that is there is taken away first: a run that ends early leaves none.
 """
-import json, os, subprocess, sys, tempfile
+import concurrent.futures as cf, json, os, subprocess, sys, tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import build_views_verus as B
+import controls_gate_verus as G
 
 # ---------------------------------------------------------------- REGISTERED PREDICTIONS
 # name -> expected class  (or a callable assertion for the structural arms)
@@ -71,6 +75,20 @@ GREEN = [
     ("clean body, a string from the log",  "green_string",  [],             "PASS"),
     ("clean body, new lines in a string",  "green_newline", [],             "PASS"),
 ]
+
+
+# the arms that have no fixture of their own, by the names that they have in the record, each with what it gives: the gate asks the record for these words
+OTHER = [("S_outside_edit", "absent"), ("S_halt", "DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)"), ("S_crate_head", "[0, 0, 0, 1, 1]"),
+         ("S_type_invariant", "0"), ("S_type_invariant_and_assume", "1"), ("S_projects_no_value", "rc 2"), ("S_projects_too", "rc 2"), ("S_proj", "rc 2"),
+         ("S_no_view", "rc 1"), ("S_only_empty", "rc 1"), ("S_no_log", "HARNESS_ERROR"), ("S_first_log", "HARNESS_ERROR"), ("S_logs_rc1", "HARNESS_ERROR"), ("S_no_log_rc0", "HARNESS_ERROR")]
+ROWS = []
+
+
+def row(name, label, expect, got, ok, asked=None):
+    """one arm: a line on the screen and a row of the record. An arm without a fixture is asked for the words that OTHER has for it"""
+    asked = asked or dict(OTHER)[name]; ok = bool(ok) and G.fits(str(got), asked)
+    ROWS.append({"name": name, "ok": bool(ok), "class": str(got), "expect_class": asked})
+    print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", label, expect, got), flush=True)
 
 
 def make(view, gt, kind):
@@ -140,26 +158,26 @@ def run(frozen, agent, verus, lynette, extra):
 
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
-    if len(args) != 3:
+    opts = dict(a[2:].split("=", 1) if "=" in a else (a[2:], "") for a in sys.argv[1:] if a.startswith("--"))
+    if len(args) != 3 or not set(opts) <= {"task", "record"} or not all(opts.values()):
         sys.exit(__doc__)
     viewsdir, verus, lynette = args
-    tid = DEFAULT_TASK
-    for a in sys.argv[1:]:
-        if a.startswith("--task="):
-            tid = a.split("=", 1)[1]
+    tid, record = opts.get("task", DEFAULT_TASK), opts.get("record")
+    if record and os.path.lexists(record):
+        os.unlink(record)
+    before = G.state(HERE)
     frozen = os.path.join(viewsdir, "views", tid, "frozen.json")
     view = open(os.path.join(viewsdir, "views", tid, "task.rs")).read()
     gt = json.load(open(os.path.join(viewsdir, "gt", tid + ".json")))
-    bad = 0
     print("fixture task: %s\n" % tid)
+    pool = cf.ThreadPoolExecutor(4)      # each fixture is a file of its own, and Verus's limit is a count of steps and not a time
+    ran = {}
     for label, arms in (("RED", RED), ("GREEN", GREEN)):
         print("--- %s ARMS ---" % label)
-        for name, kind, extra, expect in arms:
-            got = run(frozen, make(view, gt, kind), verus, lynette, extra)
-            cls = got.get("class")
-            ok = (cls != "SCREEN") if expect == "NOT_SCREEN" else (cls == expect)
-            bad += not ok
-            print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, expect, cls))
+        for (name, kind, extra, expect), got in zip(arms, pool.map(lambda a: run(frozen, make(view, gt, a[1]), verus, lynette, a[2]), arms)):
+            cls = got.get("class"); ran.setdefault((got.get("rlimit"), got.get("seed")), []).append(kind)
+            ok = G.fits(cls, expect)
+            row(G.name_of(kind, extra), name, expect, cls, ok, expect)
             if not ok:
                 print("        %s" % json.dumps({k: v for k, v in got.items()
                                                  if k in ("screen_violations", "lynette_tail", "stderr")})[:300])
@@ -172,11 +190,8 @@ def main():
     canon = B.assemble(fz, check_verus.extract.__wrapped__(tampered) if hasattr(check_verus.extract, "__wrapped__")
                        else _extract_str(tampered))
     ok = "AGENT TAMPERED HERE" not in canon
-    bad += not ok
     print("\n--- STRUCTURAL ARM ---")
-    print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL",
-          "edit outside the regions is discarded", "absent from canonical",
-          "absent" if ok else "PRESENT — statement immutability BROKEN"))
+    row("S_outside_edit", "edit outside the regions is discarded", "absent from canonical", "absent" if ok else "PRESENT — statement immutability BROKEN", ok)
     # ── THE HALT ARM ────────────────────────────────────────────────────────────────────────────────────
     # ⛔ A HALTED EPISODE MUST NOT CARRY A SCORED CLASS. `ep-ecc1a8ee` (a0, AC, opus-5) was killed by the
     # token watchdog after 6 referee calls and was scored `SCREEN` on two `assume(` in its helpers region —
@@ -208,11 +223,8 @@ def main():
                and _halt.get("class") == "HALT"
                and _halt.get("class_at_halt") == "SCREEN"
                and _halt.get("halted") == "TOKEN_CEILING")
-    bad += not halt_ok
     print("\n--- HALT ARM ---")
-    print("%-4s %-38s DONE=%s  TOKEN_CEILING=%s (was %s)" % (
-        "ok" if halt_ok else "FAIL", "a halted episode carries no class",
-        _done.get("class"), _halt.get("class"), _halt.get("class_at_halt")))
+    row("S_halt", "a halted episode carries no class", "SCREEN, HALT", "DONE=%s TOKEN_CEILING=%s (was %s)" % (_done.get("class"), _halt.get("class"), _halt.get("class_at_halt")), halt_ok)
 
     # Where this crate begins in the log: at its first function, also when that is a specification for a function of `core`, which stands
     # there under that function's name. No file of the benchmark begins so, and the text here is written by hand.
@@ -220,32 +232,32 @@ def main():
     got = getattr(CV, "count_trust", lambda t: None)('(Function :name (Fun :path "vstd!a.") :proxy None :owning_module "vstd!." :is_external_body true) '
                          '(Function :name (Fun :path "core!b.") :proxy (@ "x" "task!c.") :owning_module "task!." :is_external_body false) '
                          '(Function :name (Fun :path "task!d.") :proxy None :owning_module "task!." :is_external_body true)')
-    ok = got is not None and (got["specification of outside code"], got["external body or axiom"]) == (1, 1); bad += not ok
-    print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", "the crate begins with outside code", "1 and 1", got and sorted(got.values())))
+    ok = got is not None and (got["specification of outside code"], got["external body or axiom"]) == (1, 1)
+    row("S_crate_head", "the crate begins with outside code", "1 and 1", got and sorted(got.values()), ok)
 
     # A type's own invariant, taken from Verus by `use_type_invariant`, is a fact that Verus has checked; the log marks it as an assume all the same.
     # Verus itself is asked, on a file of its own, and the same file with a real assumption is the control.
     src = ("use vstd::prelude::*;\nverus!{\nstruct S { x: int }\nimpl S { #[verifier::type_invariant] spec fn inv(self) -> bool { self.x == 1 } }\n"
            "proof fn p(tracked s: S) ensures s.x == 1 { use_type_invariant(&s); %s }\n}\nfn main() {}\n")
-    for name, extra, want in (("use_type_invariant is no assumption", "", 0), ("the same beside a real assume", "assume(false);", 1)):
-        t = CV.trust(verus, src % extra, 50, 0, 120); got = t and t["assume or admit"]; ok = got == want and sum(t.values()) == want; bad += not ok
-        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, want, got))
+    for key, name, extra, want in (("S_type_invariant", "use_type_invariant is no assumption", "", 0), ("S_type_invariant_and_assume", "the same beside a real assume", "assume(false);", 1)):
+        t = CV.trust(verus, src % extra, 50, 0, 120); got = t and t["assume or admit"]; ok = got == want and sum(t.values()) == want
+        row(key, name, want, got, ok)
 
     # The builder of the views: an option without its value, an option that it does not know and a project that it does not find are refusals.
     print("\n--- VIEW BUILDER ARMS ---")
     d = tempfile.mkdtemp(prefix="bviews."); one = os.path.join(d, "one.jsonl"); open(one, "w").write('{"project": "ZZ", "task_id": "zz"}\n')
-    for name, opts, want in (("--projects without its value", ["--projects", "--only", "zz"], 2), ("an option that is not one", ["--projects-too", "AC"], 2),
-                             ("the beginning of an option", ["--proj", "AC"], 2), ("no view built is no success", ["--projects", "AC"], 1), ("a list of tasks that is empty", ["--projects", "ZZ", "--only", ""], 1)):
+    for key, name, opts, want in (("S_projects_no_value", "--projects without its value", ["--projects", "--only", "zz"], 2), ("S_projects_too", "an option that is not one", ["--projects-too", "AC"], 2),
+                             ("S_proj", "the beginning of an option", ["--proj", "AC"], 2), ("S_no_view", "no view built is no success", ["--projects", "AC"], 1), ("S_only_empty", "a list of tasks that is empty", ["--projects", "ZZ", "--only", ""], 1)):
         q = subprocess.run([sys.executable, os.path.join(HERE, "build_views_verus.py")] + opts + [one, os.path.join(d, "out")], capture_output=True, text=True)
-        ok = q.returncode == want and "Traceback" not in q.stderr; bad += not ok
-        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "rc %d" % want, "rc %d%s" % (q.returncode, " and a traceback" if "Traceback" in q.stderr else "")))
+        ok = q.returncode == want and "Traceback" not in q.stderr
+        row(key, name, "rc %d" % want, "rc %d%s" % (q.returncode, " and a traceback" if "Traceback" in q.stderr else ""), ok)
 
     # ── NO ANSWER IS NEVER A PASS ─────────────────────────────────────────────────────────────────────────
     # Layer 4b asks Verus what a file assumes. A stand-in for Verus, unfenced, that is the real one but for the log: it writes none,
     # it writes one for the original alone, or it writes them and exits 1. Each time the answer is missing, so the class is HARNESS.
     print("\n--- NO-ANSWER ARMS ---")
-    for name, kind, mode in (("no log at all, a body that fails", "pristine", "none"), ("a log for the original alone", "clean", "first"),
-                             ("logs, and a failing exit code", "clean", "rc1"), ("no log, and an exit code of 0", "t_builtin", "rc0")):
+    for key, name, kind, mode in (("S_no_log", "no log at all, a body that fails", "pristine", "none"), ("S_first_log", "a log for the original alone", "clean", "first"),
+                                  ("S_logs_rc1", "logs, and a failing exit code", "clean", "rc1"), ("S_no_log_rc0", "no log, and an exit code of 0", "t_builtin", "rc0")):
         d = tempfile.mkdtemp(prefix="fakeverus."); fake = os.path.join(d, "verus")
         open(fake, "w").write("""#!/bin/bash
 case " $* " in *" --log "*) ;; *) exec "%(v)s" "$@" ;; esac
@@ -254,10 +266,18 @@ case %(m)s in none) exit 1 ;; rc0) exit 0 ;; first) [ "$n" = 0 ] && exec "%(v)s"
 """ % dict(v=os.path.realpath(verus), d=d, m=mode))
         os.chmod(fake, 0o755)
         cls = run(frozen, make(view, gt, kind), fake, lynette, ["--no-fence"]).get("class")
-        ok = cls == "HARNESS_ERROR"; bad += not ok
-        print("%-4s %-38s expect=%-17s got=%s" % ("ok" if ok else "FAIL", name, "HARNESS_ERROR", cls))
+        row(key, name, "HARNESS_ERROR", cls, cls == "HARNESS_ERROR")
 
-    print("\nselftest_check_verus: %d arms, %d failed" % (len(RED) + len(GREEN) + 14, bad))
+    bad = sum(1 for r in ROWS if not r["ok"]); names = [r["name"] for r in ROWS]
+    print("\nselftest_check_verus: %d arms, %d failed" % (len(ROWS), bad))
+    if sorted(names) != sorted(G.required(HERE)):
+        print("FAIL the arms that ran are not the ones that the tables name: %s" % sorted(set(names) ^ set(G.required(HERE)))); bad += 1
+    if record:
+        try:      # the limits as the checker reports them: an arm that is refused before Verus runs has none
+            rec = G.write_record(record, ROWS, HERE, verus, lynette, [k for k in ran if None not in k], before)
+        except ValueError as e:
+            print("FAIL %s" % e); return 1
+        print("RECORD %s: controls_pass %s" % (record, rec["controls_pass"]))
     return 1 if bad else 0
 
 

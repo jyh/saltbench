@@ -23,3 +23,16 @@ not. Every agy salt-diet ÷ plain token or dollar ratio is biased LOW, toward sa
 conversation of a spec-change cell, set aside before phase 2), so a sub-agent inside one of those phases is missing too. The metered conversations' db T is NOT
 reconciled with the meter cell by cell here, and nothing is claimed about the meter's own accuracy. Price impact (per-model tier rules) is
 not computed here. The Claude lane is a different meter and is not covered by this finding.
+
+## NOTE (2026-12-23, bench): "every ratio is biased LOW" is too wide
+By model it is 35.8 % for `gemini-3.1-pro-high` and 3.7 % for `gemini-3.8-flash-high`; 15.2 % is the two together.
+Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell (`RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md`, T4).
+What stands: where a ratio moves it rises.
+
+## NOTE (2026-12-23, gemini): no conversation was lost, this folder's program did not look where it was
+The Limits above say that 60 metered conversations "have no db", and `addT.tsv` here gives that as its reason for 60 floors (`left no db`). Both are false. All 60 are on the run box. `unmetered2.py` looks into a phase that had been
+set aside with `glob(aside + '/**/conversations/*.db', recursive=True)`, and `**` does not enter `.agyhome`, whose name begins with a dot.
+- **For new work take `evidence/agy-meter-tail-2026-12-23/addT.tsv`.** It has the sub-agents of those phases, and it marks ten cells whose meter missed the last requests.
+- **`addT.tsv` here is left as it is,** with its false reason, because the tables printed on 2026-10-13 were made with it and have to come out again.
+- The two totals above and the bias by model in the NOTE before this one are lower than they should be. The new figures are in NOTE 2 of `harness/systems-v3/RESULT-cost-tables-v3-2026-09-29.md`.
+- **What stands:** the finding, the decoder, and the sum of every phase that the program did see, to the token.

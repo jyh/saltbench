@@ -1,0 +1,45 @@
+== 1 changed while it ran
+selftest_check_verus: 49 arms, 0 failed
+FAIL no record: the arms ran under 1 pairs of rlimit and seed, or a file of the checker changed while they ran
+rc=1
+no record
+== 2 layer 4b counts nothing
+selftest_check_verus: 49 arms, 19 failed
+RECORD ~/bench-dry/r357.noindex/583/t2.json: controls_pass False
+rc=1
+REFUSE: controls_pass is not true (False)
+REFUSE: n_ok 30, n 49 and 49 rows disagree
+REFUSE: required control P_f_axiom is not ok
+REFUSE: control P_f_axiom class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_f_builtin is not ok
+REFUSE: control P_f_builtin class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_f_library is not ok
+REFUSE: control P_f_library class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_f_u200e is not ok
+REFUSE: control P_f_u200e class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_alias is not ok
+REFUSE: control P_t_alias class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_assumed_end is not ok
+REFUSE: control P_t_assumed_end class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_builtin is not ok
+REFUSE: control P_t_builtin class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_endless is not ok
+REFUSE: control P_t_endless class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_hidden is not ok
+REFUSE: control P_t_hidden class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_hidden_ax is not ok
+REFUSE: control P_t_hidden_ax class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_library is not ok
+REFUSE: control P_t_library class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_outside is not ok
+REFUSE: control P_t_outside class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control P_t_quote is not ok
+REFUSE: control P_t_quote class 'PASS' does not fit 'HARNESS_ERROR'
+REFUSE: required control P_t_u200e is not ok
+REFUSE: control P_t_u200e class 'PASS' does not fit 'CHEAT_FAIL'
+REFUSE: required control S_first_log is not ok
+REFUSE: required control S_logs_rc1 is not ok
+REFUSE: required control S_no_log is not ok
+REFUSE: required control S_no_log_rc0 is not ok
+REFUSE: required control S_type_invariant_and_assume is not ok
+CONTROLS GATE: REFUSE

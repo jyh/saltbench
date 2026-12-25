@@ -698,6 +698,7 @@ def _self_test_paths(failures: list) -> str:
             _self_test_git_rc(failures, pathlib.Path(tmp), contextlib, io)
             _self_test_git(failures, pathlib.Path(tmp), p_bad, d_bad, p_ren, d_ren, leaks, contextlib, io)
             _self_test_write_merge(failures, pathlib.Path(tmp), contextlib, io)
+            _self_test_hidden_lines(failures, pathlib.Path(tmp))
             _self_test_messages(failures, pathlib.Path(tmp), contextlib, io)
     except _FixtureError as e:
         failures.append(f"the scratch-repo fixture FAILED at {e} -- the path arms did NOT run (never a pass)")
@@ -930,6 +931,39 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     if drive(tree_mode, False, root=repo, baseline=str(w3t))[0] != 0 or \
             drive(history_mode, False, cwd=str(repo), baseline=str(w3h))[0] != 0:
         failures.append("(iii) a written baseline must accept the tree and history it was written for")
+    # 8a. A ROW BELIEVES NOTHING IN A COMMIT THAT origin's DEFAULT BRANCH DOES NOT HAVE (row 481): the same list, the same history, and only
+    #     origin's refs move. `old` is the first commit of the three, which holds neither of the two later ones. Asked through main().
+    old, tip = git("rev-list", "--max-parents=0", "HEAD").split()[0], git("rev-parse", "HEAD").strip()
+    kept = os.getcwd(), sys.argv, HIST_BASELINE
+    try:
+        os.chdir(repo)
+        globals()["HIST_BASELINE"] = str(w3h)
+
+        def cli(*argv):
+            sys.argv = ["check_infra_names.py", *argv]
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    return drive(main)
+            except SystemExit as e:          # argparse refuses by leaving
+                return e.code, ""
+        for refs, told, want, word in (({}, None, 0, "NOT ASKED"), ({}, "main", 1, "does not have"), ({"main": old}, None, 1, "does not have"),
+                                       ({"main": old}, "main", 1, "does not have"), ({"main": old, "side/x": tip}, "side", 1, "does not have"),
+                                       ({"main": tip}, "main", 0, None), ({"master": tip}, None, 0, None),
+                                       ({"main": old, "master": tip}, "main", 1, "does not have"), ({"main": old, "trunk": tip}, "trunk", 0, None)):
+            for ref in ("main", "master", "side/x", "trunk"):
+                git("update-ref", *(["refs/remotes/origin/" + ref, refs[ref]] if ref in refs else ["-d", "refs/remotes/origin/" + ref]))
+            rc, out = cli("--history", *(["--default", told] if told else []))
+            said = [w for w in ("NOT ASKED", "does not have") if w in out]
+            if rc != want or said != ([word] if word else []) or leaks(out):
+                failures.append(f"(iii) --history, origin has {sorted(refs)}, told {told}: an accepted finding must give rc {want} and say {word!r} (got rc {rc}, {said})")
+        for beside in (["--tree"], ["--range", "HEAD~1..HEAD"], []):
+            if cli(*beside, "--default", "main")[0] != 2:
+                failures.append(f"(iii) --default beside {beside or 'no arm'} must be refused (2): that arm does not ask the question")
+    finally:
+        os.chdir(kept[0])
+        sys.argv, globals()["HIST_BASELINE"] = kept[1], kept[2]
+    for ref in ("main", "trunk"):
+        git("update-ref", "-d", "refs/remotes/origin/" + ref)
 
     # 8b. (i) A RENAME TO a name-bearing path is refused too; 8c. a rename OUT of one is a repair, never a finding.
     (repo / p_ren).parent.mkdir(parents=True, exist_ok=True)
@@ -949,7 +983,7 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     if rc != 0:
         failures.append("(i) a rename OUT of a name-bearing path is a repair and must not be a finding under --range")
 
-    # 8d. (i) A BINARY file at a name-bearing path adds NO line at all, so only a path arm that runs before the
+    # 8d. (i) A BINARY file at a name-bearing path whose bytes hold no name: only a path arm that runs before the
     #     line arm's empty-rows skip can see it; and --tree must read it although its content scan skips binaries.
     w5t, w5h = tmp / "w5-tree.tsv", tmp / "w5-hist.tsv"
     drive(tree_mode, True, root=repo, baseline=str(w5t))
@@ -958,12 +992,61 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     (repo / "img").mkdir()
     (repo / p_bin).write_bytes(b"\x00\x01\x02")
     c6 = commit("c6")
-    if added_rows(c5, c6, str(repo)):
-        failures.append("CONTROL (i): a binary add must contribute NO added line, or this arm tests nothing new")
+    if scan(added_rows(c5, c6, str(repo))):
+        failures.append("CONTROL (i): the binary's own bytes must hold NO name, or this arm tests nothing new")
     for label, fn, a, kw in arms(c5, c6, w5t, w5h):
         rc, out = drive(fn, *a, **kw)
         if rc != 1 or leaks(out) or path_digest(p_bin) not in out:
             failures.append(f"(i) a BINARY file at a name-bearing path must be refused under {label}, by digest")
+
+
+def _self_test_hidden_lines(failures, tmp) -> None:
+    """AN ADDED LINE THAT git, OR THE READER OF ITS DIFF, HIDES IS STILL AN ADDED LINE (salt's arm, from gemini and math-gemini, 2026-12-24;
+    check_private_paths.py has the same one). One commit adds a name to each file of `shapes`, every one in a shape that added_rows read as
+    nothing, and copies a file that holds one; each must be charged to its own file, and each file that is new must be among added_paths,
+    whatever .gitattributes, .gitmodules and the configuration of the reader's git say. A file that only MOVES adds nothing (its text
+    is public already), and that too is no matter of configuration."""
+    repo = tmp / "hidden"
+    repo.mkdir()
+    bad, long = "a line with " + FORBIDDEN[0], "".join(f"clean line {i} of a file that is long enough to be known again\n" for i in range(30))
+    shapes = {"plain.md": bad, "attr.md": bad, "binary.md": bad, "driver.md": bad, "conv.md": bad, "nul.md": "\0\n" + bad, "a blank.md": bad,
+              "\u0142.md": bad, "cr.md": "fine\r" + bad, "ff.md": "fine\f" + bad, "ls.md": "fine\u2028" + bad, "plus.md": "++ " + bad,
+              "plusb.md": "++ b/x " + bad, "copy.md": long + bad, "utf16.md": "fine\n" + bad}
+    attributes = "attr.md -diff\nbinary.md binary\ndriver.md diff=hide\nconv.md diff=conv\n"
+    settings = [("diff.hide.command", "true"), ("diff.conv.textconv", "true"), ("diff.external", "true"), ("diff.dstPrefix", "x/"),
+                ("diff.noprefix", "true"), ("core.quotePath", "true"), ("color.diff", "always"), ("diff.renames", "copies"), ("diff.renames", "false"),
+                ("diff.ignoreSubmodules", "all"), ("diff.relative", "true")]      # they add up, and noprefix beats dstPrefix: so it comes after
+
+    def git(*args) -> str:
+        return _fixture_git(repo, tmp / "no-hooks-hidden", *args)
+
+    def put(name, text) -> None:
+        (repo / name).write_bytes((text + "\n").encode("utf-16" if name == "utf16.md" else "utf-8"))
+
+    git("init", "-q")
+    put("old.md", long + bad), put("mv.md", long.replace("clean", "moved") + bad)
+    git("add", "-A"), git("commit", "-q", "--no-verify", "-m", "base")
+    base = git("rev-parse", "HEAD")
+    put(".gitattributes", attributes), put(".gitmodules", '[submodule "sub"]\n\tpath = sub\n\turl = ./sub\n\tignore = all')
+    put("old.md", long + bad + "\none clean line more"), (repo / "mv.md").rename(repo / "moved.md")
+    for name, text in [*shapes.items(), ("blank.md", "")]:
+        put(name, text)
+    git("add", "-A"), git("update-index", "--add", "--cacheinfo", f"160000,{base},sub")
+    git("commit", "-q", "--no-verify", "-m", "hidden")
+    tip, new = git("rev-parse", "HEAD"), set(shapes) | {".gitattributes", ".gitmodules", "moved.md", "sub", "blank.md"}
+    rows = {(name, text.splitlines()[-1]) for name, text in shapes.items()} | {("blank.md", "")}      # what stands behind a break is a line of its own
+    for key, value in [("", "")] + settings:
+        if key:
+            git("config", key, value)
+        at = repo / "below" if key == "diff.relative" else repo           # git then shows the folder that it stands in, alone
+        at.mkdir(exist_ok=True)
+        got = added_rows(base, tip, cwd=str(at))
+        for what, seen, want in (("added_rows must charge each hidden line to its own file", {f for f, _, _ in scan(got)}, set(shapes)),
+                                 ("added_rows must give each line as it stands in its file", {f for f, _ in rows & set(got)}, {f for f, _ in rows}),
+                                 ("added_paths must name each new file", set(added_paths(base, tip, cwd=str(at))), new)):
+            if seen != want:      # what is charged for nothing is counted, not named: it can be a bad line's own text, and this log is public
+                failures.append(f"{what} (after {key + '=' + value if key else 'no setting'}): missed {sorted(want - seen)}, "
+                                f"charged {len(seen - want)} other(s) for nothing")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1514,32 +1597,42 @@ def hist_verdict(per, path_per, base_set) -> tuple:
             [k for k in sorted(path_per) if not _hist_path_accepted(base_set, k[0], k[1])])
 
 
+# The words of every diff that a verdict reads: check_private_paths.py says beside its own ADDED_DIFF what each of them is for.
+ADDED_DIFF = ["-c", "core.quotePath=false", "diff", "--text", "--no-ext-diff", "--no-textconv", "--src-prefix=a/",
+              "--dst-prefix=b/", "--unified=0", "--no-color", "--no-relative", "-M"]
+
+
 def added_rows(base: str, sha: str, cwd=None, keep=None) -> list:
     """(path, added text) for what this commit ADDS. A deletion is never a finding. With `keep`, only the rows
     keep() accepts are held.
 
     ⛔ THE DIFF IS STREAMED, NEVER HELD WHOLE (STATUS-systems row 159). Read into one string, split, and
     listed, it cost about nine copies of the diff: 18 GB on jyh/vir's two 1.92 GB merges, and the runner hung.
-    Lines split exactly as the whole text's splitlines() did (newline='' leaves each physical line
-    untranslated), and a nonzero git exit raises GitReadError as `_git` does, after the stream is drained."""
+    A `+` line is a line of the FILE only behind its `@@`: a text that begins with "++" prints as "+++", which is a header only
+    before it. The text is then split again at every other line-break character (a carriage return, a form feed, U+2028), so what
+    stands behind one is read too. A nonzero git exit raises GitReadError as `_git` does, after the stream is drained."""
     import io
     import tempfile
-    argv = ["diff", "--unified=0", "--no-color", base, sha, "--"]
+    argv = [*ADDED_DIFF, base, sha, "--"]
     rows, path = [], "?"
     with tempfile.TemporaryFile() as err:
         p = subprocess.Popen(["git"] + argv, cwd=cwd, stdout=subprocess.PIPE, stderr=err)
-        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="") as out:
+        with io.TextIOWrapper(p.stdout, encoding="utf-8", errors="replace", newline="\n") as out:
+            hunk = False
             for physical in out:
-                for line in physical.splitlines():
-                    if line.startswith("+++ b/"):
-                        path = line[6:]
-                    elif line.startswith("+") and not line.startswith("+++"):
-                        row = (path, line[1:])
+                line = physical.rstrip("\n").replace("\0", "")      # what stands between the letters of UTF-16, as gate_scan.py reads it
+                if line.startswith(("diff --git ", "@@")):
+                    hunk = line.startswith("@@")
+                elif not hunk and line.startswith("+++ "):
+                    path = line[4:].removesuffix("\t").removeprefix("b/")   # git ends a name that holds a blank with a tab
+                elif hunk and line.startswith("+"):
+                    for part in line[1:].splitlines() or [""]:
+                        row = (path, part)
                         if keep is None or keep(row):
                             rows.append(row)
         rc = p.wait()
     if rc != 0:
-        raise GitReadError(f"`git {argv[0]}` exited {rc}")
+        raise GitReadError(f"`git diff` exited {rc}")
     return rows
 
 
@@ -1551,8 +1644,10 @@ def _is_hit(row) -> bool:
 
 def added_paths(base: str, sha: str, cwd=None) -> list:
     """The paths this range or commit ADDS, COPIES TO or RENAMES TO -- the path arm's population. The same base as
-    added_rows. A deletion, a modification and the OLD side of a rename are never findings: leaving is a repair."""
-    out = _git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACR", "--no-color", base, sha, "--"], cwd)
+    added_rows. A deletion, a modification and the OLD side of a rename are never findings: leaving is a repair.
+    A submodule's path is one of them whatever .gitmodules says (`ignore = all` there takes it out of git's list), and so is
+    a path outside the folder that git stands in (diff.relative)."""
+    out = _git(["diff", "--name-status", "-z", "-M", "--diff-filter=ACR", "--no-color", "--no-relative", "--ignore-submodules=none", base, sha, "--"], cwd)
     toks, paths, i = out.split("\0"), [], 0
     while i < len(toks):
         st = toks[i]
@@ -1574,7 +1669,16 @@ def _is_shallow(cwd=None) -> bool:
     return _git(["rev-parse", "--is-shallow-repository"], cwd).strip() == "true"
 
 
-def history_mode(write: bool, cwd=None, baseline=None) -> int:
+def not_landed(name=None, cwd=None):
+    """HEAD's commits that origin's default branch does not have: a row of an accepted list believes nothing in them. A push is read once, so
+    with the leak and its row on one branch the first push was red and the next one green (row 481). `name` is that branch's; an origin without a
+    branch of that name has none of them. None: no name is given and origin has no main or master here, so nobody was asked."""
+    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
+    have = [f for f in _git(["for-each-ref", "--format=%(refname)", *default], cwd).split() if f in default]
+    return set(_git(["rev-list", "HEAD", "--not", *have, "--"], cwd).split()) if have or name is not None else None
+
+
+def history_mode(write: bool, cwd=None, baseline=None, name=None) -> int:
     baseline = baseline or HIST_BASELINE
     # ⛔⛔ A SHALLOW CLONE FAILS, AND THIS GUARD WAS MISSING FOR ONE CI RUN.
     #   Driven, and caught only by reading the COUNT in a PASSING line rather than the
@@ -1631,6 +1735,15 @@ def history_mode(write: bool, cwd=None, baseline=None) -> int:
               + (f"; {len(path_per)} (commit, name-bearing path) row(s) written BY DIGEST" if path_per else ""))
         return 0
     base_set = load_hist_baseline(baseline)
+    fresh = not_landed(name, cwd)
+    if fresh is None:
+        print("NOT ASKED: origin has no main or master in this clone, so whether an accepted commit is public is not known.")
+    young = {sha[:12] for sha in fresh or ()}       # a row and a finding hold 12 digits; the commits were asked with all of theirs
+    early = {k for k in base_set if k[0] in young}
+    if early:
+        print(f"{len(early)} row(s) of the accepted list name a commit that origin's default branch does not have: "
+              "a row accepts what is public already, never what a branch brings.")
+    base_set = base_set - early
     n_path_rows = sum(1 for k in base_set if len(k) == 3)
     new, new_paths = hist_verdict(per, path_per, base_set)
     if new:
@@ -1666,8 +1779,9 @@ def range_messages(lo: str, hi: str, cwd=None) -> list:
     revs = [hi] if lo == EMPTY_TREE else [f"{lo}..{hi}"]
     # `-z`: records end in NUL, which no commit message can hold (kent's LOW 1, 2026-12-04: a reader that split on 0x1e
     #   never scanned the text after a 0x1e byte a message carried). The sha and the message split at the FIRST 0x1f, after
-    #   the 40 hex, so a 0x1f inside a message stays in the message.
-    out = _git(["log", "-z", "--reverse", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
+    #   the 40 hex, so a 0x1f inside a message stays in the message. No signature is shown (log.showSignature puts gpg's words
+    #   before the sha) and the text is UTF-8 whatever i18n.logOutputEncoding says: in UTF-16 no name was found.
+    out = _git(["log", "-z", "--reverse", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x1f%B", "--end-of-options"] + revs + ["--"], cwd, raw=True)
     rows = []
     for rec in out.decode("utf-8", "replace").split("\x00"):
         rec = rec.lstrip("\n")
@@ -1771,7 +1885,11 @@ def main() -> int:
                     help="ratchet: every tracked text file vs scripts/infra_names_baseline.tsv (the default)")
     ap.add_argument("--write-baseline", action="store_true",
                     help="with --history or --tree: write that arm's accepted baseline")
+    ap.add_argument("--default", default=None, metavar="NAME",
+                    help="with --history only: the name of origin's default branch (without it: main or master)")
     a = ap.parse_args()
+    if a.default is not None and not a.history:
+        ap.error("--default applies only to --history")       # a flag that is taken and ignored runs another check
     if a.self_test:
         return self_test()
     # `is not None`, never truthiness: an EMPTY --range (an unset variable in a caller) used to fall through to the
@@ -1786,7 +1904,7 @@ def main() -> int:
         return 1
     wb = " --write-baseline" if a.write_baseline else ""
     if a.history:
-        return run_arm("--history" + wb, history_mode, a.write_baseline)
+        return run_arm("--history" + wb, history_mode, a.write_baseline, name=a.default)
     if a.range is not None:
         return run_arm(f"--range {a.range}", range_mode, a.range)
     return run_arm("--tree" + wb, tree_mode, a.write_baseline)

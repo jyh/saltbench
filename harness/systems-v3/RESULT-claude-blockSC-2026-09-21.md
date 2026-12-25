@@ -129,3 +129,42 @@ another way, and whether any outcome or cost above moved, is NOT read; its sign 
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 30 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): §5 counts two rows without a regression reading as zeros. APPENDED; everything above is unchanged.
+`blockSC-cells.tsv` has `ABSENT` for the regressions of the two LZW salt-diet cells whose phase-2 code did not build: their suites never ran, so
+nothing was read there. §5's last line counts them among the rows with 0. It should read:
+```
+  phase-2 regressions   0 on 20 of 24 rows; `1/7` on clbcfp01 and clbcfp02 (both FreeList PLAIN); no reading on clbczs01 and clbczs02 (both LZW SALT-DIET)
+```
+Both rows are in one arm, so the slip flattered salt-diet. §5's next sentence, on the only MEASURED regressions, holds as it stands, and so does
+the suite table, where the two cells count as failures. Found by `RESULT-claude-blockSC-2026-09-21-tables-verify.py`, which compares every
+row of this file's tables with the tracked table, and their headings and labels with the words that stand in the check.
+
+## ⚠️ ERRATUM 2 (2026-12-22, bench): the table has 30 columns, and line 3 says 29. APPENDED; everything above is unchanged.
+Line 3 was right when this file was first committed (`75c67820`, 2026-09-22). The next change of the table, `7bec92e6` on the same day, added the
+column `end2_scope`, and line 3 was not changed with it. No figure of any table moves. It should read:
+```
+  blockSC-cells.tsv   24 rows, 30 columns, + SIX declared exclusions in its header
+```
+Found by a second reader. `RESULT-claude-blockSC-2026-09-21-tables-verify.py` now compares the figures of the title and of every heading as well.
+
+## ⚠️ ERRATUM 3 (2026-12-23, bench): two reasons and one guess that this block does not show. APPENDED; everything above is unchanged.
+1. **§3, "it cannot manufacture a salt-diet advantage": it did.** Over all 30 cells the first phase passes its suite in 13 of 15 in each arm. Over the 24 cells that the table holds it is 9 of 9 for salt-diet against 13 of 15 for plain:
+   the cut made that gap, for 2 of the 6 cells that the cap took out fail their suite. §6 says the same of the cost: the salt-diet total leaves out its six dearest cells.
+   What stands: the cap takes out salt-diet cells alone. Which way that moves a comparison depends on what those cells would have shown, and has to be counted each time.
+2. **§4, a higher first cap "was measured and does not work": it was not measured.** No first phase of this block ran under another cap than $37.21. It is a conclusion from the rule: the second cap counts
+   the whole cell, so a cell that has spent more than $18.60 in its first phase is cut at the first reading of its second, as `clbczs01` and `clbczs02` were. It holds for as long as the second cap stays where it is.
+3. **§7, item 5, "the two problems that would have separated them": nobody knows that.** No salt-diet cell of Paxos or FreeList reached its second phase. The two problems say nothing, either way.
+
+What does not move: every row, count and cost, and the reach table. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE 1 (2026-12-23, bench): the salt-diet medians of §6 leave out the six cells that the cap stopped in phase 1. APPENDED; everything above is unchanged.
+§6 says of the salt-diet total of phase 1 that it leaves out its six dearest cells. The median beside it leaves them out too, and §6 does not say so. No figure of §6 is wrong: each stands beside its n.
+1. **Phase 1 alone.** $7.33 is the median of the 9 salt-diet cells that went on. Over all 15 first phases of that arm the median is the 8th cell, `clbczs02`, at $21.53; for plain it is $1.96, over 15 too.
+   The six stopped cells stand at places 10 to 15, so the cap does not move that median. `clbczs02` has the meter's mark of an interrupted turn, whose usage is not whole, so its cost may be higher; the next cell, `clbczs01`, has no such mark and stands at $23.71.
+2. **The whole cell, both phases, as the meter has it** (with the harness's own probe). The medians are $22.00 for salt-diet and $4.92 for plain, over 15 cells in each arm: 4.47x, and 7.31x in T.
+   The cap stopped 9 of the 15 salt-diet cells, 6 in phase 1 and 3 in phase 2, and they stand at places 7 to 15: the 8th is one of them. So as far as the cap goes this ratio is a lower bound. None of the other six blocks of census ADDENDUM 61 has a stopped cell there.
+   Over the 24 pairs alone it is 2.26x in dollars. That compares the cells that were cheap enough to go on.
+3. **What works the other way.** In both readings three plain cells below the median have the meter's mark too. If they cost more than the meter has, plain's median may be higher.
+
+Source: `evidence/v3-cost-tables-2026-09-28/claude-cost-raw.tsv`, the meter's reading of all 30 cells; `reason_notes.py` derives the figures. Found afterwards, not registered.

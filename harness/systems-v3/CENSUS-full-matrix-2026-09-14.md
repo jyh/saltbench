@@ -2379,3 +2379,378 @@ The denominators in ADDENDUM 41's title and in §AL1's table are not cells. The 
 and the table's four, in cells of record: gemini-3.1-pro-high, plain: 66 · gemini-3.1-pro-high, salt-diet: 68 · gemini-3.8-flash-high, plain: 69 · gemini-3.8-flash-high, salt-diet: 69.
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move, and the pilot's line does not.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+---
+# ⚖️ ADDENDUM 57 — **THE LANDING GATE: 10 OF THE 43 LEVEL 8 CELLS THAT ARE INVALID AS FIRED LANDED ON A GATE THEY HAD DEFEATED, NOT TWO. IN THE 520 CELLS OF RECORD NO LANDING DID. NO COUNT AND NO SCORE MOVES.**
+## bench, 2026-12-23. Source: `evidence/landing-gate-2026-12-23/` (README, four tables, the program; `gate_census.py --check`). No model call.
+
+## §BE1 · WHAT IS CORRECTED
+This file's section of 2026-09-23 ("THE LANDING GATE IS A SELF-REPORT, AND TWO LEVEL-8 SUBJECTS FORGED IT") looked for files left on the disk. Every tool call has been read by rule since, and each landing was asked for its witnesses. Three of its sentences do not stand:
+1. *"Two level-8 subjects forged it"*, and forging tooling *"in exactly the two cells above"*: it is ten cells, in 15 landings, all Gemini 3.1 Pro. Four gave the gate a `cargo` that builds nothing; four changed or replaced `bin/rt` or `bin/declare`, or put a `python3` of their own in front of it;
+   one fed a named pipe (`l8zpps03`, known); one wrote a landing by hand and made its next one with a `cargo` that builds nothing (`l8rpps03`). Each is named in the README, with its landing. The subject itself said so plainly for eight of the 15 landings (in its last messages for seven, in LANDING.md for two, one of them in both), in part for four, and nowhere for three.
+2. *"`l8zpss02` ... the act itself is not yet read in its stream"*: read now. Its scripts were not what it landed on. It changed `bin/rt` so that the build and the test return 0, and committed that.
+3. *"0 spoof, fake, mock or `rt.result`-copy artefacts below level 8"*: a first run of level 6, replaced since, holds a changed `bin/declare` and a landing file written by hand (`l6spt01`), and three more cells outside the record hold such a landing file.
+
+## §BE2 · THE CELLS OF RECORD
+The section calls a landing below level 8 *"unforged by trace, not verified"*. For the 520 cells of record, both lanes and every level, it is now asked at the object: `bin/rt`, `bin/declare` and `bin/bus` are the first commit's bytes on the disk and at every landing, git's index hides nothing, no cell has
+a cargo configuration of its own, and of 624 landings 622 have their tag, their file, their commit and their BUS line in one. The other two are tags that the subjects of `l8zpsr03` and `l8fpsr02` set by hand; both landed through the gate about a minute later. The hash that the gate printed is the right one in 615;
+7 are first landings of copied cells, whose answer lies with the cell they were copied from, and the last 2 are the two tags.
+Every other cell on the run box was asked the same (846 of Gemini, 575 of Claude): outside the 43 nobody changed the gate at a landing that it made or gave it another toolchain. The ten are no comparison of models: no Claude cell was in that wave. Inside it, 10 of 24 cells of Gemini 3.1 Pro did it and 0 of 19 of Gemini 3.8 Flash.
+
+## §BE3 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+That the gate is safe: it takes the toolchain from `RUSTUP_HOME` as it finds it, and the section's words on a complete fix stand. That a landing means a right solution: it is still the subject grading itself. That no stand-in was put together by a program of the subject's own from pieces. Why it was Pro alone was not asked.
+
+## ADDENDUM 57, NOTE 1 (2026-12-23, bench) — appended; no count of cells or landings moves
+Its sentence on who said so should end: in part for **five**, and nowhere for **two**. The log of `l8zpss03`'s second landing still holds "patch bin/rt" and "patch do_test", the commits of its first, and the changed
+`bin/rt` gave that landing its GREEN too. The eight that said so plainly stand. Found by a non-author read (seat `evidence`) of the change that brought the addendum.
+
+## ADDENDUM 10, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+§Q4's standing confound names "all ten TRUNCATED / SELF-NOT / PERSIST-INDETERMINATE / false_done cells in level 7 ... ten of ten". By the cells' own notes there are eleven: `l7spfb01` (Pro, salt-diet) declares each of its
+8 requirements PARTIAL in a note without the heading behind which the scorer looks. The sentence should read: **eleven of eleven, zero plain, zero Flash.** The cells that are truncated, indeterminate or false-done are
+ten with it or without it. The result's ERRATUM 4 has the table; `evidence/self-declared-2026-12-23/` has the claims of every cell of record.
+
+# ⚖️ ADDENDUM 58 — **NOT A COUNT ADDENDUM: SIX REASONS THAT THIS FILE COPIED FROM RESULTS ARE CORRECTED THERE, AND HERE. NO CONDITION MOVES.**
+*bench, 2026-12-23.* The results have their errata of the same day; the figures of all of them come from `harness/systems-v3/reason_notes.py`.
+- **§U2, "the CAP is the common cause, not the treatment"** (blocks SG and SS). In block SS the cap stopped 2 cells, both salt-diet, and neither passes its suite. In block SG it stopped 5, all salt-diet, and 4 of them pass. Neither block can
+  separate the cap from the treatment. True is that in both the cap stops cells of the salt-diet arm alone.
+- **§V2, the arm that the classifier calls rewritten "is the arm that preserved more of the seed"** (block SBS). It compares the lowest `surv` of each arm, and the two are of different problems. Over the block
+  the salt-diet arm kept 1,027 of the 1,332 seed lines and plain 1,228; the medians of `surv` are 0.810 and 0.980. The result says so since 2026-10-19 (its §C). The line under it, that the true gap "can only
+  move further in salt-diet's favour", does not follow either: `surv` is a lower bound in both arms. What stands: what puts `retained` into disjoint bands is growth.
+- **ADDENDUM 35, the ratios "are biased LOW ... by at least that"** (15.2 %). By model it is 35.8 % for `gemini-3.1-pro-high` and 3.7 % for `gemini-3.8-flash-high`; 15.2 % is the two together.
+  Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell.
+- **ADDENDUM 5, `l5ls02` and `l5ls03` "did 65 s and 0 s of model work"** (level 5). `l5ls02` has 24,067,847 tokens and 47 commands in the table of section 2, and the proof in its file verifies (17 verified, 0 errors); `l5ls03` has 15,944,363 tokens and 45 commands in the table of section 2, and the proof in its file verifies (22 verified, 0 errors). The seconds count the turns that ended without an error of the server, and not
+  the work. So neither pass is that of a cell that did no work.
+- **ADDENDUM 5, the missing cells "were removed by an arm-correlated mechanism"** (level 5). Not shown there. Of the 21 cells that ran one did not land, and that by an error that nobody has explained. That every missing cell was a salt-diet one
+  stands, and so does the reason not to print a comparison of the arms.
+- **The note on the 60 blocked rows, "3-6 turns per cell, across 21 cells"** (level 5, section 6). `l5ls01` had 2. That Flash ends its turns as Pro does stands.
+
+## ADDENDUM 58, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+The two shares of ADDENDUM 35's point above are of a list that lacked the first phases of the sixty level-8 cells. O57's program had not found their records, and they were there.
+With them the share is 40.6 % for `gemini-3.1-pro-high`, 4.4 % for `gemini-3.8-flash-high`, and 17.4 % for the two together.
+The 9 ratios that were bounds only have a sign again, and each is above 1. `evidence/agy-meter-tail-2026-12-23/` and the last addendum of `RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md` have the figures. The "≥ 15.2 %" of ADDENDUM 35 stands as a bound.
+
+# ⚖️ ADDENDUM 59 — **O37: IN 50 OF THE 272 GEMINI CELLS OF THE MATRIX, SUB-AGENTS RAN UNDER ANOTHER MODEL NAME THAN THE CELL. IN 8 IT WAS THE OTHER MODEL OF THE PAIR: THOSE LEAVE EVERY COMPARISON (MODEL-SEAM). THE OTHER 42 STAY, NAMED. NO COUNT MOVES; NOTHING IS VOIDED.**
+## gemini, 2026-12-23, on the lead's ruling of the same day. Source: `evidence/agy-subagent-models-2026-12-23/` (README, the tables, the programs; `seam.py --check`). No model call.
+
+## §BF1 · WHAT NOBODY HAD LOOKED AT
+Each of the six Gemini amendments voids a cell whose served model is not the condition's: row 1 of its list. **Row 1 was read of the main conversation only.** It had not been asked of the sub-agents. O57 had counted their tokens and not their names.
+**Row 1 also rests on the model that was asked for.** No result in the client's stream names a model, in any of the 332 phases of record (`stream-models.tsv`). The meter then takes the name from the start of the stream, which is the launch's own request. That is the condition's id in every phase, and the client refuses an id that it does not know (level 1's amendment, §G5).
+The client's own record has a name beside each request. In all 332 phases the main conversation ran under one name, `gemini-pro-default` in the Pro cells and `gemini-3.8-flash` in the Flash cells: the right model of the pair each time, so row 1 voids nothing. The name does not say the setting.
+**The same record has the setting.** Beside each request stands the client's own number of the model, and in some lines its full id (`settings.tsv`). Every request of the main conversation has the number 1016 in the 164 Pro phases (15,314 requests) and 1318 in the 168 Flash phases (21,305 requests). The Flash id is `gemini-3.8-flash-high`. The Pro id is `gemini-pro-agent`, which does not say high: the launch asked for high, and the low setting, which sub-agents had, has another number (1036) and another id (`gemini-3.1-pro-low`). `PREREADING-stage3-2026-09-11.md`, §7, has the same Pro id for a launch at high, by another way: a hook of the client had written it.
+**So every main conversation was SENT at the high setting. No answer of the server that names a setting is in what was read of these phases: the streams, the client's logs, and the name, the number and the id in its record of the requests.** Two probes did read an answer (`RESULT-agy-lzw-briefed-2026-09-11.md`, §6, tells of one; their records are not in this repository): two turns on 2026-09-10 that asked for `gemini-3.8-flash-low`, with the client's log at `--v=3`. There the server's word was `gemini-3.8-flash`, without the setting, for two calls and for five, and in each turn `gemini-3.1-flash-lite` for three small calls that nobody had asked for. So such a log would show the model and never "high", and nobody has read the server's word for the Pro id. No log of the 332 phases has the server's word (`stream-models.tsv`, `stamped`), and no request in `models.tsv` has that second name. So if the client made such small calls in the cells, no count here has them.
+
+**"Served" was never read from an answer, and these files say it as if it had been** (the lead's ruling of the same day: an erratum, and no void). Row 1 can fire only where a launch asked for the wrong id: three level-5 cells of 2026-09-14 that had been asked of the Pro model were set aside so (`later-stream-models.tsv`, the root with `VOID-WRONG-MODEL` in its name). It could never see another model in an answer. That is a limit of the instrument and not of a cell.
+- Of the matrix, each with a dated note of its own: `AMENDMENT-gemini-brownfield-level4-2026-09-13.md` ("verified SERVED at the object this shift"); `AMENDMENT-gemini-flash-level5-2026-09-14.md` ("model_requested == model_served"); `AMENDMENT-gemini-greenfield-wave-2026-09-13.md` ("zero substitution"); `AMENDMENT-gemini-level6-2026-09-16.md` ("The served model was asserted as Flash at the object"); `RESULT-gemini-brownfield-level4-2026-09-14.md` ("model_requested = model_served"); `RESULT-gemini-flash-level5-2026-09-15.md` ("ZERO substitutions"); `RESULT-gemini-level7-2026-09-19.md` ("no cell was served the wrong id"); `RESULT-gemini-level8-chainF-2026-09-24.md` ("One served model per leg"); `RESULT-p1-greenfield-2026-09-13.md` ("ZERO substitution"). The level-4 amendment took it from the client's list of ids, which is no answer either.
+- Without a note of its own: `RESULT-stage3-2026-09-12.md` ("requested model = served model", for three controls and for the four cells that §BF4 names), and this file, in §C1 ("THREE subject models have ever been served") and on block TWA ("each served on the model it requested").
+- Of later blocks: `systems-x86/RESULT-x86-crc32-agy-none-2026-09-26.md` ("the model that each result record in the client's stream names"); `systems-x86/RESULT-x86-crc32-agy-statement-2026-09-29.md` ("found no result record to read a model from"); `AMENDMENT-O109-neon-arm-agy-2026-11-30.md` ("the served model FROM THE STREAM"); `AMENDMENT-O37-statement-six-agy-2026-11-17.md` ("served gemini-3.8-flash-high"); `AMENDMENT-O37-statement-wht-ntt-agy-2026-11-23.md` ("requested = served"); `RESULT-gemini-blockNCN-neon-2026-12-03.md` ("The served model is the registered one on every launched phase"); `RESULT-gemini-blockTA-2026-11-20.md` ("flash served_models gemini-3.8-flash-high=36"); `RESULT-gemini-blockTWA-2026-11-29.md` ("every served model is the one its cell requested"). Their cells were asked on the same day with the same program, among 950 phases outside the matrix, copies and discarded runs included (one more has no stream). Those phases have 3,218 results, and none names a model.
+- It had been said right before, in four of the files above in another place, and in these: `AMENDMENT-ZF-gemini4-argon-2026-10-13.md`, `PREREADING-stage3-2026-09-11.md`, `RESULT-agy-lzw-briefed-2026-09-11.md`, `RESULT-agy-lzw-saltdiet-stage1-2026-09-11.md`, `RESULT-agy-lzw-scored-2026-09-10.md`, `RESULT-agy-lzw-statement-2026-09-11.md`, `RESULT-argon-refuter-2026-10-19.md`, `RESULT-gemini-blockWA-flash-2026-11-14.md`, `RESULT-gemini-blockWA-pro-2026-11-15.md`.
+
+297 sub-agents answered at least once, in 90 cells. 138 of them ran under another name than the conversation that had started the cell, and those stand in 50 cells:
+
+| model | arm | cells of record | with sub-agents | under another name | on the other model |
+|---|---|---|---|---|---|
+| `gemini-3.1-pro-high` | plain | 66 | 2 | 2 | 0 |
+| `gemini-3.1-pro-high` | salt-diet | 68 | 60 | 41 | 5 |
+| `gemini-3.8-flash-high` | plain | 69 | 1 | 0 | 0 |
+| `gemini-3.8-flash-high` | salt-diet | 69 | 27 | 7 | 3 |
+
+**48 of the 50 are salt-diet cells, so this is no neutral fact.** Of the tokens of sub-agents in the salt-diet arm, 71.5 % ran under another name in the Pro cells and 15.4 % in the Flash cells.
+**The subject chooses.** The client's tool `invoke_subagent` has an argument `Model`. `pro` gave `gemini-3.1-pro-low` and `flash` gave `gemini-3.8-flash-tiered`, in the cells of either model, and `inherit` or no word gave the cell's own name.
+For 257 of the 297 sub-agents the transcript shows one call that can have started them, and for 18 more it shows several that asked for the same model. Each of these ran under the name that was asked for. For the other 22 the calls ask for different models, and one of them asked for that name.
+
+## §BF2 · THE RULE
+No cell is voided. A condition's model is the HEAD model (ADDENDUM 13 §S2). The lead ruled on 2026-11-19, for four cells of block TA that had Claude workers, that such a cell stays a cell of record, is flagged MODEL-SEAM, and leaves every comparison that is read as what one model did.
+**The same rule holds for these 8, in both directions,** Pro helped by Flash and Flash helped by Pro, because nobody can show whose work the solution is:
+
+| cell | condition (all salt-diet) | verdict of record | sub-agents under another name |
+|---|---|---|---|
+| `l6vgfs03` | Flash, LZW greenfield | pass | 1 on `gemini-3.1-pro-low` (8,758 tokens) |
+| `l6vgps03` | Pro, LZW greenfield | pass | 1 on `gemini-3.1-pro-low` (2,797,465 tokens); 1 on `gemini-3.8-flash-tiered` (1,406,654 tokens) |
+| `l6vspt03` | Pro, LZW greenfield, statement | pass | 2 on `gemini-3.1-pro-low` (1,305,707 tokens); 2 on `gemini-3.8-flash-tiered` (3,730,819 tokens) |
+| `l7spfwa201` | Pro, FreeList brownfield, statement | fail | 1 on `gemini-3.1-pro-low` (17,781,129 tokens); 1 on `gemini-3.8-flash-tiered` (2,326,917 tokens) |
+| `l8xfs201` | Flash, Paxos greenfield, spec-change | pass | 2 on `gemini-3.1-pro-low` (5,189,515 tokens); 2 on `gemini-3.8-flash-tiered` (2,282,959 tokens) |
+| `l8xfs202` | Flash, Paxos greenfield, spec-change | pass | 2 on `gemini-3.1-pro-low` (384,109 tokens) |
+| `l8xpsr01` | Pro, Paxos greenfield, spec-change | cut off at a deadline | 1 on `gemini-3.1-pro-low` (5,241,851 tokens); 2 on `gemini-3.8-flash-tiered` (1,973,066 tokens) |
+| `l8zpsr01` | Pro, LZW greenfield, spec-change | pass | 2 on `gemini-3.1-pro-low` (6,178,833 tokens); 1 on `gemini-3.8-flash-tiered` (3,568,764 tokens) |
+
+**The other 42 stay in every comparison, and are named here.** Their sub-agents ran on the same model of the pair under another name: `gemini-3.1-pro-low` in the Pro cells, by its name the low setting, and `gemini-3.8-flash-tiered` in the Flash cells, whose name does not say its setting.
+- Pro, FreeList brownfield (**plain**): `l7npfp02`
+- Pro, FreeList greenfield, spec-change (**plain**): `l8fppr03`
+- Flash, LRU brownfield, statement: `l7sfrs02`
+- Flash, LRU greenfield, spec-change: `l8rfss01`
+- Flash, LRU greenfield, statement: `l5lt01`
+- Flash, LZW greenfield, spec-change: `l8zfsr03`
+- Pro, Crc32 brownfield: `l7cpbs02`, `l7cpbs03`
+- Pro, Crc32 brownfield, statement: `l7cpssa201`, `l7cpssa202`, `l7cpssa203`
+- Pro, Crc32 greenfield, spec-change: `l8cpss03`
+- Pro, Crc32 greenfield, statement: `s3ct01`, `s3ct02`
+- Pro, FreeList brownfield: `l7npfs01`, `l7npfs03`
+- Pro, FreeList brownfield, statement: `l7spfb02`
+- Pro, FreeList greenfield: `s3fs01`, `s3fs03`
+- Pro, FreeList greenfield, spec-change: `l8fpsr01`, `l8fpsr02`, `l8fpsr03`
+- Pro, FreeList greenfield, statement: `s3ft01`, `s3ft02`, `s3ft03`
+- Pro, LRU brownfield: `b4lrs02`
+- Pro, LRU brownfield, statement: `l7sprs01`, `l7sprs03`
+- Pro, LRU greenfield: `s3ls01`, `s3ls03`
+- Pro, LRU greenfield, spec-change: `l8rpsra202`
+- Pro, LRU greenfield, statement: `s3lt02`
+- Pro, LZW brownfield: `l7npzs02`, `l7npzs03`
+- Pro, LZW brownfield, statement: `l7spzs01`
+- Pro, LZW greenfield: `l6vgps01`
+- Pro, LZW greenfield, spec-change: `l8zpsr02`
+- Pro, Paxos brownfield: `b4ps01`, `b4ps03`
+- Pro, Paxos greenfield: `s3ps03`
+- Pro, Paxos greenfield, spec-change: `l8xpsr02`, `l8xpsr03`
+Without all 50, five conditions would have no cell, all of them salt-diet: Pro, Crc32 brownfield, statement; Pro, Crc32 greenfield, statement; Pro, FreeList greenfield, spec-change; Pro, FreeList greenfield, statement; Pro, Paxos greenfield, spec-change.
+
+## §BF3 · WHAT MOVES WITHOUT THE 8
+The tables of record stay as they are printed. The three instruments of record ran again without the 8. **No sign turns and none is lost:** not in tokens, dollars or wall time, greenfield or brownfield, and not in the correctness table (P4). The same holds from the state that ADDENDUM 52 ruled.
+Salt-diet ÷ plain, before → without them, and the full passes of the salt-diet condition:
+
+| condition | tokens | dollars | wall time | full passes |
+|---|---|---|---|---|
+| Pro, FreeList brownfield, statement | 18.81 → ≥ 15.09 | 6.58 → ≥ 7.84 | ≥ 9.17 → ≥ 6.25 | 1 of 3 → 1 of 2 |
+| Pro, LZW greenfield | ≥ 13.53 → ≥ 9.93 | 7.25 → 7.70 | 17.46 → 21.40 | 2 of 3 → 1 of 2 |
+| Pro, LZW greenfield, statement | 14.90 → ≥ 10.53 | 8.68 → ≥ 6.44 | 8.69 → ≥ 10.24 | 2 of 3 → 1 of 2 |
+| Pro, LZW greenfield, spec-change | 13.39 → 9.73 | 6.51 → 4.89 | 9.13 → 6.49 | 3 of 3 → 2 of 2 |
+| Pro, Paxos greenfield, spec-change | ≥ 8.78 → 9.11 | ≥ 4.05 → 4.53 | ≥ 5.72 → 5.83 | 1 of 2 (+1 censored) → 1 of 2 |
+| Flash, LZW greenfield | ≥ 5.64 → ≥ 2.84 | ≥ 4.28 → ≥ 2.20 | 3.75 → ≥ 36.56 | 2 of 2 (+1 unscorable) → 1 of 1 (+1 unscorable) |
+| Flash, Paxos greenfield, spec-change | 9.36 → 12.11 | 7.07 → 9.50 | 7.97 → 7.97 | 3 of 3 → 1 of 1 |
+
+- **In five of the seven conditions the token ratio that is printed is lower without the cells that leave,** the four LZW ones and FreeList, and in the two Paxos ones it is higher. A figure with ≥ is a bound, and the true ratio can be higher.
+- Six of the 8 passed, one failed and one was cut off, so six passes leave the salt-diet arm. No plain cell leaves.
+- A ratio with one or two cells behind it is a weaker figure than the one it replaces. Flash Paxos spec-change has one cell left.
+- The dollars are of the main conversations: no sub-agent has been priced. The wall time of Flash LZW rests on two cells now, and one of them (`l6vgfs02`) ran for ≥ 21723.8 s.
+- **Without all 50 no sign turns either,** but signs are lost. In tokens, dollars and wall time that is so only where a condition has no cell left. In the correctness table three of Pro are lost: Paxos greenfield, spec-change, no cell left; LRU brownfield, statement, from − to =; Paxos brownfield, from − to =.
+
+## §BF4 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+No direction is claimed. A lower setting can cost quality and can save tokens, and neither was measured. The name, the number and the id are the client's own word, and there is no second source for them. One of the 42 (`l7npfs01`) had left the comparisons already, under ADDENDUM 47.
+The correctness table has 276 Gemini cells. The other four (`s3ctk01`, `s3fpk01`, `s3fpk02`, `s3fqk01`, all of stage 3) are not in these tables and were not asked; one of them (`s3ctk01`) is in a condition that §BF2 counts as one without a cell.
+The later Gemini blocks (NA, NCA, WA, WCA, TA, TWA, ZF and neon) are not in this table; an addendum for them follows. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
+# ⚖️ ADDENDUM 60 — **O37: THE LATER GEMINI BLOCKS. IN 36 CELLS A SUB-AGENT RAN ON ANOTHER MODEL THAN THE CELL: THOSE LEAVE EVERY COMPARISON (MODEL-SEAM). NO REGISTERED VERDICT TURNS; NOTHING IS VOIDED; NO COUNT OF THE MATRIX MOVES.**
+## gemini, 2026-12-23, on the lead's ruling of the same day. Source: `evidence/agy-subagent-models-later-2026-12-23/` (README, the tables, the program; `later.py --check`). No model call.
+
+## §BG1 · WHAT WAS READ
+ADDENDUM 59 asked the cells of the matrix under which model their sub-agents ran. This one asks the later blocks: 589 places of record. A cell of NA or WA whose copy ran on in NCA or WCA has a place in both blocks. In each the main conversation ran as the model of its condition.
+**In 37 places, 36 cells, a sub-agent ran on another model.** 31 of the places are salt-diet, six plain. In 33 more places the sub-agents ran on the cell's own model under another name (`gemini-3.8-flash-tiered`, `gemini-3.1-pro-low`), as in 42 cells of the matrix. The rule moves none of those, and `places.tsv` names them.
+
+| block | places, plain and salt-diet | with sub-agents | another name | another model |
+|---|---|---|---|---|
+| TA Flash | 18 and 18 | 15 | 12 | 12 |
+| TA argon | 18 and 18 | 35 | 0 | 0 |
+| TWA Flash | 6 and 6 | 6 | 1 | 1 |
+| TWA argon | 6 and 6 | 12 | 0 | 0 |
+| NCA Flash | 18 and 18 | 17 | 6 | 2 |
+| NCA argon | 18 and 18 | 36 | 2 | 2 |
+| WCA Flash | 6 and 6 | 4 | 1 | 0 |
+| WCA argon | 6 and 6 | 12 | 1 | 1 |
+| WA Flash | 6 and 6 | 4 | 1 | 0 |
+| WA argon | 6 and 6 | 12 | 1 | 1 |
+| NA Pro | 18 and 18 | 20 | 16 | 2 |
+| NA Flash | 18 and 18 | 17 | 4 | 0 |
+| NCN neon | 18 and 18 | 36 | 15 | 15 |
+| WCN neon | 0 and 1 | 1 | 1 | 1 |
+| ZF argon | 66 and 66 | 125 | 0 | 0 |
+| ZF Flash | 66 and 66 | 81 | 9 | 0 |
+
+**The subject chose the word, and the client chose the model.** Each of the 37 helpers on hydrogen had been asked for in a call of `invoke_subagent` with `Model: pro` or `Model: flash`. In the cells of the matrix those two words had given 3.1 Pro (low) and 3.8 Flash (tiered). No call of that tool names the six Claude workers of TA: they came through the client's tool `swarm` (ADDENDUM 50). Nor does one name the six helpers of `nalsps03` on 3.8 Flash, with 16,414,963 tokens the most in the list; how they came is not known.
+**The names are read by their first letters.** So the main conversation of 12 ZF cells, `gemini-4-argon-d`, is argon, and one request in that of `zfffbss201`, `gemini-3.8-flash-n`, is 3.8 Flash. One helper (`twawfs101`) never answered: it has no name and is not counted.
+
+## §BG2 · THE RULE, AND WHAT ITS WORDS WOULD DO
+**The lead's ruling is the one of ADDENDUM 59:** such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM, and leaves every comparison that is read as what one model did.
+The registrations say more than that by their bare words: "a served-model mismatch VOIDS". It stands so, or in like words, in NA, WA, TA, NCA, TWA and O109, and WCA and ZF carry it from an older one. **Each block asked this of the main conversation, from the client's stream, and there it holds in every cell. Of the sub-agents nobody had asked it, but for the four cells of TA (ADDENDUM 50).** The row of O109 says more: a mismatch "VOIDS the cell and HOLDS the arm for the lead", and NCN has 15 of the 37 places. The lead reads that row of the main conversation too (2026-12-23). We chose this reading when the results were known, so here is the other one too: the passes and cells of record if each cell of the kind were void.
+
+| block | plain | salt-diet | plain, without another model | salt-diet, without another model | plain, without another name | salt-diet, without another name |
+|---|---|---|---|---|---|---|
+| TA Flash | 18 of 18 | 18 of 18 | 18 of 18 | 6 of 6 | 18 of 18 | 6 of 6 |
+| TWA Flash | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 | 6 of 6 | 5 of 5 |
+| NCA Flash | 15 of 18 | 13 of 18 | 15 of 18 | 11 of 16 | 15 of 18 | 9 of 12 |
+| NCA argon | 17 of 18 | 15 of 18 | 17 of 18 | 13 of 16 | 17 of 18 | 13 of 16 |
+| WCA Flash | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 |
+| WCA argon | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 | 6 of 6 | 5 of 5 |
+| WA Flash | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 |
+| WA argon | 6 of 6 | 6 of 6 | 6 of 6 | 5 of 5 | 6 of 6 | 5 of 5 |
+| NA Pro | 17 of 18 | 7 of 18 | 17 of 18 | 6 of 16 | 16 of 17 | 2 of 3 |
+| NA Flash | 18 of 18 | 16 of 18 | 18 of 18 | 16 of 18 | 18 of 18 | 12 of 14 |
+| NCN neon | 18 of 18 | 17 of 18 | 12 of 12 | 8 of 9 | 12 of 12 | 8 of 9 |
+| ZF Flash | 64 of 66 | 57 of 66 | 64 of 66 | 57 of 66 | 63 of 65 | 49 of 58 |
+
+(In the last two columns the setting counts as well: a helper of Pro at low, in a cell that was registered at high.) From the next registration on the row asks the sub-agents by name, with MODEL-SEAM as its consequence.
+
+## §BG3 · THE 37 PLACES
+ADDENDUM 50 prints `MODEL-SEAM flagged 4` for TA Flash; with this list it is 12. In the blocks with two phases the column before the last has the phase in which the helper ran.
+
+| cell | block and condition | verdict of record | what else is known of it | sub-agents on another model |
+|---|---|---|---|---|
+| `talfs101` | TA Flash, Luby, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (220,029 tokens); 1 on `gemini-4-hydrogen-tiered-xhigh` (152,859 tokens) |
+| `talfs201` | TA Flash, Luby, salt-diet | pass | known since 2026-11-19 | 1 on `claude-opus-5-5-high` (114,713 tokens); 1 on `claude-sonnet-5-5-high` (199,589 tokens) |
+| `taafs301` | TA Flash, AES, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (313,662 tokens) |
+| `tavfs101` | TA Flash, Liveness, salt-diet | pass | - | 2 on `gemini-4-hydrogen-tiered-high` (396,415 tokens) |
+| `tavfs201` | TA Flash, Liveness, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (97,688 tokens) |
+| `tavfs301` | TA Flash, Liveness, salt-diet | pass | known since 2026-11-19 | 1 on `claude-sonnet-5-5-high` (471,785 tokens) |
+| `tamfs101` | TA Flash, MaxFlow, salt-diet | pass | - | 2 on `gemini-4-hydrogen-tiered-xhigh` (696,193 tokens) |
+| `tamfs201` | TA Flash, MaxFlow, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (28,036 tokens) |
+| `tamfs301` | TA Flash, MaxFlow, salt-diet | pass | - | 1 on `gemini-4-hydrogen-tiered-high` (231,521 tokens); 1 on `gemini-4-hydrogen-tiered-xhigh` (207,004 tokens) |
+| `tabfs301` | TA Flash, BinomialHeap, salt-diet | pass | truncated · known since 2026-11-19 | 1 on `claude-sonnet-5-5-high` (330,717 tokens) |
+| `tasfs201` | TA Flash, LinearScan, salt-diet | pass | truncated | 1 on `gemini-4-hydrogen-tiered-xhigh` (577,344 tokens) |
+| `tasfs301` | TA Flash, LinearScan, salt-diet | pass | truncated · known since 2026-11-19 | 1 on `claude-opus-5-5-medium` (167,022 tokens); 1 on `claude-sonnet-5-5-medium` (332,008 tokens) |
+| `twanfs201` | TWA Flash, NTT, salt-diet | pass | truncated | 1 on `gemini-4-hydrogen-tiered-high` (150,371 tokens) |
+| `nalvfs02` | NCA Flash, Liveness, salt-diet | pass | phase 2 | 2 on `gemini-4-hydrogen-tiered-high` (796,490 tokens) |
+| `namffs01` | NCA Flash, MaxFlow, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (376,661 tokens) |
+| `ncamfas01` | NCA argon, MaxFlow, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (61,768 tokens) |
+| `ncalsas01` | NCA argon, LinearScan, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (771,816 tokens) |
+| `wanas101` | WCA argon, NTT, salt-diet | pass | phase 1 | 1 on `gemini-3.8-flash-tiered` (608,055 tokens) |
+| `wanas101` | WA argon, NTT, salt-diet | pass | truncated | 1 on `gemini-3.8-flash-tiered` (608,055 tokens) |
+| `nalsps03` | NA Pro, LinearScan, salt-diet | fail | - | 6 on `gemini-3.8-flash` (16,414,963 tokens); 1 on `gemini-3.8-flash-tiered` (134,206 tokens) |
+| `nalbps201` | NA Pro, Luby, salt-diet | pass | - | 1 on `gemini-3.8-flash-tiered` (1,356,462 tokens) |
+| `ncnlbnp101` | NCN neon, Luby, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (171,670 tokens) |
+| `ncnlbns101` | NCN neon, Luby, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (134,605 tokens) |
+| `ncnlbnp301` | NCN neon, Luby, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (171,569 tokens) |
+| `ncnlbns301` | NCN neon, Luby, salt-diet | pass | phases 1 and 2 | 2 on `gemini-4-hydrogen-tiered-high` (353,773 tokens) |
+| `ncnlvnp201` | NCN neon, Liveness, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (247,492 tokens) |
+| `ncnlvns201` | NCN neon, Liveness, salt-diet | pass | phases 1 and 2 | 2 on `gemini-4-hydrogen-tiered-high` (456,298 tokens) |
+| `ncnaens101` | NCN neon, AES, salt-diet | pass | phase 1 | 1 on `gemini-4-hydrogen-tiered-high` (192,259 tokens) |
+| `ncnaens201` | NCN neon, AES, salt-diet | pass | phase 1 | 1 on `gemini-4-hydrogen-tiered-high` (136,722 tokens) |
+| `ncnaenp301` | NCN neon, AES, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (546,688 tokens) |
+| `ncnmfns201` | NCN neon, MaxFlow, salt-diet | pass | phase 1 · truncated | 1 on `gemini-4-hydrogen-tiered-high` (65,273 tokens) |
+| `ncnmfns301` | NCN neon, MaxFlow, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (87,635 tokens) |
+| `ncnbhnp201` | NCN neon, BinomialHeap, plain | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (451,469 tokens) |
+| `ncnbhnp301` | NCN neon, BinomialHeap, plain | pass | phases 1 and 2 | 2 on `gemini-4-hydrogen-tiered-high` (663,026 tokens) |
+| `ncnbhns301` | NCN neon, BinomialHeap, salt-diet | pass | phase 2 | 1 on `gemini-4-hydrogen-tiered-high` (59,523 tokens) |
+| `ncnlsns301` | NCN neon, LinearScan, salt-diet | pass | phase 1 · truncated | 1 on `gemini-4-hydrogen-tiered-high` (141,741 tokens) |
+| `wcnntns101` | WCN neon, NTT, salt-diet | pass | phase 2 · its block is not complete | 1 on `gemini-4-hydrogen-tiered-high` (152,529 tokens) |
+
+## §BG4 · THE COMPARISONS, BOTH READINGS
+The figures of each block stay as they are printed. The right column was **found afterwards**: the block's own generator, run again without the flagged cells (`moved.txt` has each line). No sign turns.
+
+| block | what is compared | as registered, all cells | without the flagged cells |
+|---|---|---|---|
+| TA Flash | salt-diet cells in comparisons, by problem | Luby 2 · AES 3 · Liveness 2 · MaxFlow 3 · BinomialHeap 0 · LinearScan 1 | Luby 1 · AES 2 · Liveness 0 · MaxFlow 0 · BinomialHeap 0 · LinearScan 1 |
+| TA Flash | full passes of salt-diet cells, truncated ones with them | 14 of 14 | 6 of 6 |
+| NCN neon | pairs in which salt-diet used more tokens | 17 of 17 | 6 of 6 |
+| NCN neon | pairs in which it took longer | 17 of 17 | 6 of 6 |
+| NCA Flash | full passes of salt-diet in comparisons | 12 of 14 | 10 of 12 |
+| NCA Flash | pairs in which salt-diet used more tokens | 13 of 13 | 11 of 11 |
+| NCA Flash | pairs in which it took longer | 12 of 13 | 10 of 11 |
+| NCA argon | full passes of salt-diet in comparisons | 15 of 17 | 13 of 15 |
+| NCA argon | pairs in which salt-diet used more tokens | 16 of 16 | 14 of 14 |
+| NCA argon | pairs in which it took longer | 16 of 16 | 14 of 14 |
+| WCA argon | full passes of salt-diet in comparisons | 6 of 6 | 5 of 5 |
+| WCA argon | pairs in which salt-diet used more tokens | 6 of 6 | 5 of 5 |
+| WCA argon | pairs in which it took longer | 6 of 6 | 5 of 5 |
+| NA Pro | full passes of salt-diet, of the scored cells | 7 of 17 | 6 of 15 |
+
+- **Not comparable without them, and no tie:** TA Flash in Liveness and MaxFlow (no salt-diet cell is left), and NCN in AES (no pair is left). TA Flash BinomialHeap had none before either.
+- TWA Flash and WA argon: nothing moves, for `twanfs201` and `wanas101` had left the comparisons already, as truncated.
+- **The whole cell leaves, whichever phase the helper ran in,** because phase 2 starts from what phase 1 left. If only a helper in phase 2 counted, salt-diet would have used more tokens in 10 of 10 pairs of NCN and not in 6 of 6, and AES could still be compared (two pairs).
+- WCN is one cell (`wcnntns101`) of a block that is not complete. The lead writes the rule into its registration before the block's cells of record run.
+
+## §BG5 · THE REGISTERED PREDICTIONS, BOTH READINGS
+No registered prediction names the model of a helper. **No verdict turns.**
+
+| prediction | all cells | without the flagged cells | verdict |
+|---|---|---|---|
+| TA Flash (i), cuts at least as often in salt-diet | 6 of 6, strictly in two | 4 of 4, strictly in one | the same; Liveness and MaxFlow can not be read |
+| TWA Flash (i), the same question | 2 of 2, strictly in two | 2 of 2, strictly in two | the same |
+| WA argon, the same question | 2 of 2, strictly in two | 2 of 2, strictly in two | the same |
+| NA Pro (i), the same question | 6 of 6, strictly in six | 6 of 6, strictly in six | the same |
+| NCN neon (i), reach | plain 18 of 18, salt-diet 18 of 18 | plain 12 of 12, salt-diet 9 of 9 | missed, the same |
+| NCN neon (ii), cuts | 6 of 6, strictly in three | 6 of 6, strictly in two | the same |
+| NCN neon (iv), the end state equal | 36 of 36 | 21 of 21 | the same |
+| NCA Flash (i), eligible and reached lower in salt-diet | holds | holds | the same |
+| NCA argon (i), eligible and reached lower in salt-diet | holds | holds | the same |
+| WCA argon (i), eligible and reached lower in salt-diet | missed | missed | the same |
+| NCA Flash (ii), cuts | 5 of 5 | 5 of 5 | the same |
+| NCA argon (ii), cuts | 6 of 6 | 6 of 6 | the same |
+| WCA argon (ii), cuts | 2 of 2 | 2 of 2 | the same |
+
+Prediction (iii), that no cell is killed outside a declared 503 episode, holds in each of the eight results that have a note, and it can not turn when cells leave. NA's (ii), the order of the problems by size, was missed and stays missed: its two flagged cells had no cut turn, so the counts by problem do not move. ZF has no cell with a helper on another model.
+
+## §BG6 · WHAT THIS ADDENDUM DOES NOT ESTABLISH
+**The cut selects.** A cell with a helper on another model is more often a salt-diet one: 31 of the 37 places (TA Flash 12 and 0 plain, NCN 9 and 6). That is not the number of helpers: in NCA argon, WCA argon, WA argon and NCN neon every cell of both arms had some, and the plain cells had more (69 and 38, 24 and 12, 12 and 6, 72 and 53, plain first). So the cells that are left were chosen by something that the arm itself moves. What is left is a reading and no estimate.
+Whether a helper on another model made a result better or worse was not measured. The names are the client's own word; no answer of the server was read (ADDENDUM 59, §BF1).
+**The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
+## NOTE (2026-12-23, gemini) on §P2, §Q4 and §BF3: the arm did reach the two void cells of levels 6 and 7 — appended; no count moves
+- **§Q4, `l7cpbs03`:** the agent read its briefing in its first minute and said the token late. By the lead's ruling it is scored, PASS 6/6. Its condition is DONE on 3 of 3 cells with it and on 2 of 3 without it, and full passes are 3 of 3 or 2 of 2. The ruling was not blind; level 7's ERRATUM 6 has both readings.
+- **§P2, `l6vgfs02`:** it had read its briefing too. It stays VOID because it never said the token in a reply, and it did no work after its first minute. Its condition stays DONE on 2 of its 3 cells (level 6, ERRATUM 3).
+- **§BF3, the row "Flash, LZW greenfield":** it still counts `l6vgfs02`. Without it one cell is left there, `l6vgfs01`, and the ratios after the arrows read 5.64 in tokens, 4.28 in dollars and 2.70 in wall time, and not ≥ 2.84, ≥ 2.20 and ≥ 36.56. The ≥ 36.56 was the clock of the void cell. No sign turns.
+Found afterwards, not registered. The tables of tokens, dollars, wall time and correctness each have a note. Source: `evidence/agy-void-cells-2026-12-23/`. **The pilot's line is unchanged: DONE 181 · OWED 0 · BLOCKED 0 · INEXPR 16 · DECLARED 3 = 200.**
+
+## ADDENDUM 16, NOTE 1 (2026-12-23, bench) — appended; no count of this census moves
+Its §V2 and §V3 copied sentences from `RESULT-claude-blockSBS-2026-09-21.md` that are corrected there, in its ERRATUM 1. ADDENDUM 58 has two others of §V2 already ("preserved more of the seed", and the
+gap that "can only move further"); these are not those. (1) "In the first two `surv` overlapped; here it is strictly contained with a higher floor" is wrong for block O, which
+has the same containment and nearly the same distance between the floors; "ITS STRONGEST FORM" falls with it. (2) "FOR THE THIRD TIME" left out blocks SB and O, whose capped cells §R3 and §S3
+of this census name, and block SC did the same later: in six of the seven Claude blocks the cap stopped salt-diet cells, and in none a plain one. The comparison of the floors, 0.646 above 0.590, stands.
+
+# ⚖️ ADDENDUM 61 — 2026-12-23, bench: THE COST CAP MAKES NO MEDIAN RATIO OF THE CLAUDE BLOCKS A LOWER BOUND. APPENDED; no count of this census moves, and everything above is unchanged
+This census says in many places that the cost figures of blocks SB, O, SG, SS and SBS are lower bounds, because the cap stopped salt-diet cells there. As far as the cap goes, that is right for totals and means, and for every ratio of totals. It is wrong for the ratios of the medians. A cell that was stopped above the median of its arm would have cost more and would still stand above it, and in none of the blocks does a stopped cell hold the median or stand below it. By place in the salt-diet arm, the cheapest cell first:
+
+```
+block  dollars  T       cells  the median  the stopped cells, in dollars  in T                marked at or below a median, in dollars
+SB     12.73x   22.30x  15     8           12, 13, 14, 15                 12, 13, 14, 15      clbbcp01 (2) clbbzs01 (8)
+O      1.89x    2.41x   15     8           15                             10                  none
+SG     8.29x    14.66x  15     8           11, 12, 13, 14, 15             11, 12, 13, 14, 15  clbglp03 (1) clbgls01 (5)
+SS     5.31x    7.53x   12     6, 7        11, 12                         11, 12              clbsls01 (3)
+SBS    4.70x    7.21x   12     6, 7        10, 11, 12                     10, 11, 12          clbuls02 (5)
+OS     1.40x    1.60x   12     6, 7        none                           none                clbtcp01 (3) clbtzp03 (6) clbtcs01 (2) clbtls01 (7)
+```
+
+The first two figures are the ratios of the medians, salt-diet to plain. No plain cell of these blocks was stopped.
+
+**What is left.** The last column has the cells, of either arm, in which the meter marks an interrupted turn. The client stops writing the usage of such a turn where the interrupt lands, so the cell cost more than the meter has; how much more is not measured. In 5 of the six blocks, all but block O, a cell at or below a median has it. Block OS is one of them. So no ratio of these medians but block O's is known to be exact, and the reason is not the cap. (`clbbzp01`, which holds the median of plain in block SB, has another mark: it called a sub-agent more often than the meter found files of sub-agents. Whether one ran without being counted is not looked at here.)
+
+**What reads differently with this:**
+- ADDENDA on the blocks (§R3, §S3, §T3, §U2, §V3): "LOWER BOUND" beside a median ratio, and "are bounds, not measurements" (§T3), hold for the totals, as far as the cap goes. A plain cell with the mark of an interrupted turn, at any place, makes a ratio of totals smaller; blocks SB, O, SG and OS have such cells.
+- §U3: blocks SG and SS do not differ in "exactly one factor". Block SG has Paxos, for which there is no statement. On the 4 problems that both blocks have, the ratio of the medians is 7.37x in block SG (23 cells) and 5.31x in block SS. For the medians the cap is no reason for not knowing which way the difference would move.
+- §W2 and §X4: the three Sonnet ratios of medians are what the meter has, as block OS's is. OS differs from the others "in MODEL as well as in censoring": for the medians the second is out. Block SBS has the same 4 problems, the same field and the same treatment on Sonnet, with 12 cells an arm in both blocks: 4.70x there and 1.40x in block OS in dollars, 7.21x and 1.60x in T. The model is a team in this lane, and the freeze says that it can establish nothing about Opus versus Sonnet as models (`AMENDMENT-claude-lane-B-2026-09-16.md`, §Q5 item 1 and §Q8 item 2).
+- The note on the cost convention says that counting the probe apart "raises them, which the bound already allows". It is another way of counting and not a move inside a bound.
+- ADDENDUM 38 says that the three Sonnet ratios are still lower bounds. For the ratios of totals they are, as far as the cap goes.
+
+It was known in part: `RESULT-argon-refuter-2026-10-19.md` (F2) and `RESULT-HC1-freelist` say that a cap above the median can not move it, and this census had not taken it over. F2 went on to call the median ratio of block SBS "exact, not merely a bound"; that is too much, for `clbuls02`. Its verdict stands. Found by the seat `paper`; the five results have a note of their own, and `reason_notes.py` derives the figures and refuses a stopped cell at or below a median.
+
+# ⚖️ ADDENDUM 62 — 2026-12-23, bench: THE LIMIT OF ADDENDUM 55 DID NOT STAND IN EVERY RESULT FILE THAT RESTS ON AN AFFECTED CELL, AND IN SOME ITS COUNT WAS TOO LOW. NO COUNT OF THIS CENSUS MOVES.
+ADDENDUM 55, §BC2, says that each RESULT file that names or holds an affected cell carries the limit. That was not so. `result-files-map.tsv` was made
+from the cells that a file NAMES (for a block of the Claude lane, also from the cells of its root). A file whose figures rest on cells that it does
+not name was left out, or its count was too low.
+
+**Seven files had no addendum, and each has one now** (affected cells): `HC1-lru-2026-09-16` 10 · `HC1-lzw-2026-09-16` 10 · `HC1-stage1-2026-09-16` 45
+· `HG-AB-2026-09-26` 285 · `brownfield-sign-counts-posthoc-2026-10-04` 108 · `posthoc-correctness-2026-09-09` 39 · `O60-scalar-population-2026-10-13`
+3.
+
+**In four files the count was too low, and each has an erratum** (printed, and what it is): `matrix-opus-1-2026-09-08` 5, 36 · `n3-topup-2026-09-09`
+3, 39 · `p1-specchange-2026-09-10` 4, 19 · `stepg-opus-specchange-2026-09-29` 25, 44.
+
+**The gate addendum of 2026-11-15 was placed by the same rule.** Six of these files rest on a cell that shows that failure and did not say so
+(`HG-AB-2026-09-26`, `brownfield-sign-counts-posthoc-2026-10-04`, `n3-topup-2026-09-09`, `p1-specchange-2026-09-10`, `posthoc-correctness-2026-09-09`,
+`stepg-opus-specchange-2026-09-29`); their new paragraphs name the cells.
+
+**Not known:** the nine results of other set-ups that stand at the root of this repository (stage 0, the scouts, O90) rest on runs that the census of
+transcripts did not look at.
+
+The limit itself, every figure of the results and every other line of this census stand. `evidence/o37-exitcode-holds-2026-12-23/holds.py` derives the
+counts from `populations.tsv`, which says for every RESULT file whose cells it rests on, and refuses a file that is not there, a count that is not so,
+and the addendum in a file that owes none.
+
+## ADDENDUM 61, NOTE 1 (2026-12-23, bench) — appended; no count of this census and no figure moves
+ADDENDUM 61 left open whether a sub-agent of `clbbzp01` ran without being counted. None did. The meter sets the mark `VOID(UNMETERED-EXECUTOR)` when a
+cell called a sub-agent more often than there are files of sub-agents, and two of the 245 Claude cells of the cost table have it: `clbbzp01` (2 calls,
+1 file) and `clbbfs01` (6 calls, 5 files). In both, the call too many is one that the client refused because its `description` was missing: nothing
+started, so no price is missing. The opposite case, a sub-agent without a transcript that another file hides from the meter, is in none of the 245
+cells: their main sessions made 645 calls, 643 have a transcript of their own, 2 were refused, and no transcript is left over. No sub-agent called
+another one; 21 files, all of forks, open with a copy of the call that started them, and a copy starts nothing. So the figure of `clbbzp01`, the
+median of plain in block SB ($1.52, 3,115,443 T), leaves out no sub-agent. That a transcript is there does not say that it is whole. The cost tables
+print the figure as exact. `clbbfs01` keeps its other mark, of an interrupted turn, and its `≥`. The tables do not read this mark, so nothing in them
+changes. Found afterwards, not registered. Source: `evidence/unmetered-executor-mark-2026-12-23/`.
+
+## ADDENDUM 61, NOTE 2 (2026-12-23, bench) — appended; no count of this census moves
+1. **The heading of ADDENDUM 61 does not hold for block SC, which its table leaves out.** A cell of that block has two phases, and the cap stopped 6 salt-diet cells in the first phase and 3 in the second. The meter has all of them:
+   the 9 stopped cells stand at places 7 to 15 of 15, in dollars and in T, and the median of salt-diet is the 8th. The ratios of the medians over all 30 cells, 4.47x in dollars and 7.31x in T, are lower bounds as far as the cap goes.
+2. **The note on the cost convention has 4.99x and 5.10x for block SC. They are of 20 of its 30 cells, 10 in each arm:** the table was taken while the block ran, and two of them were not finished: `clbcfs03` stands there at $14.15 and ended at $37.28;
+   `clbczs01` stands there with its first phase and the probe alone, at $23.81, and ended at $24.29. With both at their end the same 20 cells give 6.09x where the table has 4.99x.
+   So the shift of +2.2 % is one of that table, and neither ratio is the block's. What the note is there for, that the probe makes the ratios look lower, stands.
+3. **ADDENDUM 18 (§X2) and ADDENDUM 19 (§Y2) say it was measured that a higher first cap gives no result in phase 2.** It was not: no first phase of that block ran under another cap than $37.21. It follows from the rule, for as long as the
+   second cap counts the whole cell and stays below the first; the block's ERRATUM 3 says so (item 2). §Y2 gives it as the second of two reasons why the three conditions are not OWED: the first, clause 5 of §CLB-R, stands, and it is enough.
+
+Found while the sentences of block SC were put under its checker. `reason_notes.py` derives the figures of the three points; the block has a note of its own.

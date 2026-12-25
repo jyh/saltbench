@@ -1159,3 +1159,176 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: THE GEMINI CLIENT HELD TURNS OPEN FOR COMMANDS LEFT RUNNING. WITHOUT THAT TIME SIX OF PRO'S WALL MEDIANS ARE LOWER. APPENDED; everything above is unchanged.
+*bench.* The Gemini client does not end a turn while a command that an agent put in the background is still open. When every agent has
+stopped and such a command has not, the client waits, up to its own limit of 1,800 s for one turn, and the wall counts the wait.
+
+**In 13 of the 332 phases of record** (13 cells, all salt-diet) such a silence lasted more than two minutes. Together that is
+34,230 of the 316,195 seconds of the salt-diet arm's Gemini walls. Tokens, dollars and verdicts are not touched. The last turn of 7 cells was
+stopped by the turn loop 120 s after its last message, with a command open: that wait is the loop's own, and is not counted.
+In 2 more (`l8fpsr02`, `l8xpsr01`) it had waited 600 s for the answer to its probe, and then the same 120 s; those 120 s are not counted either.
+
+- **That the open command is the reason:** all 43 turns that ended with such a command open ended at a limit: 34 at the client's 1,800 s,
+  9 when the turn loop stopped the client. Of the other 1,211 the longest silence is 74 s. It is 43 of 697 turns in the salt-diet arm and
+  in none of 557 in the plain arm. (Both counts leave out `l6vgfs02`, below.)
+- **What was open.** In 9 of the cells it was a search of the whole disk (`find /`) or a `tail -f`, which does not end by itself;
+  in the other 4 (`l5cs03`, `l7cfbs03`, `l8fpsr02`, `l8xfs201`) a check that the agent had started, so there the wait was for its own work.
+
+Without that time 6 medians move, all of Pro and all salt-diet:
+- FreeList greenfield, with the statement: ≥ 3,598 s to ≥ 2,508 s, ratio ≥ 11.24 to ≥ 7.84
+- LZW greenfield: 3,806 s to 1,787 s, ratio 17.46 to 8.20
+- Crc32 brownfield: 1,297 s to 1,190 s, ratio 6.57 to 6.03
+- FreeList brownfield: 4,382 s to 1,907 s, ratio 13.99 to 6.09
+- Crc32 greenfield, spec-change: 4,863 s to 1,673 s, ratio 12.49 to 4.30
+- FreeList greenfield, spec-change: 4,089 s to 4,014 s, ratio 6.91 to 6.79
+
+After it every ratio stays above 1, and the median of Pro's greenfield ratios is 7.64 with the statement, 5.72 for a spec-change and
+6.60 bare, and not 8.07 with the statement, 6.91 for a spec-change and 6.60 bare. If the time is taken out only where a search or a
+`tail -f` was open, 5 of the 6 move by the same amount, and FreeList's spec-change median does not. Crc32 brownfield moves through `l7cpbs03`
+alone, which level 7 does not score.
+
+**How to read it.** The walls above stay the figures of record: they are the registered measure, and the wait is part of what the
+treatment cost as it ran with this client. They overstate the time in which the agents worked, and only in the salt-diet arm.
+
+**Also in the same turns:**
+- The 10 cells whose last turn ended with a command open are 10 of the 11 whose token meter this file flags; the other is `l6vbls01`.
+- `l6vgfs02`, void in level 6, stands in W1 with its 21,723.8 s. No command was open there: 12 of its 13 turns were silent to the limit
+  because the model did not answer. The median of its condition would be 994.7 s without that cell and not 1,155.6 s.
+- Three other results print medians of these walls. For the same reason level 6's section 2 has 882.5 s for the salt-diet arm, and would have
+  882.5 s, or 852.9 s with the silent turns of `l6vgfs02` out as well; level 7's section 7 has 966.2 s for the salt-diet arm, and would have
+  922.6 s; chain D of level 8 has 3,781 s in its section 2 for the first phase of Crc32 on Pro, and would have 941 s.
+
+**Limits.** Silences of up to two minutes stay in. The clock is the client's own record, to the second. Nobody judged whether a search or a
+`tail -f` was still wanted. The Claude lane is not measured by it. Source: `evidence/agy-held-turns-2026-12-23/` (README: method, control).
+
+`cost-v3-held-moved.txt`, verbatim (OLD = the record, NEW = each wall less its held time; GONE/ADDED = a row on one side only):
+
+```
+## W1 · greenfield — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | FreeList | 332 s | 2,189 s | 320 s | ≥ 3,598 s |
+  GONE | gemini-3.1-pro-high | LZW | 218 s | 3,806 s | 235 s | 2,044 s |
+
+## W2 · brownfield — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | Crc32 | 197 s | 1,297 s | 182 s | 1,084 s |
+  GONE | gemini-3.1-pro-high | FreeList | 313 s | 4,382 s | 268 s | ≥ 2,458 s |
+
+## W3 · spec-change (greenfield only) — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | Crc32 | 389 s | 4,863 s |
+  GONE | gemini-3.1-pro-high | FreeList | 592 s | 4,089 s |
+
+## W4 · salt-diet ÷ plain, greenfield, wall seconds (v2 §D4's rule)
+  OLD  | gemini-3.1-pro-high | Crc32 | 5.93 | ≥ 7.45 | 12.49 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 5.93 | ≥ 7.45 | 4.30 |
+  OLD  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 11.24 | 6.91 |
+  NEW  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 7.84 | 6.79 |
+  OLD  | gemini-3.1-pro-high | LZW | 17.46 | 8.69 | 9.13 |
+  NEW  | gemini-3.1-pro-high | LZW | 8.20 | 8.69 | 9.13 |
+
+### W4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.1-pro-high | statement | 4 of 4 | none | 8.07 | 2 |
+  NEW  | gemini-3.1-pro-high | statement | 4 of 4 | none | 7.64 | 2 |
+  OLD  | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 6.91 | 1 |
+  NEW  | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 5.72 | 1 |
+
+### W brownfield ratios (in the file, not in W4)
+  OLD  | gemini-3.1-pro-high | Crc32 | 6.57 | 5.95 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 6.03 | 5.95 |
+  OLD  | gemini-3.1-pro-high | FreeList | 13.99 | ≥ 9.17 |
+  NEW  | gemini-3.1-pro-high | FreeList | 6.09 | ≥ 9.17 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  OLD  | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | unmeasured | ≥ 5539.4 | DEADLINE | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | unmeasured | ≥ 2467.4 | DEADLINE | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.8-flash-high | Crc32 | greenfield | salt-diet | none | l5cs03 | 2.4040 | 2092.8 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.8-flash-high | Crc32 | greenfield | salt-diet | none | l5cs03 | 2.4040 | 546.8 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps01 | 2.6506 | 3805.5 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps01 | 2.6506 | 1274.5 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps02 | 8.5345 | 5522.7 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps02 | 8.5345 | 2678.7 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.8-flash-high | Crc32 | brownfield | salt-diet | none | l7cfbs03 | 2.0562 | 2095.7 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.8-flash-high | Crc32 | brownfield | salt-diet | none | l7cfbs03 | 2.0562 | 670.7 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | unmeasured | 3723.5 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | unmeasured | 1190.5 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | none | l7npfs03 | 8.7307 | 8249.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | none | l7npfs03 | 8.7307 | 1907.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | LZW | brownfield | salt-diet | none | l7npzs03 | ≥ 23.8616 | ≥ 9165.1 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | LZW | brownfield | salt-diet | none | l7npzs03 | ≥ 23.8616 | ≥ 6064.1 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 4863.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-a9-probe-cap-2026-09-24/phase_facts.json, p1 = evidence/l8-chainD-2026-09-24/phase_facts.json |
+  GONE | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 6099.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-a9-probe-cap-2026-09-24/phase_facts.json, p1 = evidence/l8-chainD-2026-09-24/phase_facts.json |
+  OLD  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 3031.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  NEW  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 2442.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 5426.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 11401.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+
+## W1 · greenfield — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | FreeList | 332 s | 2,189 s | 320 s | ≥ 2,508 s |
+  ADDED | gemini-3.1-pro-high | LZW | 218 s | 1,787 s | 235 s | 2,044 s |
+
+## W2 · brownfield — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | Crc32 | 197 s | 1,190 s | 182 s | 1,084 s |
+  ADDED | gemini-3.1-pro-high | FreeList | 313 s | 1,907 s | 268 s | ≥ 2,458 s |
+
+## W3 · spec-change (greenfield only) — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | Crc32 | 389 s | 1,673 s |
+  ADDED | gemini-3.1-pro-high | FreeList | 592 s | 4,014 s |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 2023.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 1409.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 4013.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 10097.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+
+#RECUT cost-v3: key width 0; old 905 rows, new 905; moved 16, gone 10, added 10
+```
+
+## NOTE 1 (2026-12-23, bench) on the addenda of 2026-10-13 and 2026-12-23: one share is of two models together, and one reason is not known — appended; no figure of the tables moves
+1. **The addendum on sub-agents says that the salt-diet ÷ plain ratios of both Gemini models are "biased LOW ... by at least that", the 15.2 %.** That is not so of each ratio. By model it is 35.8 % for `gemini-3.1-pro-high` and 3.7 % for `gemini-3.8-flash-high`; 15.2 % is the two together.
+   Of the 22 greenfield ratios that were metered again 8 rose, 5 stand where they were, and 9 are now printed as bounds only; none fell (`RESULT-descriptive-tables-v2-O57-remeter-2026-10-13.md`, T4).
+   These are ratios of tokens; the dollars of this file were not priced again. What stands: where a ratio moves it rises, so what the meter did not see made salt-diet look cheaper than it was.
+2. **The addendum on held turns says that 12 turns of `l6vgfs02` were silent "because the model did not answer".** The silence is on record, its reason is not. The meter of `l6vgfs02` holds 6,195 output tokens, so its model did answer something.
+   `AMENDMENT-ZF-gemini4-argon-2026-10-13.md` counts the cell among four that wedged, and says that the cause is unmeasured. No command was open in it, so it is still none of the 13.
+
+Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE 2 (2026-12-23, gemini) on the addendum of 2026-10-13: the phases that had been set aside did leave a record — appended; no figure of the tables moves
+The addendum on sub-agents says that the first phases of the level-8 cells "left no record". They did leave one, and our program looked past it (`evidence/agy-meter-tail-2026-12-23/README.md`). With them its totals are:
+- salt-diet: 497,433,075 tokens of sub-agents that no meter saw, and not 434,359,169, in 87 of 137 cells (17.4 % of the metered);
+- plain: 1,090,939 tokens of sub-agents that no meter saw, and not 884,196, in 3 of 135 cells (0.2 % of the metered).
+
+By model it is 40.6 % for `gemini-3.1-pro-high` and 4.4 % for `gemini-3.8-flash-high` in the salt-diet arm, where NOTE 1 has the lower figures of O57's list. Of the token ratios that NOTE 1 counts, the nine ratios that were printed as
+bounds only have their signs again, and all nine are above 1. The dollars of this file were not priced again.
+
+## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
+`l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/cost-v3-moved.txt`, and in `cost-v3-moved-vs-ruled.txt` from the state of ADDENDUM 52.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: THE PRO CELLS WITHOUT DOLLARS CAN BE PRICED FROM THE CLIENT'S OWN RECORD. **FOUND AFTERWARDS, NOT REGISTERED. APPENDED; every table above is unchanged.**
+*gemini.* Source: `evidence/agy-three-cells-priced-2026-12-23/` (`price.py --check` makes this text again). No model was called.
+
+**1. Why they had no figure.** Pro costs more for a request whose prompt is over 200,000 tokens, so §V2 prices it request by request. In one phase of each of these cells the stream had lost steps: 57 of 136 in `l7cpbs03`, 7 of 152 in `s3ft02`, 31 of 299 in `l8fpsr02`.
+§V2 says `unmeasured` there, and §V3 "never hand-recovered". **The registered figure stays `unmeasured`.** What follows stands beside it.
+
+**2. What is known now.** The client keeps a record of its own for each request. Up to the last result that the meter took, it has every token of the meter. What came after that result stands in this record alone: 725,012 tokens of seven requests in `l7cpbs03` and 307,094 tokens of three requests in `l8fpsr02`.
+A request that was cut off in flight leaves no entry, so nothing shows that this last part is whole. If something is missing there, the dollars of the cell are too low; no median and no ratio below would move by 0.01, however much it was. The largest prompt in the record has 128,874 tokens, so no request in it is at the higher price.
+Where the record has more than the meter, the record is priced, as the tables do for eight other cells (EXCEEDS-METER). The meter alone would give $4.0813 for `l7cpbs03` and $15.0784 for `l8fpsr02`.
+
+The three, all Pro and salt-diet (a list and not a table, because the checkers of this file read each table row as one of record), with the verdict of correctness v3:
+- `l7cpbs03`, Crc32 brownfield, NOT-SCORED: **$4.4710.** **Its level voids this cell:** level 7 (§1b, §3, §7) and census §Q4 have it as VOID(NO-BRIEFING), in no pass denominator and in no cost pool, because no result line of the client has the token of the briefing. The client's own transcript (`transcript_full.jsonl`, on the run box) shows that the agent did read the briefing, 50 seconds after its start. The tables of this file count the cell, in wall time as here. The median of its condition goes from unmeasured to $4.47, and salt-diet ÷ plain from "—" to 6.71. **Without this cell they are $3.75 and 5.63.**
+- `s3ft02`, FreeList greenfield, statement, NOT-LANDED: **≥ $4.7771.** The median of its condition goes from unmeasured to ≥ $4.85, and salt-diet ÷ plain from "—" to ≥ 5.15.
+- `l8fpsr02`, FreeList greenfield, spec-change, FAIL: **$15.3302.** The median of its condition goes from unmeasured to $8.35, and salt-diet ÷ plain from "—" to 4.25.
+
+**3. The control.** The other 329 phases of record were priced from the client's record in the same way, 161 of Pro and 168 of Flash. Each comes to the dollars that the tables have from the stream.
+
+**4. What moves.** The dollar tables have 181 numbers of 200 and not 178, and none is unmeasured. The three new ratios are above 1, as all the others of Pro are, and so is the one without `l7cpbs03`. Pro's sign counts in $4 read 4 of 4 with the statement (3 of 3 before) and 5 of 5 for the spec-change (4 of 4 before). No sign turns.
+From the state that census ADDENDUM 52 ruled, and without the eight MODEL-SEAM cells of ADDENDUM 59, no sign turns either. The medians and ratios of point 2 are the same there.
+
+**5. What this does not show.** These are dollars of the main conversations, as in all the tables above. The three cells also had 12 sub-agents (1 in `l7cpbs03`, 7 in `s3ft02`, 4 in `l8fpsr02`), and nobody has priced those. The client is the only source of the requests that the stream lost.
+
+## NOTE (2026-12-23, gemini) on `l6vgfs02`, a void cell that these tables count — appended; the tables above stay as they are printed
+`l6vgfs02` (Flash, LZW greenfield, salt-diet) is void: level 6, §3 and its ERRATUM 3. Its briefing did reach it, and that it never did is wrong: the agent had the file whole in its first minute. It never said the token of the briefing in a reply, so by rule 4 of `AMENDMENT-briefing-receipt-2026-09-10.md` §2 it is void, and it did no work after that minute. **These tables count it, because the registration says so:** its §V1 takes the population of v2 and drops no cell. The VOID(UNDERSTATED) of its §V3 is a void meter and not a void cell. The tables above stay the ones of record. What follows was found afterwards and is not registered.
+**Without the cell no sign turns and no other condition moves.** The row of LZW greenfield on Flash, salt-diet:
+- Dollars: median ≥ $3.81 → $4.64, salt-diet ÷ plain ≥ 4.28 → 5.22
+- Wall time: median 1,156 s → 995 s, salt-diet ÷ plain 3.75 → 3.22
+The median rests on two cells then. From the state of census ADDENDUM 52 the same figures come out. Without the eight MODEL-SEAM cells of ADDENDUM 59 as well one cell is left (`l6vgfs01`): dollars, median ≥ $1.96 → $3.81, salt-diet ÷ plain ≥ 2.20 → 4.28; wall, median ≥ 11,279 s → 834 s, salt-diet ÷ plain ≥ 36.56 → 2.70.
+Every row that moves: `evidence/agy-void-cells-2026-12-23/moved.txt`.
+`l7cpbs03` (Pro, Crc32 brownfield, salt-diet), which level 7 had void for the same reason, stays in these tables rightly: it is scored now (level 7, ERRATUM 6). So of the two figures that the addendum on the three Pro cells gives for its condition, the one with the cell is the one to read. NOTE 1 says of `l6vgfs02` that its reason is not on record. That stands: why its last request had no answer for six hours is not known.

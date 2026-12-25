@@ -126,3 +126,32 @@ ADDENDUM 10's R (19.4315 USD/pt as the driver printed it, `read2-run.log`), agai
    and the tool's docstring and header are corrected to say E1. The run records in `truth-2026-10-31/` keep the old header.
    No figure here changes.)*
 8. This RESULT reports stage 1's truth axis only; it makes no claim about the salt method's effect beyond the registered test.
+
+## ⚖️ ADDENDUM — 2026-12-22: READ 1'S SET WAS STARTED TWICE, AND THE FIRST START WAS STOPPED. APPENDED; everything above is unchanged.
+*bench.* The table "The sets as run" gives read 1 as one set of 153 chunks, DONE. Neither it nor the Limits say that there was an earlier start. No figure above changes.
+
+- **The first start** ran from 2026-10-28 17:43:37Z and was stopped by its owner on 10-29, at 21 of 153 reads. It made 46 attempts: 21 read OK, 25 failed. **All 25 failures were on a5, none on a0**; 10 of the 29 a5
+  chunks that it reached had no read at all, and both a0 chunks were read (`harness/s2lean/o90-read1-stopped-2026-10-29/attempts.tsv`, its last lines; ADDENDUM 8, A8.1). The reader ran out of its time while it thought.
+- **What was changed before the second start,** each written into the amendment before the reads that it governs: the reader's effort, from high to medium (ADDENDUM 8, A8.4 and A8.9); a halt when too many reads of one arm are missing
+  (A8.6); and, after a probe of ten chunks failed its own start test, every read got a limit of 600 seconds in place of 30
+  minutes, and a chunk that reaches it is read again one sentence at a time (ADDENDUM 9, A9.1 and A9.3).
+- **No verdict of the first start is scored (A8.2) or pooled (A8.8 (2)).** The table's read 1 is the second start alone, in the form of ADDENDUM 9.
+- **What a reader should take from it.** The form of read 1 was settled after a run of it had been seen to fail, and on the treated arm only. What had been seen was which reads ended, how long they took and what they cost.
+  The addenda quote no verdict of it, and the change holds for both arms alike; that nobody looked at its verdicts is our word and not a record. The split form fires on a5 alone (above, "the flag rate split by k"), and
+  read 1's like-flag-rate condition fails; that failure is printed above and its direction is towards firing. Read 2, with another model, ran as one set, paused
+  after its first two reads as its rule says (ADDENDUM 10; `read2-run.log`).
+
+## NOTE 1 (2026-12-22, bench): one chunk of read 2 has no read. APPENDED; no figure above moves.
+"The sets as run" gives read 2 as 153 chunks, DONE. One of read 2's 153 chunks, `31/a5/ep-f9653fae#4`, failed at both of its 2 attempts and was never read.
+Its 7 sentences are 7 of the 11 that read 2 left UNSCORED, so they are in no denominator, and their artifact is one of the 6 that are UNSCORED (Limit 2).
+Source: `claude-meter.tsv` and `flaglog.tsv`. Found by `harness/s2lean/RESULT-o90-stage1-truth-axis-2026-10-31-tables-verify.py`, which makes the decision again from
+the rows of the sentences: every figure in the tables above came out as printed.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): which way the confirmer's errors can push, and a reason given for the split reads. APPENDED; everything above is unchanged.
+1. **Limit 4, "Noise can only lower a5's count, which raises p": true of its false confirmations alone.** The calibration above has the other error as well: it
+   confirmed 38 of the 42 sentences that were made false on purpose, so it misses some, and it confirmed 1 of the 45 true ones. With both rates at those values the
+   100 sentences that it scored hold about 42 false ones and not 39, and p is 0.17 and not 0.19. The test would need 54 of 915. So the decision does not move.
+2. **"Since a split read sees one sentence where a chunk read sees up to 7, this is the shift": not shown as an effect of the form.** Only a chunk that ended in the
+   print timeout is split (ADDENDUM 9, A9.3), so the 34 of 98 and the 69 of 830 are of different sentences, and which chunks time out is not left to chance. What
+   stands is that every split read is of a5, and that those reads flagged more.
+Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

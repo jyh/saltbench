@@ -175,3 +175,26 @@ it fires it reports the content's name · a pairwise line computed at a root tha
 artifact of an unrun arm, not a comparison · a corner built from order statistics assumes the tail it is
 trying to bound, and a per-stage stop cannot bind a per-episode tail · an interval registered to contain its
 own extremes is the cheapest correction available to a forecaster, and it worked on the first try.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): the enforcer's peak in §5, and a receipt that §6 does not have. APPENDED; everything above is unchanged.
+```
+  the highest reading of the enforcer                  14,407,313 of 35,000,000, 41 %   (printed 14,164,874, 40 %)
+  the ages of stage A's cells in the kept receipt      1.7 to 2.2 h                     (printed 0.0 to 0.5 h)
+```
+1. §5's peak is the last reading but one (`logs-halt_watch.log`). The last one, with all fifteen cells landed, is the highest. The stop was at 35M and was never near.
+2. §6 says that `bc_gate.py` passed 15 of 15 before stage B ran, with every cell 0.0 to 0.5 h old. The receipt in the repository, `bc_gate_PASS.txt`, was
+   made between 00:35 and 00:36 UTC on 2026-09-02, after stage B had ended at 00:31:59. It says 15 of 15 too, by content. No file here shows the run
+   before stage B, so that sentence rests on its author's word. The evidence folder's README says the same of both, and is not changed.
+
+What does not move: every count, every class, both arms' sets, every token of the price and the read. Found by
+`harness/s2lean/RESULT-amend13-AW-2026-09-02-tables-verify.py`.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): sentences of §1 and §2 that are wider than one problem. APPENDED; everything above is unchanged.
+1. **§1, "THE +2 IS A PROPERTY OF THE TIER, NOT OF PROMPT CONTENT".** The placebo rose by 1 and each of the two other arms by 2, over 15 problems with one counted run each.
+   Three of `a0`'s at the lower tier are second runs, at a higher cap (`38`, `73` and `146`).
+   It shows that a prompt without salt content can rise with the tier. It does not show that the whole rise of the other two is the tier's. The last paragraph of §1
+   has the right width: arm-independent at the registered resolution, by one problem's margin.
+2. **§2, "The tier did not merely lift both arms; it made them agree".** At the lower tier `a0` and `a1` part on 2 problems (`4` and `73`), and here on 1 (`112`).
+   That is one problem less, with one counted run of each, and `73` is one of the three with a second run.
+The registered reading, ARM-INDEPENDENT, does not move, and no count does. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this
+erratum.

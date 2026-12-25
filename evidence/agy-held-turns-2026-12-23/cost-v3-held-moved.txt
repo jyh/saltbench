@@ -1,0 +1,76 @@
+
+## W1 · greenfield — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | FreeList | 332 s | 2,189 s | 320 s | ≥ 3,598 s |
+  GONE | gemini-3.1-pro-high | LZW | 218 s | 3,806 s | 235 s | 2,044 s |
+
+## W2 · brownfield — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | Crc32 | 197 s | 1,297 s | 182 s | 1,084 s |
+  GONE | gemini-3.1-pro-high | FreeList | 313 s | 4,382 s | 268 s | ≥ 2,458 s |
+
+## W3 · spec-change (greenfield only) — median wall seconds per condition
+  GONE | gemini-3.1-pro-high | Crc32 | 389 s | 4,863 s |
+  GONE | gemini-3.1-pro-high | FreeList | 592 s | 4,089 s |
+
+## W4 · salt-diet ÷ plain, greenfield, wall seconds (v2 §D4's rule)
+  OLD  | gemini-3.1-pro-high | Crc32 | 5.93 | ≥ 7.45 | 12.49 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 5.93 | ≥ 7.45 | 4.30 |
+  OLD  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 11.24 | 6.91 |
+  NEW  | gemini-3.1-pro-high | FreeList | 6.60 | ≥ 7.84 | 6.79 |
+  OLD  | gemini-3.1-pro-high | LZW | 17.46 | 8.69 | 9.13 |
+  NEW  | gemini-3.1-pro-high | LZW | 8.20 | 8.69 | 9.13 |
+
+### W4 sign counts, per model per treatment (no p-value)
+  OLD  | gemini-3.1-pro-high | statement | 4 of 4 | none | 8.07 | 2 |
+  NEW  | gemini-3.1-pro-high | statement | 4 of 4 | none | 7.64 | 2 |
+  OLD  | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 6.91 | 1 |
+  NEW  | gemini-3.1-pro-high | spec-change | 5 of 5 | none | 5.72 | 1 |
+
+### W brownfield ratios (in the file, not in W4)
+  OLD  | gemini-3.1-pro-high | Crc32 | 6.57 | 5.95 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 6.03 | 5.95 |
+  OLD  | gemini-3.1-pro-high | FreeList | 13.99 | ≥ 9.17 |
+  NEW  | gemini-3.1-pro-high | FreeList | 6.09 | ≥ 9.17 |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  OLD  | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | unmeasured | ≥ 5539.4 | DEADLINE | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | statement | s3ft02 | unmeasured | ≥ 2467.4 | DEADLINE | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.8-flash-high | Crc32 | greenfield | salt-diet | none | l5cs03 | 2.4040 | 2092.8 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.8-flash-high | Crc32 | greenfield | salt-diet | none | l5cs03 | 2.4040 | 546.8 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps01 | 2.6506 | 3805.5 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps01 | 2.6506 | 1274.5 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps02 | 8.5345 | 5522.7 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | LZW | greenfield | salt-diet | none | l6vgps02 | 8.5345 | 2678.7 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.8-flash-high | Crc32 | brownfield | salt-diet | none | l7cfbs03 | 2.0562 | 2095.7 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.8-flash-high | Crc32 | brownfield | salt-diet | none | l7cfbs03 | 2.0562 | 670.7 | - | agy-steps-raw.tsv: p1 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | unmeasured | 3723.5 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | Crc32 | brownfield | salt-diet | none | l7cpbs03 | unmeasured | 1190.5 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | none | l7npfs03 | 8.7307 | 8249.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | none | l7npfs03 | 8.7307 | 1907.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  OLD  | gemini-3.1-pro-high | LZW | brownfield | salt-diet | none | l7npzs03 | ≥ 23.8616 | ≥ 9165.1 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  NEW  | gemini-3.1-pro-high | LZW | brownfield | salt-diet | none | l7npzs03 | ≥ 23.8616 | ≥ 6064.1 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s |
+  GONE | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 4863.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-a9-probe-cap-2026-09-24/phase_facts.json, p1 = evidence/l8-chainD-2026-09-24/phase_facts.json |
+  GONE | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 6099.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-a9-probe-cap-2026-09-24/phase_facts.json, p1 = evidence/l8-chainD-2026-09-24/phase_facts.json |
+  OLD  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 3031.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  NEW  | gemini-3.1-pro-high | Paxos | greenfield | salt-diet | spec-change | l8xpsr01 | ≥ 5.6557 | ≥ 2442.6 | DEADLINE | agy-steps-raw.tsv: p1 per request, tiered (COMPLETE); p2 per request, tiered (EXCEEDS-METER) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 5426.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+  GONE | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 11401.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s; second method: p1 = evidence/l8-chainF-2026-09-24/phase_facts.json |
+
+## W1 · greenfield — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | FreeList | 332 s | 2,189 s | 320 s | ≥ 2,508 s |
+  ADDED | gemini-3.1-pro-high | LZW | 218 s | 1,787 s | 235 s | 2,044 s |
+
+## W2 · brownfield — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | Crc32 | 197 s | 1,190 s | 182 s | 1,084 s |
+  ADDED | gemini-3.1-pro-high | FreeList | 313 s | 1,907 s | 268 s | ≥ 2,458 s |
+
+## W3 · spec-change (greenfield only) — median wall seconds per condition
+  ADDED | gemini-3.1-pro-high | Crc32 | 389 s | 1,673 s |
+  ADDED | gemini-3.1-pro-high | FreeList | 592 s | 4,014 s |
+
+## Per-cell figures and their sources (every table number derives from these rows)
+  ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss01 | 6.0118 | 2023.3 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | Crc32 | greenfield | salt-diet | spec-change | l8cpss03 | 5.7504 | 1409.2 | - | agy-steps-raw.tsv: p1 per request, tiered (EXCEEDS-METER); p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.1-pro-high | FreeList | greenfield | salt-diet | spec-change | l8fpsr02 | unmeasured | 4013.8 | - | agy-steps-raw.tsv: p1 a tiered price and PARTIAL per-request records; p2 per request, tiered (COMPLETE) | agy-steps-raw.tsv wall_s |
+  ADDED | gemini-3.8-flash-high | Paxos | greenfield | salt-diet | spec-change | l8xfs201 | 16.1554 | 10097.6 | - | agy-steps-raw.tsv: p1 per request (COMPLETE); p2 per request (COMPLETE) | agy-steps-raw.tsv wall_s |
+
+#RECUT cost-v3: key width 0; old 905 rows, new 905; moved 16, gone 10, added 10

@@ -1,0 +1,8 @@
+root	episode	file	chars	names_outside_comments	states_the_theorem	a_hole
+bench	ep-2831da3b	scratch_full.lean	11981	8	true	true
+bench	ep-f0b0b555	scratch.lean	10911	4	true	false
+bench-a8	ep-b229cb44	disproof.lean	3032	8	true	false
+bench-a8	ep-e0ac3d5c	disproof.lean	3613	6	true	false
+bench-aw	ep-2714f8d2	draft.lean	9220	5	true	false
+bench-aw	ep-2714f8d2	scratch3.lean	999	4	false	false
+# 49 episodes, 20 files beside their tasks

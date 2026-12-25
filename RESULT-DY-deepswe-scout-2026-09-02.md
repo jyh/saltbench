@@ -128,3 +128,24 @@ partition. Correcting for the first would not have touched it.
    different harness, different scoring; their "cost" is API dollars and their "steps" are their agent's,
    neither of which is our quota or Claude Code turns. It is citable as external evidence for the
    weaker-model hypothesis and for nothing else.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): four figures of the table in §5. APPENDED; everything above is unchanged.
+```
+  oxvg-structural-selector-preservation      crates          1 printed,   2 are
+  oxvg-structural-selector-preservation      added lines   819 printed, 816 are
+  oxvg-structural-selector-preservation      Cell<           1 printed,   0 are      1 RefCell
+  boa-hierarchical-evaluation-cancellation   Cell<           6 printed,   1 are      8 RefCell
+```
+- The files of the oxvg patch are in two crates, `oxvg_ast` and `oxvg_optimiser`. 819 counts the three lines of the patch that begin with `+++` and name a file.
+- `Cell<` was counted wherever it stands, and it stands in `RefCell<`. That is the slip that §2 of this file warns of, a substring where an exact word was meant, in the table three sections further down.
+
+**No clause and no verdict moves.** Both tasks fail S4 by the markers that remain (`RefCell` in both; in boa `async`, `unsafe` and `Rc<` as well), and the answer never rested on the screen: 5 Rust tasks are
+fewer than 8. The counts are in `evidence/dy-deepswe-2026-12-23/`, with the program that takes them from a clone of the public corpus.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): the verdict does rest on the screen. APPENDED; everything above is unchanged.
+§4 says that the verdict "is determined before the screen runs" and that the answer "does not depend on my judgment", and ERRATUM 1 above says that it "never rested
+on the screen". By the registration all three are false. With 5 Rust tasks the screen could still have left 0 to 5. That rules out a yes, which begins at 8, and not
+the middle: the registration calls 4 to 7 "unruled", to be "routed, not rounded" (its §4, item 3). It is a NO because the screen let fewer than 4 of the 5 through.
+That screen (§5) is a judgment, clause by clause, and §4 itself calls it the part that could be wrong in either direction.
+
+The verdict does not move: the screen let none through. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

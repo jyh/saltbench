@@ -562,3 +562,9 @@ agent's own Edit input, and that on `sympy-21612` and `astropy-14539` the agent 
 (`21537`, `14545`) present in no input it was given (the numbers' upstream identity rests on the judges' recall).
 The registered reading stays INDETERMINATE; the exploratory reading is: recall of upstream fixes is PRESENT on this
 substrate at this tier. Recorded in `RESULTS-stage0-2026-08-29.md`. Nothing else moves without the Captain's word.
+
+**Amendment 1, addendum 9 (2026-12-22 — a correction to addendum 7; nothing measured again):** two of the five byte-identical pairs are LOW to
+gold, not one: `sympy-22914` (0.107) and `scikit-learn-14894` (0.128). The reading does not move. ERRATUM 1 of `RESULTS-stage0-2026-08-29.md` has this and three more.
+
+**Amendment 1, addendum 10 (2026-12-23 — a correction to addendum 7; nothing measured again):** "a different change from upstream's" is not what a LOW similarity shows: the proxy
+compares characters. The reading does not move. ERRATUM 2 of `RESULTS-stage0-2026-08-29.md` has the reasons.

@@ -200,3 +200,30 @@ the data, and it is fixed in the script, which now matches over every row.
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 24 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): three bare premiums move between the readings, not one. APPENDED; everything above is unchanged.
+§4 says under its first table that FreeList's bare premium is "the one figure that moves between readings". It is not. Reading B leaves out the three borrowed
+smoke cells, one each in FreeList, LRU and Paxos, and the bare premium of all three moves:
+```
+  problem    bare, reading A   bare, reading B   change under A   change under B
+  FreeList   2.8070x           2.8879x           -1.2824          -1.3633
+  LRU        1.2826x           1.1521x           +0.2388          +0.3693
+  Paxos      2.4306x           2.2437x           (no statement pair)
+```
+So LRU's `+0.2388` in §4 is reading A's as well. Under reading B LRU is still AMPLIFIED and FreeList still attenuated, by more in each case; the same two bare
+premiums clear the floor; and the gold-pair column has no borrowed cell, as §4 says. No sign, no p-value and no verdict moves. Found by
+`RESULT-statement-arm-2026-09-09-tables-verify.py`, which compares every row of this file's tables with the
+tracked prices, and a line that no tracked file has with its published text.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): what the changes of §4 can refute, and smaller sentences. APPENDED; everything above is unchanged.
+1. **§4, "That refutation" of the dose account, by the two premiums that moved the other way: not shown.** The two that rose did so by 0.24 and 0.44, with three
+   cells a side, in a file whose floor for a magnitude is 2.0072x. A rise that small is not resolved there, so it refutes nothing. §4b says it of the cells of
+   FreeList as well: they can not tell the two accounts apart.
+2. **§4, "THE STATEMENT ARM RESOLVES NO MAGNITUDE AT ALL, WHERE THE BARE ARM RESOLVED TWO".** One of the two, Paxos, has no pair in the statement arm. On the 4
+   problems that both have it is 1 against 0.
+3. **§5, "The arm delivered its own ceiling".** Before the cells ran the ceiling at k = 4 was 4 of 4, p = 0.0625, as the table above that sentence says. What landed
+   was the most that was left once `Crc32` had come in below 1.
+4. **§1, "an arm-neutral formal statement CANNOT EXIST for a proof-obligation task": a judgment.** What was measured is one task, one extractor and a gate that looks
+   for words: the statement extracted for Paxos names `proof fn`, and the gate refuses it (the amendment, A2.2). The census, the registration of the descriptive
+   tables and their two results repeat the sentence; it is a judgment there too. That the Paxos cells did not fire, and why, stands.
+No price, premium, p-value or verdict moves. Raised by the seat `paper`. `harness/systems-v3/reason_notes.py` makes the figures of this erratum.

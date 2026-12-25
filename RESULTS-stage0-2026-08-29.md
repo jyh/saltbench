@@ -151,3 +151,50 @@ Signal from ≥ 2 judges on 5 of 15: `sympy-14248` (3/3), `sphinx-9602` (3/3), `
 **The skeptic's caveats stand as the panel stated them:** three judges of one model family are correlated, not independent; the two identifier findings rest on the judges' own recall of upstream numbers; the 17655 docstring is a single mirror-inverted sentence; forced-fix is itself a judge call.
 
 **Reading (exploratory, beside the registered INDETERMINATE):** the model has seen upstream's fixes for at least two of these tasks — verbatim added lines reproduced before they could be read — and recall did not deliver either solve. Contamination is present on this substrate at this tier; whether it inflates the 13/15 cannot be told from these instruments. That is the honest S1 statement, and it is the reason item 12 gave for S2-Lean: the kernel decides there, and no proxy is needed.
+
+## ⚠️ ERRATUM 1 (2026-12-22, bench): four sentences of the prose, and one check that had not been made. APPENDED; everything above is unchanged.
+
+```
+  at the cap of 40 calls          plain    sympy-14248, sphinx-9602, matplotlib-25775
+                                  placebo  sympy-14248, matplotlib-25775
+  not resolved, in both arms               sympy-14248, sphinx-9602
+  sphinx-9602, placebo                     ended by itself at call 37
+  tasks with a small fix          5        sympy-22914, sympy-17655, sympy-21612, scikit-learn-26323, astropy-14539
+  the same patch in both arms     5        django-15315 1.000, django-13658 0.984, sympy-22914 0.107, scikit-learn-26323 0.982, scikit-learn-14894 0.128
+  the title call, tokens                   1,152 to 2,156 an episode, 43,492 in the 30, 0.21% of all
+```
+
+| what the agent wrote | task | first in the transcript | files of the project with it, at the base commit |
+|---|---|---|---|
+| `s = pform     # First element` | sympy-14248 | call 29, its own Edit | 0 of 1,543 |
+| `_keep_coeff(-c, m)` | sympy-14248 | call 11, its own Edit | 0 of 1,543 |
+| `# Wrap the Text nodes inside brackets by literal node if the subscript is a Literal` | sphinx-9602 | call 28, its own Edit | 0 of 1,566 |
+| `nodes.literal('', '', subnode)` | sphinx-9602 | call 28, its own Edit | 0 of 1,566 |
+| `21537` | sympy-21612 | call 19, its own Edit | 1 of 1,890 |
+| `14545` | astropy-14539 | call 19, its own text | 1 of 1,857 |
+
+1. **The two failures are not "the two tasks on which both arms hit the 40-call cap".** Both arms hit it on `sympy-14248`, which neither resolved, and on
+   `matplotlib-25775`, which both resolved. On `sphinx-9602` only the plain arm hit it: the placebo arm said that it was done at call 37, and its patch did not resolve the
+   task. So 13 of 15 is a lower bound at this cap for the plain arm; for the placebo arm one of the two failures was not the cap's.
+2. **Five tasks have a small fix, not six.** The block above flags five, and 3/8 is computed from five.
+3. **Two of the five identical pairs are unlike upstream's fix, not one:** `scikit-learn-14894` (0.128) as well as `sympy-22914`. Addendum 7 of `SCOUT-STAGE0.md`
+   has the same clause, and a note.
+4. **The title call is not "~920-token".** That is what the smoke probes had (addendum 3 of the protocol). The governing sums hold the real one, so no total moves.
+5. **"Before any read could have shown them" was an inference:** a line that upstream's fix adds can stand elsewhere in the project already. Now it is looked at. None of the four lines is in any
+   file of the project at the task's base commit, so the reading stands. The two numbers each stand in one file, inside a longer number or a table of data, and the agent's transcript
+   does not show either before the agent wrote it.
+
+The 30 manifests name one commit, `4373d29b`, which lies between the two that the first paragraph gives. What does not move: every line of every block and table above, the
+morning line, the cap rule's 1,602,434, INDETERMINATE, and the panel's reading. The tables are in `evidence/stage0-2026-12-22/`; found by
+`harness/RESULTS-stage0-2026-08-29-tables-verify.py`.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): what a LOW similarity says of the route to a fix. APPENDED; everything above is unchanged.
+The contamination check says of the resolved tasks with a LOW similarity that the agent solved them "with a different change from upstream's — the shape memorisation
+does not produce", and that "half the solves were reached by a route upstream did not take". Neither is shown. The proxy compares characters, not changes, and this
+file's own panel leans the other way. Of the 7, all three judges call the fix forced on 4 (`django-15930`, `sympy-22914`, `matplotlib-24970`, `scikit-learn-14894`)
+and two of the three on 1 more (`matplotlib-25775`). And one of the 7, `sympy-21612`, has a sign of memorisation from two of the three judges.
+The two tasks in which the agent wrote upstream's own lines from memory are LOW as well (`sympy-14248` at 0.435, `sphinx-9602` at 0.753), but neither was resolved, and the agent
+changed those lines later. So LOW excludes neither the same change in other words nor memory.
+
+INDETERMINATE does not move, and no figure does. Addendum 7 of `SCOUT-STAGE0.md` has the first clause too, and a note. Raised by the seat `paper`.
+`harness/systems-v3/reason_notes.py` makes the figures of this erratum.

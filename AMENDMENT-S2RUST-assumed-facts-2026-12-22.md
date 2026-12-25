@@ -63,3 +63,51 @@ was written `~/.gitconfig` is a link, and its target could be read through eithe
 link and what it leads to now, whether its name is in capitals or not. The Verus fence hides the client's folders by the beginning of their name too. The
 fence of the agent itself, `render_settings_verus.py`, is made from the same list, and gets both names. The defects planted there are caught
 (`evidence/s2rust-assumed-facts-2026-12-22/fence-mutants.out`).
+
+## Note, 2026-12-22: the controls leave a record, and the launcher asks for it
+This changes what a run needs before its first episode. It changes no verdict, no limit and no text that an agent reads, and it authorises no run.
+
+The section above asks that the controls run again before a run. Nothing made sure of it: `controls_gate_verus.py` reads a record of them, but no script wrote
+one and no launcher called the gate. The gate had never met a real record, and it would have refused every one: it looked for `HASHES.txt` in `s2rust/`,
+where the table has not been since AMENDMENT-16.
+
+- The fixture kit writes the record: `selftest_check_verus.py <views> <verus> <lynette> --record=FILE`, at the seat. It holds the name and the class of each
+  arm, the digests of the checker's files, and the digests of the toolchain that ran, measured at the binaries. It holds no finished body, so it alone goes to
+  the run box, to `state/s2rust-controls.json` in the run's folder. The kit's views have the finished bodies and stay at the seat.
+- `episode_s2rust.sh` refuses to start an episode without a record that the gate passes. A dry run and a stub start no agent and are not asked.
+- The gate takes neither the list of files nor the list of controls from the record. It follows the live checker's imports and the files that it names, and it
+  reads the kit's own tables. A record that leaves out the screen, or one control, is refused; so is one whose control was asked for another class than the
+  kit asks for today. `rust_verify` is among the pins now: `verus` only starts it.
+- An arm that expects "any class but SCREEN" took a checker without an answer for a pass. It wants one of the three classes now in which Verus judged the
+  body: `PASS`, `VERIFY_FAIL`, `COMPILE`. No arm's result changed by it.
+- A stub run is `CLAUDE_BIN_STUB=1` with `CLAUDE_BIN` naming the stub, or `episode_s2rust.sh` refuses. Any other word counted as a stub, and the real client
+  started without the checks that a stub skips.
+- `s2_owed.py` asks for both halves: at the seat the kit writes the record, and on the run box the gate reads it.
+- `smoke_toolchain_verus.sh` stops when it gets no scratch folder. It would have asked the referee about a `task.rs` in the caller's folder.
+
+Evidence: `evidence/s2rust-controls-record-2026-12-22/`. The record there is of the test and not for a run: a run wants one made with its own table.
+
+## Second note, 2026-12-22: what a reader found in the record, the gate and the launchers
+This changes what a run needs before its first episode, again on the strict side alone. It changes no verdict, no limit and no text that an agent reads, and
+it authorises no run.
+
+- **The record names its table.** The section above asks for `HASHES.txt` first and the controls after it. A record of any age passed, one from before the
+  table was made again too. The kit writes the digest of the table into the record now, and the gate refuses a record that ran with another one, or that names
+  none. An old record passes only where nothing that the controls rest on has changed by a byte. The gate says when the record was made, and refuses one
+  without a date. No limit in hours is set.
+- **The fourteen arms without a fixture say what they gave.** For these the gate took the record's word that an arm was fine. The kit's table holds now what
+  each has to give (`rc 2`, `HARNESS_ERROR`, `DONE=SCREEN TOKEN_CEILING=HALT (was SCREEN)`), and kit and gate both compare it. No arm's result changed.
+- **A stub says itself that it is one.** `CLAUDE_BIN_STUB=1` with `CLAUDE_BIN` naming the real client started that client without its receipt, the controls and
+  the pinned version, and the log called it a dry run. All three launchers want a file now that says `CLAUDE_BIN_STUB` in its first 4,000 bytes. The harness's
+  stubs all do. It is a guard against a slip and not against intent.
+- **The last word of a launcher is `--dry` or there is none.** Any other word, a slip like `--dyr` too, was neither a dry run nor refused: the episode started.
+- **What writes the record is tested without Verus.** The gate's self-test runs the kit from its first arm to its record, with a stand-in for the toolchain
+  that answers nothing, and asks the record what each arm gave.
+
+Evidence: `evidence/s2rust-controls-seven-lows-2026-12-22/`. A record made before this note is refused, for it names no table; none was made for a run.
+
+**Third note, 2026-12-22, bench: two gaps in the two launcher rules above, found by a reader and closed at all three launchers. It authorises no run.**
+- An EMPTY last word passed for none: `episode_s2rust.sh "$TASK" "$FLAG"` with `FLAG` not set started the episode. Now there is no further word at all, or it is `--dry`.
+- The stub was read in the folder that the launcher starts in and run from the `PATH`: with a file `claude` in that folder that says `CLAUDE_BIN_STUB`, `CLAUDE_BIN=claude` started
+  the real client past the checks. A stub is named by its absolute path now, and has to be a file that can be run.
+- The gate refuses a record with a date in the future whether or not a limit in hours is set; before, only with one.

@@ -118,3 +118,11 @@ phase 2, `agy_phase_aside_v3.py` moves phase 1's `.agyhome/` to `<root>/_aside/<
 cells' `OWN:` readings are their phase-2 brains'. Phase 1's brains, read by the same census over the set-aside dirs
 (`evidence/blockNCA-WCA-result-2026-11-24/p1-web-2026-12-01/`, rc 0): the fresh cells read CLEAN, and every copy's phase 1 agrees with its
 SOURCE column, the four WEB-SERVED LinearScan copies included (`p1_vs_table.out`). See the argon file's erratum for the mechanism.
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+Two cells of this block had a sub-agent on another model than the cell:
+- `nalvfs02` (Liveness, salt-diet, pass, helper in phase 2): 2 on `gemini-4-hydrogen-tiered-high` (796,490 tokens)
+- `namffs01` (MaxFlow, salt-diet, pass, helper in phase 2): 1 on `gemini-4-hydrogen-tiered-high` (376,661 tokens)
+In four more, `nalvfs01`, `naaefs01`, `nalsfs201`, `nalsfs203`, the helpers ran on the cell's own model under another name. This rule moves none of those.
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards. **In comparisons, as printed and without them:** full passes of salt-diet 12 of 14 and 10 of 12; pairs in which salt-diet used more tokens 13 of 13 and 11 of 11; pairs in which it took longer 12 of 13 and 10 of 11. Each prediction verdict stays.
+The cut selects, for a helper on another model is more often in a salt-diet cell (31 of the 37 places of census ADDENDUM 60): what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.

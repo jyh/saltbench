@@ -1598,3 +1598,20 @@ Any freelist or lzw Flash condition that a 503 discards is re-fired the same way
 
 ### §A11.5 · THE FIRE
 rr2 fires on the lead's line after this addendum is on `main`, and the line names the `main` sha that carries it.
+
+## NOTE (2026-12-23, bench) on §M4: the walls quoted for Pro greenfield are another experiment's — appended; nothing registered moves
+§M4 quotes 3,635–13,700 s against 738–798 s from `RESULT-p1-greenfield-2026-09-13.md`. Those are LZW cells of 2026-09-11, which that wave did not have; the result has an erratum of today.
+The cells of that wave ran 201 to 678 s in the plain arm and 670 to 5,539 s in the salt-diet arm. All of the 20 treated cells but one ran longer than any plain one, so what §M4 concludes from them holds.
+
+## NOTE (2026-12-23, gemini) on row 1 of §M8, the served model — appended; nothing registered moves
+Row 1 was read of the main conversation of each cell, and from the model that the launch asked for, because no result of the client names one. There it holds for all of them. The client's own record agrees on the model, and on the high setting as what was sent. Row 1 had not been asked of the sub-agents. In 15 of the 60 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in four of those on the other model of the pair (`l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01`). By the lead's ruling those are flagged MODEL-SEAM and leave every comparison; the others stay. No cell is void. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## NOTE 2 (2026-12-23, bench) on §M7 rule 12: Crc32's V2 is not empty — appended; nothing registered moves
+Rule 12 took the word UNINFORMATIVE from `RESULT-p2-specchange-pair-2026-09-13.md` §4, and that file has an erratum of today (ERRATUM 1). The reason given, a stub that is green on V2, is true. What does not follow from it is
+that V2 says nothing: the suite's two planted defects of the stream are RED on V2 (3 and 4 of 4 clause tests fail) and GREEN on V1 (`evidence/hidden-test-strength-2026-12-23/readings-later-suites.tsv`, `evidence/p2-pair-receipts-2026-12-23/`).
+So a green V2 alone does not say that a Crc32 solution is right; beside a green V1 it says that the stream agrees with the whole-message checksum on what the suite tries. The same holds where §M2, the signatures and L8A1.4 repeat the word.
+The rule stays as it was registered: no pass rate of level 8 rests on V2 alone, and no verdict moves. Found by the seat `paper`.
+
+## NOTE 3 (2026-12-23, bench) on §A9.4: the copies' second phase came hours after the first, not "about a day" — appended; nothing above is edited
+§A9.4 was written before the two copies ran. The customer came to them 8.2 and 6.0 hours after their first phases had ended (ERRATUM 3 of `RESULT-gemini-level8-chainD-2026-09-24.md`).
+The other two declared differences, the path and the export, are as they were declared.

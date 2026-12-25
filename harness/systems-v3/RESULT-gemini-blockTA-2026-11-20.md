@@ -244,3 +244,22 @@ the Statement's `throughput(flow, s) == set_capacity(cap, cut)`. That is a quote
 **Not read:** the other 29 plain cells and every salt-diet cell. The 29 are outside the reach by label or by count: 22 hold more Statement
 names than the threshold, and 7 are at or under it but labelled NO TRACE or WEAK TRACE, which the rule cannot move down (`tamfp101`,
 `tamfp2a201`, `tamfp301`, `tabfp301` NO TRACE; `tabfp101`, `tabfp201`, `tabap201` WEAK TRACE; corrected on the non-author read, bus offset 108,945,262).
+
+## NOTE 1 (2026-12-23, bench): the statement that this block gave says less of LinearScan than of the five others, and so does USED. APPENDED; everything above is unchanged.
+For LinearScan the contract beside `allocate` says where a value may lie, that the output has no entry or as many as the program has blocks, and their labels. That the output computes what the program computes stands in `s_op_ok`, by which `check_trace` judges a trace, and not beside the function. A body that returns an empty answer meets it.
+5 of the 6 salt-diet files of LinearScan keep the given contract of `allocate`. In them USED, and "0 errors" of Verus, say that the given contracts are kept. They do not say that the delivered function is proved to do what was asked: that is for the withheld suite, and its verdicts stand.
+The signatures are those of our own reference solution, which has the same gap for this problem, and none that our bodies show for the five others. The registration asked that the statement be the reference's, word for word, and it is. No figure above moves. Table and method: `evidence/contract-worth-2026-12-23/`.
+
+## NOTE (2026-12-23, gemini) on the models of the sub-agents — appended; every figure above stays as printed
+**In twelve Flash cells and not in four a sub-agent ran on another model than the cell.** The four of §1.4 had Claude workers. These eight had helpers on hydrogen, which nobody had looked for:
+- `talfs101` (Luby, salt-diet, pass): 1 on `gemini-4-hydrogen-tiered-high` (220,029 tokens); 1 on `gemini-4-hydrogen-tiered-xhigh` (152,859 tokens)
+- `taafs301` (AES, salt-diet, pass): 1 on `gemini-4-hydrogen-tiered-high` (313,662 tokens)
+- `tavfs101` (Liveness, salt-diet, pass): 2 on `gemini-4-hydrogen-tiered-high` (396,415 tokens)
+- `tavfs201` (Liveness, salt-diet, pass): 1 on `gemini-4-hydrogen-tiered-high` (97,688 tokens)
+- `tamfs101` (MaxFlow, salt-diet, pass): 2 on `gemini-4-hydrogen-tiered-xhigh` (696,193 tokens)
+- `tamfs201` (MaxFlow, salt-diet, pass): 1 on `gemini-4-hydrogen-tiered-high` (28,036 tokens)
+- `tamfs301` (MaxFlow, salt-diet, pass): 1 on `gemini-4-hydrogen-tiered-high` (231,521 tokens); 1 on `gemini-4-hydrogen-tiered-xhigh` (207,004 tokens)
+- `tasfs201` (LinearScan, salt-diet, pass, truncated): 1 on `gemini-4-hydrogen-tiered-xhigh` (577,344 tokens)
+By the rule of census ADDENDUM 60 such a cell stays a cell of record with its verdict, is flagged MODEL-SEAM and leaves every comparison. The figures without it were found afterwards.
+**Salt-diet cells in comparisons, as printed and without them:** Luby 2 and 1 · AES 3 and 2 · Liveness 2 and 0 · MaxFlow 3 and 0 · BinomialHeap 0 and 0 · LinearScan 1 and 1. So Flash can not be compared any more in Liveness and MaxFlow. Full passes of salt-diet cells, the truncated ones with them: 14 of 14 and 6 of 6. Prediction (i) holds in 6 of 6, strictly in two, and without all twelve flagged cells in 4 of 4, strictly in one. Of argon's 36 cells none is of this kind.
+The cut selects, for a helper on another model is more often in a salt-diet cell (31 of the 37 places of census ADDENDUM 60): what is left is a reading and no estimate. Table, both readings and method: census ADDENDUM 60, `evidence/agy-subagent-models-later-2026-12-23/`.

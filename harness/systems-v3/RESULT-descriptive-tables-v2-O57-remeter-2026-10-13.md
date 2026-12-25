@@ -1032,3 +1032,197 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚖️ ADDENDUM — O37, 2026-12-23: THE SIXTY LEVEL-8 CELLS HAD THEIR RECORDS, AND THE METER MISSED THE END OF TEN PHASES. APPENDED; everything above is unchanged.
+
+*gemini (the hand), on the lead's ruling, helm-reversible.* Source: `evidence/agy-meter-tail-2026-12-23/` (README, the table request by request, the new list, and `recut.py`, whose `--check` asks for every figure of this text).
+
+**1. A reason that this file gives is false.** Line 2 says that the metered conversation of 60 level-8 cells "left no db", and 58 rows above are marked `SUBAGENT-FLOOR` for that reason. The other two (`l8cpss01`, `l8cpss03`)
+have no tracked figure here. All 60 left one. The first phase of these cells had been set aside, and O57's program, `unmetered2.py`, looked into those folders with the pattern `**`. Python's `glob` does not enter a folder whose name begins
+with a dot, and the client keeps its records in `.agyhome`. The program found nothing, and we wrote that there was nothing. It came out on 2026-12-23, when all phases were read again for point 2.
+Of these first phases 1 of the 30 plain ones and 20 of the 30 salt-diet ones had sub-agents. With them the totals of O57 are:
+- salt-diet: 497,433,075 tokens of sub-agents that no meter saw, and not 434,359,169, in 87 of 137 cells (17.4 % of the metered);
+- plain: 1,090,939 tokens of sub-agents that no meter saw, and not 884,196, in 3 of 135 cells (0.2 % of the metered).
+
+**2. The meter missed the end of ten phases.** It takes the usage of the last result event in the client's stream. In all 332 phases of record the meter is the sum of the first requests of that phase's main conversation, to the token.
+In 10 of them the conversation went on after it, for 48 requests and 5,045,548 tokens that are in no figure above. Three of the 48 requests have no answer and no tokens. These are 10 of the 167 salt-diet phases, and 0 of the 165 plain ones. Six stand below level 8 (`l6vbls01`, `l6vgps01`,
+`l6vgps02`, `l7cpbs03`, `l7npfs03`, `l7npzs03`) and four in it (`l8cpss01`, `l8cpss03`, `l8fpsr02`, `l8xpsr01`).
+ADDENDUM 1 A1.2 of the registration names three reasons for a lower bound: the cap on cost, the meter's own FLOOR, and a deadline. This is another one, `METER-MISSED-TAIL`. It was found after the tables had been printed and is not
+registered. The rule of §D3 for a lower bound is applied to these cells as it stands. All phases of both arms were asked, so it is no rule for one arm.
+
+**3. What moves.** No table above is replaced, and no sign turns.
+- T3 had 19 bounds in the Gemini rows. 18 are figures now, and six of the 19 are higher, all salt-diet. The one that stays a bound, Pro Paxos salt-diet, reads ≥ 26,227,771, because `l8xpsr01` was also cut off at a deadline.
+- The nine spec-change ratios that were "bounds only" have a sign again, and all are above 1: Pro 4 of 4, Flash 5 of 5. With the meter alone, without one sub-agent, all nine are above 1 as well. For a false reason this file withheld signs that go against the salt-diet arm.
+- Three medians become bounds, all of them bare salt-diet: Pro LZW greenfield, ≥ 16,675,231, with its ratio ≥ 13.53; Pro Crc32 brownfield, ≥ 10,407,416, with its ratio ≥ 9.24; and Pro FreeList brownfield, ≥ 17,298,225, with its ratio ≥ 8.87.
+  With the missed tokens put in from the cells' own records LZW's median would stay where it is, and the other two would be 11,132,428 and 17,983,568.
+- Without the WEB-SERVED and the CONTENT cells (census ADDENDUM 52) the same nine signs come back. FreeList brownfield reads ≥ 15,550,480 there, and read 15,550,480.
+
+**4. Limits.** The tokens of the sub-agents come from the client alone. It writes them in two tables, and `second_reading.py`, by another seat and from the other table, gives the same tokens in all 332 phases. In 329 of the 332 phases the list of steps in the stream agrees with the record of the main conversation. In the other three (`l7cpbs03`, `l8fpsr02`,
+`s3ft02`) that list is short, as its own column `coverage` says. A request that was cut off in flight leaves no entry that we know of. The dollars of `RESULT-cost-tables-v3-2026-09-29.md` were not priced again.
+
+`descriptive-v2-O57-tail-moved.txt`, verbatim (OLD = this file's tables, NEW = the same program with the new list, `addT.tsv`; GONE/ADDED = a row on one side only; the 64 rows that differ in its per-cell section are in `cells-moved.tsv`):
+
+```
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | LZW | 1,232,089 | 16,675,231 | 1,598,032 | 23,814,589 |
+  NEW  | gemini-3.1-pro-high | LZW | 1,232,089 | ≥ 16,675,231 | 1,598,032 | 23,814,589 |
+
+## T2 · brownfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | Crc32 | 1,125,906 | 10,407,416 | 1,550,082 | 8,796,037 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 1,125,906 | ≥ 10,407,416 | 1,550,082 | 8,796,037 |
+  OLD  | gemini-3.1-pro-high | FreeList | 1,949,814 | 17,298,225 | 1,822,259 | 34,282,120 |
+  NEW  | gemini-3.1-pro-high | FreeList | 1,949,814 | ≥ 17,298,225 | 1,822,259 | 34,282,120 |
+
+## T3 · spec-change (greenfield only) — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | Crc32 | ≥ 2,214,755 | unmeasured |
+  NEW  | gemini-3.1-pro-high | Crc32 | 2,214,755 | unmeasured |
+  OLD  | gemini-3.1-pro-high | LRU | ≥ 2,506,278 | ≥ 15,320,783 |
+  NEW  | gemini-3.1-pro-high | LRU | 2,506,278 | 18,022,047 |
+  OLD  | gemini-3.1-pro-high | FreeList | ≥ 3,357,987 | ≥ 19,724,118 |
+  NEW  | gemini-3.1-pro-high | FreeList | 3,357,987 | 35,902,794 |
+  OLD  | gemini-3.1-pro-high | LZW | ≥ 2,828,970 | ≥ 33,881,993 |
+  NEW  | gemini-3.1-pro-high | LZW | 2,828,970 | 37,878,357 |
+  OLD  | gemini-3.1-pro-high | Paxos | ≥ 2,986,585 | ≥ 20,827,763 |
+  NEW  | gemini-3.1-pro-high | Paxos | 2,986,585 | ≥ 26,227,771 |
+  OLD  | gemini-3.8-flash-high | Crc32 | ≥ 8,827,684 | ≥ 20,838,181 |
+  NEW  | gemini-3.8-flash-high | Crc32 | 8,827,684 | 20,838,181 |
+  OLD  | gemini-3.8-flash-high | LRU | ≥ 9,343,447 | ≥ 26,945,879 |
+  NEW  | gemini-3.8-flash-high | LRU | 9,343,447 | 26,945,879 |
+  OLD  | gemini-3.8-flash-high | FreeList | ≥ 14,103,453 | ≥ 32,423,306 |
+  NEW  | gemini-3.8-flash-high | FreeList | 14,103,453 | 32,423,306 |
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 9,189,665 | ≥ 36,488,484 |
+  NEW  | gemini-3.8-flash-high | LZW | 9,189,665 | 37,199,717 |
+  OLD  | gemini-3.8-flash-high | Paxos | ≥ 13,889,277 | ≥ 127,713,529 |
+  NEW  | gemini-3.8-flash-high | Paxos | 13,889,277 | 129,996,488 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  GONE | gemini-3.1-pro-high | LRU | 8.00 | 10.28 | bounds only (6.11) |
+  GONE | gemini-3.1-pro-high | FreeList | 14.03 | ≥ 17.68 | bounds only (5.87) |
+  GONE | gemini-3.1-pro-high | LZW | 13.53 | 14.90 | bounds only (11.98) |
+  GONE | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | bounds only (6.97) |
+  GONE | gemini-3.8-flash-high | Crc32 | 3.03 | — | bounds only (2.36) |
+  GONE | gemini-3.8-flash-high | LRU | — | — | bounds only (2.88) |
+  GONE | gemini-3.8-flash-high | FreeList | 3.72 | — | bounds only (2.30) |
+  GONE | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | bounds only (3.97) |
+  GONE | gemini-3.8-flash-high | Paxos | — | — | bounds only (9.20) |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 1 |
+  NEW  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 2 |
+  GONE | gemini-3.1-pro-high | spec-change | 0 of 0 | LRU, FreeList, LZW, Paxos | 6.54 | 4 |
+  GONE | gemini-3.8-flash-high | spec-change | 0 of 0 | Crc32, LRU, FreeList, LZW, Paxos | 2.88 | 5 |
+
+### brownfield ratios (in the file, not in T4)
+  OLD  | gemini-3.1-pro-high | Crc32 | 9.24 | 5.67 |
+  NEW  | gemini-3.1-pro-high | Crc32 | ≥ 9.24 | 5.67 |
+  OLD  | gemini-3.1-pro-high | FreeList | 8.87 | 18.81 |
+  NEW  | gemini-3.1-pro-high | FreeList | ≥ 8.87 | 18.81 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  ADDED | gemini-3.1-pro-high | LRU | 8.00 | 10.28 | 7.19 |
+  ADDED | gemini-3.1-pro-high | FreeList | 14.03 | ≥ 17.68 | 10.69 |
+  ADDED | gemini-3.1-pro-high | LZW | ≥ 13.53 | 14.90 | 13.39 |
+  ADDED | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | ≥ 8.78 |
+  ADDED | gemini-3.8-flash-high | Crc32 | 3.03 | — | 2.36 |
+  ADDED | gemini-3.8-flash-high | LRU | — | — | 2.88 |
+  ADDED | gemini-3.8-flash-high | FreeList | 3.72 | — | 2.30 |
+  ADDED | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | 4.05 |
+  ADDED | gemini-3.8-flash-high | Paxos | — | — | 9.36 |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  ADDED | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 9.74 | 1 |
+  ADDED | gemini-3.8-flash-high | spec-change | 5 of 5 | none | 2.88 | 0 |
+
+#RECUT descriptive-v2-O57: key width 0; old 313 rows, new 313; moved 16, gone 11, added 11
+```
+
+`descriptive-v2-O57-tail-moved-ruled.txt`, verbatim (the same two lists, both without the WEB-SERVED and the CONTENT cells):
+
+```
+## T1 · greenfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | LZW | 1,232,089 | 16,675,231 | 1,598,032 | 23,814,589 |
+  NEW  | gemini-3.1-pro-high | LZW | 1,232,089 | ≥ 16,675,231 | 1,598,032 | 23,814,589 |
+
+## T2 · brownfield — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | Crc32 | 1,125,906 | 10,407,416 | 1,550,082 | 8,796,037 |
+  NEW  | gemini-3.1-pro-high | Crc32 | 1,125,906 | ≥ 10,407,416 | 1,550,082 | 8,796,037 |
+  OLD  | gemini-3.1-pro-high | FreeList | 1,949,814 | 15,550,480 | 1,822,259 | 34,282,120 |
+  NEW  | gemini-3.1-pro-high | FreeList | 1,949,814 | ≥ 15,550,480 | 1,822,259 | 34,282,120 |
+
+## T3 · spec-change (greenfield only) — median total tokens per condition (n per condition in the output-token table below)
+  OLD  | gemini-3.1-pro-high | Crc32 | ≥ 2,214,755 | unmeasured |
+  NEW  | gemini-3.1-pro-high | Crc32 | 2,214,755 | unmeasured |
+  OLD  | gemini-3.1-pro-high | LRU | ≥ 2,506,278 | ≥ 15,320,783 |
+  NEW  | gemini-3.1-pro-high | LRU | 2,506,278 | 18,022,047 |
+  OLD  | gemini-3.1-pro-high | FreeList | ≥ 3,357,987 | ≥ 19,724,118 |
+  NEW  | gemini-3.1-pro-high | FreeList | 3,357,987 | 35,902,794 |
+  OLD  | gemini-3.1-pro-high | LZW | ≥ 2,828,970 | ≥ 33,881,993 |
+  NEW  | gemini-3.1-pro-high | LZW | 2,828,970 | 37,878,357 |
+  OLD  | gemini-3.1-pro-high | Paxos | ≥ 2,986,585 | ≥ 20,827,763 |
+  NEW  | gemini-3.1-pro-high | Paxos | 2,986,585 | ≥ 26,227,771 |
+  OLD  | gemini-3.8-flash-high | Crc32 | ≥ 8,827,684 | ≥ 20,838,181 |
+  NEW  | gemini-3.8-flash-high | Crc32 | 8,827,684 | 20,838,181 |
+  OLD  | gemini-3.8-flash-high | LRU | ≥ 9,343,447 | ≥ 28,600,140 |
+  NEW  | gemini-3.8-flash-high | LRU | 9,343,447 | 29,857,630 |
+  OLD  | gemini-3.8-flash-high | FreeList | ≥ 14,103,453 | ≥ 32,423,306 |
+  NEW  | gemini-3.8-flash-high | FreeList | 14,103,453 | 32,423,306 |
+  OLD  | gemini-3.8-flash-high | LZW | ≥ 9,189,665 | ≥ 36,488,484 |
+  NEW  | gemini-3.8-flash-high | LZW | 9,189,665 | 37,199,717 |
+  OLD  | gemini-3.8-flash-high | Paxos | ≥ 13,889,277 | ≥ 127,713,529 |
+  NEW  | gemini-3.8-flash-high | Paxos | 13,889,277 | 129,996,488 |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  GONE | gemini-3.1-pro-high | LRU | 8.00 | 10.28 | bounds only (6.11) |
+  GONE | gemini-3.1-pro-high | FreeList | 14.03 | ≥ 17.68 | bounds only (5.87) |
+  GONE | gemini-3.1-pro-high | LZW | 13.53 | 14.90 | bounds only (11.98) |
+  GONE | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | bounds only (6.97) |
+  GONE | gemini-3.8-flash-high | Crc32 | 3.03 | — | bounds only (2.36) |
+  GONE | gemini-3.8-flash-high | LRU | — | — | bounds only (3.06) |
+  GONE | gemini-3.8-flash-high | FreeList | 2.78 | — | bounds only (2.30) |
+  GONE | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | bounds only (3.97) |
+  GONE | gemini-3.8-flash-high | Paxos | — | — | bounds only (9.20) |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  OLD  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 1 |
+  NEW  | gemini-3.1-pro-high | bare | 5 of 5 | none | 13.53 | 2 |
+  GONE | gemini-3.1-pro-high | spec-change | 0 of 0 | LRU, FreeList, LZW, Paxos | 6.54 | 4 |
+  GONE | gemini-3.8-flash-high | spec-change | 0 of 0 | Crc32, LRU, FreeList, LZW, Paxos | 3.06 | 5 |
+
+### brownfield ratios (in the file, not in T4)
+  OLD  | gemini-3.1-pro-high | Crc32 | 9.24 | 5.67 |
+  NEW  | gemini-3.1-pro-high | Crc32 | ≥ 9.24 | 5.67 |
+  OLD  | gemini-3.1-pro-high | FreeList | 7.98 | 18.81 |
+  NEW  | gemini-3.1-pro-high | FreeList | ≥ 7.98 | 18.81 |
+
+## Per-condition medians of OUTPUT tokens (same rule; not in the tables)
+  OLD  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | none | 2 | 105,158 |  |
+  NEW  | gemini-3.1-pro-high | FreeList | brownfield | salt-diet | none | 2 | 105,158 | ≥ |
+
+## T4 · salt-diet ÷ plain, greenfield (registration §D4)
+  ADDED | gemini-3.1-pro-high | LRU | 8.00 | 10.28 | 7.19 |
+  ADDED | gemini-3.1-pro-high | FreeList | 14.03 | ≥ 17.68 | 10.69 |
+  ADDED | gemini-3.1-pro-high | LZW | ≥ 13.53 | 14.90 | 13.39 |
+  ADDED | gemini-3.1-pro-high | Paxos | ≥ 16.73 | — | ≥ 8.78 |
+  ADDED | gemini-3.8-flash-high | Crc32 | 3.03 | — | 2.36 |
+  ADDED | gemini-3.8-flash-high | LRU | — | — | 3.20 |
+  ADDED | gemini-3.8-flash-high | FreeList | 2.78 | — | 2.30 |
+  ADDED | gemini-3.8-flash-high | LZW | ≥ 5.64 | 3.54 | 4.05 |
+  ADDED | gemini-3.8-flash-high | Paxos | — | — | 9.36 |
+
+### T4 sign counts, per model per treatment (no p-value, by ruling)
+  ADDED | gemini-3.1-pro-high | spec-change | 4 of 4 | none | 9.74 | 1 |
+  ADDED | gemini-3.8-flash-high | spec-change | 5 of 5 | none | 3.20 | 0 |
+
+#RECUT descriptive-v2-O57: key width 0; old 317 rows, new 317; moved 17, gone 11, added 11
+```
+
+## NOTE (2026-12-23, gemini) on the MODEL-SEAM cells, whose sub-agents ran on the other model — appended; the tables above stay as they are printed
+`l6vgfs03`, `l6vgps03`, `l6vspt03`, `l7spfwa201`, `l8xfs201`, `l8xfs202`, `l8xpsr01`, `l8zpsr01` are flagged MODEL-SEAM and leave every comparison (`CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59). Without them no sign of these tables turns and none is lost. The rows that move are in `evidence/agy-subagent-models-2026-12-23/descriptive-v2-O57-moved.txt`, and in `descriptive-v2-O57-moved-vs-ruled.txt` from the state of ADDENDUM 52.
+
+## NOTE (2026-12-23, gemini) on `l6vgfs02`, a void cell that these tables count — appended; the tables above stay as they are printed
+`l6vgfs02` (Flash, LZW greenfield, salt-diet) is void: level 6, §3 and its ERRATUM 3. Its briefing did reach it, and that it never did is wrong: the agent had the file whole in its first minute. It never said the token of the briefing in a reply, so by rule 4 of `AMENDMENT-briefing-receipt-2026-09-10.md` §2 it is void, and it did no work after that minute. **These tables count it, because the registration says so:** its §D1 takes every cell of record, and ADDENDUM 2 held to that. The tables above stay the ones of record. What follows was found afterwards and is not registered.
+**Without the cell no sign turns and no other condition moves.** The row of LZW greenfield on Flash, salt-diet:
+- median ≥ 23,941,795 → 31,710,158, salt-diet ÷ plain ≥ 5.64 → 7.47
+The median rests on two cells then. From the state of census ADDENDUM 52 the same figures come out. Without the eight MODEL-SEAM cells of ADDENDUM 59 as well one cell is left (`l6vgfs01`): median ≥ 12,057,256 → 23,941,795, salt-diet ÷ plain ≥ 2.84 → 5.64.
+Every row that moves: `evidence/agy-void-cells-2026-12-23/moved.txt`.
+`l7cpbs03` (Pro, Crc32 brownfield, salt-diet), which level 7 had void for the same reason, stays in these tables rightly: it is scored now (level 7, ERRATUM 6). The ≥ that the ADDENDUM of 2026-12-23 puts before the median and the ratio of its condition is this cell's: the meter missed the end of its phase.

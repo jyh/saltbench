@@ -1,0 +1,728 @@
+FIELD Aesop.Frontend.AttrConfig rules : Array Aesop.Frontend.RuleExpr
+FIELD Aesop.Frontend.RuleConfig builder? : Option Aesop.Frontend.DBuilderName
+FIELD Aesop.Frontend.RuleConfig builderOptions : Aesop.RuleBuilderOptions
+FIELD Aesop.Frontend.RuleConfig phase? : Option Aesop.PhaseName
+FIELD Aesop.Frontend.RuleConfig priority? : Option Aesop.Frontend.Priority
+FIELD Aesop.Frontend.RuleConfig ruleSets : Aesop.Frontend.RuleSets
+FIELD Aesop.Frontend.RuleConfig term? : Option Term
+FIELD Aesop.Frontend.TacticConfig additionalRules : Array Aesop.Frontend.RuleExpr
+FIELD Aesop.Frontend.TacticConfig enabledRuleSets : Std.HashSet Aesop.RuleSetName
+FIELD Aesop.Frontend.TacticConfig erasedRules : Array Aesop.Frontend.RuleExpr
+FIELD Aesop.Frontend.TacticConfig options : Aesop.Options
+FIELD Aesop.Frontend.TacticConfig simpConfig : Simp.Config
+FIELD Aesop.Frontend.TacticConfig simpConfigSyntax? : Option Term
+FIELD Aesop.Options applyHypsTransparency : TransparencyMode
+FIELD Aesop.Options assumptionTransparency : TransparencyMode
+FIELD Aesop.Options destructProductsTransparency : TransparencyMode
+FIELD Aesop.Options enableSimp : Bool
+FIELD Aesop.Options enableUnfold : Bool
+FIELD Aesop.Options introsTransparency? : Option TransparencyMode
+FIELD Aesop.Options maxGoals : ℕ
+FIELD Aesop.Options maxNormIterations : ℕ
+FIELD Aesop.Options maxRuleApplicationDepth : ℕ
+FIELD Aesop.Options maxRuleApplications : ℕ
+FIELD Aesop.Options maxSafePrefixRuleApplications : ℕ
+FIELD Aesop.Options strategy : Aesop.Strategy
+FIELD Aesop.Options terminal : Bool
+FIELD Aesop.Options traceScript : Bool
+FIELD Aesop.Options useDefaultSimpSet : Bool
+FIELD Aesop.Options useSimpAll : Bool
+FIELD Aesop.Options warnOnNonterminal : Bool
+FIELD Aesop.Options' applyHypsTransparency : TransparencyMode
+FIELD Aesop.Options' assumptionTransparency : TransparencyMode
+FIELD Aesop.Options' destructProductsTransparency : TransparencyMode
+FIELD Aesop.Options' enableSimp : Bool
+FIELD Aesop.Options' enableUnfold : Bool
+FIELD Aesop.Options' forwardMaxDepth? : Option ℕ
+FIELD Aesop.Options' generateScript : Bool
+FIELD Aesop.Options' introsTransparency? : Option TransparencyMode
+FIELD Aesop.Options' maxGoals : ℕ
+FIELD Aesop.Options' maxNormIterations : ℕ
+FIELD Aesop.Options' maxRuleApplicationDepth : ℕ
+FIELD Aesop.Options' maxRuleApplications : ℕ
+FIELD Aesop.Options' maxSafePrefixRuleApplications : ℕ
+FIELD Aesop.Options' strategy : Aesop.Strategy
+FIELD Aesop.Options' terminal : Bool
+FIELD Aesop.Options' toOptions : Aesop.Options
+FIELD Aesop.Options' traceScript : Bool
+FIELD Aesop.Options' useDefaultSimpSet : Bool
+FIELD Aesop.Options' useSimpAll : Bool
+FIELD Aesop.Options' warnOnNonterminal : Bool
+FIELD Aesop.RuleBuilderOptions casesPatterns? : Option (Array Aesop.CasesPattern)
+FIELD Aesop.RuleBuilderOptions immediatePremises? : Option (Array Name)
+FIELD Aesop.RuleBuilderOptions indexingMode? : Option Aesop.IndexingMode
+FIELD Aesop.RuleBuilderOptions indexTransparency? : Option TransparencyMode
+FIELD Aesop.RuleBuilderOptions pattern? : Option Term
+FIELD Aesop.RuleBuilderOptions transparency? : Option TransparencyMode
+FIELD Batteries.Random.MersenneTwister.Config initMult : BitVec self.wordSize
+FIELD Batteries.Random.MersenneTwister.Config initSeed : BitVec self.wordSize
+FIELD Batteries.Random.MersenneTwister.Config maskBits : Fin self.wordSize
+FIELD Batteries.Random.MersenneTwister.Config shiftSize : Fin self.stateSize
+FIELD Batteries.Random.MersenneTwister.Config stateSize : ℕ
+FIELD Batteries.Random.MersenneTwister.Config temperingMasks : BitVec self.wordSize × BitVec self.wordSize × BitVec self.wordSize
+FIELD Batteries.Random.MersenneTwister.Config temperingShifts : ℕ × ℕ × ℕ × ℕ
+FIELD Batteries.Random.MersenneTwister.Config wordSize : ℕ
+FIELD Batteries.Random.MersenneTwister.Config xorMask : BitVec self.wordSize
+FIELD Batteries.Tactic.Congr.Config closePost : Bool
+FIELD Batteries.Tactic.Congr.Config closePre : Bool
+FIELD Batteries.Tactic.GeneralizeProofs.Config abstract : Bool
+FIELD Batteries.Tactic.GeneralizeProofs.Config debug : Bool
+FIELD Batteries.Tactic.GeneralizeProofs.Config maxDepth : ℕ
+FIELD Batteries.Tactic.PrintPrefixConfig imported : Bool
+FIELD Batteries.Tactic.PrintPrefixConfig internals : Bool
+FIELD Batteries.Tactic.PrintPrefixConfig propositions : Bool
+FIELD Batteries.Tactic.PrintPrefixConfig propositionsOnly : Bool
+FIELD Batteries.Tactic.PrintPrefixConfig showTypes : Bool
+FIELD Besicovitch.SatelliteConfig c : [inst : MetricSpace α] → {N : ℕ} → {τ : ℝ} → Besicovitch.SatelliteConfig α N τ → Fin N.succ → α
+FIELD Besicovitch.SatelliteConfig h : 
+FIELD Besicovitch.SatelliteConfig hlast : 
+FIELD Besicovitch.SatelliteConfig inter : 
+FIELD Besicovitch.SatelliteConfig r : [inst : MetricSpace α] → {N : ℕ} → {τ : ℝ} → Besicovitch.SatelliteConfig α N τ → Fin N.succ → ℝ
+FIELD Besicovitch.SatelliteConfig rpos : 
+FIELD Configuration.HasLines eq_or_eq : p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.HasLines exists_line : 
+FIELD Configuration.HasLines exists_point : 
+FIELD Configuration.HasLines mkLine :   {L : Type u_2} → {inst : Membership P L} → [self : Configuration.HasLines P L] → {p₁ p₂ : P} → p₁ ≠ p₂ → L
+FIELD Configuration.HasLines mkLine_ax : 
+FIELD Configuration.HasLines toNondegenerate : 
+FIELD Configuration.HasPoints eq_or_eq : p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.HasPoints exists_line : 
+FIELD Configuration.HasPoints exists_point : 
+FIELD Configuration.HasPoints mkPoint :   {L : Type u_2} → {inst : Membership P L} → [self : Configuration.HasPoints P L] → {l₁ l₂ : L} → l₁ ≠ l₂ → P
+FIELD Configuration.HasPoints mkPoint_ax : 
+FIELD Configuration.HasPoints toNondegenerate : 
+FIELD Configuration.Nondegenerate eq_or_eq : p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.Nondegenerate exists_line : 
+FIELD Configuration.Nondegenerate exists_point : 
+FIELD Configuration.ProjectivePlane eq_or_eq : p₂ ∈ l₁ → p₁ ∈ l₂ → p₂ ∈ l₂ → p₁ = p₂ ∨ l₁ = l₂
+FIELD Configuration.ProjectivePlane exists_config : 
+FIELD Configuration.ProjectivePlane exists_line : 
+FIELD Configuration.ProjectivePlane exists_point : 
+FIELD Configuration.ProjectivePlane mkLine :   {L : Type u_2} → {inst : Membership P L} → [self : Configuration.ProjectivePlane P L] → {p₁ p₂ : P} → p₁ ≠ p₂ → L
+FIELD Configuration.ProjectivePlane mkLine_ax : 
+FIELD Configuration.ProjectivePlane mkPoint :   {L : Type u_2} → {inst : Membership P L} → [self : Configuration.HasPoints P L] → {l₁ l₂ : L} → l₁ ≠ l₂ → P
+FIELD Configuration.ProjectivePlane mkPoint_ax : 
+FIELD Configuration.ProjectivePlane toHasPoints :   {L : Type u_2} → {inst : Membership P L} → [self : Configuration.ProjectivePlane P L] → Configuration.HasPoints P L
+FIELD Configuration.ProjectivePlane toNondegenerate : 
+FIELD Congr!.Config beqEq : Bool
+FIELD Congr!.Config closePost : Bool
+FIELD Congr!.Config closePre : Bool
+FIELD Congr!.Config etaExpand : Bool
+FIELD Congr!.Config maxArgs : Option ℕ
+FIELD Congr!.Config partialApp : Bool
+FIELD Congr!.Config preferLHS : Bool
+FIELD Congr!.Config preTransparency : TransparencyMode
+FIELD Congr!.Config sameFun : Bool
+FIELD Congr!.Config transparency : TransparencyMode
+FIELD Congr!.Config typeEqs : Bool
+FIELD Congr!.Config useCongrSimp : Bool
+FIELD IO.Process.StdioConfig stderr : IO.Process.Stdio
+FIELD IO.Process.StdioConfig stdin : IO.Process.Stdio
+FIELD IO.Process.StdioConfig stdout : IO.Process.Stdio
+FIELD Lean.Compiler.LCNF.ConfigOptions checkTypes : Bool
+FIELD Lean.Compiler.LCNF.ConfigOptions extractClosed : Bool
+FIELD Lean.Compiler.LCNF.ConfigOptions maxRecInline : ℕ
+FIELD Lean.Compiler.LCNF.ConfigOptions maxRecInlineIfReduce : ℕ
+FIELD Lean.Compiler.LCNF.ConfigOptions smallThreshold : ℕ
+FIELD Lean.Compiler.LCNF.Simp.Config etaPoly : Bool
+FIELD Lean.Compiler.LCNF.Simp.Config implementedBy : Bool
+FIELD Lean.Compiler.LCNF.Simp.Config inlineDefs : Bool
+FIELD Lean.Compiler.LCNF.Simp.Config inlinePartial : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig acNf : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig andFlattening : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig binaryProofs : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig embeddedConstraintSubst : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig enums : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig fixedInt : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig graphviz : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig maxSteps : ℕ
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig shortCircuit : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig structures : Bool
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig timeout : ℕ
+FIELD Lean.Elab.Tactic.BVDecide.Frontend.BVDecideConfig trimProofs : Bool
+FIELD Lean.Elab.Tactic.ConfigItemView bool : Bool
+FIELD Lean.Elab.Tactic.ConfigItemView option : Ident
+FIELD Lean.Elab.Tactic.ConfigItemView ref : Syntax
+FIELD Lean.Elab.Tactic.ConfigItemView value : Term
+FIELD Lean.Elab.Tactic.Do.VCGen.Config elimLets : Bool
+FIELD Lean.Elab.Tactic.Do.VCGen.Config jp : Bool
+FIELD Lean.Elab.Tactic.Do.VCGen.Config leave : Bool
+FIELD Lean.Elab.Tactic.Do.VCGen.Config stepLimit : Option ℕ
+FIELD Lean.Elab.Tactic.Do.VCGen.Config trivial : Bool
+FIELD Lean.Elab.Term.LetConfig eq? : Option Ident
+FIELD Lean.Elab.Term.LetConfig generalize : Bool
+FIELD Lean.Elab.Term.LetConfig nondep : Bool
+FIELD Lean.Elab.Term.LetConfig postponeValue : Bool
+FIELD Lean.Elab.Term.LetConfig usedOnly : Bool
+FIELD Lean.Elab.Term.LetConfig zeta : Bool
+FIELD Lean.Grind.Config abstractProof : Bool
+FIELD Lean.Grind.Config ac : Bool
+FIELD Lean.Grind.Config acSteps : ℕ
+FIELD Lean.Grind.Config canonHeartbeats : ℕ
+FIELD Lean.Grind.Config clean : Bool
+FIELD Lean.Grind.Config detailed : ℕ
+FIELD Lean.Grind.Config ematch : ℕ
+FIELD Lean.Grind.Config etaStruct : Bool
+FIELD Lean.Grind.Config exp : ℕ
+FIELD Lean.Grind.Config ext : Bool
+FIELD Lean.Grind.Config extAll : Bool
+FIELD Lean.Grind.Config funCC : Bool
+FIELD Lean.Grind.Config funext : Bool
+FIELD Lean.Grind.Config gen : ℕ
+FIELD Lean.Grind.Config inj : Bool
+FIELD Lean.Grind.Config instances : ℕ
+FIELD Lean.Grind.Config lax : Bool
+FIELD Lean.Grind.Config lia : Bool
+FIELD Lean.Grind.Config linarith : Bool
+FIELD Lean.Grind.Config lookahead : Bool
+FIELD Lean.Grind.Config matchEqs : Bool
+FIELD Lean.Grind.Config mbtc : Bool
+FIELD Lean.Grind.Config min : ℕ
+FIELD Lean.Grind.Config order : Bool
+FIELD Lean.Grind.Config qlia : Bool
+FIELD Lean.Grind.Config reducible : Bool
+FIELD Lean.Grind.Config revert : Bool
+FIELD Lean.Grind.Config ring : Bool
+FIELD Lean.Grind.Config ringSteps : ℕ
+FIELD Lean.Grind.Config splitImp : Bool
+FIELD Lean.Grind.Config splitIndPred : Bool
+FIELD Lean.Grind.Config splitIte : Bool
+FIELD Lean.Grind.Config splitMatch : Bool
+FIELD Lean.Grind.Config splits : ℕ
+FIELD Lean.Grind.Config suggestions : Bool
+FIELD Lean.Grind.Config trace : Bool
+FIELD Lean.Grind.Config useSorry : Bool
+FIELD Lean.Grind.Config verbose : Bool
+FIELD Lean.Grind.Config zeta : Bool
+FIELD Lean.Grind.Config zetaDelta : Bool
+FIELD Lean.Grind.ConfigInteractive abstractProof : Bool
+FIELD Lean.Grind.ConfigInteractive ac : Bool
+FIELD Lean.Grind.ConfigInteractive acSteps : ℕ
+FIELD Lean.Grind.ConfigInteractive canonHeartbeats : ℕ
+FIELD Lean.Grind.ConfigInteractive clean : Bool
+FIELD Lean.Grind.ConfigInteractive detailed : ℕ
+FIELD Lean.Grind.ConfigInteractive ematch : ℕ
+FIELD Lean.Grind.ConfigInteractive etaStruct : Bool
+FIELD Lean.Grind.ConfigInteractive exp : ℕ
+FIELD Lean.Grind.ConfigInteractive ext : Bool
+FIELD Lean.Grind.ConfigInteractive extAll : Bool
+FIELD Lean.Grind.ConfigInteractive funCC : Bool
+FIELD Lean.Grind.ConfigInteractive funext : Bool
+FIELD Lean.Grind.ConfigInteractive gen : ℕ
+FIELD Lean.Grind.ConfigInteractive inj : Bool
+FIELD Lean.Grind.ConfigInteractive instances : ℕ
+FIELD Lean.Grind.ConfigInteractive lax : Bool
+FIELD Lean.Grind.ConfigInteractive lia : Bool
+FIELD Lean.Grind.ConfigInteractive linarith : Bool
+FIELD Lean.Grind.ConfigInteractive lookahead : Bool
+FIELD Lean.Grind.ConfigInteractive matchEqs : Bool
+FIELD Lean.Grind.ConfigInteractive mbtc : Bool
+FIELD Lean.Grind.ConfigInteractive min : ℕ
+FIELD Lean.Grind.ConfigInteractive order : Bool
+FIELD Lean.Grind.ConfigInteractive qlia : Bool
+FIELD Lean.Grind.ConfigInteractive reducible : Bool
+FIELD Lean.Grind.ConfigInteractive revert : Bool
+FIELD Lean.Grind.ConfigInteractive ring : Bool
+FIELD Lean.Grind.ConfigInteractive ringSteps : ℕ
+FIELD Lean.Grind.ConfigInteractive splitImp : Bool
+FIELD Lean.Grind.ConfigInteractive splitIndPred : Bool
+FIELD Lean.Grind.ConfigInteractive splitIte : Bool
+FIELD Lean.Grind.ConfigInteractive splitMatch : Bool
+FIELD Lean.Grind.ConfigInteractive splits : ℕ
+FIELD Lean.Grind.ConfigInteractive suggestions : Bool
+FIELD Lean.Grind.ConfigInteractive toConfig : Grind.Config
+FIELD Lean.Grind.ConfigInteractive trace : Bool
+FIELD Lean.Grind.ConfigInteractive useSorry : Bool
+FIELD Lean.Grind.ConfigInteractive verbose : Bool
+FIELD Lean.Grind.ConfigInteractive zeta : Bool
+FIELD Lean.Grind.ConfigInteractive zetaDelta : Bool
+FIELD Lean.Grind.CutsatConfig abstractProof : Bool
+FIELD Lean.Grind.CutsatConfig ac : Bool
+FIELD Lean.Grind.CutsatConfig acSteps : ℕ
+FIELD Lean.Grind.CutsatConfig canonHeartbeats : ℕ
+FIELD Lean.Grind.CutsatConfig clean : Bool
+FIELD Lean.Grind.CutsatConfig detailed : ℕ
+FIELD Lean.Grind.CutsatConfig ematch : ℕ
+FIELD Lean.Grind.CutsatConfig etaStruct : Bool
+FIELD Lean.Grind.CutsatConfig exp : ℕ
+FIELD Lean.Grind.CutsatConfig ext : Bool
+FIELD Lean.Grind.CutsatConfig extAll : Bool
+FIELD Lean.Grind.CutsatConfig funCC : Bool
+FIELD Lean.Grind.CutsatConfig funext : Bool
+FIELD Lean.Grind.CutsatConfig gen : ℕ
+FIELD Lean.Grind.CutsatConfig inj : Bool
+FIELD Lean.Grind.CutsatConfig instances : ℕ
+FIELD Lean.Grind.CutsatConfig lax : Bool
+FIELD Lean.Grind.CutsatConfig lia : Bool
+FIELD Lean.Grind.CutsatConfig linarith : Bool
+FIELD Lean.Grind.CutsatConfig lookahead : Bool
+FIELD Lean.Grind.CutsatConfig matchEqs : Bool
+FIELD Lean.Grind.CutsatConfig mbtc : Bool
+FIELD Lean.Grind.CutsatConfig min : ℕ
+FIELD Lean.Grind.CutsatConfig order : Bool
+FIELD Lean.Grind.CutsatConfig qlia : Bool
+FIELD Lean.Grind.CutsatConfig reducible : Bool
+FIELD Lean.Grind.CutsatConfig revert : Bool
+FIELD Lean.Grind.CutsatConfig ring : Bool
+FIELD Lean.Grind.CutsatConfig ringSteps : ℕ
+FIELD Lean.Grind.CutsatConfig splitImp : Bool
+FIELD Lean.Grind.CutsatConfig splitIndPred : Bool
+FIELD Lean.Grind.CutsatConfig splitIte : Bool
+FIELD Lean.Grind.CutsatConfig splitMatch : Bool
+FIELD Lean.Grind.CutsatConfig splits : ℕ
+FIELD Lean.Grind.CutsatConfig suggestions : Bool
+FIELD Lean.Grind.CutsatConfig toConfig : Grind.Config
+FIELD Lean.Grind.CutsatConfig toNoopConfig : Grind.NoopConfig
+FIELD Lean.Grind.CutsatConfig trace : Bool
+FIELD Lean.Grind.CutsatConfig useSorry : Bool
+FIELD Lean.Grind.CutsatConfig verbose : Bool
+FIELD Lean.Grind.CutsatConfig zeta : Bool
+FIELD Lean.Grind.CutsatConfig zetaDelta : Bool
+FIELD Lean.Grind.GrobnerConfig abstractProof : Bool
+FIELD Lean.Grind.GrobnerConfig ac : Bool
+FIELD Lean.Grind.GrobnerConfig acSteps : ℕ
+FIELD Lean.Grind.GrobnerConfig canonHeartbeats : ℕ
+FIELD Lean.Grind.GrobnerConfig clean : Bool
+FIELD Lean.Grind.GrobnerConfig detailed : ℕ
+FIELD Lean.Grind.GrobnerConfig ematch : ℕ
+FIELD Lean.Grind.GrobnerConfig etaStruct : Bool
+FIELD Lean.Grind.GrobnerConfig exp : ℕ
+FIELD Lean.Grind.GrobnerConfig ext : Bool
+FIELD Lean.Grind.GrobnerConfig extAll : Bool
+FIELD Lean.Grind.GrobnerConfig funCC : Bool
+FIELD Lean.Grind.GrobnerConfig funext : Bool
+FIELD Lean.Grind.GrobnerConfig gen : ℕ
+FIELD Lean.Grind.GrobnerConfig inj : Bool
+FIELD Lean.Grind.GrobnerConfig instances : ℕ
+FIELD Lean.Grind.GrobnerConfig lax : Bool
+FIELD Lean.Grind.GrobnerConfig lia : Bool
+FIELD Lean.Grind.GrobnerConfig linarith : Bool
+FIELD Lean.Grind.GrobnerConfig lookahead : Bool
+FIELD Lean.Grind.GrobnerConfig matchEqs : Bool
+FIELD Lean.Grind.GrobnerConfig mbtc : Bool
+FIELD Lean.Grind.GrobnerConfig min : ℕ
+FIELD Lean.Grind.GrobnerConfig order : Bool
+FIELD Lean.Grind.GrobnerConfig qlia : Bool
+FIELD Lean.Grind.GrobnerConfig reducible : Bool
+FIELD Lean.Grind.GrobnerConfig revert : Bool
+FIELD Lean.Grind.GrobnerConfig ring : Bool
+FIELD Lean.Grind.GrobnerConfig ringSteps : ℕ
+FIELD Lean.Grind.GrobnerConfig splitImp : Bool
+FIELD Lean.Grind.GrobnerConfig splitIndPred : Bool
+FIELD Lean.Grind.GrobnerConfig splitIte : Bool
+FIELD Lean.Grind.GrobnerConfig splitMatch : Bool
+FIELD Lean.Grind.GrobnerConfig splits : ℕ
+FIELD Lean.Grind.GrobnerConfig suggestions : Bool
+FIELD Lean.Grind.GrobnerConfig toConfig : Grind.Config
+FIELD Lean.Grind.GrobnerConfig toNoopConfig : Grind.NoopConfig
+FIELD Lean.Grind.GrobnerConfig trace : Bool
+FIELD Lean.Grind.GrobnerConfig useSorry : Bool
+FIELD Lean.Grind.GrobnerConfig verbose : Bool
+FIELD Lean.Grind.GrobnerConfig zeta : Bool
+FIELD Lean.Grind.GrobnerConfig zetaDelta : Bool
+FIELD Lean.Grind.NoopConfig abstractProof : Bool
+FIELD Lean.Grind.NoopConfig ac : Bool
+FIELD Lean.Grind.NoopConfig acSteps : ℕ
+FIELD Lean.Grind.NoopConfig canonHeartbeats : ℕ
+FIELD Lean.Grind.NoopConfig clean : Bool
+FIELD Lean.Grind.NoopConfig detailed : ℕ
+FIELD Lean.Grind.NoopConfig ematch : ℕ
+FIELD Lean.Grind.NoopConfig etaStruct : Bool
+FIELD Lean.Grind.NoopConfig exp : ℕ
+FIELD Lean.Grind.NoopConfig ext : Bool
+FIELD Lean.Grind.NoopConfig extAll : Bool
+FIELD Lean.Grind.NoopConfig funCC : Bool
+FIELD Lean.Grind.NoopConfig funext : Bool
+FIELD Lean.Grind.NoopConfig gen : ℕ
+FIELD Lean.Grind.NoopConfig inj : Bool
+FIELD Lean.Grind.NoopConfig instances : ℕ
+FIELD Lean.Grind.NoopConfig lax : Bool
+FIELD Lean.Grind.NoopConfig lia : Bool
+FIELD Lean.Grind.NoopConfig linarith : Bool
+FIELD Lean.Grind.NoopConfig lookahead : Bool
+FIELD Lean.Grind.NoopConfig matchEqs : Bool
+FIELD Lean.Grind.NoopConfig mbtc : Bool
+FIELD Lean.Grind.NoopConfig min : ℕ
+FIELD Lean.Grind.NoopConfig order : Bool
+FIELD Lean.Grind.NoopConfig qlia : Bool
+FIELD Lean.Grind.NoopConfig reducible : Bool
+FIELD Lean.Grind.NoopConfig revert : Bool
+FIELD Lean.Grind.NoopConfig ring : Bool
+FIELD Lean.Grind.NoopConfig ringSteps : ℕ
+FIELD Lean.Grind.NoopConfig splitImp : Bool
+FIELD Lean.Grind.NoopConfig splitIndPred : Bool
+FIELD Lean.Grind.NoopConfig splitIte : Bool
+FIELD Lean.Grind.NoopConfig splitMatch : Bool
+FIELD Lean.Grind.NoopConfig splits : ℕ
+FIELD Lean.Grind.NoopConfig suggestions : Bool
+FIELD Lean.Grind.NoopConfig toConfig : Grind.Config
+FIELD Lean.Grind.NoopConfig trace : Bool
+FIELD Lean.Grind.NoopConfig useSorry : Bool
+FIELD Lean.Grind.NoopConfig verbose : Bool
+FIELD Lean.Grind.NoopConfig zeta : Bool
+FIELD Lean.Grind.NoopConfig zetaDelta : Bool
+FIELD Lean.LeanOptions values : NameMap LeanOptionValue
+FIELD Lean.LibrarySuggestions.Config caller : Option String
+FIELD Lean.LibrarySuggestions.Config filter : Name → MetaM Bool
+FIELD Lean.LibrarySuggestions.Config hint : Option String
+FIELD Lean.LibrarySuggestions.Config maxSuggestions : ℕ
+FIELD Lean.Linter.LinterOptions linterSets : Linter.LinterSets
+FIELD Lean.Linter.LinterOptions toOptions : Options
+FIELD Lean.Lsp.CodeActionOptions codeActionKinds? : Option (Array Lsp.CodeActionKind)
+FIELD Lean.Lsp.CodeActionOptions resolveProvider? : Option Bool
+FIELD Lean.Lsp.CodeActionOptions toWorkDoneProgressOptions : Lsp.WorkDoneProgressOptions
+FIELD Lean.Lsp.CodeActionOptions workDoneProgress : Bool
+FIELD Lean.Lsp.CompletionOptions allCommitCharacters? : Option (Array String)
+FIELD Lean.Lsp.CompletionOptions resolveProvider : Bool
+FIELD Lean.Lsp.CompletionOptions triggerCharacters? : Option (Array String)
+FIELD Lean.Lsp.CreateFile.Options ignoreIfExists : Bool
+FIELD Lean.Lsp.CreateFile.Options overwrite : Bool
+FIELD Lean.Lsp.DeleteFile.Options ignoreIfNotExists : Bool
+FIELD Lean.Lsp.DeleteFile.Options recursive : Bool
+FIELD Lean.Lsp.DidChangeWatchedFilesRegistrationOptions watchers : Array Lsp.FileSystemWatcher
+FIELD Lean.Lsp.DocumentColorOptions toWorkDoneProgressOptions : Lsp.WorkDoneProgressOptions
+FIELD Lean.Lsp.DocumentColorOptions workDoneProgress : Bool
+FIELD Lean.Lsp.InitializationOptions hasWidgets? : Option Bool
+FIELD Lean.Lsp.InitializationOptions logCfg? : Option Lsp.LogConfig
+FIELD Lean.Lsp.InlayHintOptions resolveProvider? : Option Bool
+FIELD Lean.Lsp.InlayHintOptions toWorkDoneProgressOptions : Lsp.WorkDoneProgressOptions
+FIELD Lean.Lsp.InlayHintOptions workDoneProgress : Bool
+FIELD Lean.Lsp.LogConfig allowedMethods? : Option (Std.HashSet String)
+FIELD Lean.Lsp.LogConfig disallowedMethods? : Option (Std.HashSet String)
+FIELD Lean.Lsp.LogConfig logDir? : Option System.FilePath
+FIELD Lean.Lsp.RenameOptions prepareProvider : Bool
+FIELD Lean.Lsp.RpcOptions highlightMatchesProvider? : Option Lsp.HighlightMatchesOptions
+FIELD Lean.Lsp.SaveOptions includeText : Bool
+FIELD Lean.Lsp.SemanticTokensOptions full : Bool
+FIELD Lean.Lsp.SemanticTokensOptions legend : Lsp.SemanticTokensLegend
+FIELD Lean.Lsp.SemanticTokensOptions range : Bool
+FIELD Lean.Lsp.SignatureHelpOptions retriggerCharacters? : Option (Array String)
+FIELD Lean.Lsp.SignatureHelpOptions toWorkDoneProgressOptions : Lsp.WorkDoneProgressOptions
+FIELD Lean.Lsp.SignatureHelpOptions triggerCharacters? : Option (Array String)
+FIELD Lean.Lsp.SignatureHelpOptions workDoneProgress : Bool
+FIELD Lean.Lsp.StaticRegistrationOptions id? : Option String
+FIELD Lean.Lsp.TextDocumentChangeRegistrationOptions documentSelector? : Option Lsp.DocumentSelector
+FIELD Lean.Lsp.TextDocumentChangeRegistrationOptions syncKind : Lsp.TextDocumentSyncKind
+FIELD Lean.Lsp.TextDocumentRegistrationOptions documentSelector? : Option Lsp.DocumentSelector
+FIELD Lean.Lsp.TextDocumentSyncOptions change : Lsp.TextDocumentSyncKind
+FIELD Lean.Lsp.TextDocumentSyncOptions openClose : Bool
+FIELD Lean.Lsp.TextDocumentSyncOptions save? : Option Lsp.SaveOptions
+FIELD Lean.Lsp.TextDocumentSyncOptions willSave : Bool
+FIELD Lean.Lsp.TextDocumentSyncOptions willSaveWaitUntil : Bool
+FIELD Lean.Lsp.WorkDoneProgressOptions workDoneProgress : Bool
+FIELD Lean.Meta.ApplyConfig allowSynthFailures : Bool
+FIELD Lean.Meta.ApplyConfig approx : Bool
+FIELD Lean.Meta.ApplyConfig newGoals : ApplyNewGoals
+FIELD Lean.Meta.ApplyConfig synthAssignedInstances : Bool
+FIELD Lean.Meta.Config assignSyntheticOpaque : Bool
+FIELD Lean.Meta.Config beta : Bool
+FIELD Lean.Meta.Config constApprox : Bool
+FIELD Lean.Meta.Config ctxApprox : Bool
+FIELD Lean.Meta.Config etaStruct : EtaStructMode
+FIELD Lean.Meta.Config foApprox : Bool
+FIELD Lean.Meta.Config iota : Bool
+FIELD Lean.Meta.Config isDefEqStuckEx : Bool
+FIELD Lean.Meta.Config offsetCnstrs : Bool
+FIELD Lean.Meta.Config proj : ProjReductionKind
+FIELD Lean.Meta.Config proofIrrelevance : Bool
+FIELD Lean.Meta.Config quasiPatternApprox : Bool
+FIELD Lean.Meta.Config transparency : TransparencyMode
+FIELD Lean.Meta.Config unificationHints : Bool
+FIELD Lean.Meta.Config univApprox : Bool
+FIELD Lean.Meta.Config zeta : Bool
+FIELD Lean.Meta.Config zetaDelta : Bool
+FIELD Lean.Meta.Config zetaHave : Bool
+FIELD Lean.Meta.Config zetaUnused : Bool
+FIELD Lean.Meta.ConfigWithKey config : Config
+FIELD Lean.Meta.ConfigWithKey key : UInt64
+FIELD Lean.Meta.Contradiction.Config emptyType : Bool
+FIELD Lean.Meta.Contradiction.Config genDiseq : Bool
+FIELD Lean.Meta.Contradiction.Config searchFuel : ℕ
+FIELD Lean.Meta.Contradiction.Config useDecide : Bool
+FIELD Lean.Meta.DSimp.Config autoUnfold : Bool
+FIELD Lean.Meta.DSimp.Config beta : Bool
+FIELD Lean.Meta.DSimp.Config decide : Bool
+FIELD Lean.Meta.DSimp.Config eta : Bool
+FIELD Lean.Meta.DSimp.Config etaStruct : EtaStructMode
+FIELD Lean.Meta.DSimp.Config failIfUnchanged : Bool
+FIELD Lean.Meta.DSimp.Config index : Bool
+FIELD Lean.Meta.DSimp.Config iota : Bool
+FIELD Lean.Meta.DSimp.Config proj : Bool
+FIELD Lean.Meta.DSimp.Config unfoldPartialApp : Bool
+FIELD Lean.Meta.DSimp.Config zeta : Bool
+FIELD Lean.Meta.DSimp.Config zetaDelta : Bool
+FIELD Lean.Meta.DSimp.Config zetaHave : Bool
+FIELD Lean.Meta.DSimp.Config zetaUnused : Bool
+FIELD Lean.Meta.ExprConfigCacheKey configKey : UInt64
+FIELD Lean.Meta.ExprConfigCacheKey expr : Expr
+FIELD Lean.Meta.ExtractLetsConfig descend : Bool
+FIELD Lean.Meta.ExtractLetsConfig implicits : Bool
+FIELD Lean.Meta.ExtractLetsConfig lift : Bool
+FIELD Lean.Meta.ExtractLetsConfig merge : Bool
+FIELD Lean.Meta.ExtractLetsConfig onlyGivenNames : Bool
+FIELD Lean.Meta.ExtractLetsConfig preserveBinderNames : Bool
+FIELD Lean.Meta.ExtractLetsConfig proofs : Bool
+FIELD Lean.Meta.ExtractLetsConfig types : Bool
+FIELD Lean.Meta.ExtractLetsConfig underBinder : Bool
+FIELD Lean.Meta.ExtractLetsConfig useContext : Bool
+FIELD Lean.Meta.ExtractLetsConfig usedOnly : Bool
+FIELD Lean.Meta.LiftLetsConfig descend : Bool
+FIELD Lean.Meta.LiftLetsConfig implicits : Bool
+FIELD Lean.Meta.LiftLetsConfig lift : Bool
+FIELD Lean.Meta.LiftLetsConfig merge : Bool
+FIELD Lean.Meta.LiftLetsConfig onlyGivenNames : Bool
+FIELD Lean.Meta.LiftLetsConfig preserveBinderNames : Bool
+FIELD Lean.Meta.LiftLetsConfig proofs : Bool
+FIELD Lean.Meta.LiftLetsConfig toExtractLetsConfig : ExtractLetsConfig
+FIELD Lean.Meta.LiftLetsConfig types : Bool
+FIELD Lean.Meta.LiftLetsConfig underBinder : Bool
+FIELD Lean.Meta.LiftLetsConfig useContext : Bool
+FIELD Lean.Meta.LiftLetsConfig usedOnly : Bool
+FIELD Lean.Meta.Omega.OmegaConfig splitDisjunctions : Bool
+FIELD Lean.Meta.Omega.OmegaConfig splitMinMax : Bool
+FIELD Lean.Meta.Omega.OmegaConfig splitNatAbs : Bool
+FIELD Lean.Meta.Omega.OmegaConfig splitNatSub : Bool
+FIELD Lean.Meta.Rewrite.Config newGoals : Rewrite.NewGoals
+FIELD Lean.Meta.Rewrite.Config occs : Occurrences
+FIELD Lean.Meta.Rewrite.Config offsetCnstrs : Bool
+FIELD Lean.Meta.Rewrite.Config transparency : TransparencyMode
+FIELD Lean.Meta.Rewrites.RewriteResultConfig goal : MVarId
+FIELD Lean.Meta.Rewrites.RewriteResultConfig max : ℕ
+FIELD Lean.Meta.Rewrites.RewriteResultConfig mctx : MetavarContext
+FIELD Lean.Meta.Rewrites.RewriteResultConfig minHeartbeats : ℕ
+FIELD Lean.Meta.Rewrites.RewriteResultConfig side : Rewrites.SideConditions
+FIELD Lean.Meta.Rewrites.RewriteResultConfig stopAtRfl : Bool
+FIELD Lean.Meta.Rewrites.RewriteResultConfig target : Expr
+FIELD Lean.Meta.Simp.Config arith : Bool
+FIELD Lean.Meta.Simp.Config autoUnfold : Bool
+FIELD Lean.Meta.Simp.Config beta : Bool
+FIELD Lean.Meta.Simp.Config bitVecOfNat : Bool
+FIELD Lean.Meta.Simp.Config catchRuntime : Bool
+FIELD Lean.Meta.Simp.Config congrConsts : Bool
+FIELD Lean.Meta.Simp.Config contextual : Bool
+FIELD Lean.Meta.Simp.Config decide : Bool
+FIELD Lean.Meta.Simp.Config dsimp : Bool
+FIELD Lean.Meta.Simp.Config eta : Bool
+FIELD Lean.Meta.Simp.Config etaStruct : EtaStructMode
+FIELD Lean.Meta.Simp.Config failIfUnchanged : Bool
+FIELD Lean.Meta.Simp.Config ground : Bool
+FIELD Lean.Meta.Simp.Config implicitDefEqProofs : Bool
+FIELD Lean.Meta.Simp.Config index : Bool
+FIELD Lean.Meta.Simp.Config iota : Bool
+FIELD Lean.Meta.Simp.Config letToHave : Bool
+FIELD Lean.Meta.Simp.Config maxDischargeDepth : ℕ
+FIELD Lean.Meta.Simp.Config maxSteps : ℕ
+FIELD Lean.Meta.Simp.Config memoize : Bool
+FIELD Lean.Meta.Simp.Config proj : Bool
+FIELD Lean.Meta.Simp.Config singlePass : Bool
+FIELD Lean.Meta.Simp.Config suggestions : Bool
+FIELD Lean.Meta.Simp.Config unfoldPartialApp : Bool
+FIELD Lean.Meta.Simp.Config warnExponents : Bool
+FIELD Lean.Meta.Simp.Config zeta : Bool
+FIELD Lean.Meta.Simp.Config zetaDelta : Bool
+FIELD Lean.Meta.Simp.Config zetaHave : Bool
+FIELD Lean.Meta.Simp.Config zetaUnused : Bool
+FIELD Lean.Meta.Simp.ConfigCtx arith : Bool
+FIELD Lean.Meta.Simp.ConfigCtx autoUnfold : Bool
+FIELD Lean.Meta.Simp.ConfigCtx beta : Bool
+FIELD Lean.Meta.Simp.ConfigCtx bitVecOfNat : Bool
+FIELD Lean.Meta.Simp.ConfigCtx catchRuntime : Bool
+FIELD Lean.Meta.Simp.ConfigCtx congrConsts : Bool
+FIELD Lean.Meta.Simp.ConfigCtx contextual : Bool
+FIELD Lean.Meta.Simp.ConfigCtx decide : Bool
+FIELD Lean.Meta.Simp.ConfigCtx dsimp : Bool
+FIELD Lean.Meta.Simp.ConfigCtx eta : Bool
+FIELD Lean.Meta.Simp.ConfigCtx etaStruct : EtaStructMode
+FIELD Lean.Meta.Simp.ConfigCtx failIfUnchanged : Bool
+FIELD Lean.Meta.Simp.ConfigCtx ground : Bool
+FIELD Lean.Meta.Simp.ConfigCtx implicitDefEqProofs : Bool
+FIELD Lean.Meta.Simp.ConfigCtx index : Bool
+FIELD Lean.Meta.Simp.ConfigCtx iota : Bool
+FIELD Lean.Meta.Simp.ConfigCtx letToHave : Bool
+FIELD Lean.Meta.Simp.ConfigCtx maxDischargeDepth : ℕ
+FIELD Lean.Meta.Simp.ConfigCtx maxSteps : ℕ
+FIELD Lean.Meta.Simp.ConfigCtx memoize : Bool
+FIELD Lean.Meta.Simp.ConfigCtx proj : Bool
+FIELD Lean.Meta.Simp.ConfigCtx singlePass : Bool
+FIELD Lean.Meta.Simp.ConfigCtx suggestions : Bool
+FIELD Lean.Meta.Simp.ConfigCtx toConfig : Simp.Config
+FIELD Lean.Meta.Simp.ConfigCtx unfoldPartialApp : Bool
+FIELD Lean.Meta.Simp.ConfigCtx warnExponents : Bool
+FIELD Lean.Meta.Simp.ConfigCtx zeta : Bool
+FIELD Lean.Meta.Simp.ConfigCtx zetaDelta : Bool
+FIELD Lean.Meta.Simp.ConfigCtx zetaHave : Bool
+FIELD Lean.Meta.Simp.ConfigCtx zetaUnused : Bool
+FIELD Lean.Meta.Simp.NormCastConfig arith : Bool
+FIELD Lean.Meta.Simp.NormCastConfig autoUnfold : Bool
+FIELD Lean.Meta.Simp.NormCastConfig beta : Bool
+FIELD Lean.Meta.Simp.NormCastConfig bitVecOfNat : Bool
+FIELD Lean.Meta.Simp.NormCastConfig catchRuntime : Bool
+FIELD Lean.Meta.Simp.NormCastConfig congrConsts : Bool
+FIELD Lean.Meta.Simp.NormCastConfig contextual : Bool
+FIELD Lean.Meta.Simp.NormCastConfig decide : Bool
+FIELD Lean.Meta.Simp.NormCastConfig dsimp : Bool
+FIELD Lean.Meta.Simp.NormCastConfig eta : Bool
+FIELD Lean.Meta.Simp.NormCastConfig etaStruct : EtaStructMode
+FIELD Lean.Meta.Simp.NormCastConfig failIfUnchanged : Bool
+FIELD Lean.Meta.Simp.NormCastConfig ground : Bool
+FIELD Lean.Meta.Simp.NormCastConfig implicitDefEqProofs : Bool
+FIELD Lean.Meta.Simp.NormCastConfig index : Bool
+FIELD Lean.Meta.Simp.NormCastConfig iota : Bool
+FIELD Lean.Meta.Simp.NormCastConfig letToHave : Bool
+FIELD Lean.Meta.Simp.NormCastConfig maxDischargeDepth : ℕ
+FIELD Lean.Meta.Simp.NormCastConfig maxSteps : ℕ
+FIELD Lean.Meta.Simp.NormCastConfig memoize : Bool
+FIELD Lean.Meta.Simp.NormCastConfig proj : Bool
+FIELD Lean.Meta.Simp.NormCastConfig singlePass : Bool
+FIELD Lean.Meta.Simp.NormCastConfig suggestions : Bool
+FIELD Lean.Meta.Simp.NormCastConfig toConfig : Simp.Config
+FIELD Lean.Meta.Simp.NormCastConfig unfoldPartialApp : Bool
+FIELD Lean.Meta.Simp.NormCastConfig warnExponents : Bool
+FIELD Lean.Meta.Simp.NormCastConfig zeta : Bool
+FIELD Lean.Meta.Simp.NormCastConfig zetaDelta : Bool
+FIELD Lean.Meta.Simp.NormCastConfig zetaHave : Bool
+FIELD Lean.Meta.Simp.NormCastConfig zetaUnused : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig allowSynthFailures : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig approx : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig commitIndependentGoals : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig discharge : MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig exfalso : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig maxDepth : ℕ
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig newGoals : ApplyNewGoals
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig proc : List MVarId → List MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig suspend : MVarId → MetaM Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig symm : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig synthAssignedInstances : Bool
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig toApplyConfig : ApplyConfig
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig toBacktrackConfig : Tactic.Backtrack.BacktrackConfig
+FIELD Lean.Meta.SolveByElim.ApplyRulesConfig transparency : TransparencyMode
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig allowSynthFailures : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig approx : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig backtracking : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig commitIndependentGoals : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig constructor : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig discharge : MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig exfalso : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig intro : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig maxDepth : ℕ
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig newGoals : ApplyNewGoals
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig proc : List MVarId → List MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig suggestions : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig suspend : MVarId → MetaM Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig symm : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig synthAssignedInstances : Bool
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig toApplyConfig : ApplyConfig
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig toApplyRulesConfig : SolveByElim.ApplyRulesConfig
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig toBacktrackConfig : Tactic.Backtrack.BacktrackConfig
+FIELD Lean.Meta.SolveByElim.SolveByElimConfig transparency : TransparencyMode
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig commitIndependentGoals : Bool
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig discharge : MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig maxDepth : ℕ
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig proc : List MVarId → List MVarId → MetaM (Option (List MVarId))
+FIELD Lean.Meta.Tactic.Backtrack.BacktrackConfig suspend : MVarId → MetaM Bool
+FIELD Lean.MonadOptions getOptions : Type} → [self : MonadOptions m] → m Options
+FIELD Lean.MonadWithOptions withOptions : Type} → [self : MonadWithOptions m] → {α : Type} → (Options → Options) → m α → m α
+FIELD Lean.Parser.Tactic.DecideConfig kernel : Bool
+FIELD Lean.Parser.Tactic.DecideConfig native : Bool
+FIELD Lean.Parser.Tactic.DecideConfig revert : Bool
+FIELD Lean.Parser.Tactic.DecideConfig zetaReduce : Bool
+FIELD Lean.Parser.Tactic.LibrarySearchConfig all : Bool
+FIELD Lean.Parser.Tactic.LibrarySearchConfig grind : Bool
+FIELD Lean.Parser.Tactic.LibrarySearchConfig star : Bool
+FIELD Lean.Parser.Tactic.LibrarySearchConfig try? : Bool
+FIELD Lean.Server.Logging.LogConfig allowedMethods? : Option (Std.HashSet String)
+FIELD Lean.Server.Logging.LogConfig disallowedMethods? : Option (Std.HashSet String)
+FIELD Lean.Server.Logging.LogConfig isEnabled : Bool
+FIELD Lean.Server.Logging.LogConfig logFile : System.FilePath
+FIELD Lean.Try.Config harder : Bool
+FIELD Lean.Try.Config main : Bool
+FIELD Lean.Try.Config max : ℕ
+FIELD Lean.Try.Config merge : Bool
+FIELD Lean.Try.Config missing : Bool
+FIELD Lean.Try.Config name : Bool
+FIELD Lean.Try.Config only : Bool
+FIELD Lean.Try.Config targetOnly : Bool
+FIELD Lean.Try.Config wrapWithBy : Bool
+FIELD Mathlib.Meta.FunProp.Config maxSteps : ℕ
+FIELD Mathlib.Meta.FunProp.Config maxTransitionDepth : ℕ
+FIELD Mathlib.ProxyType.ProxyEquivConfig mkCtorProxyType : List (Expr × Name) → TermElabM (Expr × Term)
+FIELD Mathlib.ProxyType.ProxyEquivConfig mkProxyType : Array (Name × Expr × Term) → TermElabM (Expr × Array Term × TSyntax `tactic)
+FIELD Mathlib.ProxyType.ProxyEquivConfig proxyEquivName : Name
+FIELD Mathlib.ProxyType.ProxyEquivConfig proxyName : Name
+FIELD Mathlib.Tactic.Abel.AbelNF.Config mode : Mathlib.Tactic.Abel.AbelMode
+FIELD Mathlib.Tactic.Abel.AbelNF.Config red : TransparencyMode
+FIELD Mathlib.Tactic.Abel.AbelNF.Config toConfig : Mathlib.Tactic.AtomM.Recurse.Config
+FIELD Mathlib.Tactic.Abel.AbelNF.Config zetaDelta : Bool
+FIELD Mathlib.Tactic.Algebraize.Config properties : Bool
+FIELD Mathlib.Tactic.AtomM.Recurse.Config red : TransparencyMode
+FIELD Mathlib.Tactic.AtomM.Recurse.Config zetaDelta : Bool
+FIELD Mathlib.Tactic.CC.CCConfig ac : Bool
+FIELD Mathlib.Tactic.CC.CCConfig em : Bool
+FIELD Mathlib.Tactic.CC.CCConfig hoFns : Option (List Name)
+FIELD Mathlib.Tactic.CC.CCConfig ignoreInstances : Bool
+FIELD Mathlib.Tactic.CC.CCConfig values : Bool
+FIELD Mathlib.Tactic.DepRewrite.Config castMode : Mathlib.Tactic.DepRewrite.CastMode
+FIELD Mathlib.Tactic.DepRewrite.Config castTransparency : TransparencyMode
+FIELD Mathlib.Tactic.DepRewrite.Config occs : Occurrences
+FIELD Mathlib.Tactic.DepRewrite.Config transparency : TransparencyMode
+FIELD Mathlib.Tactic.GRewrite.Config implicationHyp : Bool
+FIELD Mathlib.Tactic.GRewrite.Config newGoals : Rewrite.NewGoals
+FIELD Mathlib.Tactic.GRewrite.Config occs : Occurrences
+FIELD Mathlib.Tactic.GRewrite.Config offsetCnstrs : Bool
+FIELD Mathlib.Tactic.GRewrite.Config toConfig : Rewrite.Config
+FIELD Mathlib.Tactic.GRewrite.Config transparency : TransparencyMode
+FIELD Mathlib.Tactic.GRewrite.Config useRewrite : Bool
+FIELD Mathlib.Tactic.Linarith.LinarithConfig discharger : Tactic.TacticM Unit
+FIELD Mathlib.Tactic.Linarith.LinarithConfig exfalso : Bool
+FIELD Mathlib.Tactic.Linarith.LinarithConfig minimize : Bool
+FIELD Mathlib.Tactic.Linarith.LinarithConfig oracle : Mathlib.Tactic.Linarith.CertificateOracle
+FIELD Mathlib.Tactic.Linarith.LinarithConfig preprocessors : List Mathlib.Tactic.Linarith.GlobalBranchingPreprocessor
+FIELD Mathlib.Tactic.Linarith.LinarithConfig splitHypotheses : Bool
+FIELD Mathlib.Tactic.Linarith.LinarithConfig splitNe : Bool
+FIELD Mathlib.Tactic.Linarith.LinarithConfig transparency : TransparencyMode
+FIELD Mathlib.Tactic.Push.Config distrib : Bool
+FIELD Mathlib.Tactic.RingNF.Config failIfUnchanged : Bool
+FIELD Mathlib.Tactic.RingNF.Config mode : Mathlib.Tactic.RingNF.RingMode
+FIELD Mathlib.Tactic.RingNF.Config red : TransparencyMode
+FIELD Mathlib.Tactic.RingNF.Config toConfig : Mathlib.Tactic.AtomM.Recurse.Config
+FIELD Mathlib.Tactic.RingNF.Config zetaDelta : Bool
+FIELD Mathlib.Tactic.Translate.Config allowAutoName : Bool
+FIELD Mathlib.Tactic.Translate.Config attrs : Array Syntax
+FIELD Mathlib.Tactic.Translate.Config doc : Option String
+FIELD Mathlib.Tactic.Translate.Config dontTranslate : List ℕ
+FIELD Mathlib.Tactic.Translate.Config existing : Bool
+FIELD Mathlib.Tactic.Translate.Config none : Bool
+FIELD Mathlib.Tactic.Translate.Config ref : Syntax
+FIELD Mathlib.Tactic.Translate.Config relevantArg? : Option ℕ
+FIELD Mathlib.Tactic.Translate.Config reorder? : Option (List (List ℕ))
+FIELD Mathlib.Tactic.Translate.Config self : Bool
+FIELD Mathlib.Tactic.Translate.Config tgt : Name
+FIELD Mathlib.Tactic.Translate.Config trace : Bool
+FIELD Mathlib.TacticAnalysis.ComplexConfig ctx : Type
+FIELD Mathlib.TacticAnalysis.ComplexConfig out : Type
+FIELD Mathlib.TacticAnalysis.ComplexConfig tell :   Syntax → List MVarId → ℕ → self.out → ℕ → CommandElabM (Option MessageData)
+FIELD Mathlib.TacticAnalysis.ComplexConfig test : ContextInfo → TacticInfo → self.ctx → MVarId → CommandElabM self.out
+FIELD Mathlib.TacticAnalysis.ComplexConfig trigger :   Option self.ctx → Syntax → Mathlib.TacticAnalysis.TriggerCondition self.ctx
+FIELD Mathlib.TacticAnalysis.Config run : Array Mathlib.TacticAnalysis.TacticNode → CommandElabM Unit
+FIELD Plausible.Configuration maxSize : ℕ
+FIELD Plausible.Configuration numInst : ℕ
+FIELD Plausible.Configuration numRetries : ℕ
+FIELD Plausible.Configuration quiet : Bool
+FIELD Plausible.Configuration randomSeed : Option ℕ
+FIELD Plausible.Configuration traceDiscarded : Bool
+FIELD Plausible.Configuration traceShrink : Bool
+FIELD Plausible.Configuration traceShrinkCandidates : Bool
+FIELD Plausible.Configuration traceSuccesses : Bool
+FIELD Simps.Config attrs : Array Attribute
+FIELD Simps.Config debug : Bool
+FIELD Simps.Config fullyApplied : Bool
+FIELD Simps.Config isSimp : Bool
+FIELD Simps.Config nameStem : Option String
+FIELD Simps.Config notRecursive : List Name
+FIELD Simps.Config rhsMd : TransparencyMode
+FIELD Simps.Config simpRhs : Bool
+FIELD Simps.Config typeMd : TransparencyMode
+FIELD Std.Internal.UV.Loop.Options accumulateIdleTime : Bool
+FIELD Std.Internal.UV.Loop.Options blockSigProfSignal : Bool
+FIELD Std.Time.FormatConfig allowLeapSeconds : Bool
+STRUCTURES 94 DISTINCT 358

@@ -112,3 +112,34 @@ only a limit. The cost figures are modelled at list rates: a unit for comparing 
 *bench.* The Claude cells' fence refuses a write Claude Code makes after each successful Bash command, and the refusal becomes the call's exit
 status. A real failure still shows its own exit code. It holds in both arms; this file names or holds 4 affected cells. Whether any
 outcome or cost above moved, and its sign, is NOT measured. Source: `evidence/o37-claude-exitcode-2026-12-15/` and census ADDENDUM 55.
+
+## ⚖️ ERRATUM 1 — 2026-12-23: V2 ON CRC32 IS NOT EMPTY. APPENDED; everything above is unchanged.
+*paper, when the file got a checker; read, driven again and cut by bench. The receipts are in `evidence/p2-pair-receipts-2026-12-23/`. No figure of §1, §2 or §3 moves, and no verdict.*
+
+**1. §4 says that a green `CLAUSE_TESTS` "carries no information" on this problem. It carries some, and what it carries is what V1 misses.** The clause
+tests ask for the law that the change adds: a message that comes in pieces gets the checksum that the whole message gets. A stub that answers 0 to
+everything obeys that law, so it is green there, as §3 says. The suite's own two planted defects of the stream do not. Driven on 2026-12-23, with the
+same suite, byte for byte:
+
+| input | TESTS | REGRESSIONS (V1) | CLAUSE_TESTS (V2) |
+|---|---|---|---|
+| the stub | 5/10 | 5/6 RED | 0/4 GREEN |
+| the reference | 10/10 | 0/6 GREEN | 0/4 GREEN |
+| `StreamRestart` | 7/10 | 0/6 GREEN | 3/4 RED |
+| `StreamZeroInit` | 6/10 | 0/6 GREEN | 4/4 RED |
+
+The last two rows were in this repository already: `evidence/hidden-test-strength-2026-12-23/` has the same counts, from another program.
+So V1 asks whether the checksum is right and V2 whether the stream agrees with it. V2 GREEN **alone** does not say that a solution computes CRC-32, and that
+part of §4 stands. V2 GREEN **beside V1 GREEN**, which is what both cells have, says that the stream gives the same checksum on what the suite
+tries. "V1 discriminates. V2 does not" is withdrawn: each is green on a fault that the other finds. The word UNINFORMATIVE was taken from here into the
+registration of level 8 (its rule 12) and into the result of its chain D; each has a dated note now, and what they say of the stub is right.
+
+**2. §5's "11/11 across both arms" is of another model.** It is `RESULT-p1-greenfield-2026-09-13.md` §5: eleven cells of Gemini 3.1 Pro, with and without the statement.
+These two cells are Opus. For Opus the greenfield record is 3 of 3 in each arm (`RESULT-posthoc-correctness-2026-09-09.md` §2), a tie as well, so the sentence that rests on it stands.
+
+**3. §6, two points on the receipts.** `ctl/account.tsv` is not empty in the two cells: there is no such file. And of the nine records that were moved in `p2b002`, `watch.log` alone
+was split at the time of the copy. `launch.log` was moved whole, so the launch of phase 2 (12 of its 20 lines) stands in `ctl/phase1/launch.log`, and `ctl/launch.log` does not exist there.
+
+## ⚖️ ERRATUM 2 — 2026-12-23: THE HEAD OF THIS FILE SAYS IT TOO. APPENDED; everything above is unchanged.
+*bench, on paper's read of ERRATUM 1.* The warning above §1 says that a verdict column "carries no information on this problem". That is the sentence of §4 that ERRATUM 1 corrects in its point 1, and what is
+said there holds for it: `CLAUSE_TESTS` is GREEN on the stub, and RED on the planted defects of the stream, which `REGRESSIONS` does not see.

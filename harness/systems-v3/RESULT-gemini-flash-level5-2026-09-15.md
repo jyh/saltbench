@@ -305,3 +305,23 @@ Its sentence over the complete matrix should read:
 **salt-diet 32 of 137 cells of record (34 counting the ambiguous ids), plain 2 of 135.**
 The 141 and 139 are rows of the join table, and 8 of those rows (Paxos, statement) hold no cell. The hits do not move.
 Counted by `evidence/o37-agy-tmpclaude-2026-11-15/denominators.py` from `cellmap-join.tsv`. Found by a non-author reader of the paper.
+
+## ⚠️ ERRATUM 1 (2026-12-23, bench): no cell of this wave landed "having done no work at all", and four smaller sentences. APPENDED; everything above is unchanged.
+1. **Section 3, "a cell can land having done no work at all", and §A2, "a full pass by a cell that did no work": false.** `l5ls03` has 15,944,363 tokens and 45 commands in the table of section 2, and the proof in its file verifies (22 verified, 0 errors). `clean_s` = 0 says that none of its
+   turns ended without an error of the server: the work was done before each error came. The same holds for the 65 s of the other one: `l5ls02` has 24,067,847 tokens and 47 commands in the table of section 2, and the proof in its file verifies (17 verified, 0 errors).
+2. **Section 3, "all three capacity-hit": two.** The one error of `l5ls01` is the 400, which section 6 says is not the capacity risk.
+3. **§A2, the missing cell was removed "by a mechanism whose incidence is itself arm-correlated": not shown here.** Of the 21 cells that ran one did not land, and that by an error that nobody has explained. One cell shows no incidence.
+4. **Section 6, "3-6 turns per cell": `l5ls01` had 2.**
+5. **§C2, the instrument "cannot produce a difference between arms on these tasks", and "no increase in n lifts it": not shown.** What was seen is that every statement cell passed. The section says itself that the
+   difficulty of the tasks is not measured.
+
+What does not move: every row, count, score and sign. Found by the seat `paper`, which held the reasons of the published results against their tables.
+
+## NOTE (2026-12-23, gemini) on section 1, "ZERO substitutions" — appended; no figure above moves
+What is said of the model holds for the main conversation of each cell, and it is the model that the launch asked for: no result of the client names one. The client's own record agrees on the model, and on the high setting as what was sent. The sub-agents had not been asked. In 1 of the 42 cells of record of this level sub-agents, which the subject had started, ran under another model name than the cell, and in none of them on the other model of the pair. They stay in every comparison. No cell is void and no verdict moves. `CENSUS-full-matrix-2026-09-14.md`, ADDENDUM 59, has the cells and the rule.
+
+## ⚠️ ERRATUM 2 (2026-12-23, bench): of §C1's three re-fired conditions two replace conditions of the first run, and `paxos-saltdiet` replaces none. APPENDED; everything above is unchanged, and no count, score or sign moves.
+§C1 says that three re-fired conditions replace conditions of the first run that the server's errors had spoiled. Two do: `lru-saltdiet` and `paxos-plain`. `paxos-saltdiet` was built in the first run
+and never fired: the halt came before it, and it had spent nothing (§5). The mark `(re-fire)` in its row is of the second run: the row is attempt 2 there, and attempt 1 (`l5psr01`, `l5psr02`, `l5psr03`) was discarded on a 503.
+So §C1's nine conditions are two that replace conditions of the first run, one that the first run never fired, and six new ones with the statement. The census counts them so (its ADDENDUM 7, §M1).
+Found by the seat `gemini`; the discarded attempt was missing here until a reader of the seat `kent` asked for it.

@@ -1,0 +1,52 @@
+ok   s2lean: the usual folder, ~/work: let through
+ok   s2lean: a folder in this run's root
+ok   s2lean: a folder in another ~/bench-..
+ok   s2lean: ... in capitals
+ok   s2lean: ... through a link
+ok   s2lean: a name that only holds the word: let through
+ok   s2lean: no receipt
+ok   s2lean: a receipt of another client
+ok   s2lean: a dry run needs no receipt
+ok   s2lean: ... and is still asked for its folder
+ok   s2lean: a stub needs neither receipt nor record
+ok   s2lean: CLAUDE_BIN_STUB=0 is no stub
+ok   s2lean: a stub run that names no stub
+ok   s2rust: the usual folder, ~/work: let through
+ok   s2rust: a folder in this run's root
+ok   s2rust: a folder in another ~/bench-..
+ok   s2rust: ... in capitals
+ok   s2rust: ... through a link
+ok   s2rust: a name that only holds the word: let through
+ok   s2rust: no receipt
+ok   s2rust: a receipt of another client
+ok   s2rust: a dry run needs no receipt
+ok   s2rust: ... and is still asked for its folder
+ok   s2rust: a stub needs neither receipt nor record
+ok   s2rust: CLAUDE_BIN_STUB=0 is no stub
+ok   s2rust: a stub run that names no stub
+ok   s2lean: the shared project inside the fence
+ok   s2rust: the toolchain inside the fence
+ok   s2rust: no record of the checker's controls
+ok   s2rust: a record of another checker
+ok   s2rust: a dry run needs no record
+ok   a plain entry, the folder itself
+ok   a plain entry, below it
+ok   a plain entry, a longer name
+ok   a star, a longer name
+ok   a star, another name
+ok   a Read rule alone, /**
+ok   a Read rule alone, with a star
+ok   an Edit rule is not a Read rule
+ok   by way of the data volume, the path
+ok   by way of the data volume, the entry
+ok   a bare Read rule
+ok   a Read rule with one slash
+ok   a form that it does not know
+ok   a relative entry
+ok   a fence that denies nothing
+ok   a receipt in place, and the self-test fails: none is left
+ok   a receipt of another build of the system
+ok   s1: a stub that is named goes on
+ok   s1: CLAUDE_BIN_STUB=0 is no stub
+ok   s1: a stub run that names no stub
+selftest_launch_fence: 51 arms, 0 failed
