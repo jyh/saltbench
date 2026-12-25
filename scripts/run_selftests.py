@@ -7,13 +7,14 @@
   run_selftests.py --share K/N   as the first, for the K-th of N shares of the programs; the N shares together are all of them
   run_selftests.py --self-test   in a small repository: a program lost, new, twice or out of order on the list, an empty list, no list, a red program, one that does not end, one
                                  that is not there, and a program list that cannot be read are each refused; the list as it stands is accepted;
-                                 and the repository that a caller names in GIT_DIR keeps every byte, under this test and under the others that make a repository
+                                 and the repository that a caller names in GIT_DIR keeps every byte, under this test and under the other programs that make a repository,
+                                 each of which has to make one here
 
 FOUND is a tracked harness/*verify*.py, or a program that harness/RESULT-CHECKERS.tsv runs in a clone, that has the word --selftest in it.
 WHY A LIST AND NOT A NUMBER: two changes that each add a program both wrote the next number, and git joined them without a conflict to a number that was wrong. Two new lines
 join to a list that is right, or they stand side by side and git asks.
 Exit 0: the list is right and every program green. 1: one of the two is not so. 2: could not look."""
-import contextlib, io, os, shutil, subprocess, sys, tempfile
+import contextlib, hashlib, io, json, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -115,16 +116,61 @@ def held(folder):
     return out
 
 
-# The self-tests outside of scripts/ and .githooks/ that make a repository. Two get a program that does nothing in the place of the client and of
-# the verifier: they end red, behind the call that makes the repository. Only what they wrote is asked here.
-MAKERS = (['bash', 'harness/check2b.selftest.sh'], [sys.executable, 'harness/selftest_agent_fence.py', '/usr/bin/true'],
-          [sys.executable, 'harness/systems-v3/selftest_contract_reading.py', '/usr/bin/true'], ['bash', 'harness/systems-v3/bin/gate_x_x3_drive.sh'])
+def commits(at, *trees):
+    """a repository with one commit for each of `trees`, {name: text}; its commits, the first one first"""
+    git = ['git', '-C', at, '-c', 'user.name=t', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', '-c', 'core.hooksPath=' + os.devnull]
+    subprocess.run(['git', 'init', '-q', at], check=True)
+    for tree in trees:
+        write(at, tree)
+        subprocess.run(git + ['add', '-A'], check=True)
+        subprocess.run(git + ['commit', '-q', '-m', 'x'], check=True)
+    return ask(at, 'git', 'rev-list', '--reverse', 'HEAD').split()
+
+
+def write(at, tree):
+    for name, text in tree.items():
+        os.makedirs(os.path.dirname(os.path.join(at, name)), exist_ok=True)
+        with open(os.path.join(at, name), 'w', encoding='utf-8') as h:
+            h.write(text)
+
+
+def an_episode(home):
+    """episode.sh with a `docker` that copies a small image history, and no prompt builder: it stops behind its shadow repository, before any client"""
+    base = commits(os.path.join(home, 'testbed'), {'a': '1'}, {'a': '2'})[0]
+    with open(os.path.join(HERE, 'harness/episode.sh'), 'rb') as h:
+        pin = hashlib.sha256(h.read()).hexdigest()
+    write(home, {'bench/harness/HASHES.txt': 'episode.sh %s\n' % pin, 'bench/harness/check2b.sh': 'exit 0\n',
+                 'bench/harness/IMAGE-DIGESTS.json': json.dumps({'images': {'one': {'image': 'i', 'digest': 'd'}}}),
+                 'bench/harness/data/problem_statements.json': json.dumps([{'instance_id': 'one', 'base_commit': base}]),
+                 'bin/docker': '#!/bin/sh\n[ "$1" != cp ] || cp -R "%s/testbed" "$3"\n' % home})
+    os.chmod(os.path.join(home, 'bin/docker'), 0o755)
+    return {'PATH': os.path.join(home, 'bin') + os.pathsep + os.environ['PATH'], 'CLAUDE_BIN_STUB': '1', 'CLAUDE_BIN': os.path.join(HERE, 'harness/dry_exec_stub.sh')}
+
+
+def a_lean_project(home):
+    """lean_shared_build.sh over a small project in the place of the public one"""
+    head = commits(os.path.join(home, 'clever'), {'src/lean4/' + n: 'x\n' for n in ('lean-toolchain', 'lakefile.lean', 'lake-manifest.json')})[0]
+    write(home, {'bench/harness/HASHES.txt': 'clever-commit %s\nlean-toolchain x\n' % head})
+    return {'CLEVER_SOURCE': os.path.join(home, 'clever')}
+
+
+def nothing(home):
+    return {}
+
+
+# The programs outside of scripts/ and .githooks/ that make a repository, and what each needs to get there. Two get a program that does nothing in the
+# place of the client and of the verifier. What they say is not asked, and most end red; what is asked is that each made its repository, and not in the caller's.
+MAKERS = [(['bash', 'harness/check2b.selftest.sh'], nothing), ([sys.executable, 'harness/selftest_agent_fence.py', '/usr/bin/true'], nothing),
+          ([sys.executable, 'harness/systems-v3/selftest_contract_reading.py', '/usr/bin/true'], nothing), (['bash', 'harness/systems-v3/bin/gate_x_x3_drive.sh'], nothing),
+          (['bash', 'harness/episode.sh', 'one'], an_episode)]
+if os.path.isdir('/private/tmp'):           # it makes its clone there, so it runs on a Mac alone
+    MAKERS.append((['bash', 'harness/s2lean/lean_shared_build.sh', '--skip-build'], a_lean_project))
 
 
 def self_test():
     """the arms of the list, and every maker, each under a caller that names its own repository"""
     drop_git_env()
-    wrote = []
+    wrote, idle = [], []
     with tempfile.TemporaryDirectory() as t:
         def caller(name):
             """a repository, and what names it. Its `description` is gone, so that a bare `git init` writes there too"""
@@ -134,16 +180,30 @@ def self_test():
                 os.remove(os.path.join(at, '.git', 'description'))
             return at, held(at), {'GIT_DIR': os.path.join(at, '.git'), 'GIT_INDEX_FILE': os.path.join(at, '.git', 'index')}
 
-        def ask(k):
+        def run(k):
+            command, needs = MAKERS[k]
             at, before, named = caller('m%d' % k)
-            home = os.path.join(t, 'home%d' % k); os.mkdir(home)
-            subprocess.run(MAKERS[k], cwd=HERE, env=dict(os.environ, HOME=home, TMPDIR=home, JOBS='2', **named), stdin=subprocess.DEVNULL,
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=LIMIT)
-            return held(at) == before
+            home, log = os.path.join(t, 'home%d' % k), os.path.join(t, 'git%d' % k)
+            os.mkdir(home)
+            env = dict(os.environ, HOME=home, TMPDIR=home, JOBS='2', **named)
+            env.update(needs(home)); env.pop('BASH_ENV', None)          # that file can put the machine's own `docker` in front again
+            write(home, {'.gitconfig': '[trace2]\n\teventTarget = %s\n' % log})      # what git was asked there; the variable GIT_TRACE2_EVENT would be dropped with the rest
+            subprocess.run(command, cwd=HERE, env=env, input=b's0\n', stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=LIMIT)
+            asked = open(log, encoding='utf-8', errors='replace').read() if os.path.exists(log) else ''
+            return held(at) == before, re.search(r'"event":"cmd_name".*"name":"(init|clone)"', asked)
 
         with ThreadPoolExecutor(len(MAKERS)) as pool:
-            wrote += [' '.join(m[1:]) for m, kept in zip(MAKERS, pool.map(ask, range(len(MAKERS)))) if not kept]
+            for (command, _), (kept, made) in zip(MAKERS, pool.map(run, range(len(MAKERS)))):
+                wrote += [] if kept else [' '.join(command[1:])]
+                idle += [] if made else [' '.join(command[1:])]
         at, before, named = caller('own')
+        tree = os.path.join(t, 'ordinary')          # the ordinary mode, as its own process: `main` alone does not drop what the caller names
+        write(tree, {'harness/a-verify.py': '# --selftest\n', 'harness/RESULT-CHECKERS.tsv': 'result\tcommand\n', 'scripts/x': ''})
+        for f in ('run_selftests.py', 'check_result_files.py'):
+            shutil.copy(os.path.join(HERE, 'scripts', f), os.path.join(tree, 'scripts'))
+        commits(tree, {})
+        p = subprocess.run([sys.executable, 'scripts/run_selftests.py', '--found'], cwd=tree, env=dict(os.environ, **named), capture_output=True)
+        lost = p.stdout != b'harness/a-verify.py\n'
         astray = subprocess.run([sys.executable, 'scripts/check_result_files.py', '--self-test'], cwd=HERE, env=dict(os.environ, **named), capture_output=True).returncode
         os.environ.update(named)
         drop_git_env()
@@ -152,10 +212,14 @@ def self_test():
             wrote.append('this self-test')
     if astray:
         print('FAIL: check_result_files.py asks the repository that its caller names in GIT_DIR, and not its own: exit %d' % astray)
+    if lost:
+        print('FAIL: this program, started as CI starts it, asks the repository that its caller names in GIT_DIR, and not its own: exit %d' % p.returncode)
     for w in wrote:
         print('FAIL: %s wrote into the repository that its caller names in GIT_DIR' % w)
-    print("run_selftests self-test: %d of %d programs that make a repository leave the caller's alone" % (1 + len(MAKERS) - len(wrote), 1 + len(MAKERS)))
-    return 1 if rc or wrote or astray else 0
+    for w in idle:
+        print('FAIL: %s made no repository, so nothing was asked of it' % w)
+    print("run_selftests self-test: %d of %d programs that make a repository leave the caller's alone" % (1 + len(MAKERS) - len({*wrote, *idle}), 1 + len(MAKERS)))
+    return 1 if rc or wrote or idle or astray or lost else 0
 
 
 def arms_of_the_list():

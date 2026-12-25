@@ -13,6 +13,8 @@
 #          LEAN_SHARED ($HOME/lean-shared) · CLEVER_SOURCE (git url or a local clone path; default the public repo)
 #   --skip-build: export + strip + assert only (seat self-test of the export logic; the build assertions then report MISSING)
 set -u
+# a hook, or any caller, can export GIT_DIR and GIT_INDEX_FILE, and the clone below would then write the caller's index
+for v in $(env | LC_ALL=C sed -n 's/^\(GIT_[A-Za-z0-9_]*\)=.*/\1/p'); do unset "$v"; done
 H="${H:-$HOME/bench/harness}"; LS="${LEAN_SHARED:-$HOME/lean-shared}"; DST="$LS/clever"; SKIP=""; [ "${1:-}" = "--skip-build" ] && SKIP=1
 SRC="${CLEVER_SOURCE:-https://github.com/trishullab/clever.git}"
 COMMIT=$(grep '^clever-commit ' "$H/HASHES.txt" | cut -d' ' -f2); [ -n "$COMMIT" ] || { echo "REFUSE: no clever-commit line in $H/HASHES.txt"; exit 3; }
