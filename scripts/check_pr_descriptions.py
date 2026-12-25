@@ -398,6 +398,12 @@ def _debt_remedy() -> None:
     print("never by name or relation.")
 
 
+# The exit code of --range and --history when the scan could not look (the baseline is not on disk, git could
+# not read the range): the same 3 as in check_infra_names.py. Red like a finding, and told apart from one,
+# because the pre-push hook's advice for a finding is to reword a commit that nobody has judged.
+COULD_NOT_LOOK = 3
+
+
 def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> int:
     """Every commit in `git log <rev>`: subjects for both classes, bodies for
     lane names (forward only). A baselined subject is accepted, not new, IF
@@ -411,8 +417,8 @@ def range_mode(rev: str, cwd=None, baseline_path=None, tips=None, name=None) -> 
         baseline = {k for k in (subject_key(sha, subject) for sha, subject, _ in recs) if k in listed and public(k[0])}
     except (OSError, ValueError, RuntimeError) as e:
         print(f"FAIL {tag}: --range {rev} could not run: {e}\n"
-              "      A scan that could not look is not a clean scan.")
-        return 1
+              "      A scan that could not look is not a clean scan, and it is no finding: no commit was judged.")
+        return COULD_NOT_LOOK
     if not recs:
         print(f"FAIL {tag}: --range {rev} lists NO commit. A scan that read "
               "nothing is not a clean scan; the range is wrong.")
@@ -447,17 +453,17 @@ def history_mode(cwd=None, baseline_path=None) -> int:
         if _shallow(cwd):
             print(f"FAIL {tag}: --history on a SHALLOW clone: the commits it "
                   "cannot see are exactly the ones it must. Fetch full depth.")
-            return 1
+            return COULD_NOT_LOOK
         baseline = load_subject_baseline(path)
         new, stale, refound, n = history_verdict(baseline, cwd)
     except FileNotFoundError:
         print(f"FAIL {tag}: no baseline at {os.path.basename(path)}. A missing "
               "baseline is no statement; one holding only comments says that "
               "nothing is accepted.")
-        return 1
+        return COULD_NOT_LOOK
     except (OSError, ValueError, RuntimeError) as e:
         print(f"FAIL {tag}: --history could not run: {e}")
-        return 1
+        return COULD_NOT_LOOK
     # No `n == 0` guard: a HEAD that resolves has at least one commit, and a
     # repository with none fails in `git log` above (the self-test drives it).
     if new:
@@ -1020,9 +1026,9 @@ def _subject_arms() -> list[str]:
             ("range baselined, the caller's tips hold the commit", range_mode, (r_kin, d, b_debt, t_all), 0),
             ("range baselined, the caller's tips do not hold it", range_mode, (r_kin, d, b_debt, t_old), 1),
             ("range baselined, the caller has no tip", range_mode, (r_kin, d, b_debt, t_none), 1),
-            ("range baselined, a tip that is an option of git", range_mode, (r_kin, d, b_debt, t_bad), 1),
-            ("a clean range, a tip that is an option of git", range_mode, (shas[1] + ".." + shas[2], d, b_debt, t_bad), 1),
-            ("range baselined, no file of tips", range_mode, (r_kin, d, b_debt, b_none), 1),
+            ("range baselined, a tip that is an option of git", range_mode, (r_kin, d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("a clean range, a tip that is an option of git", range_mode, (shas[1] + ".." + shas[2], d, b_debt, t_bad), COULD_NOT_LOOK),
+            ("range baselined, no file of tips", range_mode, (r_kin, d, b_debt, b_none), COULD_NOT_LOOK),
             ("range baselined, the default branch holds the commit", range_mode, (r_kin, d, b_debt, None, "main"), 0),
             ("range baselined, the default branch does not hold it", range_mode, (r_kin, d, b_debt, None, "master"), 1),
             ("range baselined, no such default branch", range_mode, (r_kin, d, b_debt, None, "gone"), 1),
@@ -1036,14 +1042,14 @@ def _subject_arms() -> list[str]:
             ("range: the baseline never covers a BODY", range_mode, (r0, d, b_debt), 1),
             ("range with a family-reference subject", range_mode, (r_kin, d, b_empty), 1),
             ("range with that subject baselined", range_mode, (r_kin, d, b_debt), 0),
-            ("range with no baseline file", range_mode, (r0, d, b_none), 1),
-            ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), 1),
+            ("range with no baseline file", range_mode, (r0, d, b_none), COULD_NOT_LOOK),
+            ("an unreadable range", range_mode, ("no-such-rev..HEAD", d, b_empty), COULD_NOT_LOOK),
             ("history, all debt baselined", history_mode, (d, b_debt), 0),
             ("history, no debt baselined", history_mode, (d, b_empty), 1),
             ("history, half the debt baselined", history_mode, (d, b_k4), 1),
             ("history, a stale entry", history_mode, (d, b_stale), 1),
-            ("history, a malformed baseline line", history_mode, (d, b_bad), 1),
-            ("history, no baseline file", history_mode, (d, b_none), 1),
+            ("history, a malformed baseline line", history_mode, (d, b_bad), COULD_NOT_LOOK),
+            ("history, no baseline file", history_mode, (d, b_none), COULD_NOT_LOOK),
             ("msg-file, a lane subject", msg_file_mode, (m_lane,), 1),
             ("msg-file, a family-reference subject", msg_file_mode, (m_kin,), 1),
             ("msg-file, a clean message", msg_file_mode, (m_clean,), 0),
@@ -1083,13 +1089,13 @@ def _subject_arms() -> list[str]:
 
         e = tempfile.mkdtemp(prefix="pr-gate-selftest-empty-")
         _git(["init", "-q"], e)
-        if _quiet(history_mode, e, b_empty)[0] != 1:
+        if _quiet(history_mode, e, b_empty)[0] != COULD_NOT_LOOK:
             failures.append("history of a repository with NO commits must fail, not pass empty")
         # The shallow clone sees ONLY the last commit, and b_k4 accepts exactly
         # it: without the shallow refusal this would read OK.
         s = tempfile.mkdtemp(prefix="pr-gate-selftest-shallow-")
         _git(["clone", "-q", "--depth", "1", pathlib.Path(d).as_uri(), s])
-        if _quiet(history_mode, s, b_k4)[0] != 1:
+        if _quiet(history_mode, s, b_k4)[0] != COULD_NOT_LOOK:
             failures.append("history of a SHALLOW clone must refuse")
 
         def forge(prs):
@@ -1139,7 +1145,7 @@ def _subject_arms() -> list[str]:
             ("--ref <clean>", ["--ref", "refs/heads/main"], 0),
             ("--ref <family word>", ["--ref", "tidy-" + k0], 1),
             ("--ref <empty>", ["--ref", ""], 1),
-            ("--range <empty>", ["--range", ""], 1),
+            ("--range <empty>", ["--range", ""], COULD_NOT_LOOK),
             ("--msg-file <empty>", ["--msg-file", ""], 1),
         ]
         for label, argv, want_rc in clis:

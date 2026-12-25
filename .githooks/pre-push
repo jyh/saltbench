@@ -95,6 +95,23 @@ if [ ! -f "$SCAN" ]; then
   exit 1
 fi
 
+# could_not_run <gate> <range> <exit>: a gate that could not look. It names no finding, because there is none (prove_pre_push.sh ARM 32).
+could_not_run() {
+  echo "pre-push REFUSED: $1 could NOT RUN on $2 (exit $3). Its line above says what it could not read." >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree the gate's data" >&2
+  echo "  files may not be on disk: git sparse-checkout add '/scripts/'" >&2
+}
+# THE LISTS OF ACCEPTED FINDINGS HAVE TO BE ON DISK. A gate takes a list that is not there for an empty one and calls a line that stands
+#   accepted a finding, with the advice to rewrite the commit. git knows which lists this tree has: one that it tracks and that is not on disk
+#   is a sparse worktree without them (ARM 32b).
+NOLIST=$(git -C "$ROOT" ls-files -- 'scripts/private_paths_*.tsv' 'scripts/infra_names_*.tsv' 'scripts/subject_debt_*.tsv' |
+         while read -r list; do [ -f "$ROOT/$list" ] || printf ' %s' "$list"; done)
+if [ -n "$NOLIST" ]; then
+  echo "pre-push REFUSED: a list of accepted findings is not on disk:$NOLIST" >&2
+  echo "  No commit was judged: do not reword one. In a sparse worktree: git sparse-checkout add '/scripts/'" >&2
+  exit 1
+fi
+
 # EVERY PUSH IS JUDGED BY ORIGIN's REFS, whichever remote it goes to. origin is the public forge, so a commit it has is public already, and
 #   sending it to another remote discloses nothing new. A push elsewhere says so in its receipt (prove_pre_push.sh ARM 26). $1, the remote's
 #   name, is never printed: it can be a URL. LIMIT: in a clone whose origin is NOT the public remote, what origin has is not read on its way out.
@@ -343,12 +360,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   scan_rc=0
   ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
       --infra-gate "$ROOT/$INFRA_GATE" --public "$LISTS" --default "${DEF#refs/remotes/origin/}" "$RANGE" ) < /dev/null || scan_rc=$?
-  if [ "$scan_rc" -ne 0 ]; then
-    if [ "$scan_rc" -eq 1 ]; then
-      echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
-    else
-      echo "pre-push REFUSED: the per-commit scan could NOT RUN on ${RANGE} (exit ${scan_rc})." >&2
-    fi
+  if [ "$scan_rc" -gt 1 ]; then
+    could_not_run "the per-commit scan" "$RANGE" "$scan_rc"; bad=1
+  elif [ "$scan_rc" -ne 0 ]; then
+    echo "pre-push REFUSED: a commit in ${RANGE} carries a forbidden shape (named above)." >&2
     echo "  This repository is PUBLIC; the 2026-08-16 purge's scope is standing law." >&2
     echo "  Rewrite those commits BEFORE the push -- amend or rebase them, never fix" >&2
     echo "  forward: a later commit that removes a line leaves the blob in the one" >&2
@@ -360,7 +375,11 @@ while read -r local_ref local_sha remote_ref remote_sha; do
 
   # ---- ARM 2: the ruled firewall line at PATHS ------------------------------
   # </dev/null so the gate cannot consume the ref lines still queued above.
-  if ! ( cd "$ROOT" && "$PY" "$GATE" --range "$RANGE" ) < /dev/null; then
+  # In this arm and the two below any exit over 1 is "could not look": a refusal, and no commit was judged.
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the private-paths gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the private-paths gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit or the added line. Fix them here," >&2
     echo "  where it is still free: once pushed, the objects are served by sha." >&2
@@ -368,7 +387,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   fi
 
   # ---- ARM 3: lane names and family references (desk QA) --------------------
-  if ! ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" --public "$LISTS" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$SUBJECT_GATE" --range "$RANGE" --public "$LISTS" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the subject gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the subject gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  The findings above name the commit and the surface, never the word." >&2
     echo "  Reword the commit now (amend or rebase): a pushed subject stays in" >&2
@@ -379,7 +401,10 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # ---- ARM 4: infrastructure names in what the push ADDS (desk QS) ----------
   # The gate assembles its forbidden set and never spells it; its findings name
   # the file and line. The same --range arm CI runs, one step earlier.
-  if ! ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null; then
+  arm_rc=0; ( cd "$ROOT" && "$PY" "$INFRA_GATE" --range "$RANGE" ) < /dev/null || arm_rc=$?
+  if [ "$arm_rc" -gt 1 ]; then
+    could_not_run "the infra-names gate" "$RANGE" "$arm_rc"; bad=1
+  elif [ "$arm_rc" -ne 0 ]; then
     echo "pre-push REFUSED: the infra-names gate RED on ${RANGE} (${local_ref:-<ref>} -> ${remote_ref:-<ref>})." >&2
     echo "  A host or account name sits in a line this push adds. Replace it with" >&2
     echo "  its role word (the tree's own convention) and AMEND the commit that" >&2

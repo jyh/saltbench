@@ -1317,6 +1317,60 @@ expect_out red-31b-skewed "p-skew31.txt"
 [ -z "$(remote_tip skew31)" ] && note "       +   red-31b-skewed: nothing arrived" || bad "red-31b-skewed: THE LEAK IS ON THE REMOTE"
 git -C "$W" checkout -q -f main
 
+# ── ARM 32 ── A GATE THAT COULD NOT LOOK refuses the push and gives no advice about a commit, because it judged none (salt #1084). Each gate had one
+#   exit in this hook's eyes, so a sparse worktree without a list was told to reword a clean commit.
+#   32: the subject gate's own list is not on disk, and is no file of git's here, so the gate itself has to say it. 32b: git tracks a list that is not on
+#   disk: a gate would take it for an empty one, so the hook looks before it asks any gate. 32c: each gate ends with 2, and one with 3; the stand-in stops
+#   only when the gate is RUN with a range, so whoever imports it, or asks it for a ref's name, still gets the real one. 32d: the control.
+ADVICE32="Rewrite those commits|Fix them here|Reword the commit now|AMEND the commit"
+no_advice() { ( IFS='|'; for a in $ADVICE32; do if grep -qF -- "$a" "$OUT"; then exit 1; fi; done ) \
+  && note "       +   $1: no commit is called to blame" || { bad "$1: a commit is blamed, and none was judged"; sed 's/^/         | /' "$OUT"; }; }
+git -C "$W" checkout -q -b b32 refs/remotes/origin/main; commit_file clean32.txt "nothing wrong with this line" "b32: nothing forbidden here"
+note "ARM 32  the subject gate's list is not on disk                   expect 1"
+mv "$W/scripts/subject_debt_baseline.tsv" "$SBX/subject32.hidden"
+run_push 1 red-32-no-list origin b32
+expect_out red-32-no-list "the subject gate could NOT RUN"; no_advice red-32-no-list
+mv "$SBX/subject32.hidden" "$W/scripts/subject_debt_baseline.tsv"
+note "ARM 32b a list that git tracks is not on disk, one of each gate  expect 1"
+git -C "$W" checkout -q -b b32b
+LISTS32="infra_names_baseline private_paths_history_baseline subject_debt_baseline"
+for list in $LISTS32; do
+  [ -f "$W/scripts/$list.tsv" ] || printf '# nothing is accepted here\n' > "$W/scripts/$list.tsv"
+  git -C "$W" add -f "scripts/$list.tsv"
+done
+git -C "$W" commit -q --no-verify -m "b32b: three lists"; cp "$W/scripts/subject_debt_baseline.tsv" "$SBX/subject32.kept"
+for list in $LISTS32; do
+  mv "$W/scripts/$list.tsv" "$SBX/$list.32"
+  run_push 1 "red-32b-$list" origin b32b
+  expect_out "red-32b-$list" "a list of accepted findings is not on disk: scripts/$list.tsv"; no_advice "red-32b-$list"
+  mv "$SBX/$list.32" "$W/scripts/$list.tsv"
+done
+note "ARM 32b the three lists are there (control)                      expect 0"
+run_push 0 green-32b-lists origin b32b
+git -C "$W" checkout -q -f b32; cp "$SBX/subject32.kept" "$W/scripts/subject_debt_baseline.tsv"      # the branch tracked it, so leaving the branch took it away
+stops_with() { # <script in $W> <exit code>
+  cp "$W/$1" "$SBX/stand-in.kept"
+  "$PY" - "$W/$1" "$2" <<'PYEOF'
+import sys
+t = open(sys.argv[1], encoding="utf-8").read()
+k = t.index("\nimport ")
+stop = '\nif __name__ == "__main__":\n    import sys\n    if "--range" in sys.argv or "push" in sys.argv: sys.exit(%s)\n' % sys.argv[2]
+open(sys.argv[1], "w", encoding="utf-8").write(t[:k] + stop + t[k:])
+PYEOF
+}
+for one in "scripts/check_pr_descriptions.py|the subject gate|2" "scripts/check_infra_names.py|the infra-names gate|2" "scripts/check_infra_names.py|the infra-names gate|3" \
+           "scripts/check_private_paths.py|the private-paths gate|2" ".githooks/gate_scan.py|the per-commit scan|2"; do
+  file=${one%%|*}; rest=${one#*|}; said=${rest%|*}; code=${rest##*|}; tag=$(basename "$file" .py)-$code
+  note "ARM 32c $said ends with $code, on a clean push    expect 1"
+  stops_with "$file" "$code"
+  run_push 1 "red-32c-$tag" origin b32
+  expect_out "red-32c-$tag" "$said could NOT RUN"; no_advice "red-32c-$tag"
+  cp "$SBX/stand-in.kept" "$W/$file"
+done
+note "ARM 32d the same push with the real gates (control)              expect 0"
+run_push 0 green-32d-real origin b32
+git -C "$W" checkout -q -f main
+
 # The victim planted beside the sandbox must be untouched (see "the prover's git environment").
 [ "$(victim_sum)" = "$VICTIM_BEFORE" ] \
   || bad "the prover WROTE to the repository GIT_DIR named (the planted victim changed): a git call inherited the caller's GIT_* variables"
