@@ -129,6 +129,7 @@ default_remote_branch() {
     # an origin/HEAD that names a branch this clone no longer has answers nothing: the names are asked then (prove_pre_push.sh ARM 23i)
     git rev-parse --verify --quiet "$d" >/dev/null 2>&1; case $? in 0) printf '%s\n' "$d"; return 0 ;; 1) ;; *) return 2 ;; esac
   fi
+  # LIMIT: with no origin/HEAD and a stray branch under the other usual name, main is taken. `git remote set-head origin -a` says which it is.
   # One question for both names, so that "neither is here" (1) and "git could not say" (2) are two answers: after the second nothing is pushed
   #   (prove_pre_push.sh ARM 30b). The list is sorted, so main comes before master.
   b=$(git for-each-ref --count=1 --format='%(refname)' refs/remotes/origin/main refs/remotes/origin/master 2>/dev/null) || return 2
@@ -167,6 +168,7 @@ to_origin() {
 TIPS=$(mktemp) && PUBLIC=$(mktemp) || { echo "pre-push REFUSED: mktemp failed." >&2; exit 1; }
 STALE=
 NOREFS=
+TIP=      # the commit that origin's default branch is at now; empty when that is not known
 DEF=$(default_remote_branch) || { [ $? -eq 2 ] && NOREFS=1; DEF=; }
 # What the gates' lists of accepted findings go by: a row accepts a finding in a commit that origin has. When origin could not be asked they are
 #   given nothing, so that no row accepts anything: a commit that a purge took back still stands in this clone's copy of origin's refs (row 464).
@@ -374,7 +376,7 @@ while read -r local_ref local_sha remote_ref remote_sha; do
   # non-zero codes refuse: a scan that could not run is not a clean scan.
   scan_rc=0
   ( cd "$ROOT" && "$PY" "$SCAN" push --trailers-gate "$ROOT/$TRAILER_GATE" --paths-gate "$ROOT/$GATE" \
-      --infra-gate "$ROOT/$INFRA_GATE" --public "$LISTS" --default "${DEF#refs/remotes/origin/}" "$RANGE" ) < /dev/null || scan_rc=$?
+      --infra-gate "$ROOT/$INFRA_GATE" --public "$LISTS" --default "${DEF#refs/remotes/origin/}" --default-tip "$TIP" "$RANGE" ) < /dev/null || scan_rc=$?
   if [ "$scan_rc" -gt 1 ]; then
     could_not_run "the per-commit scan" "$RANGE" "$scan_rc"; bad=1
   elif [ "$scan_rc" -ne 0 ]; then
