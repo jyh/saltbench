@@ -828,7 +828,10 @@ def landed_words(early: int, fresh) -> str:
 
 
 def only_new(hits: list, trees: list) -> list:
-    """The hits whose line stands in no tracked file of these commits. A line that is moved, or indented anew, was public before."""
+    """The hits whose line stands in no tracked file of these commits. A line that is moved, or indented anew, was public before.
+
+    LIMIT: `_stream_added` and gate_scan.py take the NULs out of a new line before they ask here, so a copy of an old line that has one is refused
+    all the same: too much, never too little."""
     want = sorted({line for _, _, line in hits})
     if not want or not trees:
         return hits

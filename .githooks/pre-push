@@ -152,12 +152,17 @@ cat > "$TMPIN"
 #   taken for origin are a host alias of ssh, a host with a last dot, `www.`, and `/r/.git` for `/r`.
 place() { sed -E 's,^[a-z+]+://,,; s,^[^/@]*@,,; s,^([^/:]+)(:[0-9]+)?[:/]+,\1/,; s,/+$,,; s,\.git$,,' | tr '[:upper:]' '[:lower:]'; }
 #   A clone that holds no copy of a ref of origin (its one remote has another name) has nothing to believe: every commit is read (ARM 30l, 30m).
-#   ORIGIN'S COPIES ARE THE NAMES ONE LEVEL BELOW refs/remotes/origin/, here and in the list below. A remote named `origin/sub` keeps its branches one
+#   ORIGIN'S COPIES ARE THE NAMES ONE LEVEL BELOW refs/remotes/origin/, in the list below. A remote named `origin/sub` keeps its branches one
 #   level further down, and they stay there when that remote is removed, so its name can not be asked (ARM 30o to 30t). LIMIT: a commit that only a
-#   branch of origin with a slash in its name holds is read again, which refuses too much, never too little.
+#   branch of origin with a slash in its name holds is read again, which refuses too much, never too little. Here a clone that holds deeper names
+#   only is asked for a remote called origin: with one, they may be origin's, and the two places are compared (ARM 30u to 30y).
 to_origin() {
   o=$(git for-each-ref --count=1 --format='%(refname)' 'refs/remotes/origin/*' 2>/dev/null) || return 0
-  [ -n "$o" ] || return 1
+  if [ -z "$o" ]; then      # no name one level below. A deeper one is origin's own when a remote called origin is configured (1 is git's "no")
+    o=$(git for-each-ref --count=1 --format='%(refname)' refs/remotes/origin/ 2>/dev/null) || return 0
+    [ -n "$o" ] || return 1
+    git config --get-regexp '^remote\.origin\.' >/dev/null 2>&1; [ $? -ne 1 ] || return 1
+  fi
   o=$( { git remote get-url --all origin && git remote get-url --push --all origin; } 2>/dev/null ) || return 0
   printf '%s\n' "$o" | place | grep -qxF -e "$(printf '%s\n' "$1" | place)"
 }
