@@ -208,6 +208,7 @@ SUBJECT_BASELINE = os.path.join(os.path.dirname(os.path.abspath(__file__)),
 _SCISSORS = "# ------------------------ >8 ------------------------"
 # git's own words, below a message that it opened in an editor. They say what happens to a line that begins with `#`, and no other sign does.
 _CUT_HERE = "# Do not modify or remove the line above."
+_BLANK = " \t\r"
 _NOTES_GO = "# with '#' will be ignored, and an empty message aborts the commit."
 
 
@@ -289,19 +290,21 @@ def message_rows(text, where: str = "the message") -> list[tuple[str, str, str]]
     file that an editor wrote and a hook refused, given again with `-F`. git's
     template stands in it, and git keeps now what is dropped here."""
     # a line ends at a line feed alone, as for git (str.splitlines ends one at U+2028, a form feed, a lone CR too: `see<U+2028>#652 ...`)
-    given = [l.rstrip("\r") for l in (text or "").split("\n")]
+    raw = (text or "").split("\n")
+    given = [l.rstrip("\r") for l in raw]
     notes_go = _NOTES_GO in given
     lines = []
     for i, line in enumerate(given):
-        if line.startswith(_SCISSORS) and given[i + 1:i + 2] == [_CUT_HERE]:
+        if raw[i] == _SCISSORS and given[i + 1:i + 2] == [_CUT_HERE]:      # with a CR at its end git does not know it, and keeps what is below
             break
         if not (notes_go and line.startswith("#")):
             lines.append(line)
-    while lines and not lines[0].strip():
+    # a line is empty for git when it holds spaces, tabs and CR alone: str.strip also takes a no-break space, a form feed, U+3000
+    while lines and not lines[0].strip(_BLANK):
         lines.pop(0)
     subject = []
-    while lines and lines[0].strip():
-        subject.append(lines.pop(0).strip())
+    while lines and lines[0].strip(_BLANK):
+        subject.append(lines.pop(0).strip(_BLANK))
     return [(f"{where} SUBJECT", " ".join(subject), "subject"),
             (f"{where} BODY", "\n".join(lines), "body")]
 
@@ -319,8 +322,9 @@ def _git(args: list[str], cwd=None, env=None) -> str:
 def commits(rev: str, cwd=None) -> list[tuple[str, str, str]]:
     """(sha, subject, body) for every commit `git log <rev>` lists, merges
     included: a merge subject quotes the branch name."""
-    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*)
-    toks = _git(["log", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
+    # NUL between the fields: git prints it in no message, and any other mark can stand in one (scripts/push_shapes_test.py, alone_*).
+    # The two options before the format: log.showSignature puts gpg's words before %H, and i18n.logOutputEncoding=UTF-16 leaves no line that a pattern knows.
+    toks = _git(["log", "--no-show-signature", "--encoding=UTF-8", "--format=%H%x00%s%x00%b%x00", rev], cwd).split("\0")
     return [(sha.strip(), subject, body.strip("\n")) for sha, subject, body in zip(toks[0::3], toks[1::3], toks[2::3])]
 
 
@@ -513,13 +517,14 @@ def msg_file_mode(path: str) -> int:
     """One commit-message file, as the commit-msg hook hands it over."""
     tag = f"[pr-gate {self_id()}]"
     try:
-        with open(path, encoding="utf-8-sig", errors="replace", newline="") as fh:   # a byte-order mark is no text (x86lean D763); a lone CR ends no line
+        with open(path, encoding="utf-8", errors="replace", newline="") as fh:   # a lone CR ends no line; a byte-order mark stays, as git keeps it
             text = fh.read()
     except OSError as e:
         print(f"REFUSED {tag}: cannot read the message file: {e}")
         return 1
     rows = message_rows(text)
-    if not any(t.strip() for _w, t, _c in rows):
+    # asked without a byte-order mark, which is no text (x86lean D763)
+    if not any(t.strip() for _w, t, _c in message_rows(text[1:] if text[:1] == chr(0xFEFF) else text)):
         # x86lean D760: an empty file (a redirect that wrote nothing, a wrong path) read "OK -- clean".
         print(f"REFUSED {tag}: the message file holds no message ({len(text)} character(s) "
               "read, nothing left without git's comments): nothing was checked")
@@ -837,9 +842,9 @@ def _scratch_repo(spec):
     return d, shas
 
 
-def _git_commit_says(how, text, added):
+def _git_commit_says(how, text, added, crlf=False):
     """(the file git hands its commit-msg hook, the commit as stored) for one `git commit HOW`. Where it opens an editor, that puts TEXT in front of
-    git's template. ADDED is a line of the change, which -v shows below the scissors line."""
+    git's template, and with CRLF it writes every line end so. ADDED is a line of the change, which -v shows below the scissors line."""
     d, _ = _scratch_repo([("base", "")])
     try:
         def put(name, content):
@@ -848,7 +853,7 @@ def _git_commit_says(how, text, added):
             os.chmod(os.path.join(d, name), 0o755)
         put("msg", text); put("change", added + "\n")
         put("no-hooks/commit-msg", '#!/bin/sh\ncp "$1" handed\n')
-        put("ed", '#!/bin/sh\ncat msg "$1" > both && cp both "$1"\n')
+        put("ed", '#!/bin/sh\ncat msg "$1" > both && ' + ("awk '{printf \"%s\\r\\n\", $0}' both > \"$1\"" if crlf else 'cp both "$1"') + "\n")
         _git(["add", "change"], d)
         _git(["-c", "user.name=selftest", "-c", "user.email=selftest@example.invalid", "-c", "commit.gpgsign=false", "-c", "core.commentChar=#",
               "-c", "commit.cleanup=default", "-c", "commit.status=true",      # the author's own settings change what git keeps
@@ -1087,6 +1092,21 @@ def _subject_arms() -> list[str]:
             door = _quiet(msg_file_mode, bl("msg-mark.txt", handed))[0]
             if got != [[LANE], [LANE]] or door != 1:
                 failures.append(f"a line that holds U+{mark:04X} before a number sign: the message file reads {len(got[0])} finding(s), the stored commit {len(got[1])}, not 1 each, and --msg-file ends with {door}, not 1")
+        # ... what an EMPTY line is for git, which ends the subject: spaces, tabs and CR alone. Behind any other blank the subject goes on
+        for mark, text, want in [(m, "clean\n" + chr(m) + "\n", [KIN] if m not in (0x09, 0x0D) else []) for m in (0x09, 0x0D, 0x0C, 0x0B, 0x1C, 0x85, 0xA0, 0x2028, 0x3000)] \
+                + [(0xA0, chr(0xA0) + "\n\n", [])]:      # and one that stands first is the whole subject
+            handed, stored = _git_commit_says(["-F", "msg"], text + "and " + k0 + "\n", w0)
+            got = [[c for _, c in subject_scan(rows)] for rows in (message_rows(handed), commit_rows(stored))]
+            door = _quiet(msg_file_mode, bl("msg-blank.txt", handed))[0]
+            if got != [want, want] or door != len(want):
+                failures.append(f"line {1 if text[0] == chr(mark) else 2} holds U+{mark:04X} alone: the message file reads {len(got[0])} finding(s), the stored commit {len(got[1])}, not {len(want)} each, and --msg-file ends with {door}")
+        # ... and two signs that git does not know: its scissors line with a CR behind it, and a number sign behind a byte-order mark
+        for what, how, text, crlf, want in (("a change shown by -v, the editor writes CR LF", ["-v"], "clean\n", True, True), ("the same with LF", ["-v"], "clean\n", False, False),
+                                            ("a byte-order mark before a number sign", [], chr(0xFEFF) + "#652 for " + w0 + "\n\nclean\n", False, True)):
+            handed, stored = _git_commit_says(how, text, w0, crlf)
+            got = [bool(subject_scan(rows)) for rows in (message_rows(handed), commit_rows(stored))] + [bool(_quiet(msg_file_mode, bl("msg-sign.txt", handed))[0])]
+            if got != [want] * 3:
+                failures.append(f"{what}: a finding in the message file, in the stored commit and by --msg-file: {got}, not {want} three times")
         crlf = [[c for _, c in subject_scan(message_rows(t.replace("\n", "\r\n")))] for t in ("clean\n# On branch " + w0 + notes, "clean\n\n#652 for " + w0 + "\n")]
         if crlf != [[], [LANE]]:
             failures.append(f"a message file with CR LF at its line ends must read as the same file without: git's own comments go, a line of the author's stays (got {crlf})")
