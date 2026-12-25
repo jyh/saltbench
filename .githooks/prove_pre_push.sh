@@ -1417,6 +1417,32 @@ run_hook 0 green-30s-origin-main - 1 "refs/heads/main $H29 refs/heads/main $H29"
 git -C "$W" remote remove origin/main 2>/dev/null
 git -C "$W" update-ref -d refs/remotes/origin/main/topic && git -C "$W" update-ref refs/remotes/origin/main "$M30" || bad "ARM 30s: the clone's copy of origin's main was not put back"
 
+# ARM 30u to 30y -- EVERY BRANCH OF ORIGIN THAT THIS CLONE HOLDS HAS A SLASH IN ITS NAME, as after `git clone --single-branch -b rel/one` (gemini's read of
+#   saltbench #659). None stands one level below refs/remotes/origin/, so the clone was taken for one that holds no copy of a ref of origin, and a commit
+#   that a purge took back could go out by origin's own URL while origin could not be asked. No repository is at that URL, so ls-remote fails by itself.
+git -C "$W" update-ref refs/remotes/origin/rel/one "$H29" && git -C "$W" update-ref -d refs/remotes/origin/main || bad "ARM 30u fixture: the clone still holds origin's main"
+git -C "$W" config remote.origin.url "$SBX/gone29.git"; TO_NAME=$SBX/gone29.git; TO_URL=$TO_NAME; L30U="refs/heads/new30 $H29 refs/heads/new30 $Z29"
+note "ARM 30u origin's URL, and the clone holds only origin's rel/one   expect 1"
+run_hook 1 red-30u-slash - 1 "$L30U"
+expect_out red-30u-slash "origin could not be asked what it has now"
+note "ARM 30v and git can not say whether it holds such a branch        expect 1"
+run_hook 1 red-30v-no-names "for-each-ref --count=1 --format=%(refname) refs/remotes/origin/" 3 "$L30U"
+fired red-30v-no-names
+expect_out red-30v-no-names "origin could not be asked what it has now"
+note "ARM 30w nor whether there is a remote called origin               expect 1"
+run_hook 1 red-30w-no-config "config --get-regexp ^remote" 1 "$L30U"
+fired red-30w-no-config
+expect_out red-30w-no-config "origin could not be asked what it has now"
+note "ARM 30x the same clone, to another place (control)                expect 0"
+TO_NAME=other30; TO_URL=https://forge.invalid/o/other30; run_hook 0 green-30x-elsewhere - 1 "$L30U"
+expect_out green-30x-elsewhere "this clone's copy of its refs was believed"
+note "ARM 30y origin's URL, and nothing was ever fetched from it        expect 0"
+git -C "$W" update-ref -d refs/remotes/origin/rel/one; TO_NAME=$SBX/gone29.git; TO_URL=$TO_NAME
+run_hook 0 green-30y-never-fetched - 1 "$L30U"
+expect_out green-30y-never-fetched "this clone's copy of its refs was believed"
+git -C "$W" config remote.origin.url "$REMOTE"; TO_NAME=; TO_URL=
+git -C "$W" update-ref refs/remotes/origin/main "$M30" || bad "ARM 30y: the clone's copy of origin's main was not put back"
+
 # ARM 31 -- THE OLDEST COMMIT IS NOT THE ONE WITH THE OLDEST DATE. An orphan branch: P has the leak, A and B stand on P, M joins them. A takes the leak out
 #   and is dated before P (a rebase or a wrong clock does that), so by date A was the last of the list, its parent P the base, and P was never read.
 dated() { ( GIT_AUTHOR_DATE="2026-12-24T$1:00 -0800"; GIT_COMMITTER_DATE=$GIT_AUTHOR_DATE; export GIT_AUTHOR_DATE GIT_COMMITTER_DATE; shift; "$@" ); }
