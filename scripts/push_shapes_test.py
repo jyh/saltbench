@@ -335,12 +335,12 @@ def alone_accepted_subject_by_the_named_default_branch(r):
 
 
 def alone_tips_that_are_no_commits(r):
-    """The caller's file of tips goes to git as arguments: a line that is an option is a scan that could not look."""
+    """The caller's file of tips goes to git as arguments: a line that is an option is a scan that could not look (a subject gate says so with 3 or with 1)."""
     r.add("a.txt"); f = os.path.join(r.W, "tips"); wrong = []
     for text, want in (("^" + r.A, (0, 0)), ("", (0, 0)), ("^" + r.A + "\n--all", (2, 1)), ("--all", (2, 1))):
         with open(f, "w", encoding="utf-8", newline="") as fh:
             fh.write(text + "\n")
-        got = tuple(asked(r, which, "--public", f) for which in ("paths", "subject")); wrong += [] if got == want else [f"exits {got}, not {want}, for {text[-5:]!r}"]
+        got = asked(r, "paths", "--public", f), {3: 1}.get(rc := asked(r, "subject", "--public", f), rc); wrong += [] if got == want else [f"exits {got}, not {want}, for {text[-5:]!r}"]
     return Alone(wrong)
 
 
@@ -364,10 +364,13 @@ def accepted_subject_while_origin_is_out_of_reach(r): s = another_branch_has(r, 
 def clean_push_while_origin_is_out_of_reach(r): r.add("a.txt"); out_of_reach(r); return None, ("second", "HEAD:main")
 
 
-# two refs in one push: each is read, whichever comes first, and the clean one does not go out alone
-def two_refs(r, *order): r.branch("ok"); r.add("ok.txt"); r.main(); s = r.add("leak.txt", "at " + r.w.path); return s, ("origin", *order)
-def tip_path_before_a_clean_ref(r): return two_refs(r, "main", "ok")
-def tip_path_behind_a_clean_ref(r): return two_refs(r, "ok", "main")
+# two refs in one push: each is read, whichever comes first, and the clean one does not go out alone. git gives the hook the refs that the
+# remote has already, then the new ones, in whatever order they are asked for: main comes first here and the new branch behind it
+def two_refs(r, new, old):
+    r.branch("x"); s = r.add("new.txt", new); r.main(); t = r.add("old.txt", old)
+    return (t if new == CLEAN else s), ("origin", "x", "main")
+def tip_path_before_a_clean_ref(r): return two_refs(r, CLEAN, "at " + r.w.path)
+def tip_path_behind_a_clean_ref(r): return two_refs(r, "at " + r.w.path, CLEAN)
 def clean_two_refs(r): r.branch("ok"); r.add("ok.txt"); r.main(); r.add("m.txt"); return None, ("origin", "main", "ok")
 
 
