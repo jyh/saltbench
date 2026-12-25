@@ -26,9 +26,9 @@ The message is read from the object as well: `git log` with a mark of our own be
 mark stands in its text, and git itself prints a message only as far as its first NUL.
 
 ACCEPTED: a line or a file name with an infrastructure name that the baseline of the TREE holds for that file, and a line that one of the
-paths gate's pins keeps; these two name no commit. The baseline of the tree is read AS THE DEFAULT BRANCH HAS IT, so a row is merged
-before the line that it accepts; the gate's own --range and --tree read the working tree's. And what a list names for one very commit, if
-ORIGIN HAS THAT COMMIT: a finding of the gates' history baselines, and a finding in a MESSAGE, where the gate has a list of published
+paths gate's pins keeps; these two name no commit. The baseline of the tree is read AS THE DEFAULT BRANCH HAS IT (now, by the
+hook's --default-tip; else by this clone's copy), so a row is merged before the line that it accepts; the gate's own --range and
+--tree read the working tree's. And what a list names for one very commit, if ORIGIN HAS THAT COMMIT: a finding of the gates' history baselines, and a finding in a MESSAGE, where the gate has a list of published
 messages. These lists are read from the working tree, so a push could bring, or merely hold, the row that accepts what it publishes itself. What origin has
 is what the caller's --public says (the hook asks origin). With no such word it is what the default branch has, by this clone's copy of it:
 in CI the pushed branch is a ref of origin already, so "origin has it" is true of every commit that a branch brings. --default names that
@@ -40,8 +40,9 @@ The findings name the commit, the file and the line, and withhold the text: this
 
 USAGE (the hooks are the callers; the repo root is the working directory)
     gate_scan.py message --trailers-gate T MSGFILE
-    gate_scan.py push --trailers-gate T --paths-gate P --infra-gate I [--public FILE] [--default NAME] RANGE
+    gate_scan.py push --trailers-gate T --paths-gate P --infra-gate I [--public FILE] [--default NAME] [--default-tip SHA] RANGE
                                                                       FILE: `^<sha>` a line, each tip that origin has now
+                                                                      SHA: the default branch's own among them (empty: not known)
     gate_scan.py tag --trailers-gate T --paths-gate P --subject-gate S [--infra-gate I] TAGSHA
 exit 0 clean, 1 finding (named on stderr), 2 could not look (refuse).
 
@@ -228,20 +229,23 @@ def default_refs(name=None):
     return [f for f in git("for-each-ref", "--format=%(refname)", *refs).split() if f in refs]
 
 
-def tree_rows(infra, tips, name=None):
+def tree_rows(infra, tips, name=None, tip=None):
     """The residue list of the TREE as the default branch has it, by the gate's own reader: a row that a branch brings, or that nobody has
-    committed, accepts nothing. No such branch here, no list in it, or a --public file that names no tip (origin could not be asked): no row."""
+    committed, accepts nothing. No such branch here, no list in it, or a --public file that names no tip (origin could not be asked): no row.
+    `tip` is the commit that branch is at NOW, where the caller has asked origin: this clone's copy of the ref can hold a row that is gone."""
+    if tip and not re.fullmatch(r"[0-9a-f]{40,64}", tip):
+        raise ValueError("--default-tip is not a commit")
     rows, path = set(), "scripts/" + os.path.basename(infra.TREE_BASELINE)
     if tips is not None:
         with open(tips, encoding="utf-8") as fh:
             if not fh.read().strip():
                 return rows
-    for ref in default_refs(name):
+    for ref in [tip] if tip else default_refs(name):
         if git("ls-tree", "--name-only", ref, "--", path).strip():
             with tempfile.TemporaryDirectory() as d:
                 copy = os.path.join(d, "rows.tsv")
-                with open(copy, "w", encoding="utf-8", newline="") as fh:
-                    fh.write(git("show", f"{ref}:{path}"))
+                with open(copy, "wb") as fh:       # its own bytes: the gate's reader refuses one that is not UTF-8
+                    fh.write(subprocess.run(["git", "cat-file", "blob", f"{ref}:{path}"], capture_output=True, check=True, env=ENV).stdout)
                 rows.update(infra.load_tree_baseline(copy) or ())      # a set in one repository, a Counter in another
     return rows
 
@@ -293,7 +297,7 @@ def accepted_messages(paths, infra, public):
     return left
 
 
-def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> int:
+def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None, tip=None) -> int:
     commits = [l.split() for l in git("rev-list", "--parents", rev_range, "--").splitlines() if l.strip()]
     # FAIL CLOSED, the gates' own rule: nothing scanned is not nothing wrong.
     if not commits:
@@ -301,7 +305,7 @@ def push_mode(trailers, paths, infra, rev_range: str, tips=None, name=None) -> i
         return 2
     objs = Objects()
     had = at_origin(tips, name)
-    accepted, accepted_name, in_message = accepted_paths(paths, had), accepted_names(infra, had, tree_rows(infra, tips, name)), accepted_messages(paths, infra, had)
+    accepted, accepted_name, in_message = accepted_paths(paths, had), accepted_names(infra, had, tree_rows(infra, tips, name, tip)), accepted_messages(paths, infra, had)
     msg_bad, line_bad = [], []
     # Shapes that are asked of NEW text only, where the paths gate has any (a gate without them is said so below): a line that a
     # parent or the default branch holds already is old, and a commit that the default branch has is not this push's.
@@ -471,6 +475,7 @@ def main(argv) -> int:
     m.add_argument("msgfile")
     p.add_argument("--public", default=None)
     p.add_argument("--default", default=None)
+    p.add_argument("--default-tip", default=None)
     p.add_argument("range")
     t.add_argument("tagsha")
     args = ap.parse_args(argv)
@@ -492,7 +497,7 @@ def main(argv) -> int:
         paths = gate("paths", "FORBIDDEN", "scan")
         infra = gate("infra", "FORBIDDEN", "scan", "load_hist_baseline", "_hist_line_accepted", "_hist_path_accepted",
                      "load_tree_baseline", "_line_row_accepts", "_path_row_accepts", "line_sha")
-        return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range, args.public, args.default)
+        return 2 if paths is None or infra is None else push_mode(trailers, paths, infra, args.range, args.public, args.default, args.default_tip)
     paths = gate("paths", "FORBIDDEN", "scan")
     subject = gate("subject", "subject_scan", "message_rows")
     infra = gate("infra", "FORBIDDEN", "scan") if args.infra_gate else None

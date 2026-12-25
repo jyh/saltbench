@@ -406,6 +406,33 @@ def accepted_name_in_a_tree_row_that_nobody_committed(r): s = r.add("leak.txt", 
 def accepted_name_in_a_tree_row_that_its_own_branch_has(r): r.branch("f"); tree_row(r, *name_row(r)); r.publish("f"); return r.add("leak.txt", box(r)), ("origin", "f")
 def accepted_file_name_in_a_tree_row_that_the_push_brings(r): f = f"notes-{r.w.name}.txt"; s = r.add(f); tree_row(r, r.w.infra.path_digest(f), r.w.infra.PATH_KIND); return s
 def accepted_name_in_a_tree_row_while_origin_is_out_of_reach(r): tree_row(r, *name_row(r)); r.publish("main"); s = r.add("leak.txt", box(r)); out_of_reach(r); return s, ("second", "HEAD:main")
+def meanwhile(r):
+    """Somebody else has moved origin's main to what stands here, and this clone has not fetched."""
+    r.publish("HEAD:theirs"); git("-C", r.O, "update-ref", "refs/heads/main", r.g("rev-parse", "HEAD").strip())
+
+
+def accepted_name_in_a_tree_row_taken_off_main_meanwhile(r):
+    tree_row(r, *name_row(r)); r.publish("main"); r.branch("f"); r.main(); r.drop("scripts/" + BASE["tree"]); meanwhile(r)
+    r.g("checkout", "-q", "f"); return r.add("leak.txt", box(r)), ("origin", "f")
+def clean_accepted_name_whose_row_came_to_main_meanwhile(r): r.branch("f"); tree_row(r, *name_row(r)); meanwhile(r); r.add("leak.txt", box(r)); return None, ("origin", "f")
+
+
+def alone_accepted_name_by_a_tree_list_with_a_byte_that_is_no_text(r):
+    """Every other list with such a byte is a refusal (2), and no list that was read as far as it goes."""
+    r.accept("tree", *name_row(r), "residue"); f = "scripts/" + BASE["tree"]
+    with open(os.path.join(r.W, f), "ab") as fh:
+        fh.write(b"# \xff\n")
+    r.g("add", "-f", f); r.commit(); r.publish("main"); r.add("leak.txt", box(r)); rc = scan_alone(r, "HEAD~1..HEAD")[0]
+    return Alone([] if rc == 2 else [f"exit {rc}, not 2"])
+
+
+def alone_accepted_name_by_a_tip_that_is_no_commit_id(r):
+    """The caller says where the default branch is NOW, by a commit's id: by HEAD, the list would be the pushed branch's own."""
+    r.branch("f"); tree_row(r, *name_row(r)); own = r.g("rev-parse", "HEAD").strip(); r.add("leak.txt", box(r))
+    got = [(t, want, scan_alone(r, "HEAD~1..HEAD", "--default", "main", "--default-tip", t)[0]) for t, want in ((own, 0), (r.A, 1), ("", 1), ("HEAD", 2))]
+    return Alone(f"the tip is {'HEAD' if t == 'HEAD' else 'a commit' if t else 'not known'}: exit {rc}, not {want}" for t, want, rc in got if rc != want)
+
+
 def accepted_name_in_a_tree_row_of_a_branch_named_master(r):
     """Origin's default branch is main, and a branch with the other usual name has the row: the hook names the default branch."""
     r.g("symbolic-ref", "refs/remotes/origin/HEAD", "refs/remotes/origin/main")

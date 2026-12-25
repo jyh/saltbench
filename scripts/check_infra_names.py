@@ -930,6 +930,39 @@ def _self_test_git(failures, tmp, p_bad, d_bad, p_ren, d_ren, leaks, contextlib,
     if drive(tree_mode, False, root=repo, baseline=str(w3t))[0] != 0 or \
             drive(history_mode, False, cwd=str(repo), baseline=str(w3h))[0] != 0:
         failures.append("(iii) a written baseline must accept the tree and history it was written for")
+    # 8a. A ROW BELIEVES NOTHING IN A COMMIT THAT origin's DEFAULT BRANCH DOES NOT HAVE (row 481): the same list, the same history, and only
+    #     origin's refs move. `old` is the first commit of the three, which holds neither of the two later ones. Asked through main().
+    old, tip = git("rev-list", "--max-parents=0", "HEAD").split()[0], git("rev-parse", "HEAD").strip()
+    kept = os.getcwd(), sys.argv, HIST_BASELINE
+    try:
+        os.chdir(repo)
+        globals()["HIST_BASELINE"] = str(w3h)
+
+        def cli(*argv):
+            sys.argv = ["check_infra_names.py", *argv]
+            try:
+                with contextlib.redirect_stderr(io.StringIO()):
+                    return drive(main)
+            except SystemExit as e:          # argparse refuses by leaving
+                return e.code, ""
+        for refs, told, want, word in (({}, None, 0, "NOT ASKED"), ({}, "main", 1, "does not have"), ({"main": old}, None, 1, "does not have"),
+                                       ({"main": old}, "main", 1, "does not have"), ({"main": old, "side/x": tip}, "side", 1, "does not have"),
+                                       ({"main": tip}, "main", 0, None), ({"master": tip}, None, 0, None),
+                                       ({"main": old, "master": tip}, "main", 1, "does not have"), ({"main": old, "trunk": tip}, "trunk", 0, None)):
+            for ref in ("main", "master", "side/x", "trunk"):
+                git("update-ref", *(["refs/remotes/origin/" + ref, refs[ref]] if ref in refs else ["-d", "refs/remotes/origin/" + ref]))
+            rc, out = cli("--history", *(["--default", told] if told else []))
+            said = [w for w in ("NOT ASKED", "does not have") if w in out]
+            if rc != want or said != ([word] if word else []) or leaks(out):
+                failures.append(f"(iii) --history, origin has {sorted(refs)}, told {told}: an accepted finding must give rc {want} and say {word!r} (got rc {rc}, {said})")
+        for beside in (["--tree"], ["--range", "HEAD~1..HEAD"], []):
+            if cli(*beside, "--default", "main")[0] != 2:
+                failures.append(f"(iii) --default beside {beside or 'no arm'} must be refused (2): that arm does not ask the question")
+    finally:
+        os.chdir(kept[0])
+        sys.argv, globals()["HIST_BASELINE"] = kept[1], kept[2]
+    for ref in ("main", "trunk"):
+        git("update-ref", "-d", "refs/remotes/origin/" + ref)
 
     # 8b. (i) A RENAME TO a name-bearing path is refused too; 8c. a rename OUT of one is a repair, never a finding.
     (repo / p_ren).parent.mkdir(parents=True, exist_ok=True)
@@ -1574,7 +1607,16 @@ def _is_shallow(cwd=None) -> bool:
     return _git(["rev-parse", "--is-shallow-repository"], cwd).strip() == "true"
 
 
-def history_mode(write: bool, cwd=None, baseline=None) -> int:
+def not_landed(name=None, cwd=None):
+    """HEAD's commits that origin's default branch does not have: a row of an accepted list believes nothing in them. A push is read once, so
+    with the leak and its row on one branch the first push was red and the next one green (row 481). `name` is that branch's; an origin without a
+    branch of that name has none of them. None: no name is given and origin has no main or master here, so nobody was asked."""
+    default = ["refs/remotes/origin/" + n for n in (("main", "master") if name is None else (name,))]
+    have = [f for f in _git(["for-each-ref", "--format=%(refname)", *default], cwd).split() if f in default]
+    return set(_git(["rev-list", "HEAD", "--not", *have, "--"], cwd).split()) if have or name is not None else None
+
+
+def history_mode(write: bool, cwd=None, baseline=None, name=None) -> int:
     baseline = baseline or HIST_BASELINE
     # ⛔⛔ A SHALLOW CLONE FAILS, AND THIS GUARD WAS MISSING FOR ONE CI RUN.
     #   Driven, and caught only by reading the COUNT in a PASSING line rather than the
@@ -1631,6 +1673,15 @@ def history_mode(write: bool, cwd=None, baseline=None) -> int:
               + (f"; {len(path_per)} (commit, name-bearing path) row(s) written BY DIGEST" if path_per else ""))
         return 0
     base_set = load_hist_baseline(baseline)
+    fresh = not_landed(name, cwd)
+    if fresh is None:
+        print("NOT ASKED: origin has no main or master in this clone, so whether an accepted commit is public is not known.")
+    young = {sha[:12] for sha in fresh or ()}       # a row and a finding hold 12 digits; the commits were asked with all of theirs
+    early = {k for k in base_set if k[0] in young}
+    if early:
+        print(f"{len(early)} row(s) of the accepted list name a commit that origin's default branch does not have: "
+              "a row accepts what is public already, never what a branch brings.")
+    base_set = base_set - early
     n_path_rows = sum(1 for k in base_set if len(k) == 3)
     new, new_paths = hist_verdict(per, path_per, base_set)
     if new:
@@ -1771,7 +1822,11 @@ def main() -> int:
                     help="ratchet: every tracked text file vs scripts/infra_names_baseline.tsv (the default)")
     ap.add_argument("--write-baseline", action="store_true",
                     help="with --history or --tree: write that arm's accepted baseline")
+    ap.add_argument("--default", default=None, metavar="NAME",
+                    help="with --history only: the name of origin's default branch (without it: main or master)")
     a = ap.parse_args()
+    if a.default is not None and not a.history:
+        ap.error("--default applies only to --history")       # a flag that is taken and ignored runs another check
     if a.self_test:
         return self_test()
     # `is not None`, never truthiness: an EMPTY --range (an unset variable in a caller) used to fall through to the
@@ -1786,7 +1841,7 @@ def main() -> int:
         return 1
     wb = " --write-baseline" if a.write_baseline else ""
     if a.history:
-        return run_arm("--history" + wb, history_mode, a.write_baseline)
+        return run_arm("--history" + wb, history_mode, a.write_baseline, name=a.default)
     if a.range is not None:
         return run_arm(f"--range {a.range}", range_mode, a.range)
     return run_arm("--tree" + wb, tree_mode, a.write_baseline)
