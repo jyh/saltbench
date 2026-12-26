@@ -230,11 +230,12 @@ def self_id() -> str:
 # bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
 # byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
 _GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
-                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
+                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE",
+                 "GIT_NO_REPLACE_OBJECTS", "GIT_GRAFT_FILE")      # a gate that reads history sets these two where it begins
 
 
 def _git_free_self_test(body):
-    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones; red if the planted victim changed."""
+    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones and the two that a gate sets itself; red if the planted victim changed."""
     import hashlib
     import os
     import shutil
@@ -445,6 +446,15 @@ def _encoding_arm() -> list[str]:
                 if rc != want or want and "two encoding headers" not in buf.getvalue() or "IBM037" in buf.getvalue():
                     fails.append(f"--range over a commit with the encoding headers {names} must exit {want}, and name no header (got {rc})")
             g("config", "--unset", "i18n.logOutputEncoding"); g("reset", "-q", "--soft", "HEAD~1")
+            # `git replace` shows another commit than the public one, and the two settings that stop it have to outlive the drop of GIT_*.
+            tree = g("rev-parse", "HEAD^{tree}")
+            leak, clean = (g("commit-tree", tree, "-p", b, "-m", m) for m in (f"x\n\n{_SESSION_KEY}: 0123", "clean"))
+            g("replace", leak, clean)
+            sys.argv = ["check_commit_trailers.py", "--range", f"{b}..{leak}"]
+            with contextlib.redirect_stdout(io.StringIO()):
+                rc = main()
+            if rc != 1:
+                fails.append(f"--range must read a replaced commit as it is public (exit {rc}, want 1)")
         finally:
             ROOT, sys.argv = orig_root, orig_argv
     return fails

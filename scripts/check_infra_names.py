@@ -218,9 +218,7 @@ def tracked_files(root=None) -> list[tuple[str, str]]:
         p = root / rel
         if not p.is_file():
             continue
-        data = p.read_bytes()
-        if b"\0" in data:
-            continue  # binary
+        data = p.read_bytes().replace(b"\0", b"")      # as the added lines are read: UTF-16 has one beside each letter, and no file is passed by as binary
         rows.append((rel, data.decode("utf-8", errors="replace")))
     return rows
 
@@ -331,11 +329,12 @@ def _path_row_accepts(base, rel: str):
 # bound as a default argument, is outside it: a git call handed one acts on the caller's GIT_DIR, the victim stays
 # byte-identical, and the self-test can stay green. (This block is the same text in every script that carries it.)
 _GIT_IDENTITY = ("GIT_AUTHOR_NAME", "GIT_AUTHOR_EMAIL", "GIT_AUTHOR_DATE",
-                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE")
+                 "GIT_COMMITTER_NAME", "GIT_COMMITTER_EMAIL", "GIT_COMMITTER_DATE",
+                 "GIT_NO_REPLACE_OBJECTS", "GIT_GRAFT_FILE")      # a gate that reads history sets these two where it begins
 
 
 def _git_free_self_test(body):
-    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones; red if the planted victim changed."""
+    """Run `body()` (a self-test) with no caller GIT_* variable but the identity ones and the two that a gate sets itself; red if the planted victim changed."""
     import hashlib
     import os
     import shutil
@@ -695,8 +694,9 @@ def _self_test_paths(failures: list) -> str:
                     failures.append(f"(iv) the live {label} baseline's row {n} carries a declared name in CLEAR")
 
     # 8-10. THE GIT ARMS, on a scratch repository. GIT_* is cleared for the duration, so a caller's GIT_DIR (a
-    #       hook) cannot point these at the repository under test.
-    saved = {k: os.environ.pop(k) for k in [k for k in os.environ if k.startswith("GIT_")]}
+    #       hook) cannot point these at the repository under test. The two that this gate sets where it begins stay:
+    #       without them an arm that calls a mode in this process reads a replaced commit.
+    saved = {k: os.environ.pop(k) for k in [k for k in os.environ if k.startswith("GIT_") and k not in ("GIT_NO_REPLACE_OBJECTS", "GIT_GRAFT_FILE")]}
     try:
         with tempfile.TemporaryDirectory(prefix="infra-names-selftest-", ignore_cleanup_errors=True) as tmp:
             # git's exit status FIRST: every arm after it reads git, and a runner that misreads git breaks them all.
@@ -1077,6 +1077,16 @@ def _self_test_hidden_lines(failures, tmp) -> None:
         failures.append("encoding finding must withhold the encoding header name (free text)")
     egit("config", "--unset", "i18n.logOutputEncoding")
     egit("reset", "-q", "--soft", "HEAD~1")
+    # `git replace` shows another commit than the public one, and the two settings that stop it have to outlive both drops of GIT_*.
+    egit("commit", "-q", "--allow-empty", "--no-verify", "-m", "clean"); clean = egit("rev-parse", "HEAD")
+    egit("reset", "-q", "--hard", ebase)
+    (enc_repo / "leak.txt").write_text(FORBIDDEN[0] + "\n", encoding="utf-8")
+    egit("add", "-A"); egit("commit", "-q", "--no-verify", "-m", "leak"); leak = egit("rev-parse", "HEAD")
+    egit("replace", leak, clean)
+    with _cl.redirect_stdout(_io.StringIO()):
+        rc_r = range_mode(f"{ebase}..{leak}", cwd=str(enc_repo), baseline=str(ebase_tsv))
+    if rc_r != 1:
+        failures.append(f"range_mode must read a replaced commit as it is public (exit {rc_r}, want 1)")
 
 
 def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
@@ -1190,6 +1200,22 @@ def _self_test_write_merge(failures, tmp, contextlib, io) -> None:
             rc = range_mode(rng, cwd=str(repo), baseline=str(bm))
         if rc != want:
             failures.append(f"{what} (rc {rc}, want {want})")
+    # ...and a NUL hides neither: the added lines are read without theirs, so the count at the range's end and the tree arm are too.
+    one, two = f"first {nm} line\n", f"first {nm} line\n" * 2
+    for tag, data, want in (("a NUL inside the name of the copy", f"{one}first {nm[:2]}\0{nm[2:]} line\n".encode("utf-8"), 1),
+                            ("a NUL behind the copy", f"{one}first {nm} line\0\n".encode("utf-8"), 1),
+                            ("the copy in UTF-16", two.encode("utf-16-le"), 1), ("one line in UTF-16, no copy", one.encode("utf-16-le"), 0)):
+        (repo / "a.md").write_bytes(data)
+        git("add", "-A")
+        git("commit", "-q", "--no-verify", "-m", "nul")
+        bn = tmp / "wm-nul.tsv"
+        bn.write_bytes(bm.read_bytes())
+        with contextlib.redirect_stdout(io.StringIO()):
+            got = (range_mode(f"{c5}..HEAD", cwd=str(repo), baseline=str(bm)), tree_mode(False, baseline=str(bm), root=str(repo)),
+                   tree_mode(True, baseline=str(bn), root=str(repo)))
+        kept = sum(l.startswith("a.md\t") for l in bn.read_text(encoding="utf-8").splitlines())
+        if got != (want, want, 0) or kept != 1 + want:
+            failures.append(f"{tag}: --range and --tree must exit {want} and --write-baseline keep {1 + want} row(s) (rcs {got}, {kept} row(s))")
 
 
 def _self_test_git_rc(failures, tmp, contextlib, io) -> None:
@@ -1883,7 +1909,7 @@ def range_mode(rev_range: str, cwd=None, baseline=None) -> int:
         if k is not None:
             if (f[0], sha) not in copies:
                 at_hi = _git(["show", "--end-of-options", hi + ":" + f[0]], cwd)
-                copies[(f[0], sha)] = sum(1 for l in at_hi.splitlines() if line_sha(l) == sha)
+                copies[(f[0], sha)] = sum(1 for l in at_hi.replace("\0", "").splitlines() if line_sha(l) == sha)
             if copies[(f[0], sha)] <= base[k]:
                 continue
         kept.append(f)

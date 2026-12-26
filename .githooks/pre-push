@@ -62,8 +62,8 @@ SUBJECT_GATE=scripts/check_pr_descriptions.py
 INFRA_GATE=scripts/check_infra_names.py
 TRAILER_GATE=scripts/check_commit_trailers.py
 SCAN="$(cd "$(dirname "$0")" && pwd)/gate_scan.py"
-# a local `git replace` shows every command below another object than the one that is pushed
-export GIT_NO_REPLACE_OBJECTS=1
+# a local `git replace` shows every command below another object than the one that is pushed, and .git/info/grafts other parents
+export GIT_NO_REPLACE_OBJECTS=1 GIT_GRAFT_FILE=/dev/null/none
 
 # Interpreter chosen by EXECUTION, never by `command -v` -- on Windows the Store
 # ships an app-execution-alias stub named `python3` that is on PATH, answers the

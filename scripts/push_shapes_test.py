@@ -198,6 +198,16 @@ def removed_name(r): s = r.add("leak.txt", f"the box {r.w.name} ran it"); r.drop
 def removed_file_name(r): f = f"notes-{r.w.name}.txt"; s = r.add(f); r.drop(f); return s
 
 
+def removed_and_hidden_by_a_file_of_grafts(r):
+    """origin took a branch with the leak back, and has the objects still: git's own push then finds nothing missing, though a line in
+    .git/info/grafts leaves the leaking commit out of every list of this clone. The leak would be on a branch again."""
+    s = r.add("leak.txt", "at " + r.w.path); r.g("push", "-q", "--no-verify", "origin", f"{s}:refs/heads/tmp")
+    r.g("push", "-q", "--no-verify", "origin", ":refs/heads/tmp"); h = r.drop("leak.txt")
+    with open(os.path.join(r.W, ".git", "info", "grafts"), "w", encoding="utf-8", newline="") as fh:
+        fh.write(f"{h} {r.A}\n")
+    return s
+
+
 def removed_on_a_merged_side(r):
     r.branch("s"); s = r.add("leak.txt", "at " + r.w.path); r.drop("leak.txt"); r.add("s.txt"); r.main(); r.add("m.txt")
     r.g("merge", "-q", "--no-edit", "s"); return s
